@@ -51,3 +51,25 @@ The words the code, specs and tickets use. When a term changes, change it here f
 **Reference song** — a rated song a scene's branch loves; the anchor for compatibility. Draft lists live in scenes.json.
 **Trait objection** — a range a scene tolerates (folk: heaviness 0–4). Outside it counts against a song; inside never adds anything.
 
+
+**S3: EPs and albums** (`specs/S3-albums.md`)
+
+| Term | Meaning |
+|---|---|
+| **Album project** | An EP or album in the making: its recordings, ordered tracklist, advance singles and artwork. Editable until **finalised**; unused recordings are kept for good. |
+| **Format** | Single, EP or album, a guideline checked on track count and duration together (EP 3–6 tracks or 12–30 min, album 8–14 or 30–65 min). |
+| **Artist cap** | At most `album.maxTracksPerArtist` (3) tracks by the same original artist on one album. A fourth is refused. |
+| **Track suggestions** | An optional list of library songs (mastered or not) that would fit the album so far. Never ranks or comments on the chosen tracks. |
+| **Album profile** | Per attribute (all 22): the **average** (extra weight on opener, singles, closer), the **variation** across tracks and the **development** through the running order. |
+| **Album resonance** | An album's hidden, save-specific modifier, drawn once per release. Narrower than song resonance: surprises, never the decider. |
+| **Sampler / committed listener** | A sampler tries an album from the top and stops early (the opener decides how many carry on). A committed listener hears every track and keeps coming back. |
+| **Surprise favourite** | An album track that ends up with more engaged listeners than the album's singles. |
+| **Publication** | A made-up magazine, zine, blog or paper (15–20 of many kinds) with its own taste, temperament, reach, attention threshold and memory of the band. Data in `publications.json`. |
+| **Critical attention / acclaim** | Attention: how many publications cover a record (being reviewed at all is relevance). Acclaim: what they think of it. Kept separate. |
+| **Champion** | A publication that loved the band early. It notices later records more, and can still sour. |
+| **Artistic reputation** | The band's standing with critics and over time, from acclaim and retrospective standing. Never from sales. Words only. |
+| **Retrospective reassessment** | Internal checkpoints (3/5/10 years) that re-judge an album from how much people kept caring, rediscovery, critics and the band's later development. Moves both ways; an article only when there's a story. |
+| **Current direction / public identity / historical identity** | What the band makes now (changes at once) / what most people know it for (catches up slowly, weighted by who heard what) / its eras. |
+| **Era** | A stretch of the body of work with a consistent sound across all 22 attributes, recognised in hindsight after sustained change. One unusual release is a temporary departure, not an era. The player can rename eras. |
+| **Tolerance of change** | How a scene's fans take a change of sound, with a spread (some love it). Separate from **appetite for new material**. |
+| **Lapsed fans** | Fans who drifted away over a change of sound. Kept per scene; a later record can win them back. |

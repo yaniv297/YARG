@@ -213,6 +213,105 @@ namespace BandCareer.Sim.Tests
             Assert.That(Rec(s, a.Id).LastListens, Is.GreaterThan(2 * quiet), "the newcomers go back to the old single");
         }
 
+        [Test]
+        public void FansAreCountedOnceAcrossTheWholeCatalogue()
+        {
+            // Tiny scenes, loud promotion and strong word of mouth for five singles in a row: the scenes run out of people.
+            const int world = 2000;
+            var c = NewCareer(t =>
+            {
+                foreach (var k in t.WorldSize.Keys.ToList()) t.WorldSize[k] = world;
+                t.DefaultWorldSize = world;
+                t.Wom = 3;
+                t.FanConv = 0.5;
+            });
+            var s = Band(c, fans: 200, funds: 100000);
+            var ids = new List<int>();
+            foreach (var key in new[] { "loud", "hook", "middle", "twisty", "quiet" })
+            {
+                var (next, a, _) = Release(c, s, key);
+                next = c.Promote(next, a.Id, PromotionKind.CampaignBig).State;
+                next = c.Promote(next, a.Id, PromotionKind.CampaignBig).State;
+                s = Weeks(c, next, 12);
+                ids.Add(a.Id);
+            }
+
+            s = Weeks(c, s, 20);
+            foreach (var sc in c.World.Scenes.Select(x => x.Id))
+            {
+                int fans = s.Fans.TryGetValue(sc, out var f) ? f.Everywhere : 0;
+                Assert.That(fans, Is.LessThanOrEqualTo(world), "a scene never has more fans than people: " + sc);
+            }
+
+            int won = s.Recordings.Sum(r => r.FansWon);
+            int gained = s.Fans.Values.Sum(f => f.Everywhere) - 200;
+            Assert.That(won, Is.GreaterThan(0));
+            Assert.That(won, Is.LessThanOrEqualTo(c.World.Scenes.Count * world - 200), "nobody converts twice");
+            Assert.That(gained, Is.EqualTo(won).Within(2), "every release fan was counted once");
+        }
+
+        [Test]
+        public void AFanFromOneSingleIsANewListenerOfTheNextButNeverANewFan()
+        {
+            // Single one wins fans; single two gets no promotion and no word of mouth, so only the band's fans hear it.
+            var c = NewCareer(t => { t.SparkBase = 0; t.RadioAddPitched = 0; t.RadioUnpitchedFactor = 0; });
+            var (s, first, _) = Release(c, Band(c, fans: 0, funds: 100000), "loud");
+            s = c.Promote(s, first.Id, PromotionKind.CampaignBig).State;
+            s = Weeks(c, s, 26);
+            int fansAfterFirst = s.Fans.Values.Sum(f => f.Everywhere);
+            Assert.That(fansAfterFirst, Is.GreaterThan(20), "the first single made some fans");
+
+            c.Tuning.Release.Wom = 0;
+            var (s2, second, _) = Release(c, s, "hook");
+            s2 = Weeks(c, s2, 26);
+            var rec = Rec(s2, second.Id);
+            Assert.That(rec.Scenes.Values.Sum(x => x.FansHeard), Is.GreaterThan(fansAfterFirst * 0.5), "the fans heard the new single, as new listeners");
+            Assert.That(rec.FansWon, Is.Zero, "people who are already fans can't become fans again");
+            Assert.That(s2.Fans.Values.Sum(f => f.Everywhere), Is.EqualTo(fansAfterFirst));
+        }
+
+        [Test]
+        public void SinglesReleasedCloseTogetherSplitTheFansAttention()
+        {
+            var c = NewCareer(t => { t.SparkBase = 0; t.RadioAddPitched = 0; t.RadioUnpitchedFactor = 0; t.Wom = 0; });
+            // Alone: one single, eight weeks.
+            var (alone, a, _) = Release(c, Band(c, fans: 5000), "loud");
+            alone = Weeks(c, alone, 8);
+            // Crowded: two other singles out the same week.
+            var crowded = Band(c, fans: 5000);
+            var (crowdedNext, b, _) = Release(c, crowded, "loud");
+            crowdedNext = Release(c, crowdedNext, "hook").s;
+            crowdedNext = Release(c, crowdedNext, "middle").s;
+            crowdedNext = Weeks(c, crowdedNext, 8);
+            double heardAlone = Rec(alone, a.Id).Scenes.Values.Sum(x => x.FansHeard);
+            double heardCrowded = Rec(crowdedNext, b.Id).Scenes.Values.Sum(x => x.FansHeard);
+            Assert.That(heardCrowded, Is.LessThan(heardAlone * 0.8), "fans skip some singles when several come out together");
+        }
+
+        [Test]
+        public void ABandsSparkChanceIsSharedAcrossItsCatalogue()
+        {
+            // With the share at one recording, five singles out together get about as many sparks as one single alone.
+            int Sparks(int singles)
+            {
+                var c = NewCareer(t => { t.SparkBase = 0.03; t.SparkRepeatFactor = 1; t.SparkCatalogue = 1; t.RadioAddPitched = 0; t.RadioUnpitchedFactor = 0; });
+                int total = 0;
+                for (ulong seed = 1; seed <= 20; seed++)
+                {
+                    var s = Band(c, seed, funds: 100000);
+                    foreach (var key in new[] { "loud", "hook", "middle", "twisty", "quiet" }.Take(singles)) s = Release(c, s, key).s;
+                    s = Weeks(c, s, 52);
+                    total += s.Recordings.Sum(r => r.Sparks);
+                }
+
+                return total;
+            }
+
+            int one = Sparks(1), five = Sparks(5);
+            Assert.That(one, Is.GreaterThan(0));
+            Assert.That(five, Is.LessThan(2.5 * one), "more singles are not many more lottery tickets");
+        }
+
         // ---- popularity and determinism ----
 
         [Test]

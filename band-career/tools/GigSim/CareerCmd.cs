@@ -78,7 +78,7 @@ namespace GigSim
             Console.WriteLine("CareerSim: {0} years, seeds 1..{1}, scenes {2}, ~{3:0}% played ({4} careers, {5:0}s)", years, seeds, string.Join(",", scenes), pct * 100, all.Count, clock.Elapsed.TotalSeconds);
             Console.WriteLine();
             Console.WriteLine("London fans at year {0}: median/p90; xLive = median of each career's London fans / the live-only band's (same scene and seed).", years);
-            Console.WriteLine("Single peak = each single's best week: median over all singles / median of each career's best (max). songs = recorded (adopted new).");
+            Console.WriteLine("Single peak = each released recording's (B-sides included) best week: median over all singles / median of each career's best (max). songs = recorded (adopted new).");
             Console.WriteLine();
             Console.WriteLine("{0,-13}{1,5}{2,9}{3,14}{4,6}{5,8}{6,5}{7,24}{8,6}{9,6}{10,6}  shapes (% of singles)",
                 "strategy", "sngl", "songs", "London", "xLive", "else", "tier", "single peak med/best(max)", "wk52", "radio", "spark");
@@ -91,7 +91,7 @@ namespace GigSim
                 string shapes = string.Join(" ", Shapes.Select(sh => sh + " " + (n == 0 ? "-" : (100.0 * singles.Count(x => x.Shapes.Contains(sh)) / n).ToString("0"))));
                 var ratios = runs.Where(r => liveBy.ContainsKey((r.Scene, r.Seed))).Select(r => r.London / Math.Max(1.0, liveBy[(r.Scene, r.Seed)])).ToList();
                 Console.WriteLine("{0,-13}{1,5:0.0}{2,9}{3,14}{4,6}{5,8}{6,5}{7,24}{8,6}{9,6:0.0}{10,6:0.0}  {11}",
-                    st, runs.Average(r => r.Singles.Count),
+                    st, runs.Average(r => r.Singles.Count(x => !x.Rec.BSide)),
                     runs.Average(r => r.Recorded).ToString("0") + "(" + runs.Average(r => r.Adopted).ToString("0") + ")",
                     Med(runs.Select(r => r.London)) + "/" + Pct(runs.Select(r => r.London), 0.9),
                     ratios.Count == 0 ? "-" : MedD(ratios).ToString("0.0"),
@@ -103,13 +103,39 @@ namespace GigSim
             }
 
             Console.WriteLine();
+            Console.WriteLine("Where release fans come from (medians): total fans won by records, share from the top recording, from the top 3, A-sides' median fans won");
+            foreach (var st in strategies.Where(x => x != "live"))
+            {
+                var runs = all.Where(r => r.Strategy == st && r.Singles.Count > 0).ToList();
+                if (runs.Count == 0) continue;
+                var tot = runs.Select(r => r.Singles.Sum(x => x.Rec.FansWon)).ToList();
+                var top1 = runs.Select(r => (int) (100.0 * r.Singles.Max(x => x.Rec.FansWon) / Math.Max(1, r.Singles.Sum(x => x.Rec.FansWon)))).ToList();
+                var top3 = runs.Select(r => (int) (100.0 * r.Singles.OrderByDescending(x => x.Rec.FansWon).Take(3).Sum(x => x.Rec.FansWon) / Math.Max(1, r.Singles.Sum(x => x.Rec.FansWon)))).ToList();
+                Console.WriteLine("  {0,-13} {1,7} fans, top {2}%, top 3 {3}%, A-side median {4}", st, Med(tot), Med(top1), Med(top3), Med(runs.SelectMany(r => r.Singles.Where(x => !x.Rec.BSide)).Select(x => x.Rec.FansWon)));
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Radio adds per career by year (pitched + unpitched), and share of pitched A-sides added by at least one station:");
+            foreach (var st in strategies.Where(x => x != "live"))
+            {
+                var runs = all.Where(r => r.Strategy == st).ToList();
+                var air = runs.SelectMany(r => r.P.S.Airplay).ToList();
+                var pitchedRecs = runs.SelectMany(r => r.P.S.Promotions.Where(x => x.Kind == PromotionKind.RadioPitch).Select(x => (r, x.RecordingId)).Distinct()).ToList();
+                int addedPitched = pitchedRecs.Count(x => x.r.P.S.Airplay.Any(a => a.RecordingId == x.RecordingId && a.Pitched));
+                Console.WriteLine("  {0,-13} {1}   pitched singles added somewhere: {2}",
+                    st, string.Join("  ", Enumerable.Range(0, years).Select(y => "y" + (y + 1) + " " + (1.0 * air.Count(a => a.Pitched && a.AddedOn.Day / 364 == y) / runs.Count).ToString("0.0")
+                        + "+" + (1.0 * air.Count(a => !a.Pitched && a.AddedOn.Day / 364 == y) / runs.Count).ToString("0.0"))),
+                    pitchedRecs.Count == 0 ? "-" : (100.0 * addedPitched / pitchedRecs.Count).ToString("0") + "%");
+            }
+
+            Console.WriteLine();
             Console.WriteLine("London fans by year (median):");
             foreach (var st in strategies)
                 Console.WriteLine("  {0,-13}{1}", st, string.Join(" / ", Enumerable.Range(0, years).Select(y => Med(all.Where(r => r.Strategy == st).Select(r => r.Years[y].london)))));
 
             Console.WriteLine();
             Console.WriteLine("Career outcomes (% of careers). obscure: sold out nothing over 400 and no single over 5k/wk; modest: sold out up to 1,000 or a 5k+ single;");
-            Console.WriteLine("niche: sold out a 2,500 room, a 25k+ single or a single still 1k+/wk two years on; major: sold out 5,000, a 100k+ single or 30k+ fans; exceptional: a 500k+ single or 100k+ fans.");
+            Console.WriteLine("niche: sold out a 2,500 room, a 25k+ single or a single still 1k+/wk two years on; major: sold out 5,000, a 150k+ single or 40k+ fans; exceptional: a 500k+ single or 100k+ fans.");
             Console.WriteLine("  {0,-13}{1}", "", string.Join("", Buckets.Select(b => b.PadLeft(12))));
             foreach (var st in strategies) BucketLine(st, all.Where(r => r.Strategy == st).ToList());
             BucketLine("all releases", all.Where(r => r.Strategy != "live").ToList());
@@ -141,10 +167,15 @@ namespace GigSim
             Console.WriteLine("Singles with a spark: {0:0.0}%; their median peak {1} vs {2} without", 100.0 * sparked.Count / allSingles.Count,
                 Med(sparked.Select(x => x.s.Rec.PeakListens)), Med(allSingles.Where(x => x.s.Rec.Sparks == 0).Select(x => x.s.Rec.PeakListens)));
             Console.WriteLine("Shape counts: " + string.Join(", ", Shapes.Select(sh => sh + " " + allSingles.Count(x => x.s.Shapes.Contains(sh)))) + ", none " + allSingles.Count(x => x.s.Shapes.Count == 0));
-            var promoted = allSingles.Where(x => x.s.Promo.Length > 0).ToList();
-            Console.WriteLine("Promoted singles (a campaign or video): {0}, flops {1:0}%; with a big campaign: {2}, flops {3:0}%; unpromoted: {4}, flops {5:0}%",
+            var aSides = allSingles.Where(x => !x.s.Rec.BSide).ToList();
+            var promoted = aSides.Where(x => x.s.Promo.Length > 0).ToList();
+            Console.WriteLine("Promoted A-sides (a campaign or video): {0}, flops {1:0}%; with a big campaign: {2}, flops {3:0}%; unpromoted: {4}, flops {5:0}%",
                 promoted.Count, Share(promoted, "flop"), promoted.Count(x => x.s.Promo.Contains("big")), Share(promoted.Where(x => x.s.Promo.Contains("big")).ToList(), "flop"),
-                allSingles.Count - promoted.Count, Share(allSingles.Where(x => x.s.Promo.Length == 0).ToList(), "flop"));
+                aSides.Count - promoted.Count, Share(aSides.Where(x => x.s.Promo.Length == 0).ToList(), "flop"));
+            var bs = allSingles.Where(x => x.s.Rec.BSide).ToList();
+            Console.WriteLine("B-sides: {0}, flops {1:0}%; B-sides that outdid their A-side: {2}; B-sides that were the career's biggest song: {3}", bs.Count, Share(bs, "flop"),
+                bs.Count(b => b.s.Rec.PeakListens > b.r.Singles.Where(x => !x.Rec.BSide && x.Rec.FirstReleaseId == b.s.Rec.FirstReleaseId).Select(x => x.Rec.PeakListens).DefaultIfEmpty(0).Max()),
+                all.Count(r => r.Singles.Count > 0 && r.Singles.OrderByDescending(x => x.Rec.PeakListens).First().Rec.BSide));
 
             int top = a.Int("top", 10);
             Console.WriteLine();
@@ -161,7 +192,7 @@ namespace GigSim
 
             Console.WriteLine();
             Console.WriteLine("Stories. 'Doubted then sung back': a song's live debut was below Warm, it was released anyway, became one of the band's hits");
-            Console.WriteLine("(top 3 single at 2x the band's usual peak, or a grower/breakthrough), and 8+ weeks after release a crowd sang it back (or half the crowd knew it, Warm).");
+            Console.WriteLine("(2x the band's usual peak, and a top 3 single, a grower or a breakthrough), and 8+ weeks after release a crowd sang it back (or half the crowd knew it, Warm).");
             Console.WriteLine("'Live favourite, record flop': played live 2+ times before release at Warm or better on average, then the single flopped.");
             foreach (var st in strategies.Where(x => x != "live"))
             {
@@ -288,11 +319,12 @@ namespace GigSim
             run.RadioAdds = p.S.Airplay.Count;
             run.Sparks = p.S.Recordings.Sum(r => r.Sparks);
             run.Recorded = p.S.Recordings.Count;
-            foreach (var rec in p.S.Recordings.Where(r => r.ReleasedOn.HasValue && !r.BSide))
+            // Every released recording counts, B-sides included (a B-side can become the song people love); "sngl" counts A-sides.
+            foreach (var rec in p.S.Recordings.Where(r => r.ReleasedOn.HasValue))
             {
                 var kinds = p.S.Promotions.Where(x => x.RecordingId == rec.Id && x.Kind != PromotionKind.RadioPitch)
                     .Select(x => x.Kind == PromotionKind.CampaignBig ? "big" : x.Kind == PromotionKind.CampaignSmall ? "small" : "video").Distinct();
-                run.Singles.Add(new Single { Rec = rec, Title = p.S.Repertoire[rec.SongKey].Song.Title, Listens = rec.WeeklyListens, Promo = string.Join("+", kinds) });
+                run.Singles.Add(new Single { Rec = rec, Title = p.S.Repertoire[rec.SongKey].Song.Title + (rec.BSide ? " (B-side)" : ""), Listens = rec.WeeklyListens, Promo = string.Join("+", kinds) });
             }
 
             var early = run.Singles.Select(x => x.Listens.Take(26).DefaultIfEmpty(0).Max()).OrderBy(x => x).ToList();
@@ -326,7 +358,7 @@ namespace GigSim
             int best = r.Best;
             bool lasting = r.Singles.Any(s => s.Listens.Count >= 104 && s.Wk(104) >= 1000);
             if (best >= 500000 || fans >= 100000) return "exceptional";
-            if (r.MaxSoldTier >= 5 || best >= 100000 || fans >= 30000) return "major";
+            if (r.MaxSoldTier >= 5 || best >= 150000 || fans >= 40000) return "major";
             if (r.MaxSoldTier >= 4 || best >= 25000 || lasting) return "niche";
             if (r.MaxSoldTier >= 3 || best >= 5000) return "modest";
             return "obscure";
@@ -419,7 +451,7 @@ namespace GigSim
         /// <summary>The band's breakthrough, if it has had one: a single at 3x its other singles' usual peak and at least 20k.</summary>
         static string Hit(Player p)
         {
-            var singles = p.S.Recordings.Where(r => r.ReleasedOn.HasValue && !r.BSide && r.WeeklyListens.Count > 0).ToList();
+            var singles = p.S.Recordings.Where(r => r.ReleasedOn.HasValue && r.WeeklyListens.Count > 0).ToList();
             if (singles.Count < 2) return null;
             var peaks = singles.Select(r => r.PeakListens).OrderBy(x => x).ToList();
             int med = peaks[peaks.Count / 2];
@@ -481,7 +513,7 @@ namespace GigSim
                 if (before.Count == 0) continue;
                 var debut = before[0];
                 if (debut.x.Reaction.Reaction >= warm) continue;
-                bool hit = (top3.Contains(s) && s.Rec.PeakListens >= 2 * typical) || s.Shapes.Contains("grower") || s.Shapes.Contains("breakthrough");
+                bool hit = s.Rec.PeakListens >= 2 * typical && (top3.Contains(s) || s.Shapes.Contains("grower") || s.Shapes.Contains("breakthrough"));
                 if (!hit) continue;
                 foreach (var (g, x) in plays.Where(x => x.g.Date.Day >= released.Day + 56))
                 {
@@ -502,7 +534,7 @@ namespace GigSim
         /// The shapes. Relative to the band's own singles where it matters (a flop for a big band can still be thousands of
         /// listens): <paramref name="typical"/> is the median first-half-year peak of the band's singles.
         /// </summary>
-        public static double FlopPlays = 3;
+        public static double FlopPlays = 1.6;
 
         static void Classify(Single s, double typical)
         {
@@ -512,9 +544,9 @@ namespace GigSim
             int early = L.Take(26).Max();
             int ew = L.IndexOf(early) + 1;
             double perHead = s.Rec.TotalListens / Math.Max(1, Aware(s.Rec));
-            // Flop: gone fast (a quarter of its peak by week 12), and either people who heard it rarely came back to it
-            // (under FlopPlays plays per head over its life) or it was well below the band's usual.
-            if (At(12) < 0.25 * early && (perHead < FlopPlays || early < 0.4 * typical)) s.Shapes.Add("flop");
+            // Flop: the people who heard it rarely came back to it (under FlopPlays plays per head over its life, however
+            // many were reached), or it was well below the band's usual and gone fast (a quarter of its peak by week 12).
+            if (perHead < FlopPlays || (At(12) < 0.25 * early && early < 0.4 * typical)) s.Shapes.Add("flop");
             // Instant hit: big for the band, peaks in the first three weeks, mostly gone by week 12.
             if (ew <= 3 && early >= 1.5 * typical && At(12) < 0.3 * early) s.Shapes.Add("instant");
             // Slow grower: peaks after week 6 at three times its first week or more.
@@ -526,11 +558,11 @@ namespace GigSim
             // still 200+ two years on, and not lifted by a later revival.
             if (L.Count >= 104 && early < 1.5 * typical && At(104) >= 200 && L.Skip(51).Take(53).Min() >= 0.2 * early && L.Skip(26).Take(78).Max() <= 1.5 * early)
                 s.Shapes.Add("cult");
-            // Rediscovered: it went quiet (under 30% of its first run) and later, after its first half year, beat its first run.
+            // Rediscovered: it went quiet (under 30% of its first run) and later, after its first half year, beat its first run by half.
             int quiet = L.Count > 8 ? L.FindIndex(8, x => x < 0.3 * early) : -1;
             if (quiet >= 0)
                 for (int i = Math.Max(quiet + 1, 26); i < L.Count; i++)
-                    if (L[i] > early && L[i] >= 500) { s.Shapes.Add("rediscovered"); break; }
+                    if (L[i] > 1.5 * early && L[i] >= 500) { s.Shapes.Add("rediscovered"); break; }
         }
 
         static void Detail(Run r)
@@ -539,6 +571,9 @@ namespace GigSim
             Console.WriteLine("=== {0} band, strategy {1}, seed {2} ({3}) ===", r.Scene, r.Strategy, r.Seed, r.Bucket);
             Console.WriteLine("London fans {0}, elsewhere {1}, funds {2}, first sell-out gig {3}, top tier {4} (sold out {5}), radio adds {6}, sparks {7}, songs adopted {8}",
                 p.Fans, p.S.Fans.Values.Sum(f => f.ElsewhereCasual + f.ElsewhereDevoted), p.S.Funds, r.FirstSellOut, r.MaxTier, r.MaxSoldTier, r.RadioAdds, r.Sparks, r.Adopted);
+            Console.WriteLine("Fans won by A-sides {0}, by B-sides {1}; biggest B-sides: {2}", p.S.Recordings.Where(x => !x.BSide).Sum(x => x.FansWon), p.S.Recordings.Where(x => x.BSide).Sum(x => x.FansWon),
+                string.Join(", ", p.S.Recordings.Where(x => x.BSide).OrderByDescending(x => x.FansWon).Take(3).Select(x => p.S.Repertoire[x.SongKey].Song.Title + " " + x.FansWon + " fans, peak " + x.PeakListens)));
+            Console.WriteLine("Fans by scene (London+elsewhere): " + string.Join(", ", p.S.Fans.Where(f => f.Value.Everywhere > 0).OrderByDescending(f => f.Value.Everywhere).Select(f => f.Key + " " + f.Value.Everywhere)));
             foreach (var y in r.Years) Console.WriteLine("  year {0}: London fans {1}", y.year, y.london);
             Console.WriteLine();
             var t = p.R.World.Tuning.Release;
@@ -552,7 +587,7 @@ namespace GigSim
                 Console.WriteLine("   weeks 1-12: " + string.Join(" ", L.Take(12)));
                 if (L.Count > 12) Console.WriteLine("   every 8th week after: " + string.Join(" ", L.Skip(12).Where((x, i) => i % 8 == 0)));
                 Console.WriteLine("   by scene: " + string.Join("  ", s.Rec.Scenes.OrderByDescending(kv => kv.Value.FansHeard + kv.Value.PublicAware).Take(4)
-                    .Select(kv => kv.Key + " aware " + (int) (kv.Value.FansHeard + kv.Value.PublicAware) + " eng " + (int) kv.Value.Engaged + " core " + (int) kv.Value.Core)));
+                    .Select(kv => kv.Key + " fans heard " + (int) kv.Value.FansHeard + " public " + (int) kv.Value.PublicAware + " eng " + (int) kv.Value.Engaged + " core " + (int) kv.Value.Core)));
             }
 
             foreach (var a in p.S.Airplay) Console.WriteLine("radio: {0} station played #{1} from {2} for {3} weeks{4}", a.SceneId, a.RecordingId, a.AddedOn, a.Weeks, a.Pitched ? " (pitched)" : "");

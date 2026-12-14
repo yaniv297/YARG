@@ -21,8 +21,8 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T11](tickets/T11-gig-resolution-and-breakdown.md) | Gig resolution and breakdown | done | Mac | T07, T09, T10 |
 | [T12](tickets/T12-words.md) | Words | done | Mac | T11 |
 | [T13](tickets/T13-gigsim-tool.md) | GigSim tool | done | Mac (needs dotnet) | T11 |
-| [T14](tickets/T14-laptop-setup-and-spike-checklist.md) | Laptop setup + spike checklist | todo | Windows (Yaniv + Claude) | — |
-| [T15](tickets/T15-saving.md) | Saving | todo | Mac (code), Windows (verify) | T11, T14 |
+| [T14](tickets/T14-laptop-setup-and-spike-checklist.md) | Laptop setup + spike checklist (runbook: [LAPTOP-DAY.md](LAPTOP-DAY.md)) | todo | Windows (Yaniv + Claude) | — |
+| [T15](tickets/T15-saving.md) | Saving | doing | Mac (code), Windows (verify) | T11, T14 |
 | [T16](tickets/T16-screen-kit.md) | Screen kit | todo | Windows | T14 |
 | [T17](tickets/T17-your-bands-and-create-band.md) | Your bands + Create band | todo | Windows | T15, T16 |
 | [T18](tickets/T18-home-and-continue-and-inbox-preview.md) | Home + Continue + inbox preview | todo | Windows | T17 |
@@ -45,5 +45,18 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T35](tickets/T35-s2-tuning-report.md) | S2: tuning report | todo | Mac, then Yaniv + ChatGPT | T34 |
 | [T36](tickets/T36-records-screens.md) | S2: Records screens | todo | Windows | T16, T19, T33 |
 | [T37](tickets/T37-venue-looks.md) | Venue looks: each gig loads a fitting YARG venue | todo | Windows (Yaniv + Claude) | T14, T21 |
+| [T38](tickets/T38-albums-data.md) | S3: albums data, state and tuning | todo | Mac | T26 |
+| [T39](tickets/T39-album-projects-and-studio.md) | S3: album projects, studio, formats, artist cap | todo | Mac | T38, T27 |
+| [T40](tickets/T40-album-profile.md) | S3: album profile and its sound in words | todo | Mac | T38 |
+| [T41](tickets/T41-track-suggestions.md) | S3: track suggestions | todo | Mac | T39, T40 |
+| [T42](tickets/T42-weekly-album-model.md) | S3: weekly album model | todo | Mac | T39, T40, T28 |
+| [T43](tickets/T43-publications-and-reviews.md) | S3: publications and reviews | todo | Mac | T42 |
+| [T44](tickets/T44-reputation-and-reassessment.md) | S3: artistic reputation and retrospective reassessment | todo | Mac | T43 |
+| [T45](tickets/T45-identities-and-eras.md) | S3: identities and eras | todo | Mac | T40, T42 |
+| [T46](tickets/T46-fans-and-change.md) | S3: fans and change | todo | Mac | T45 |
+| [T47](tickets/T47-album-words-inbox-story.md) | S3: album words, inbox, story and breakdown | todo | Mac | T41, T43, T44, T46 |
+| [T48](tickets/T48-careersim-albums.md) | S3: CareerSim albums | todo | Mac (needs dotnet) | T47, T34 |
+| [T49](tickets/T49-s3-tuning-report.md) | S3: tuning report | todo | Mac, then Yaniv + ChatGPT | T48 |
+| [T50](tickets/T50-album-screens.md) | S3: album screens | todo | Windows | T36, T47 |
 
-**S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **After S2:** more cities, invitations, My Band tabs, EP/album.
+**S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.

@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "id": "warsaw",
+  "name": "Warsaw",
+  "country": "PL",
+  "region": "Central Europe",
+  "lat": 52.2297,
+  "lon": 21.0122,
+  "currency": "zł",
+  "currencyCode": "PLN",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 7000,
+    "rock": 14500,
+    "pop": 18000,
+    "punk": 3500,
+    "metal": 8000,
+    "folk": 2000,
+    "prog": 2000
+  },
+  "venues": [
+    {
+      "id": "pardon-to-tu",
+      "name": "Pardon To Tu",
+      "area": "Śródmieście",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "jassmine",
+      "name": "Jassmine",
+      "area": "Śródmieście",
+      "capacity": 150,
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "poglos",
+      "name": "Pogłos",
+      "area": "Śródmieście",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "harenda",
+      "name": "Harenda",
+      "area": "Śródmieście",
+      "capacity": 200,
+      "scenes": {
+        "rock": 0.4,
+        "prog": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "chmury",
+      "name": "Chmury",
+      "area": "Powiśle",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "niebo-warsaw",
+      "name": "Niebo",
+      "area": "Śródmieście",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "hydrozagadka",
+      "name": "Hydrozagadka",
+      "area": "Praga",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "voodoo-club-warsaw",
+      "name": "VooDoo Club",
+      "area": "Żoliborz",
+      "capacity": 350,
+      "scenes": {
+        "metal": 0.6,
+        "rock": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "studio-lutoslawskiego",
+      "name": "Witold Lutosławski Concert Studio",
+      "area": "Mokotów",
+      "capacity": 400,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "hybrydy",
+      "name": "Hybrydy",
+      "area": "Śródmieście",
+      "capacity": 700,
+      "scenes": {
+        "rock": 0.3,
+        "metal": 0.3,
+        "indie": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "palladium-warsaw",
+      "name": "Palladium",
+      "area": "Śródmieście",
+      "capacity": 1000,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "filharmonia-narodowa",
+      "name": "Filharmonia Narodowa",
+      "area": "Śródmieście",
+      "capacity": 1000,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "stodola",
+      "name": "Stodoła",
+      "area": "Ochota",
+      "capacity": 1800,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "progresja",
+      "name": "Progresja",
+      "area": "Wola",
+      "capacity": 2000,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "torwar",
+      "name": "COS Torwar",
+      "area": "Śródmieście",
+      "capacity": 4800,
+      "scenes": {
+        "rock": 0.3,
+        "pop": 0.3,
+        "metal": 0.2,
+        "indie": 0.2
+      }
+    }
+  ]
+}

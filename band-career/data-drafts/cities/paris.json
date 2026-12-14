@@ -1,0 +1,330 @@
+{
+  "format": 1,
+  "id": "paris",
+  "name": "Paris",
+  "country": "FR",
+  "region": "Western Europe",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 33000,
+    "rock": 44000,
+    "pop": 82000,
+    "punk": 12000,
+    "metal": 19000,
+    "folk": 7000,
+    "prog": 6500
+  },
+  "venues": [
+    {
+      "id": "le-pop-in",
+      "name": "Le Pop In",
+      "area": "Oberkampf",
+      "capacity": 100,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.5
+      }
+    },
+    {
+      "id": "le-klub",
+      "name": "Le Klub",
+      "area": "Châtelet",
+      "capacity": 150,
+      "scenes": {
+        "metal": 0.7,
+        "punk": 0.2,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "sunset-sunside",
+      "name": "Sunset-Sunside",
+      "area": "Châtelet",
+      "capacity": 150,
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "mecanique-ondulatoire",
+      "name": "La Mécanique Ondulatoire",
+      "area": "Bastille",
+      "capacity": 150,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "linternational",
+      "name": "L'International",
+      "area": "Oberkampf",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "la-boule-noire",
+      "name": "La Boule Noire",
+      "area": "Pigalle",
+      "capacity": 200,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "supersonic",
+      "name": "Supersonic",
+      "area": "Bastille",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "les-trois-baudets",
+      "name": "Les Trois Baudets",
+      "area": "Pigalle",
+      "capacity": 250,
+      "scenes": {
+        "folk": 0.5,
+        "pop": 0.4,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "studio-de-lermitage",
+      "name": "Studio de l'Ermitage",
+      "area": "Ménilmontant",
+      "capacity": 250,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "backstage-by-the-mill",
+      "name": "Backstage by the Mill",
+      "area": "Pigalle",
+      "capacity": 300,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "point-ephemere",
+      "name": "Point Éphémère",
+      "area": "Canal Saint-Martin",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "petit-bain",
+      "name": "Petit Bain",
+      "area": "Bercy",
+      "capacity": 450,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "new-morning",
+      "name": "New Morning",
+      "area": "Château d'Eau",
+      "capacity": 500,
+      "scenes": {
+        "prog": 0.6,
+        "pop": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "la-maroquinerie",
+      "name": "La Maroquinerie",
+      "area": "Ménilmontant",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "cafe-de-la-danse",
+      "name": "Café de la Danse",
+      "area": "Bastille",
+      "capacity": 500,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "glazart",
+      "name": "Glazart",
+      "area": "Porte de la Villette",
+      "capacity": 600,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "le-trabendo",
+      "name": "Le Trabendo",
+      "area": "La Villette",
+      "capacity": 700,
+      "scenes": {
+        "indie": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "machine-du-moulin-rouge",
+      "name": "La Machine du Moulin Rouge",
+      "area": "Pigalle",
+      "capacity": 1000,
+      "scenes": {
+        "pop": 0.4,
+        "metal": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "le-trianon",
+      "name": "Le Trianon",
+      "area": "Pigalle",
+      "capacity": 1100,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "cabaret-sauvage",
+      "name": "Cabaret Sauvage",
+      "area": "La Villette",
+      "capacity": 1200,
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "la-cigale",
+      "name": "La Cigale",
+      "area": "Pigalle",
+      "capacity": 1400,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "elysee-montmartre",
+      "name": "Élysée Montmartre",
+      "area": "Pigalle",
+      "capacity": 1400,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "bataclan",
+      "name": "Le Bataclan",
+      "area": "Oberkampf",
+      "capacity": 1500,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "casino-de-paris",
+      "name": "Casino de Paris",
+      "area": "Trinité",
+      "capacity": 1500,
+      "scenes": {
+        "pop": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "salle-pleyel",
+      "name": "Salle Pleyel",
+      "area": "Ternes",
+      "capacity": 1900,
+      "scenes": {
+        "prog": 0.5,
+        "pop": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "olympia-paris",
+      "name": "L'Olympia",
+      "area": "Opéra",
+      "capacity": 2000,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "le-grand-rex",
+      "name": "Le Grand Rex",
+      "area": "Bonne-Nouvelle",
+      "capacity": 2700,
+      "scenes": {
+        "pop": 0.35,
+        "indie": 0.25,
+        "prog": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "dome-de-paris",
+      "name": "Dôme de Paris",
+      "area": "Porte de Versailles",
+      "capacity": 4600,
+      "scenes": {
+        "rock": 0.3,
+        "metal": 0.3,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    }
+  ]
+}

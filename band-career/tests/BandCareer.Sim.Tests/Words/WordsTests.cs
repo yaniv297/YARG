@@ -388,26 +388,385 @@ namespace BandCareer.Sim.Tests
             foreach (var f in typeof(WordsTuning).GetFields())
                 Assert.That(f.GetValue(live), Is.EqualTo(f.GetValue(code)), f.Name);
         }
-            [Test]
-        public void TemplatesAvoidBannedPhrases()
+        // ---- templates: style and placeholders ----
+
+        /// <summary>Every public string[] / string[][] field of every *WordTemplates class, by "Class.Field".</summary>
+        private static Dictionary<string, List<string>> AllTemplates()
         {
-            // Yaniv: no AI-sounding language. Never "landed"/"land" or "the room" (or "room" for a crowd).
-            var banned = new[] { "landed", " land", "room", "moment", "electric", "vibe", "testament", "palpable", "unforgettable", "\u2014" };
-            var all = new System.Collections.Generic.List<string>();
-            foreach (var t in new[] { typeof(WordTemplates), typeof(SongWordTemplates), typeof(ReleaseWordTemplates), typeof(LiveReleaseWordTemplates) })
+            var types = typeof(Words).Assembly.GetTypes().Where(t => t.Name.EndsWith("WordTemplates", StringComparison.Ordinal)).ToList();
+            Assert.That(types.Select(t => t.Name), Is.SupersetOf(new[] { "WordTemplates", "SongWordTemplates", "ReleaseWordTemplates", "LiveReleaseWordTemplates" }));
+            var all = new Dictionary<string, List<string>>();
+            foreach (var t in types)
+            foreach (var f in t.GetFields())
             {
-                foreach (var f in t.GetFields())
-                {
-                    var v = f.GetValue(null);
-                    if (v is string[] a) all.AddRange(a);
-                    if (v is string[][] aa) foreach (var x in aa) all.AddRange(x);
-                }
+                var lines = new List<string>();
+                var v = f.GetValue(null);
+                if (v is string[] a) lines.AddRange(a);
+                else if (v is string[][] aa) foreach (var x in aa) lines.AddRange(x);
+                else continue;
+                all[t.Name + "." + f.Name] = lines;
             }
 
-            Assert.That(all, Is.Not.Empty);
+            return all;
+        }
+
+        [Test]
+        public void TemplatesAvoidBannedPhrases()
+        {
+            // Yaniv: no AI-sounding language. Never "landed"/"land" or "the room" (or "room" for a crowd), no em dashes.
+            var banned = new[] { "landed", " land", "room", "moment", "electric", "vibe", "testament", "palpable", "unforgettable", "\u2014", "\u2013" };
+            var all = AllTemplates().Values.SelectMany(x => x).ToList();
+            Assert.That(all.Count, Is.GreaterThan(500));
             foreach (var line in all)
+            {
                 foreach (var b in banned)
                     Assert.That(line.ToLowerInvariant(), Does.Not.Contain(b), "banned phrase '" + b + "' in: " + line);
+                Assert.That(line, Does.Not.Match(@"\d"), "numbers only come in through placeholders: " + line);
+            }
+        }
+
+        [Test]
+        public void EveryPlaceholderIsOneItsCallerFills()
+        {
+            // What each caller (Words, ReleaseWords, LiveReleaseWords) fills, per list. A new list must be added here.
+            string[] none = { }, venue = { "venue" }, venueN = { "venue", "n" }, venueDate = { "venue", "date" }, song = { "song" };
+            string[] money = { "fee", "costs", "net" }, rel = { "song", "scene", "n" };
+            var fills = new Dictionary<string, string[]>
+            {
+                ["WordTemplates.Headline"] = venue, ["WordTemplates.HeadlineCutShort"] = venue, ["WordTemplates.HeadlineNothing"] = venue,
+                ["WordTemplates.Night"] = venue, ["WordTemplates.Full"] = venueN, ["WordTemplates.SoldOut"] = venueN,
+                ["WordTemplates.SoldOutNoQueue"] = venue, ["WordTemplates.MoneyProfit"] = money, ["WordTemplates.MoneyLoss"] = money,
+                ["WordTemplates.MoneyEven"] = money, ["WordTemplates.MoneyNoFee"] = money, ["WordTemplates.BestSong"] = new[] { "venue", "song" }, ["WordTemplates.BestSongModest"] = new[] { "venue", "song" },
+                ["WordTemplates.WorstSong"] = new[] { "venue", "song" }, ["WordTemplates.BestAndWorstSame"] = song,
+                ["WordTemplates.NewFaces"] = venue, ["WordTemplates.Spreading"] = new[] { "venue", "scene" }, ["WordTemplates.Promoted"] = venue,
+                ["WordTemplates.BadGig"] = venue, ["WordTemplates.Drifted"] = venue, ["WordTemplates.CutShort"] = venue,
+                ["WordTemplates.NothingPlayed"] = venue,
+                ["WordTemplates.CtxFirstGigEver"] = venue, ["WordTemplates.CtxFirstTimeHere"] = venue, ["WordTemplates.CtxSecondTimeHere"] = venue,
+                ["WordTemplates.CtxBackAgain"] = venue, ["WordTemplates.CtxRegular"] = venue, ["WordTemplates.CtxLongGapGood"] = venue,
+                ["WordTemplates.CtxLongGapBad"] = venue, ["WordTemplates.CtxBiggestCrowd"] = venue, ["WordTemplates.CtxNearlySoldOut"] = venue,
+                ["WordTemplates.CtxOwnFans"] = venue, ["WordTemplates.CtxStrangers"] = venue, ["WordTemplates.CtxFriends"] = venue,
+                ["WordTemplates.CtxSceneWarming"] = new[] { "venue", "scene" },
+                ["WordTemplates.SongCrowd"] = none, ["WordTemplates.SongSkipped"] = none, ["WordTemplates.SongNotReached"] = none,
+                ["WordTemplates.FirstSellOutTitle"] = none, ["WordTemplates.FirstSellOutBody"] = venueN,
+                ["WordTemplates.BookedTitle"] = venue, ["WordTemplates.BookedBody"] = venueDate, ["WordTemplates.RefusedTitle"] = venue,
+                ["WordTemplates.RefusedDateUnavailable"] = venueDate, ["WordTemplates.RefusedNotEnoughDraw"] = venueDate,
+                ["WordTemplates.RefusedCancelledOnUs"] = venueDate, ["WordTemplates.RefusedBadLastShow"] = venueDate,
+                ["WordTemplates.RefusedBadReputation"] = venueDate, ["WordTemplates.RefusedNone"] = venueDate,
+                ["WordTemplates.RepDamagedTitle"] = none, ["WordTemplates.RepDamagedBody"] = none,
+                ["WordTemplates.CancelTitle"] = venue, ["WordTemplates.CancelEarly"] = new[] { "venue", "date", "cost" },
+                ["WordTemplates.CancelLate"] = new[] { "venue", "date", "cost" },
+
+                ["SongWordTemplates.NotYetPerformed"] = none, ["SongWordTemplates.TooEarly"] = none, ["SongWordTemplates.Favourite"] = none,
+                ["SongWordTemplates.MostRecognizable"] = none, ["SongWordTemplates.UnknownOutside"] = none, ["SongWordTemplates.Beyond"] = none,
+                ["SongWordTemplates.FrequentRare"] = none, ["SongWordTemplates.Crossover"] = none, ["SongWordTemplates.Neutral"] = none,
+
+                ["ReleaseWordTemplates.ReleasedTitle"] = rel, ["ReleaseWordTemplates.ReleasedBody"] = rel,
+                ["ReleaseWordTemplates.SparkSource"] = none, ["ReleaseWordTemplates.SparkTitle"] = rel,
+                ["ReleaseWordTemplates.SparkBody"] = new[] { "song", "scene", "n", "source" },
+                ["ReleaseWordTemplates.RadioAddedTitle"] = rel, ["ReleaseWordTemplates.RadioAddedBody"] = rel,
+                ["ReleaseWordTemplates.RadioAddedUnpitchedBody"] = rel,
+                ["ReleaseWordTemplates.RadioDroppedTitle"] = new[] { "song", "scene", "n", "weeks" },
+                ["ReleaseWordTemplates.RadioDroppedBody"] = new[] { "song", "scene", "n", "weeks" },
+
+                ["LiveReleaseWordTemplates.SungBackTitle"] = none, ["LiveReleaseWordTemplates.SungBackBody"] = new[] { "song", "venue" },
+                ["LiveReleaseWordTemplates.SungBackLine"] = song, ["LiveReleaseWordTemplates.FirstPlayCaughtOnLine"] = song,
+            };
+
+            foreach (var kv in AllTemplates())
+            {
+                Assert.That(fills.ContainsKey(kv.Key), Is.True, kv.Key + " has no entry: say which placeholders its caller fills");
+                foreach (var line in kv.Value)
+                {
+                    foreach (Match m in Regex.Matches(line, @"\{([^}]*)\}"))
+                        Assert.That(fills[kv.Key], Does.Contain(m.Groups[1].Value), kv.Key + ": {" + m.Groups[1].Value + "} is never filled in: " + line);
+                    Assert.That(line.Count(c => c == '{'), Is.EqualTo(line.Count(c => c == '}')), "unbalanced braces: " + line);
+                }
+            }
+        }
+
+        [Test]
+        public void KeyLinesCarryTheirFacts()
+        {
+            void Every(IEnumerable<string> lines, string must, string what)
+            {
+                foreach (var l in lines) Assert.That(l, Does.Contain(must), what + ": " + l);
+            }
+
+            Every(WordTemplates.SoldOut, "{n}", "says how many were turned away");
+            foreach (var l in WordTemplates.SoldOut)
+                Assert.That(Regex.IsMatch(l, "sold out|full|turned away", RegexOptions.IgnoreCase), Is.True, "says it sold out: " + l);
+            Every(WordTemplates.Full.SelectMany(x => x), "{n}", "says how many came");
+            Every(WordTemplates.MoneyProfit, "{net}", "says the profit");
+            Every(WordTemplates.MoneyLoss, "{net}", "says the loss");
+            Every(WordTemplates.MoneyNoFee, "{costs}", "says the costs");
+            Every(WordTemplates.BestSong.Concat(WordTemplates.BestSongModest), "{song}", "names the song");
+            Every(WordTemplates.WorstSong, "{song}", "names the song");
+            Every(WordTemplates.Headline.SelectMany(x => x).Concat(WordTemplates.HeadlineCutShort).Concat(WordTemplates.HeadlineNothing), "{venue}", "names the venue");
+            Every(WordTemplates.FirstSellOutBody, "{venue}", "names the venue");
+            Every(WordTemplates.FirstSellOutBody, "{n}", "says how many were turned away");
+            Every(WordTemplates.BookedBody, "{venue}", "names the venue");
+            Every(WordTemplates.Spreading, "{scene}", "names the scene");
+            Every(WordTemplates.CtxSceneWarming, "{scene}", "names the scene");
+            Every(ReleaseWordTemplates.ReleasedBody.SelectMany(x => x), "{n} listens", "says the listens");
+            Every(ReleaseWordTemplates.SparkBody, "{source}", "names who picked it up");
+            Every(LiveReleaseWordTemplates.SungBackLine.Concat(LiveReleaseWordTemplates.FirstPlayCaughtOnLine), "{song}", "names the song");
+        }
+
+        [Test]
+        public void ListsReadOftenHaveRealVariety()
+        {
+            foreach (var pool in WordTemplates.Headline) Assert.That(pool.Length, Is.GreaterThanOrEqualTo(10));
+            foreach (var pool in WordTemplates.Night) Assert.That(pool.Length, Is.GreaterThanOrEqualTo(12));
+            foreach (var pool in WordTemplates.Full) Assert.That(pool.Length, Is.GreaterThanOrEqualTo(10));
+            foreach (var pool in WordTemplates.SongCrowd) Assert.That(pool.Length, Is.GreaterThanOrEqualTo(10));
+            foreach (var pool in ReleaseWordTemplates.ReleasedBody) Assert.That(pool.Length, Is.GreaterThanOrEqualTo(10));
+            Assert.That(WordTemplates.BestSong.Length, Is.GreaterThanOrEqualTo(10));
+            Assert.That(WordTemplates.WorstSong.Length, Is.GreaterThanOrEqualTo(10));
+            Assert.That(WordTemplates.MoneyProfit.Length, Is.GreaterThanOrEqualTo(10));
+            Assert.That(ReleaseWordTemplates.SparkBody.Length, Is.GreaterThanOrEqualTo(10));
+            Assert.That(ReleaseWordTemplates.RadioAddedBody.Length, Is.GreaterThanOrEqualTo(10));
+            foreach (var kv in AllTemplates())
+                Assert.That(kv.Value.Distinct().Count(), Is.EqualTo(kv.Value.Count), kv.Key + " has a duplicate line");
+        }
+
+        // ---- repetition across reports ----
+
+        private static Message Posted(int gigId, GigReportText t) => new Message { Kind = "gig", GigId = gigId, Title = t.Headline, Body = t.Body };
+
+        private static string Used(string[] pool, string text) => pool.FirstOrDefault(p => WordVariety.UsedIn(p, text));
+
+        [Test]
+        public void ConsecutiveReportsDontRepeatTheirWording()
+        {
+            var s = Band();
+            var night = WordTemplates.Night[(int) ReactionBand.Storm];
+            var best = WordTemplates.BestSong;
+            var history = new List<(string headline, string night, string best)>();
+            for (int id = 1; id <= 40; id++)
+            {
+                var report = Words.GigReport(World, s, Great(id));
+                Assert.That(Words.GigReport(World, s, Great(id)).Body, Is.EqualTo(report.Body), "still deterministic");
+                var entry = (report.Headline, Used(night, report.Body), Used(best, report.Body));
+                Assert.That(entry.Item2, Is.Not.Null);
+                Assert.That(entry.Item3, Is.Not.Null);
+                foreach (var prev in history.Skip(Math.Max(0, history.Count - WordVariety.GigMemory)))
+                {
+                    Assert.That(entry.Headline, Is.Not.EqualTo(prev.headline), "headline repeated within " + WordVariety.GigMemory + " gigs");
+                    Assert.That(entry.Item2, Is.Not.EqualTo(prev.night), "night line repeated");
+                    Assert.That(entry.Item3, Is.Not.EqualTo(prev.best), "best-song line repeated");
+                }
+
+                history.Add(entry);
+                s.Inbox.Add(Posted(id, report));
+                s.Inbox.Add(new Message { Kind = "booking", Title = "noise", Body = "not a gig report" });
+            }
+
+            // over 40 gigs most of each pool gets used
+            Assert.That(history.Select(h => h.headline).Distinct().Count(), Is.GreaterThanOrEqualTo(10));
+            Assert.That(history.Select(h => h.night).Distinct().Count(), Is.GreaterThanOrEqualTo(12));
+        }
+
+        [Test]
+        public void AReportReadsTheSameLaterOn()
+        {
+            // re-reading an old gig with a later state (more gigs and messages) gives the same words
+            var s = Band();
+            GigReportText third = null;
+            for (int id = 1; id <= 8; id++)
+            {
+                var r = Great(id);
+                var report = Words.GigReport(World, s, r);
+                if (id == 3) third = report;
+                s.Gigs.Add(r.Record);
+                s.Inbox.Add(Posted(id, report));
+            }
+
+            var again = Words.GigReport(World, s, Great(3));
+            Assert.That(again.Headline, Is.EqualTo(third.Headline));
+            Assert.That(again.Body, Is.EqualTo(third.Body));
+        }
+
+        [Test]
+        public void VarietyPrefersUnusedThenOldest()
+        {
+            string[] pool = { "{song} went off.", "{song} fell flat.", "{song} was fine." };
+            Assert.That(WordVariety.UsedIn("{song} went off.", "Loud went off. Then home."), Is.True);
+            Assert.That(WordVariety.UsedIn("{n} people packed into {venue}.", "120 people packed into The Windmill."), Is.True);
+            Assert.That(WordVariety.UsedIn("{n} people packed into {venue}.", "people came"), Is.False);
+            Assert.That(WordVariety.UsedIn("{song}.", "anything."), Is.False, "too short to tell");
+
+            for (ulong seed = 1; seed <= 30; seed++)
+            {
+                var rng = Rng.For(seed, "t");
+                Assert.That(WordVariety.Pick(pool, ref rng, new[] { "A went off.", "B fell flat." }), Is.EqualTo("{song} was fine."));
+                rng = Rng.For(seed, "t");
+                Assert.That(WordVariety.Pick(pool, ref rng, new[] { "C was fine.", "A went off.", "B fell flat." }), Is.EqualTo("{song} fell flat."), "all used: the oldest");
+            }
+
+            var a = Rng.For(5, "x");
+            var b = Rng.For(5, "x");
+            WordVariety.Pick(pool, ref a, new[] { "A went off." });
+            WordVariety.Pick(pool, ref b, null);
+            Assert.That(a.NextULong(), Is.EqualTo(b.NextULong()), "one draw per pick, history or not");
+        }
+
+        [Test]
+        public void SongsInOneSetDontShareWords()
+        {
+            var r = Gig(7, 0.62, 100, 130, 60, 40, Slot(1, "loud", 0.8), Slot(2, "quiet", 0.8), Slot(3, "hook", 0.8));
+            for (ulong seed = 1; seed <= 20; seed++)
+            {
+                var words = Words.GigReport(World, Band(seed), r).Songs.Select(x => x.Words).ToList();
+                Assert.That(words.Distinct().Count(), Is.EqualTo(3), string.Join(" / ", words));
+            }
+        }
+
+        [Test]
+        public void ReleaseMessagesAvoidRecentWording()
+        {
+            var bodies = new List<string>();
+            var s = Band();
+            foreach (var pool in new[] { ReleaseWordTemplates.RadioAddedBody })
+            {
+                for (int i = 0; i < 6; i++)
+                {
+                    var rng = Rng.For(s.Seed, "release-words", i);
+                    var recent = WordVariety.Recent(s, m => m.Kind == "release", WordVariety.OtherMemory);
+                    string line = WordVariety.Pick(pool, ref rng, recent).Replace("{song}", "Loud").Replace("{scene}", "punk");
+                    Assert.That(bodies, Does.Not.Contain(line));
+                    bodies.Add(line);
+                    s.Inbox.Add(new Message { Kind = "release", Title = "t", Body = line });
+                }
+            }
+        }
+
+        // ---- context lines ----
+
+        private static bool Says(string body, string[] pool, string scene = "punk") =>
+            pool.Any(p => body.Contains(p.Replace("{venue}", "punk-pub").Replace("{scene}", scene)));
+
+        private static readonly string[][] Context =
+        {
+            WordTemplates.CtxFirstGigEver, WordTemplates.CtxFirstTimeHere, WordTemplates.CtxSecondTimeHere, WordTemplates.CtxBackAgain,
+            WordTemplates.CtxRegular, WordTemplates.CtxLongGapGood, WordTemplates.CtxLongGapBad, WordTemplates.CtxBiggestCrowd,
+            WordTemplates.CtxNearlySoldOut, WordTemplates.CtxOwnFans, WordTemplates.CtxStrangers, WordTemplates.CtxFriends,
+            WordTemplates.CtxSceneWarming,
+        };
+
+        private static GigRecord Earlier(int id, string venue, int day, int attendance = 30) =>
+            new GigRecord { Id = id, VenueId = venue, Date = new GameDate(day), Attendance = attendance, Capacity = 100 };
+
+        private static GigResult On(GigResult r, int day)
+        {
+            r.Record.Date = new GameDate(day);
+            return r;
+        }
+
+        [Test]
+        public void TheFirstGigEverSaysSo()
+        {
+            Assert.That(Says(Words.GigReport(World, Band(), Great()).Body, WordTemplates.CtxFirstGigEver), Is.True);
+        }
+
+        [Test]
+        public void AFirstVisitAndARegularHauntReadDifferently()
+        {
+            var elsewhere = Seeded(Band(), s => s.Gigs.Add(Earlier(1, "mixed-club", 10)));
+            Assert.That(Says(Words.GigReport(World, elsewhere, On(Great(9), 20)).Body, WordTemplates.CtxFirstTimeHere), Is.True);
+
+            var regular = Seeded(Band(), s =>
+            {
+                for (int i = 1; i <= 5; i++) s.Gigs.Add(Earlier(i, "punk-pub", i * 7, 100 + i));
+            });
+            int mentioned = 0;
+            for (int id = 10; id < 40; id++)
+            {
+                var body = Words.GigReport(World, regular, On(Great(id), 40)).Body;
+                Assert.That(Says(body, WordTemplates.CtxFirstTimeHere), Is.False);
+                if (Says(body, WordTemplates.CtxRegular)) mentioned++;
+            }
+
+            Assert.That(mentioned, Is.GreaterThan(5).And.LessThan(30), "a regular haunt is mentioned some of the time, not every time");
+
+            var second = Seeded(Band(), s => s.Gigs.Add(Earlier(1, "punk-pub", 10, 200)));
+            var seconds = Enumerable.Range(10, 20).Count(id => Says(Words.GigReport(World, second, On(Great(id), 20)).Body, WordTemplates.CtxSecondTimeHere));
+            Assert.That(seconds, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void TheFirstGigInAWhileSaysHowItWent()
+        {
+            var s = Seeded(Band(), x => x.Gigs.Add(Earlier(1, "punk-pub", 10)));
+            Assert.That(Says(Words.GigReport(World, s, On(Great(9), 10 + Words.LongGapDays)).Body, WordTemplates.CtxLongGapGood), Is.True);
+            Assert.That(Says(Words.GigReport(World, s, On(Bad(9), 10 + Words.LongGapDays)).Body, WordTemplates.CtxLongGapBad), Is.True);
+            Assert.That(Says(Words.GigReport(World, s, On(Great(9), 10 + Words.LongGapDays - 1)).Body,
+                WordTemplates.CtxLongGapGood.Concat(WordTemplates.CtxLongGapBad).ToArray()), Is.False);
+        }
+
+        [Test]
+        public void TheBiggestCrowdSoFarIsNoticed()
+        {
+            var s = Seeded(Band(), x => { x.Gigs.Add(Earlier(1, "mixed-club", 5, 40)); x.Gigs.Add(Earlier(2, "mixed-club", 12, 60)); });
+            Assert.That(Says(Words.GigReport(World, s, On(Great(9), 20)).Body, WordTemplates.CtxBiggestCrowd), Is.True);
+            var bigger = Seeded(s, x => x.Gigs.Add(Earlier(3, "mixed-club", 15, 250)));
+            Assert.That(Says(Words.GigReport(World, bigger, On(Great(9), 20)).Body, WordTemplates.CtxBiggestCrowd), Is.False);
+        }
+
+        [Test]
+        public void ANearSellOutIsNoticed()
+        {
+            var s = Seeded(Band(), x => { x.Gigs.Add(Earlier(1, "mixed-club", 5, 200)); x.Gigs.Add(Earlier(2, "mixed-club", 12, 200)); });
+            var near = Gig(9, 0.4, 90, 90, 60, 40, Slot(1, "loud", 0.5), Slot(2, "quiet", 0.3));
+            Assert.That(Says(Words.GigReport(World, s, On(near, 20)).Body, WordTemplates.CtxNearlySoldOut), Is.True);
+        }
+
+        [Test]
+        public void WhoCameColoursTheReport()
+        {
+            var s = Seeded(Band(), x => x.Gigs.Add(Earlier(1, "mixed-club", 5, 500)));
+            var mates = Gig(9, 0.4, 40, 40, 60, 40, Slot(1, "loud", 0.5), Slot(2, "quiet", 0.3));
+            mates.Crowd.Segments.Clear();
+            mates.Crowd.Segments.Add(new CrowdSegment { Group = CrowdGroup.Friends, Count = 30 });
+            mates.Crowd.Segments.Add(new CrowdSegment { SceneId = "punk", Group = CrowdGroup.Local, Count = 10 });
+            Assert.That(Says(Words.GigReport(World, s, On(mates, 10)).Body, WordTemplates.CtxFriends), Is.True);
+
+            var warming = Add(Gig(9, 0.4, 40, 40, 60, 40, Slot(1, "loud", 0.5), Slot(2, "quiet", 0.3)),
+                new SceneFanChange { SceneId = "punk", DevotedBefore = 4, CasualBefore = 8, CasualAfter = 14, DevotedAfter = 4, NewCasual = 2 });
+            Assert.That(Says(Words.GigReport(World, s, On(warming, 10)).Body, WordTemplates.CtxSceneWarming), Is.True);
+
+            int fans = 0, strangers = 0;
+            for (int id = 10; id < 40; id++)
+            {
+                var own = Gig(id, 0.4, 40, 40, 60, 40, Slot(1, "loud", 0.5), Slot(2, "quiet", 0.3));
+                own.Crowd.Segments.Clear();
+                own.Crowd.Segments.Add(new CrowdSegment { SceneId = "punk", Group = CrowdGroup.Devoted, Count = 35 });
+                own.Crowd.Segments.Add(new CrowdSegment { SceneId = "punk", Group = CrowdGroup.Local, Count = 5 });
+                var body = Words.GigReport(World, s, On(own, 10)).Body;
+                if (Says(body, WordTemplates.CtxOwnFans)) fans++;
+                Assert.That(Says(body, WordTemplates.CtxStrangers), Is.False);
+                if (Says(Words.GigReport(World, s, On(Gig(id, 0.4, 40, 40, 60, 40, Slot(1, "loud", 0.5)), 10)).Body, WordTemplates.CtxStrangers)) strangers++;
+            }
+
+            Assert.That(fans, Is.GreaterThan(0));
+            Assert.That(strangers, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void NoMoreThanTwoContextLines()
+        {
+            var s = Seeded(Band(), x =>
+            {
+                for (int i = 1; i <= 6; i++) x.Gigs.Add(Earlier(i, "punk-pub", i * 2, 10));
+            });
+            for (int id = 10; id < 40; id++)
+            {
+                var r = On(Great(id), 100);
+                var body = Words.GigReport(World, s, r).Body;
+                int lines = Context.Count(pool => Says(body, pool));
+                Assert.That(lines, Is.LessThanOrEqualTo(2), body);
+                Assert.That(Says(body, WordTemplates.CtxLongGapGood), Is.True, "the long gap wins the where-and-when slot");
+                Assert.That(Says(body, WordTemplates.CtxBiggestCrowd), Is.True, "the record crowd wins the who-came slot");
+            }
         }
     }
 }

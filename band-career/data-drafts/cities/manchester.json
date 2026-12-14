@@ -1,0 +1,312 @@
+{
+  "format": 1,
+  "id": "manchester",
+  "name": "Manchester",
+  "country": "GB",
+  "region": "UK",
+  "lat": 53.4808,
+  "lon": -2.2426,
+  "currency": "£",
+  "currencyCode": "GBP",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 17000,
+    "rock": 19000,
+    "pop": 22000,
+    "punk": 5500,
+    "metal": 7000,
+    "folk": 4000,
+    "prog": 2000
+  },
+  "venues": [
+    {
+      "id": "castle-hotel",
+      "name": "The Castle Hotel",
+      "area": "Northern Quarter",
+      "capacity": 80,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "eagle-inn",
+      "name": "The Eagle Inn",
+      "area": "Salford",
+      "capacity": 80,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "retro-bar",
+      "name": "Retro Bar",
+      "area": "City Centre",
+      "capacity": 120,
+      "scenes": {
+        "punk": 0.35,
+        "metal": 0.3,
+        "rock": 0.2,
+        "indie": 0.15
+      }
+    },
+    {
+      "id": "matt-and-phreds",
+      "name": "Matt & Phred's",
+      "area": "Northern Quarter",
+      "capacity": 120,
+      "scenes": {
+        "prog": 0.7,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "the-peer-hat",
+      "name": "The Peer Hat",
+      "area": "Northern Quarter",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "gullivers",
+      "name": "Gullivers",
+      "area": "Northern Quarter",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "punk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "star-and-garter",
+      "name": "Star & Garter",
+      "area": "Piccadilly",
+      "capacity": 250,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "satans-hollow",
+      "name": "Satan's Hollow",
+      "area": "City Centre",
+      "capacity": 250,
+      "scenes": {
+        "metal": 0.7,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "night-and-day",
+      "name": "Night & Day Café",
+      "area": "Northern Quarter",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.6,
+        "pop": 0.2,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "yes-pink-room",
+      "name": "YES (Pink Room)",
+      "area": "City Centre",
+      "capacity": 250,
+      "scenes": {
+        "pop": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "aatma",
+      "name": "Aatma",
+      "area": "Northern Quarter",
+      "capacity": 250,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "metal": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "deaf-institute",
+      "name": "The Deaf Institute",
+      "area": "Oxford Road",
+      "capacity": 260,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "academy-3",
+      "name": "Manchester Academy 3",
+      "area": "Oxford Road",
+      "capacity": 450,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "club-academy",
+      "name": "Club Academy",
+      "area": "Oxford Road",
+      "capacity": 450,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "band-on-the-wall",
+      "name": "Band on the Wall",
+      "area": "Northern Quarter",
+      "capacity": 500,
+      "scenes": {
+        "folk": 0.4,
+        "prog": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-bread-shed",
+      "name": "The Bread Shed",
+      "area": "Oxford Road",
+      "capacity": 600,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "gorilla",
+      "name": "Gorilla",
+      "area": "Whitworth Street",
+      "capacity": 650,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "rncm-theatre",
+      "name": "RNCM Theatre",
+      "area": "Oxford Road",
+      "capacity": 700,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "academy-2",
+      "name": "Manchester Academy 2",
+      "area": "Oxford Road",
+      "capacity": 950,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "new-century-hall",
+      "name": "New Century Hall",
+      "area": "NOMA",
+      "capacity": 1000,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "o2-ritz",
+      "name": "O2 Ritz Manchester",
+      "area": "Whitworth Street",
+      "capacity": 1500,
+      "scenes": {
+        "rock": 0.3,
+        "punk": 0.25,
+        "metal": 0.25,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "albert-hall-manchester",
+      "name": "Albert Hall",
+      "area": "Peter Street",
+      "capacity": 2000,
+      "scenes": {
+        "indie": 0.35,
+        "folk": 0.25,
+        "prog": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "bridgewater-hall",
+      "name": "The Bridgewater Hall",
+      "area": "Lower Mosley Street",
+      "capacity": 2300,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "manchester-academy",
+      "name": "Manchester Academy",
+      "area": "Oxford Road",
+      "capacity": 2600,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.25,
+        "metal": 0.25,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "o2-apollo-manchester",
+      "name": "O2 Apollo Manchester",
+      "area": "Ardwick",
+      "capacity": 3500,
+      "scenes": {
+        "rock": 0.35,
+        "metal": 0.25,
+        "pop": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "victoria-warehouse",
+      "name": "O2 Victoria Warehouse",
+      "area": "Trafford",
+      "capacity": 3500,
+      "scenes": {
+        "pop": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    }
+  ]
+}

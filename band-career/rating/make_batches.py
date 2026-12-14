@@ -10,11 +10,16 @@ Writes RATING_GUIDE.md (the instructions, for reading) and batches/batch-NN.md
         importer merges them into songs already rated.
     python3 band-career/rating/make_batches.py --songs-from-import
         batches/fill-NN.md for songs song_attributes.json still lacks entirely.
+    python3 band-career/rating/make_batches.py --new-only
+        batches for songs added to the list since the last round: skips songs already in
+        song_attributes.json or in any existing batch/fill file, keeps every existing file,
+        and numbers on from the highest batch-NN (batch-08, batch-09, ...).
 """
 import argparse
 import csv
 import json
 import random
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -96,8 +101,12 @@ def main():
     ap.add_argument("--only", help="comma-separated attribute ids: write fill batches for just these")
     ap.add_argument("--songs-from-import", action="store_true",
                     help="fill batches for songs missing from song_attributes.json")
+    ap.add_argument("--new-only", action="store_true",
+                    help="only songs not yet rated or batched; keep old files, number from the last batch + 1")
     ap.add_argument("--size", type=int, default=BATCH_SIZE)
     args = ap.parse_args()
+    if args.new_only and (args.only or args.songs_from_import):
+        raise SystemExit("--new-only can't be combined with --only or --songs-from-import")
     attrs = load_attributes()
     rows = [r for r in csv.DictReader(SONGS.open()) if r["keep"].strip().lower() in ("yes", "y", "1")]
     fill = bool(args.only or args.songs_from_import)
@@ -110,6 +119,15 @@ def main():
     if args.songs_from_import:
         done = {s["key"] for s in json.loads(IMPORTED.read_text())["songs"]}
         rows = [r for r in rows if r["song_key"] not in done or r["song_key"] in CALIBRATION]
+    out = HERE / "batches"
+    first = 1
+    if args.new_only:
+        done = {s["key"] for s in json.loads(IMPORTED.read_text())["songs"]} if IMPORTED.exists() else set()
+        for f in out.glob("*.md"):
+            done |= set(re.findall(r"^- `([^`]+)`", f.read_text(), re.M))
+        rows = [r for r in rows if r["song_key"] not in done or r["song_key"] in CALIBRATION]
+        numbers = [int(m.group(1)) for f in out.glob("batch-*.md") if (m := re.fullmatch(r"batch-(\d+)\.md", f.name))]
+        first = max(numbers, default=0) + 1
     by_key = {r["song_key"]: r for r in rows}
     missing = [k for k in CALIBRATION if k not in by_key]
     if missing:
@@ -120,21 +138,26 @@ def main():
 
     text = guide(attrs)
     prefix = "fill" if fill else "batch"
-    if not fill:
+    if not fill and not args.new_only:
         (HERE / "RATING_GUIDE.md").write_text(text + "\n")
-    out = HERE / "batches"
     out.mkdir(exist_ok=True)
-    for old in out.glob(f"{prefix}-*.md"):
-        old.unlink()
+    if args.new_only:
+        if not rest:
+            raise SystemExit("no new songs to batch")
+    else:
+        for old in out.glob(f"{prefix}-*.md"):
+            old.unlink()
     size = args.size
     chunks = [rest[i:i + size] for i in range(0, len(rest), size)] or [[]]
-    for n, chunk in enumerate(chunks, 1):
+    last = first + len(chunks) - 1
+    for n, chunk in enumerate(chunks, first):
         songs = cal + chunk
-        body = [text, "", f"## Songs to rate (batch {n} of {len(chunks)}, {len(songs)} songs)", ""]
+        body = [text, "", f"## Songs to rate (batch {n} of {last}, {len(songs)} songs)", ""]
         body += [song_line(r) for r in songs]
         (out / f"{prefix}-{n:02d}.md").write_text("\n".join(body) + "\n")
-    print(f"{len(rows)} songs, {len(attrs)} attributes -> {len(chunks)} {prefix} batches of up to {size}"
-          f" (+{len(cal)} calibration each) in {out}")
+    print(f"{len(rest) + len(cal)} songs, {len(attrs)} attributes -> {len(chunks)} {prefix} batches of up to {size}"
+          f" (+{len(cal)} calibration each) in {out}"
+          + (f": {prefix}-{first:02d} .. {prefix}-{last:02d}" if args.new_only else ""))
 
 
 if __name__ == "__main__":

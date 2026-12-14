@@ -1,0 +1,336 @@
+{
+  "format": 1,
+  "id": "los-angeles",
+  "name": "Los Angeles",
+  "country": "US",
+  "region": "North America",
+  "lat": 34.0522,
+  "lon": -118.2437,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 45000,
+    "rock": 67000,
+    "pop": 120000,
+    "punk": 23000,
+    "metal": 32000,
+    "folk": 11500,
+    "prog": 6000
+  },
+  "venues": [
+    {
+      "id": "hotel-cafe-second-stage",
+      "name": "The Hotel Cafe (Second Stage)",
+      "area": "Hollywood",
+      "capacity": 80,
+      "scenes": {
+        "folk": 0.6,
+        "pop": 0.4
+      }
+    },
+    {
+      "id": "baked-potato",
+      "name": "The Baked Potato",
+      "area": "Studio City",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.9,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "cafe-nela",
+      "name": "Cafe NELA",
+      "area": "Cypress Park",
+      "capacity": 100,
+      "scenes": {
+        "punk": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-smell",
+      "name": "The Smell",
+      "area": "Downtown",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.7,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "five-star-bar",
+      "name": "Five Star Bar",
+      "area": "Downtown",
+      "capacity": 150,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "hotel-cafe",
+      "name": "The Hotel Cafe",
+      "area": "Hollywood",
+      "capacity": 200,
+      "scenes": {
+        "folk": 0.6,
+        "pop": 0.4
+      }
+    },
+    {
+      "id": "masonic-lodge-hf",
+      "name": "The Masonic Lodge at Hollywood Forever",
+      "area": "Hollywood",
+      "capacity": 200,
+      "scenes": {
+        "folk": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "the-mint-la",
+      "name": "The Mint",
+      "area": "Mid-City",
+      "capacity": 200,
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "alexs-bar",
+      "name": "Alex's Bar",
+      "area": "Long Beach",
+      "capacity": 200,
+      "scenes": {
+        "punk": 0.7,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "viper-room",
+      "name": "The Viper Room",
+      "area": "West Hollywood",
+      "capacity": 250,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "zebulon",
+      "name": "Zebulon",
+      "area": "Frogtown",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.4,
+        "prog": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "moroccan-lounge",
+      "name": "The Moroccan Lounge",
+      "area": "Arts District",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.5
+      }
+    },
+    {
+      "id": "resident-dtla",
+      "name": "Resident",
+      "area": "Arts District",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "the-echo",
+      "name": "The Echo",
+      "area": "Echo Park",
+      "capacity": 350,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "troubadour",
+      "name": "The Troubadour",
+      "area": "West Hollywood",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "the-roxy-la",
+      "name": "The Roxy Theatre",
+      "area": "West Hollywood",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "whisky-a-go-go",
+      "name": "Whisky a Go Go",
+      "area": "West Hollywood",
+      "capacity": 500,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "lodge-room",
+      "name": "Lodge Room",
+      "area": "Highland Park",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "teragram-ballroom",
+      "name": "Teragram Ballroom",
+      "area": "Westlake",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "echoplex",
+      "name": "Echoplex",
+      "area": "Echo Park",
+      "capacity": 700,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "el-rey",
+      "name": "El Rey Theatre",
+      "area": "Mid-Wilshire",
+      "capacity": 800,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "the-regent",
+      "name": "The Regent Theater",
+      "area": "Downtown",
+      "capacity": 1100,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "the-fonda",
+      "name": "The Fonda Theatre",
+      "area": "Hollywood",
+      "capacity": 1200,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "the-belasco",
+      "name": "The Belasco",
+      "area": "Downtown",
+      "capacity": 1500,
+      "scenes": {
+        "pop": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "the-wiltern",
+      "name": "The Wiltern",
+      "area": "Koreatown",
+      "capacity": 1850,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "orpheum-la",
+      "name": "Orpheum Theatre",
+      "area": "Downtown",
+      "capacity": 2000,
+      "scenes": {
+        "prog": 0.4,
+        "folk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "the-novo",
+      "name": "The Novo",
+      "area": "Downtown",
+      "capacity": 2300,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "hollywood-palladium",
+      "name": "Hollywood Palladium",
+      "area": "Hollywood",
+      "capacity": 4000,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "shrine-expo-hall",
+      "name": "Shrine Expo Hall",
+      "area": "University Park",
+      "capacity": 5000,
+      "scenes": {
+        "punk": 0.3,
+        "rock": 0.3,
+        "metal": 0.2,
+        "indie": 0.2
+      }
+    }
+  ]
+}

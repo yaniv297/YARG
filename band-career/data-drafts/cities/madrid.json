@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "madrid",
+  "name": "Madrid",
+  "country": "ES",
+  "region": "Southern Europe",
+  "lat": 40.4168,
+  "lon": -3.7038,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 18500,
+    "rock": 28000,
+    "pop": 51000,
+    "punk": 7000,
+    "metal": 12000,
+    "folk": 4000,
+    "prog": 2500
+  },
+  "venues": [
+    {
+      "id": "libertad-8",
+      "name": "Libertad 8",
+      "area": "Chueca",
+      "capacity": 80,
+      "scenes": {
+        "folk": 0.7,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "cafe-central-madrid",
+      "name": "Café Central",
+      "area": "Huertas",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.8,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "wurlitzer-ballroom",
+      "name": "Wurlitzer Ballroom",
+      "area": "Gran Vía",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.2,
+        "metal": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "costello-club",
+      "name": "Costello Club",
+      "area": "Gran Vía",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "siroco",
+      "name": "Siroco",
+      "area": "Malasaña",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "gruta-77",
+      "name": "Gruta 77",
+      "area": "Carabanchel",
+      "capacity": 250,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "sala-clamores",
+      "name": "Sala Clamores",
+      "area": "Chamberí",
+      "capacity": 300,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "moby-dick-club",
+      "name": "Moby Dick Club",
+      "area": "Cuzco",
+      "capacity": 350,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "sala-el-sol",
+      "name": "Sala El Sol",
+      "area": "Gran Vía",
+      "capacity": 450,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "sala-caracol",
+      "name": "Sala Caracol",
+      "area": "Embajadores",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "sala-copernico",
+      "name": "Sala Copérnico",
+      "area": "Chamartín",
+      "capacity": 600,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.4,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "galileo-galilei",
+      "name": "Galileo Galilei",
+      "area": "Chamberí",
+      "capacity": 600,
+      "scenes": {
+        "folk": 0.4,
+        "pop": 0.2,
+        "rock": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "teatro-barcelo",
+      "name": "Teatro Barceló",
+      "area": "Malasaña",
+      "capacity": 900,
+      "scenes": {
+        "pop": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "joy-eslava",
+      "name": "Joy Eslava",
+      "area": "Sol",
+      "capacity": 1000,
+      "scenes": {
+        "pop": 0.4,
+        "indie": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "teatro-coliseum",
+      "name": "Teatro Coliseum",
+      "area": "Gran Vía",
+      "capacity": 1300,
+      "scenes": {
+        "pop": 0.6,
+        "prog": 0.4
+      }
+    },
+    {
+      "id": "teatro-circo-price",
+      "name": "Teatro Circo Price",
+      "area": "Embajadores",
+      "capacity": 2000,
+      "scenes": {
+        "folk": 0.4,
+        "pop": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "auditorio-nacional",
+      "name": "Auditorio Nacional de Música",
+      "area": "Chamartín",
+      "capacity": 2300,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "la-riviera",
+      "name": "La Riviera",
+      "area": "Puerta del Ángel",
+      "capacity": 2500,
+      "scenes": {
+        "rock": 0.35,
+        "indie": 0.25,
+        "metal": 0.2,
+        "punk": 0.2
+      }
+    }
+  ]
+}

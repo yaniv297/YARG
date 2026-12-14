@@ -28,7 +28,7 @@ namespace BandCareer.Sim
         public Dictionary<string, int> WorldSize = new Dictionary<string, int>
         {
             ["pop"] = 1000000, ["rock"] = 600000, ["indie"] = 500000, ["folk"] = 300000,
-            ["punk"] = 200000, ["metal"] = 150000, ["prog"] = 100000,
+            ["punk"] = 200000, ["metal"] = 200000, ["prog"] = 100000,
         };
         public int DefaultWorldSize = 300000;
         /// <summary>Share of fans won by releases who live in London (they come to gigs).</summary>
@@ -61,20 +61,35 @@ namespace BandCareer.Sim
 
         // ---- Word of mouth ----
         /// <summary>Contacts next week per newly engaged listener: Wom × attachment.</summary>
-        public double Wom = 1.8;
+        public double Wom = 1.55;
         /// <summary>Share of word of mouth that reaches other scenes (spread by world size).</summary>
         public double WomSpill = 0.12;
 
         // ---- Fans ----
         /// <summary>Share of newly engaged non-fans who become casual fans: FanConv × attachment.</summary>
         public double FanConv = 0.08;
+        /// <summary>
+        /// Conversion for a listener who already heard the band's other records without becoming a fan, as a share of FanConv.
+        /// The share of a record's listeners who are new to the band is estimated from the other records' audiences in the scene.
+        /// </summary>
+        public double RepeatConversion = 0.3;
 
         // ---- Following (the band's own fans) ----
-        /// <summary>Weekly share of fans not yet reached who hear the newest release.</summary>
+        /// <summary>
+        /// Weekly share of fans not yet reached who hear a brand-new A-side. Its pull fades with age
+        /// (×e^(−weeks/AttentionWeeks), squared) and is split with other fresh releases (÷ the sum of their pulls, at least 1, ^AttentionSplit),
+        /// so singles released close together each reach fewer of the fans.
+        /// </summary>
         public double FollowNewest = 0.5;
-        /// <summary>The same for the release before it, and for older ones (the catalogue).</summary>
-        public double FollowPrevious = 0.15;
+        public double AttentionWeeks = 4;
+        /// <summary>How hard fresh releases compete: the pull is divided by (sum of fresh pulls)^AttentionSplit.</summary>
+        public double AttentionSplit = 2;
+        /// <summary>A B-side's fan rate as a share of its A-side's (most fans play the A-side).</summary>
+        public double BSideFollow = 0.4;
+        /// <summary>The weekly rate for older releases (the catalogue): new fans exploring, old ones coming back.</summary>
         public double FollowCatalogue = 0.04;
+        /// <summary>With more A-sides out than this, the catalogue rate is shared: ×CatalogueSplit/(A-sides out).</summary>
+        public double CatalogueSplit = 6;
 
         // ---- Promotion ----
         public int CampaignSmallCost = 150;
@@ -118,6 +133,8 @@ namespace BandCareer.Sim
         public double SparkBase = 0.0015;
         /// <summary>×e^((appeal-LikeMid)/SparkAppealScale).</summary>
         public double SparkAppealScale = 0.15;
+        /// <summary>The band's spark chance is shared across its catalogue: ×min(1, SparkCatalogue/recordings out).</summary>
+        public double SparkCatalogue = 8;
         /// <summary>Each earlier spark multiplies the chance by this.</summary>
         public double SparkRepeatFactor = 0.25;
         /// <summary>Contacts from a spark, as a share of the scene's world size (log-normal around this).</summary>

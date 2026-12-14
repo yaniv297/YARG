@@ -2,7 +2,10 @@ using System.Linq;
 
 namespace BandCareer.Sim
 {
-    /// <summary>Words for released songs at gigs (S2, T31). Seeded by the gig id, like the gig report.</summary>
+    /// <summary>
+    /// Words for released songs at gigs (S2, T31). Seeded by the gig id, like the gig report, and steering away from the
+    /// band's earlier gig reports (<see cref="WordVariety"/>).
+    /// </summary>
     public static class LiveReleaseWords
     {
         public static WordsMessage SungBack(CareerState state, int gigId, string songKey, string venue)
@@ -19,13 +22,13 @@ namespace BandCareer.Sim
         public static string SungBackLine(CareerState state, int gigId, string songKey)
         {
             var rng = Rng.For(state.Seed, "words", "sungback-line", gigId);
-            return Fill(Pick(LiveReleaseWordTemplates.SungBackLine, ref rng), TitleOf(state, songKey), null);
+            return Fill(WordVariety.Pick(LiveReleaseWordTemplates.SungBackLine, ref rng, WordVariety.RecentGigReports(state, gigId)), TitleOf(state, songKey), null);
         }
 
         public static string FirstPlayCaughtOnLine(CareerState state, int gigId, string songKey)
         {
             var rng = Rng.For(state.Seed, "words", "caught-on", gigId, songKey);
-            return Fill(Pick(LiveReleaseWordTemplates.FirstPlayCaughtOnLine, ref rng), TitleOf(state, songKey), null);
+            return Fill(WordVariety.Pick(LiveReleaseWordTemplates.FirstPlayCaughtOnLine, ref rng, WordVariety.RecentGigReports(state, gigId)), TitleOf(state, songKey), null);
         }
 
         public static bool SungBackDone(CareerState state) => state.FirstSungBackDone;

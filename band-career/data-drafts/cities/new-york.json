@@ -1,0 +1,327 @@
+{
+  "format": 1,
+  "id": "new-york",
+  "name": "New York",
+  "country": "US",
+  "region": "North America",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 85000,
+    "rock": 82000,
+    "pop": 154000,
+    "punk": 32000,
+    "metal": 31000,
+    "folk": 18000,
+    "prog": 11000
+  },
+  "venues": [
+    {
+      "id": "smalls-jazz-club",
+      "name": "Smalls Jazz Club",
+      "area": "Greenwich Village",
+      "capacity": 60,
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "rockwood-music-hall",
+      "name": "Rockwood Music Hall",
+      "area": "Lower East Side",
+      "capacity": 150,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "pianos-nyc",
+      "name": "Pianos",
+      "area": "Lower East Side",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "arlenes-grocery",
+      "name": "Arlene's Grocery",
+      "area": "Lower East Side",
+      "capacity": 150,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "bowery-electric",
+      "name": "The Bowery Electric",
+      "area": "East Village",
+      "capacity": 150,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "gold-sounds",
+      "name": "Gold Sounds",
+      "area": "Bushwick",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "iridium",
+      "name": "The Iridium",
+      "area": "Times Square",
+      "capacity": 180,
+      "scenes": {
+        "prog": 0.6,
+        "rock": 0.4
+      }
+    },
+    {
+      "id": "blue-note-nyc",
+      "name": "Blue Note",
+      "area": "Greenwich Village",
+      "capacity": 200,
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "the-bitter-end",
+      "name": "The Bitter End",
+      "area": "Greenwich Village",
+      "capacity": 230,
+      "scenes": {
+        "folk": 0.6,
+        "rock": 0.3,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "saint-vitus",
+      "name": "Saint Vitus Bar",
+      "area": "Greenpoint",
+      "capacity": 250,
+      "scenes": {
+        "metal": 0.7,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "mercury-lounge",
+      "name": "Mercury Lounge",
+      "area": "Lower East Side",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.6,
+        "rock": 0.3,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "union-pool",
+      "name": "Union Pool",
+      "area": "Williamsburg",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "babys-all-right",
+      "name": "Baby's All Right",
+      "area": "Williamsburg",
+      "capacity": 280,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.5
+      }
+    },
+    {
+      "id": "brooklyn-made",
+      "name": "Brooklyn Made",
+      "area": "Bushwick",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "bowery-ballroom",
+      "name": "Bowery Ballroom",
+      "area": "Lower East Side",
+      "capacity": 575,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "gramercy-theatre",
+      "name": "Gramercy Theatre",
+      "area": "Gramercy",
+      "capacity": 600,
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "brooklyn-bowl",
+      "name": "Brooklyn Bowl",
+      "area": "Williamsburg",
+      "capacity": 600,
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "music-hall-of-williamsburg",
+      "name": "Music Hall of Williamsburg",
+      "area": "Williamsburg",
+      "capacity": 650,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "elsewhere-bushwick",
+      "name": "Elsewhere",
+      "area": "Bushwick",
+      "capacity": 650,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "le-poisson-rouge",
+      "name": "Le Poisson Rouge",
+      "area": "Greenwich Village",
+      "capacity": 700,
+      "scenes": {
+        "prog": 0.4,
+        "indie": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "irving-plaza",
+      "name": "Irving Plaza",
+      "area": "Union Square",
+      "capacity": 1025,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "webster-hall",
+      "name": "Webster Hall",
+      "area": "East Village",
+      "capacity": 1400,
+      "scenes": {
+        "rock": 0.3,
+        "pop": 0.3,
+        "indie": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "town-hall-nyc",
+      "name": "The Town Hall",
+      "area": "Midtown",
+      "capacity": 1500,
+      "scenes": {
+        "folk": 0.5,
+        "prog": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "brooklyn-steel",
+      "name": "Brooklyn Steel",
+      "area": "East Williamsburg",
+      "capacity": 1800,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "beacon-theatre",
+      "name": "Beacon Theatre",
+      "area": "Upper West Side",
+      "capacity": 2800,
+      "scenes": {
+        "rock": 0.4,
+        "prog": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "kings-theatre",
+      "name": "Kings Theatre",
+      "area": "Flatbush",
+      "capacity": 3000,
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "terminal-5",
+      "name": "Terminal 5",
+      "area": "Hell's Kitchen",
+      "capacity": 3000,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "hammerstein-ballroom",
+      "name": "Hammerstein Ballroom",
+      "area": "Midtown",
+      "capacity": 3500,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.4,
+        "pop": 0.2
+      }
+    }
+  ]
+}

@@ -1,9 +1,13 @@
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
 namespace BandCareer.Sim
 {
-    /// <summary>Turns release events into inbox messages (S2). Only events reach the inbox; weekly numbers live on the song page.</summary>
+    /// <summary>
+    /// Turns release events into inbox messages (S2). Only events reach the inbox; weekly numbers live on the song page.
+    /// Wording steers away from the band's last few release messages (<see cref="WordVariety"/>).
+    /// </summary>
     public static class ReleaseWords
     {
         public static (string title, string body)? For(World world, CareerState s, ListeningEvent ev)
@@ -13,33 +17,39 @@ namespace BandCareer.Sim
             var rng = Rng.For(s.Seed, "release-words", ev.Kind, ev.RecordingId, ev.SceneId ?? "", s.Today.Day);
             string song = s.Repertoire.TryGetValue(rec.SongKey, out var e) ? e.Song.Title : rec.SongKey;
             string scene = SceneName(world, ev.SceneId);
+            var recent = WordVariety.Recent(s, m => m.Kind == "release", WordVariety.OtherMemory);
+            string Say(string[] pool, string n = null, string source = null, string weeks = null) =>
+                Fill(WordVariety.Pick(pool, ref rng, recent), song, scene, n, source, weeks);
             switch (ev.Kind)
             {
                 case ListeningEventKind.Released:
                 {
                     int band = FirstWeekBand(world, rec);
                     string n = rec.LastListens.ToString("N0", CultureInfo.InvariantCulture);
-                    return (Fill(Pick(ReleaseWordTemplates.ReleasedTitle, ref rng), song, scene, n),
-                        Fill(Pick(ReleaseWordTemplates.ReleasedBody[band], ref rng), song, scene, n));
+                    string title = Say(ReleaseWordTemplates.ReleasedTitle, n);
+                    return (title, Say(ReleaseWordTemplates.ReleasedBody[band], n));
                 }
                 case ListeningEventKind.Spark:
                 {
-                    string source = Pick(ReleaseWordTemplates.SparkSource, ref rng);
-                    return (Fill(Pick(ReleaseWordTemplates.SparkTitle, ref rng), song, scene, null),
-                        Fill(Pick(ReleaseWordTemplates.SparkBody, ref rng), song, scene, null, source));
+                    string source = WordVariety.Pick(ReleaseWordTemplates.SparkSource, ref rng, recent);
+                    string title = Say(ReleaseWordTemplates.SparkTitle);
+                    return (title, Say(ReleaseWordTemplates.SparkBody, source: source));
                 }
                 case ListeningEventKind.RadioAdded:
                 {
                     var air = s.Airplay.LastOrDefault(a => a.RecordingId == rec.Id && a.SceneId == ev.SceneId);
                     var body = air != null && !air.Pitched ? ReleaseWordTemplates.RadioAddedUnpitchedBody : ReleaseWordTemplates.RadioAddedBody;
-                    return (Fill(Pick(ReleaseWordTemplates.RadioAddedTitle, ref rng), song, scene, null), Fill(Pick(body, ref rng), song, scene, null));
+                    string title = Say(ReleaseWordTemplates.RadioAddedTitle);
+                    return (title, Say(body));
                 }
                 case ListeningEventKind.RadioDropped:
                 {
                     var air = s.Airplay.LastOrDefault(a => a.RecordingId == rec.Id && a.SceneId == ev.SceneId);
-                    string n = (air?.Weeks ?? 1).ToString(CultureInfo.InvariantCulture);
-                    return (Fill(Pick(ReleaseWordTemplates.RadioDroppedTitle, ref rng), song, scene, n),
-                        Fill(Pick(ReleaseWordTemplates.RadioDroppedBody, ref rng), song, scene, n));
+                    int w = air?.Weeks ?? 1;
+                    string n = w.ToString(CultureInfo.InvariantCulture);
+                    string weeks = w == 1 ? "one week" : n + " weeks";
+                    string title = Say(ReleaseWordTemplates.RadioDroppedTitle, n, weeks: weeks);
+                    return (title, Say(ReleaseWordTemplates.RadioDroppedBody, n, weeks: weeks));
                 }
                 default:
                     return null;
@@ -66,11 +76,10 @@ namespace BandCareer.Sim
             return name.Length > 1 && char.IsUpper(name[0]) && char.IsLower(name[1]) ? char.ToLowerInvariant(name[0]) + name.Substring(1) : name;
         }
 
-        private static string Pick(string[] variants, ref Rng rng) => variants.Length == 0 ? "" : variants[rng.Int(0, variants.Length)];
-
-        private static string Fill(string template, string song, string scene, string n, string source = null)
+        private static string Fill(string template, string song, string scene, string n, string source = null, string weeks = null)
         {
-            string text = template.Replace("{song}", song).Replace("{scene}", scene).Replace("{n}", n).Replace("{source}", source);
+            string text = template.Replace("{song}", song).Replace("{scene}", scene).Replace("{n}", n).Replace("{source}", source)
+                .Replace("{weeks}", weeks);
             return text.Length > 0 ? char.ToUpperInvariant(text[0]) + text.Substring(1) : text;
         }
     }

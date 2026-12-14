@@ -251,3 +251,303 @@ yes,random pick,Rock,Creedence Clearwater Revival,Ramble Tamble,Cosmo's Factory,
 yes,random pick,Rock,38 Special,Hold On Loosely,Wild-Eyed Southern Boys,1981,southernrock,4:44,rb:1010048
 yes,random pick,Pop,Snoop Dogg,Who Am I (What's My Name)?,Snoop Dogg Rock Band Re-Records,2010,urban,4:10,rb:1005939
 yes,random pick,Wildcard,Skeeter Davis,The End of the World,The End of the World,1963,world,2:49,rb:719144703
+yes,setlist 1x,Metal,Alice In Chains,Man in the Box,Facelift,1991,grunge,4:51,rb:287
+yes,scene gap,Metal,Alice In Chains,Rooster,Dirt,1992,grunge,,rb:1005666
+yes,scene gap,Metal,Avenged Sevenfold,Afterlife,Avenged Sevenfold,2007,metal,,at:avenged sevenfold|afterlife
+yes,scene gap,Metal,Avenged Sevenfold,Critical Acclaim,Avenged Sevenfold,2007,metal,,at:avenged sevenfold|critical acclaim
+yes,scene gap,Metal,Black Sabbath,Iron Man,Paranoid,1970,metal,6:02,rb:226459145
+yes,scene gap,Metal,Deep Purple,Burn,Burn,1974,classicrock,6:20,rb:364243287
+yes,setlist 1x,Metal,Deep Purple,Highway Star,,,classicrock,,at:deep purple|highway star
+yes,scene gap,Metal,Def Leppard,Pour Some Sugar On Me,Hysteria,1987,rock,4:34,rb:1152100185
+yes,scene gap,Metal,Dio,Holy Diver,Holy Diver,1983,metal,4:55,rb:1005903
+yes,scene gap,Metal,DragonForce,Through the Fire and Flames,Inhuman Rampage,2006,metal,7:25,rb:1010037
+yes,setlist 2x,Metal,Faith No More,Epic,,,rock,,at:faith no more|epic
+yes,scene gap,Metal,Gary Moore,Don't Take Me For A Loser,Corridors Of Power,1982,metal,4:23,rb:1780400308
+yes,setlist 1x,Metal,Guns N' Roses,November Rain,Use Your Illusion I,1991,metal,9:03,rb:989709391
+yes,scene gap,Metal,Guns N' Roses,Sweet Child o' Mine,Appetite for Destruction,1987,metal,5:57,rb:909592519
+yes,scene gap,Metal,Iron Maiden,Hallowed Be Thy Name,The Number of the Beast,1982,metal,7:18,rb:1011702094
+yes,scene gap,Metal,Judas Priest,Screaming For Vengeance,,,metal,,at:judas priest|screaming for vengeance
+yes,scene gap,Metal,Lamb of God,Laid to Rest,Ashes of the Wake,2004,metal,,at:lamb of god|laid to rest
+yes,setlist 1x,Metal,Lamb of God,Redneck (2x Bass Pedal),Sacrament,2006,metal,3:52,rb:1785100057
+yes,setlist 1x,Metal,Linkin Park,One Step Closer,Hybrid Theory,2000,numetal,2:41,rb:293
+yes,setlist 1x,Metal,Linkin Park,Somewhere I Belong,Meteora,2003,numetal,3:42,rb:1010178
+yes,setlist 1x,Metal,Linkin Park,What I've Done,Minutes to Midnight,2007,numetal,3:25,rb:1010183
+yes,setlist 1x,Metal,Lordi,Hard Rock Hallelujah,The Arockalypse,2006,metal,4:12,rb:1010265
+yes,scene gap,Metal,Megadeth,Hangar 18,Rust in Peace,1990,metal,5:15,at:megadeth|hangar 18
+yes,setlist 2x,Metal,Metallica,Nothing Else Matters,Metallica,1991,metal,6:24,rb:942454381
+yes,scene gap,Metal,Metallica,One,...And Justice for All,1988,metal,7:22,rb:1743300424
+yes,scene gap,Metal,Mr. Bungle,My Ass Is on Fire,Mr. Bungle,1991,metal,7:06,rb:1072300041
+yes,setlist 1x,Metal,Mötley Crüe,Dr. Feelgood,Dr. Feelgood,1989,metal,,at:mötley crüe|dr feelgood
+yes,setlist 1x,Metal,Mötley Crüe,Home Sweet Home,Theatre of Pain,1985,metal,4:09,rb:873547793
+yes,scene gap,Metal,Mötley Crüe,Kickstart My Heart,Dr. Feelgood,1989,metal,,at:mötley crüe|kickstart my heart
+yes,scene gap,Metal,Nekrogoblikon,Powercore,Power,2013,metal,3:59,rb:370143405
+yes,scene gap,Metal,Opeth,Blackwater Park,Blackwater Park,2001,metal,12:12,rb:1011701091
+yes,setlist 1x,Metal,Ozzy Osbourne,Bark at the Moon,Bark at the Moon,1983,metal,4:21,rb:1010271
+yes,setlist 1x,Metal,Ozzy Osbourne,"Mama, I'm Coming Home",No More Tears,1991,metal,4:15,rb:1010272
+yes,setlist 1x,Metal,Ozzy Osbourne,No More Tears,No More Tears,1991,metal,7:20,rb:1006028
+yes,scene gap,Metal,Pantera,Cowboys From Hell,Cowboys From Hell,1990,metal,4:13,rb:428788397
+yes,scene gap,Metal,Pantera,The Great Southern Trendkill,The Great Southern Trendkill,1996,metal,3:59,rb:1005795
+yes,setlist 2x,Metal,Papa Roach,Last Resort,Infest,2000,alternative,,at:papa roach|last resort
+yes,scene gap,Metal,Quiet Riot,Cum on Feel the Noize,Metal Health,1983,metal,4:50,rb:701498210
+yes,setlist 1x,Metal,Rage Against the Machine,Guerrilla Radio,The Battle of Los Angeles,1999,alternative,,rb:1005775
+yes,setlist 2x,Metal,Rage Against the Machine,Killing in the Name,Rage Against the Machine,1992,alternative,5:19,rb:1010504
+yes,setlist 1x,Metal,Rage Against the Machine,Testify,The Battle of Los Angeles,1999,alternative,3:34,rb:316
+yes,setlist 2x,Metal,Scorpions,Rock You Like a Hurricane,Love at First Sting,1984,rock,4:17,rb:1000004023
+yes,setlist 3x,Metal,Scorpions,Wind of Change,Crazy World,1990,rock,4:48,rb:1000000059
+yes,setlist 1x,Metal,Soundgarden,Rusty Cage,Badmotorfinger,1991,grunge,4:27,rb:1010344
+yes,scene gap,Metal,Symphony X,Paradise Lost,,2007,metal,6:30,rb:1147200019
+yes,setlist 1x,Metal,System of a Down,Lonely Day,Hypnotize,2005,rock,2:53,rb:1155600019
+yes,setlist 1x,Metal,System of a Down,Toxicity,Toxicity,2002,numetal,,at:system of a down|toxicity
+yes,scene gap,Metal,Yngwie Malmsteen,Far Beyond The Sun,Rising Force,1984,metal,5:52,rb:867987503
+yes,setlist 1x,Folk & singer-songwriter,Andrew Bird,Capsized,Are You Serious,2016,indierock,3:47,rb:1775943398
+yes,setlist 1x,Folk & singer-songwriter,Andrew Bird's Bowl of Fire,Why?,The Swimming Hour,2001,indierock,3:40,rb:752203791
+yes,setlist 1x,Folk & singer-songwriter,Big Thief,Paul,Masterpiece,2016,indierock,3:07,rb:135000037
+yes,setlist 2x,Folk & singer-songwriter,Bob Dylan,The Man In Me,New Morning,1970,rock,3:16,rb:1965200601
+yes,setlist 2x,Folk & singer-songwriter,Buffalo Springfield,Flying on the Ground is Wrong,Buffalo Springfield,1966,classicrock,2:46,rb:867846428
+yes,setlist 2x,Folk & singer-songwriter,Buffalo Springfield,Mr. Soul,Buffalo Springfield Again,1967,classicrock,2:46,rb:568509655
+yes,setlist 1x,Folk & singer-songwriter,Carole King,Where You Lead,Tapestry,1971,poprock,3:23,rb:1000001175
+yes,setlist 1x,Folk & singer-songwriter,"Crosby, Stills & Nash",Wooden Ships,"Crosby, Stills & Nash",1969,classicrock,5:37,rb:1682700645
+yes,setlist 2x,Folk & singer-songwriter,"Crosby, Stills, Nash & Young",Our House,Déjà Vu,1970,rock,3:06,rb:1715400506
+yes,setlist 1x,Folk & singer-songwriter,David Gilmour,Smile,On an Island,2006,rock,4:08,rb:1682700624
+yes,setlist 2x,Folk & singer-songwriter,Elliott Smith,Rose Parade,Either/Or,1997,indierock,3:37,rb:757305079
+yes,setlist 1x,Folk & singer-songwriter,Father John Misty,Mr. Tillman,God's Favorite Customer,2018,indierock,3:04,rb:649200022
+yes,setlist 1x,Folk & singer-songwriter,Gene Clark,From a Silver Phial,No Other,1974,country,3:46,rb:1773273831
+yes,setlist 2x,Folk & singer-songwriter,Glen Campbell,Rhinestone Cowboy,All The Best,1975,country,3:21,rb:1695504241
+yes,setlist 1x,Folk & singer-songwriter,Gram Parsons,Return of the Grievous Angel,Grievous Angel,1974,country,4:34,rb:1682700503
+yes,setlist 1x,Folk & singer-songwriter,Harry Nilsson,Gotta Get Up,Nilsson Schmilsson,1971,poprock,2:27,rb:1788700195
+yes,setlist 1x,Folk & singer-songwriter,Jeff Buckley,Grace,Grace,1994,rock,5:26,rb:1000000588
+yes,setlist 1x,Folk & singer-songwriter,John Prine,Fish and Whistle,Bruised Orange,1978,country,3:23,rb:609127979
+yes,setlist 1x,Folk & singer-songwriter,Johnny Cash,Folsom Prison Blues,Classic Cash: Hall of Fame Series,1955,country,2:45,rb:1010132
+yes,setlist 1x,Folk & singer-songwriter,Joni Mitchell,Help Me,Court and Spark,1974,rock,3:28,rb:1682700577
+yes,setlist 1x,Folk & singer-songwriter,Kris Kristofferson,Sunday Mornin' Comin' Down,Kristofferson,1970,country,4:47,rb:649408481
+yes,setlist 2x,Folk & singer-songwriter,Leonard Cohen,First We Take Manhattan (Live),Live in London,2009,poprock,6:20,rb:808156556
+yes,scene gap,Folk & singer-songwriter,Leonard Cohen,Suzanne,Songs of Leonard Cohen,1967,other,4:05,rb:17379304
+yes,setlist draft,Folk & singer-songwriter,Lucy Dacus,Kissing Lessons,Kissing Lessons / Thumbs Again,2022,indierock,2:02,rb:692695550
+yes,setlist 1x,Folk & singer-songwriter,Neil Young,Lookin' for a Love,Zuma,1975,classicrock,3:21,rb:1682700527
+yes,setlist 1x,Folk & singer-songwriter,Neil Young,Mellow My Mind,Tonight's the Night,1975,rock,3:18,rb:359870565
+yes,setlist 1x,Folk & singer-songwriter,Neutral Milk Hotel,"Holland, 1945",In the Aeroplane Over the Sea,1998,rock,3:19,rb:2047000022
+yes,setlist 1x,Folk & singer-songwriter,Nick Cave and the Bad Seeds,Breathless,Abattoir Blues / The Lyre of Orpheus,2004,alternative,3:19,rb:250723823
+yes,setlist 2x,Folk & singer-songwriter,Nick Cave and the Bad Seeds,The Weeping Song,The Good Son,1990,alternative,4:30,rb:699461200
+yes,setlist 2x,Folk & singer-songwriter,Nilsson,Jump Into The Fire,,1972,rock,3:01,rb:1965200605
+yes,setlist 1x,Folk & singer-songwriter,Paul Simon,Run That Body Down,Run That Body Down,1972,classicrock,3:45,rb:1682700596
+yes,setlist 2x,Folk & singer-songwriter,Purple Mountains,Maybe I'm the Only One For Me,Purple Mountains,2019,indierock,3:27,rb:916454725
+yes,setlist 2x,Folk & singer-songwriter,Purple Mountains,"She's Making Friends, I'm Turning Stranger",Purple Mountains,2019,indierock,4:20,rb:176413281
+yes,setlist 1x,Folk & singer-songwriter,Randy Newman,Rednecks,Good Old Boys,1974,poprock,3:12,rb:1775573202
+yes,setlist 1x,Folk & singer-songwriter,Simon & Garfunkel,The 59th Street Bridge Song (Feelin' Groovy),"Parsley, Sage, Rosemary and Thyme",1966,rock,1:44,rb:1682700689
+yes,setlist 1x,Folk & singer-songwriter,Songs: Ohia,Farewell Transmission,The Magnolia Electric Co.,2003,alternative,7:51,rb:58200224
+yes,setlist 1x,Folk & singer-songwriter,The Beatles,I've Just Seen A Face,Help!,1965,rock,2:10,rb:1005600540
+yes,setlist 2x,Folk & singer-songwriter,The Byrds,Goin' Back,The Notorious Byrd Brothers,1967,classicrock,3:32,rb:1682700479
+yes,setlist 1x,Folk & singer-songwriter,The Eagles,Take It Easy,Eagles,1972,rock,3:37,rb:1107900286
+yes,setlist 2x,Folk & singer-songwriter,The Flying Burrito Brothers,Hot Burrito #1,The Gilded Palace of Sin,1969,country,3:43,rb:1682700565
+yes,setlist 1x,Folk & singer-songwriter,The Grateful Dead,Sugar Magnolia,,,classicrock,,at:the grateful dead|sugar magnolia
+yes,setlist 1x,Folk & singer-songwriter,The Magnetic Fields,When My Boy Walks Down the Street,69 Love Songs,1999,alternative,3:02,rb:330945849
+yes,setlist 1x,Folk & singer-songwriter,The Mountain Goats,No Children,Tallahassee,2002,rock,2:56,rb:196008457
+yes,setlist 1x,Folk & singer-songwriter,The Stills-Young Band,Long May You Run,Long May You Run,1976,classicrock,3:57,rb:124698108
+yes,setlist 1x,Folk & singer-songwriter,Tom Waits,Hang Down Your Head,Rain Dogs,1985,alternative,2:38,rb:1682700759
+yes,setlist 2x,Folk & singer-songwriter,Tom Waits,Swordfishtrombone,Swordfishtrombones,1983,other,3:12,rb:895922891
+yes,setlist 1x,Folk & singer-songwriter,Uncle Tupelo,Gun,Still Feel Gone,1991,country,3:47,rb:1682700564
+yes,setlist 1x,Folk & singer-songwriter,Van Morrison,Caravan,Moondance,1970,classicrock,4:42,rb:1694000278
+yes,setlist 2x,Folk & singer-songwriter,Warren Zevon,"Lawyers, Guns and Money",Excitable Boy,1978,classicrock,3:24,rb:1019701426
+yes,setlist 1x,Folk & singer-songwriter,Waxahatchee,Lilacs,Saint Cloud,2020,indierock,3:14,rb:799188646
+yes,setlist 1x,Prog,Camel,Freefall,Mirage,1974,prog,5:59,rb:171442692
+yes,setlist draft,Prog,Camel,The Snow Goose,The Snow Goose,1975,prog,3:26,rb:622982639
+yes,scene gap,Prog,Chet Baker,I Fall in Love Too Easily,Chet Baker Sings,1954,jazz,3:27,rb:1682700732
+yes,setlist 1x,Prog,Dave Brubeck,Take Five,Time Out,1959,jazz,5:33,rb:1106400170
+yes,scene gap,Prog,David Bowie,Blackstar,Blackstar,2016,other,10:01,rb:886211783
+yes,setlist 1x,Prog,Deep Purple,Child in Time,Deep Purple in Rock,1970,prog,10:07,rb:1010351
+yes,scene gap,Prog,Dream Theater,Fatal Tragedy,"Metropolis, Pt. 2: Scenes from a Memory",1999,prog,7:02,rb:61515633
+yes,setlist 1x,Prog,Electric Light Orchestra,Don't Bring Me Down,Discovery,1979,rock,4:19,rb:40458977
+yes,setlist 1x,Prog,Electric Light Orchestra,Mr. Blue Sky,Out of the Blue,1977,poprock,5:15,rb:222272021
+yes,setlist 1x,Prog,Genesis,I Know What I Like (In Your Wardrobe),Selling England by the Pound,1973,prog,4:14,rb:585913630
+yes,setlist 1x,Prog,Genesis,The Lamb Lies Down on Broadway,The Lamb Lies Down on Broadway,1974,prog,4:58,rb:517438616
+yes,setlist 1x,Prog,Genesis,Your Own Special Way,Wind & Wuthering,1976,prog,6:29,rb:913365859
+yes,scene gap,Prog,Grey,Sisyphus,Ish Katan Sovel,2011,rock,5:11,rb:599121178
+yes,setlist 1x,Prog,Kate Bush,Babooshka,Never For Ever,1980,rock,3:29,rb:1072300422
+yes,setlist 1x,Prog,Kate Bush,Running Up That Hill (A Deal with God),Hounds of Love,1985,poprock,5:07,rb:767555281
+yes,setlist 1x,Prog,King Crimson,I Talk to the Wind,In the Court of the Crimson King,1969,prog,6:19,rb:179252188
+yes,setlist draft,Prog,King Crimson,Red,Red,1974,prog,6:23,rb:1011700770
+yes,setlist 1x,Prog,King Gizzard and the Lizard Wizard,Nuclear Fusion,Flying Microtonal Banana,2017,rock,4:21,rb:1715400402
+yes,setlist 2x,Prog,Mike Oldfield,In Dulci Jubilo,In Dulci Jubilo,1975,prog,2:53,rb:1129700024
+yes,setlist 1x,Prog,Mike Oldfield,To France (ft. Maggie Reilly),Two Sides: The Very Best Of Mike Oldfield,1984,poprock,4:42,rb:1047400548
+yes,scene gap,Prog,Muse,Citizen Erased,Origin of Symmetry,2001,alternative,7:25,rb:1026300153
+yes,scene gap,Prog,Muse,Space Dementia,Origin of Symmetry,2001,alternative,6:26,rb:1096300001
+yes,setlist 1x,Prog,Peter Gabriel,In Your Eyes,So,1986,poprock,5:35,rb:1967100073
+yes,setlist draft,Prog,Peter Gabriel,Sledgehammer,So,1986,rock,5:22,rb:1083400160
+yes,setlist 3x,Prog,Pink Floyd,Another Brick in the Wall Pt. 1/The Happiest Days of Our Lives/Another Brick in the Wall Pt. 2,The Wall,1979,prog,9:02,rb:331185140
+yes,setlist 1x,Prog,Pink Floyd,Jugband Blues,A Saucerful of Secrets,1968,rock,3:05,rb:1743300577
+yes,setlist 2x,Prog,Pink Floyd,Poles Apart,The Division Bell,1994,classicrock,7:16,rb:818756001
+yes,setlist 1x,Prog,Pink Floyd,The Thin Ice,The Wall,1979,classicrock,3:32,rb:677314672
+yes,scene gap,Prog,Porcupine Tree,Fear of a Blank Planet (2x Bass Pedal),Fear of a Blank Planet,2007,prog,7:26,rb:1011700332
+yes,setlist 1x,Prog,Procol Harum,A Whiter Shade of Pale,Procol Harum,1967,classicrock,4:05,rb:1010005
+yes,scene gap,Prog,Queen,Innuendo,Innuendo,1991,rock,6:40,rb:1005700167
+yes,scene gap,Prog,Queen,The Prophet's Song,A Night At The Opera,1975,rock,7:48,rb:1000000014
+yes,setlist 1x,Prog,Radiohead,Paranoid Android,OK Computer,1997,alternative,6:30,rb:1026300076
+yes,setlist 2x,Prog,Steely Dan,Any Major Dude Will Tell You,Pretzel Logic,1974,rock,3:19,rb:1965200588
+yes,setlist draft,Prog,Steely Dan,Home at Last,Aja,1977,rbsoulfunk,5:44,rb:1965201641
+yes,setlist draft,Prog,Steely Dan,Peg,Aja,1977,rbsoulfunk,4:00,rb:1965201635
+yes,scene gap,Prog,Stevie Wonder,Contusion,Songs in the Key of Life,1976,fusion,3:50,rb:1000000015
+yes,setlist 1x,Prog,Styx,Mr. Roboto,Kilroy Was Here,1983,prog,5:25,rb:817923541
+yes,setlist 1x,Prog,Styx,Renegade,Styx Rock Band re-record,2009,classicrock,,at:styx|renegade
+yes,setlist 1x,Prog,Supertramp,Breakfast in America,The Very Best of Supertramp,1979,prog,2:45,rb:712457858
+yes,scene gap,Prog,The Alan Parsons Project,Sirius/Eye in the Sky,Eye in the Sky,1982,poprock,6:47,rb:1026300057
+yes,song pool,Prog,The Moody Blues,Nights in White Satin,Days of Future Past,1967,classicrock,5:51,rb:905133102
+yes,setlist 1x,Prog,The Moody Blues,The Story in Your Eyes,Every Good Boy Deserves Favour,1971,classicrock,2:59,rb:2053700074
+yes,scene gap,Prog,Tool,The Pot,"10,000 Days",2006,prog,6:25,rb:1689100453
+yes,setlist 1x,Prog,Yes,Owner of a Lonely Heart,90125,1983,prog,4:39,rb:1010337
+yes,setlist 2x,Punk,Avril Lavigne,My Happy Ending,Under My Skin,2004,grunge,4:06,rb:1123300633
+yes,setlist 1x,Punk,Bauhaus,She's in Parties,Burning from the Inside,1983,alternative,5:53,rb:539243770
+yes,setlist 2x,Punk,Beach Bunny,Ms. California,Honeymoon,2020,indierock,2:59,rb:622348398
+yes,setlist 3x,Punk,Beach Bunny,Sports,Sports,2018,indierock,2:51,rb:948696944
+yes,setlist 1x,Punk,Blink-182,What's My Age Again?,Enema of the State,1999,punk,,rb:1005625
+yes,setlist 2x,Punk,Gang of Four,Damaged Goods,Entertainment!,1979,punk,3:31,rb:1072300467
+yes,setlist 2x,Punk,Green Day,When I Come Around,Dookie,1994,punk,3:02,rb:3040
+yes,setlist 1x,Punk,IDLES,I'm Scum,Joy as an Act of Resistance,2018,punk,3:13,rb:1694000262
+yes,setlist draft,Punk,Jeff Rosenstock,Polar Bear or Africa,We Cool?,2015,indierock,3:50,rb:818794717
+yes,setlist 1x,Punk,Liars,Mr. Your on Fire Mr.,They Threw Us All in a Trench and Stuck a Monument on Top,2001,punk,2:30,rb:1710700229
+yes,setlist 1x,Punk,Mannequin Pussy,Romantic,Romantic,2016,punk,2:45,rb:1710700283
+yes,setlist 1x,Punk,Minutemen,Viet Nam,Double Nickels On The Dime,1984,punk,1:35,rb:2137001634
+yes,setlist 1x,Punk,Modern Baseball,Your Graduation,You're Gonna Miss It All,2014,emo,2:48,rb:1710700228
+yes,setlist 1x,Punk,My Chemical Romance,Welcome to the Black Parade,The Black Parade,2006,emo,5:00,rb:1006121
+yes,setlist 1x,Punk,Origami Angel,"Thank You, New Jersey",The Brightest Days,2023,emo,2:46,rb:143137222
+yes,setlist 1x,Punk,Panic at the Disco,I Write Sins Not Tragedies,A Fever You Can't Sweat Out,2005,emo,3:10,rb:1010434
+yes,setlist 2x,Punk,Ramones,The KKK Took My Baby Away,Pleasant Dreams,1981,punk,2:34,rb:1715400158
+yes,setlist 2x,Punk,Reigning Sound,Funny Thing,Too Much Guitar,2004,punk,3:15,rb:676819492
+yes,setlist 1x,Punk,Screaming Females,Brass Bell,Desire Pathway,2023,rock,3:53,rb:423229227
+yes,setlist 1x,Punk,Screaming Females,Desert Train,Desire Pathway,2023,rock,2:55,rb:1682700487
+yes,setlist 1x,Punk,Sleater-Kinney,All Hands on the Bad One,All Hands on the Bad One,2000,punk,2:59,rb:1694000304
+yes,setlist 1x,Punk,Sum 41,Still Waiting,Does This Look Infected?,2002,punk,2:44,rb:1010379
+yes,setlist 1x,Punk,Television,Venus,Marquee Moon,1977,alternative,3:56,rb:947176603
+yes,setlist 1x,Punk,The Clash,Hateful,London Calling,1979,punk,2:49,rb:1010182
+yes,setlist 1x,Punk,The Clash,Koka Kola,London Calling,1979,punk,1:50,rb:1010155
+yes,owned artist,Punk,The Cure,A Forest,Seventeen Seconds,1980,punk,6:02,rb:240856325
+yes,setlist 1x,Punk,The Interrupters,Raised By Wolves,In the Wild,2023,punk,3:12,rb:1682700483
+yes,setlist 1x,Punk,The Jam,Mr. Clean,All Mod Cons,1978,new_wave,3:35,rb:1682700556
+yes,setlist draft,Punk,The Jam,Pretty Green,Sound Affects,1980,new_wave,2:41,rb:1682700522
+yes,setlist 1x,Punk,The Lemonheads,Mrs. Robinson,The Best Of The Lemonheads: The Atlantic Years,1992,punk,3:48,rb:1662000012
+yes,setlist 1x,Punk,The Offspring,You're Gonna Go Far Kid,"Rise And Fall, Rage And Grace",2008,rock,3:00,rb:1662000026
+yes,setlist 1x,Punk,The Replacements,Hold My Life,Tim,1985,punk,4:29,rb:904083427
+yes,setlist 2x,Punk,The Replacements,Kiss Me On the Bus,Tim,1985,rock,2:58,rb:927161531
+yes,setlist 1x,Punk,The Stooges,Search and Destroy,Raw Power,1973,punk,3:29,rb:438752284
+yes,setlist 2x,Punk,The Undertones,Get Over You,The Undertones,1979,punk,2:42,rb:1682700607
+yes,setlist 1x,Punk,Violent Femmes,I Held Her In My Arms,Add It Up (1981-1993),1986,alternative,3:11,rb:936036336
+yes,setlist 1x,Punk,Violent Femmes,Kiss Off,Violent Femmes,1983,alternative,2:58,rb:59446393
+yes,setlist 1x,Indie & alternative,Arcade Fire,Crown of Love,Funeral,2004,indierock,4:46,rb:813939526
+yes,setlist 2x,Indie & alternative,Arcade Fire,Neighborhood #2 (Laika),Funeral,2004,indierock,3:36,rb:225271452
+yes,setlist 2x,Indie & alternative,Built to Spill,I Would Hurt a Fly,Perfect from Now On,1997,indierock,6:38,rb:344161024
+yes,setlist 1x,Indie & alternative,Cake,Sheep Go to Heaven,Prolonging the Magic,1998,alternative,3:54,rb:1694000280
+yes,setlist 2x,Indie & alternative,Camera Obscura,Tears for Affairs,Let's Get Out of This Country,2006,indierock,3:51,rb:616544390
+yes,setlist 1x,Indie & alternative,Dinosaur Jr.,Little Fury Things,You're Living All Over Me,1987,alternative,3:12,rb:139905861
+yes,setlist 1x,Indie & alternative,Echo & The Bunnymen,Lips Like Sugar,Echo & The Bunnymen,1987,new_wave,4:57,rb:1690500703
+yes,setlist 3x,Indie & alternative,Fiona Apple,A Mistake,When the Pawn...,1999,alternative,5:02,rb:1743300545
+yes,setlist 1x,Indie & alternative,Gorky's Zygotic Mynci,Patio Song,Barafundle,1997,alternative,2:56,rb:744666239
+yes,setlist 2x,Indie & alternative,Inspiral Carpets,Saturn 5,Devil Hopping,1994,indierock,4:09,rb:134916902
+yes,setlist 1x,Indie & alternative,Joy Division,Day of the Lords,Unknown Pleasures,1979,alternative,4:49,rb:1710700106
+yes,setlist 2x,Indie & alternative,Kaiser Chiefs,Ruby,"Yours Truly, Angry Mob",2007,indierock,,rb:777
+yes,setlist 1x,Indie & alternative,Mac DeMarco,Freaking Out the Neighborhood,2,2012,indierock,2:59,rb:805744978
+yes,setlist 2x,Indie & alternative,Mark Lanegan,Borracho,Whiskey for the Holy Ghost,1994,alternative,5:48,rb:566254093
+yes,setlist 2x,Indie & alternative,Mitski,Nobody,Be the Cowboy,2018,indierock,3:18,rb:10064643
+yes,setlist 1x,Indie & alternative,Modest Mouse,Gravity Rides Everything,The Moon & Antarctica,2000,indierock,4:20,rb:1000003338
+yes,setlist 2x,Indie & alternative,Morrissey,"Irish Blood, English Heart",You Are the Quarry,2004,indierock,2:40,rb:1006166
+yes,setlist 2x,Indie & alternative,Pavement,Grounded,Wowee Zowee,1995,indierock,4:17,rb:1710700117
+yes,setlist 2x,Indie & alternative,Pavement,Unfair,"Crooked Rain, Crooked Rain",1994,indierock,2:39,rb:634933630
+yes,setlist 2x,Indie & alternative,Pixies,Break My Body,Surfer Rosa,1988,alternative,2:12,rb:1072300311
+yes,setlist 1x,Indie & alternative,PJ Harvey,Dress,Dry,1992,alternative,3:19,rb:1710700396
+yes,setlist 1x,Indie & alternative,Queens of the Stone Age,I Appear Missing,...Like Clockwork,2013,alternative,6:04,rb:1678400115
+yes,setlist 1x,Indie & alternative,R.E.M.,Imitation of Life,Reveal,2001,alternative,4:02,rb:1649900144
+yes,setlist 1x,Indie & alternative,Radiohead,There There,Hail to the Thief,2003,alternative,5:27,rb:307643821
+yes,setlist 2x,Indie & alternative,Red House Painters,Grace Cathedral Park,Red House Painters (Rollercoaster),1993,alternative,4:03,rb:758795097
+yes,setlist 2x,Indie & alternative,Silver Jews,There Is a Place,Tanglewood Numbers,2005,indierock,4:32,rb:985505899
+yes,setlist 1x,Indie & alternative,Stephen Malkmus,Phantasies,Stephen Malkmus,2001,indierock,2:43,rb:1710700354
+yes,setlist 2x,Indie & alternative,Stephen Malkmus and the Jicks,Vanessa from Queens,Pig Lib,2003,indierock,3:03,rb:1682700545
+yes,setlist 2x,Indie & alternative,Summer Salt,Oh Dear,Happy Camper,2018,indierock,3:37,rb:378157792
+yes,setlist 2x,Indie & alternative,Summer Salt,Revvin' My CJ-7,Happy Camper,2018,indierock,2:55,rb:505549902
+yes,setlist 2x,Indie & alternative,Teenage Fanclub,Ain't That Enough,Songs from Northern Britain,1997,alternative,3:52,rb:94359414
+yes,setlist 2x,Indie & alternative,The Aquadolls,Spotlight,Charmed,2023,indierock,2:49,rb:943968835
+yes,setlist 1x,Indie & alternative,The Breeders,I Just Wanna Get Along,Last Splash,1993,alternative,1:48,rb:463876390
+yes,setlist 2x,Indie & alternative,The Cure,Hot Hot Hot!!!,"Kiss Me, Kiss Me, Kiss Me",1987,alternative,3:38,rb:1186300067
+yes,setlist 1x,Indie & alternative,The Dismemberment Plan,The Jitters,Emergency & I,1999,indierock,4:25,rb:642904427
+yes,setlist 1x,Indie & alternative,The National,Secret Meeting,Alligator,2005,indierock,3:55,rb:914339721
+yes,setlist 2x,Indie & alternative,The Smiths,Heaven Knows I'm Miserable Now,Hatful of Hollow,1984,alternative,3:41,rb:365090467
+yes,setlist 3x,Indie & alternative,The Smiths,"You Just Haven't Earned It Yet, Baby",Louder Than Bombs,1987,indierock,3:28,rb:797872003
+yes,setlist 1x,Indie & alternative,The Sundays,Hideous Towns,"Reading, Writing and Arithmetic",1990,indierock,3:50,rb:1682700643
+yes,setlist 2x,Indie & alternative,The Veils,Calliope!,Nux Vomica,2006,alternative,3:48,rb:1682700428
+yes,setlist 2x,Indie & alternative,Wilco,Either Way,Sky Blue Sky,2007,alternative,3:18,rb:552722018
+yes,setlist 1x,Indie & alternative,Wilco,Theologians,A Ghost is Born,2004,indierock,3:38,rb:470286700
+yes,setlist 2x,Rock,3 Doors Down,Kryptonite,The Better Life,2000,rock,,rb:1005615
+yes,setlist 2x,Rock,Aerosmith,I Don't Want to Miss a Thing,Armageddon: The Album,1998,rock,5:03,rb:1005700100
+yes,setlist 2x,Rock,Alice Cooper,Poison,Trash,1989,rock,,at:alice cooper|poison
+yes,setlist 2x,Rock,Arthur Lee,Everybody's Gotta Live,Vindicator,1972,classicrock,3:49,rb:354673468
+yes,setlist 2x,Rock,Barenaked Ladies,One Week,Stunt,1998,rock,2:52,rb:1010529
+yes,setlist 3x,Rock,Bon Jovi,You Give Love a Bad Name,Slippery When Wet,1986,rock,,rb:795
+yes,setlist 2x,Rock,Boston,More Than A Feeling,,,classicrock,,at:boston|more than a feeling
+yes,setlist 2x,Rock,Bruce Springsteen,Prove It All Night,Darkness at the Edge of Town,1978,rock,4:03,rb:242849152
+yes,setlist 1x,Rock,Bruce Springsteen,Streets of Fire,Darkness on the Edge of Town,1978,rock,4:11,rb:430018712
+yes,setlist 2x,Rock,Chuck Berry,Johnny B. Goode,Chuck Berry is on Top,1958,classicrock,2:43,rb:1076300106
+yes,setlist 1x,Rock,Cream,Strange Brew,Disraeli Gears,1967,classicrock,2:53,rb:1128801247
+yes,setlist 2x,Rock,Creedence Clearwater Revival,Fortunate Son,,,southernrock,,at:creedence clearwater revival|fortunate son
+yes,setlist 2x,Rock,Dire Straits,Money for Nothing,Brothers in Arms,1985,rock,5:43,rb:1005600045
+yes,setlist 2x,Rock,Don Henley,The Boys of Summer,Building the Perfect Beast,1984,rock,4:45,rb:1037700001
+yes,setlist 2x,Rock,Foo Fighters,Learn to Fly,,,rock,,at:foo fighters|learn to fly
+yes,setlist 2x,Rock,George Harrison,Any Road,Brainwashed,2002,classicrock,3:59,rb:617854795
+yes,setlist 2x,Rock,KISS,God Gave Rock and Roll to You II (Feat. Steve Vai) (Rhythm Version),,1991,rock,5:52,rb:507464817
+yes,setlist 1x,Rock,Led Zeppelin,Down by the Seaside,Physical Graffiti,1975,classicrock,5:22,rb:1682700604
+yes,setlist 2x,Rock,Lenny Kravitz,Are You Gonna Go My Way,Are You Gonna Go My Way,1993,rock,,at:lenny kravitz|are you gonna go my way
+yes,setlist 1x,Rock,Lou Reed,Vicious,Transformer,1972,glam,3:03,rb:27704374
+yes,setlist 2x,Rock,Lynyrd Skynyrd,Sweet Home Alabama (Live),One More From The Road,1976,southernrock,6:29,rb:1010095
+yes,setlist 2x,Rock,Mott the Hoople,All the Young Dudes,All the Young Dudes,1972,classicrock,3:36,rb:1715400376
+yes,setlist 2x,Rock,Nirvana,Lithium,Nevermind,1991,grunge,4:24,rb:1161500466
+yes,setlist 1x,Rock,Paul McCartney,Mr Bellamy,Memory Almost Full,2007,rock,3:53,rb:421130067
+yes,setlist 1x,Rock,Paul McCartney & Wings,Bluebird,Band on the Run,1973,classicrock,3:29,rb:695372105
+yes,setlist 2x,Rock,Red Hot Chili Peppers,Dani California,,,rock,,at:red hot chili peppers|dani california
+yes,setlist draft,Rock,Royal Blood,Waves,Back to the Water Below,2023,rock,3:53,rb:1682700744
+yes,setlist 2x,Rock,Steppenwolf,Born to Be Wild,Steppenwolf,1968,classicrock,3:51,rb:1777300098
+yes,setlist 2x,Rock,The Beatles,Here Comes The Sun,Abbey Road,1969,classicrock,3:08,rb:1005700029
+yes,setlist 2x,Rock,The Gaslight Anthem,Mulholland Drive,Handwritten,2012,rock,3:59,rb:101721049
+yes,setlist 2x,Rock,The Gaslight Anthem,Old White Lincoln,The '59 Sound,2008,rock,3:24,rb:649200043
+yes,setlist 2x,Rock,The Kinks,A Well Respected Man,Kinkdom,1965,classicrock,2:44,rb:1715400253
+yes,setlist 2x,Rock,The Lemon Twigs,These Words,Do Hollywood,2016,rock,3:48,rb:1000001206
+yes,setlist 2x,Rock,The Mamas and the Papas,California Dreamin',If You Can Believe Your Eyes and Ears,1966,classicrock,2:57,rb:1128801075
+yes,setlist 2x,Rock,The Rolling Stones,Tumbling Dice,Exile On Main Street,1972,rock,3:44,rb:817515435
+yes,setlist 1x,Rock,The Velvet Underground,Candy Says,The Velvet Underground,1969,classicrock,4:13,rb:222826518
+yes,setlist 1x,Rock,The White Stripes,Dead Leaves and the Dirty Ground,White Blood Cells,2001,rock,,rb:1005836
+yes,setlist 2x,Rock,The Wonders,That Thing You Do!,That Thing You Do!: Original Motion Picture Soundtrack,1996,rock,2:53,rb:777396485
+yes,setlist 2x,Rock,Thunderclap Newman,Something in the Air,Hollywood Dream,1970,classicrock,4:05,rb:327404540
+yes,setlist 2x,Rock,U2,Mysterious Ways,Achtung Baby,1991,alternative,4:02,rb:1657300791
+yes,setlist 2x,Pop,ABBA,The Winner Takes It All,Super Trouper,1980,poprock,4:50,rb:587579672
+yes,setlist 2x,Pop,Alanis Morissette,Ironic,Jagged Little Pill,1995,poprock,,rb:1005733
+yes,setlist 1x,Pop,Bee Gees,I Started a Joke,Idea,1968,rock,3:23,rb:1695504478
+yes,setlist 2x,Pop,Big Star,O My Soul,Radio City,1974,classicrock,5:44,rb:1018100010
+yes,setlist 2x,Pop,Billy Joel,Uptown Girl,An Innocent Man,1983,rock,2:42,rb:1123300139
+yes,setlist 1x,Pop,Blondie,Look Good in Blue,Blondie,1976,new_wave,2:59,rb:1682700559
+yes,setlist 2x,Pop,Blur,Country House,The Great Escape,1995,alternative,4:03,rb:73950380
+yes,setlist 2x,Pop,Bryan Adams,Summer of '69,Reckless,1984,rock,,rb:783
+yes,setlist 2x,Pop,Celine Dion,My Heart Will Go On,Let's Talk About Love,1997,poprock,4:46,rb:1194300118
+yes,setlist 2x,Pop,Dexys Midnight Runners,Come On Eileen,Too Rye Ay,1982,new_wave,3:47,rb:1123300842
+yes,setlist 2x,Pop,Duran Duran,Hungry Like the Wolf,Rio,1982,poprock,3:54,rb:280
+yes,setlist 2x,Pop,Elvis Costello,Oliver's Army,Armed Forces,1979,new_wave,3:01,rb:1107900276
+yes,setlist 1x,Pop,Elvis Presley,Burning Love,The 50 Greatest Hits,2000,rock,2:55,rb:1695590002
+yes,setlist 2x,Pop,Fleetwood Mac,Go Your Own Way,Rumours,1977,classicrock,3:59,rb:278
+yes,setlist 2x,Pop,Frank Sinatra,"New York, New York",Greatest Hits,1977,other,3:33,rb:830438082
+yes,setlist 1x,Pop,Gorillaz,Clint Eastwood,Gorillaz,2001,alternative,,rb:1005735
+yes,setlist 1x,Pop,Manic Street Preachers,Slash N' Burn,Generation Terrorists,1992,alternative,4:02,rb:870741009
+yes,setlist 1x,Pop,New Order,Love Less,Technique,1989,new_wave,2:57,rb:1774821598
+yes,setlist 2x,Pop,No Doubt,Don't Speak,The Singles 1992-2003,2003,poprock,,at:no doubt|don t speak
+yes,setlist 2x,Pop,Paul McCartney and Wings,Live and Let Die,Live and Let Die Soundtrack,1973,poprock,3:22,rb:1076300228
+yes,setlist 1x,Pop,Prince,I Could Never Take the Place of Your Man,Sign o the Times,1987,rock,6:35,rb:329669890
+yes,setlist 2x,Pop,Prince,Jack U Off,Controversy,1981,new_wave,3:20,rb:655715547
+yes,setlist 2x,Pop,Pulp,Disco 2000,Different Class,1995,poprock,4:40,rb:777728566
+yes,setlist 2x,Pop,Robbie Williams,Strong,I've Been Expecting You,1998,poprock,4:43,rb:669133212
+yes,setlist 2x,Pop,Spin Doctors,Two Princes,Pocket Full of Kryptonite,1991,alternative,,rb:789
+yes,setlist 2x,Pop,Suede,The Power,Dog Man Star,1994,rock,4:37,rb:84392376
+yes,setlist 2x,Pop,Suede,We Are the Pigs,Dog Man Star,1994,rock,4:29,rb:688937975
+yes,setlist 1x,Pop,Talking Heads,Swamp (Live from Stop Making Sense),Stop Making Sense,1984,new_wave,4:36,rb:2053700040
+yes,setlist 1x,Pop,Talking Heads,"Uh Oh, Love Comes to Town",Talking Heads: 77,1977,alternative,2:54,rb:1675600624
+yes,setlist 2x,Pop,The Beach Boys,I Get Around,All Summer Long,1964,rock,2:12,rb:1005600406
+yes,setlist 1x,Pop,The Cars,Just What I Needed,,,rock,,at:the cars|just what i needed
+yes,setlist 2x,Pop,The Police,Roxanne,,,poprock,,at:the police|roxanne
+yes,setlist 1x,Pop,The Zombies,Tell Her No,The Zombies,1965,poprock,,at:the zombies|tell her no
+yes,setlist 2x,Pop,twenty one pilots,Holding on to You,Vessel,2013,hiphoprap,4:30,rb:1856000188
+yes,setlist 2x,Pop,twenty one pilots,House of Gold,Vessel,2013,alternative,3:36,rb:1856000175
+yes,setlist 2x,Pop,Weezer,(Girl We Got A) Good Thing,The White Album,2016,rock,3:29,rb:1038701739
+yes,setlist 2x,Pop,Weezer,I Just Threw Out The Love of My Dreams,Pinkerton,1996,rock,2:40,rb:1038701476
+yes,setlist 2x,Pop,Weezer,L.A. Girlz,The White Album,2016,rock,3:34,rb:1038701742

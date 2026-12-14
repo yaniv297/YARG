@@ -47,15 +47,30 @@ namespace BandCareer.Sim
             var fans = scenes.ToDictionary(x => x, x => s.Fans.TryGetValue(x, out var f) ? (double) f.Everywhere : 0);
             double totalFans = fans.Values.Sum();
 
-            // Who the band's following hears first: the newest A-side, then the one before, then the catalogue.
-            var aSides = outNow.Where(r => !r.BSide).OrderByDescending(r => r.ReleasedOn.Value.Day).ThenByDescending(r => r.Id).ToList();
+            // Who in each scene has already met the band through another of its records (and didn't become a fan):
+            // per recording, the chance a new listener is new to the band, treating the records' audiences as independent.
+            var metBand = scenes.ToDictionary(x => x, x =>
+            {
+                double wp = Math.Max(1, WorldSize(t, x) - fans[x]);
+                return outNow.ToDictionary(r => r.Id, r => r.Scenes.TryGetValue(x, out var au) ? Math.Log(Math.Max(1e-9, 1 - Math.Min(1, au.PublicAware / wp))) : 0.0);
+            });
+            var logNew = metBand.ToDictionary(kv => kv.Key, kv => kv.Value.Values.Sum());
+
+            // The soft attention share: fans hear a new A-side quickly while it is fresh (its pull fades with age), and
+            // releases close together split that attention, so a fan skips some of them. Older releases keep a small
+            // catalogue rate (new fans exploring, old ones coming back).
+            var aSides = outNow.Where(r => !r.BSide).ToList();
+            var fresh = aSides.ToDictionary(r => r.Id, r => Math.Exp(-(today.Day - r.ReleasedOn.Value.Day) / 7.0 / Math.Max(0.1, t.AttentionWeeks)));
+            double freshSum = fresh.Values.Sum();
             var followRate = new Dictionary<int, double>();
-            for (int i = 0; i < aSides.Count; i++) followRate[aSides[i].Id] = i == 0 ? t.FollowNewest : i == 1 ? t.FollowPrevious : t.FollowCatalogue;
+            // A fan's time for the back catalogue is shared too: past CatalogueSplit releases, each older one gets less of it.
+            double catalogue = t.FollowCatalogue * Math.Min(1, t.CatalogueSplit / Math.Max(1.0, aSides.Count));
+            foreach (var r in aSides) followRate[r.Id] = Math.Max(catalogue, t.FollowNewest * fresh[r.Id] * fresh[r.Id] / Math.Pow(Math.Max(1, freshSum), t.AttentionSplit));
             foreach (var b in outNow.Where(r => r.BSide))
             {
                 var rel = s.Releases.FirstOrDefault(x => x.BSide == b.Id);
-                double aRate = rel != null && followRate.TryGetValue(rel.ASide, out var ar) ? ar : t.FollowCatalogue;
-                followRate[b.Id] = aRate * 0.4;
+                double aRate = rel != null && followRate.TryGetValue(rel.ASide, out var ar) ? ar : catalogue;
+                followRate[b.Id] = Math.Max(catalogue, aRate * t.BSideFollow);
             }
 
             // Radio first: this week's playlists decide airplay contacts.
@@ -64,7 +79,7 @@ namespace BandCareer.Sim
             foreach (var rec in outNow)
             {
                 var promo = PromotionContacts(world, s, rec, fans, totalFans);
-                Spark(world, s, rec, fans, events);
+                Spark(world, s, rec, fans, events, outNow.Count);
 
                 int listens = 0;
                 double newEngagedAll = 0;
@@ -80,7 +95,7 @@ namespace BandCareer.Sim
                     // The band's own fans.
                     double unheardFans = Math.Max(0, F - aud.FansHeard);
                     double extraFollow = promo.TryGetValue(("follow", sc), out var cf) && F > 0 ? 1 - Math.Exp(-cf / F) : 0;
-                    double rate = followRate.TryGetValue(rec.Id, out var fr) ? fr : t.FollowCatalogue;
+                    double rate = followRate.TryGetValue(rec.Id, out var fr) ? fr : catalogue;
                     double fanNew = unheardFans * (1 - (1 - rate) * (1 - extraFollow));
 
                     // Everyone else: contacts reach unique new people, saturating on the scene's size.
@@ -107,7 +122,9 @@ namespace BandCareer.Sim
                     aud.Core += newCore;
 
                     // New fans: only people hearing it for the first time, once each.
-                    double fanned = Math.Min(engagedPublic, engagedPublic * t.FanConv * att);
+                    // Someone who heard the band's other records and didn't become a fan converts less readily now.
+                    double newToBand = Math.Exp(logNew[sc] - metBand[sc][rec.Id]);
+                    double fanned = Math.Min(engagedPublic, engagedPublic * t.FanConv * att * (newToBand + (1 - newToBand) * t.RepeatConversion));
                     int newFans = (int) Math.Floor(fanned + Frac(s, rec, sc, "fans"));
                     // Fans are people of the scene, counted once across the whole catalogue: never more than the scene holds.
                     newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc])));
@@ -269,13 +286,18 @@ namespace BandCareer.Sim
 
         // ---- sparks ----
 
-        private static void Spark(World world, CareerState s, Recording rec, Dictionary<string, double> fans, List<ListeningEvent> events)
+        /// <summary>
+        /// A rare pickup (playlist, DJ, blog). The band's chance is shared across its catalogue: past SparkCatalogue
+        /// recordings, each one's chance shrinks, so releasing many songs doesn't buy many more tickets.
+        /// </summary>
+        private static void Spark(World world, CareerState s, Recording rec, Dictionary<string, double> fans, List<ListeningEvent> events, int recordingsOut)
         {
             var t = world.Tuning.Release;
             var rng = Rng.For(s.Seed, "spark", rec.Id, s.Today.Day);
             double best = world.Scenes.Max(x => Appeal(world, s, rec, x.Id));
             double momentum = 1 + Math.Min(2, rec.LastListens / 5000.0);
-            double p = t.SparkBase * Math.Exp((best - t.LikeMid) / t.SparkAppealScale) * momentum * Math.Pow(t.SparkRepeatFactor, rec.Sparks);
+            double share = Math.Min(1, t.SparkCatalogue / Math.Max(1.0, recordingsOut));
+            double p = t.SparkBase * Math.Exp((best - t.LikeMid) / t.SparkAppealScale) * momentum * share * Math.Pow(t.SparkRepeatFactor, rec.Sparks);
             if (!rng.Chance(Math.Min(0.2, p))) return;
 
             // Which scene: usually one the band is known in, sometimes one it isn't (a crossover can start here).

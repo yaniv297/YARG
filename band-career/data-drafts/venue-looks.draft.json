@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "note": "DRAFT for T37 (2026-12-15). Picks a YARG venue for a gig, most specific first: byVenue (a look-alike for that real venue), then byTierScene (tier + the venue's main scene), then byTier, then the player's normal rotation. Each list is tried in order; entries that are not installed are skipped; if a list has none installed, go to the next level. Among installed entries of the chosen list, pick by a stable hash of our venue id, so a given venue always gets the same stage. Tiers follow tuning.json maxCapacity [150, 400, 1000, 2500, 5000]. 'match' strings are tried against the Addressable key, the .yarground file name (no extension) and the venue's display name, case-insensitive.",
+
+  "yargVenues": {
+    "outdoor-concert": {
+      "name": "Outdoor Concert", "author": "Axel",
+      "match": ["Venue/OutdoorConcert", "Outdoor Concert", "Outdoor_Concert"],
+      "source": "official (YARC Launcher marketplace; also YARG remote catalog on nightly/dev)",
+      "hasBand": true, "tiers": [1, 2, 3], "look": "small open-air stage: truss, patterned backdrop, PA stacks, crowd on grass at night"
+    },
+    "church-rave": {
+      "name": "Church Rave", "author": "Axel",
+      "match": ["Venue/Church", "Church Rave", "Church_Rave"],
+      "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
+      "hasBand": true, "tiers": [2, 3], "look": "church nave with balconies, stained glass, neon wings behind the band, chequered floor",
+      "resembles": ["union-chapel", "cadogan-hall"]
+    },
+    "magia-alliance-hq": {
+      "name": "Magia Alliance HQ", "author": "Agentevil",
+      "match": ["Venue/MagiaAlliance", "Magia Alliance HQ", "Magia_Alliance_HQ"],
+      "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
+      "hasBand": true, "tiers": [2, 3, 4, 5], "look": "fantasy hell: red sky, fire and stone, glowing round stage, crystal spikes"
+    },
+    "tunnel-trip": {
+      "name": "Tunnel Trip", "author": "Axel",
+      "match": ["Venue/TunnelTrip", "Tunnel Trip", "Tunnel_Trip"],
+      "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
+      "hasBand": true, "tiers": [1, 2, 3, 4, 5], "look": "psychedelic swirl tunnel, no room and no crowd"
+    },
+    "outdoor-festival": {
+      "name": "Outdoor Festival", "author": "Axel",
+      "match": ["Venue/Festival", "Outdoor Festival", "Outdoor_Festival"],
+      "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
+      "hasBand": true, "tiers": [4, 5], "look": "giant festival main stage, lighting rig, big crowd"
+    },
+    "gh2-arena": {
+      "name": "GH2 Arena", "author": "gonakillya (port of Guitar Hero II's arena)",
+      "match": ["GH2 Arena", "GH2_Arena", "The Arena"],
+      "source": "community (Nexus Mods, nexusmods.com/yarg/mods/1)",
+      "hasBand": "unknown", "tiers": [5], "look": "arena (Guitar Hero II)"
+    },
+    "electrodrome": {
+      "name": "Mario Kart 8 - Electrodrome", "author": "JeremyDoesSS",
+      "match": ["Electrodrome", "Mario Kart 8 - Electrodrome"],
+      "source": "community (Nexus Mods, nexusmods.com/yarg/mods/4)",
+      "hasBand": "unknown", "tiers": [4, 5], "look": "neon nightclub / dance hall, lots of non-reactive lights"
+    },
+    "moes-tavern": {
+      "name": "The Simpsons Hit and Run - Moe's Tavern", "author": "unknown (Nexus)",
+      "match": ["Moe's Tavern", "Moes Tavern", "The Simpsons Hit and Run - Moe's Tavern"],
+      "source": "community (Nexus Mods, nexusmods.com/yarg/mods/3)",
+      "hasBand": "unknown", "tiers": [1], "look": "cartoon bar (Simpsons); a pub, but a jokey one"
+    }
+  },
+
+  "notForGigs": {
+    "note": "Installed venues that should never be picked for a gig: no band or stage. Keep them out of gig picks; the normal rotation may still use them.",
+    "venues": ["Vibe House Xmas", "Chill Vibe Desk", "Spooky Vibe Desk", "Vibe House Thanksgiving",
+               "Basic Audio Visualizer", "Starfield Visualizer", "Synthwave Sunset", "Soundshader Lines", "Radial Glow",
+               "Sonic Adventure 2 Chao Lobby", "Guitar Hero World Tour - Recording Studio", "default"],
+    "studio": ["Guitar Hero World Tour - Recording Studio"]
+  },
+
+  "byVenue": {
+    "union-chapel": ["church-rave"],
+    "cadogan-hall": ["church-rave"]
+  },
+
+  "byTierScene": {
+    "1": {
+      "indie": ["outdoor-concert"],
+      "rock":  ["moes-tavern", "outdoor-concert"],
+      "pop":   ["outdoor-concert"],
+      "punk":  ["moes-tavern", "outdoor-concert"],
+      "metal": ["magia-alliance-hq"],
+      "folk":  ["church-rave"],
+      "prog":  ["tunnel-trip"]
+    },
+    "2": {
+      "indie": ["outdoor-concert"],
+      "rock":  ["outdoor-concert"],
+      "pop":   ["outdoor-concert"],
+      "punk":  ["outdoor-concert"],
+      "metal": ["magia-alliance-hq"],
+      "folk":  ["church-rave"],
+      "prog":  ["tunnel-trip"]
+    },
+    "3": {
+      "indie": ["church-rave", "outdoor-concert"],
+      "rock":  ["outdoor-concert"],
+      "pop":   ["outdoor-concert"],
+      "punk":  ["outdoor-concert"],
+      "metal": ["magia-alliance-hq"],
+      "folk":  ["church-rave"],
+      "prog":  ["tunnel-trip", "church-rave"]
+    },
+    "4": {
+      "indie": ["outdoor-festival"],
+      "rock":  ["outdoor-festival", "gh2-arena"],
+      "pop":   ["electrodrome", "outdoor-festival"],
+      "punk":  ["outdoor-festival"],
+      "metal": ["magia-alliance-hq"],
+      "folk":  ["church-rave"],
+      "prog":  ["tunnel-trip"]
+    },
+    "5": {
+      "indie": ["outdoor-festival"],
+      "rock":  ["gh2-arena", "outdoor-festival"],
+      "pop":   ["electrodrome", "outdoor-festival"],
+      "punk":  ["outdoor-festival"],
+      "metal": ["magia-alliance-hq", "gh2-arena"],
+      "folk":  ["outdoor-festival"],
+      "prog":  ["tunnel-trip", "outdoor-festival"]
+    }
+  },
+
+  "byTier": {
+    "1": ["outdoor-concert", "moes-tavern"],
+    "2": ["outdoor-concert"],
+    "3": ["outdoor-concert", "church-rave"],
+    "4": ["outdoor-festival", "gh2-arena"],
+    "5": ["outdoor-festival", "gh2-arena"]
+  }
+}

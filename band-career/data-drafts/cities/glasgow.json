@@ -1,0 +1,267 @@
+{
+  "format": 1,
+  "id": "glasgow",
+  "name": "Glasgow",
+  "country": "GB",
+  "region": "UK",
+  "lat": 55.8642,
+  "lon": -4.2518,
+  "currency": "£",
+  "currencyCode": "GBP",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 12500,
+    "rock": 12500,
+    "pop": 14000,
+    "punk": 4000,
+    "metal": 5000,
+    "folk": 3500,
+    "prog": 1000
+  },
+  "venues": [
+    {
+      "id": "the-old-hairdressers",
+      "name": "The Old Hairdresser's",
+      "area": "City Centre",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "the-glad-cafe",
+      "name": "The Glad Cafe",
+      "area": "Shawlands",
+      "capacity": 120,
+      "scenes": {
+        "folk": 0.4,
+        "prog": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "bloc-glasgow",
+      "name": "Bloc+",
+      "area": "Bath Street",
+      "capacity": 120,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "the-13th-note",
+      "name": "The 13th Note",
+      "area": "Merchant City",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.35,
+        "metal": 0.3,
+        "rock": 0.2,
+        "indie": 0.15
+      }
+    },
+    {
+      "id": "broadcast-glasgow",
+      "name": "Broadcast",
+      "area": "Sauchiehall Street",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "the-hug-and-pint",
+      "name": "The Hug and Pint",
+      "area": "Great Western Road",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "nice-n-sleazy",
+      "name": "Nice N Sleazy",
+      "area": "Sauchiehall Street",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "ivory-blacks",
+      "name": "Ivory Blacks",
+      "area": "Oswald Street",
+      "capacity": 250,
+      "scenes": {
+        "metal": 0.7,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "stereo-glasgow",
+      "name": "Stereo",
+      "area": "Renfield Lane",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "king-tuts",
+      "name": "King Tut's Wah Wah Hut",
+      "area": "St Vincent Street",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.4,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "audio-glasgow",
+      "name": "Audio",
+      "area": "Midland Street",
+      "capacity": 300,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "cottiers",
+      "name": "Cottiers Theatre",
+      "area": "West End",
+      "capacity": 400,
+      "scenes": {
+        "folk": 0.6,
+        "prog": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "st-andrews-in-the-square",
+      "name": "St Andrew's in the Square",
+      "area": "Merchant City",
+      "capacity": 400,
+      "scenes": {
+        "folk": 0.8,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "saint-lukes",
+      "name": "Saint Luke's",
+      "area": "Calton",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.4,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "oran-mor",
+      "name": "Òran Mór",
+      "area": "West End",
+      "capacity": 500,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "classic-grand",
+      "name": "The Classic Grand",
+      "area": "Jamaica Street",
+      "capacity": 600,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "glasgow-garage",
+      "name": "The Garage",
+      "area": "Sauchiehall Street",
+      "capacity": 700,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "qmu",
+      "name": "QMU",
+      "area": "West End",
+      "capacity": 900,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "swg3-galvanizers",
+      "name": "SWG3 Galvanizers",
+      "area": "Finnieston",
+      "capacity": 1250,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "barrowland",
+      "name": "Barrowland Ballroom",
+      "area": "Gallowgate",
+      "capacity": 1900,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "glasgow-royal-concert-hall",
+      "name": "Glasgow Royal Concert Hall",
+      "area": "Buchanan Street",
+      "capacity": 2400,
+      "scenes": {
+        "folk": 0.5,
+        "prog": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "o2-academy-glasgow",
+      "name": "O2 Academy Glasgow",
+      "area": "Gorbals",
+      "capacity": 2500,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.2,
+        "pop": 0.1
+      }
+    }
+  ]
+}

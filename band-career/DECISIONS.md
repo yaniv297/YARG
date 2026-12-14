@@ -384,3 +384,66 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - **The test:** Band A (safe rock, 98%, conventional, decent songs) vs Band B (ambitious distinctive alternative rock, 91%, several exceptional songs). B must be able to have the more successful career. "If Band A consistently wins because of its accuracy, we've built a rhythm-game progression system rather than a music-industry simulation."
 - **The story to validate:** a song's lukewarm live debut, released anyway, becomes an unexpected hit, and six months later the crowd at that venue sings it back.
 - **Hold further design changes until the combined CareerSim results.** The systems are interconnected now; tuning one in isolation can do harm.
+
+## S3 albums grilling (started 2026-12-15)
+
+### Round 1 (Yaniv)
+- **EPs and albums together** in S3 (EP 3–6 tracks, album ~8–14); compilations, live albums, deluxe later.
+- **Making one:** every track mastered; an album project collects recordings over several sessions, ~1 studio day per track, around gigs; released singles go on the album without re-recording.
+- **Two layers:** each track keeps its own S2 life; the album has its own listeners (whole-record plays, slower but more devoted fans). Album pull from its best tracks, strength all the way through, and identity (not genre purity; eclectic can be a strong identity).
+- **Yaniv: album identity is derived from the songs,** with extra weight on the opener, the singles and the closer. A record full of sad or emotional songs is received as a sad album: not a bad thing, just what it is. Albums have a name and artwork.
+- **Reviews and artistic reputation** in S3, separate from sales.
+- **Eras:** each album defines the band's sound at the time; **fans react to the sound** (embrace, drift, new scenes arrive).
+- **Out of S3:** labels (S4); money stays fixed placeholder prices.
+
+### Round 1 refinements (ChatGPT, approved, 2026-12-15)
+- **Formats are guidelines:** single 1–2 tracks / 3–12 min, EP 3–6 / 12–30 min, album 8–14 / 30–65 min. Five long prog pieces is an album; 16 two-minute punk songs is an album. The player picks the format, validated on duration and count together.
+- **Album projects stay editable until finalised:** add/remove tracks, reorder, replace a take, record more than ends up on it, keep unused recordings for later singles/B-sides/albums, release advance singles while it's still in development (and rethink the album after one).
+- **Whole-album appeal is distinct from its tracks' commercial appeal.** Four legitimate outcomes: the debut (two huge singles, little interest in the rest), the cult classic (no hits, loved as a whole), the breakthrough (hits + album + acclaim), the difficult follow-up (commercial disappointment, a new generation of devoted fans). An album without an obvious single can be a masterpiece.
+- **No automatic "filler":** songs have no inherent quality; a less catchy or less popular track (interludes, quiet tracks, experiments, long instrumentals) can matter a lot to the whole. Album reception is not an average of its tracks' commercial potential.
+- **Sequencing matters for albums, modestly:** openers and closers, contrast in energy and mood, development, long similar stretches, climaxes, immediate vs demanding balance. No invisible formula to satisfy.
+- **A hidden, save-specific album resonance** besides each track's recorded resonance.
+- **Critics have tastes, like audiences:** independent press (distinctiveness, identity), mainstream press (songwriting, impact, accessibility), underground publications (commitment to their culture), prog press (ambition, composition, musicianship), singer-songwriter press (lyrics, emotion), retrospective critics (longevity, influence, development). Tendencies, not formulas. **Complexity and experimentalism must never automatically win:** a great punk, pop or folk record can get exceptional reviews. Publications disagree sometimes. Retrospective reassessment: a commercial disappointment can become the band's defining achievement years later.
+- **Eras across all 22 attributes,** not genre or scene: two indie albums can be very different directions.
+- **Public identity evolves gradually,** from releases, how they did, and what's played live. A failed experiment barely moves it; a successful one can redefine the band.
+- **Fans don't automatically dislike change;** some love unpredictability.
+- **Song / recording / release stay separate,** so nothing is counted twice across releases.
+- Goal: after ten fictional years you can rank your own discography. "The game should give you a history worth being nostalgic about."
+
+### Accuracy fix: approved, applied after the combined results (Yaniv, 2026-12-15)
+- Smooth execution curve `[[0.70,-0.15],[0.80,-0.07],[0.90,0.01],[0.95,0.05],[1.00,0.09]]` (−0.15 below 70%), FC a separate +0.12, rough/slowed −0.25; `reception.fitKnee` 0.45 → 0.65. Report: `reports/execution-vs-choice-2026-12-15.md` (Band B beats Band A 32/40 vs 10/40 today).
+- Apply once the combined CareerSim results are in, then re-run CareerSim with it.
+- Later: a modest chart-difficulty touch from YARG's per-instrument intensity, and a cut below Expert (closes the Easy-FC exploit).
+
+### S3 round 2 (ChatGPT, approved by Yaniv, 2026-12-15)
+- Execution fix approved (apply after the combined results). **Difficulty adjustment stays modest:** chart tiers are unreliable across customs; never penalise a player for choosing a difficulty that suits them.
+- **An album's profile keeps averages, variation and sequential development** per attribute. Ten medium songs ≠ five quiet + five explosive ≠ a build from quiet to overwhelming. Use all three for descriptions, reviews and reactions.
+- **Be conservative with coherence and sequencing.** Contrast is not incompatibility (Something in the Way, Within You Without You, The Battle of Evermore, the White Album, OK Computer); sustained sameness is not boring (shoegaze, ambient, doom, singer-songwriter). **Neither variety nor uniformity is rewarded automatically.**
+- **Critics have persistent editorial identities and a history with the band** (one that championed you early may sour when you go commercial; another may finally discover you). **Critical attention** (how many cover you) is separate from **critical acclaim**; being reviewed at all is a sign of relevance.
+- **Retrospective acclaim must not depend on later commercial success.** It comes from sustained listening, devoted fan attachment, rediscovery, critical reconsideration and how the album relates to the band's later artistic development. An obscure band's overlooked masterpiece can stay its most acclaimed record.
+- **Three identities:** current artistic direction (what the band makes now; changes at once), public identity (what most people associate with the band; catches up slowly), historical identity (the eras). Players being frustrated that people still know them for ten-year-old material is a good story.
+- **Appetite for new material and tolerance of stylistic change are separate.** A fan can want new songs that sound exactly like the last album.
+- **Later album tracks can become surprise favourites** despite less first exposure ("track nine becoming the most loved song on the record").
+- Approved: advance and later singles, album campaigns, unequal track exposure, permanent unused recordings, custom artwork, a modest pull toward recent material live, album resonance, publications with tastes, artistic reputation independent of sales.
+- **Overriding rule:** "The simulation shouldn't become a machine that tells us how to make a good record. It should be a machine that tells us what happened after we made the record we wanted to make." Album-level effects modest; no objectively correct answers.
+
+### S3 round 3 notes (Yaniv, 2026-12-15)
+- **Sequencing is important.** There's no correct order, but **a strong opener matters**: more than the small opener/closer effect first proposed.
+- **Publications of many kinds:** different types of publications and critics, with different personalities, preferences and genres (not one generic press).
+- **No ranking feature (Yaniv):** "rank your discography" meant the emotional experience of loving some songs and records more than others, not a rating screen. Dropped.
+- **Each album should feel like a character:** its own sound in words, its era, its press, its life story (release, singles, reviews, the songs people took to, how it's seen years later). The album page tells that story.
+
+### S3 round 3: approved with refinements (ChatGPT + Yaniv, 2026-12-15). Design closed; no further rounds.
+- **Q1:** album shape is taste, not quality. **Album resonance must not dominate:** it adds uncertainty and occasional surprises, never makes track choice irrelevant. **Samplers vs committed listeners:** people sampling an album may stop early (the opener decides how many continue); committed whole-album listeners hear every track.
+- **Q2–Q3:** publications with persistent identities and a history with the band; a publication championing you before anyone else is a memorable part of the band's story. **An obscure debut can get no reviews at all;** attention is earned.
+- **Q4:** 3/5/10 years are internal reassessment checkpoints, **not guaranteed articles:** something is written only when there's a story (no mechanical anniversary stream). **Opinion moves both ways:** acclaim can fade, a neglected record can become a classic.
+- **Q5:** **one unusual release doesn't start an era** (an experimental B-side, a Christmas single, an acoustic EP). Temporary departure vs sustained change; eras emerge from the body of work. Renaming eras approved.
+- **Q6:** **fans can be won back:** someone who left after album three can return with album five. Fan relationships are never irreversible.
+- **Q7:** CareerSim must show each approach can succeed, none with an inherent artistic advantage (audiences, commercial potential and reception differ): short straightforward punk album; long ambitious prog album; very eclectic double album; consistent atmospheric shoegaze album; commercial singles-led album; intimate album with no obvious singles; radical reinvention.
+- Q8 (ranking screen) dropped; albums feel like characters instead.
+
+### S3: picking album tracks (Yaniv, 2026-12-15)
+- **Free choice stays.** The player can make whatever album they want.
+- **A suggestion helper.** Once a few tracks are chosen, the game suggests songs from the library that would fit what's there so far (sound, mood, scene). It's a list the player can ignore. It never ranks the songs already chosen, so it doesn't break the "no ranking feature" ruling.
+- **At most 3 songs by the same original artist on one album.** A real artist wouldn't put more than three of one artist's songs on a record. The cap is tunable (default 3), and a 4th song is refused with a plain message.
+- **No weak-track penalty (Yaniv, 2026-12-15).** A weaker track never pulls an album's appeal down. It gets fewer listeners of its own, samplers may stop before it, and a review may mention it. (This replaces the spec's "belonging" softening.)

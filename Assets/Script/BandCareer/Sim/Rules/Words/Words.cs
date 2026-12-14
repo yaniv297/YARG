@@ -41,9 +41,27 @@ namespace BandCareer.Sim
     {
         // ---- gig report ----
 
+        /// <summary>A gig is "the first in a while" after this many days without one.</summary>
+        public const int LongGapDays = 35;
+        /// <summary>Not sold out but at least this share of capacity: "nearly sold out".</summary>
+        public const double NearlySoldOutShare = 0.85;
+        /// <summary>Crowd shares for the "who came" lines.</summary>
+        public const double FriendsShare = 0.5, OwnFansShare = 0.6, StrangersShare = 0.8;
+        /// <summary>A scene "warms" when fans it already had (at least the minimum) grew by this share tonight.</summary>
+        public const int WarmingMinFans = 5;
+        public const double WarmingGrowth = 0.25;
+        /// <summary>Earlier gigs at a venue before it counts as a regular haunt.</summary>
+        public const int RegularVenueGigs = 4;
+        /// <summary>How often the common context lines (return visits, fans or strangers) are mentioned when they apply.</summary>
+        public const double CommonContextChance = 0.5;
+
         /// <summary>
         /// The headline, paragraph and per-song words for a played gig. <paramref name="state"/> is the state after the gig
-        /// (or any state of the same band: only its seed and repertoire are read).
+        /// (or any later state of the same band): only its seed, repertoire, gig history and inbox are read, and only the
+        /// parts from before this gig (gig ids are handed out in order), so a later re-read gives the same words.
+        /// The wording steers away from the band's last few gig reports (<see cref="WordVariety"/>), and adds at most two
+        /// context lines: one about where and when (first gig, first time here, a regular haunt, the first gig in a while)
+        /// and one about who came (biggest crowd, nearly sold out, a scene warming up, mates, fans or strangers).
         /// </summary>
         public static GigReportText GigReport(World world, CareerState state, GigResult r)
         {
@@ -52,35 +70,53 @@ namespace BandCareer.Sim
             int gigId = r.Record.Id;
             string currency = world.City.Currency ?? "";
             var rng = Rng.For(state.Seed, "words", "gig", gigId);
+            var recent = WordVariety.RecentGigReports(state, gigId);
             var text = new GigReportText();
             bool played = r.Slots.Any(s => s.Reaction != null);
             var band = ReactionBandOf(t, r.Reaction);
+            string v = venue.Name;
+
+            string Say(string[] pool, string n = null, string song = null, string scene = null) =>
+                Fill(WordVariety.Pick(pool, ref rng, recent), venue: v, n: n, song: song, scene: scene);
 
             // headline
-            if (r.CutShort) text.Headline = Fill(Pick(WordTemplates.HeadlineCutShort, ref rng), venue: venue.Name);
-            else if (!played) text.Headline = Fill(Pick(WordTemplates.HeadlineNothing, ref rng), venue: venue.Name);
-            else text.Headline = Fill(Pick(WordTemplates.Headline[(int) band], ref rng), venue: venue.Name);
+            if (r.CutShort) text.Headline = Say(WordTemplates.HeadlineCutShort);
+            else if (!played) text.Headline = Say(WordTemplates.HeadlineNothing);
+            else text.Headline = Say(WordTemplates.Headline[(int) band]);
 
             var parts = new List<string>();
             int att = r.Crowd.Attendance;
+            var earlier = state.Gigs.Where(g => g.Id < gigId).OrderBy(g => g.Id).ToList();
+
+            // where and when (optional)
+            var when = WhereAndWhen(earlier, r, band, played, ref rng);
+            if (when != null) parts.Add(Say(when));
 
             // how the night went
-            if (played) parts.Add(Pick(WordTemplates.Night[(int) band], ref rng));
-            else parts.Add(Pick(WordTemplates.NothingPlayed, ref rng));
+            parts.Add(Say(played ? WordTemplates.Night[(int) band] : WordTemplates.NothingPlayed));
 
             // how full it was
             var full = FullBandOf(t, att, venue.Capacity);
-            parts.Add(Fill(Pick(WordTemplates.Full[(int) full], ref rng), venue: venue.Name, n: att.ToString(CultureInfo.InvariantCulture)));
+            string attN = att.ToString(CultureInfo.InvariantCulture);
+            parts.Add(Say(WordTemplates.Full[(int) full], n: attN));
             if (r.Crowd.SoldOut)
             {
                 int turned = r.Crowd.TurnedAway;
-                parts.Add(turned > 0
-                    ? Fill(Pick(WordTemplates.SoldOut, ref rng), venue: venue.Name, n: turned.ToString(CultureInfo.InvariantCulture))
-                    : Pick(WordTemplates.SoldOutNoQueue, ref rng));
+                parts.Add(turned > 0 ? Say(WordTemplates.SoldOut, n: turned.ToString(CultureInfo.InvariantCulture)) : Say(WordTemplates.SoldOutNoQueue));
+            }
+
+            // the new-fans line names the scene that grew most; the "who came" line won't name it again
+            var top = r.Fans.Where(f => f.NewCasual >= t.NewFansHandful).OrderByDescending(f => f.NewCasual).ThenBy(f => f.SceneId, StringComparer.Ordinal).FirstOrDefault();
+
+            // who came (optional)
+            if (played)
+            {
+                var who = WhoCame(world, earlier, r, venue, top?.SceneId, ref rng, out string warmScene);
+                if (who != null) parts.Add(Say(who, scene: warmScene));
             }
 
             // money
-            parts.Add(MoneyLine(currency, r, ref rng));
+            parts.Add(MoneyLine(currency, r, ref rng, recent));
 
             // notable songs
             var heard = r.Slots.Where(s => s.Reaction != null && s.Performance.Outcome != SlotOutcome.Skipped).ToList();
@@ -89,9 +125,9 @@ namespace BandCareer.Sim
                 var best = heard.OrderByDescending(s => s.Reaction.Reaction).ThenBy(s => s.Position).First();
                 var worst = heard.OrderBy(s => s.Reaction.Reaction).ThenBy(s => s.Position).First();
                 if (best.Reaction.Reaction >= t.ReactionFine && best != worst)
-                    parts.Add(Fill(Pick(WordTemplates.BestSong, ref rng), song: TitleOf(state, best.SongKey)));
+                    parts.Add(Say(best.Reaction.Reaction >= t.ReactionWarm ? WordTemplates.BestSong : WordTemplates.BestSongModest, song: TitleOf(state, best.SongKey)));
                 if (worst.Reaction.Reaction < t.ReactionFlat && worst != best)
-                    parts.Add(Fill(Pick(WordTemplates.WorstSong, ref rng), song: TitleOf(state, worst.SongKey)));
+                    parts.Add(Say(WordTemplates.WorstSong, song: TitleOf(state, worst.SongKey)));
             }
 
             // new fans
@@ -101,44 +137,104 @@ namespace BandCareer.Sim
             int fanBand = FansBandOf(t, newFaces);
             if (fanBand > 0)
             {
-                string faces = Pick(WordTemplates.NewFaces[fanBand], ref rng);
-                var top = r.Fans.Where(f => f.NewCasual >= t.NewFansHandful).OrderByDescending(f => f.NewCasual).ThenBy(f => f.SceneId, StringComparer.Ordinal).FirstOrDefault();
-                if (top != null) faces += " " + Fill(Pick(WordTemplates.Spreading, ref rng), scene: SceneName(world, top.SceneId));
+                string faces = Say(WordTemplates.NewFaces[fanBand]);
+                if (top != null) faces += " " + Say(WordTemplates.Spreading, scene: SceneName(world, top.SceneId));
                 parts.Add(faces);
             }
 
-            if (promoted > 0) parts.Add(Pick(WordTemplates.Promoted, ref rng));
+            if (promoted > 0) parts.Add(Say(WordTemplates.Promoted));
 
             // trouble
             if (r.BadGig)
             {
-                string bad = Fill(Pick(WordTemplates.BadGig, ref rng), venue: venue.Name);
-                if (drifted > 0) bad = Pick(WordTemplates.Drifted, ref rng) + " " + bad;
+                string bad = Say(WordTemplates.BadGig);
+                if (drifted > 0) bad = Say(WordTemplates.Drifted) + " " + bad;
                 parts.Add(bad);
             }
 
-            if (r.CutShort) parts.Add(Fill(Pick(WordTemplates.CutShort, ref rng), venue: venue.Name));
+            if (r.CutShort) parts.Add(Say(WordTemplates.CutShort));
 
             text.Body = string.Join(" ", parts);
 
+            var tonight = new List<string>();
             foreach (var slot in r.Slots)
             {
                 string w = slot.Reaction != null
-                    ? SongCrowd(state, gigId, slot.SongKey, slot.Performance.Outcome, slot.Reaction.Reaction, world)
-                    : SongCrowd(state, gigId, slot.SongKey, SlotOutcome.NotReached, 0, world);
+                    ? SongCrowd(state, gigId, slot.SongKey, slot.Performance.Outcome, slot.Reaction.Reaction, world, tonight)
+                    : SongCrowd(state, gigId, slot.SongKey, SlotOutcome.NotReached, 0, world, tonight);
+                tonight.Insert(0, w);
                 text.Songs.Add(new SongCrowdLine { SongKey = slot.SongKey, Title = TitleOf(state, slot.SongKey), Words = w });
             }
 
             return text;
         }
 
+        /// <summary>
+        /// The "where and when" context pool, or null: the first gig ever, the first in a while, the first time at this
+        /// venue, a regular haunt, a return visit. Counted from the band's gig history before this gig (the same as
+        /// VenueRelation.TimesPlayed and LastGigDate as they stood before the gig).
+        /// </summary>
+        private static string[] WhereAndWhen(List<GigRecord> earlier, GigResult r, ReactionBand band, bool played, ref Rng rng)
+        {
+            if (earlier.Count == 0) return WordTemplates.CtxFirstGigEver;
+            int gap = r.Record.Date.DaysSince(earlier[earlier.Count - 1].Date);
+            if (played && gap >= LongGapDays) return band <= ReactionBand.Fine ? WordTemplates.CtxLongGapGood : WordTemplates.CtxLongGapBad;
+            int here = earlier.Count(g => g.VenueId == r.Record.VenueId);
+            if (here == 0) return WordTemplates.CtxFirstTimeHere;
+            bool mention = rng.Chance(CommonContextChance);
+            if (!mention) return null;
+            if (here >= RegularVenueGigs) return WordTemplates.CtxRegular;
+            return here == 1 ? WordTemplates.CtxSecondTimeHere : WordTemplates.CtxBackAgain;
+        }
+
+        /// <summary>
+        /// The "who came" context pool, or null: the biggest crowd so far, a near sell-out, a scene warming to the band,
+        /// mostly mates, mostly fans, mostly strangers. <paramref name="scene"/> is set for the warming line.
+        /// </summary>
+        private static string[] WhoCame(World world, List<GigRecord> earlier, GigResult r, VenueDef venue, string namedScene, ref Rng rng, out string scene)
+        {
+            scene = null;
+            var crowd = r.Crowd;
+            int att = crowd.Attendance;
+            if (att <= 0) return null;
+            if (earlier.Count >= 2 && att > earlier.Max(g => g.Attendance)) return WordTemplates.CtxBiggestCrowd;
+            if (!crowd.SoldOut && venue.Capacity > 0 && att < venue.Capacity && att >= NearlySoldOutShare * venue.Capacity)
+                return WordTemplates.CtxNearlySoldOut;
+
+            var warm = r.Fans
+                .Where(f => f.SceneId != null && f.SceneId != namedScene)
+                .Select(f => (f.SceneId, before: f.DevotedBefore + f.CasualBefore, after: f.DevotedAfter + f.CasualAfter))
+                .Where(x => x.before >= WarmingMinFans && x.after - x.before >= Math.Max(1, x.before * WarmingGrowth))
+                .OrderByDescending(x => x.after - x.before).ThenBy(x => x.SceneId, StringComparer.Ordinal)
+                .FirstOrDefault();
+            if (warm.SceneId != null)
+            {
+                scene = SceneName(world, warm.SceneId);
+                return WordTemplates.CtxSceneWarming;
+            }
+
+            double friends = crowd.Count(CrowdGroup.Friends) / (double) att;
+            double fans = (crowd.Count(CrowdGroup.Devoted) + crowd.Count(CrowdGroup.Casual)) / (double) att;
+            double locals = crowd.Count(CrowdGroup.Local) / (double) att;
+            if (friends >= FriendsShare) return WordTemplates.CtxFriends;
+            bool mention = rng.Chance(CommonContextChance);
+            if (!mention) return null;
+            if (fans >= OwnFansShare) return WordTemplates.CtxOwnFans;
+            if (locals >= StrangersShare) return WordTemplates.CtxStrangers;
+            return null;
+        }
+
         /// <summary>How one song went down on one night, in words ("went down a storm", "fell flat").</summary>
-        public static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world)
+        public static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world) =>
+            SongCrowd(state, gigId, songKey, outcome, reaction, world, null);
+
+        /// <summary>As above, steering away from <paramref name="usedTonight"/> (the words of the songs before it, newest first).</summary>
+        private static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world, IReadOnlyList<string> usedTonight)
         {
             var rng = Rng.For(state.Seed, "words", "gig", gigId, "song", songKey);
-            if (outcome == SlotOutcome.NotReached) return Pick(WordTemplates.SongNotReached, ref rng);
-            if (outcome == SlotOutcome.Skipped) return Pick(WordTemplates.SongSkipped, ref rng);
-            return Pick(WordTemplates.SongCrowd[(int) ReactionBandOf(world.Tuning.Words, reaction)], ref rng);
+            if (outcome == SlotOutcome.NotReached) return WordVariety.Pick(WordTemplates.SongNotReached, ref rng, usedTonight);
+            if (outcome == SlotOutcome.Skipped) return WordVariety.Pick(WordTemplates.SongSkipped, ref rng, usedTonight);
+            return WordVariety.Pick(WordTemplates.SongCrowd[(int) ReactionBandOf(world.Tuning.Words, reaction)], ref rng, usedTonight);
         }
 
         /// <summary>The milestone message for a first sell-out.</summary>
@@ -157,10 +253,11 @@ namespace BandCareer.Sim
         public static WordsMessage RepDamaged(World world, CareerState state, int gigId)
         {
             var rng = Rng.For(state.Seed, "words", "reputation", gigId);
+            var recent = WordVariety.Recent(state, m => m.Kind == "reputation" && m.GigId < gigId, WordVariety.OtherMemory);
             return new WordsMessage
             {
-                Title = Pick(WordTemplates.RepDamagedTitle, ref rng),
-                Body = Pick(WordTemplates.RepDamagedBody, ref rng),
+                Title = WordVariety.Pick(WordTemplates.RepDamagedTitle, ref rng, recent),
+                Body = WordVariety.Pick(WordTemplates.RepDamagedBody, ref rng, recent),
             };
         }
 
@@ -193,28 +290,35 @@ namespace BandCareer.Sim
             return 4;
         }
 
-        private static string MoneyLine(string currency, GigResult r, ref Rng rng)
+        private static string MoneyLine(string currency, GigResult r, ref Rng rng, IReadOnlyList<string> recent)
         {
             string fee = currency + r.Fee.ToString(CultureInfo.InvariantCulture);
             string costs = currency + r.Costs.ToString(CultureInfo.InvariantCulture);
             string net = currency + Math.Abs(r.Net).ToString(CultureInfo.InvariantCulture);
             string[] pool = r.Fee == 0 ? WordTemplates.MoneyNoFee : r.Net > 0 ? WordTemplates.MoneyProfit : r.Net < 0 ? WordTemplates.MoneyLoss : WordTemplates.MoneyEven;
-            return Fill(Pick(pool, ref rng), fee: fee, costs: costs, net: net);
+            return Fill(WordVariety.Pick(pool, ref rng, recent), fee: fee, costs: costs, net: net);
         }
 
         // ---- booking and cancellation ----
 
-        /// <summary>The promoter's reply to a booking request, written for the inbox.</summary>
+        /// <summary>
+        /// The promoter's reply to a booking request, written for the inbox. A yes steers away from the last few booking
+        /// messages; a refusal reads the same as <see cref="RefusalReason"/>, so it is picked by the seed alone.
+        /// </summary>
         public static WordsMessage BookingAnswer(World world, CareerState state, VenueDef venue, GameDate date, BookingAnswer answer)
         {
             var rng = Rng.For(state.Seed, "words", "booking", venue.Id, date.Day, answer.Reason);
             string d = date.ToString();
             if (answer.Accepted)
+            {
+                var recent = WordVariety.Recent(state, m => m.Kind == "booking", WordVariety.OtherMemory);
                 return new WordsMessage
                 {
-                    Title = Fill(Pick(WordTemplates.BookedTitle, ref rng), venue: venue.Name),
-                    Body = Fill(Pick(WordTemplates.BookedBody, ref rng), venue: venue.Name, date: d),
+                    Title = Fill(WordVariety.Pick(WordTemplates.BookedTitle, ref rng, recent), venue: venue.Name),
+                    Body = Fill(WordVariety.Pick(WordTemplates.BookedBody, ref rng, recent), venue: venue.Name, date: d),
                 };
+            }
+
             return new WordsMessage
             {
                 Title = Fill(Pick(WordTemplates.RefusedTitle, ref rng), venue: venue.Name),
@@ -246,10 +350,11 @@ namespace BandCareer.Sim
         public static WordsMessage Cancellation(World world, CareerState state, VenueDef venue, int bookingId, bool late, int cost, GameDate until)
         {
             var rng = Rng.For(state.Seed, "words", "cancel", bookingId);
+            var recent = WordVariety.Recent(state, m => m.Kind == "cancel", WordVariety.OtherMemory);
             return new WordsMessage
             {
-                Title = Fill(Pick(WordTemplates.CancelTitle, ref rng), venue: venue.Name),
-                Body = Fill(Pick(late ? WordTemplates.CancelLate : WordTemplates.CancelEarly, ref rng),
+                Title = Fill(WordVariety.Pick(WordTemplates.CancelTitle, ref rng, recent), venue: venue.Name),
+                Body = Fill(WordVariety.Pick(late ? WordTemplates.CancelLate : WordTemplates.CancelEarly, ref rng, recent),
                     venue: venue.Name, date: until.ToString(), cost: (world.City.Currency ?? "") + cost.ToString(CultureInfo.InvariantCulture)),
             };
         }
@@ -361,6 +466,94 @@ namespace BandCareer.Sim
             return template
                 .Replace("{venue}", venue).Replace("{n}", n).Replace("{song}", song).Replace("{scene}", scene)
                 .Replace("{date}", date).Replace("{fee}", fee).Replace("{costs}", costs).Replace("{net}", net).Replace("{cost}", cost);
+        }
+    }
+    /// <summary>
+    /// Seeded variant picking that steers away from wording the band has just read. Still deterministic: the same state
+    /// gives the same words, and every pick takes exactly one draw from the RNG whatever the history.
+    /// A variant counts as used when its fixed words (the text between its placeholders) appear, in order, in a recent
+    /// message. Unused variants are preferred; when every variant was used, the one used longest ago wins.
+    /// </summary>
+    public static class WordVariety
+    {
+        /// <summary>Gig reports looked back over.</summary>
+        public const int GigMemory = 5;
+        /// <summary>Release, booking, cancellation and reputation messages looked back over.</summary>
+        public const int OtherMemory = 6;
+        /// <summary>Templates with fewer fixed letters than this are never counted as used (too short to tell).</summary>
+        public const int MinFixedLength = 6;
+
+        /// <summary>The bodies and titles of the band's gig reports before <paramref name="gigId"/>, newest first.</summary>
+        public static List<string> RecentGigReports(CareerState state, int gigId) =>
+            Recent(state, m => m.Kind == "gig" && m.GigId.HasValue && m.GigId.Value < gigId, GigMemory);
+
+        /// <summary>The last <paramref name="count"/> inbox messages that match, newest first, as "title\nbody".</summary>
+        public static List<string> Recent(CareerState state, Func<Message, bool> which, int count)
+        {
+            var list = new List<string>();
+            if (state?.Inbox == null) return list;
+            for (int i = state.Inbox.Count - 1; i >= 0 && list.Count < count; i--)
+            {
+                var m = state.Inbox[i];
+                if (m != null && which(m)) list.Add((m.Title ?? "") + "\n" + (m.Body ?? ""));
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// One variant, preferring those not seen in <paramref name="recent"/> (newest first). With no history this is a
+        /// plain seeded pick.
+        /// </summary>
+        public static string Pick(string[] variants, ref Rng rng, IReadOnlyList<string> recent)
+        {
+            if (variants.Length == 0) return "";
+            if (recent == null || recent.Count == 0) return variants[rng.Int(0, variants.Length)];
+
+            var age = new int[variants.Length];
+            int oldest = -1;
+            for (int i = 0; i < variants.Length; i++)
+            {
+                age[i] = recent.Count; // unused
+                for (int j = 0; j < recent.Count; j++)
+                {
+                    if (!UsedIn(variants[i], recent[j])) continue;
+                    age[i] = j;
+                    break;
+                }
+
+                oldest = Math.Max(oldest, age[i]);
+            }
+
+            var candidates = new List<int>();
+            for (int i = 0; i < variants.Length; i++)
+                if (age[i] == oldest) candidates.Add(i);
+            return variants[candidates[rng.Int(0, candidates.Count)]];
+        }
+
+        /// <summary>True when the fixed words of <paramref name="template"/> appear, in order, in <paramref name="text"/>.</summary>
+        public static bool UsedIn(string template, string text)
+        {
+            if (string.IsNullOrEmpty(template) || string.IsNullOrEmpty(text)) return false;
+            int pos = 0, fixedLength = 0, i = 0;
+            while (i < template.Length)
+            {
+                int open = template.IndexOf('{', i);
+                int close = open < 0 ? -1 : template.IndexOf('}', open);
+                int end = open < 0 || close < 0 ? template.Length : open;
+                if (end > i)
+                {
+                    string piece = template.Substring(i, end - i);
+                    int at = text.IndexOf(piece, pos, StringComparison.OrdinalIgnoreCase);
+                    if (at < 0) return false;
+                    pos = at + piece.Length;
+                    fixedLength += piece.Trim().Length;
+                }
+
+                i = open < 0 || close < 0 ? template.Length : close + 1;
+            }
+
+            return fixedLength >= MinFixedLength;
         }
     }
 }

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Balance and exploit checks for the Band Career Sim (T13). Reads the live data in Assets/StreamingAssets/BandCareer. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>GigSim</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Seeds run in parallel and allocate a lot; one GC heap per core keeps every core busy (about 2x on CareerSim). -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../tests/Sim/BandCareer.Sim.csproj" />
+  </ItemGroup>
+</Project>

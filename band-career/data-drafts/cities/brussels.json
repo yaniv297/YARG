@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "brussels",
+  "name": "Brussels",
+  "country": "BE",
+  "region": "Western Europe",
+  "lat": 50.8503,
+  "lon": 4.3517,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 8000,
+    "rock": 11000,
+    "pop": 16000,
+    "punk": 2500,
+    "metal": 4500,
+    "folk": 1500,
+    "prog": 1500
+  },
+  "venues": [
+    {
+      "id": "cafe-central-brussels",
+      "name": "Café Central",
+      "area": "Saint-Géry",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "bonnefooi",
+      "name": "Bonnefooi",
+      "area": "Saint-Géry",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.5,
+        "indie": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "the-music-village",
+      "name": "The Music Village",
+      "area": "Grand-Place",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "rock-classic-bar",
+      "name": "Rock Classic Bar",
+      "area": "Centre",
+      "capacity": 120,
+      "scenes": {
+        "rock": 0.5,
+        "metal": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "witloof-bar",
+      "name": "Witloof Bar (Botanique)",
+      "area": "Saint-Josse",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "ateliers-claus",
+      "name": "Les Ateliers Claus",
+      "area": "Saint-Gilles",
+      "capacity": 200,
+      "scenes": {
+        "punk": 0.4,
+        "prog": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "botanique-rotonde",
+      "name": "Rotonde (Botanique)",
+      "area": "Saint-Josse",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "ab-club",
+      "name": "AB Club",
+      "area": "Centre",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "atelier-210",
+      "name": "Atelier 210",
+      "area": "Etterbeek",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "magasin-4",
+      "name": "Magasin 4",
+      "area": "Canal",
+      "capacity": 400,
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.5
+      }
+    },
+    {
+      "id": "beursschouwburg",
+      "name": "Beursschouwburg",
+      "area": "Centre",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.5,
+        "prog": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "vk-brussels",
+      "name": "VK",
+      "area": "Molenbeek",
+      "capacity": 650,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "botanique-orangerie",
+      "name": "Orangerie (Botanique)",
+      "area": "Saint-Josse",
+      "capacity": 650,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "flagey-studio-4",
+      "name": "Flagey Studio 4",
+      "area": "Ixelles",
+      "capacity": 800,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "la-madeleine",
+      "name": "La Madeleine",
+      "area": "Centre",
+      "capacity": 1400,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "ancienne-belgique",
+      "name": "Ancienne Belgique",
+      "area": "Centre",
+      "capacity": 2000,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "punk": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "cirque-royal",
+      "name": "Cirque Royal",
+      "area": "Centre",
+      "capacity": 2000,
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "bozar",
+      "name": "BOZAR Henry Le Boeuf Hall",
+      "area": "Mont des Arts",
+      "capacity": 2100,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    }
+  ]
+}

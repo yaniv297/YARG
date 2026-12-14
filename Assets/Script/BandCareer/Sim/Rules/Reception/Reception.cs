@@ -40,6 +40,7 @@ namespace BandCareer.Sim
             double resonance = Resonance.Live(state.Seed, perf.SongKey, t.Resonance);
             double execution = ExecutionOf(t.Execution, perf);
             state.Reputation.TryGetValue(perf.SongKey, out var reputation);
+            var released = ReleasedRecording(state, perf.SongKey);
 
             bd.Add("resonance", resonance);
             bd.Add("execution", execution, perf.Outcome + " " + perf.Percent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + (perf.FullCombo ? " FC" : ""));
@@ -49,7 +50,7 @@ namespace BandCareer.Sim
             for (int i = 0; i < crowd.Segments.Count; i++)
             {
                 var seg = crowd.Segments[i];
-                double fit, newMaterial, familiar = 0, warmth = 0, devotedWarmth = 0, recognition = 0, attachment = 0;
+                double fit, newMaterial, familiar = 0, warmth = 0, devotedWarmth = 0, recognition = 0, attachment = 0, liking = 0;
                 string scene = seg.SceneId;
 
                 if (seg.Group == CrowdGroup.Friends || scene == null)
@@ -68,6 +69,20 @@ namespace BandCareer.Sim
                         recognition = Math.Min(1, memory.Known / fans.Total);
                         attachment = memory.Attachment;
                         familiar = recognition * (t.WRecog + t.WAttach * attachment);
+                    }
+                    else if (seg.Group == CrowdGroup.Local && released != null)
+                    {
+                        // S2: locals may have heard the record (S2-singles "Gigs"). Kept apart on purpose:
+                        //  - recognition = awareness only (who has heard it), never popularity;
+                        //  - liking = how strangers take the record, from its appeal, never the fans' S1 attachment.
+                        // They fill the same familiarity slot as the fans' recognition × attachment.
+                        // With nothing released this branch never runs: S1 unchanged.
+                        recognition = LocalRecognition(world, released, scene);
+                        if (recognition > 0)
+                        {
+                            liking = LocalLiking(world, state, released, scene);
+                            familiar = recognition * (t.WRecog + t.WAttach * liking);
+                        }
                     }
 
                     newMaterial = -t.WNew * (1 - sceneDef.NewMaterialAppetite) * (1 - recognition);
@@ -89,8 +104,12 @@ namespace BandCareer.Sim
                 part.Add("newMaterial", newMaterial);
                 part.Add("noise", noise);
                 part.Add("warmth", warmth + devotedWarmth);
-                part.Add("recognition", recognition);
+                if (released != null && seg.Group == CrowdGroup.Local && scene != null)
+                    part.Add("recognition", recognition, "from the record: " + Aware(released, scene).ToString("0", System.Globalization.CultureInfo.InvariantCulture)
+                                                         + " aware worldwide, London audience " + world.SceneAudience(scene));
+                else part.Add("recognition", recognition);
                 part.Add("attachment", attachment);
+                if (liking != 0) part.Add("liking (record appeal)", liking, "locals who heard the record");
                 part.Add("familiar", familiar);
             }
 
@@ -98,6 +117,64 @@ namespace BandCareer.Sim
             bd.Value = result.Reaction;
             return result;
         }
+
+        // ---- released songs (S2) ----
+
+        /// <summary>The song's recording that is out today, or null. One recording per song in S2; the earliest out wins.</summary>
+        public static Recording ReleasedRecording(CareerState state, string songKey)
+        {
+            Recording best = null;
+            foreach (var r in state.Recordings)
+            {
+                if (r.SongKey != songKey || !r.IsOut(state.Today)) continue;
+                if (best == null || r.ReleasedOn.Value < best.ReleasedOn.Value) best = r;
+            }
+
+            return best;
+        }
+
+        /// <summary>
+        /// How much of a crowd segment knows a song, 0..1. Fans: what the band's scene fans know (S1-rules 4.7, record
+        /// listening included). Locals: the London share of the people aware of the released recording, over the city's
+        /// scene audience (0 when nothing is out, as in S1). Friends: 0.
+        /// </summary>
+        public static double Recognition(World world, CareerState state, CrowdSegment seg, string songKey)
+        {
+            string scene = seg.SceneId;
+            if (scene == null || seg.Group == CrowdGroup.Friends) return 0;
+            if (seg.IsFan)
+            {
+                if (!state.Reputation.TryGetValue(songKey, out var rep) || !rep.Scenes.TryGetValue(scene, out var memory)) return 0;
+                return state.Fans.TryGetValue(scene, out var fans) && fans.Total > 0 ? Math.Min(1, memory.Known / fans.Total) : 0;
+            }
+
+            var released = ReleasedRecording(state, songKey);
+            return released == null ? 0 : LocalRecognition(world, released, scene);
+        }
+
+        /// <summary>Locals who have heard the record: aware people (fans and public, worldwide) × the London share / the city's scene audience.</summary>
+        public static double LocalRecognition(World world, Recording rec, string sceneId)
+        {
+            int audience = world.SceneAudience(sceneId);
+            if (audience <= 0) return 0;
+            return Math.Min(1, Aware(rec, sceneId) * world.Tuning.Release.LondonShare / audience);
+        }
+
+        /// <summary>
+        /// How much the locals who heard the record like it, 0..1, from the record's appeal only: the share who liked it ×
+        /// how much those care (the weekly listening model's Like and Attach). The rest heard it once and shrugged, so they
+        /// count as 0. Not the fans' attachment (SceneSongMemory) and not popularity. Never below 0: the record model has
+        /// no "known and disliked" for strangers.
+        /// </summary>
+        public static double LocalLiking(World world, CareerState state, Recording rec, string sceneId)
+        {
+            var t = world.Tuning.Release;
+            double appeal = Listening.Appeal(world, state, rec, sceneId);
+            return Listening.Like(t, appeal) * Listening.Attach(t, appeal);
+        }
+
+        private static double Aware(Recording rec, string sceneId) =>
+            rec.Scenes.TryGetValue(sceneId, out var a) ? a.FansHeard + a.PublicAware : 0;
 
         public static SongPerformance Simulate(World world, CareerState state, RepertoireEntry entry)
         {

@@ -17,6 +17,8 @@ namespace GigSim
             The exploit scenarios of S1-rules 4.10, each over many seeds: PASS or FLAG with the numbers.
   pacing    [--scenes indie,punk,folk] [--gigs 60] [--seed 1] [--seeds 10] [--policy best|climb] [--percent 0.93] [--all] [--quiet]
             One band per scene from day 1: per-gig table, then first sell-out and first gig at each tier.
+  career    [--scenes ...] [--strategies live,quarterly,onebig,frequent,livefav,untested,niche,crossover] [--years 5] [--seeds 6] [--percent 0.93]
+            [--detail --seed 1]  CareerSim (S2): years of weekly gigs plus a release strategy; fans, biggest songs, single shapes.
 
 All commands take --root <repo> (default: found from the binary) and are deterministic.";
 
@@ -33,6 +35,7 @@ All commands take --root <repo> (default: found from the binary) and are determi
                     case "matrix": return MatrixCmd.Run(rig, a);
                     case "scenarios": return ScenariosCmd.Run(rig, a);
                     case "pacing": return PacingCmd.Run(rig, a);
+                    case "career": return CareerCmd.Run_(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

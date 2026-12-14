@@ -1,0 +1,67 @@
+using System;
+using System.Collections.Generic;
+
+namespace BandCareer.Sim
+{
+    public sealed partial class CareerState
+    {
+        /// <summary>
+        /// The hand-written deep copy behind Clone(). Every field of every state class is copied; nothing mutable is
+        /// shared with the original. Result equals FromJson(ToJson()), including dictionary order.
+        /// </summary>
+        private CareerState Copy() => new CareerState
+        {
+            Version = Version,
+            BandName = BandName,
+            Seed = Seed,
+            CityId = CityId,
+            StartedOn = StartedOn,
+            Today = Today,
+            Funds = Funds,
+            Buzz = Buzz,
+            FriendsGigs = FriendsGigs,
+            LastGigDate = LastGigDate,
+            FirstSellOutDone = FirstSellOutDone,
+            FirstSungBackDone = FirstSungBackDone,
+            LiveRepDamagedUntil = LiveRepDamagedUntil,
+            NextId = NextId,
+            Fans = StateCopy.Dict(Fans, f => f?.Copy()),
+            Repertoire = StateCopy.Dict(Repertoire, r => r?.Copy()),
+            Bookings = StateCopy.List(Bookings, b => b?.Copy()),
+            Venues = StateCopy.Dict(Venues, v => v?.Copy()),
+            Reputation = StateCopy.Dict(Reputation, r => r?.Copy()),
+            Inbox = StateCopy.List(Inbox, m => m?.Copy()),
+            Gigs = StateCopy.List(Gigs, g => g?.Copy()),
+            Recordings = StateCopy.List(Recordings, r => r?.Copy()),
+            Releases = StateCopy.List(Releases, r => r?.Copy()),
+            Promotions = StateCopy.List(Promotions, p => p?.Copy()),
+            Airplay = StateCopy.List(Airplay, a => a?.Copy()),
+        };
+    }
+
+    /// <summary>Collection helpers for the state deep copy. Strings, enums and GameDate are immutable and copied by value.</summary>
+    internal static class StateCopy
+    {
+        public static List<T> List<T>(List<T> src, Func<T, T> copy)
+        {
+            if (src == null) return null;
+            var res = new List<T>(src.Count);
+            foreach (var x in src) res.Add(copy(x));
+            return res;
+        }
+
+        /// <summary>A fresh dictionary filled in the source's enumeration order, like a JSON round trip.</summary>
+        public static Dictionary<string, T> Dict<T>(Dictionary<string, T> src, Func<T, T> copy)
+        {
+            if (src == null) return null;
+            var res = new Dictionary<string, T>(src.Count);
+            foreach (var kv in src) res.Add(kv.Key, copy(kv.Value));
+            return res;
+        }
+
+        /// <summary>LibrarySong lives in World/ (no Copy of its own); it's small, so it's copied too rather than shared.</summary>
+        public static LibrarySong Of(LibrarySong s) => s == null
+            ? null
+            : new LibrarySong { Key = s.Key, Artist = s.Artist, Title = s.Title, Genre = s.Genre, LengthSeconds = s.LengthSeconds };
+    }
+}

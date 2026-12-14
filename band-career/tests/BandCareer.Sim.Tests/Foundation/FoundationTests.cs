@@ -220,7 +220,7 @@ namespace BandCareer.Sim.Tests
             }
 
             Assert.That(world.Tuning.Tiers.Fee[0], Is.EqualTo(60));
-            Assert.That(world.Tuning.Reception.Execution.Fc, Is.EqualTo(0.15));
+            Assert.That(world.Tuning.Reception.Execution.Fc, Is.EqualTo(0.2));
         }
     }
 }

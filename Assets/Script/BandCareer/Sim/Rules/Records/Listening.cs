@@ -1,0 +1,387 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    public enum ListeningEventKind
+    {
+        Released,
+        Spark,
+        RadioAdded,
+        RadioDropped,
+        NewPeak,
+    }
+
+    /// <summary>Something that happened to a recording this week (words and inbox read these).</summary>
+    public sealed class ListeningEvent
+    {
+        public ListeningEventKind Kind;
+        public int RecordingId;
+        public string SceneId;
+        public int Listens;
+    }
+
+    /// <summary>
+    /// The Monday tick for releases (specs/S2-singles.md "The weekly listening model"). People, not listens:
+    /// only people who haven't heard a recording yet count as exposure or can become fans, so repeat listens never
+    /// feed word of mouth or conversion. Runs on a state the caller already owns (inside Continue).
+    /// </summary>
+    public static class Listening
+    {
+        public static List<ListeningEvent> Week(World world, CareerState s)
+        {
+            var t = world.Tuning.Release;
+            var events = new List<ListeningEvent>();
+            var today = s.Today;
+            var outNow = s.Recordings.Where(r => r.IsOut(today)).ToList();
+            if (outNow.Count == 0) return events;
+
+            foreach (var rel in s.Releases.Where(r => r.Date <= today && !r.Reported))
+            {
+                rel.Reported = true;
+                events.Add(new ListeningEvent { Kind = ListeningEventKind.Released, RecordingId = rel.ASide });
+            }
+
+            var scenes = world.Scenes.Select(x => x.Id).ToList();
+            var fans = scenes.ToDictionary(x => x, x => s.Fans.TryGetValue(x, out var f) ? (double) f.Everywhere : 0);
+            double totalFans = fans.Values.Sum();
+
+            // Who the band's following hears first: the newest A-side, then the one before, then the catalogue.
+            var aSides = outNow.Where(r => !r.BSide).OrderByDescending(r => r.ReleasedOn.Value.Day).ThenByDescending(r => r.Id).ToList();
+            var followRate = new Dictionary<int, double>();
+            for (int i = 0; i < aSides.Count; i++) followRate[aSides[i].Id] = i == 0 ? t.FollowNewest : i == 1 ? t.FollowPrevious : t.FollowCatalogue;
+            foreach (var b in outNow.Where(r => r.BSide))
+            {
+                var rel = s.Releases.FirstOrDefault(x => x.BSide == b.Id);
+                double aRate = rel != null && followRate.TryGetValue(rel.ASide, out var ar) ? ar : t.FollowCatalogue;
+                followRate[b.Id] = aRate * 0.4;
+            }
+
+            // Radio first: this week's playlists decide airplay contacts.
+            var radio = Radio(world, s, outNow, events);
+
+            foreach (var rec in outNow)
+            {
+                var promo = PromotionContacts(world, s, rec, fans, totalFans);
+                Spark(world, s, rec, fans, events);
+
+                int listens = 0;
+                double newEngagedAll = 0;
+                var wom = new Dictionary<string, double>();
+                foreach (var sc in scenes)
+                {
+                    double W = WorldSize(t, sc);
+                    double F = fans[sc];
+                    var aud = rec.In(sc);
+                    double appeal = Appeal(world, s, rec, sc);
+                    double att = Attach(t, appeal);
+
+                    // The band's own fans.
+                    double unheardFans = Math.Max(0, F - aud.FansHeard);
+                    double extraFollow = promo.TryGetValue(("follow", sc), out var cf) && F > 0 ? 1 - Math.Exp(-cf / F) : 0;
+                    double rate = followRate.TryGetValue(rec.Id, out var fr) ? fr : t.FollowCatalogue;
+                    double fanNew = unheardFans * (1 - (1 - rate) * (1 - extraFollow));
+
+                    // Everyone else: contacts reach unique new people, saturating on the scene's size.
+                    double Wp = Math.Max(1, W - F);
+                    double contacts = aud.Pending
+                                      + (promo.TryGetValue(("public", sc), out var pc) ? pc : 0)
+                                      + (radio.TryGetValue((rec.Id, sc), out var rc) ? rc : 0);
+                    aud.Pending = 0;
+                    double unheard = Math.Max(0, Wp - aud.PublicAware);
+                    double publicNew = unheard * (1 - Math.Exp(-contacts / Wp));
+
+                    double likeFans = Like(t, appeal + t.FanWarmth);
+                    double likePublic = Like(t, appeal);
+                    double engagedFans = fanNew * likeFans;
+                    double engagedPublic = publicNew * likePublic;
+                    double newEngaged = engagedFans + engagedPublic;
+                    double newCore = newEngaged * t.CoreShare * att * att;
+
+                    // Listening this week: first listens of new people + returning listens.
+                    double plays = fanNew + publicNew
+                                   + aud.Engaged * t.PlaysBase * (1 + t.PlaysAttach * att)
+                                   + aud.Core * t.CorePlays;
+                    aud.Engaged += newEngaged - newCore;
+                    aud.Core += newCore;
+
+                    // New fans: only people hearing it for the first time, once each.
+                    double fanned = Math.Min(engagedPublic, engagedPublic * t.FanConv * att);
+                    int newFans = (int) Math.Floor(fanned + Frac(s, rec, sc, "fans"));
+                    // Fans are people of the scene, counted once across the whole catalogue: never more than the scene holds.
+                    newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc])));
+                    if (newFans > 0)
+                    {
+                        AddFans(t, s, sc, newFans);
+                        fans[sc] += newFans; // later recordings this week see them as fans, not as people to convert
+                    }
+                    rec.FansWon += newFans;
+
+                    aud.FansHeard += fanNew + newFans;
+                    aud.PublicAware += publicNew - newFans;
+                    ReputationFromListening(world, s, rec, sc, fanNew, appeal + t.FanWarmth, F);
+
+                    // Drift: people move on, slower the more they care.
+                    aud.Engaged *= t.RetainLow + (t.RetainHigh - t.RetainLow) * att;
+                    aud.Core *= t.CoreRetain;
+
+                    // Word of mouth for next week comes only from this week's newly engaged.
+                    double w = newEngaged * t.Wom * att;
+                    if (w > 0) wom[sc] = w;
+                    newEngagedAll += newEngaged;
+
+                    aud.LastListens = (int) Math.Round(plays);
+                    aud.LastNewListeners = (int) Math.Round(fanNew + publicNew);
+                    listens += aud.LastListens;
+                }
+
+                SpreadWordOfMouth(t, rec, wom, scenes);
+                Clean(rec);
+
+                rec.WeeklyListens.Add(listens);
+                rec.TotalListens += listens;
+                if (listens > rec.PeakListens)
+                {
+                    rec.PeakListens = listens;
+                    rec.PeakWeek = rec.WeeklyListens.Count;
+                }
+
+                rec.Popularity = Popularity(world, s, rec);
+            }
+
+            return events;
+        }
+
+        // ---- appeal ----
+
+        /// <summary>How strongly a scene's listeners respond to this recording, in appeal points (reaction scale).</summary>
+        public static double Appeal(World world, CareerState s, Recording rec, string sceneId)
+        {
+            var t = world.Tuning;
+            var scene = world.Scenes.First(x => x.Id == sceneId);
+            var profile = s.Repertoire.TryGetValue(rec.SongKey, out var e) ? world.Songs.Profile(e.Song) : world.Songs.Profile(rec.SongKey);
+            double fit = Fit.Of(profile, scene);
+            double fitTerm = t.Reception.WFit * Reception.Saturate(fit, t.Reception.FitKnee);
+            double res = Resonance.Recorded(s.Seed, rec.SongKey, t.Reception.Resonance, t.Release.ResonanceCorrelation);
+            double noise = Rng.For(s.Seed, "appeal", rec.Id, sceneId).Signed(t.Release.AppealNoise);
+            return fitTerm + res + rec.Quality + noise;
+        }
+
+        public static double Like(ReleaseTuning t, double appeal) => 1 / (1 + Math.Exp(-(appeal - t.LikeMid) / t.LikeWidth));
+
+        public static double Attach(ReleaseTuning t, double appeal) =>
+            Math.Max(0, Math.Min(1, t.AttachBase + t.AttachSlope * (appeal - t.LikeMid)));
+
+        public static double WorldSize(ReleaseTuning t, string sceneId) =>
+            t.WorldSize != null && t.WorldSize.TryGetValue(sceneId, out var n) ? n : t.DefaultWorldSize;
+
+        // ---- promotion ----
+
+        private static Dictionary<(string, string), double> PromotionContacts(World world, CareerState s, Recording rec, Dictionary<string, double> fans, double totalFans)
+        {
+            var t = world.Tuning.Release;
+            var outp = new Dictionary<(string, string), double>();
+            foreach (var p in s.Promotions.Where(p => p.RecordingId == rec.Id && p.Kind != PromotionKind.RadioPitch && p.Start <= s.Today))
+            {
+                int week = (s.Today.Day - p.Start.Day) / 7;
+                if (week >= t.PromotionWeeks) continue;
+                double reach, follow, compatible;
+                switch (p.Kind)
+                {
+                    case PromotionKind.CampaignSmall: reach = t.CampaignSmallReach * Math.Pow(t.CampaignDecay, week); follow = t.CampaignFollowing; compatible = t.CampaignCompatible; break;
+                    case PromotionKind.CampaignBig: reach = t.CampaignBigReach * Math.Pow(t.CampaignDecay, week); follow = t.CampaignFollowing; compatible = t.CampaignCompatible; break;
+                    default: reach = t.VideoReach * Math.Pow(t.VideoDecay, week); follow = 0.1; compatible = t.VideoCompatible; break;
+                }
+
+                if (reach < 1) continue;
+                double general = Math.Max(0, 1 - follow - compatible);
+                if (totalFans <= 0) { general += follow; follow = 0; }
+
+                var compatW = world.Scenes.ToDictionary(x => x.Id, x => Math.Max(0, Appeal(world, s, rec, x.Id) - t.LikeMid + 0.15) * WorldSize(t, x.Id));
+                double compatSum = compatW.Values.Sum();
+                if (compatSum <= 0) { general += compatible; compatible = 0; }
+                double worldSum = world.Scenes.Sum(x => WorldSize(t, x.Id));
+
+                foreach (var sc in world.Scenes.Select(x => x.Id))
+                {
+                    if (follow > 0) Add(outp, ("follow", sc), reach * follow * fans[sc] / totalFans);
+                    double pub = reach * general * WorldSize(t, sc) / worldSum;
+                    if (compatible > 0) pub += reach * compatible * compatW[sc] / compatSum;
+                    Add(outp, ("public", sc), pub);
+                }
+            }
+
+            return outp;
+        }
+
+        private static void Add<TK>(Dictionary<TK, double> d, TK k, double v) => d[k] = (d.TryGetValue(k, out var x) ? x : 0) + v;
+
+        // ---- radio ----
+
+        private static Dictionary<(int, string), double> Radio(World world, CareerState s, List<Recording> outNow, List<ListeningEvent> events)
+        {
+            var t = world.Tuning.Release;
+            var contacts = new Dictionary<(int, string), double>();
+            double bandFans = s.Fans.Values.Sum(f => (double) f.Everywhere);
+            double known = t.RadioUnknownFloor + (1 - t.RadioUnknownFloor) * bandFans / (bandFans + t.RadioKnownHalf);
+            foreach (var sc in world.Scenes.Select(x => x.Id))
+            {
+                double W = WorldSize(t, sc);
+                foreach (var rec in outNow)
+                {
+                    var on = s.Airplay.FirstOrDefault(a => a.OnAir && a.SceneId == sc && a.RecordingId == rec.Id);
+                    var rng = Rng.For(s.Seed, "radio", sc, rec.Id, s.Today.Day);
+                    if (on != null)
+                    {
+                        on.Weeks++;
+                        int recent = rec.In(sc).LastListens;
+                        double drop = t.RadioDropBase + t.RadioDropPerWeek * on.Weeks;
+                        if (rec.Scenes.TryGetValue(sc, out var aud) && aud.LastNewListeners < aud.LastListens * 0.1) drop *= 1.5;
+                        if (rng.Chance(drop))
+                        {
+                            on.DroppedOn = s.Today;
+                            events.Add(new ListeningEvent { Kind = ListeningEventKind.RadioDropped, RecordingId = rec.Id, SceneId = sc, Listens = recent });
+                        }
+                        else contacts[(rec.Id, sc)] = W * t.RadioReach * Math.Pow(t.RadioDecay, on.Weeks - 1);
+                        continue;
+                    }
+
+                    if (s.Airplay.Any(a => a.SceneId == sc && a.RecordingId == rec.Id)) continue; // a station never comes back to a song in S2
+                    bool pitched = s.Promotions.Any(p => p.RecordingId == rec.Id && p.Kind == PromotionKind.RadioPitch && p.Start <= s.Today
+                                                         && (s.Today.Day - p.Start.Day) / 7 < t.RadioPitchWeeks);
+                    int listensHere = rec.Scenes.TryGetValue(sc, out var a2) ? a2.LastListens : 0;
+                    if (!pitched && listensHere < t.RadioUnpitchedMinListens) continue;
+                    double appeal = Appeal(world, s, rec, sc);
+                    double momentum = 1 + Math.Min(2, listensHere / 2000.0);
+                    double p = t.RadioAddPitched * (pitched ? 1 : t.RadioUnpitchedFactor) * Math.Exp((appeal - t.LikeMid) / t.RadioAppealScale) * momentum * known;
+                    if (rng.Chance(Math.Min(0.9, p)))
+                    {
+                        s.Airplay.Add(new Airplay { SceneId = sc, RecordingId = rec.Id, AddedOn = s.Today, Weeks = 1, Pitched = pitched });
+                        contacts[(rec.Id, sc)] = W * t.RadioReach;
+                        events.Add(new ListeningEvent { Kind = ListeningEventKind.RadioAdded, RecordingId = rec.Id, SceneId = sc });
+                    }
+                }
+            }
+
+            return contacts;
+        }
+
+        // ---- sparks ----
+
+        private static void Spark(World world, CareerState s, Recording rec, Dictionary<string, double> fans, List<ListeningEvent> events)
+        {
+            var t = world.Tuning.Release;
+            var rng = Rng.For(s.Seed, "spark", rec.Id, s.Today.Day);
+            double best = world.Scenes.Max(x => Appeal(world, s, rec, x.Id));
+            double momentum = 1 + Math.Min(2, rec.LastListens / 5000.0);
+            double p = t.SparkBase * Math.Exp((best - t.LikeMid) / t.SparkAppealScale) * momentum * Math.Pow(t.SparkRepeatFactor, rec.Sparks);
+            if (!rng.Chance(Math.Min(0.2, p))) return;
+
+            // Which scene: usually one the band is known in, sometimes one it isn't (a crossover can start here).
+            bool elsewhere = rng.Chance(t.SparkElsewhere) || fans.Values.Sum() <= 0;
+            var weights = world.Scenes.Select(x =>
+            {
+                double a = Math.Max(0.02, Appeal(world, s, rec, x.Id) - t.LikeMid + 0.2);
+                double w = elsewhere ? a * WorldSize(t, x.Id) : a * fans[x.Id];
+                return (x.Id, w);
+            }).ToList();
+            double sum = weights.Sum(x => x.w);
+            if (sum <= 0) return;
+            double pick = rng.NextDouble() * sum;
+            string sc = weights.Last().Id;
+            foreach (var (id, w) in weights)
+            {
+                if ((pick -= w) <= 0) { sc = id; break; }
+            }
+
+            double size = WorldSize(t, sc) * t.SparkSize * Math.Exp(t.SparkSizeSpread * Normal(ref rng) - t.SparkSizeSpread * t.SparkSizeSpread / 2);
+            rec.In(sc).Pending += size;
+            rec.Sparks++;
+            events.Add(new ListeningEvent { Kind = ListeningEventKind.Spark, RecordingId = rec.Id, SceneId = sc });
+        }
+
+        private static double Normal(ref Rng rng)
+        {
+            double u1 = Math.Max(1e-12, rng.NextDouble()), u2 = rng.NextDouble();
+            return Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2);
+        }
+
+        // ---- word of mouth ----
+
+        private static void SpreadWordOfMouth(ReleaseTuning t, Recording rec, Dictionary<string, double> wom, List<string> scenes)
+        {
+            foreach (var kv in wom)
+            {
+                rec.In(kv.Key).Pending += kv.Value * (1 - t.WomSpill);
+                var others = scenes.Where(x => x != kv.Key).ToList();
+                double sum = others.Sum(x => WorldSize(t, x));
+                foreach (var o in others) rec.In(o).Pending += kv.Value * t.WomSpill * WorldSize(t, o) / sum;
+            }
+        }
+
+        /// <summary>Keeps the save small: a scene entry nobody has heard (and nothing pending) is dropped.</summary>
+        private static void Clean(Recording rec)
+        {
+            foreach (var k in rec.Scenes.Where(kv => kv.Value.FansHeard < 0.5 && kv.Value.PublicAware < 0.5 && kv.Value.Pending < 0.5).Select(kv => kv.Key).ToList())
+                rec.Scenes.Remove(k);
+        }
+
+        // ---- fans and reputation ----
+
+        private static void AddFans(ReleaseTuning t, CareerState s, string sceneId, int n)
+        {
+            var f = s.FansIn(sceneId);
+            int london = (int) Math.Round(n * t.LondonShare);
+            f.Casual += london;
+            f.ElsewhereCasual += n - london;
+        }
+
+        /// <summary>London fans who hear the record now know the song, and their attachment moves with how much they like it (S1-rules 4.7).</summary>
+        private static void ReputationFromListening(World world, CareerState s, Recording rec, string sceneId, double fanNew, double fanAppeal, double fansEverywhere)
+        {
+            if (fanNew <= 0 || fansEverywhere <= 0 || !s.Fans.TryGetValue(sceneId, out var f) || f.Total <= 0) return;
+            double londonNew = fanNew * f.Total / fansEverywhere;
+            var rep = s.ReputationOf(rec.SongKey);
+            if (!rep.Scenes.TryGetValue(sceneId, out var mem))
+            {
+                mem = new SceneSongMemory();
+                rep.Scenes[sceneId] = mem;
+            }
+
+            mem.Known = Math.Min(f.Total, mem.Known + londonNew);
+            double exposure = Math.Min(1, londonNew / f.Total);
+            mem.Attachment += world.Tuning.Resolution.AttachRate * exposure * (fanAppeal - mem.Attachment);
+        }
+
+        /// <summary>A seeded fractional part so small numbers of fans still appear over time without drifting.</summary>
+        private static double Frac(CareerState s, Recording rec, string sceneId, string what) =>
+            Rng.For(s.Seed, what, rec.Id, sceneId, s.Today.Day).NextDouble();
+
+        // ---- popularity ----
+
+        /// <summary>
+        /// 0..100 from the people who currently care: engaged listeners weighted by how much they care, the lasting
+        /// core, and London fans who know the song and like it live. Not a points total: it falls as people move on.
+        /// </summary>
+        public static double Popularity(World world, CareerState s, Recording rec)
+        {
+            var t = world.Tuning.Release;
+            double care = 0;
+            foreach (var kv in rec.Scenes)
+            {
+                double att = Attach(t, Appeal(world, s, rec, kv.Key));
+                care += kv.Value.Engaged * (0.5 + att) + kv.Value.Core * 1.5;
+            }
+
+            care += LiveCare(s, rec.SongKey);
+            return Math.Min(100, t.PopularityPerDecade * Math.Log10(1 + care));
+        }
+
+        internal static double LiveCare(CareerState s, string songKey)
+        {
+            if (!s.Reputation.TryGetValue(songKey, out var rep)) return 0;
+            return rep.Scenes.Values.Sum(m => m.Known * Math.Max(0, m.Attachment));
+        }
+    }
+}

@@ -7,7 +7,7 @@ namespace BandCareer.Sim
     /// Everything that changes during one band's career. Plain data: the Sim serializes it (versioned JSON)
     /// and the game stores it. Commands never mutate the state they're given; they return a new one.
     /// </summary>
-    public sealed class CareerState
+    public sealed partial class CareerState
     {
         public const int CurrentVersion = 1;
 
@@ -24,6 +24,8 @@ namespace BandCareer.Sim
         public int FriendsGigs;
         public GameDate? LastGigDate;
         public bool FirstSellOutDone;
+        /// <summary>The first gig where a crowd sang back a released song has happened (S2 milestone, once per career).</summary>
+        public bool FirstSungBackDone;
         /// <summary>After repeated bad gigs, word gets round: venues are warier and locals stay away until this date.</summary>
         public GameDate? LiveRepDamagedUntil;
         public int NextId = 1;
@@ -39,6 +41,10 @@ namespace BandCareer.Sim
         public Dictionary<string, SongReputation> Reputation = new Dictionary<string, SongReputation>();
         public List<Message> Inbox = new List<Message>();
         public List<GigRecord> Gigs = new List<GigRecord>();
+        public List<Recording> Recordings = new List<Recording>();
+        public List<Release> Releases = new List<Release>();
+        public List<Promotion> Promotions = new List<Promotion>();
+        public List<Airplay> Airplay = new List<Airplay>();
 
         public int TakeId() => NextId++;
 
@@ -46,8 +52,11 @@ namespace BandCareer.Sim
 
         public static CareerState FromJson(string json) => JsonConvert.DeserializeObject<CareerState>(json);
 
-        /// <summary>Deep copy through JSON, so a command can change its copy freely.</summary>
-        public CareerState Clone() => FromJson(ToJson());
+        /// <summary>
+        /// Deep copy, so a command can change its copy freely. Hand-written (CareerState.Copy.cs) and equal to
+        /// FromJson(ToJson()); the Foundation copy tests fail if a new field isn't copied.
+        /// </summary>
+        public CareerState Clone() => Copy();
 
         public SceneFans FansIn(string sceneId)
         {
@@ -87,7 +96,17 @@ namespace BandCareer.Sim
     {
         public int Devoted;
         public int Casual;
+        /// <summary>Fans won by releases who don't live in London. They don't come to London gigs (touring later).</summary>
+        public int ElsewhereDevoted;
+        public int ElsewhereCasual;
+        /// <summary>London fans: the ones who can come to gigs.</summary>
         [JsonIgnore] public int Total => Devoted + Casual;
+        [JsonIgnore] public int Everywhere => Devoted + Casual + ElsewhereDevoted + ElsewhereCasual;
+
+        internal SceneFans Copy() => new SceneFans
+        {
+            Devoted = Devoted, Casual = Casual, ElsewhereDevoted = ElsewhereDevoted, ElsewhereCasual = ElsewhereCasual,
+        };
     }
 
     public sealed class ManualResult
@@ -96,6 +115,8 @@ namespace BandCareer.Sim
         public double Percent;
         public bool FullCombo;
         public GameDate Date;
+
+        internal ManualResult Copy() => new ManualResult { Percent = Percent, FullCombo = FullCombo, Date = Date };
     }
 
     public sealed class RepertoireEntry
@@ -112,6 +133,13 @@ namespace BandCareer.Sim
         public int TimesSimulated;
 
         [JsonIgnore] public bool Debuted => DebutOn.HasValue;
+
+        internal RepertoireEntry Copy() => new RepertoireEntry
+        {
+            Song = StateCopy.Of(Song), AdoptedOn = AdoptedOn, MasteryPoints = MasteryPoints, DebutOn = DebutOn,
+            Recent = StateCopy.List(Recent, r => r?.Copy()), BestPercent = BestPercent, FcCount = FcCount,
+            TimesPlayed = TimesPlayed, TimesSimulated = TimesSimulated,
+        };
     }
 
     public enum BookingStatus
@@ -128,6 +156,8 @@ namespace BandCareer.Sim
         public GameDate Date;
         public GameDate BookedOn;
         public BookingStatus Status;
+
+        internal Booking Copy() => new Booking { Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status };
     }
 
     public sealed class VenueRelation
@@ -141,6 +171,12 @@ namespace BandCareer.Sim
         public int TimesPlayed;
         /// <summary>scene id -> this venue's regulars of that scene who have already seen the band (they don't convert twice).</summary>
         public Dictionary<string, double> Reached = new Dictionary<string, double>();
+
+        internal VenueRelation Copy() => new VenueRelation
+        {
+            LastPlayed = LastPlayed, RefuseUntil = RefuseUntil, RefuseReason = RefuseReason, WaryUntil = WaryUntil,
+            TimesPlayed = TimesPlayed, Reached = StateCopy.Dict(Reached, x => x),
+        };
     }
 
     public sealed class SongReputation
@@ -152,6 +188,12 @@ namespace BandCareer.Sim
         public int PeakCrowd;
         /// <summary>scene id -> memory. Only scenes whose people have actually heard the song.</summary>
         public Dictionary<string, SceneSongMemory> Scenes = new Dictionary<string, SceneSongMemory>();
+
+        internal SongReputation Copy() => new SongReputation
+        {
+            TimesPlayedLive = TimesPlayedLive, TimesSimulated = TimesSimulated, BestReaction = BestReaction,
+            LastReaction = LastReaction, PeakCrowd = PeakCrowd, Scenes = StateCopy.Dict(Scenes, m => m?.Copy()),
+        };
     }
 
     public sealed class SceneSongMemory
@@ -162,6 +204,8 @@ namespace BandCareer.Sim
         public double Attachment;
         /// <summary>Performances seen by this scene's fans.</summary>
         public int Evidence;
+
+        internal SceneSongMemory Copy() => new SceneSongMemory { Known = Known, Attachment = Attachment, Evidence = Evidence };
     }
 
     public sealed class Message
@@ -173,6 +217,8 @@ namespace BandCareer.Sim
         public string Body;
         public bool Read;
         public int? GigId;
+
+        internal Message Copy() => new Message { Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId };
     }
 
     /// <summary>The permanent record of a gig, for history and reports.</summary>
@@ -191,5 +237,12 @@ namespace BandCareer.Sim
         public bool CutShort;
         public List<string> SongKeys = new List<string>();
         public List<SlotOutcome> Outcomes = new List<SlotOutcome>();
+
+        internal GigRecord Copy() => new GigRecord
+        {
+            Id = Id, BookingId = BookingId, VenueId = VenueId, Date = Date, Attendance = Attendance, Capacity = Capacity,
+            SoldOut = SoldOut, Fee = Fee, Costs = Costs, Reaction = Reaction, CutShort = CutShort,
+            SongKeys = StateCopy.List(SongKeys, k => k), Outcomes = StateCopy.List(Outcomes, o => o),
+        };
     }
 }

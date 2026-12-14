@@ -61,7 +61,7 @@ namespace BandCareer.Sim
 
         // ---- Word of mouth ----
         /// <summary>Contacts next week per newly engaged listener: Wom × attachment.</summary>
-        public double Wom = 2.4;
+        public double Wom = 1.8;
         /// <summary>Share of word of mouth that reaches other scenes (spread by world size).</summary>
         public double WomSpill = 0.12;
 
@@ -82,10 +82,10 @@ namespace BandCareer.Sim
         public int VideoCost = 500;
         public int RadioPitchCost = 100;
         /// <summary>Week-one contacts; each later week is multiplied by the decay.</summary>
-        public double CampaignSmallReach = 15000;
-        public double CampaignBigReach = 60000;
+        public double CampaignSmallReach = 1500;
+        public double CampaignBigReach = 6000;
         public double CampaignDecay = 0.55;
-        public double VideoReach = 12000;
+        public double VideoReach = 1200;
         public double VideoDecay = 0.93;
         /// <summary>Of campaign reach: shares going to the band's own following, to compatible scenes (by song fit) and general (by world size).</summary>
         public double CampaignFollowing = 0.2;
@@ -96,29 +96,32 @@ namespace BandCareer.Sim
 
         // ---- Radio ----
         /// <summary>Weekly contacts while on a station's playlist, as a share of its scene's world size.</summary>
-        public double RadioReach = 0.012;
+        public double RadioReach = 0.002;
         public double RadioDecay = 0.85;
         /// <summary>Weekly add chance for a pitched song with appeal at LikeMid; unpitched songs get ×UnpitchedFactor.</summary>
-        public double RadioAddPitched = 0.25;
+        public double RadioAddPitched = 0.08;
         public double RadioUnpitchedFactor = 0.04;
         /// <summary>Add chance ×e^((appeal-LikeMid)/RadioAppealScale).</summary>
-        public double RadioAppealScale = 0.1;
+        public double RadioAppealScale = 0.15;
         /// <summary>A pitch is open this many weeks.</summary>
         public int RadioPitchWeeks = 8;
         public double RadioDropBase = 0.08;
         public double RadioDropPerWeek = 0.03;
         /// <summary>Unpitched songs are considered only with at least this many weekly listens in the scene.</summary>
         public int RadioUnpitchedMinListens = 200;
+        /// <summary>Stations favour bands people know: add chance ×(RadioUnknownFloor + (1 − floor) × fans/(fans + RadioKnownHalf)).</summary>
+        public double RadioUnknownFloor = 0.15;
+        public double RadioKnownHalf = 1500;
 
         // ---- Sparks ----
         /// <summary>Weekly spark chance per released recording at LikeMid appeal.</summary>
-        public double SparkBase = 0.004;
+        public double SparkBase = 0.0015;
         /// <summary>×e^((appeal-LikeMid)/SparkAppealScale).</summary>
         public double SparkAppealScale = 0.15;
         /// <summary>Each earlier spark multiplies the chance by this.</summary>
         public double SparkRepeatFactor = 0.25;
         /// <summary>Contacts from a spark, as a share of the scene's world size (log-normal around this).</summary>
-        public double SparkSize = 0.03;
+        public double SparkSize = 0.012;
         public double SparkSizeSpread = 0.8;
         /// <summary>Chance the spark happens in a scene the band isn't known in.</summary>
         public double SparkElsewhere = 0.3;

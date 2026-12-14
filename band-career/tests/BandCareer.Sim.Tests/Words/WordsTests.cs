@@ -394,7 +394,7 @@ namespace BandCareer.Sim.Tests
             // Yaniv: no AI-sounding language. Never "landed"/"land" or "the room" (or "room" for a crowd).
             var banned = new[] { "landed", " land", "room", "moment", "electric", "vibe", "testament", "palpable", "unforgettable", "\u2014" };
             var all = new System.Collections.Generic.List<string>();
-            foreach (var t in new[] { typeof(WordTemplates), typeof(SongWordTemplates) })
+            foreach (var t in new[] { typeof(WordTemplates), typeof(SongWordTemplates), typeof(ReleaseWordTemplates), typeof(LiveReleaseWordTemplates) })
             {
                 foreach (var f in t.GetFields())
                 {

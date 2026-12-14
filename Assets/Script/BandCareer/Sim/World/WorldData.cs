@@ -102,6 +102,8 @@ namespace BandCareer.Sim
         public MasteryTuning Mastery = new MasteryTuning();
         public WordsTuning Words = new WordsTuning();
         public TasteTuning Taste = new TasteTuning();
+        public ReleaseTuning Release = new ReleaseTuning();
+        public LiveReleaseTuning LiveRelease = new LiveReleaseTuning();
     }
 
     /// <summary>How scene taste combines (World/Taste.cs).</summary>
@@ -211,8 +213,8 @@ namespace BandCareer.Sim
 
     public sealed class ExecutionTuning
     {
-        public double Fc = 0.15;
-        public double P95 = 0.08;
+        public double Fc = 0.2;
+        public double P95 = 0.12;
         public double P90 = 0.03;
         public double P80 = -0.05;
         public double Below = -0.12;
@@ -244,12 +246,12 @@ namespace BandCareer.Sim
         /// </summary>
         public double[][] ConversionCurve =
         {
-            new[] { 0.0, 0.0 }, new[] { 0.1, 0.02 }, new[] { 0.2, 0.06 }, new[] { 0.35, 0.15 }, new[] { 0.5, 0.25 }, new[] { 0.7, 0.32 },
+            new[] { 0.0, 0.0 }, new[] { 0.1, 0.02 }, new[] { 0.2, 0.06 }, new[] { 0.3, 0.15 }, new[] { 0.4, 0.38 }, new[] { 0.5, 0.55 }, new[] { 0.7, 0.65 },
         };
         /// <summary>Multiplier on the curve for new faces → casual fans.</summary>
         public double ConvLocal = 1.0;
         /// <summary>Multiplier on the curve for casual fans who were there → devoted.</summary>
-        public double ConvCasual = 0.5;
+        public double ConvCasual = 1.0;
 
         /// <summary>The conversion share for a reaction, from <see cref="ConversionCurve"/>.</summary>
         public double Conversion(double r)
@@ -278,7 +280,7 @@ namespace BandCareer.Sim
         /// <summary>Songs that must be played for real at every gig (fewer only if the set is shorter). The rest may be simulated.</summary>
         public int MinManualSlots = 2;
         /// <summary>One extraordinary song wins people: conversion uses mean + standout × (best song − mean).</summary>
-        public double StandoutWeight = 0.35;
+        public double StandoutWeight = 0.5;
         /// <summary>Share of a venue's regulars replaced each week (new people who haven't seen you yet).</summary>
         public double RegularsTurnoverPerWeek = 0.03;
         /// <summary>A venue's catchment (people who ever drop in) as a multiple of the regulars in on a given night.</summary>

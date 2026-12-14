@@ -18,6 +18,8 @@ namespace BandCareer.Sim
         public StopReason Reason;
         /// <summary>The booking of the gig that stopped it (GigToday, GigDay), else null.</summary>
         public int? BookingId;
+        /// <summary>What happened to the band's releases on the Mondays passed (S2).</summary>
+        public System.Collections.Generic.List<ListeningEvent> Events = new System.Collections.Generic.List<ListeningEvent>();
     }
 
     public sealed partial class Career
@@ -28,7 +30,7 @@ namespace BandCareer.Sim
 
         /// <summary>
         /// Advances day by day until a booked gig day or ContinueMaxDays. Never moves on a gig day, never
-        /// passes a booked gig. Each new Monday buzz fades; fans never change.
+        /// passes a booked gig. Each new Monday buzz fades and the releases' week is worked out (S2).
         /// </summary>
         public Outcome<ContinueResult> Continue(CareerState state)
         {
@@ -42,7 +44,16 @@ namespace BandCareer.Sim
             {
                 next.Today = next.Today.AddDays(1);
                 result.DaysAdvanced++;
-                if (next.Today.IsMonday) next.Buzz *= Tuning.Calendar.BuzzWeeklyDecay;
+                if (next.Today.IsMonday)
+                {
+                    next.Buzz *= Tuning.Calendar.BuzzWeeklyDecay;
+                    foreach (var ev in Listening.Week(World, next))
+                    {
+                        result.Events.Add(ev);
+                        var words = ReleaseWords.For(World, next, ev);
+                        if (words.HasValue) Post(next, "release", words.Value.title, words.Value.body);
+                    }
+                }
                 var gig = GigToday(next);
                 if (gig != null)
                 {

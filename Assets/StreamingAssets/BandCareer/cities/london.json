@@ -70,8 +70,9 @@
       "area": "Camden",
       "capacity": 150,
       "scenes": {
-        "metal": 0.6,
-        "punk": 0.4
+        "metal": 0.75,
+        "rock": 0.15,
+        "punk": 0.1
       }
     },
     {
@@ -153,8 +154,9 @@
       "area": "Camden",
       "capacity": 500,
       "scenes": {
-        "metal": 0.7,
-        "punk": 0.3
+        "metal": 0.8,
+        "rock": 0.1,
+        "punk": 0.1
       }
     },
     {
@@ -163,9 +165,9 @@
       "area": "Highbury",
       "capacity": 600,
       "scenes": {
-        "rock": 0.5,
-        "indie": 0.3,
-        "punk": 0.2
+        "rock": 0.4,
+        "metal": 0.35,
+        "indie": 0.25
       }
     },
     {
@@ -293,8 +295,8 @@
       "area": "Camden",
       "capacity": 120,
       "scenes": {
-        "metal": 0.6,
-        "rock": 0.4
+        "metal": 0.65,
+        "rock": 0.35
       }
     },
     {
@@ -346,9 +348,9 @@
       "area": "Tufnell Park",
       "capacity": 200,
       "scenes": {
-        "metal": 0.6,
+        "metal": 0.7,
         "rock": 0.2,
-        "punk": 0.2
+        "punk": 0.1
       }
     },
     {
@@ -484,6 +486,50 @@
       "name": "The Unicorn",
       "area": "Camden",
       "capacity": 200,
+      "scenes": {
+        "metal": 0.6,
+        "rock": 0.25,
+        "punk": 0.15
+      }
+    },
+    {
+      "id": "new-cross-inn",
+      "name": "New Cross Inn",
+      "area": "New Cross",
+      "capacity": 180,
+      "scenes": {
+        "punk": 0.45,
+        "metal": 0.4,
+        "rock": 0.15
+      }
+    },
+    {
+      "id": "the-grosvenor",
+      "name": "The Grosvenor",
+      "area": "Stockwell",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.45,
+        "metal": 0.35,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-fighting-cocks",
+      "name": "The Fighting Cocks",
+      "area": "Kingston",
+      "capacity": 150,
+      "scenes": {
+        "metal": 0.45,
+        "punk": 0.4,
+        "rock": 0.15
+      }
+    },
+    {
+      "id": "the-sound-lounge",
+      "name": "The Sound Lounge",
+      "area": "Sutton",
+      "capacity": 120,
       "scenes": {
         "metal": 0.5,
         "rock": 0.3,

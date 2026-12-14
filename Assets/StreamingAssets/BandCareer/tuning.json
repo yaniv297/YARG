@@ -156,12 +156,28 @@
         0.0
       ],
       [
-        0.25,
-        0.5
+        0.1,
+        0.02
+      ],
+      [
+        0.2,
+        0.06
+      ],
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.4,
+        0.38
+      ],
+      [
+        0.5,
+        0.55
       ],
       [
         0.7,
-        0.5
+        0.65
       ]
     ]
   },
@@ -207,5 +223,11 @@
     "tau": 0.15,
     "refScale": 1.5,
     "traitFalloff": 3
+  },
+  "liveRelease": {
+    "lookUpShare": 0.5,
+    "lookUpFullReaction": 0.6,
+    "sungBackKnownShare": 0.5,
+    "caughtOnPopularity": 40
   }
 }

@@ -343,3 +343,44 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 
 - Approved: playing a released song live pushes it (new listeners from the crowd, more attachment, diminishing at the same venues, revives old releases); promotion as separate per-song actions at any time (campaign small/big, radio pitch, music video with a slow long fade), fixed placeholder prices; one radio station per scene that adds and drops songs on its own judgement (a pitch raises the chance a lot, unpitched songs rarely get picked); inbox lines only for real events.
 - **Yaniv: every song has a popularity rating** on its repertoire and discography pages. It rises from live play, airplay, streams and promotion, but **not as points** ("played X times + 3 radio plays = X points"). It follows its own trajectory: it comes from how many people know the song and how much they care, so it can climb, plateau, fade and come back.
+
+### Gig venues look like the place (Yaniv, 2026-12-15)
+
+- YARG has 3D venues: a default one, downloadable ones from its online content, and community `.yarground` files. Their metadata is only name, author, description and preview, with no size or type.
+- Yaniv: download a big variety. **A metal club and a folk club should look different,** not like one generic small venue; some downloads may even resemble real venues.
+- So each gig loads a YARG venue picked by our data, most specific first: the named venue (a look-alike for The Lexington, Brixton...), then its size tier + main scene (metal club, folk room, punk pub, indie club, theatre, arena...), then its size tier, then the player's normal rotation. Ticket T37 (laptop).
+
+### Roadmap ideas (Yaniv, 2026-12-15, for later, not S2)
+
+- **Random events, good and bad.** A song shared by a celebrity or a real musician, used in a TV show, an offer to open for a real band. Real names (bands, musicians, TV shows) are welcome. Some events are bad.
+  - They'd be the same kind of thing as S2 sparks (exposure, never guaranteed success), with named sources and their own words.
+  - Note: bad events shouldn't pin anything unflattering on a real, named person; use made-up or generic sources for those.
+- **Touring beyond London (Yaniv):** a European / international tour comes soon after albums. S2 already prepares it: fans won by releases are kept per scene as "elsewhere", so a tour has an audience to draw on from day one. Needs other cities (venues, scene sizes), then a tour as a run of gigs.
+- Rough order: S2 singles, S3 EPs and albums, then other cities and touring.
+
+### CareerSim review (ChatGPT, 2026-12-15)
+
+- **The mockup numbers were illustrative, not targets.** 7,000 London fans after five years of weekly gigs and ~20 singles isn't necessarily too much, nor is a very successful single at 150,000 weekly listens. Don't suppress exciting outcomes to match mockups. Tune against career meaning: the venues a band can fill, how many releases break through, how many bands stay obscure, how hard a national following is, how exceptional a big success feels.
+- **Report outcome distributions,** not only medians: e.g. remained obscure / modest following / niche success / major breakthrough / exceptional, per strategy and scene. The outliers are the excitement: obscure songs can occasionally become a phenomenon, and a devoted underground following can be a band's greatest achievement.
+- **Verify:** fan conversion deduplicated across the whole catalogue (a fan from single 1 hearing single 2 is a new listener, never a new fan); the frequent strategy handles running out of songs; a heavily promoted single can flop; a strong niche song can keep a long following without going mainstream.
+- **Remember CareerSim's band is unusually disciplined** (40 mastered songs, weekly gigs, biggest venues, fixed strategy, five years non-stop). Add less optimised strategies: underground, inconsistent, reinvention, one-hit follow-up; album-oriented with S3.
+- **Radio should become a relationship** (later): stations with memory and character that ignore early singles, pick up one with organic momentum, keep playing it for months, take interest in the next release because of the last, or reject a change of direction. Keep the data shape ready for it (per-station history per band); S2 has per-station airplay records only.
+
+### Vision answers (ChatGPT + Yaniv, 2026-12-15)
+
+- **(b): leave attendance as it is.** Evaluate progression once singles are integrated; don't optimise the live-only career further in isolation.
+- **Check that execution isn't outweighing musical choice:** 93% vs 97% now changes careers a lot. A player should feel comfortable choosing ambitious, difficult material. (Analysis running: `reports/execution-vs-choice-2026-12-15.md`.)
+- **Metal: fix venue coverage before any global growth change.** Done 2026-12-15 in `cities/london.json` (49 venues): the dedicated metal venues now book mostly metal crowds (The Black Heart, The Underworld, Boston Music Room, The Unicorn, Fiddler's Elbow; The Garage gets a metal share), and three real small heavy-music pubs were added (The Grosvenor, The Fighting Cocks, The Sound Lounge) plus New Cross Inn. Before, a metal band only had two small metal venues, so it played jazz and indie pubs between them. Metal at 97%, policy climb, 40 gigs: first sell-out 1–2/10 seeds → 10/10 (median gig 33), fans 179 → 273, now level with rock.
+- **Keep three things distinct:** song recognition (does this crowd know it), current popularity (how many care now) and devoted fan attachment (how much the fans care about this song).
+- Next balancing pass only after the combined CareerSim results (singles + live play together).
+
+### Accuracy and career success (ChatGPT, 2026-12-15)
+
+- Metal fixed through world data, not rules: the right way. Scenes progressing at different speeds is fine.
+- **Accuracy must not decide careers.** Lean: reduce accuracy's influence on reception, perhaps with a modest chart-difficulty adjustment (ratings are inconsistent). Accuracy already drives mastery.
+  - FC exceptional; 95–99% excellent; 90–94% a respectable professional show; 80–89% somewhat rough; below 80% increasingly noticeable problems; a fail genuinely damaging.
+  - 93% vs 97% noticeable, never the difference between success and failure.
+  - **No sharp thresholds:** 94.9% must not get a clearly worse reception than 95.1%. A smooth curve.
+- **The test:** Band A (safe rock, 98%, conventional, decent songs) vs Band B (ambitious distinctive alternative rock, 91%, several exceptional songs). B must be able to have the more successful career. "If Band A consistently wins because of its accuracy, we've built a rhythm-game progression system rather than a music-industry simulation."
+- **The story to validate:** a song's lukewarm live debut, released anyway, becomes an unexpected hit, and six months later the crowd at that venue sings it back.
+- **Hold further design changes until the combined CareerSim results.** The systems are interconnected now; tuning one in isolation can do harm.

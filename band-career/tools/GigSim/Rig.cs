@@ -119,11 +119,15 @@ namespace GigSim
 
     static class Par
     {
-        /// <summary>Runs f for seeds 1..n in parallel; results come back in seed order.</summary>
+        /// <summary>
+        /// Runs f for seeds 1..n in parallel on every core; results come back in seed order. Each worker takes one
+        /// seed at a time (no chunking), so a few long seeds never queue behind each other on one core.
+        /// </summary>
         public static T[] Seeds<T>(int n, Func<int, T> f)
         {
             var res = new T[n];
-            Parallel.For(0, n, i => res[i] = f(i + 1));
+            var seeds = System.Collections.Concurrent.Partitioner.Create(Enumerable.Range(0, n), System.Collections.Concurrent.EnumerablePartitionerOptions.NoBuffering);
+            Parallel.ForEach(seeds, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i => res[i] = f(i + 1));
             return res;
         }
     }

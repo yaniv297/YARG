@@ -31,6 +31,20 @@ namespace BandCareer.Sim
         public double? LocalReaction, CasualReaction;
     }
 
+    /// <summary>Live play of a released song: locals new to it who look it up afterwards (S2 "Live play").</summary>
+    public sealed class LivePlayContacts
+    {
+        public string SongKey;
+        public int RecordingId;
+        public string SceneId;
+        /// <summary>Locals in the crowd who had neither seen the band at this venue before nor heard the record.</summary>
+        public double NewToIt;
+        /// <summary>That scene's locals' reaction to the song.</summary>
+        public double Reaction;
+        /// <summary>Contacts added to the recording's pending exposure (counted next Monday).</summary>
+        public double Contacts;
+    }
+
     public sealed class GigResult
     {
         public GigRecord Record;
@@ -48,6 +62,12 @@ namespace BandCareer.Sim
         /// <summary>True while repeated bad gigs have word going round (this one included).</summary>
         public bool LiveRepDamaged;
         public List<SceneFanChange> Fans = new List<SceneFanChange>();
+        /// <summary>S2: released songs played tonight, per scene of locals.</summary>
+        public List<LivePlayContacts> LivePlay = new List<LivePlayContacts>();
+        /// <summary>S2: the song of the band's first sung-back gig, when it was this one.</summary>
+        public string SungBackSong;
+        /// <summary>S2: released songs that had caught on and were played live tonight for the first time.</summary>
+        public List<string> CaughtOnDebuts = new List<string>();
         public Breakdown Breakdown;
     }
 
@@ -201,6 +221,7 @@ namespace BandCareer.Sim
                 double keep = Math.Pow(1 - t.Resolution.RegularsTurnoverPerWeek, weeks);
                 foreach (var k in here.Reached.Keys.ToList()) here.Reached[k] *= keep;
             }
+            var newShare = new Dictionary<string, double>();
             var sceneIds = crowd.Segments.Where(s => s.SceneId != null).Select(s => s.SceneId).Distinct().OrderBy(s => s, StringComparer.Ordinal).ToList();
             foreach (var sceneId in sceneIds)
             {
@@ -225,6 +246,7 @@ namespace BandCareer.Sim
                 here.Reached.TryGetValue(sceneId, out var seen);
                 double newFraction = pool <= 0 ? 1 : Math.Max(0, 1 - seen / pool);
                 double newcomers = locals * newFraction;
+                newShare[sceneId] = newFraction;
                 part.Add("new faces", newcomers, Num(seen) + " of " + Num(pool) + " of this venue's crowd already saw you");
                 if (pool > 0 && locals > 0) here.Reached[sceneId] = Math.Min(pool, seen + newcomers);
 
@@ -277,6 +299,10 @@ namespace BandCareer.Sim
 
                 if (change.NewCasual + change.Promoted + change.DriftedAway > 0 || oldTotal > 0) result.Fans.Add(change);
             }
+
+            // ---- 5b. released songs: live play as exposure, sung back, first plays (S2) ----
+            LivePlay(next, state, heard, newShare, bd, result);
+            ReleasedSongMilestones(state, crowd, heard, bd, result);
 
             // ---- 6. buzz ----
             var buzzPart = bd.Add("Buzz", 0);
@@ -358,6 +384,10 @@ namespace BandCareer.Sim
 
             // ---- 8. messages (words come from the Words module) ----
             var report = Words.GigReport(World, next, result);
+            var extra = new List<string>();
+            if (result.SungBackSong != null) extra.Add(LiveReleaseWords.SungBackLine(next, record.Id, result.SungBackSong));
+            foreach (var key in result.CaughtOnDebuts) extra.Add(LiveReleaseWords.FirstPlayCaughtOnLine(next, record.Id, key));
+            if (extra.Count > 0) report.Body = string.Join(" ", new[] { report.Body }.Concat(extra));
             Post(next, "gig", report.Headline, report.Body, record.Id);
             if (repNewlyDamaged)
             {
@@ -369,9 +399,114 @@ namespace BandCareer.Sim
                 var sellOut = Words.FirstSellOut(World, next, result);
                 Post(next, "milestone", sellOut.Title, sellOut.Body, record.Id);
             }
+            if (result.SungBackSong != null)
+            {
+                next.FirstSungBackDone = true;
+                var sung = LiveReleaseWords.SungBack(next, record.Id, result.SungBackSong, venue.Name);
+                Post(next, "milestone", sung.Title, sung.Body, record.Id);
+            }
 
             bd.Value = result.Reaction;
             return new Outcome<GigResult>(next, result);
+        }
+
+        /// <summary>
+        /// Live play of released songs (S2 "Live play"): locals who are new to a song, new to the band at this venue (the
+        /// venue's repeat-crowd memory) and haven't heard the record, look it up afterwards, more the better it went down
+        /// (none at a reaction of 0 or below). They become contacts in the recording's scene, counted next Monday by the
+        /// weekly listening model, so returning to the same venues brings fewer and fewer new listeners.
+        /// Only locals count:
+        ///  - friends never do;
+        ///  - the band's fans hear releases through the following share each Monday (pending contacts only reach the
+        ///    public), and their attachment to the song already moves with the S1 song reputation when they hear it live;
+        ///  - engaged listeners in the crowd get no extra bump in S2: a recording keeps no per-person attachment (it comes
+        ///    from appeal), so there is nothing to raise without double-counting the fans' S1 attachment.
+        /// </summary>
+        private void LivePlay(CareerState next, CareerState before, List<GigSlotResult> heard, Dictionary<string, double> newShare, Breakdown bd, GigResult result)
+        {
+            var t = Tuning.LiveRelease;
+            Breakdown part = null;
+            foreach (var line in heard)
+            {
+                if (line.Performance.Outcome == SlotOutcome.Skipped) continue;
+                var rec = Reception.ReleasedRecording(before, line.SongKey);
+                if (rec == null) continue;
+                var target = next.Recordings.First(r => r.Id == rec.Id);
+                part = part ?? bd.Add("Live play (released songs)", 0, "locals new to the song who look it up; counted next Monday");
+                var songPart = part.Add(line.SongKey, 0, "recording " + rec.Id);
+                foreach (var sr in line.Reaction.Segments)
+                {
+                    var seg = sr.Segment;
+                    if (seg.Group != CrowdGroup.Local || seg.SceneId == null || seg.Count <= 0) continue;
+                    double fresh = newShare.TryGetValue(seg.SceneId, out var ns) ? ns : 1;
+                    double recognition = Reception.LocalRecognition(World, rec, seg.SceneId);
+                    double newToIt = seg.Count * fresh * (1 - recognition);
+                    double ramp = t.LookUpFullReaction <= 0 ? (sr.Total > 0 ? 1 : 0) : Math.Min(1, Math.Max(0, sr.Total) / t.LookUpFullReaction);
+                    double contacts = newToIt * t.LookUpShare * ramp;
+                    if (contacts > 0) target.In(seg.SceneId).Pending += contacts;
+                    result.LivePlay.Add(new LivePlayContacts
+                    {
+                        SongKey = line.SongKey, RecordingId = rec.Id, SceneId = seg.SceneId, NewToIt = newToIt, Reaction = sr.Total, Contacts = contacts,
+                    });
+                    var p = songPart.Add(seg.SceneId, contacts, Num(newToIt) + " new to it at r " + Num(sr.Total));
+                    p.Add("locals", seg.Count);
+                    p.Add("new to the band here", fresh);
+                    p.Add("recognition (heard the record)", recognition);
+                    p.Add("look-up share", t.LookUpShare * ramp);
+                    songPart.Value += contacts;
+                }
+
+                part.Value += songPart.Value;
+            }
+        }
+
+        /// <summary>
+        /// S2 gig moments for released songs, judged on the crowd as it came in (the state before the gig):
+        ///  - sung back: the band's first gig where a released song goes down warm (words.reactionWarm) with a crowd of
+        ///    whom at least liveRelease.sungBackKnownShare RECOGNIZE it (have heard it; friends left out). Recognition only:
+        ///    neither popularity nor attachment decides who knows it;
+        ///  - a released song that had caught on (current POPULARITY at least liveRelease.caughtOnPopularity) played live for
+        ///    the first time.
+        /// </summary>
+        private void ReleasedSongMilestones(CareerState before, Crowd crowd, List<GigSlotResult> heard, Breakdown bd, GigResult result)
+        {
+            var t = Tuning.LiveRelease;
+            bool sungBackDone = LiveReleaseWords.SungBackDone(before);
+            Breakdown part = null;
+            double best = double.NegativeInfinity;
+            foreach (var line in heard)
+            {
+                if (line.Performance.Outcome == SlotOutcome.Skipped) continue;
+                var rec = Reception.ReleasedRecording(before, line.SongKey);
+                if (rec == null) continue;
+
+                double people = 0, knowing = 0;
+                foreach (var seg in crowd.Segments)
+                {
+                    if (seg.Group == CrowdGroup.Friends || seg.SceneId == null || seg.Count <= 0) continue;
+                    people += seg.Count;
+                    knowing += seg.Count * Reception.Recognition(World, before, seg, line.SongKey);
+                }
+
+                double share = people <= 0 ? 0 : knowing / people;
+                double reaction = line.Reaction.Reaction;
+                part = part ?? bd.Add("Released songs", 0);
+                var p = part.Add(line.SongKey, share, "share of the crowd who know it; reaction " + Num(reaction) + ", popularity " + Num(rec.Popularity));
+                if (!sungBackDone && share >= t.SungBackKnownShare && reaction >= Tuning.Words.ReactionWarm && reaction > best)
+                {
+                    best = reaction;
+                    result.SungBackSong = line.SongKey;
+                }
+
+                bool firstLive = !before.Reputation.TryGetValue(line.SongKey, out var rep) || rep.TimesPlayedLive + rep.TimesSimulated == 0;
+                if (firstLive && rec.Popularity >= t.CaughtOnPopularity)
+                {
+                    result.CaughtOnDebuts.Add(line.SongKey);
+                    p.Add("first live play of a song that caught on", rec.Popularity);
+                }
+            }
+
+            if (result.SungBackSong != null) part.Add("sung back", best, result.SungBackSong);
         }
 
         /// <summary>Song length in minutes; 4 when the library doesn't know it.</summary>

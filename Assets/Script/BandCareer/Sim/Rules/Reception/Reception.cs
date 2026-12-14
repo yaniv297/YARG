@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    /// <summary>How crowds take songs (S1-rules 4.6). Pure: never changes the state or the crowd it is given.</summary>
+    public static class Reception
+    {
+        public static SongReaction React(World world, CareerState state, Crowd crowd, SongPerformance perf, double minutes)
+        {
+            if (perf.Outcome == SlotOutcome.NotReached)
+                throw new InvalidOperationException("A song that was not reached has no reaction.");
+
+            var t = world.Tuning.Reception;
+            var result = new SongReaction { SongKey = perf.SongKey, Outcome = perf.Outcome };
+            var bd = new Breakdown("reaction");
+            result.Breakdown = bd;
+
+            if (perf.Outcome == SlotOutcome.Skipped)
+            {
+                result.Minutes = t.SkipMinutes;
+                foreach (var seg in crowd.Segments)
+                {
+                    result.Segments.Add(new SegmentReaction { Segment = seg, Base = t.SkipReaction, Familiar = 0, Total = t.SkipReaction });
+                }
+
+                result.Reaction = Clamp(t.SkipReaction);
+                bd.Add("skip", t.SkipReaction, "fixed skip reaction");
+                bd.Value = result.Reaction;
+                return result;
+            }
+
+            result.Minutes = minutes;
+
+            state.Repertoire.TryGetValue(perf.SongKey, out var entry);
+            var library = entry != null ? entry.Song : world.Songs.Song(perf.SongKey);
+            var profile = library != null ? world.Songs.Profile(library) : world.Songs.Profile(perf.SongKey);
+
+            double resonance = Resonance.Live(state.Seed, perf.SongKey, t.Resonance);
+            double execution = ExecutionOf(t.Execution, perf);
+            state.Reputation.TryGetValue(perf.SongKey, out var reputation);
+
+            bd.Add("resonance", resonance);
+            bd.Add("execution", execution, perf.Outcome + " " + perf.Percent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + (perf.FullCombo ? " FC" : ""));
+
+            double sum = 0;
+            int people = 0;
+            for (int i = 0; i < crowd.Segments.Count; i++)
+            {
+                var seg = crowd.Segments[i];
+                double fit, newMaterial, familiar = 0, warmth = 0, devotedWarmth = 0, recognition = 0, attachment = 0;
+                string scene = seg.SceneId;
+
+                if (seg.Group == CrowdGroup.Friends || scene == null)
+                {
+                    fit = world.Scenes.Count == 0 ? 0 : world.Scenes.Average(s => Fit.Of(profile, s));
+                    warmth = world.Tuning.Start.FriendsWarmth;
+                    newMaterial = 0;
+                }
+                else
+                {
+                    var sceneDef = world.Scene(scene);
+                    fit = Fit.Of(profile, sceneDef);
+                    if (seg.IsFan && reputation != null && reputation.Scenes.TryGetValue(scene, out var memory)
+                        && state.Fans.TryGetValue(scene, out var fans) && fans.Total > 0)
+                    {
+                        recognition = Math.Min(1, memory.Known / fans.Total);
+                        attachment = memory.Attachment;
+                        familiar = recognition * (t.WRecog + t.WAttach * attachment);
+                    }
+
+                    newMaterial = -t.WNew * (1 - sceneDef.NewMaterialAppetite) * (1 - recognition);
+                    if (seg.Group == CrowdGroup.Devoted) devotedWarmth = t.DevotedWarmth;
+                }
+
+                double noise = Rng.For(state.Seed, "reaction", crowd.VenueId, state.Today.Day, perf.SongKey, i).Signed(t.ReactionNoise);
+                double fitTerm = t.WFit * Saturate(fit, t.FitKnee);
+                double baseReaction = fitTerm + resonance + execution + newMaterial + noise + warmth;
+                double total = Clamp(baseReaction + familiar + devotedWarmth);
+
+                result.Segments.Add(new SegmentReaction { Segment = seg, Base = baseReaction, Familiar = familiar, Total = total });
+                sum += total * seg.Count;
+                people += seg.Count;
+
+                var part = bd.Add("segment " + (scene ?? "friends") + " " + seg.Group, total, seg.Count + " people");
+                part.Add("fit", fit);
+                part.Add("wFit x fit (saturated)", fitTerm);
+                part.Add("newMaterial", newMaterial);
+                part.Add("noise", noise);
+                part.Add("warmth", warmth + devotedWarmth);
+                part.Add("recognition", recognition);
+                part.Add("attachment", attachment);
+                part.Add("familiar", familiar);
+            }
+
+            result.Reaction = people == 0 ? 0 : Clamp(sum / people);
+            bd.Value = result.Reaction;
+            return result;
+        }
+
+        public static SongPerformance Simulate(World world, CareerState state, RepertoireEntry entry)
+        {
+            var t = world.Tuning.Reception.Simulated;
+            var ability = Ability.Of(entry, t);
+            if (ability == null) throw new InvalidOperationException("A song with no manual results can't be simulated.");
+
+            double jitter = Rng.For(state.Seed, "simulate", entry.Song.Key, state.Today.Day).Signed(t.JitterPoints / 100.0);
+            double percent = Math.Min(ability.Value + jitter, entry.BestPercent);
+            percent = Math.Max(0, Math.Min(1, percent));
+            return new SongPerformance
+            {
+                SongKey = entry.Song.Key,
+                Outcome = SlotOutcome.Simulated,
+                Percent = percent,
+                FullCombo = Ability.FullCombosInWindow(entry, t) >= t.FcNeedsOfWindow,
+            };
+        }
+
+        public static double GigReaction(World world, IReadOnlyList<SongReaction> songs, double setMinutes, double slotMinutes) =>
+            GigReaction(world, songs, setMinutes, slotMinutes, out _);
+
+        public static double GigReaction(World world, IReadOnlyList<SongReaction> songs, double setMinutes, double slotMinutes, out Breakdown breakdown)
+        {
+            var t = world.Tuning.Reception;
+            breakdown = new Breakdown("gig reaction");
+            double weight = songs.Sum(s => s.Minutes);
+            double mean = weight <= 0 ? 0 : songs.Sum(s => s.Reaction * s.Minutes) / weight;
+            breakdown.Add("weighted mean", mean, songs.Count + " songs");
+            double penalty = setMinutes < t.ShortSetShare * slotMinutes ? -t.ShortSetPenalty : 0;
+            breakdown.Add("short set", penalty);
+            breakdown.Add("momentum", 0, "later mechanic");
+            double total = Clamp(mean + penalty);
+            breakdown.Value = total;
+            return total;
+        }
+
+        private static double ExecutionOf(ExecutionTuning e, SongPerformance perf)
+        {
+            if (perf.Outcome == SlotOutcome.Rough || perf.Outcome == SlotOutcome.Slowed) return e.RoughOrSlowed;
+            if (perf.FullCombo) return e.Fc;
+            if (perf.Percent >= 0.95) return e.P95;
+            if (perf.Percent >= 0.90) return e.P90;
+            if (perf.Percent >= 0.80) return e.P80;
+            return e.Below;
+        }
+
+        /// <summary>Positive fit flattens past the knee; negative fit counts in full.</summary>
+        internal static double Saturate(double fit, double knee) => fit <= 0 || knee <= 0 ? fit : knee * Math.Tanh(fit / knee);
+
+        private static double Clamp(double v) => Math.Max(-1, Math.Min(1, v));
+    }
+}

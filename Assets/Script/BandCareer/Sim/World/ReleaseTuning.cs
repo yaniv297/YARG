@@ -1,0 +1,130 @@
+using System.Collections.Generic;
+
+namespace BandCareer.Sim
+{
+    /// <summary>
+    /// S2 numbers: recording, the weekly listening model, promotion, radio, sparks and popularity
+    /// (specs/S2-singles.md). Placeholders, tuned with CareerSim. Mirrored in tuning.json "release".
+    /// </summary>
+    public sealed class ReleaseTuning
+    {
+        // ---- Recording ----
+        public int RecordingCost = 400;
+        public int StudioDays = 2;
+        public int MinDaysToRelease = 14;
+        /// <summary>Appeal points from the best take, by execution tier. Kept small on purpose.</summary>
+        public double TakeFc = 0.04;
+        public double Take95 = 0.02;
+        public double Take90 = 0;
+        public double Take80 = -0.02;
+        public double TakeBelow = -0.04;
+        /// <summary>Fixed in S2; producers and studios come later.</summary>
+        public double StudioLevel = 0;
+        /// <summary>Correlation between a song's live and recorded resonance.</summary>
+        public double ResonanceCorrelation = 0.5;
+
+        // ---- Audience sizes ----
+        /// <summary>Worldwide people who could ever hear a song in each scene. Unlisted scenes use DefaultWorldSize.</summary>
+        public Dictionary<string, int> WorldSize = new Dictionary<string, int>
+        {
+            ["pop"] = 1000000, ["rock"] = 600000, ["indie"] = 500000, ["folk"] = 300000,
+            ["punk"] = 200000, ["metal"] = 150000, ["prog"] = 100000,
+        };
+        public int DefaultWorldSize = 300000;
+        /// <summary>Share of fans won by releases who live in London (they come to gigs).</summary>
+        public double LondonShare = 0.15;
+
+        // ---- Appeal and liking ----
+        /// <summary>Appeal at which half of new listeners like the recording.</summary>
+        public double LikeMid = 0.25;
+        /// <summary>Width of the liking S-curve (smaller = sharper).</summary>
+        public double LikeWidth = 0.08;
+        /// <summary>Band fans start a little warmer toward a new song.</summary>
+        public double FanWarmth = 0.08;
+        public double AppealNoise = 0.03;
+
+        // ---- Listening and drift ----
+        /// <summary>Attachment of the people who like it: clamp((appeal - LikeMid) * AttachSlope + AttachBase, 0, 1).</summary>
+        public double AttachBase = 0.3;
+        public double AttachSlope = 2.0;
+        /// <summary>Plays a week per engaged listener: PlaysBase × (1 + PlaysAttach × attachment).</summary>
+        public double PlaysBase = 1.2;
+        public double PlaysAttach = 2.0;
+        /// <summary>Weekly share of engaged listeners who stay: RetainLow at attachment 0 up to RetainHigh at 1.</summary>
+        public double RetainLow = 0.72;
+        public double RetainHigh = 0.95;
+        /// <summary>Share of the newly engaged who become a lasting core, by attachment (×attachment²).</summary>
+        public double CoreShare = 0.25;
+        public double CoreRetain = 0.995;
+        /// <summary>A core listener's plays a week.</summary>
+        public double CorePlays = 0.8;
+
+        // ---- Word of mouth ----
+        /// <summary>Contacts next week per newly engaged listener: Wom × attachment.</summary>
+        public double Wom = 2.4;
+        /// <summary>Share of word of mouth that reaches other scenes (spread by world size).</summary>
+        public double WomSpill = 0.12;
+
+        // ---- Fans ----
+        /// <summary>Share of newly engaged non-fans who become casual fans: FanConv × attachment.</summary>
+        public double FanConv = 0.08;
+
+        // ---- Following (the band's own fans) ----
+        /// <summary>Weekly share of fans not yet reached who hear the newest release.</summary>
+        public double FollowNewest = 0.5;
+        /// <summary>The same for the release before it, and for older ones (the catalogue).</summary>
+        public double FollowPrevious = 0.15;
+        public double FollowCatalogue = 0.04;
+
+        // ---- Promotion ----
+        public int CampaignSmallCost = 150;
+        public int CampaignBigCost = 600;
+        public int VideoCost = 500;
+        public int RadioPitchCost = 100;
+        /// <summary>Week-one contacts; each later week is multiplied by the decay.</summary>
+        public double CampaignSmallReach = 15000;
+        public double CampaignBigReach = 60000;
+        public double CampaignDecay = 0.55;
+        public double VideoReach = 12000;
+        public double VideoDecay = 0.93;
+        /// <summary>Of campaign reach: shares going to the band's own following, to compatible scenes (by song fit) and general (by world size).</summary>
+        public double CampaignFollowing = 0.2;
+        public double CampaignCompatible = 0.5;
+        public double VideoCompatible = 0.3;
+        /// <summary>Promotion stops after this many weeks.</summary>
+        public int PromotionWeeks = 26;
+
+        // ---- Radio ----
+        /// <summary>Weekly contacts while on a station's playlist, as a share of its scene's world size.</summary>
+        public double RadioReach = 0.012;
+        public double RadioDecay = 0.85;
+        /// <summary>Weekly add chance for a pitched song with appeal at LikeMid; unpitched songs get ×UnpitchedFactor.</summary>
+        public double RadioAddPitched = 0.25;
+        public double RadioUnpitchedFactor = 0.04;
+        /// <summary>Add chance ×e^((appeal-LikeMid)/RadioAppealScale).</summary>
+        public double RadioAppealScale = 0.1;
+        /// <summary>A pitch is open this many weeks.</summary>
+        public int RadioPitchWeeks = 8;
+        public double RadioDropBase = 0.08;
+        public double RadioDropPerWeek = 0.03;
+        /// <summary>Unpitched songs are considered only with at least this many weekly listens in the scene.</summary>
+        public int RadioUnpitchedMinListens = 200;
+
+        // ---- Sparks ----
+        /// <summary>Weekly spark chance per released recording at LikeMid appeal.</summary>
+        public double SparkBase = 0.004;
+        /// <summary>×e^((appeal-LikeMid)/SparkAppealScale).</summary>
+        public double SparkAppealScale = 0.15;
+        /// <summary>Each earlier spark multiplies the chance by this.</summary>
+        public double SparkRepeatFactor = 0.25;
+        /// <summary>Contacts from a spark, as a share of the scene's world size (log-normal around this).</summary>
+        public double SparkSize = 0.03;
+        public double SparkSizeSpread = 0.8;
+        /// <summary>Chance the spark happens in a scene the band isn't known in.</summary>
+        public double SparkElsewhere = 0.3;
+
+        // ---- Popularity ----
+        /// <summary>Popularity = PopularityPerDecade × log10(1 + people who care), capped at 100.</summary>
+        public double PopularityPerDecade = 20;
+    }
+}

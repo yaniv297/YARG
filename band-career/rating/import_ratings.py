@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Check ChatGPT's rating replies and build the game's song attribute file.
+
+Reads every replies/*.csv (one ChatGPT answer per file) and overrides.csv, then writes
+Assets/StreamingAssets/BandCareer/song_attributes.json. Nothing is written if a reply has errors.
+
+    python3 band-career/rating/import_ratings.py
+"""
+import csv
+import io
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+ATTRIBUTES = REPO / "Assets/StreamingAssets/BandCareer/attributes.json"
+OUT = REPO / "Assets/StreamingAssets/BandCareer/song_attributes.json"
+SONGS = HERE / "sample_songs.csv"
+REPLIES = HERE / "replies"
+OVERRIDES = HERE / "overrides.csv"  # song_key,attribute,value
+CONFIDENCE = {"high", "medium", "low"}
+DRIFT_WARN = 3  # calibration song rated this far from its first rating
+
+
+def read_reply(path):
+    """Tolerates a reply pasted with its ``` fences."""
+    lines = [l for l in path.read_text().splitlines() if not l.strip().startswith("```") and l.strip()]
+    return list(csv.reader(io.StringIO("\n".join(lines))))
+
+
+def main():
+    attr_ids = [a["id"] for a in json.loads(ATTRIBUTES.read_text())["attributes"]]
+    expected = ["song_key"] + attr_ids + ["confidence", "note"]
+    songs = {r["song_key"]: r for r in csv.DictReader(SONGS.open())}
+    errors, warnings = [], []
+    rated = {}
+
+    aliases = {"sing_along_potential": "sing_along", "recording_note": "note"}
+    extras = {"artist", "title", "confidence", "note"}
+    for path in sorted(REPLIES.glob("*.csv")):
+        table = read_reply(path)
+        head = [aliases.get(h.strip(), h.strip()) for h in table[0]] if table else []
+        unknown = [h for h in head if h != "song_key" and h not in attr_ids and h not in extras]
+        cols = [h for h in head if h in attr_ids]
+        if "song_key" not in head or unknown or not cols or len(set(head)) != len(head):
+            errors.append(f"{path.name}: header doesn't match the guide (unknown: {unknown})")
+            continue
+        lacking = [a for a in attr_ids if a not in cols]
+        if lacking:  # an older or partial batch: keep its values, report what's still to rate
+            warnings.append(f"{path.name}: rated without {', '.join(lacking)}")
+        if "confidence" not in head:
+            warnings.append(f"{path.name}: no confidence column (recorded as 'unspecified')")
+        for n, raw in enumerate(table[1:], 2):
+            where = f"{path.name} line {n}"
+            if len(raw) != len(head):
+                errors.append(f"{where}: {len(raw)} columns, expected {len(head)}")
+                continue
+            row = {h: v.strip() for h, v in zip(head, raw)}
+            key = row["song_key"]
+            if key not in songs:
+                errors.append(f"{where}: unknown song_key {key!r}")
+                continue
+            if all(row[c] == "" for c in cols):
+                warnings.append(f"{where}: {songs[key]['title']} left unrated ({row.get('note', '')[:80]})")
+                continue
+            try:
+                values = {c: int(row[c]) for c in cols}
+            except ValueError:
+                errors.append(f"{where}: a rating isn't a whole number")
+                continue
+            bad = [c for c, v in values.items() if not 0 <= v <= 10]
+            if bad:
+                errors.append(f"{where}: out of range: {bad}")
+            conf = row.get("confidence", "unspecified").lower() or "unspecified"
+            if conf not in CONFIDENCE | {"unspecified"}:
+                errors.append(f"{where}: confidence {conf!r}")
+            if key in rated:  # seen again (calibration): compare, keep the first, fill gaps
+                first = rated[key]["values"]
+                drift = {c: values[c] - first[c] for c in values if c in first and abs(values[c] - first[c]) >= DRIFT_WARN}
+                if drift:
+                    warnings.append(f"{where}: calibration drift on {songs[key]['title']}: {drift}")
+                for c in values:
+                    first.setdefault(c, values[c])
+                continue
+            rated[key] = {"values": values, "confidence": conf, "note": row.get("note", ""), "source": path.stem}
+
+    if OVERRIDES.exists():
+        for r in csv.DictReader(OVERRIDES.open()):
+            key, attr = r["song_key"].strip(), r["attribute"].strip()
+            if key not in rated or attr not in attr_ids:
+                errors.append(f"overrides.csv: can't apply {key} {attr}")
+                continue
+            rated[key]["values"][attr] = int(r["value"])
+            rated[key]["overridden"] = sorted(set(rated[key].get("overridden", [])) | {attr})
+
+    for w in warnings:
+        print("warning:", w)
+    if errors:
+        for e in errors:
+            print("error:", e)
+        sys.exit(f"{len(errors)} errors; nothing written")
+
+    wanted = [k for k, r in songs.items() if r["keep"].strip().lower() in ("yes", "y", "1")]
+    partial = [songs[k]["title"] for k in wanted if k in rated and len(rated[k]["values"]) < len(attr_ids)]
+    if partial:
+        print(f"missing some attributes ({len(partial)}), rate them again with a new batch: {', '.join(partial[:20])}{' ...' if len(partial) > 20 else ''}")
+    unrated = [songs[k]["title"] for k in wanted if k not in rated]
+    low = [songs[k]["title"] for k in rated if rated[k]["confidence"] == "low"]
+    out = {
+        "format": 1,
+        "attributes": attr_ids,
+        "songs": [
+            {"key": k, "artist": songs[k]["artist"], "title": songs[k]["title"], "genre": songs[k].get("genre", ""), **rated[k]}
+            for k in wanted if k in rated
+        ],
+    }
+    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    print(f"{len(out['songs'])} songs written to {OUT.relative_to(REPO)}")
+    if unrated:
+        print(f"not rated yet ({len(unrated)}): {', '.join(unrated)}")
+    if low:
+        print(f"low confidence, worth a look ({len(low)}): {', '.join(low)}")
+
+
+if __name__ == "__main__":
+    main()

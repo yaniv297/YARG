@@ -1,0 +1,377 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    public sealed class AttributeDef
+    {
+        public string Id;
+        public string Name;
+        public string Definition;
+    }
+
+    /// <summary>A potential audience with a taste profile. Data, not code.</summary>
+    public sealed class SceneDef
+    {
+        public string Id;
+        public string Name;
+        public double NewMaterialAppetite;
+        /// <summary>
+        /// Legacy additive taste: attribute id -> weight (-1..+1). Used only when the scene has no reference songs
+        /// (test worlds); the live scenes use <see cref="Branches"/>, <see cref="Traits"/> and <see cref="Genres"/>.
+        /// </summary>
+        public Dictionary<string, double> Likes = new Dictionary<string, double>();
+
+        /// <summary>The scene's musical branches, each with reference songs it loves. A song fits by resembling one branch.</summary>
+        public List<SceneBranch> Branches = new List<SceneBranch>();
+        /// <summary>Ranges the scene tolerates. Inside costs nothing; outside counts against a song ("too heavy for us").</summary>
+        public Dictionary<string, TraitRange> Traits = new Dictionary<string, TraitRange>();
+        /// <summary>Genre -> -1..+1, a modest hint.</summary>
+        public Dictionary<string, double> Genres = new Dictionary<string, double>();
+        /// <summary>How broad the scene's taste is: positive accepts more of the library, negative is choosier.</summary>
+        public double Openness;
+
+        [Newtonsoft.Json.JsonIgnore] internal SceneTaste Taste;
+    }
+
+    public sealed class SceneBranch
+    {
+        public string Name;
+        public List<string> Songs = new List<string>();
+    }
+
+    public sealed class TraitRange
+    {
+        public double Min;
+        public double Max = 10;
+        public double Weight = 1;
+    }
+
+    public sealed class VenueDef
+    {
+        public string Id;
+        public string Name;
+        public string Area;
+        public int Capacity;
+        /// <summary>scene id -> booking weight; sums to 1.</summary>
+        public Dictionary<string, double> Scenes = new Dictionary<string, double>();
+
+        // Optional overrides; when null the tier's value from tuning is used.
+        public int? Fee;
+        public int? SlotMinutes;
+        public int? Regulars;
+
+        /// <summary>1..5, filled from capacity by <see cref="World"/>.</summary>
+        public int Tier;
+
+        /// <summary>Booking weight of a scene, normalized so the venue's top scene is 1.</summary>
+        public double Affinity(string sceneId)
+        {
+            if (sceneId == null || Scenes.Count == 0) return 0;
+            double top = Scenes.Values.Max();
+            return top <= 0 ? 0 : (Scenes.TryGetValue(sceneId, out var w) ? w / top : 0);
+        }
+
+        public double Share(string sceneId) => sceneId != null && Scenes.TryGetValue(sceneId, out var w) ? w : 0;
+    }
+
+    public sealed class CityDef
+    {
+        public string Id;
+        public string Name;
+        public string Currency;
+        /// <summary>The city's gig-goers per scene. Sets diminishing returns on fan growth.</summary>
+        public Dictionary<string, int> SceneAudience = new Dictionary<string, int>();
+        public List<VenueDef> Venues = new List<VenueDef>();
+
+        public VenueDef Venue(string id) =>
+            Venues.FirstOrDefault(v => v.Id == id) ?? throw new KeyNotFoundException("venue " + id);
+    }
+
+    /// <summary>Every balancing number. Mirrors tuning.json; all values provisional.</summary>
+    public sealed class Tuning
+    {
+        public TierTuning Tiers = new TierTuning();
+        public CalendarTuning Calendar = new CalendarTuning();
+        public StartTuning Start = new StartTuning();
+        public AttendanceTuning Attendance = new AttendanceTuning();
+        public ReceptionTuning Reception = new ReceptionTuning();
+        public ResolutionTuning Resolution = new ResolutionTuning();
+        public BookingTuning Booking = new BookingTuning();
+        public MasteryTuning Mastery = new MasteryTuning();
+        public WordsTuning Words = new WordsTuning();
+        public TasteTuning Taste = new TasteTuning();
+    }
+
+    /// <summary>How scene taste combines (World/Taste.cs).</summary>
+    public sealed class TasteTuning
+    {
+        /// <summary>Weight of resembling one of the scene's branches.</summary>
+        public double WRef = 0.65;
+        /// <summary>Weight of trait objections (penalty only).</summary>
+        public double WTrait = 0.35;
+        public double WGenre = 0.15;
+        /// <summary>Soft-max temperature over reference songs: small = the nearest branch decides.</summary>
+        public double Tau = 0.15;
+        /// <summary>Spread of the normalized reference score before tanh: larger = gentler.</summary>
+        public double RefScale = 1.5;
+        /// <summary>Points outside a trait range at which the objection is total.</summary>
+        public double TraitFalloff = 3;
+    }
+
+    /// <summary>Arrays are indexed by tier - 1.</summary>
+    public sealed class TierTuning
+    {
+        public int[] MaxCapacity = { 150, 400, 1000, 2500, 5000 };
+        public int[] Fee = { 60, 180, 550, 2000, 6500 };
+        public int[] GigCost = { 40, 90, 220, 700, 2200 };
+        public int[] SlotMinutes = { 30, 40, 50, 60, 75 };
+        public int[] LeadDaysMin = { 5, 7, 14, 21, 35 };
+        public int[] LeadDaysMax = { 14, 21, 35, 56, 90 };
+        public double[] RegularsShare = { 0.5, 0.45, 0.4, 0.35, 0.3 };
+        public double[] AcceptShare = { 0, 0.35, 0.45, 0.55, 0.65 };
+        public double[] BusyNightChance = { 0.3, 0.35, 0.4, 0.5, 0.6 };
+
+        public int TierFor(int capacity)
+        {
+            for (int i = 0; i < MaxCapacity.Length; i++)
+            {
+                if (capacity <= MaxCapacity[i]) return i + 1;
+            }
+
+            return MaxCapacity.Length;
+        }
+    }
+
+    public sealed class CalendarTuning
+    {
+        public int ContinueMaxDays = 7;
+        public double BuzzWeeklyDecay = 0.85;
+    }
+
+    public sealed class StartTuning
+    {
+        public int Funds = 500;
+        public int Friends = 15;
+        public double PFriends = 0.7;
+        public double FriendsFade = 0.8;
+        public int FriendsFadeAfterGigs = 3;
+        public double FriendsWarmth = 0.15;
+    }
+
+    public sealed class AttendanceTuning
+    {
+        public double PDevoted = 0.6;
+        public double PCasual = 0.35;
+        public double DevFloor = 0.7;
+        public double CasFloor = 0.25;
+        public double LocalBase = 0.4;
+        public double LocalBuzz = 0.35;
+        public double LocalFit = 0.6;
+        public FanFatigueTuning FanFatigue = new FanFatigueTuning();
+        public VenueFatigueTuning VenueFatigue = new VenueFatigueTuning();
+        public double AttendanceNoise = 0.1;
+    }
+
+    public sealed class FanFatigueTuning
+    {
+        public double CasualUnder7 = 0.75;
+        public double CasualUnder14 = 0.9;
+        public double DevotedUnder7 = 0.9;
+    }
+
+    public sealed class VenueFatigueTuning
+    {
+        public double Under14 = 0.5;
+        public double Under30 = 0.75;
+    }
+
+    public sealed class ReceptionTuning
+    {
+        public double WFit = 0.6;
+        public double WNew = 0.15;
+        public double WRecog = 0.03;
+        public double WAttach = 0.25;
+        public double DevotedWarmth = 0.05;
+        public double ReactionNoise = 0.05;
+        public double SkipReaction = -0.3;
+        public double SkipMinutes = 1;
+        public double ShortSetShare = 0.75;
+        public double ShortSetPenalty = 0.1;
+        /// <summary>
+        /// Compatibility opens the door, it doesn't guarantee enthusiasm: positive fit saturates as
+        /// knee × tanh(fit / knee), so conforming harder adds less and less. Negative fit counts in full.
+        /// </summary>
+        public double FitKnee = 0.45;
+        public ExecutionTuning Execution = new ExecutionTuning();
+        public ResonanceTuning Resonance = new ResonanceTuning();
+        public SimulatedTuning Simulated = new SimulatedTuning();
+    }
+
+    public sealed class ExecutionTuning
+    {
+        public double Fc = 0.15;
+        public double P95 = 0.08;
+        public double P90 = 0.03;
+        public double P80 = -0.05;
+        public double Below = -0.12;
+        public double RoughOrSlowed = -0.25;
+    }
+
+    public sealed class ResonanceTuning
+    {
+        public double SmallShare = 0.70;
+        public double Small = 0.06;
+        public double MediumShare = 0.25;
+        public double Medium = 0.18;
+        public double Large = 0.35;
+    }
+
+    public sealed class SimulatedTuning
+    {
+        public int AbilityBestOf = 3;
+        public int AbilityWindow = 5;
+        public double JitterPoints = 1.5;
+        public int FcNeedsOfWindow = 2;
+    }
+
+    public sealed class ResolutionTuning
+    {
+        /// <summary>
+        /// Share of new faces (who haven't seen you) that become casual fans, by the crowd's reaction: [reaction, share]
+        /// points, straight lines between them, flat beyond the ends. Ordinary nights win a few; memorable ones a lot.
+        /// </summary>
+        public double[][] ConversionCurve =
+        {
+            new[] { 0.0, 0.0 }, new[] { 0.1, 0.02 }, new[] { 0.2, 0.06 }, new[] { 0.35, 0.15 }, new[] { 0.5, 0.25 }, new[] { 0.7, 0.32 },
+        };
+        /// <summary>Multiplier on the curve for new faces → casual fans.</summary>
+        public double ConvLocal = 1.0;
+        /// <summary>Multiplier on the curve for casual fans who were there → devoted.</summary>
+        public double ConvCasual = 0.5;
+
+        /// <summary>The conversion share for a reaction, from <see cref="ConversionCurve"/>.</summary>
+        public double Conversion(double r)
+        {
+            var c = ConversionCurve;
+            if (c == null || c.Length == 0) return 0;
+            if (r <= c[0][0]) return c[0][1];
+            for (int i = 1; i < c.Length; i++)
+            {
+                if (r <= c[i][0])
+                {
+                    double f = (r - c[i - 1][0]) / (c[i][0] - c[i - 1][0]);
+                    return c[i - 1][1] + f * (c[i][1] - c[i - 1][1]);
+                }
+            }
+
+            return c[c.Length - 1][1];
+        }
+        public double AttachRate = 0.25;
+        public double BadGig = -0.15;
+        public double BadGigCasualLoss = 0.3;
+        public double BadGigBuzz = 0.1;
+        public int BadGigVenueDays = 30;
+        public double BadGigAcceptPenalty = 0.1;
+        public double BuzzGain = 0.25;
+        /// <summary>Songs that must be played for real at every gig (fewer only if the set is shorter). The rest may be simulated.</summary>
+        public int MinManualSlots = 2;
+        /// <summary>One extraordinary song wins people: conversion uses mean + standout × (best song − mean).</summary>
+        public double StandoutWeight = 0.35;
+        /// <summary>Share of a venue's regulars replaced each week (new people who haven't seen you yet).</summary>
+        public double RegularsTurnoverPerWeek = 0.03;
+        /// <summary>A venue's catchment (people who ever drop in) as a multiple of the regulars in on a given night.</summary>
+        public double CatchmentFactor = 8;
+        /// <summary>Repeated bad gigs: this many bad ones among the last RepWindowGigs damage the live reputation.</summary>
+        public int RepBadGigs = 3;
+        public int RepWindowGigs = 5;
+        public int RepDamageDays = 60;
+        /// <summary>While damaged: every venue wants this much more of its capacity, and locals come less.</summary>
+        public double RepAcceptPenalty = 0.1;
+        public double RepLocalFactor = 0.75;
+    }
+
+    public sealed class BookingTuning
+    {
+        public int CancelCooldownDays = 21;
+        public double LateCancelShare = 0.5;
+        public double LateCancelBuzz = 0.05;
+        public int LateCancelCooldownDays = 42;
+    }
+
+    /// <summary>Thresholds that turn hidden values into words (S1-rules 4.8). Edit the wording itself in Rules/Words/WordTemplates.cs.</summary>
+    public sealed class WordsTuning
+    {
+        // Reaction bands, from the top: at or above Storm = a storm, Warm = went well, Fine = polite, Flat = flat; below Poor = lost them.
+        public double ReactionStorm = 0.5;
+        public double ReactionWarm = 0.3;
+        public double ReactionFine = 0.1;
+        public double ReactionFlat = -0.1;
+        public double ReactionPoor = -0.3;
+        // Room fullness (attendance / capacity).
+        public double FullPacked = 0.9;
+        public double FullBusy = 0.6;
+        public double FullFair = 0.3;
+        public double FullThin = 0.12;
+        // New faces after a gig: a couple below Handful, a handful below Good, a good few below Lots.
+        public int NewFansHandful = 3;
+        public int NewFansGood = 10;
+        public int NewFansLots = 30;
+        // Song descriptions.
+        public int EvidenceMin = 2;
+        public int EvidenceMany = 6;
+        public double RecognitionHigh = 0.5;
+        public double AttachmentLoved = 0.35;
+        public double AttachmentWeak = 0.1;
+        /// <summary>Share of a song's known fans in the band's main scene above which it is "unknown outside".</summary>
+        public double MainSceneShare = 0.8;
+    }
+
+    public sealed class MasteryTuning
+    {
+        public int Fc = 100;
+        public int P98 = 65;
+        public int P95 = 50;
+        public int P90 = 34;
+        public int P80 = 20;
+        public int Below = 10;
+        public int MasteredAt = 100;
+    }
+
+    /// <summary>Everything that doesn't change during a career: attributes, scenes, the city, tuning and songs.</summary>
+    public sealed class World
+    {
+        public IReadOnlyList<AttributeDef> Attributes;
+        public IReadOnlyList<SceneDef> Scenes;
+        public CityDef City;
+        public Tuning Tuning;
+        public SongCatalog Songs;
+
+        public World(IReadOnlyList<AttributeDef> attributes, IReadOnlyList<SceneDef> scenes, CityDef city, Tuning tuning, SongCatalog songs)
+        {
+            Attributes = attributes;
+            Scenes = scenes;
+            City = city;
+            Tuning = tuning;
+            Songs = songs;
+            foreach (var v in city.Venues) v.Tier = tuning.Tiers.TierFor(v.Capacity);
+            MissingReferences = SceneTaste.CompileAll(this);
+        }
+
+        /// <summary>Reference songs named in scenes.json that have no rating (ignored; the loader should warn).</summary>
+        public IReadOnlyList<string> MissingReferences { get; }
+
+        public SceneDef Scene(string id) =>
+            Scenes.FirstOrDefault(s => s.Id == id) ?? throw new KeyNotFoundException("scene " + id);
+
+        public int Fee(VenueDef v) => v.Fee ?? Tuning.Tiers.Fee[v.Tier - 1];
+        public int GigCost(VenueDef v) => Tuning.Tiers.GigCost[v.Tier - 1];
+        public int SlotMinutes(VenueDef v) => v.SlotMinutes ?? Tuning.Tiers.SlotMinutes[v.Tier - 1];
+        public int Regulars(VenueDef v) => v.Regulars ?? (int) Math.Round(v.Capacity * Tuning.Tiers.RegularsShare[v.Tier - 1]);
+        public int LeadDaysMin(VenueDef v) => Tuning.Tiers.LeadDaysMin[v.Tier - 1];
+        public int LeadDaysMax(VenueDef v) => Tuning.Tiers.LeadDaysMax[v.Tier - 1];
+        public double AcceptShare(VenueDef v) => Tuning.Tiers.AcceptShare[v.Tier - 1];
+        public int SceneAudience(string sceneId) => City.SceneAudience.TryGetValue(sceneId, out var n) ? n : 0;
+    }
+}

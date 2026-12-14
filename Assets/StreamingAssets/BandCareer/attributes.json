@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "note": "Hidden song attributes, 0-10. Order here = column order in rating batches. Add new attributes at the end; songs without a value get a default.",
+  "attributes": [
+    {
+      "id": "catchiness",
+      "name": "Catchiness",
+      "definition": "How memorable and hook-driven it is: melodies, riffs or choruses that stick after one listen.",
+      "low": "\"Revolution 9\" (The Beatles) = 0",
+      "high": "\"Hey Ya!\" (OutKast) = 10"
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "definition": "How easily a casual listener with no taste for the genre enjoys it on first listen. Not the same as catchiness: a song can be catchy and abrasive.",
+      "low": "\"Raining Blood\" (Slayer) = 1",
+      "high": "\"Here Comes the Sun\" (The Beatles) = 10"
+    },
+    {
+      "id": "sing_along",
+      "name": "Sing-along potential",
+      "definition": "How much a crowd would sing along: a big chorus, chants, wordless hooks, call and response.",
+      "low": "\"Frankenstein\" (The Edgar Winter Group, instrumental) = 0",
+      "high": "\"Hey Jude\" (The Beatles) = 10"
+    },
+    {
+      "id": "danceability",
+      "name": "Danceability",
+      "definition": "How much a crowd would dance or move to it.",
+      "low": "\"Blackbird\" (The Beatles) = 0",
+      "high": "\"Billie Jean\" (Michael Jackson) = 10"
+    },
+    {
+      "id": "heaviness",
+      "name": "Heaviness",
+      "definition": "The weight of the sound: distortion, low tuning, density, crushing riffs.",
+      "low": "\"Blackbird\" (The Beatles) = 0",
+      "high": "\"Raining Blood\" (Slayer) = 10"
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "definition": "Drive and intensity: tempo feel, loudness, momentum.",
+      "low": "\"Blackbird\" (The Beatles) = 1",
+      "high": "\"Killing in the Name\" (Rage Against the Machine) = 10"
+    },
+    {
+      "id": "aggression",
+      "name": "Aggression",
+      "definition": "Hostility, anger and attack in the performance and tone.",
+      "low": "\"Here Comes the Sun\" (The Beatles) = 0",
+      "high": "\"Angel of Death\" (Slayer) = 10"
+    },
+    {
+      "id": "groove",
+      "name": "Groove",
+      "definition": "The rhythmic pocket and feel of the rhythm section (funk, swing, a riff you nod along to). Not tempo.",
+      "low": "\"Imagine\" (John Lennon) = 2",
+      "high": "\"Get Up (I Feel Like Being a) Sex Machine\" (James Brown) = 10"
+    },
+    {
+      "id": "rawness",
+      "name": "Rawness",
+      "definition": "Unpolished, live-sounding, rough edges in production and performance.",
+      "low": "\"Aja\" (Steely Dan) = 0",
+      "high": "\"Search and Destroy\" (The Stooges) = 10"
+    },
+    {
+      "id": "atmosphere",
+      "name": "Atmosphere",
+      "definition": "Texture, space and mood built from the sound itself: reverb, layers, ambience.",
+      "low": "\"Johnny B. Goode\" (Chuck Berry) = 1",
+      "high": "\"Shine On You Crazy Diamond\" (Pink Floyd) = 10"
+    },
+    {
+      "id": "melancholy",
+      "name": "Melancholy",
+      "definition": "Sadness, wistfulness, longing.",
+      "low": "\"Walking on Sunshine\" (Katrina and the Waves) = 0",
+      "high": "\"Hurt\" (Johnny Cash) = 10"
+    },
+    {
+      "id": "emotional_intensity",
+      "name": "Emotional intensity",
+      "definition": "How strongly it pushes any emotion: joy, rage, grief, longing.",
+      "low": "\"Yellow Submarine\" (The Beatles) = 1",
+      "high": "\"Hurt\" (Johnny Cash) = 10"
+    },
+    {
+      "id": "intimacy",
+      "name": "Intimacy",
+      "definition": "Closeness: quiet, personal, confessional; sounds like one person in the room with you.",
+      "low": "\"We Will Rock You\" (Queen) = 0",
+      "high": "\"Pink Moon\" (Nick Drake) = 10"
+    },
+    {
+      "id": "playfulness",
+      "name": "Playfulness",
+      "definition": "Humour, fun, lightness, silliness.",
+      "low": "\"Hurt\" (Johnny Cash) = 0",
+      "high": "\"Yellow Submarine\" (The Beatles) = 10"
+    },
+    {
+      "id": "complexity",
+      "name": "Complexity",
+      "definition": "Structural, harmonic and rhythmic sophistication: odd meters, many sections, unusual chords.",
+      "low": "\"Louie Louie\" (The Kingsmen) = 1",
+      "high": "\"Metropolis Part I\" (Dream Theater) = 10"
+    },
+    {
+      "id": "experimentalism",
+      "name": "Experimentalism",
+      "definition": "How far it departs from the conventions of its genre and era: unusual sounds, forms or techniques.",
+      "low": "\"Sweet Home Alabama\" (Lynyrd Skynyrd) = 1",
+      "high": "\"Revolution 9\" (The Beatles) = 10"
+    },
+    {
+      "id": "technical_musicianship",
+      "name": "Technical musicianship",
+      "definition": "Instrumental virtuosity on display: chops, precision, solos. Not how hard it is in a rhythm game.",
+      "low": "\"Louie Louie\" (The Kingsmen) = 1",
+      "high": "\"Eruption\" (Van Halen) = 10"
+    },
+    {
+      "id": "lyrical_emphasis",
+      "name": "Lyrical emphasis",
+      "definition": "How much the song is about its words, as opposed to its sound, riff or groove. Instrumentals = 0.",
+      "low": "\"Frankenstein\" (The Edgar Winter Group) = 0",
+      "high": "\"Subterranean Homesick Blues\" (Bob Dylan) = 10"
+    },
+    {
+      "id": "lyrical_depth",
+      "name": "Lyrical depth",
+      "definition": "How much meaning, imagery and ambiguity the lyrics carry. Instrumentals = 0.",
+      "low": "\"Da Da Da\" (Trio) = 1",
+      "high": "\"Famous Blue Raincoat\" (Leonard Cohen) = 10"
+    },
+    {
+      "id": "euphoria",
+      "name": "Euphoria",
+      "definition": "Uplift, joy, triumph, release: the feeling of a crowd with its arms in the air. Not the same as playfulness (fun) or energy (drive).",
+      "low": "\"Hurt\" (Johnny Cash) = 0",
+      "high": "\"Mr. Blue Sky\" (Electric Light Orchestra) = 10"
+    },
+    {
+      "id": "melodicism",
+      "name": "Melodicism",
+      "definition": "How much the song is built on strong, shapely melodic lines, sung or played. Not the same as catchiness: a melody can be beautiful without being a hook.",
+      "low": "\"Fight the Power\" (Public Enemy) = 1",
+      "high": "\"Yesterday\" (The Beatles) = 10"
+    },
+    {
+      "id": "dynamics",
+      "name": "Dynamics",
+      "definition": "How much the song moves between quiet and loud: builds, drops, contrasts. A song that stays at one level all the way through is low.",
+      "low": "\"Highway to Hell\" (AC/DC) = 1",
+      "high": "\"Stairway to Heaven\" (Led Zeppelin) = 10"
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    /// <summary>One slot of a played gig, as it ended up.</summary>
+    public sealed class GigSlotResult
+    {
+        public int Position;
+        public string SongKey;
+        public SlotMode Mode;
+        public SongPerformance Performance;
+        /// <summary>Null for a slot that was not reached.</summary>
+        public SongReaction Reaction;
+        public int MasteryGained;
+        public bool Debuted;
+    }
+
+    /// <summary>What happened to one scene's fans at a gig.</summary>
+    public sealed class SceneFanChange
+    {
+        public string SceneId;
+        public int DevotedBefore, CasualBefore;
+        public int NewCasual;
+        public int Promoted;
+        public int DriftedAway;
+        public int DevotedAfter, CasualAfter;
+        /// <summary>Minutes-weighted reaction of this scene's locals and fans (null where none came).</summary>
+        public double? LocalReaction, CasualReaction;
+    }
+
+    public sealed class GigResult
+    {
+        public GigRecord Record;
+        public Crowd Crowd;
+        public List<GigSlotResult> Slots = new List<GigSlotResult>();
+        public double Reaction;
+        public bool CutShort;
+        public bool GatePassed;
+        public bool BadGig;
+        public int Fee;
+        public int Costs;
+        public int Net => Fee - Costs;
+        public double BuzzBefore, BuzzAfter;
+        public bool FirstSellOut;
+        /// <summary>True while repeated bad gigs have word going round (this one included).</summary>
+        public bool LiveRepDamaged;
+        public List<SceneFanChange> Fans = new List<SceneFanChange>();
+        public Breakdown Breakdown;
+    }
+
+    public sealed partial class Career
+    {
+        /// <summary>
+        /// Resolves today's gig (S1-rules 4.3, 4.6, 4.7). <paramref name="manual"/> holds YARG's results for the PLAY
+        /// slots in set order; a PLAY slot with no result, and every slot after the first unreached one, was not
+        /// reached. <paramref name="cutShort"/> is true when the player quit (or the game found a crash on open).
+        /// </summary>
+        public Outcome<GigResult> PlayGig(CareerState state, GigPlan plan, IReadOnlyList<RawSlotResult> manual, bool cutShort)
+        {
+            if (state == null) throw new ArgumentNullException(nameof(state));
+            if (plan == null) throw new ArgumentNullException(nameof(plan));
+            manual = manual ?? Array.Empty<RawSlotResult>();
+
+            var next = state.Clone();
+            var booking = next.Bookings.FirstOrDefault(b => b.Id == plan.BookingId);
+            if (booking == null) throw new ArgumentException("no booking " + plan.BookingId, nameof(plan));
+            if (booking.Status != BookingStatus.Booked) throw new InvalidOperationException("booking " + booking.Id + " is not booked");
+            if (booking.Date != next.Today) throw new InvalidOperationException("booking " + booking.Id + " is not today");
+            if (plan.Slots.Count == 0) throw new ArgumentException("a gig needs at least one slot", nameof(plan));
+            if (plan.Slots.Select(s => s.SongKey).Distinct().Count() != plan.Slots.Count)
+                throw new ArgumentException("a song can only be in the set once", nameof(plan));
+            int needManual = Math.Min(Tuning.Resolution.MinManualSlots, plan.Slots.Count);
+            if (plan.Slots.Count(sl => sl.Mode == SlotMode.Play) < needManual)
+                throw new ArgumentException("at least " + needManual + " songs must be played for real", nameof(plan));
+
+            var venue = Venue(booking.VenueId);
+            var t = Tuning;
+            var today = next.Today;
+            var result = new GigResult { CutShort = cutShort, BuzzBefore = next.Buzz };
+            var bd = new Breakdown("Gig", 0, venue.Name + ", " + today + ", seed " + next.Seed.ToString(CultureInfo.InvariantCulture));
+            result.Breakdown = bd;
+
+            // ---- 1. who came (from the state before the gig) ----
+            var crowd = Attendance.Compute(World, state, venue, today, false);
+            result.Crowd = crowd;
+            bd.Parts.Add(crowd.Breakdown);
+
+            // ---- 2. the slots: classify, simulate, react (all against the state before the gig) ----
+            int m = 0;
+            bool stopped = false;
+            var slotsPart = bd.Add("Set", 0, plan.Slots.Count + " slots");
+            for (int i = 0; i < plan.Slots.Count; i++)
+            {
+                var slot = plan.Slots[i];
+                if (!state.Repertoire.TryGetValue(slot.SongKey, out var entry))
+                    throw new ArgumentException("song " + slot.SongKey + " is not in the repertoire", nameof(plan));
+                var line = new GigSlotResult { Position = i + 1, SongKey = slot.SongKey, Mode = slot.Mode };
+
+                if (slot.Mode == SlotMode.Play)
+                {
+                    var raw = m < manual.Count ? manual[m] : null;
+                    m++;
+                    if (raw != null && raw.SongKey != null && raw.SongKey != slot.SongKey)
+                        throw new ArgumentException("manual result " + m + " is for " + raw.SongKey + ", slot " + (i + 1) + " is " + slot.SongKey);
+                    var outcome = stopped || raw == null ? SlotOutcome.NotReached : PerformanceRules.Classify(raw);
+                    line.Performance = new SongPerformance
+                    {
+                        SongKey = slot.SongKey,
+                        Outcome = outcome,
+                        Percent = raw?.BestHumanPercent ?? 0,
+                        FullCombo = raw?.BestHumanFullCombo ?? false,
+                    };
+                }
+                else
+                {
+                    if (!RepertoireRules.IsEligible(entry, t))
+                        throw new InvalidOperationException(slot.SongKey + " is not mastered and debuted, so it can't be simulated");
+                    line.Performance = stopped
+                        ? new SongPerformance { SongKey = slot.SongKey, Outcome = SlotOutcome.NotReached }
+                        : Reception.Simulate(World, state, entry);
+                }
+
+                if (line.Performance.Outcome == SlotOutcome.NotReached)
+                {
+                    stopped = true;
+                }
+                else
+                {
+                    line.Reaction = Reception.React(World, state, crowd, line.Performance, SongMinutes(entry));
+                    var p = slotsPart.Add("#" + line.Position + " " + entry.Song.Title, line.Reaction.Reaction,
+                        line.Performance.Outcome + (slot.Mode == SlotMode.Sim ? " (sim)" : ""));
+                    p.Parts.Add(line.Reaction.Breakdown);
+                }
+
+                result.Slots.Add(line);
+            }
+
+            var heard = result.Slots.Where(s => s.Reaction != null).ToList();
+            var reactions = heard.Select(s => s.Reaction).ToList();
+            double setMinutes = heard.Where(s => s.Performance.Outcome != SlotOutcome.Skipped).Sum(s => s.Reaction.Minutes);
+            double slotMinutes = World.SlotMinutes(venue);
+            if (reactions.Count > 0)
+            {
+                result.Reaction = Reception.GigReaction(World, reactions, setMinutes, slotMinutes, out var gigBd);
+                gigBd.Add("set minutes", setMinutes, "slot " + slotMinutes.ToString("0", CultureInfo.InvariantCulture));
+                bd.Parts.Add(gigBd);
+            }
+
+            var outcomes = result.Slots.Select(s => s.Performance.Outcome).ToList();
+            result.GatePassed = PerformanceRules.RewardGate(outcomes, cutShort);
+            result.BadGig = reactions.Count > 0 && result.Reaction < t.Resolution.BadGig;
+
+            // ---- 3. money ----
+            result.Costs = World.GigCost(venue);
+            result.Fee = result.GatePassed ? World.Fee(venue) : 0;
+            next.Funds += result.Fee - result.Costs;
+            var money = bd.Add("Money", result.Net);
+            money.Add("fee", result.Fee, result.GatePassed ? "paid in full" : cutShort ? "cut short: no fee" : "nothing performed: no fee");
+            money.Add("gig costs", -result.Costs, "tier " + venue.Tier);
+
+            // ---- 4. the songs: mastery, debut, reputation ----
+            foreach (var line in result.Slots)
+            {
+                var entry = next.Repertoire[line.SongKey];
+                var perf = line.Performance;
+                if (perf.Outcome == SlotOutcome.NotReached) continue;
+                if (line.Mode == SlotMode.Play)
+                {
+                    bool before = entry.Debuted;
+                    line.MasteryGained = RepertoireRules.ApplyManual(entry, perf, today, t, true);
+                    line.Debuted = !before && entry.Debuted;
+                }
+                else
+                {
+                    entry.TimesSimulated++;
+                }
+            }
+
+            var fanReaction = SceneReactions(heard);
+            var repPart = bd.Add("Song reputation", 0);
+            foreach (var line in heard)
+            {
+                if (line.Performance.Outcome == SlotOutcome.Skipped) continue;
+                UpdateReputation(next, state, crowd, line, repPart);
+            }
+
+            // ---- 5. fans ----
+            var rng = Rng.For(next.Seed, "fans", booking.Id);
+            var fansPart = bd.Add("Fans", 0, result.GatePassed ? "gate passed" : "gate failed: no growth");
+            // Short sets convert less, by the share of the booked time actually played (not the song count).
+            double coverage = slotMinutes <= 0 ? 1 : Math.Min(1, setMinutes / slotMinutes);
+            fansPart.Add("set coverage", coverage, Num(setMinutes) + " of " + Num(slotMinutes) + " minutes");
+            // Repeat crowds: this venue's regulars who already saw you don't convert again. Some turn over each week.
+            var here = next.VenueWith(venue.Id);
+            if (here.LastPlayed.HasValue && here.Reached.Count > 0)
+            {
+                double weeks = today.DaysSince(here.LastPlayed.Value) / 7.0;
+                double keep = Math.Pow(1 - t.Resolution.RegularsTurnoverPerWeek, weeks);
+                foreach (var k in here.Reached.Keys.ToList()) here.Reached[k] *= keep;
+            }
+            var sceneIds = crowd.Segments.Where(s => s.SceneId != null).Select(s => s.SceneId).Distinct().OrderBy(s => s, StringComparer.Ordinal).ToList();
+            foreach (var sceneId in sceneIds)
+            {
+                var fans = next.Fans.TryGetValue(sceneId, out var f) ? f : (next.Fans[sceneId] = new SceneFans());
+                var change = new SceneFanChange
+                {
+                    SceneId = sceneId,
+                    DevotedBefore = fans.Devoted,
+                    CasualBefore = fans.Casual,
+                };
+                var rLocal = ConversionReaction(fanReaction, sceneId, CrowdGroup.Local, t.Resolution.StandoutWeight);
+                var rCasual = ConversionReaction(fanReaction, sceneId, CrowdGroup.Casual, t.Resolution.StandoutWeight);
+                change.LocalReaction = rLocal;
+                change.CasualReaction = rCasual;
+                var part = fansPart.Add(sceneId, 0);
+                int audience = World.SceneAudience(sceneId);
+                double room = audience <= 0 ? 0 : Math.Max(0, 1 - fans.Total / (double) audience);
+                part.Add("room", room, fans.Total + " of " + audience);
+                int locals = crowd.Count(CrowdGroup.Local, sceneId);
+                int casualThere = crowd.Count(CrowdGroup.Casual, sceneId);
+                double pool = World.Regulars(venue) * venue.Share(sceneId) * t.Resolution.CatchmentFactor;
+                here.Reached.TryGetValue(sceneId, out var seen);
+                double newFraction = pool <= 0 ? 1 : Math.Max(0, 1 - seen / pool);
+                double newcomers = locals * newFraction;
+                part.Add("new faces", newcomers, Num(seen) + " of " + Num(pool) + " of this venue's crowd already saw you");
+                if (pool > 0 && locals > 0) here.Reached[sceneId] = Math.Min(pool, seen + newcomers);
+
+                if (result.GatePassed)
+                {
+                    if (rLocal.HasValue && newcomers > 0)
+                    {
+                        double want = newcomers * t.Resolution.ConvLocal * t.Resolution.Conversion(rLocal.Value) * room * coverage;
+                        change.NewCasual = Whole(want, ref rng);
+                        part.Add("locals -> casual", change.NewCasual, Num(want) + " expected from " + Num(newcomers) + " new faces at r " + Num(rLocal.Value));
+                    }
+
+                    if (rCasual.HasValue && casualThere > 0)
+                    {
+                        double want = casualThere * t.Resolution.ConvCasual * t.Resolution.Conversion(rCasual.Value) * room * coverage;
+                        change.Promoted = Math.Min(fans.Casual, Whole(want, ref rng));
+                        part.Add("casual -> devoted", change.Promoted, Num(want) + " expected from " + casualThere + " casual at r " + Num(rCasual.Value));
+                    }
+                }
+
+                if (result.BadGig && rCasual.HasValue && casualThere > 0)
+                {
+                    double want = casualThere * t.Resolution.BadGigCasualLoss * Math.Max(0, -rCasual.Value);
+                    change.DriftedAway = Math.Min(fans.Casual - change.Promoted, Whole(want, ref rng));
+                    part.Add("casual drifted away", -change.DriftedAway, "bad gig");
+                }
+
+                int oldTotal = fans.Total;
+                fans.Casual += change.NewCasual - change.Promoted - change.DriftedAway;
+                fans.Devoted += change.Promoted;
+                change.DevotedAfter = fans.Devoted;
+                change.CasualAfter = fans.Casual;
+                part.Value = fans.Total - oldTotal;
+
+                // Leavers take their share of what the scene knows; newcomers know tonight's songs.
+                foreach (var rep in next.Reputation.Values)
+                {
+                    if (!rep.Scenes.TryGetValue(sceneId, out var mem)) continue;
+                    if (change.DriftedAway > 0 && oldTotal > 0) mem.Known *= (oldTotal - change.DriftedAway) / (double) oldTotal;
+                }
+
+                if (change.NewCasual > 0)
+                {
+                    foreach (var line in heard.Where(l => l.Performance.Outcome != SlotOutcome.Skipped))
+                    {
+                        var mem = Memory(next, line.SongKey, sceneId);
+                        mem.Known = Math.Min(fans.Total, mem.Known + change.NewCasual);
+                    }
+                }
+
+                if (change.NewCasual + change.Promoted + change.DriftedAway > 0 || oldTotal > 0) result.Fans.Add(change);
+            }
+
+            // ---- 6. buzz ----
+            var buzzPart = bd.Add("Buzz", 0);
+            double fullness = venue.Capacity <= 0 ? 0 : crowd.Attendance / (double) venue.Capacity;
+            if (result.GatePassed)
+            {
+                double gain = t.Resolution.BuzzGain * fullness * Math.Max(0, result.Reaction);
+                next.Buzz += gain;
+                buzzPart.Add("gain", gain, "fullness " + Num(fullness) + " x reaction " + Num(result.Reaction));
+            }
+
+            if (result.BadGig)
+            {
+                next.Buzz -= t.Resolution.BadGigBuzz;
+                buzzPart.Add("bad gig", -t.Resolution.BadGigBuzz);
+            }
+
+            next.Buzz = Math.Max(0, Math.Min(1, next.Buzz));
+            result.BuzzAfter = next.Buzz;
+            buzzPart.Value = result.BuzzAfter - result.BuzzBefore;
+
+            // ---- 7. the venue, the booking, the history ----
+            var rel = next.VenueWith(venue.Id);
+            rel.LastPlayed = today;
+            rel.TimesPlayed++;
+            if (result.BadGig)
+            {
+                var until = today.AddDays(t.Resolution.BadGigVenueDays);
+                if (!rel.WaryUntil.HasValue || until > rel.WaryUntil.Value) rel.WaryUntil = until;
+            }
+
+            booking = next.Bookings.First(b => b.Id == plan.BookingId);
+            booking.Status = BookingStatus.Played;
+            next.LastGigDate = today;
+            next.FriendsGigs++;
+
+            if (crowd.SoldOut && !next.FirstSellOutDone)
+            {
+                next.FirstSellOutDone = true;
+                result.FirstSellOut = true;
+            }
+
+            var record = new GigRecord
+            {
+                Id = next.TakeId(),
+                BookingId = booking.Id,
+                VenueId = venue.Id,
+                Date = today,
+                Attendance = crowd.Attendance,
+                Capacity = venue.Capacity,
+                SoldOut = crowd.SoldOut,
+                Fee = result.Fee,
+                Costs = result.Costs,
+                Reaction = result.Reaction,
+                CutShort = cutShort,
+                SongKeys = result.Slots.Select(s => s.SongKey).ToList(),
+                Outcomes = outcomes,
+            };
+            next.Gigs.Add(record);
+            result.Record = record;
+
+            // ---- 7b. repeated bad gigs damage the live reputation (one bad gig never does) ----
+            bool repNewlyDamaged = false;
+            if (result.BadGig)
+            {
+                var window = next.Gigs.Skip(Math.Max(0, next.Gigs.Count - t.Resolution.RepWindowGigs)).ToList();
+                int bad = window.Count(g => !g.CutShort && g.Reaction < t.Resolution.BadGig || g.CutShort);
+                var livePart = bd.Add("Live reputation", bad, "bad or cut-short gigs in the last " + window.Count);
+                if (bad >= t.Resolution.RepBadGigs)
+                {
+                    var until = today.AddDays(t.Resolution.RepDamageDays);
+                    repNewlyDamaged = !(next.LiveRepDamagedUntil.HasValue && next.LiveRepDamagedUntil.Value > today);
+                    if (!next.LiveRepDamagedUntil.HasValue || until > next.LiveRepDamagedUntil.Value) next.LiveRepDamagedUntil = until;
+                    livePart.Add("damaged until", until.Day, until.ToString());
+                }
+            }
+
+            result.LiveRepDamaged = next.LiveRepDamagedUntil.HasValue && next.LiveRepDamagedUntil.Value > today;
+
+            // ---- 8. messages (words come from the Words module) ----
+            var report = Words.GigReport(World, next, result);
+            Post(next, "gig", report.Headline, report.Body, record.Id);
+            if (repNewlyDamaged)
+            {
+                var msg = Words.RepDamaged(World, next, record.Id);
+                Post(next, "reputation", msg.Title, msg.Body, record.Id);
+            }
+            if (result.FirstSellOut)
+            {
+                var sellOut = Words.FirstSellOut(World, next, result);
+                Post(next, "milestone", sellOut.Title, sellOut.Body, record.Id);
+            }
+
+            bd.Value = result.Reaction;
+            return new Outcome<GigResult>(next, result);
+        }
+
+        /// <summary>Song length in minutes; 4 when the library doesn't know it.</summary>
+        internal static double SongMinutes(RepertoireEntry entry) => entry.Song.LengthSeconds > 0 ? entry.Song.Minutes : 4.0;
+
+        private void UpdateReputation(CareerState next, CareerState before, Crowd crowd, GigSlotResult line, Breakdown part)
+        {
+            var t = Tuning.Resolution;
+            if (!next.Reputation.TryGetValue(line.SongKey, out var rep)) next.Reputation[line.SongKey] = rep = new SongReputation();
+            bool first = rep.TimesPlayedLive + rep.TimesSimulated == 0;
+            if (line.Mode == SlotMode.Sim) rep.TimesSimulated++;
+            else rep.TimesPlayedLive++;
+            double reaction = line.Reaction.Reaction;
+            rep.BestReaction = first ? reaction : Math.Max(rep.BestReaction, reaction);
+            rep.LastReaction = reaction;
+            rep.PeakCrowd = Math.Max(rep.PeakCrowd, crowd.Attendance);
+
+            var songPart = part.Add(line.SongKey, reaction);
+            foreach (var group in line.Reaction.Segments.Where(s => s.Segment.IsFan).GroupBy(s => s.Segment.SceneId).OrderBy(g => g.Key, StringComparer.Ordinal))
+            {
+                string sceneId = group.Key;
+                int fansThere = group.Sum(s => s.Segment.Count);
+                int fans = before.FansIn(sceneId).Total;
+                if (fansThere <= 0 || fans <= 0) continue;
+                double baseMean = group.Sum(s => s.Base * s.Segment.Count) / fansThere;
+                var mem = Memory(next, line.SongKey, sceneId);
+                double recognition = Math.Min(1, mem.Known / fans);
+                double exposure = Math.Min(1, fansThere / (double) fans);
+                mem.Known = Math.Min(fans, mem.Known + fansThere * (1 - recognition));
+                double from = mem.Attachment;
+                mem.Attachment = Math.Max(-1, Math.Min(1, mem.Attachment + t.AttachRate * exposure * (baseMean - mem.Attachment)));
+                mem.Evidence++;
+                var p = songPart.Add(sceneId, mem.Attachment, "attachment " + Num(from) + " -> " + Num(mem.Attachment));
+                p.Add("fans there", fansThere);
+                p.Add("exposure", exposure);
+                p.Add("fan base reaction", baseMean);
+                p.Add("known", mem.Known);
+            }
+        }
+
+        private static SceneSongMemory Memory(CareerState state, string songKey, string sceneId)
+        {
+            if (!state.Reputation.TryGetValue(songKey, out var rep)) state.Reputation[songKey] = rep = new SongReputation();
+            if (!rep.Scenes.TryGetValue(sceneId, out var mem)) rep.Scenes[sceneId] = mem = new SceneSongMemory();
+            return mem;
+        }
+
+        /// <summary>Per (scene, group): the minutes-weighted mean reaction over the songs it heard, and its best song.</summary>
+        private static Dictionary<(string, CrowdGroup), (double mean, double peak)> SceneReactions(List<GigSlotResult> heard)
+        {
+            var sum = new Dictionary<(string, CrowdGroup), (double total, double weight, double peak)>();
+            foreach (var line in heard)
+            {
+                bool played = line.Performance.Outcome != SlotOutcome.Skipped;
+                foreach (var seg in line.Reaction.Segments)
+                {
+                    if (seg.Segment.SceneId == null || seg.Segment.Count <= 0) continue;
+                    var k = (seg.Segment.SceneId, seg.Segment.Group);
+                    var acc = sum.TryGetValue(k, out var a) ? a : (0, 0, double.NegativeInfinity);
+                    double peak = played ? Math.Max(acc.Item3, seg.Total) : acc.Item3;
+                    sum[k] = (acc.Item1 + seg.Total * line.Reaction.Minutes, acc.Item2 + line.Reaction.Minutes, peak);
+                }
+            }
+
+            return sum.Where(kv => kv.Value.weight > 0).ToDictionary(kv => kv.Key,
+                kv => (kv.Value.total / kv.Value.weight, double.IsNegativeInfinity(kv.Value.peak) ? kv.Value.total / kv.Value.weight : kv.Value.peak));
+        }
+
+        /// <summary>
+        /// The reaction that converts people: the night as a whole plus a standout effect, so one extraordinary
+        /// song can be why someone follows the band (mean + standout × (best − mean)).
+        /// </summary>
+        private static double? ConversionReaction(Dictionary<(string, CrowdGroup), (double mean, double peak)> r, string scene, CrowdGroup group, double standout)
+        {
+            if (!r.TryGetValue((scene, group), out var v)) return null;
+            return v.mean + standout * Math.Max(0, v.peak - v.mean);
+        }
+
+
+        /// <summary>Whole people from an expected number: the fraction becomes a seeded chance.</summary>
+        private static int Whole(double expected, ref Rng rng)
+        {
+            if (expected <= 0) return 0;
+            int n = (int) Math.Floor(expected);
+            return n + (rng.Chance(expected - n) ? 1 : 0);
+        }
+
+        private static string Num(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+    }
+}

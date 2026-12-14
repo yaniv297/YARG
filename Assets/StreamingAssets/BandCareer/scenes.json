@@ -1,0 +1,748 @@
+{
+  "format": 1,
+  "note": "Scenes are potential audiences, not judges. likes: attribute -> weight (-1..+1); unlisted attributes don't matter. newMaterialAppetite: 0 = wants the songs it knows, 1 = loves hearing new ones. All values provisional.",
+  "scenes": [
+    {
+      "id": "indie",
+      "name": "Indie & alternative",
+      "newMaterialAppetite": 0.7,
+      "branches": [
+        {
+          "name": "slacker & lo-fi",
+          "songs": [
+            "rb:1715400030",
+            "rb:506035337",
+            "rb:749875987"
+          ]
+        },
+        {
+          "name": "jangle & indie pop",
+          "songs": [
+            "rb:607573464",
+            "rb:439860899",
+            "rb:1000000955"
+          ]
+        },
+        {
+          "name": "shoegaze & dream pop",
+          "songs": [
+            "rb:2047000286",
+            "rb:2047000411",
+            "rb:2047000400"
+          ]
+        },
+        {
+          "name": "alternative rock",
+          "songs": [
+            "rb:126715937",
+            "rb:780",
+            "rb:1710700293"
+          ]
+        },
+        {
+          "name": "post-punk",
+          "songs": [
+            "rb:1010033",
+            "rb:1005870",
+            "rb:507722420"
+          ]
+        },
+        {
+          "name": "art rock",
+          "songs": [
+            "rb:1026300078",
+            "rb:264047348"
+          ]
+        },
+        {
+          "name": "melancholic indie",
+          "songs": [
+            "rb:533316114",
+            "rb:123460068",
+            "rb:1129700034"
+          ]
+        },
+        {
+          "name": "garage revival",
+          "songs": [
+            "rb:1000100046",
+            "rb:1072300305",
+            "at:franz ferdinand|take me out"
+          ]
+        },
+        {
+          "name": "lo-fi songwriting",
+          "songs": [
+            "rb:1873900022",
+            "rb:509287598"
+          ]
+        }
+      ],
+      "traits": {
+        "heaviness": {
+          "min": 0,
+          "max": 7,
+          "weight": 0.5
+        },
+        "technical_musicianship": {
+          "min": 0,
+          "max": 7,
+          "weight": 0.5
+        },
+        "complexity": {
+          "min": 2,
+          "max": 7,
+          "weight": 0.4
+        },
+        "accessibility": {
+          "min": 2,
+          "max": 8,
+          "weight": 0.3
+        },
+        "aggression": {
+          "min": 0,
+          "max": 7,
+          "weight": 0.3
+        },
+        "rawness": {
+          "min": 3,
+          "max": 10,
+          "weight": 0.3
+        }
+      },
+      "genres": {
+        "indierock": 1,
+        "alternative": 0.8,
+        "new_wave": 0.6,
+        "emo": 0.5,
+        "grunge": 0.4,
+        "prog": -0.3,
+        "metal": -0.5,
+        "numetal": -0.5,
+        "popdanceelectronic": -0.2
+      },
+      "openness": 0
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "newMaterialAppetite": 0.35,
+      "branches": [
+        {
+          "name": "classic hard rock",
+          "songs": [
+            "rb:953166201",
+            "rb:64538914",
+            "rb:442916066"
+          ]
+        },
+        {
+          "name": "heartland",
+          "songs": [
+            "rb:446605428",
+            "rb:1682700656"
+          ]
+        },
+        {
+          "name": "arena anthems",
+          "songs": [
+            "rb:1010067",
+            "rb:1010201",
+            "at:the killers|mr brightside"
+          ]
+        },
+        {
+          "name": "modern riff rock",
+          "songs": [
+            "rb:1005934",
+            "rb:1682700775",
+            "rb:463503176"
+          ]
+        },
+        {
+          "name": "grunge & 90s rock",
+          "songs": [
+            "at:soundgarden|black hole sun",
+            "at:pearl jam|black",
+            "at:screaming trees|nearly lost you"
+          ]
+        },
+        {
+          "name": "classic rock songwriting",
+          "songs": [
+            "at:the who|baba o riley",
+            "rb:1715400098"
+          ]
+        },
+        {
+          "name": "southern & boogie",
+          "songs": [
+            "rb:1710700368",
+            "rb:1006158",
+            "rb:1010048"
+          ]
+        },
+        {
+          "name": "glam",
+          "songs": [
+            "rb:1006187",
+            "rb:1053"
+          ]
+        }
+      ],
+      "traits": {
+        "energy": {
+          "min": 5,
+          "max": 10,
+          "weight": 0.6
+        },
+        "heaviness": {
+          "min": 3,
+          "max": 9,
+          "weight": 0.4
+        },
+        "groove": {
+          "min": 5,
+          "max": 10,
+          "weight": 0.4
+        },
+        "experimentalism": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.4
+        },
+        "intimacy": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.2
+        }
+      },
+      "genres": {
+        "rock": 1,
+        "classicrock": 1,
+        "southernrock": 0.8,
+        "glam": 0.7,
+        "grunge": 0.6,
+        "blues": 0.5,
+        "poprock": 0.4,
+        "alternative": 0.3,
+        "popdanceelectronic": -0.6,
+        "country": -0.2
+      },
+      "openness": 0.1
+    },
+    {
+      "id": "pop",
+      "name": "Pop",
+      "newMaterialAppetite": 0.3,
+      "branches": [
+        {
+          "name": "disco & dance",
+          "songs": [
+            "rb:17153853",
+            "rb:1010036",
+            "rb:1005600493"
+          ]
+        },
+        {
+          "name": "synth pop",
+          "songs": [
+            "rb:1010288",
+            "rb:1547707683"
+          ]
+        },
+        {
+          "name": "modern pop",
+          "songs": [
+            "rb:1050200483",
+            "rb:817262468",
+            "rb:1654900242"
+          ]
+        },
+        {
+          "name": "soul & motown pop",
+          "songs": [
+            "rb:1005624",
+            "rb:1010239",
+            "rb:1675600602"
+          ]
+        },
+        {
+          "name": "power pop",
+          "songs": [
+            "rb:1005700135",
+            "at:the pretenders|brass in pocket"
+          ]
+        },
+        {
+          "name": "big ballads",
+          "songs": [
+            "rb:988693442",
+            "at:roy orbison|in dreams"
+          ]
+        },
+        {
+          "name": "britpop",
+          "songs": [
+            "rb:1000002321"
+          ]
+        },
+        {
+          "name": "funk pop",
+          "songs": [
+            "rb:927791220",
+            "rb:1123300624"
+          ]
+        }
+      ],
+      "traits": {
+        "catchiness": {
+          "min": 6,
+          "max": 10,
+          "weight": 0.8
+        },
+        "accessibility": {
+          "min": 6,
+          "max": 10,
+          "weight": 0.8
+        },
+        "heaviness": {
+          "min": 0,
+          "max": 5,
+          "weight": 0.5
+        },
+        "aggression": {
+          "min": 0,
+          "max": 4,
+          "weight": 0.5
+        },
+        "experimentalism": {
+          "min": 0,
+          "max": 5,
+          "weight": 0.5
+        },
+        "complexity": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.3
+        }
+      },
+      "genres": {
+        "poprock": 0.8,
+        "popdanceelectronic": 1,
+        "pop": 1,
+        "rbsoulfunk": 0.6,
+        "new_wave": 0.5,
+        "urban": 0.5,
+        "latin": 0.5,
+        "novelty": 0.4,
+        "metal": -1,
+        "prog": -0.6,
+        "punk": -0.4
+      },
+      "openness": 0.15
+    },
+    {
+      "id": "punk",
+      "name": "Punk",
+      "newMaterialAppetite": 0.6,
+      "branches": [
+        {
+          "name": "77 punk",
+          "songs": [
+            "at:ramones|blitzkrieg bop",
+            "rb:1010141",
+            "rb:1671000030"
+          ]
+        },
+        {
+          "name": "pop punk",
+          "songs": [
+            "rb:3023",
+            "at:blink 182|all the small things"
+          ]
+        },
+        {
+          "name": "us underground",
+          "songs": [
+            "rb:1710700101",
+            "rb:1005972",
+            "rb:1710700074"
+          ]
+        },
+        {
+          "name": "proto-punk & garage",
+          "songs": [
+            "rb:1006113",
+            "rb:397767705"
+          ]
+        },
+        {
+          "name": "goth & post-punk",
+          "songs": [
+            "rb:313553106"
+          ]
+        },
+        {
+          "name": "modern uk punk",
+          "songs": [
+            "rb:1690500717",
+            "rb:1778169327",
+            "rb:632168570"
+          ]
+        },
+        {
+          "name": "college & modern punk",
+          "songs": [
+            "rb:200471490",
+            "rb:33836135",
+            "rb:197102100"
+          ]
+        }
+      ],
+      "traits": {
+        "energy": {
+          "min": 6,
+          "max": 10,
+          "weight": 0.7
+        },
+        "rawness": {
+          "min": 5,
+          "max": 10,
+          "weight": 0.6
+        },
+        "complexity": {
+          "min": 0,
+          "max": 5,
+          "weight": 0.6
+        },
+        "technical_musicianship": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.5
+        },
+        "dynamics": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.2
+        },
+        "atmosphere": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.2
+        }
+      },
+      "genres": {
+        "punk": 1,
+        "emo": 0.5,
+        "grunge": 0.4,
+        "new_wave": 0.3,
+        "prog": -1,
+        "classical": -0.6,
+        "popdanceelectronic": -0.4
+      },
+      "openness": -0.1
+    },
+    {
+      "id": "metal",
+      "name": "Metal",
+      "newMaterialAppetite": 0.45,
+      "branches": [
+        {
+          "name": "classic heavy metal",
+          "songs": [
+            "at:iron maiden|run to the hills",
+            "at:judas priest|you ve got another thing comin",
+            "rb:2047000316"
+          ]
+        },
+        {
+          "name": "thrash & speed",
+          "songs": [
+            "at:megadeth|holy wars the punishment due",
+            "at:metallica|enter sandman",
+            "rb:251"
+          ]
+        },
+        {
+          "name": "groove & sludge",
+          "songs": [
+            "rb:1005963",
+            "rb:1020400012"
+          ]
+        },
+        {
+          "name": "nu & alt metal",
+          "songs": [
+            "rb:263",
+            "rb:1010181",
+            "at:evanescence|bring me to life"
+          ]
+        },
+        {
+          "name": "modern heavy",
+          "songs": [
+            "rb:1005774"
+          ]
+        },
+        {
+          "name": "extreme & progressive",
+          "songs": [
+            "rb:125460622",
+            "rb:1011701078",
+            "rb:1098900106"
+          ]
+        },
+        {
+          "name": "weird metal",
+          "songs": [
+            "rb:327584520",
+            "rb:1072300130"
+          ]
+        }
+      ],
+      "traits": {
+        "heaviness": {
+          "min": 7,
+          "max": 10,
+          "weight": 0.9
+        },
+        "aggression": {
+          "min": 5,
+          "max": 10,
+          "weight": 0.6
+        },
+        "energy": {
+          "min": 6,
+          "max": 10,
+          "weight": 0.5
+        },
+        "playfulness": {
+          "min": 0,
+          "max": 5,
+          "weight": 0.2
+        },
+        "intimacy": {
+          "min": 0,
+          "max": 5,
+          "weight": 0.3
+        }
+      },
+      "genres": {
+        "metal": 1,
+        "numetal": 0.8,
+        "prog": 0.2,
+        "grunge": 0.3,
+        "popdanceelectronic": -1,
+        "country": -0.8,
+        "pop": -1,
+        "rbsoulfunk": -0.6
+      },
+      "openness": -0.2
+    },
+    {
+      "id": "folk",
+      "name": "Folk & singer-songwriter",
+      "newMaterialAppetite": 0.55,
+      "branches": [
+        {
+          "name": "troubadours",
+          "songs": [
+            "rb:24799733",
+            "rb:1967100114"
+          ]
+        },
+        {
+          "name": "country & americana",
+          "songs": [
+            "rb:1682700547",
+            "rb:1010324",
+            "rb:1649900261"
+          ]
+        },
+        {
+          "name": "cosmic 70s songwriters",
+          "songs": [
+            "rb:1682700798",
+            "rb:1775392562",
+            "rb:231788022"
+          ]
+        },
+        {
+          "name": "dark songwriters",
+          "songs": [
+            "rb:1657300433",
+            "rb:1682700700",
+            "rb:506522600"
+          ]
+        },
+        {
+          "name": "wry storytellers",
+          "songs": [
+            "rb:182659970",
+            "rb:1965200116",
+            "rb:1682700634"
+          ]
+        },
+        {
+          "name": "modern indie folk",
+          "songs": [
+            "rb:145686754",
+            "rb:653502903",
+            "rb:137132078"
+          ]
+        },
+        {
+          "name": "chamber folk",
+          "songs": [
+            "rb:264404516",
+            "rb:1682700720"
+          ]
+        }
+      ],
+      "traits": {
+        "heaviness": {
+          "min": 0,
+          "max": 4,
+          "weight": 0.8
+        },
+        "aggression": {
+          "min": 0,
+          "max": 4,
+          "weight": 0.6
+        },
+        "intimacy": {
+          "min": 5,
+          "max": 10,
+          "weight": 0.6
+        },
+        "lyrical_depth": {
+          "min": 5,
+          "max": 10,
+          "weight": 0.6
+        },
+        "lyrical_emphasis": {
+          "min": 5,
+          "max": 10,
+          "weight": 0.5
+        },
+        "danceability": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.2
+        }
+      },
+      "genres": {
+        "country": 0.8,
+        "inspirational": 0.3,
+        "world": 0.4,
+        "indierock": 0.2,
+        "metal": -1,
+        "numetal": -1,
+        "popdanceelectronic": -0.6,
+        "punk": -0.4
+      },
+      "openness": 0
+    },
+    {
+      "id": "prog",
+      "name": "Prog",
+      "newMaterialAppetite": 0.65,
+      "branches": [
+        {
+          "name": "symphonic prog",
+          "songs": [
+            "rb:1010314",
+            "rb:166417170",
+            "rb:896144761"
+          ]
+        },
+        {
+          "name": "dark 70s prog",
+          "songs": [
+            "rb:402440225",
+            "rb:1818400138"
+          ]
+        },
+        {
+          "name": "space rock",
+          "songs": [
+            "rb:776798532",
+            "rb:936435534",
+            "rb:866726247"
+          ]
+        },
+        {
+          "name": "prog pop",
+          "songs": [
+            "rb:695367126",
+            "rb:262",
+            "rb:1107900091"
+          ]
+        },
+        {
+          "name": "prog metal",
+          "songs": [
+            "rb:1011700707",
+            "rb:400071754"
+          ]
+        },
+        {
+          "name": "avant & fusion",
+          "songs": [
+            "rb:1072300476",
+            "rb:1959300068",
+            "rb:1096300014",
+            "rb:1743300138"
+          ]
+        },
+        {
+          "name": "prog rock",
+          "songs": [
+            "at:rush|tom sawyer",
+            "rb:258",
+            "rb:176327698"
+          ]
+        }
+      ],
+      "traits": {
+        "complexity": {
+          "min": 6,
+          "max": 10,
+          "weight": 0.8
+        },
+        "technical_musicianship": {
+          "min": 6,
+          "max": 10,
+          "weight": 0.6
+        },
+        "dynamics": {
+          "min": 6,
+          "max": 10,
+          "weight": 0.4
+        },
+        "experimentalism": {
+          "min": 4,
+          "max": 10,
+          "weight": 0.4
+        },
+        "rawness": {
+          "min": 0,
+          "max": 6,
+          "weight": 0.2
+        }
+      },
+      "genres": {
+        "prog": 1,
+        "fusion": 0.8,
+        "jazz": 0.5,
+        "classical": 0.5,
+        "metal": 0.1,
+        "punk": -0.6,
+        "popdanceelectronic": -0.4,
+        "novelty": -0.5
+      },
+      "openness": -0.15
+    }
+  ]
+}

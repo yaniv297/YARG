@@ -1,0 +1,197 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    /// <summary>Who wants to come to a gig and who gets in (S1 §4.4).</summary>
+    public static class Attendance
+    {
+        public static Crowd Compute(World world, CareerState state, VenueDef venue, GameDate date, bool forecast)
+        {
+            if (world == null) throw new ArgumentNullException(nameof(world));
+            if (state == null) throw new ArgumentNullException(nameof(state));
+            if (venue == null) throw new ArgumentNullException(nameof(venue));
+
+            var t = world.Tuning;
+            var a = t.Attendance;
+            var bd = new Breakdown("Attendance", 0, (forecast ? "forecast" : "actual") + " at " + venue.Id + " on day " + date.Day);
+
+            // ---- the band's history as of the gig date ----
+            GameDate? lastGig = state.LastGigDate;
+            GameDate? lastHere = state.Venues.TryGetValue(venue.Id, out var rel) ? rel.LastPlayed : null;
+            int friendsGigs = state.FriendsGigs;
+            double buzz = state.Buzz;
+            if (forecast)
+            {
+                foreach (var b in state.Bookings)
+                {
+                    if (b.Status != BookingStatus.Booked || !(b.Date < date)) continue;
+                    if (!lastGig.HasValue || b.Date > lastGig.Value) lastGig = b.Date;
+                    if (b.VenueId == venue.Id && (!lastHere.HasValue || b.Date > lastHere.Value)) lastHere = b.Date;
+                    friendsGigs++;
+                }
+
+                buzz = DecayedBuzz(t, state.Buzz, state.Today, date);
+            }
+
+            // ---- friends and family ----
+            var demand = new List<CrowdSegment>();
+            var friendsPart = bd.Add("Friends and family", 0);
+            double fade = Math.Pow(t.Start.FriendsFade, Math.Max(0, friendsGigs - t.Start.FriendsFadeAfterGigs));
+            double friends = t.Start.Friends * t.Start.PFriends * fade;
+            friendsPart.Add("friends", t.Start.Friends);
+            friendsPart.Add("pFriends", t.Start.PFriends);
+            friendsPart.Add("fade", fade, friendsGigs + " gigs with friends");
+            friendsPart.Value = friends;
+            var raw = new List<double>();
+            demand.Add(new CrowdSegment { SceneId = null, Group = CrowdGroup.Friends });
+            raw.Add(friends);
+
+            // ---- fans, by scene ----
+            double casFatigue = 1, devFatigue = 1;
+            int? daysSinceGig = lastGig.HasValue ? date.DaysSince(lastGig.Value) : (int?) null;
+            if (daysSinceGig.HasValue)
+            {
+                if (daysSinceGig.Value < 7) { casFatigue = a.FanFatigue.CasualUnder7; devFatigue = a.FanFatigue.DevotedUnder7; }
+                else if (daysSinceGig.Value < 14) { casFatigue = a.FanFatigue.CasualUnder14; }
+            }
+
+            var fanPart = bd.Add("Fans", 0, daysSinceGig.HasValue ? daysSinceGig.Value + " days since last gig" : "no gig yet");
+            fanPart.Add("fan fatigue devoted", devFatigue);
+            fanPart.Add("fan fatigue casual", casFatigue);
+            foreach (var scene in world.Scenes)
+            {
+                if (!state.Fans.TryGetValue(scene.Id, out var fans) || fans.Total <= 0) continue;
+                double aff = venue.Affinity(scene.Id);
+                double dev = fans.Devoted * a.PDevoted * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
+                double cas = fans.Casual * a.PCasual * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
+                var p = fanPart.Add(scene.Id, dev + cas, "affinity " + aff.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
+                p.Add("devoted", dev);
+                p.Add("casual", cas);
+                demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Devoted });
+                raw.Add(dev);
+                demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Casual });
+                raw.Add(cas);
+            }
+
+            fanPart.Value = fanPart.Parts.Where(p => p.Parts.Count == 2).Sum(p => p.Value);
+
+            // ---- curious locals ----
+            double venueFatigue = 1;
+            int? daysSinceHere = lastHere.HasValue ? date.DaysSince(lastHere.Value) : (int?) null;
+            if (daysSinceHere.HasValue)
+            {
+                if (daysSinceHere.Value < 14) venueFatigue = a.VenueFatigue.Under14;
+                else if (daysSinceHere.Value < 30) venueFatigue = a.VenueFatigue.Under30;
+            }
+
+            int regulars = world.Regulars(venue);
+            bool damaged = state.LiveRepDamagedUntil.HasValue && date < state.LiveRepDamagedUntil.Value;
+            double repFactor = damaged ? t.Resolution.RepLocalFactor : 1;
+            var localPart = bd.Add("Locals", 0, regulars + " regulars");
+            localPart.Add("buzz", buzz);
+            if (damaged) localPart.Add("live reputation", repFactor, "damaged until " + state.LiveRepDamagedUntil.Value);
+            localPart.Add("venue fatigue", venueFatigue, daysSinceHere.HasValue ? daysSinceHere.Value + " days since last here" : "never played here");
+            double localTotal = 0;
+            foreach (var kv in venue.Scenes.OrderBy(k => k.Key, StringComparer.Ordinal))
+            {
+                var scene = world.Scenes.FirstOrDefault(s => s.Id == kv.Key);
+                if (scene == null) continue;
+                double idFit = IdentityFit(world, state, scene);
+                double n = regulars * venue.Share(kv.Key) * (a.LocalBase + buzz * a.LocalBuzz + idFit * a.LocalFit) * venueFatigue * repFactor;
+                var p = localPart.Add(kv.Key, n, "identity fit " + idFit.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
+                localTotal += n;
+                demand.Add(new CrowdSegment { SceneId = kv.Key, Group = CrowdGroup.Local });
+                raw.Add(n);
+            }
+
+            localPart.Value = localTotal;
+
+            // ---- noise ----
+            double noise = 1;
+            if (!forecast) noise = 1 + Rng.For(state.Seed, "attendance", venue.Id, date.Day).Signed(a.AttendanceNoise);
+            bd.Add("noise factor", noise, forecast ? "forecast: none" : "seeded");
+
+            // ---- whole people ----
+            for (int i = 0; i < demand.Count; i++)
+            {
+                demand[i].Count = (int) Math.Round(raw[i] * noise, MidpointRounding.AwayFromZero);
+            }
+
+            var crowd = new Crowd { VenueId = venue.Id, Capacity = venue.Capacity, Breakdown = bd };
+            crowd.Demand = demand.Sum(s => s.Count);
+
+            // ---- admission, in priority order ----
+            int room = venue.Capacity;
+            var groups = new[]
+            {
+                demand.Where(s => s.Group == CrowdGroup.Friends || s.Group == CrowdGroup.Devoted).ToList(),
+                demand.Where(s => s.Group == CrowdGroup.Casual).ToList(),
+                demand.Where(s => s.Group == CrowdGroup.Local).ToList(),
+            };
+            var names = new[] { "friends + devoted", "casual", "locals" };
+            for (int g = 0; g < groups.Length; g++)
+            {
+                int want = groups[g].Sum(s => s.Count);
+                int admit = Math.Min(want, Math.Max(0, room));
+                if (admit < want) ScaleDown(groups[g], admit);
+                room -= admit;
+                bd.Add("admitted " + names[g], admit, "of " + want + " wanting in");
+            }
+
+            crowd.Segments = demand.Where(s => s.Count > 0).ToList();
+            bd.Add("demand", crowd.Demand);
+            bd.Add("capacity", crowd.Capacity);
+            bd.Add("attendance", crowd.Attendance);
+            bd.Add("turned away", crowd.TurnedAway);
+            bd.Value = crowd.Attendance;
+            return crowd;
+        }
+
+        /// <summary>Buzz after the weekly fades between <paramref name="from"/> (exclusive) and <paramref name="to"/> (inclusive).</summary>
+        public static double DecayedBuzz(Tuning t, double buzz, GameDate from, GameDate to)
+        {
+            int mondays = 0;
+            for (int d = from.Day + 1; d <= to.Day; d++)
+            {
+                if (new GameDate(d).IsMonday) mondays++;
+            }
+
+            return buzz * Math.Pow(t.Calendar.BuzzWeeklyDecay, mondays);
+        }
+
+        /// <summary>Average of max(0, Fit) over the last 3 gigs' songs, or the repertoire before any gig.</summary>
+        public static double IdentityFit(World world, CareerState state, SceneDef scene)
+        {
+            var keys = new List<string>();
+            foreach (var gig in state.Gigs.Skip(Math.Max(0, state.Gigs.Count - 3))) keys.AddRange(gig.SongKeys);
+            if (keys.Count == 0) keys.AddRange(state.Repertoire.Keys);
+            if (keys.Count == 0) return 0;
+
+            double sum = 0;
+            foreach (var key in keys)
+            {
+                var profile = state.Repertoire.TryGetValue(key, out var entry)
+                    ? world.Songs.Profile(entry.Song)
+                    : world.Songs.Profile(key);
+                sum += Math.Max(0, Fit.Of(profile, scene));
+            }
+
+            return sum / keys.Count;
+        }
+
+        /// <summary>Scales the counts evenly down to exactly <paramref name="target"/> people (largest remainder).</summary>
+        private static void ScaleDown(List<CrowdSegment> segs, int target)
+        {
+            int total = segs.Sum(s => s.Count);
+            if (total <= 0) return;
+            var quota = segs.Select(s => s.Count * (double) target / total).ToList();
+            var floor = quota.Select(q => (int) Math.Floor(q)).ToList();
+            int left = target - floor.Sum();
+            var order = Enumerable.Range(0, segs.Count).OrderByDescending(i => quota[i] - floor[i]).ThenBy(i => i).ToList();
+            for (int k = 0; k < left; k++) floor[order[k % order.Count]]++;
+            for (int i = 0; i < segs.Count; i++) segs[i].Count = floor[i];
+        }
+    }
+}

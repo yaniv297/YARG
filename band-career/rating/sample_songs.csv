@@ -1,0 +1,253 @@
+keep,kind,scene_hint,artist,title,album,year,genre,length,song_key
+yes,hit,Indie & alternative,Pavement,Cut Your Hair,"Crooked Rain, Crooked Rain",1994,rock,3:11,rb:1715400030
+yes,hit,Indie & alternative,The Smiths,There is a Light That Never Goes Out,The Queen is Dead,1986,indierock,4:10,rb:607573464
+yes,hit,Indie & alternative,Radiohead,Creep,,,alternative,,at:radiohead|creep
+yes,hit,Indie & alternative,Pixies,Where Is My Mind?,Surfer Rosa,1988,alternative,3:54,rb:126715937
+yes,hit,Indie & alternative,The Strokes,Last Nite,Is This It?,2001,indierock,3:36,rb:1000100046
+yes,hit,Indie & alternative,Death Cab for Cutie,The New Year,Transatlanticism,2003,indierock,4:06,rb:1129700034
+yes,hit,Indie & alternative,The Stone Roses,I Wanna Be Adored,The Stone Roses,1989,alternative,4:57,rb:1967100230
+yes,hit,Indie & alternative,The Cure,Close to Me,The Head on the Door,1985,alternative,3:27,rb:1186300068
+yes,hit,Indie & alternative,Blur,Song 2,Blur,1997,alternative,,rb:780
+yes,deep cut,Indie & alternative,Pavement,Box Elder,Westing (By Musket and Sextant),1989,indierock,2:26,rb:506035337
+yes,deep cut,Indie & alternative,Silver Jews,Punks in the Beerlight,Tanglewood Numbers,2005,indierock,3:37,rb:749875987
+yes,deep cut,Indie & alternative,Parquet Courts,Tenderness,Wide Awake!,2018,indierock,3:00,rb:616200823
+yes,deep cut,Indie & alternative,The Dismemberment Plan,The City,Emergency & I,1999,indierock,4:37,rb:264047348
+yes,deep cut,Indie & alternative,Sir Chloe,Michelle,Party Favors,2020,indierock,3:42,rb:1710700373
+yes,deep cut,Indie & alternative,Camera Obscura,French Navy,My Maudlin Career,2009,indierock,3:22,rb:439860899
+yes,deep cut,Indie & alternative,Ride,Vapour Trail,Nowhere,1990,indierock,4:22,rb:2047000411
+yes,deep cut,Indie & alternative,Radiohead,Climbing Up the Walls,OK Computer,1997,alternative,4:48,rb:1026300078
+yes,deep cut,Indie & alternative,Wilco,Heavy Metal Drummer,Yankee Hotel Foxtrot,2002,alternative,3:13,rb:1670200101
+yes,deep cut,Indie & alternative,Wolf Alice,Giant Peach,My Love is Cool,2015,rock,4:32,rb:1689100402
+yes,deep cut,Indie & alternative,Mac DeMarco,Chamber of Reflection,Salad Days,2014,indierock,4:05,rb:509287598
+yes,deep cut,Indie & alternative,Beach Bunny,Prom Queen,Prom Queen,2018,indierock,2:25,rb:896803356
+yes,deep cut,Indie & alternative,The Smiths,Sheila Take A Bow,Louder Than Bombs,1987,indierock,2:47,rb:1839600178
+yes,hit,Rock,Bruce Springsteen,Bobby Jean,Born in the U.S.A.,1984,rock,3:43,rb:337822613
+yes,hit,Rock,Bruce Springsteen,Born to Run,Born To Run,1975,classicrock,4:34,rb:446605428
+yes,hit,Rock,Queen,Don't Stop Me Now,Jazz,1978,classicrock,3:32,rb:1010201
+yes,hit,Rock,Led Zeppelin,Whole Lotta Love (Vault Edition),Led Zeppelin II,1969,classicrock,6:19,rb:64538914
+yes,hit,Rock,AC/DC,Back in Black,Back in Black,1980,rock,3:58,rb:953166201
+yes,hit,Rock,Bon Jovi,Livin' on a Prayer (RB3 version),Greatest Hits,1986,rock,4:24,rb:1010067
+yes,hit,Rock,The White Stripes,Seven Nation Army,Elephant,2003,rock,3:55,rb:1005934
+yes,hit,Rock,The Killers,Mr. Brightside,Hot Fuss,2004,alternative,,at:the killers|mr brightside
+yes,hit,Rock,Manic Street Preachers,Faster,The Holy Bible,1994,rock,3:56,rb:249634551
+yes,hit,Rock,Muse,Hyper Music,Origin of Symmetry,2001,alternative,3:31,rb:1026300152
+yes,hit,Rock,Death from Above 1979,Black History Month,"You're a Woman, I'm a Machine",2004,rock,3:57,rb:1055600115
+yes,deep cut,Rock,Bruce Springsteen,Candy's Room,Darkness on the Edge of Town,1978,rock,2:52,rb:48081822
+yes,deep cut,Rock,The Gaslight Anthem,Blue Dahlia,Handwritten,2012,rock,4:35,rb:1682700656
+yes,deep cut,Rock,Screaming Females,Glass House,All at Once,2018,indierock,3:48,rb:1682700595
+yes,deep cut,Rock,The Zombies,Care of Cell 44,Odessey and Oracle,1968,rock,4:01,rb:1682700747
+yes,deep cut,Rock,Neil Young,Cortez the Killer,Zuma,1974,rock,7:36,rb:1715400098
+yes,deep cut,Rock,Elvis Costello,Beyond Belief,Imperial Bedroom,1982,new_wave,2:44,rb:563281149
+yes,deep cut,Rock,Steely Dan,Kid Charlemagne,The Royal Scam,1976,rock,4:59,rb:396967820
+yes,deep cut,Rock,T. Rex,Cosmic Dancer,Electric Warrior,1971,classicrock,4:33,rb:1006187
+yes,deep cut,Rock,Royal Blood,Boilermaker,Typhoons,2021,alternative,3:38,rb:1682700775
+yes,hit,Pop,ABBA,Dancing Queen,Arrival,1976,popdanceelectronic,4:16,rb:17153853
+yes,hit,Pop,Robbie Williams,Angels,Life thru a Lens,1997,poprock,4:34,rb:988693442
+yes,hit,Pop,Pulp,Common People,Different Class,1995,alternative,5:53,rb:1000002321
+yes,hit,Pop,The Police,Every Breath You Take,Synchronicity,1983,poprock,4:15,rb:1010078
+yes,hit,Pop,Prince and The Revolution,Kiss,Parade,1986,rbsoulfunk,3:45,rb:927791220
+yes,hit,Pop,Fountains of Wayne,Stacy's Mom,Welcome Interstate Managers,2003,poprock,3:19,rb:1005700135
+yes,hit,Pop,Lorde,Royals,Pure Heroine,2013,popdanceelectronic,3:15,rb:817262468
+yes,hit,Pop,a-ha,Take on Me,Hunting High and Low,1985,new_wave,3:55,rb:1010288
+yes,hit,Pop,Rihanna,Umbrella,Good Girl Gone Bad,2007,popdanceelectronic,4:38,rb:1050200483
+yes,hit,Pop,Stevie Wonder,Superstition,Talking Book,1972,rbsoulfunk,5:01,rb:1010239
+yes,deep cut,Pop,Pulp,Acrylic Afternoons,His 'n' Hers,1994,poprock,3:48,rb:1682700713
+yes,deep cut,Pop,Fountains of Wayne,Valley Winter Song,Welcome Interstate Managers,2003,poprock,3:40,rb:2136602199
+yes,deep cut,Pop,Prince,Computer Blue,Purple Rain,1984,rock,4:04,rb:1766300043
+yes,deep cut,Pop,Randy Newman,I Love L.A.,Trouble in Paradise,1983,poprock,3:36,rb:1743300709
+yes,deep cut,Pop,Roy Orbison,In Dreams,In Dreams: The Greatest Hits,1987,poprock,,at:roy orbison|in dreams
+yes,deep cut,Pop,The Beach Boys,Disney Girls (1957),Surf's Up,1971,classicrock,4:18,rb:412738261
+yes,deep cut,Pop,Paul McCartney,Junk,McCartney,1970,classicrock,2:13,rb:941508944
+yes,deep cut,Pop,Bill Withers,Grandma's Hands,Just As I Am,1971,rbsoulfunk,2:17,rb:629488052
+yes,hit,Punk,The Clash,London Calling,London Calling,1979,punk,3:22,rb:1010141
+yes,hit,Punk,Ramones,Blitzkrieg Bop,,,punk,,at:ramones|blitzkrieg bop
+yes,hit,Punk,The Undertones,Teenage Kicks,The Undertones,1979,punk,2:32,rb:397767705
+yes,hit,Punk,The Buzzcocks,Ever Fallen In Love (Original Version),Love Bites,1978,punk,2:46,rb:1671000030
+yes,hit,Punk,Green Day,Basket Case,Dookie,1994,punk,3:02,rb:3023
+yes,hit,Punk,Blink-182,All the Small Things,,,punk,,at:blink 182|all the small things
+yes,hit,Punk,The Stooges,I Wanna Be Your Dog,The Stooges,1969,rock,3:16,rb:1006113
+yes,deep cut,Punk,The Replacements,Color Me Impressed,Hootenanny,1983,punk,2:29,rb:200471490
+yes,deep cut,Punk,Minutemen,"History Lesson, Pt. 2",Double Nickels On The Dime,1984,punk,2:17,rb:1710700101
+yes,deep cut,Punk,Wipers,Window Shop for Love,Is This Real?,1980,punk,3:02,rb:1710700074
+yes,deep cut,Punk,mclusky,Day of the Deadringers,mclusky Do Dallas,2002,punk,3:07,rb:632168570
+yes,deep cut,Punk,Yard Act,We Make Hits,Where's My Utopia?,2024,punk,3:07,rb:1778169327
+yes,deep cut,Punk,X,I Must Not Think Bad Thoughts,More Fun in the New World,1983,punk,4:44,rb:1005972
+yes,deep cut,Punk,The Interrupters,She's Kerosene,Fight the Good Fight,2018,punk,2:57,rb:33836135
+yes,deep cut,Punk,Jeff Rosenstock,Festival Song,WORRY.,2016,indierock,2:59,rb:197102100
+yes,deep cut,Punk,The Clash,Death or Glory,London Calling,1979,punk,3:59,rb:1010153
+yes,deep cut,Punk,Bauhaus,Dark Entries,In The Flat Field,1980,punk,3:56,rb:313553106
+yes,deep cut,Punk,IDLES,Grounds,Ultra Mono,2020,punk,3:44,rb:1690500717
+yes,hit,Metal,Iron Maiden,Run to the Hills,,,metal,,at:iron maiden|run to the hills
+yes,hit,Metal,Metallica,Enter Sandman,,,metal,,at:metallica|enter sandman
+yes,hit,Metal,Black Sabbath,Paranoid,Paranoid,1970,metal,2:52,rb:2047000316
+yes,hit,Metal,Avenged Sevenfold,Bat Country,City of Evil,2005,metal,,rb:1005774
+yes,hit,Metal,System of a Down,Chop Suey,Toxicity,2001,numetal,3:34,rb:263
+yes,hit,Metal,Linkin Park,Numb,Meteora,2003,numetal,3:07,rb:1010181
+yes,hit,Metal,Europe,The Final Countdown,The Final Countdown,1986,metal,,rb:785
+yes,hit,Metal,Motörhead,Ace of Spades '08,Ace of Spades '08,1980,metal,2:55,rb:251
+yes,deep cut,Metal,Iron Maiden,Rime of the Ancient Mariner,Powerslave,1984,metal,13:35,rb:1010534
+yes,deep cut,Metal,Nekrogoblikon,No One Survives,Stench,2010,metal,4:18,rb:327584520
+yes,deep cut,Metal,Symphony X,The Divine Wings of Tragedy,The Divine Wings of Tragedy,1997,metal,20:45,rb:1098900106
+yes,deep cut,Metal,Opeth,The Drapery Falls,Blackwater Park,2001,metal,10:57,rb:1011701078
+yes,deep cut,Metal,Mr. Bungle,Retrovertigo,California,1999,other,5:22,rb:1072300130
+yes,deep cut,Metal,Pantera,Floods,The Great Southern Trendkill,1996,metal,7:04,rb:1005963
+yes,deep cut,Metal,Avenged Sevenfold,A Little Piece of Heaven,Avenged Sevenfold,2007,metal,9:03,rb:2066400700
+yes,deep cut,Metal,Alice in Chains,Them Bones,Dirt,1992,grunge,2:34,rb:1020400012
+yes,deep cut,Metal,Meshuggah,ObZen,ObZen,2008,metal,4:33,rb:125460622
+yes,deep cut,Metal,Megadeth,Holy Wars... The Punishment Due,Rust in Peace,1990,metal,6:35,at:megadeth|holy wars the punishment due
+yes,hit,Prog,Pink Floyd,Comfortably Numb,The Wall,1979,prog,6:25,rb:776798532
+yes,hit,Prog,Pink Floyd,Money,Dark Side of the Moon,1973,prog,6:26,rb:936435534
+yes,hit,Prog,King Crimson,21st Century Schizoid Man,In the Court of the Crimson King,1969,prog,7:32,rb:402440225
+yes,hit,Prog,Rush,Tom Sawyer,,,prog,,at:rush|tom sawyer
+yes,hit,Prog,Peter Gabriel,Solsbury Hill,Peter Gabriel (Car),1978,prog,4:33,rb:1107900091
+yes,hit,Prog,Supertramp,The Logical Song,The Very Best of Supertramp,1979,prog,4:18,rb:695367126
+yes,hit,Prog,Kansas,Carry On Wayward Son,Leftoverture,1976,prog,5:26,rb:262
+yes,hit,Prog,Jethro Tull,Aqualung,Aqualung,1971,prog,6:39,rb:258
+yes,hit,Prog,Tool,Schism,Lateralus,2001,metal,6:58,rb:400071754
+yes,deep cut,Prog,Camel,Rhayader Goes to Town,The Snow Goose,1975,prog,5:28,rb:896144761
+yes,deep cut,Prog,Grey,Medusa,Ish Katan Sovel,2011,prog,8:11,rb:176327698
+yes,deep cut,Prog,Snarky Puppy,Lingus,We Like It Here,2014,fusion,10:08,rb:1096300014
+yes,deep cut,Prog,King Crimson,Starless,Red,1974,prog,12:19,rb:1818400138
+yes,deep cut,Prog,Genesis,Firth of Fifth,Selling England by the Pound,1973,prog,9:40,rb:166417170
+yes,deep cut,Prog,Yes,Heart of the Sunrise,Fragile,1971,prog,10:43,rb:1010314
+yes,deep cut,Prog,Dream Theater,A Change of Seasons,A Change of Seasons,1995,prog,23:13,rb:1011700707
+yes,deep cut,Prog,The Mars Volta,Son et Lumiere/Inertiatic ESP,De-Loused in the Comatorium,2003,prog,5:36,rb:1959300068
+yes,deep cut,Prog,Magma,K.A I,K.A,2004,prog,11:27,rb:1072300476
+yes,deep cut,Prog,Jeff Beck,Scatterbrain,Blow By Blow,1975,fusion,5:39,rb:1743300138
+yes,hit,Folk & singer-songwriter,Leonard Cohen,Hallelujah,Various Positions,1984,rock,4:32,rb:1657300433
+yes,hit,Folk & singer-songwriter,Johnny Cash,Ring of Fire (RB3 version),Ring of Fire: The Best of Johnny Cash,1963,country,2:45,rb:1010324
+yes,hit,Folk & singer-songwriter,Simon & Garfunkel,Mrs. Robinson,Bookends,1968,rock,3:55,rb:1967100114
+yes,hit,Folk & singer-songwriter,Neil Young,Heart of Gold,Harvest,1972,classicrock,3:20,rb:24799733
+yes,hit,Folk & singer-songwriter,Dolly Parton,Jolene,Jolene,1974,country,2:42,rb:1649900261
+yes,hit,Folk & singer-songwriter,Randy Newman,Short People,Little Criminals,1977,rock,3:07,rb:1965200116
+yes,deep cut,Folk & singer-songwriter,Gene Clark,No Other,No Other,1974,country,5:13,rb:1775392562
+yes,deep cut,Folk & singer-songwriter,Gram Parsons,$1000 Wedding,Grievous Angel,1974,country,5:12,rb:1682700547
+yes,deep cut,Folk & singer-songwriter,Judee Sill,There's a Rugged Road,Heart Food,1973,other,3:51,rb:1682700798
+yes,deep cut,Folk & singer-songwriter,Fred Neil,The Dolphins,Fred Neil,1966,other,4:10,rb:231788022
+yes,deep cut,Folk & singer-songwriter,Purple Mountains,Darkness and Cold,Purple Mountains,2019,indierock,4:04,rb:137132078
+yes,deep cut,Folk & singer-songwriter,Andrew Bird,Fake Palindromes,Andrew Bird & the Mysterious Production of Eggs,2005,alternative,2:58,rb:1682700720
+yes,deep cut,Folk & singer-songwriter,John Prine,Speed of the Sound of Loneliness,German Afternoons,1986,country,3:42,rb:182659970
+yes,deep cut,Folk & singer-songwriter,Loudon Wainwright III,The Swimming Song,Attempted Mustache,1973,country,2:36,rb:1682700634
+yes,deep cut,Folk & singer-songwriter,The Handsome Family,Far from Any Road,Singing Bones,2003,country,2:52,rb:506522600
+yes,deep cut,Folk & singer-songwriter,Nick Cave and the Bad Seeds,Jubilee Street,Push the Sky Away,2013,alternative,6:28,rb:1682700700
+yes,deep cut,Folk & singer-songwriter,Gregory Alan Isakov,Amsterdam,The Weatherman,2013,other,3:25,rb:145686754
+yes,deep cut,Folk & singer-songwriter,The Magnetic Fields,The Book of Love,69 Love Songs,1999,alternative,2:50,rb:264404516
+yes,wildcard,Wildcard,Los del Río,Macarena,Fiesta Macarena,1993,popdanceelectronic,5:14,rb:1711800801
+yes,wildcard,Wildcard,Rednex,Cotton Eye Joe,Sex and Violins,1995,popdanceelectronic,3:17,rb:1123300740
+yes,wildcard,Wildcard,The Original Broadway Cast of Hamilton,My Shot,Hamilton (Original Broadway Cast Recording),2015,inspirational,5:41,rb:237315258
+yes,wildcard,Wildcard,Frank Sinatra,Fly Me to the Moon (In Other Words),It Might as Well Be Swing,1964,jazz,2:37,rb:564614121
+yes,wildcard,Wildcard,Bob Marley and the Wailers,No Woman No Cry,Legend,1984,other,7:11,rb:1006181
+yes,wildcard,Wildcard,Bee Gees,Stayin' Alive,Saturday Night Fever: The Original Movie Sound Track,1977,other,4:52,rb:1010036
+yes,random pick,Indie & alternative,Arcade Fire,Put Your Money On Me,Everything Now,2017,alternative,5:59,rb:765109036
+yes,random pick,Indie & alternative,Franz Ferdinand,Take Me Out,Franz Ferdinand,2004,alternative,,at:franz ferdinand|take me out
+yes,random pick,Indie & alternative,Fiona Apple,Shameika,Fetch the Bolt Cutters,2020,alternative,4:17,rb:421926572
+yes,random pick,Indie & alternative,They Might Be Giants,Experimental Film,The Spine,2004,alternative,3:17,rb:763046457
+yes,random pick,Indie & alternative,R.E.M.,Man-Sized Wreath,Accelerate,2008,alternative,2:40,rb:1038701866
+yes,random pick,Indie & alternative,Twenty One Pilots,No Chances,Scaled and Icy,2021,alternative,3:59,rb:1645306512
+yes,random pick,Indie & alternative,The Breeders,When I Was A Painter,Pod,1990,alternative,3:27,rb:1710700293
+yes,random pick,Indie & alternative,U2,So Cruel,Achtung Baby,1991,alternative,5:55,rb:1775315641
+yes,random pick,Indie & alternative,The National,The System Only Dreams In Total Darkness,Sleep Well Beast,2017,alternative,4:05,rb:533316114
+yes,random pick,Indie & alternative,Coldplay,The Scientist,A Rush of Blood to the Head,2002,alternative,5:10,rb:1010391
+yes,random pick,Indie & alternative,Cocteau Twins,Heaven or Las Vegas,Heaven or Las Vegas,1990,alternative,5:02,rb:2047000400
+yes,random pick,Indie & alternative,Fontaines D.C.,Jackie Down The Line,Skinty Fia,2022,alternative,4:07,rb:507722420
+yes,random pick,Rock,Albert King,Born Under a Bad Sign,Born Under a Bad Sign,1967,blues,2:45,rb:1694000339
+yes,random pick,Rock,Stevie Ray Vaughan and Double Trouble,Mary Had a Little Lamb,Texas Flood,1983,blues,,at:stevie ray vaughan and double trouble|mary had a little lamb
+yes,random pick,Wildcard,Nicholas Britell,Succession (Main Title Theme),Succession: Season 1 (Original Series Soundtrack),2019,classical,1:38,rb:125414936
+yes,random pick,Rock,Bob Dylan,Highway 61 Revisited,Highway 61 Revisited,1965,classicrock,3:27,rb:1019701038
+yes,random pick,Rock,The Jimi Hendrix Experience,One Rainy Wish,Axis: Bold as Love,1967,classicrock,4:00,rb:1005996
+yes,random pick,Rock,Billy Joel,New York State of Mind,Turnstiles,1976,classicrock,6:20,rb:873133067
+yes,random pick,Rock,Elton John & John Lennon,I Saw Her Standing There (Live),Here And There,1976,classicrock,3:05,rb:969360049
+yes,random pick,Rock,The Doobie Brothers,Long Train Runnin',The Captain and Me,1973,classicrock,3:30,rb:1006158
+yes,random pick,Rock,The Beatles,Girl,Rubber Soul,1965,classicrock,2:39,rb:1005700023
+yes,random pick,Rock,George Harrison,Rocking Chair in Hawaii,Brainwashed,2002,classicrock,3:11,rb:876085276
+yes,random pick,Rock,The Who,Baba O'Riley,Who's Next,1971,classicrock,,at:the who|baba o riley
+yes,random pick,Rock,Steve Miller Band,The Joker,The Joker,1973,classicrock,,at:steve miller band|the joker
+yes,random pick,Rock,"Crosby, Stills, Nash & Young",Almost Cut My Hair,DÃ©jÃ  Vu,1970,classicrock,4:24,rb:213168145
+yes,random pick,Rock,Elton John,Saturday Night's Alright for Fighting,Goodbye Yellow Brick Road,1973,classicrock,5:05,rb:1053
+yes,random pick,Rock,The Rolling Stones,Emotional Rescue,Emotional Rescue,1980,classicrock,5:45,rb:1082600145
+yes,random pick,Folk & singer-songwriter,The Avett Brothers,No Hard Feelings,True Sadness,2016,country,5:22,rb:653502903
+yes,random pick,Folk & singer-songwriter,Miley Cyrus,The Climb,Hannah Montana: The Movie,2009,country,4:02,rb:375538754
+yes,random pick,Folk & singer-songwriter,Hank Williams,Hey Good Lookin',Memorial Album,1953,country,3:01,rb:1682700436
+yes,random pick,Punk,Sunny Day Real Estate,Guitar and Video Games,How It Feels to Be Something On,1998,emo,4:22,rb:486353019
+yes,random pick,Punk,Modern Baseball,The Weekend,Sports,2012,emo,3:34,rb:773937839
+yes,random pick,Wildcard,James Brown,Get Up (I Feel Like Being a) Sex Machine - Pt 1,20 All-Time Greatest Hits,1970,funk,,at:james brown|get up i feel like being a sex machine pt 1
+yes,random pick,Rock,David Bowie,Let's Dance,Let's Dance,1983,glam,,rb:769
+yes,random pick,Rock,Twisted Sister,We're Not Gonna Take It,Stay Hungry,1984,glam,3:45,rb:570948022
+yes,random pick,Rock,Tokio Hotel,Monsoon,,,glam,,at:tokio hotel|monsoon
+yes,random pick,Indie & alternative,Pearl Jam,Black,Ten,1991,grunge,,at:pearl jam|black
+yes,random pick,Indie & alternative,Red Hot Chili Peppers,Aeroplane,One Hot Minute,1995,grunge,4:50,rb:1000000596
+yes,random pick,Indie & alternative,Screaming Trees,Nearly Lost You,Sweet Oblivion,1992,grunge,,at:screaming trees|nearly lost you
+yes,random pick,Pop,Kanye West,All Falls Down (ft. Syleena Johnson),The College Dropout,2004,hiphoprap,3:45,rb:129829771
+yes,random pick,Pop,The Black Eyed Peas,Where is the Love,Elephunk,2003,hiphoprap,4:41,rb:1693406940
+yes,random pick,Pop,Travie McCoy (ft. Bruno Mars),Billionaire,Lazarus,2010,hiphoprap,3:36,rb:1010429
+yes,random pick,Pop,Kendrick Lamar,HUMBLE.,DAMN.,2017,hiphoprap,3:00,rb:764011092
+yes,random pick,Indie & alternative,Slowdive,Star Roving,Slowdive,2017,indierock,5:42,rb:2047000286
+yes,random pick,Indie & alternative,The Microphones,I Want to Be Cold,The Glow Pt. 2,2001,indierock,1:46,rb:1873900022
+yes,random pick,Indie & alternative,Modest Mouse,Bukowski,Good News for People Who Love Bad News,2004,indierock,4:19,rb:1710700268
+yes,random pick,Indie & alternative,Stephen Malkmus and the Jicks,Animal Midnight,Pig Lib,2003,indierock,5:18,rb:1682700525
+yes,random pick,Indie & alternative,Spoon,I Turn My Camera On,Gimme Fiction,2005,indierock,3:36,rb:1006063
+yes,random pick,Indie & alternative,Arctic Monkeys,D is for Dangerous,Favourite Worst Nightmare,2007,indierock,2:21,rb:1072300305
+yes,random pick,Indie & alternative,Mitski,Washing Machine Heart,Be the Cowboy,2018,indierock,2:16,rb:123460068
+yes,random pick,Indie & alternative,Real Estate,It's Real,Days,2011,indierock,2:56,rb:1000000955
+yes,random pick,Indie & alternative,Young the Giant,My Body,Young the Giant,2010,indierock,4:10,rb:1010555
+yes,random pick,Wildcard,Eduard Anatolyevich Jil,"Ya Ochen' Rad, Ved' ya, Nakonets, Vozvrashchayus' Domoy","Ya Ochen' Rad, Ved' ya, Nakonets, Vozvrashchayus' Domoy (Single)",1976,inspirational,2:45,rb:2136150082
+yes,random pick,Wildcard,Nina Simone,My Baby Just Cares for Me,Little Girl Blue,1958,jazz,3:44,rb:456161352
+yes,random pick,Wildcard,John Barry Orchestra,James Bond Theme,Dr. No,1962,jazz,2:01,rb:1011701929
+yes,random pick,Wildcard,Santana,Evil Ways,Santana,1969,latin,4:02,rb:1967100139
+yes,random pick,Metal,Guns N' Roses,Live and Let Die,Use Your Illusion I,1991,metal,3:07,rb:220498214
+yes,random pick,Metal,Judas Priest,You've Got Another Thing Comin',,,metal,,at:judas priest|you ve got another thing comin
+yes,random pick,Metal,Ozzy Osbourne,Hellraiser,No More Tears,1991,metal,5:10,rb:1967100144
+yes,random pick,Pop,The Psychedelic Furs,Love My Way,Forever Now,1982,new_wave,3:42,rb:1005870
+yes,random pick,Pop,Joy Division,Love Will Tear Us Apart,Love Will Tear Us Apart,1980,new_wave,3:55,rb:1010033
+yes,random pick,Pop,Blondie,In the Flesh,Blondie,1976,new_wave,2:36,rb:1682700574
+yes,random pick,Pop,Talking Heads,The Great Curve,Remain in Light,1980,new_wave,6:32,rb:457543587
+yes,random pick,Pop,Devo,Mongoloid,Q: Are We Not Men? A: We Are Devo!,1978,new_wave,3:48,rb:1715400016
+yes,random pick,Pop,Marianne Faithfull,Broken English,Broken English,1979,new_wave,4:36,rb:1682700761
+yes,random pick,Wildcard,The Lonely Island,Finest Girl (Bin Laden Song),Popstar: Never Stop Never Stopping,2016,novelty,2:36,rb:637549142
+yes,random pick,Wildcard,James Bond,Skyfall,The Best of Bond...James Bond,2012,novelty,4:51,rb:527432871
+yes,random pick,Metal,Evanescence,Bring Me to Life,Fallen,2003,numetal,,at:evanescence|bring me to life
+yes,random pick,Folk & singer-songwriter,Ray Parker Jr.,Ghostbusters,Ghostbusters: Original Soundtrack,1984,other,,rb:762
+yes,random pick,Folk & singer-songwriter,SpongeBob SquarePants,The Best Day Ever,SpongeBob's Greatest Hits,2009,other,,at:spongebob squarepants|the best day ever
+yes,random pick,Folk & singer-songwriter,Tom Waits,Goin' Out West,Bone Machine,1992,other,3:25,rb:130434954
+yes,random pick,Wildcard,The Pretenders,Brass In Pocket,,,pop,,at:the pretenders|brass in pocket
+yes,random pick,Pop,Darude,Sandstorm,Before the Storm,2000,popdanceelectronic,7:28,rb:1036400002
+yes,random pick,Pop,Electric Light Orchestra,Last Train to London,Discovery,1979,popdanceelectronic,4:13,rb:1123301432
+yes,random pick,Pop,Billie Eilish,bad guy,"When We All Fall Asleep, Where Do We Go?",2019,popdanceelectronic,3:20,rb:1654900242
+yes,random pick,Pop,Depeche Mode,Shake The Disease,Catching Up With Depeche Mode,1985,popdanceelectronic,4:51,rb:1547707683
+yes,random pick,Pop,Bill Medley and Jennifer Warnes,(I've Had) The Time of My Life,Dirty Dancing,1987,poprock,4:47,rb:1005600175
+yes,random pick,Pop,The Jackson 5,ABC,ABC,1970,poprock,,rb:1005624
+yes,random pick,Pop,Loverboy,Working for the Weekend,Get Lucky,1981,poprock,3:41,rb:1010241
+yes,random pick,Pop,Good Charlotte,The Anthem,The Young and the Hopeless,2002,poprock,2:59,rb:1010479
+yes,random pick,Pop,Chris Isaak,Wicked Game,Heart Shaped World,1989,poprock,4:58,rb:879547368
+yes,random pick,Pop,Ben Lee,Catch My Disease,Awake Is the  New Sleep,2005,poprock,4:25,rb:602665978
+yes,random pick,Pop,Kenny Loggins,Footloose,The Essential Kenny Loggins,1984,poprock,3:41,rb:1010567
+yes,random pick,Pop,Garbage,Queer,Garbage,1995,poprock,4:36,rb:1649900222
+yes,random pick,Pop,Shakira,Underneath Your Clothes,Laundry Service,2001,poprock,3:50,rb:1657300553
+yes,random pick,Prog,The Alan Parsons Project,Time,The Turn of a Friendly Card,1980,prog,5:20,rb:866726247
+yes,random pick,Punk,Lustra,Scotty Doesn't Know,Eurotrip,2004,punk,2:57,rb:1005700151
+yes,random pick,Punk,Avril Lavigne,What the Hell,Goodbye Lullaby,2011,punk,3:44,rb:1123300637
+yes,random pick,Punk,Violent Femmes,Never Tell,Hallowed Ground,1984,punk,7:12,rb:64958921
+yes,random pick,Pop,Sam Cooke,Cupid,The Best of Sam Cooke,1962,rbsoulfunk,2:40,rb:1675600602
+yes,random pick,Pop,KC and the Sunshine Band,Give It Up,All in a Night's Work,1982,rbsoulfunk,4:08,rb:1005600493
+yes,random pick,Pop,WAR,Low Rider,Why Can't We Be Friends?,1975,rbsoulfunk,3:07,rb:1085
+yes,random pick,Pop,Commodores,Easy,Commodores,1977,rbsoulfunk,4:25,rb:501586293
+yes,random pick,Pop,"Bobby ""Blue"" Bland",Ain't No Love (In The Heart Of The City),Dreamer,1974,rbsoulfunk,3:50,rb:923096958
+yes,random pick,Wildcard,Madness,One Step Beyond,One Step Beyond...,1979,reggaeska,2:25,rb:85621681
+yes,random pick,Wildcard,Bruno Mars,Locked Out of Heaven,Unorthodox Jukebox,2012,reggaeska,3:58,rb:1123300624
+yes,random pick,Rock,Weezer,King of The World,The White Album,2016,rock,3:30,rb:1038701741
+yes,random pick,Rock,Mr. Big,To Be With You,Lean Into It,1991,rock,3:26,rb:1010465
+yes,random pick,Rock,Little Richard,Tutti Frutti,Here's Little Richard,1957,rock,2:25,rb:1047400648
+yes,random pick,Rock,Paul McCartney & Wings,Let 'Em In,Wings at the Speed of Sound,1976,rock,5:21,rb:110042403
+yes,random pick,Rock,John Lennon,(Just Like) Starting Over,Double Fantasy,1980,rock,3:44,rb:1019701595
+yes,random pick,Rock,Queens of the Stone Age,Monsters in the Parasol,Rated R,2000,rock,3:32,rb:463503176
+yes,random pick,Rock,The Lemon Twigs,"Baby, Baby",Do Hollywood,2016,rock,5:03,rb:1000001204
+yes,random pick,Rock,The The,This Is the Day,Soul Mining,1983,rock,4:58,rb:1659200018
+yes,random pick,Rock,Suede,She,Coming Up,1996,rock,3:44,rb:102237228
+yes,random pick,Rock,Soundgarden,Black Hole Sun,,,rock,,at:soundgarden|black hole sun
+yes,random pick,Rock,Cream,Sunshine Of Your Love,Disraeli Gears,1967,rock,4:08,rb:442916066
+yes,random pick,Rock,The Shins,Simple Song,Port of Morrow,2012,rock,4:07,rb:1129800224
+yes,random pick,Rock,The Allman Brothers Band,Blue Sky (Yaniv Test),Eat a Peach,1972,southernrock,5:19,rb:154018863
+yes,random pick,Rock,Creedence Clearwater Revival,Ramble Tamble,Cosmo's Factory,1970,southernrock,7:16,rb:1710700368
+yes,random pick,Rock,38 Special,Hold On Loosely,Wild-Eyed Southern Boys,1981,southernrock,4:44,rb:1010048
+yes,random pick,Pop,Snoop Dogg,Who Am I (What's My Name)?,Snoop Dogg Rock Band Re-Records,2010,urban,4:10,rb:1005939
+yes,random pick,Wildcard,Skeeter Davis,The End of the World,The End of the World,1963,world,2:49,rb:719144703

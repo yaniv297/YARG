@@ -1,0 +1,52 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+namespace BandCareer.Sim
+{
+    /// <summary>Builds a <see cref="World"/> from the JSON texts in StreamingAssets/BandCareer. Never touches files.</summary>
+    public static class WorldLoader
+    {
+        public static List<AttributeDef> Attributes(string attributesJson) =>
+            JObject.Parse(attributesJson)["attributes"].ToObject<List<AttributeDef>>();
+
+        public static List<SceneDef> Scenes(string scenesJson) =>
+            JObject.Parse(scenesJson)["scenes"].ToObject<List<SceneDef>>();
+
+        public static CityDef City(string cityJson) => JsonConvert.DeserializeObject<CityDef>(cityJson);
+
+        public static Tuning Tuning(string tuningJson) => JsonConvert.DeserializeObject<Tuning>(tuningJson);
+
+        /// <summary>
+        /// song_attributes.json: <c>{ "attributes": [...], "songs": [ { "key", "artist", "title", "genre", "values": {..} } ] }</c>
+        /// </summary>
+        public static List<RatedSong> RatedSongs(string songAttributesJson)
+        {
+            var root = JObject.Parse(songAttributesJson);
+            var list = new List<RatedSong>();
+            foreach (var s in root["songs"] ?? new JArray())
+            {
+                list.Add(new RatedSong
+                {
+                    Key = (string) s["key"],
+                    Artist = (string) s["artist"],
+                    Title = (string) s["title"],
+                    Genre = (string) s["genre"],
+                    Values = s["values"]?.ToObject<Dictionary<string, double>>() ?? new Dictionary<string, double>(),
+                });
+            }
+
+            return list;
+        }
+
+        public static World Load(string attributesJson, string scenesJson, string cityJson, string tuningJson,
+            string songAttributesJson, IEnumerable<LibrarySong> library)
+        {
+            var attributes = Attributes(attributesJson);
+            var rated = string.IsNullOrEmpty(songAttributesJson) ? new List<RatedSong>() : RatedSongs(songAttributesJson);
+            var catalog = new SongCatalog(attributes.Select(a => a.Id).ToList(), rated, library);
+            return new World(attributes, Scenes(scenesJson), City(cityJson), Tuning(tuningJson), catalog);
+        }
+    }
+}

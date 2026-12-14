@@ -51,6 +51,11 @@ namespace YARG.Gameplay
 
         public bool IsSeekingReplay;
 
+        /// <summary>
+        /// Band Career: raised once a song is played to the end, before scores are recorded.
+        /// </summary>
+        public static event Action<GameManager> SongFinished;
+
         [Header("References")]
         [SerializeField]
         private TrackViewManager _trackViewManager;
@@ -728,6 +733,15 @@ namespace YARG.Gameplay
 
                 ReplayInfo = replayInfo,
             };
+
+            try
+            {
+                SongFinished?.Invoke(this);
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogException(e, "SongFinished handler failed");
+            }
 
             RecordScores(replayInfo);
 

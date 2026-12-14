@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace GigSim
+{
+    static class Program
+    {
+        const string Usage = @"GigSim: balance and exploit checks for the Band Career Sim.
+
+  gig       --venue windmill --songs key1,key2|--top indie:8 [--percent 0.93] [--seed 7] [--fans punk:20:60,...] [--summary]
+            Resolve one set at one venue for a new band; print the full breakdown.
+            --songs takes song keys or 'artist title' fragments. --fans is scene:devoted:casual.
+  matrix    [--seeds 20] [--venues a,b,c] [--set-size 0 (0 = fill the slot)] [--percent 0.93] [--fans ...]
+            Best set per scene + a mixed set, at several venues. Mean reaction per set and venue, and per scene.
+  scenarios [--seeds 20] [--only 1,2,...]
+            The exploit scenarios of S1-rules 4.10, each over many seeds: PASS or FLAG with the numbers.
+  pacing    [--scenes indie,punk,folk] [--gigs 60] [--seed 1] [--seeds 10] [--policy best|climb] [--percent 0.93] [--all] [--quiet]
+            One band per scene from day 1: per-gig table, then first sell-out and first gig at each tier.
+
+All commands take --root <repo> (default: found from the binary) and are deterministic.";
+
+        static int Main(string[] argv)
+        {
+            if (argv.Length == 0 || argv[0] == "help" || argv[0] == "--help") { Console.WriteLine(Usage); return 0; }
+            try
+            {
+                var a = Args.Parse(argv);
+                var rig = Rig.Load(a.Get("root", null));
+                switch (argv[0])
+                {
+                    case "gig": return GigCmd.Run(rig, a);
+                    case "matrix": return MatrixCmd.Run(rig, a);
+                    case "scenarios": return ScenariosCmd.Run(rig, a);
+                    case "pacing": return PacingCmd.Run(rig, a);
+                    default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
+                }
+            }
+            catch (ArgumentException e)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 2;
+            }
+        }
+
+        /// <summary>scene:devoted:casual,...</summary>
+        public static void ApplyFans(Player p, string spec)
+        {
+            if (string.IsNullOrEmpty(spec)) return;
+            foreach (var part in spec.Split(','))
+            {
+                var f = part.Split(':');
+                if (f.Length != 3) throw new ArgumentException("--fans wants scene:devoted:casual, got " + part);
+                p.R.World.Scene(f[0]);
+                p.S.Fans[f[0]] = new BandCareer.Sim.SceneFans { Devoted = int.Parse(f[1]), Casual = int.Parse(f[2]) };
+            }
+        }
+    }
+}

@@ -1,0 +1,345 @@
+# Band Career: decisions
+
+A living list of design decisions. Newest additions go at the bottom of each section.
+
+## Scope
+
+- **Roles:** Yaniv works with ChatGPT on the vision (what the game should be) and with Claude on the implementation (how it gets built in YARG). Docs here are the implementation side.
+
+- A **personal project built around Yaniv's own library**, at least for now. No general-purpose tooling for other people's libraries.
+- The library is ~6,000 songs on the PC (the Mac's rb-library-manager cache has 4,465 from July 2026; the final list comes from the PC).
+- Song attributes are **tagged once for the whole library by an agent** (offline, AI-assisted). No automatic classifier. Songs added later get defaults from their genre until they're tagged. The number of songs is not a reason to simplify the simulation.
+
+## Design principles (agreed 2026-12-14)
+
+- Subjective attributes, hidden potential and reputation scores are **invisible to players**. Written reports communicate discoveries and consequences.
+- A designer debug view shows the real numbers. It's for tuning only.
+- **Mastery removes repetition, never adds grinding.** Once mastered, a song stays mastered.
+- **Every established niche stays viable.** Trends mostly affect crossover opportunities.
+- **Randomness is limited, fixed per save, and discoverable** through audience feedback.
+- **Untagged songs stay playable. Chart updates keep their career history** (songs are keyed by DTA `song_id`, else `yarg_guid`, else artist + title, never by hash).
+- The eventual interface should feel like a polished native game. The first versions can look basic.
+- **A rudimentary single release + audience response comes early**, so the career concept itself gets tested, not just gigs and mastery.
+
+## Defaults chosen for the first playable (open to change)
+
+- **Mastery is per song, for the band.** A performance counts with the best human result in it. Any instrument and any difficulty count; there's no calibration by difficulty for now.
+- **Slowed-down plays (speed < 100%) earn no mastery.** They're still recorded.
+- **No-fail plays count normally.** YARG can't report a fail while no-fail is on. A real fail is recorded even if you then turn on no-fail from the fail screen and finish the song.
+- **Quickplay never counts toward the career.**
+- **A gig can't contain the same song twice** (YARG's setlist doesn't allow it).
+- **Several bands, each its own save** (Yaniv, 2026-12-14). Starting a new band never retires or ends another; retiring is sad and must never be the price of trying something new. A band can take a break and come back.
+
+## Complexity cut from the first playable
+
+| Design idea | First playable | Later |
+|---|---|---|
+| 5–8 scenes | 3–4 scenes | more |
+| Several fan groups per scene, each with loyalty, expectations and attachments | one fan pool per scene (size, loyalty, taste) | segments |
+| Song reputation per fan group | per song: recognition, current popularity, attachment, evidence count | per group |
+| Setlist flow and pacing scoring | set length + familiar/new balance + crowd energy | pacing, contrast |
+| Venues, promoters, support slots | offers from a small venue table per scene | promoters, support slots |
+| Albums with producers, studios, labels | **single first**, then EP/album with a budget | producers, labels |
+| Crowd reacting inside songs | after-gig report only | in-song crowd |
+| Calendar | weeks; each action costs a fixed number of weeks | finer |
+| Economy | cash in/out from gigs and releases | merch, deals |
+
+## Song attributes v1 (superseded by the vision list below)
+
+Ten attributes, each 0–10, plus one category:
+- catchiness, energy, heaviness, complexity, experimentalism, melancholy, intimacy, sing-along, danceability, lyrical focus
+- **home scene** (category)
+
+Factual data (genre, year, length, instruments, difficulty tiers) comes from YARG.
+
+**Tagging pass:**
+1. A pilot of ~100 songs first, to calibrate the attribute definitions.
+2. Then the full library in batches of ~100, about 45 batches.
+3. Output: JSON keyed by song key, plus an overrides file Yaniv edits by hand.
+
+## Adopted from ChatGPT's UX proposal (2026-12-14, see vision/BAND_CAREER_UI_DESIGN.md and UI_RESPONSE.md)
+
+- ~~No inbox.~~ Superseded: there is an inbox, but the design isn't built around it (see the last section). Home = next commitment, section tiles, inbox preview.
+- **Player-initiated bookings** from a venue directory; invitations are extra. First slice: booking answers are "accepted" or "not yet".
+- **Live debut rule:** a song can be simulated only when mastered AND debuted live. Rehearsals never count as a debut.
+- **At least one manual song per ordinary gig.**
+- **Songs never leave the catalogue** (no retiring or restoring songs).
+- **Days + Continue** (Start button) replace "weeks per action". Continue stops at the first required event, or after 7 days.
+- **Tabs:** Home, Repertoire, Live, Records, My Band; switched with d-pad Left/Right, Select as fallback. Frets always belong to the screen.
+- **Performance rules:** see UI_RESPONSE.md §3 (quit mid-show = cut short: no fee/fans/reputation; completed songs keep mastery and debut; < 100% speed = practice).
+- **Records** are projects; the first slice is singles only. No chart positions yet (sales + words).
+
+## Vision answers, second round (2026-12-14)
+
+The vision side approved the revised UX, the component architecture and the plan. **The priority is implementation and testing, not new design features.** Every balancing number is provisional.
+
+- **Performance rules approved in principle** (UI_RESPONSE.md §3).
+  - A gig earns positive rewards (fee, new fans, reputation gain) only with **at least one completed manual performance**.
+  - Quitting forfeits the fee. Completed songs keep their mastery.
+  - No-fail is allowed.
+- **Bookings:** accepted / not yet is enough at first. Later, acceptance depends on musical fit, audience size and reputation.
+- **Several future gigs can be booked at the same time.**
+- **The time values in UI_RESPONSE.md §4 stand** as provisional tuning numbers.
+- **Any difficulty counts** for now. Mastery is band-wide, from the best human result. Bots never count.
+- **Song attributes v1:** 19 attributes, all hidden from the player, stored so more can be added later:
+  catchiness, accessibility, sing-along potential, danceability, heaviness, energy, aggression, groove, rawness, atmosphere, melancholy, emotional intensity, intimacy, playfulness, complexity, experimentalism, technical musicianship, lyrical emphasis, lyrical depth.
+  (My "home scene" category isn't in the list; dropped for now.)
+- **A basic designer/debug view and a small classified song sample come early**, in time to test audience reactions and musical fit in the first playable gigs.
+
+## Inbox (Yaniv, 2026-12-14)
+
+"There should be an inbox somewhere", but the design isn't built around it.
+- It lives on **Home**: the news panel becomes an inbox preview (latest messages, unread count), and one fret opens the full Inbox list.
+- Messages: booking replies, gig report summaries, release reception, scene and press notes; invitations later.
+- **Nothing required lives only in the inbox.** Continue never stops for mail. An actionable message also appears where its action lives (an invitation shows on Live).
+- Cost: one list screen (the History clone) and one message table.
+
+## Grilling round 1 (Yaniv + ChatGPT, 2026-12-14)
+
+- **Real cities, real venue names.** The first draft starts in **London**. Later the player chooses a starting city from a few major cities. Cities and venues are data, not code.
+- **Scenes are data:** one taste profile per scene (weights over the song attributes). Adding folk, prog, electronic or singer-songwriter later means adding a profile. The library's genre mix must not dictate the world. Punk and metal are not one scene, and "rock" is very broad (ChatGPT). The first-playable list is in round 2.
+- **Playing well matters, moderately, both ways.** Good playing makes the audience more receptive; weaker playing makes them like the song less. The song itself counts more. (Mastery already rewards playing well.)
+- **Set length:** the builder blocks a set longer than the slot. Short sets are allowed; under ~75% of the slot gets noticed.
+- **Pay:** a fixed fee per venue at first. **Attendance is simulated properly from the start** and shown as attendance/capacity. Return visits should visibly fill a venue, and **the first sold-out show should feel like an achievement**.
+- **New material:** no limit.
+- **Rehearsal is optional:** no pressure, no penalties, never required.
+- **Booking:** bigger venues judge your **potential draw**, not your raw fan count (300 devoted fans can fill a 200-cap room; 1,000 casual fans may not). A simple threshold is fine at first.
+  - Several future gigs can be booked; you can't double-book yourself.
+  - **Playing the same venue again soon gives diminishing returns**, so the best strategy is never "the same profitable club every week".
+- **Inbox:** as proposed (Home preview + full list; Continue never stops for mail).
+- **Song sample:** we pick the songs; **a different agent rates them**.
+- **Don't cut attributes** (Yaniv): many attributes give the world its variety and depth.
+- **Designer view:** as proposed (dev key shows hidden numbers and a per-song "why" on the gig report; read-only; plus a Mac-side gig simulator command).
+
+## Grilling round 2 (2026-12-14)
+
+Yaniv answered Q5 and Q6 and said yes to everything else.
+- **Scenes in the first playable (seven):** Indie & alternative, Rock (classic and mainstream), Pop, Punk, Metal, **Folk & singer-songwriter**, **Prog** (the last two added by Yaniv). Each is one data entry.
+- **London:** about 15 real venues, from ~100-capacity pub rooms up to O2 Academy Brixton (~5,000), each tagged with the scenes it books. Capacities are looked up and kept in a data file. Arenas come later.
+- **Rehearsal takes no in-game time.** It earns mastery; no debut, no audience effect.
+- **Attendance** comes from devoted fans (most shows), casual fans (sometimes) and curious locals (the venue's regulars, more with buzz).
+  - Good shows move people up those groups.
+  - Returning to the same venue within about a month draws fewer.
+  - The booking decision estimates your draw with the same calculation.
+  - The first sold-out show gets its own report line and an inbox message.
+- **ChatGPT rates the songs.** Claude writes the rating guide and the song list, then validates and imports the answers.
+- ~~The attributes stay at the 19.~~ Superseded below: 22.
+- **Sample:** Claude drafts ~100 songs from the library across the scenes, fits and misfits alike; Yaniv edits the list.
+
+## Grilling round 3 (2026-12-14): done
+
+Both yes, and **neither is a core mechanism**: build them minimally and late, and tune them lightly.
+- **Cancelling a booked gig:** allowed before its day, with no money lost; that venue says "not yet" for a few weeks. On the gig day, Continue stops: play it or cancel it.
+- **Time away:** only buzz fades. Fans never leave, so a break costs nothing one or two good shows can't win back.
+
+Grilling finished. Next: spec, glossary and tickets (local files in `band-career/`), the 100-song sample list and the rating guide for ChatGPT.
+- **The sample includes deep cuts and variety** (Yaniv), not just the most famous songs: 139 songs, 73 of them deep cuts (album tracks and lesser-known artists from the library), plus 6 novelty wildcards.
+- **Correction (Yaniv): "no penalties" meant rehearsal only. Bad gigs can cost:** money (every gig has costs, paid even when it's cut short), buzz, some casual fans, and the venue's keenness. One bad gig never costs devoted fans; time away still costs only buzz.
+- **Sample enlarged to ~250 songs** (Yaniv: the list felt narrow): the 139 picks plus 113 random songs, one per artist, from artists not yet listed, spread across every genre in the library. 7 ChatGPT batches.
+
+## Vision review of S1 (ChatGPT via Yaniv, 2026-12-14)
+
+The scope and architecture are approved; proceed. Releases stay in S2, and **the first single is the next major gameplay feature after S1.** The ten clarifications are applied in S1-rules §4.2–§4.7 and §4.10–§4.11:
+1. **Song recognition and attachment are stored per scene.** The UI summarizes them.
+2. **The venue decides which fans come**, casual fans most of all. Capacity admits devoted fans first, then casual, then locals. Composition and conversions use the people admitted.
+3. **Familiarity needs attachment:** known-and-loved helps, known-and-disliked hurts. Attachment updates leave out the familiarity term so it can't feed on itself.
+4. **Skipped slots have their own fixed reaction.** No fit, resonance or familiarity applies.
+5. **Exact units:** reactions run −1…+1. Resonance is in reaction points (≤0.05 for 70% of songs, ≤0.15 for 25%, ≤0.30 for 5%). New material = −0.15 × (1 − appetite) × (1 − recognition).
+6. **Fatigue is mild:** fan fatigue depends only on days since the last gig; venue fatigue hits only that venue's locals. Rotating clubs weekly is nearly free.
+7. **Casual → devoted is a transfer.** Conversion is scaled by room = 1 − fans / scene audience (diminishing returns).
+8. **Simulated slots use ability:** the best 3 of the last 5 manual results, capped at the best ever.
+9. **Clarified:**
+   - Gig-day cancellation costs a share of the gig's costs, some buzz and a 42-day cooldown.
+   - A gig that passes the gate pays its full fee whatever the reaction; costs are always paid.
+   - No-fail from the start counts as Performed, judged by percent. A real fail continued with no-fail is Rough.
+   - A slowed play at a gig earns no mastery or debut and doesn't open the reward gate.
+   - Booking forecasts use the gig date.
+10. **Setlist sequencing and crowd momentum are explicit later mechanics.** S1 stores slot positions and a zero momentum term.
+
+**GigSim must investigate balance and exploits**, not just the maths. The scenario list is in S1-rules §4.10.
+
+**Audience model (ChatGPT, same day): scenes are a world to explore, not seven panels of judges.**
+- **Compatibility** (hidden Fit) exists from the start.
+- **Awareness** exists only where people were really reached.
+- **Attachment** grows among those who know you.
+- A new band starts with friends and family only, and no scene fans.
+- Song reputation is career-level, with per-scene entries only where the song was actually heard. Descriptions talk about the real career ("A favourite among your longtime fans", "An unexpected crossover hit"), never a table of scenes judging the song.
+
+**Attributes: 22** (ChatGPT via Yaniv). The 19 plus **euphoria, melodicism, dynamics**, appended in that order. The rating batches have been regenerated.
+
+## Build notes, 2026-12-14
+- **Ratings imported:** all 252 songs on all 22 attributes. The lyrics columns came in a second ChatGPT sheet that matched the first in every other cell. Medusa was rated by Claude from Yaniv's description. There's no confidence column.
+  - The ratings skew high: catchiness, melodicism and accessibility average 7–7.7 and almost never go below 3. Fit still separates the scenes sensibly (metal's top song is Meshuggah, folk's is Skeeter Davis, prog's is King Crimson).
+  - Two oddities to watch: the indie scene's top songs are prog and metal (Opeth, King Crimson), and the rock scene's include ABBA and Footloose. That points to the scene weights (scenes.json), not the ratings.
+- **Pacing, provisional (Claude):** the S1-rules conversion numbers made bands shrink. With friends fading and about 0.1 new fans a gig, a perfect punk set at a 100-cap pub went from 27 people down to 15 over 30 gigs. Retuned with the formulas' shapes unchanged:
+  - convLocal 0.25 → 1.5, convCasual 0.2 → 0.5;
+  - pCasual 0.2 → 0.35, localBase 0.12 → 0.4, localFit 0.25 → 0.6.
+  - Target: with an ideal-fit set, fortnightly gigs sell out a 100-cap pub around gig 22 (about 10 months). GigSim (T13) measures this on the real data.
+  - **The pacing target is the vision side's call.** This is a placeholder.
+
+## Vision review of the build, 2026-12-14 (ChatGPT via Yaniv)
+- **Scene taste isn't additive.** The combination of attributes matters (indie likes experimentalism but not virtuosity, rawness but not extreme heaviness). Genre may give a modest compatibility hint.
+  - Claude prototyped three models on the 252 songs (scratch script).
+    - The additive model puts Opeth and King Crimson in indie's top 6.
+    - Exemplars alone are noisy with the sample's thin scene tags.
+    - A **hybrid works best**: about 0.6 similarity to the scene's exemplar songs, 0.25 traits and 0.15 genre hint. Indie's top 6 become Mitski, Slowdive, Psychedelic Furs, Sunny Day Real Estate, The National and Pixies. Punk's become the Clash, Buzzcocks and the Replacements.
+  - Proposal: each scene in scenes.json gets a curated "loves songs like" list (Claude drafts, the vision side edits), traits as ideal ranges rather than "more is better", and a genre hint table.
+  - Exemplar similarity is measured against the library itself, so it's robust to inflated ratings.
+- **Growth pace:** about 10 months to sell out a 100-cap pub is fine. What matters is the **range of trajectories**: breakout, steady, small cult following (not a failure), struggling until the band finds its audience. Not every band should follow the same curve.
+- **Fan loss, agreed scale:**
+  - inactivity: buzz fades, fans stay;
+  - mediocre gig: little or no growth;
+  - genuinely bad gig: some casual fans leave;
+  - repeatedly terrible gigs: damaged live reputation (NOT BUILT YET);
+  - artistic change: some fans leave and others find you (later, §4.11);
+  - devoted fans are much harder to lose.
+  - A slightly disappointing gig must never erase months of progress.
+- **GigSim must answer career questions:**
+  - Can a mediocre but persistent band get huge through repetition alone?
+  - Can an excellent but inaccessible band build a devoted niche?
+  - Can one unusually strong song change a career?
+  - Does the same band get different outcomes in different saves?
+  - Can an eclectic band succeed?
+  - Does changing venues help a struggling band find its audience?
+  - Does musical identity emerge from the repertoire?
+- **Gigs alone should have a ceiling.** Releases, radio, promotion and word of mouth (S2+) are the big growth levers. A single taking off should let you fill a 400-cap room three months later. So: don't perfect long-term growth rates until releases exist; only make sure early growth works and the live-only ceiling is real.
+
+## Vision on the hybrid model, 2026-12-14 (ChatGPT via Yaniv)
+- **Reference songs cover a scene's branches.** For example, indie covers slacker rock, jangle pop, shoegaze, noise rock, indie folk, post-punk, art rock and lo-fi.
+  - A song fits a scene by strongly resembling **one branch**, never an average of all of them. In the maths, that means nearest-branch (soft-max) similarity, not the mean.
+  - The song titles given were examples only (Yaniv).
+- **Compatibility is not appeal.** Compatibility asks "is this potentially the right audience?". Resonance asks "does this song connect?". Then familiarity and performance, and only then the actual reception. Conforming to a style must not be the best strategy.
+- **Eclectic bands must be viable:**
+  - A, conventional: finds an audience easily.
+  - B, diverse with a recognizable character: slower, but distinctive and with broader appeal.
+  - C, incoherent: struggles to set expectations, though single songs can still work.
+  - Neither conformity nor diversity is rewarded automatically.
+- **Standout songs matter.** One extraordinary song can be why someone follows the band. Add a modest standout-song effect to fan conversion, so a simple average doesn't dilute it.
+- **Success test:** interesting careers emerge without being scripted. Examples:
+  - a competent band with no signature song;
+  - a difficult band with a loyal cult;
+  - a one-hit band;
+  - success with an audience the band wasn't aiming for;
+  - artistic evolution that shifts the following;
+  - the same songs producing different histories.
+
+## Simulation isn't a punishment (Yaniv, 2026-12-15)
+- Every gig needs at least **2 songs played for real** (`resolution.minManualSlots`, enforced in PlayGig). The rest may be simulated, especially as sets get longer. Nobody should have to play 20 songs a gig.
+- So "2 played, the rest simulated" doing as well as playing everything is intended (GigSim scenario 2), not a flaw. Playing for real matters through mastery, debuts and FC-tier execution, not through a penalty on simulating.
+
+## Vision on the GigSim results, 2026-12-15 (ChatGPT via Yaniv)
+- **No reward for playing more songs yourself.** No money, growth or reputation for it. The same result manual or simulated gives the same crowd reaction (already true in Reception). Manual play pays off through mastery, performance history, exceptional nights and the fun of playing.
+  - Minimum manual songs: ChatGPT said 1, Yaniv said 2. It is **2** (Yaniv's call) and tunable (`resolution.minManualSlots`).
+- **Balance on real playing time, not career months.** 60 gigs is 8–20 hours of play. Illustrative targets for a successful band:
+  - first encouraging response: gigs 1–3;
+  - noticeable local following: gigs 4–8;
+  - first small sell-out: gigs 8–15;
+  - bigger clubs: gigs 15–25;
+  - established local underground act: gigs 25–40.
+  - **Tempered by the follow-up:** don't overbalance an incomplete economy. **S1 goal:** rewarding first gigs, a modest local following, and musical choices that matter. **S2 (singles)** is where career pace gets balanced. Releases create the feedback loop (single → attendance → new listeners → next single). Careers should be uneven: slow stretches, breakthroughs, releases that disappoint.
+- **The live-only ceiling must emerge from declining exposure**, never a fan cap:
+  - early gigs reach new people;
+  - later gigs mostly reach people who already know you;
+  - releases, promotion, festivals and touring bring new audiences.
+- **No band-character/coherence score.** Diversity plays out through what existing fans expect, how much variety they enjoy, whether new songs connect, and whether different material reaches new listeners. A varied identity (Ween, the Beatles, the Clash, Talking Heads) emerges from history.
+- **Short sets** are judged on the share of booked time played, not the song count. Three long prog songs filling 35 minutes is a full set.
+- **GigSim player-time benchmarks:**
+  - manual songs performed;
+  - estimated play hours;
+  - gigs until the first meaningful achievement;
+  - how often new opportunities appear;
+  - how many gigs pass with nothing interesting happening.
+
+## It must feel limitless (Yaniv, 2026-12-15)
+- The big long-term challenge: the career must never feel like replaying the same things. There must be lots of different texts, never the same line over and over, and a feeling that you can do anything.
+- Implications to design for (not built yet):
+  - text built from facts specific to this career (song names, the scene, this venue's history with you, streaks, firsts, comparisons with last time) rather than one fixed template per situation;
+  - many fragments per situation, plus a memory of recently used lines so they don't repeat soon;
+  - one-off events that only happen once in a career.
+
+## Built 2026-12-15 (Claude), all in the Sim with tests (180 passing)
+- **Hybrid scene model**: branches + reference songs, soft trait objections, genre nudge (`World/Taste.cs`). Readable draft for audit: `reports/scenes-for-review.md`.
+- **Compatibility is not appeal** (`reception.fitKnee` 0.45): positive fit saturates, so conforming harder adds less. Resonance is wider: ±0.06 for 70% of songs, ±0.18 for 25%, ±0.35 for 5%.
+- **Standout song** (`resolution.standoutWeight` 0.35): conversion uses mean + 0.35 × (best song − mean).
+- **Short sets** convert in proportion to the booked minutes actually played, not the song count.
+- **Repeat crowds**: each venue has a catchment (regulars × `catchmentFactor` 8) per scene. People who have already seen you there don't convert again, and 3% turn over each week. This is the gigs-only ceiling, which emerges from exhausted opportunities and is never a fan cap.
+- **Live reputation**: 3 bad or cut-short gigs in the last 5 damage it for 60 days. Every venue wants 10% more of its capacity, locals come at 75%, there's a new booking refusal ("we've heard your last few gigs haven't gone well"), and one inbox message. One bad gig never triggers it.
+- **Minimum 2 manual songs** a gig (`resolution.minManualSlots`).
+
+## Vision follow-ups, 2026-12-15 (ChatGPT via Yaniv)
+- ChatGPT will audit `reports/scenes-for-review.md`:
+  - references should cover distinct directions, not just the most famous songs;
+  - branches can overlap between scenes (post-punk for indie, rock and punk);
+  - objections stay soft, so crossover is always possible;
+  - judge the model on non-reference songs;
+  - lower ratings may change relative distances, not just shift them.
+- **Every scene needs a credible venue ladder** in london.json. Pop, metal and prog bands are short of suitable venues, and prog shouldn't have to become accessible because a venue is missing.
+- **Career-aware reports** reveal relationships between events: "six months ago you played here to 28 people; tonight it sold out". The more the game remembers, the less it needs scripted content.
+- **Eclectic bands:** don't judge incoherence. A random mix doing badly everywhere isn't the goal; audiences should come to expect a band's eclecticism (needs the audience-expectation system, later).
+- **Move to S2 (singles) soon.** Before that, check:
+  - every scene is viable;
+  - songs produce distinguishable reactions;
+  - exceptional songs stand out;
+  - there are no obvious exploits;
+  - saves diverge;
+  - the first few hours are fun.
+- **Economy, later (Yaniv):** music videos, hiring producers to boost a song, merch, radio promotion. Money management becomes a real system once releases exist.
+
+## More exposure sources are coming (Yaniv, 2026-12-15)
+- Festivals, opening/support slots and showcases are planned on top of singles, EPs and albums. In the model they are **exposure**: each puts the band in front of a fresh pool of people who have never seen it (new faces), the same lever singles use. So the gigs-only ceiling (repeat crowds at your own venues) is deliberately left untuned.
+- ChatGPT (2026-12-15): early-growth pass approved, but **no special first-20-gigs bonus**. Conversion is made more responsive to memorable nights instead (`resolution.conversionCurve`, a reaction → share table). A first small sell-out in gigs 8–15 is a plausible outcome for a successful band, not a guarantee. Venue gaps are fixed in the venue list, never through growth numbers. Next: the native playable build and S2 singles. "The next thing I really want is to actually play this game." (Yaniv via ChatGPT)
+- ChatGPT asked to confirm the manual minimum (it recalls 1; Yaniv set 2 on 2026-12-15). Still 2 until Yaniv says otherwise.
+
+## S2 starts (2026-12-15)
+
+- ChatGPT: start S2 now, in the standalone Sim. Recording and releasing is the core; extend GigSim into a CareerSim (five years, many saves) as the balancing tool. No elaborate UI or secondary mechanics before the laptop.
+- Yaniv: **finances can come a bit later.** S2 is singles, the songs and the audience side first.
+- The early-growth tuning pass carries on in the background (report: `reports/gigsim-2026-12-15b.md`).
+
+### S2 grilling, round 1 (Yaniv + ChatGPT, 2026-12-15)
+
+- **Singles only in S2.** Yaniv loves albums, but singles first, one step at a time. Albums, EPs, labels, critics and commercial versus artistic reputation are S3+.
+- **Song, recording and release are three separate things.** One recording can later appear on a single, an album and a compilation without becoming three songs.
+- **Money:** fixed placeholder prices for recording and promotion, paid from gig funds. The first single must be affordable early, not after 20 gigs.
+- **Recording quality = performance quality + production quality.** S2 has performance (a manual take, or simulated from your own results and capped at your best) plus one fixed studio level. Producer, budget and how well the production suits the song come later. **Keep the differences modest:** an FC take must never be the difference between a flop and a hit.
+- **Mastery is required; a live debut is not.** Two kinds of single:
+  - road-tested: played live, so there's some evidence of audience appeal;
+  - previously unheard: a creative gamble. The payoff is playing a song live for the first time after it has already caught on as a recording.
+- **Live resonance and recorded resonance are separate hidden modifiers,** correlated but not equal. Some songs are great live and weak as singles, and the reverse. A strong live reception is evidence, never a guarantee.
+- **Weekly listens** (plus new fans and the reception in words). Every released song keeps a permanent page with its weekly listens over time. Singles should take different shapes: an instant peak, a slow grower, a second life months or years later.
+- **Timing:** recording takes 2 days, and the release comes at least 14 days later. Placeholders. Gigs and booking carry on while a release is being prepared.
+- **CareerSim** is part of S2. It compares release strategies across many seeds, not only scenes, and reports both average and exceptional careers. Strategies: live-only; a single every 3 months; one heavily promoted single; frequent singles with little promotion; releasing a live favourite; releasing an untested song; niche singles; accessible crossover singles.
+- **Mastery gates the record (Yaniv, 2026-12-15).** A song must be mastered before it can go on a record. Live play isn't needed.
+  - Already mastered (through rehearsal or gigs): it can be recorded without being played; the take is simulated from the band's own results and capped at its best.
+  - Not mastered: the band plays it for real first, in rehearsal or as studio takes. Studio takes earn mastery points the same way rehearsal plays do, and the recording is made once the song is mastered.
+
+### S2 grilling, round 2 (approved by ChatGPT and Yaniv, 2026-12-15, with changes)
+
+- **Word of mouth** as proposed. Weekly listeners who like the single bring in new listeners; if more come in than drop away, it grows. Promotion only buys early reach, fading over about 4 weeks, and can't make anyone like a song.
+- **Promotion is not limited to the band's own scenes.** Its reach splits three ways, in hidden proportions handled automatically in S2:
+  - the existing following;
+  - new listeners who'd likely enjoy *this song* (by the song's fit per scene);
+  - general exposure outside the band's musical world.
+  So promotion reflects both who the band is and what the song sounds like, which lets a band cross over.
+- **Listens are not listeners.** Kept apart internally: new listeners (people discovering the song), returning listeners, total listens, new fans, and attachment (how much listeners care about this song). Only new listeners count as exposure and can become fans, once. Repeat listens never create new fans or fresh word of mouth.
+- **Sparks are exposure, not hits.** A spark (playlist, DJ, radio show, blog) brings a burst of new listeners; what follows depends on whether they connect: a breakthrough, a brief spike, a small lasting core of devoted fans, or a crossover into another scene. Repeat sparks for the same song get less and less likely, and spark frequency is calibrated over long careers so that releasing many singles isn't buying lottery tickets.
+- **Catalogue:** old releases fade to residual interest and can be revived (new fans finding the back catalogue, live favourites, late sparks). Some releases stay genuinely obscure. The floor is residual interest, never a guarantee.
+- **Five shapes must emerge from the rules, never as song categories:** instant hit, slow grower, unexpected breakthrough, cult favourite, commercial flop. Success isn't just peak: 800 weekly listens for years can be worth more than a brief 5,000.
+- **B-side** kept. A successful B-side can later get its own promotion as the main song without being recorded again.
+- **Live/recorded resonance correlation 0.5,** provisional. Later, attributes may weigh differently live and recorded (energy and sing-along more live; intimacy, atmosphere, lyrics and catchiness more on record), never as a universal rule.
+- **Soft attention share** between recent singles; fans and listeners as proposed in Q4/Q5; placeholder prices (recording £400, promotion £150 / £600).
+- **No guaranteed return** on recording or promotion. An expensive single can flop, a cheap one can be the biggest hit, a difficult song can build a loyal niche, a live favourite can fail on record. Choosing a single is an artistic decision, not an optimisation.
+- **CareerSim** must show each shape (flop, cult favourite, instant hit, slow grower, breakthrough, catalogue rediscovery) across seeds.
+
+### S2 grilling, round 3 (Yaniv, 2026-12-15)
+
+- Approved: release fans split ~15% London / the rest elsewhere (gig fans stay London); a worldwide listener size per scene (pop largest, prog/metal smallest, tuned with CareerSim); the inbox gets a release-week report and then only events, weekly numbers live on the song page; the S2 spec order and the out-of-scope list.
+- **Yaniv's addition: what you do with a song after release matters.**
+  - Playing a released song live, and playing it a lot, pushes it.
+  - Your decisions push it too: recording a music video, promoting it, and choosing which songs to pitch to radio stations.
+  - Radio decides for itself: it can ignore a pitched song, and it can play songs you never pitched. Pitching gives a song its chance, nothing more.
+
+### S2 grilling, round 4 (Yaniv, 2026-12-15)
+
+- Approved: playing a released song live pushes it (new listeners from the crowd, more attachment, diminishing at the same venues, revives old releases); promotion as separate per-song actions at any time (campaign small/big, radio pitch, music video with a slow long fade), fixed placeholder prices; one radio station per scene that adds and drops songs on its own judgement (a pitch raises the chance a lot, unpitched songs rarely get picked); inbox lines only for real events.
+- **Yaniv: every song has a popularity rating** on its repertoire and discography pages. It rises from live play, airplay, streams and promotion, but **not as points** ("played X times + 3 radio plays = X points"). It follows its own trajectory: it comes from how many people know the song and how much they care, so it can climb, plateau, fade and come back.

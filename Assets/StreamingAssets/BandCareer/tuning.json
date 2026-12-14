@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "note": "Every balancing number (S1-rules section 4). All provisional; GigSim exists to tune them.",
+  "tiers": {
+    "maxCapacity": [
+      150,
+      400,
+      1000,
+      2500,
+      5000
+    ],
+    "fee": [
+      60,
+      180,
+      550,
+      2000,
+      6500
+    ],
+    "gigCost": [
+      40,
+      90,
+      220,
+      700,
+      2200
+    ],
+    "slotMinutes": [
+      30,
+      40,
+      50,
+      60,
+      75
+    ],
+    "leadDaysMin": [
+      5,
+      7,
+      14,
+      21,
+      35
+    ],
+    "leadDaysMax": [
+      14,
+      21,
+      35,
+      56,
+      90
+    ],
+    "regularsShare": [
+      0.5,
+      0.45,
+      0.4,
+      0.35,
+      0.3
+    ],
+    "acceptShare": [
+      0.0,
+      0.35,
+      0.45,
+      0.55,
+      0.65
+    ],
+    "busyNightChance": [
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.6
+    ]
+  },
+  "calendar": {
+    "continueMaxDays": 7,
+    "buzzWeeklyDecay": 0.85
+  },
+  "start": {
+    "funds": 500,
+    "friends": 15,
+    "pFriends": 0.7,
+    "friendsFade": 0.8,
+    "friendsFadeAfterGigs": 3,
+    "friendsWarmth": 0.15
+  },
+  "attendance": {
+    "pDevoted": 0.6,
+    "pCasual": 0.35,
+    "devFloor": 0.7,
+    "casFloor": 0.25,
+    "localBase": 0.4,
+    "localBuzz": 0.35,
+    "localFit": 0.6,
+    "fanFatigue": {
+      "casualUnder7": 0.75,
+      "casualUnder14": 0.9,
+      "devotedUnder7": 0.9
+    },
+    "venueFatigue": {
+      "under14": 0.5,
+      "under30": 0.75
+    },
+    "attendanceNoise": 0.1
+  },
+  "reception": {
+    "wFit": 0.6,
+    "wNew": 0.15,
+    "wRecog": 0.03,
+    "wAttach": 0.25,
+    "devotedWarmth": 0.05,
+    "reactionNoise": 0.05,
+    "skipReaction": -0.3,
+    "skipMinutes": 1,
+    "shortSetShare": 0.75,
+    "shortSetPenalty": 0.1,
+    "execution": {
+      "fc": 0.2,
+      "p95": 0.12,
+      "p90": 0.03,
+      "p80": -0.05,
+      "below": -0.12,
+      "roughOrSlowed": -0.25
+    },
+    "resonance": {
+      "smallShare": 0.7,
+      "small": 0.06,
+      "mediumShare": 0.25,
+      "medium": 0.18,
+      "large": 0.35
+    },
+    "simulated": {
+      "abilityBestOf": 3,
+      "abilityWindow": 5,
+      "jitterPoints": 1.5,
+      "fcNeedsOfWindow": 2
+    },
+    "fitKnee": 0.45
+  },
+  "resolution": {
+    "convLocal": 1.0,
+    "convCasual": 1.0,
+    "attachRate": 0.25,
+    "badGig": -0.15,
+    "badGigCasualLoss": 0.3,
+    "badGigBuzz": 0.1,
+    "badGigVenueDays": 30,
+    "badGigAcceptPenalty": 0.1,
+    "buzzGain": 0.25,
+    "minManualSlots": 2,
+    "standoutWeight": 0.5,
+    "regularsTurnoverPerWeek": 0.03,
+    "catchmentFactor": 8,
+    "repBadGigs": 3,
+    "repWindowGigs": 5,
+    "repDamageDays": 60,
+    "repAcceptPenalty": 0.1,
+    "repLocalFactor": 0.75,
+    "conversionCurve": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        0.5
+      ],
+      [
+        0.7,
+        0.5
+      ]
+    ]
+  },
+  "booking": {
+    "cancelCooldownDays": 21,
+    "lateCancelShare": 0.5,
+    "lateCancelBuzz": 0.05,
+    "lateCancelCooldownDays": 42
+  },
+  "mastery": {
+    "fc": 100,
+    "p98": 65,
+    "p95": 50,
+    "p90": 34,
+    "p80": 20,
+    "below": 10,
+    "masteredAt": 100
+  },
+  "words": {
+    "reactionStorm": 0.5,
+    "reactionWarm": 0.3,
+    "reactionFine": 0.1,
+    "reactionFlat": -0.1,
+    "reactionPoor": -0.3,
+    "fullPacked": 0.9,
+    "fullBusy": 0.6,
+    "fullFair": 0.3,
+    "fullThin": 0.12,
+    "newFansHandful": 3,
+    "newFansGood": 10,
+    "newFansLots": 30,
+    "evidenceMin": 2,
+    "evidenceMany": 6,
+    "recognitionHigh": 0.5,
+    "attachmentLoved": 0.35,
+    "attachmentWeak": 0.1,
+    "mainSceneShare": 0.8
+  },
+  "taste": {
+    "wRef": 0.65,
+    "wTrait": 0.35,
+    "wGenre": 0.15,
+    "tau": 0.15,
+    "refScale": 1.5,
+    "traitFalloff": 3
+  }
+}

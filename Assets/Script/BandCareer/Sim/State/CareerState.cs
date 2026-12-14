@@ -1,0 +1,195 @@
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace BandCareer.Sim
+{
+    /// <summary>
+    /// Everything that changes during one band's career. Plain data: the Sim serializes it (versioned JSON)
+    /// and the game stores it. Commands never mutate the state they're given; they return a new one.
+    /// </summary>
+    public sealed class CareerState
+    {
+        public const int CurrentVersion = 1;
+
+        public int Version = CurrentVersion;
+        public string BandName;
+        public ulong Seed;
+        public string CityId;
+        public GameDate StartedOn;
+        public GameDate Today;
+        public int Funds;
+        /// <summary>Short-term heat, 0..1. Fades weekly. Brings curious locals.</summary>
+        public double Buzz;
+        /// <summary>Gigs that friends and family have come to so far (their turnout fades after a few).</summary>
+        public int FriendsGigs;
+        public GameDate? LastGigDate;
+        public bool FirstSellOutDone;
+        /// <summary>After repeated bad gigs, word gets round: venues are warier and locals stay away until this date.</summary>
+        public GameDate? LiveRepDamagedUntil;
+        public int NextId = 1;
+
+        /// <summary>scene id -> the band's fans with that scene's taste. No entry = nobody there knows the band.</summary>
+        public Dictionary<string, SceneFans> Fans = new Dictionary<string, SceneFans>();
+        /// <summary>song key -> entry. Never shrinks.</summary>
+        public Dictionary<string, RepertoireEntry> Repertoire = new Dictionary<string, RepertoireEntry>();
+        public List<Booking> Bookings = new List<Booking>();
+        /// <summary>venue id -> the band's history with it.</summary>
+        public Dictionary<string, VenueRelation> Venues = new Dictionary<string, VenueRelation>();
+        /// <summary>song key -> reputation. Per-scene memory only where the song was actually heard.</summary>
+        public Dictionary<string, SongReputation> Reputation = new Dictionary<string, SongReputation>();
+        public List<Message> Inbox = new List<Message>();
+        public List<GigRecord> Gigs = new List<GigRecord>();
+
+        public int TakeId() => NextId++;
+
+        public string ToJson() => JsonConvert.SerializeObject(this, Formatting.None);
+
+        public static CareerState FromJson(string json) => JsonConvert.DeserializeObject<CareerState>(json);
+
+        /// <summary>Deep copy through JSON, so a command can change its copy freely.</summary>
+        public CareerState Clone() => FromJson(ToJson());
+
+        public SceneFans FansIn(string sceneId)
+        {
+            if (!Fans.TryGetValue(sceneId, out var f))
+            {
+                f = new SceneFans();
+                Fans[sceneId] = f;
+            }
+
+            return f;
+        }
+
+        public VenueRelation VenueWith(string venueId)
+        {
+            if (!Venues.TryGetValue(venueId, out var v))
+            {
+                v = new VenueRelation();
+                Venues[venueId] = v;
+            }
+
+            return v;
+        }
+
+        public SongReputation ReputationOf(string songKey)
+        {
+            if (!Reputation.TryGetValue(songKey, out var r))
+            {
+                r = new SongReputation();
+                Reputation[songKey] = r;
+            }
+
+            return r;
+        }
+    }
+
+    public sealed class SceneFans
+    {
+        public int Devoted;
+        public int Casual;
+        [JsonIgnore] public int Total => Devoted + Casual;
+    }
+
+    public sealed class ManualResult
+    {
+        /// <summary>0..1</summary>
+        public double Percent;
+        public bool FullCombo;
+        public GameDate Date;
+    }
+
+    public sealed class RepertoireEntry
+    {
+        public LibrarySong Song;
+        public GameDate AdoptedOn;
+        public int MasteryPoints;
+        public GameDate? DebutOn;
+        /// <summary>The last counted manual results, newest last (window size in tuning).</summary>
+        public List<ManualResult> Recent = new List<ManualResult>();
+        public double BestPercent;
+        public int FcCount;
+        public int TimesPlayed;
+        public int TimesSimulated;
+
+        [JsonIgnore] public bool Debuted => DebutOn.HasValue;
+    }
+
+    public enum BookingStatus
+    {
+        Booked,
+        Played,
+        Cancelled,
+    }
+
+    public sealed class Booking
+    {
+        public int Id;
+        public string VenueId;
+        public GameDate Date;
+        public GameDate BookedOn;
+        public BookingStatus Status;
+    }
+
+    public sealed class VenueRelation
+    {
+        public GameDate? LastPlayed;
+        /// <summary>The venue says "not yet" to new requests until this date (cancellations).</summary>
+        public GameDate? RefuseUntil;
+        public string RefuseReason;
+        /// <summary>After a bad show here the venue is less keen until this date.</summary>
+        public GameDate? WaryUntil;
+        public int TimesPlayed;
+        /// <summary>scene id -> this venue's regulars of that scene who have already seen the band (they don't convert twice).</summary>
+        public Dictionary<string, double> Reached = new Dictionary<string, double>();
+    }
+
+    public sealed class SongReputation
+    {
+        public int TimesPlayedLive;
+        public int TimesSimulated;
+        public double BestReaction;
+        public double LastReaction;
+        public int PeakCrowd;
+        /// <summary>scene id -> memory. Only scenes whose people have actually heard the song.</summary>
+        public Dictionary<string, SceneSongMemory> Scenes = new Dictionary<string, SceneSongMemory>();
+    }
+
+    public sealed class SceneSongMemory
+    {
+        /// <summary>How many of the band's fans in this scene know the song.</summary>
+        public double Known;
+        /// <summary>-1..+1. Moves toward how this scene's fans react, without the familiarity term.</summary>
+        public double Attachment;
+        /// <summary>Performances seen by this scene's fans.</summary>
+        public int Evidence;
+    }
+
+    public sealed class Message
+    {
+        public int Id;
+        public GameDate Date;
+        public string Kind;
+        public string Title;
+        public string Body;
+        public bool Read;
+        public int? GigId;
+    }
+
+    /// <summary>The permanent record of a gig, for history and reports.</summary>
+    public sealed class GigRecord
+    {
+        public int Id;
+        public int BookingId;
+        public string VenueId;
+        public GameDate Date;
+        public int Attendance;
+        public int Capacity;
+        public bool SoldOut;
+        public int Fee;
+        public int Costs;
+        public double Reaction;
+        public bool CutShort;
+        public List<string> SongKeys = new List<string>();
+        public List<SlotOutcome> Outcomes = new List<SlotOutcome>();
+    }
+}

@@ -1,0 +1,300 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using BandCareer.Sim;
+
+namespace GigSim
+{
+    sealed class Slot
+    {
+        public string Key;
+        public SlotMode Mode = SlotMode.Play;
+        public double Pct = 0.93;
+        public bool Skip;
+    }
+
+    /// <summary>What the band does on the night: the slots, and whether the player quits after some manual slots.</summary>
+    sealed class GigScript
+    {
+        public List<Slot> Slots = new List<Slot>();
+        public bool CutShort;
+        /// <summary>When set, only this many manual results exist (the player quit after them).</summary>
+        public int? ManualLimit;
+    }
+
+    delegate GigScript SetFn(Player p, VenueDef v);
+    delegate List<string> VenueFn(Player p);
+
+    sealed class GigLine
+    {
+        public GameDate Date;
+        public string VenueId;
+        public int Tier, Attendance, Capacity, Fee, Costs, Funds;
+        public bool SoldOut, Cancelled, Bad;
+        public double Reaction, Buzz;
+        public int FansTotal;
+        public Dictionary<string, (int dev, int cas)> Fans;
+        public double NewFans;
+        public GigResult Result;
+        public int Net => Fee - Costs;
+    }
+
+    /// <summary>A band driven like a player would: rehearse, book, Continue, play. All through the public Career commands.</summary>
+    sealed class Player
+    {
+        public readonly Rig R;
+        public CareerState S;
+        public readonly ulong Seed;
+        public readonly List<GigLine> Log = new List<GigLine>();
+        public int GapDays = 7;
+        public int Ahead = 3;
+
+        Career C => R.Career;
+
+        public Player(Rig rig, ulong seed, IEnumerable<LibrarySong> songs)
+        {
+            R = rig;
+            Seed = seed;
+            S = rig.Career.CreateBand("Test Band", seed, new GameDate(0), songs);
+        }
+
+        public int Fans => S.Fans.Values.Sum(f => f.Total);
+
+        // ---- results as the game would report them ----
+        public RawSlotResult Raw(string key, double pct, string tag, int n = 0, bool skip = false)
+        {
+            if (skip) return new RawSlotResult { SongKey = key, Skipped = true };
+            var rng = Rng.For(Seed, "gigsim", tag, S.Today.Day, key, n);
+            double p = Math.Min(1, Math.Max(0, pct + rng.Signed(0.02)));
+            return new RawSlotResult { SongKey = key, BestHumanPercent = p, BestHumanFullCombo = pct >= 0.999 };
+        }
+
+        public void Rehearse(IEnumerable<string> keys, double pct, int rounds)
+        {
+            var list = new List<RawSlotResult>();
+            var ks = keys.ToList();
+            for (int r = 0; r < rounds; r++) foreach (var k in ks) list.Add(Raw(k, pct, "rehearse", r));
+            S = C.RecordRehearsal(S, list).State;
+        }
+
+        /// <summary>Rehearses everything until every listed song is mastered (free, no game time).</summary>
+        public void RehearseToMastery(IEnumerable<string> keys, double pct)
+        {
+            var ks = keys.ToList();
+            for (int round = 0; round < 20; round++)
+            {
+                var todo = ks.Where(k => !RepertoireRules.IsMastered(S.Repertoire[k], R.World.Tuning)).ToList();
+                if (todo.Count == 0) return;
+                Rehearse(todo, pct, 1);
+            }
+        }
+
+        // ---- booking ----
+        public int LastCommittedDay()
+        {
+            int d = S.Today.Day;
+            if (S.LastGigDate.HasValue) d = Math.Max(d, S.LastGigDate.Value.Day);
+            foreach (var b in S.Bookings.Where(b => b.Status == BookingStatus.Booked)) d = Math.Max(d, b.Date.Day);
+            return d;
+        }
+
+        public IEnumerable<Booking> Pending => S.Bookings.Where(b => b.Status == BookingStatus.Booked).OrderBy(b => b.Date.Day);
+
+        public int LastAtDay(string venueId)
+        {
+            int d = int.MinValue;
+            if (S.Venues.TryGetValue(venueId, out var rel) && rel.LastPlayed.HasValue) d = rel.LastPlayed.Value.Day;
+            foreach (var b in Pending.Where(b => b.VenueId == venueId)) d = Math.Max(d, b.Date.Day);
+            return d;
+        }
+
+        /// <summary>Asks one venue for its first free date on or after the target. Keeps the new state only when accepted.</summary>
+        public BookingAnswer TryBook(string venueId, int targetDay)
+        {
+            var dates = C.BookingDates(S, venueId);
+            if (dates.Count == 0) return null;
+            // The date nearest the target, never earlier (a player keeps a steady cadence); none in the window = ask later.
+            var later = dates.Where(d => d.Day >= targetDay).ToList();
+            if (later.Count == 0) return null;
+            var o = C.RequestBooking(S, venueId, later[0]);
+            if (o.Value.Accepted) S = o.State;
+            return o.Value;
+        }
+
+        /// <summary>Tries the candidates in order and books the first that accepts.</summary>
+        public Booking BookFirst(IEnumerable<string> venues)
+        {
+            int target = LastCommittedDay() + GapDays;
+            foreach (var v in venues)
+            {
+                var a = TryBook(v, target);
+                if (a != null && a.Accepted) return a.Booking;
+            }
+
+            return null;
+        }
+
+        /// <summary>Puts a booking on the books for today + days, bypassing acceptance (tool setups only).</summary>
+        public Booking Force(string venueId, int day)
+        {
+            S.Today = new GameDate(day);
+            var b = new Booking { Id = S.TakeId(), VenueId = venueId, Date = S.Today, BookedOn = S.Today, Status = BookingStatus.Booked };
+            S.Bookings.Add(b);
+            return b;
+        }
+
+        public void ContinueToGig()
+        {
+            if (!Pending.Any()) throw new InvalidOperationException("no booking to continue to");
+            for (int i = 0; i < 400 && C.GigToday(S) == null; i++) S = C.Continue(S).State;
+        }
+
+        // ---- playing ----
+        public GigResult PlayToday(SetFn set)
+        {
+            var b = C.GigToday(S) ?? throw new InvalidOperationException("no gig today");
+            var venue = R.World.City.Venue(b.VenueId);
+            var script = set(this, venue);
+            var plan = new GigPlan { BookingId = b.Id };
+            foreach (var s in script.Slots) plan.Slots.Add(new SlotPlan { SongKey = s.Key, Mode = s.Mode });
+            var manual = new List<RawSlotResult>();
+            foreach (var s in script.Slots.Where(s => s.Mode == SlotMode.Play))
+            {
+                if (script.ManualLimit.HasValue && manual.Count >= script.ManualLimit.Value) break;
+                manual.Add(Raw(s.Key, s.Pct, "gig", manual.Count, s.Skip));
+            }
+
+            int before = Fans;
+            var o = C.PlayGig(S, plan, manual, script.CutShort);
+            S = o.State;
+            var r = o.Value;
+            var line = new GigLine
+            {
+                Date = r.Record.Date, VenueId = venue.Id, Tier = venue.Tier, Attendance = r.Record.Attendance, Capacity = venue.Capacity,
+                SoldOut = r.Record.SoldOut, Fee = r.Fee, Costs = r.Costs, Funds = S.Funds, Reaction = r.Reaction, Buzz = S.Buzz, Bad = r.BadGig,
+                FansTotal = Fans, NewFans = Fans - before, Result = r,
+                Fans = S.Fans.Where(f => f.Value.Total > 0).ToDictionary(f => f.Key, f => (f.Value.Devoted, f.Value.Casual)),
+            };
+            Log.Add(line);
+            return r;
+        }
+
+        /// <summary>Late cancel on the gig day, as a player who doesn't like tonight's forecast would.</summary>
+        public void CancelToday()
+        {
+            var b = C.GigToday(S);
+            S = C.CancelBooking(S, b.Id).State;
+            Log.Add(new GigLine { Date = S.Today, VenueId = b.VenueId, Cancelled = true, Funds = S.Funds, Buzz = S.Buzz, FansTotal = Fans, Fans = new Dictionary<string, (int, int)>() });
+        }
+
+        /// <summary>Plays gigs one after another: tops up the bookings, continues to the next gig, plays it.</summary>
+        public void Run(int gigs, VenueFn venues, SetFn set, int? untilDay = null, Func<Player, bool> book = null, Func<Player, VenueDef, bool> lateCancel = null)
+        {
+            int played() => Log.Count(l => !l.Cancelled);
+            int guard = 0;
+            while (played() < gigs && guard++ < 4000)
+            {
+                int tries = 0;
+                while (Pending.Count() < Ahead && tries++ < 2)
+                {
+                    bool ok = book != null ? book(this) : BookFirst(venues(this)) != null;
+                    if (!ok) break;
+                }
+
+                var next = Pending.FirstOrDefault();
+                if (next == null)
+                {
+                    if (untilDay.HasValue && S.Today.Day >= untilDay.Value) break;
+                    S = C.Continue(S).State; // nobody will have us right now: let a week pass
+                    if (S.Today.Day > 3000) throw new InvalidOperationException("career stuck");
+                    continue;
+                }
+
+                if (untilDay.HasValue && next.Date.Day > untilDay.Value) break;
+                ContinueToGig();
+                if (lateCancel != null && lateCancel(this, R.World.City.Venue(C.GigToday(S).VenueId))) { CancelToday(); continue; }
+                PlayToday(set);
+            }
+        }
+    }
+
+    // ---- sets: which songs fill the slot ----
+    sealed class SetOpts
+    {
+        public double Pct = 0.93;
+        /// <summary>Simulate every eligible song (except OnlyManual).</summary>
+        public bool Sim;
+        public string OnlyManual;
+        public double Fill = 1.0;
+        /// <summary>The songs to choose from (default: the whole repertoire).</summary>
+        public IList<string> Pool;
+        /// <summary>Keep the pool's own order instead of ranking by the venue's taste.</summary>
+        public bool KeepOrder;
+        /// <summary>Played first, always.</summary>
+        public string Always;
+    }
+
+    static class Sets
+    {
+        public static SetFn Best(SetOpts o) => (p, v) => Script(p, v, o);
+
+        public static GigScript Script(Player p, VenueDef v, SetOpts o)
+        {
+            var pool = (o.Pool ?? p.S.Repertoire.Keys.ToList()).Where(k => k != o.Always).ToList();
+            if (!o.KeepOrder) pool = pool.OrderByDescending(k => p.R.VenueFit(k, v)).ThenBy(k => k, StringComparer.Ordinal).ToList();
+            if (o.Always != null) pool.Insert(0, o.Always);
+            double target = p.R.World.SlotMinutes(v) * o.Fill;
+            double minutes = 0;
+            var script = new GigScript();
+            foreach (var key in pool)
+            {
+                if (minutes >= target) break;
+                var entry = p.S.Repertoire[key];
+                bool sim = o.Sim && key != o.OnlyManual && RepertoireRules.IsEligible(entry, p.R.World.Tuning);
+                script.Slots.Add(new Slot { Key = key, Mode = sim ? SlotMode.Sim : SlotMode.Play, Pct = o.Pct });
+                minutes += Career_SongMinutes(entry);
+            }
+
+            // The game's rule: at least MinManualSlots songs played for real (fewer only if the set is shorter).
+            int need = Math.Min(p.R.World.Tuning.Resolution.MinManualSlots, script.Slots.Count);
+            // Convert from the end of the set, so a scenario's chosen simulated song (usually first) stays simulated.
+            foreach (var slot in Enumerable.Reverse(script.Slots).ToList())
+            {
+                if (script.Slots.Count(x => x.Mode == SlotMode.Play) >= need) break;
+                slot.Mode = SlotMode.Play;
+            }
+
+            return script;
+        }
+
+        static double Career_SongMinutes(RepertoireEntry e) => e.Song.LengthSeconds > 0 ? e.Song.Minutes : 4.0;
+    }
+
+    // ---- venue choosers ----
+    static class Venues
+    {
+        public static VenueFn Fixed(string id) => p => new List<string> { id };
+
+        /// <summary>Always the one among these that was played (or is booked) longest ago.</summary>
+        public static VenueFn Rotate(params string[] ids) => p => ids.OrderBy(i => p.LastAtDay(i)).ThenBy(i => i, StringComparer.Ordinal).ToList();
+
+        /// <summary>
+        /// The biggest venues first. gated = only up to one tier above the best tier that has sold out (a cautious player);
+        /// not gated = the best venue that accepts (what the game lets you do). Within a tier: the venue that fits the band's identity best, and not one it played lately.
+        /// </summary>
+        public static VenueFn Climb(bool gated) => p =>
+        {
+            int allowed = 1;
+            if (!gated) allowed = 5;
+            else foreach (var g in p.Log.Where(l => !l.Cancelled && l.SoldOut)) allowed = Math.Max(allowed, g.Tier + 1);
+            var id = p.R.World.Scenes.ToDictionary(s => s.Id, s => Attendance.IdentityFit(p.R.World, p.S, s));
+            return p.R.World.City.Venues
+                .Where(v => v.Tier <= allowed)
+                .OrderByDescending(v => v.Tier)
+                .ThenByDescending(v => p.LastAtDay(v.Id) < p.S.Today.Day + p.GapDays - 30 ? 1 : 0)
+                .ThenByDescending(v => v.Scenes.Sum(kv => kv.Value * id[kv.Key]))
+                .ThenBy(v => v.Id, StringComparer.Ordinal)
+                .Select(v => v.Id).ToList();
+        };
+    }
+}

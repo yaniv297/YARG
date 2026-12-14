@@ -1,0 +1,137 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    /// <summary>A command's result: the new state plus what happened.</summary>
+    public sealed class Outcome<T>
+    {
+        public CareerState State;
+        public T Value;
+
+        public Outcome(CareerState state, T value)
+        {
+            State = state;
+            Value = value;
+        }
+    }
+
+    // ---- Crowd (Attendance builds it, Reception and Resolution read it) ----
+
+    public enum CrowdGroup
+    {
+        Friends,
+        Devoted,
+        Casual,
+        Local,
+    }
+
+    /// <summary>A part of the admitted crowd: one scene × one group. Friends have no scene.</summary>
+    public sealed class CrowdSegment
+    {
+        public string SceneId;
+        public CrowdGroup Group;
+        public int Count;
+
+        public bool IsFan => Group == CrowdGroup.Devoted || Group == CrowdGroup.Casual;
+    }
+
+    public sealed class Crowd
+    {
+        public string VenueId;
+        public int Capacity;
+        /// <summary>People who wanted to come (after noise, before capacity).</summary>
+        public int Demand;
+        /// <summary>The admitted segments. Reactions and conversions only ever use these.</summary>
+        public List<CrowdSegment> Segments = new List<CrowdSegment>();
+        public Breakdown Breakdown;
+
+        public int Attendance => Segments.Sum(s => s.Count);
+        public int TurnedAway => System.Math.Max(0, Demand - Attendance);
+        public bool SoldOut => Demand > Capacity && Attendance >= Capacity;
+
+        public int Count(CrowdGroup group, string sceneId = null) =>
+            Segments.Where(s => s.Group == group && (sceneId == null || s.SceneId == sceneId)).Sum(s => s.Count);
+    }
+
+    // ---- Slots (the game reports raw results, PerformanceRules classifies them) ----
+
+    public enum SlotMode
+    {
+        Play,
+        Sim,
+    }
+
+    public sealed class SlotPlan
+    {
+        public string SongKey;
+        public SlotMode Mode;
+    }
+
+    public sealed class GigPlan
+    {
+        public int BookingId;
+        public List<SlotPlan> Slots = new List<SlotPlan>();
+    }
+
+    /// <summary>What YARG reported for one PLAY slot (the last attempt if it was restarted).</summary>
+    public sealed class RawSlotResult
+    {
+        public string SongKey;
+        /// <summary>False when the gig was quit before this song started.</summary>
+        public bool Started = true;
+        public bool ReachedEnd = true;
+        public bool Skipped;
+        /// <summary>A real fail happened (the player then continued with no-fail from the fail screen).</summary>
+        public bool RealFail;
+        /// <summary>1.0 = normal speed.</summary>
+        public double Speed = 1.0;
+        /// <summary>At least one human (not a bot) played it.</summary>
+        public bool AnyHuman = true;
+        /// <summary>The best human result, 0..1.</summary>
+        public double BestHumanPercent;
+        public bool BestHumanFullCombo;
+    }
+
+    public enum SlotOutcome
+    {
+        Performed,
+        Rough,
+        Slowed,
+        Skipped,
+        NotReached,
+        Simulated,
+    }
+
+    /// <summary>A song as the crowd heard it: a classified manual slot, or a simulated one.</summary>
+    public sealed class SongPerformance
+    {
+        public string SongKey;
+        public SlotOutcome Outcome;
+        /// <summary>0..1 (for Simulated, the figure drawn from ability).</summary>
+        public double Percent;
+        public bool FullCombo;
+    }
+
+    public sealed class SegmentReaction
+    {
+        public CrowdSegment Segment;
+        /// <summary>Reaction without familiarity (what attachment learns from).</summary>
+        public double Base;
+        public double Familiar;
+        /// <summary>Clamped −1..+1.</summary>
+        public double Total;
+    }
+
+    public sealed class SongReaction
+    {
+        public string SongKey;
+        public SlotOutcome Outcome;
+        /// <summary>Weight in the gig reaction: the song's length, or skipMinutes for a skip.</summary>
+        public double Minutes;
+        /// <summary>Headcount-weighted mean of the segments, −1..+1.</summary>
+        public double Reaction;
+        public List<SegmentReaction> Segments = new List<SegmentReaction>();
+        public Breakdown Breakdown;
+    }
+}

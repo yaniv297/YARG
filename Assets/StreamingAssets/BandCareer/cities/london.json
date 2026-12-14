@@ -1,0 +1,494 @@
+{
+  "format": 1,
+  "id": "london",
+  "name": "London",
+  "currency": "£",
+  "note": "Real venues; capacities are approximate standing capacities. sceneAudience = the city's gig-goers per scene (sets diminishing returns). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 60000,
+    "rock": 80000,
+    "pop": 120000,
+    "punk": 25000,
+    "metal": 35000,
+    "folk": 20000,
+    "prog": 12000
+  },
+  "venues": [
+    {
+      "id": "green-note",
+      "name": "Green Note",
+      "area": "Camden",
+      "capacity": 70,
+      "scenes": {
+        "folk": 1.0
+      }
+    },
+    {
+      "id": "dublin-castle",
+      "name": "The Dublin Castle",
+      "area": "Camden",
+      "capacity": 120,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "hope-and-anchor",
+      "name": "Hope & Anchor",
+      "area": "Islington",
+      "capacity": 120,
+      "scenes": {
+        "punk": 0.5,
+        "rock": 0.5
+      }
+    },
+    {
+      "id": "sebright-arms",
+      "name": "Sebright Arms",
+      "area": "Bethnal Green",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.5
+      }
+    },
+    {
+      "id": "the-windmill",
+      "name": "The Windmill",
+      "area": "Brixton",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.5
+      }
+    },
+    {
+      "id": "the-black-heart",
+      "name": "The Black Heart",
+      "area": "Camden",
+      "capacity": 150,
+      "scenes": {
+        "metal": 0.6,
+        "punk": 0.4
+      }
+    },
+    {
+      "id": "the-water-rats",
+      "name": "The Water Rats",
+      "area": "King's Cross",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.4,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "the-lexington",
+      "name": "The Lexington",
+      "area": "Pentonville",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "half-moon-putney",
+      "name": "The Half Moon",
+      "area": "Putney",
+      "capacity": 200,
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "moth-club",
+      "name": "MOTH Club",
+      "area": "Hackney",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.6,
+        "pop": 0.4
+      }
+    },
+    {
+      "id": "the-borderline",
+      "name": "The Borderline",
+      "area": "Soho",
+      "capacity": 300,
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "100-club",
+      "name": "The 100 Club",
+      "area": "Oxford Street",
+      "capacity": 350,
+      "scenes": {
+        "punk": 0.5,
+        "rock": 0.5
+      }
+    },
+    {
+      "id": "bush-hall",
+      "name": "Bush Hall",
+      "area": "Shepherd's Bush",
+      "capacity": 350,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.5
+      }
+    },
+    {
+      "id": "the-underworld",
+      "name": "The Underworld",
+      "area": "Camden",
+      "capacity": 500,
+      "scenes": {
+        "metal": 0.7,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "the-garage",
+      "name": "The Garage",
+      "area": "Highbury",
+      "capacity": 600,
+      "scenes": {
+        "rock": 0.5,
+        "indie": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "islington-assembly",
+      "name": "Islington Assembly Hall",
+      "area": "Islington",
+      "capacity": 800,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.2,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "union-chapel",
+      "name": "Union Chapel",
+      "area": "Islington",
+      "capacity": 900,
+      "scenes": {
+        "folk": 0.7,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "koko",
+      "name": "KOKO",
+      "area": "Camden",
+      "capacity": 1500,
+      "scenes": {
+        "pop": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "electric-ballroom",
+      "name": "Electric Ballroom",
+      "area": "Camden",
+      "capacity": 1500,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "shepherds-bush",
+      "name": "O2 Shepherd's Bush Empire",
+      "area": "Shepherd's Bush",
+      "capacity": 2000,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.4,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "forum",
+      "name": "O2 Forum Kentish Town",
+      "area": "Kentish Town",
+      "capacity": 2300,
+      "scenes": {
+        "rock": 0.5,
+        "metal": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "roundhouse",
+      "name": "Roundhouse",
+      "area": "Chalk Farm",
+      "capacity": 3300,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "brixton-academy",
+      "name": "O2 Academy Brixton",
+      "area": "Brixton",
+      "capacity": 4900,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "eventim-apollo",
+      "name": "Eventim Apollo",
+      "area": "Hammersmith",
+      "capacity": 5000,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "the-old-blue-last",
+      "name": "The Old Blue Last",
+      "area": "Shoreditch",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "the-social",
+      "name": "The Social",
+      "area": "Fitzrovia",
+      "capacity": 150,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.5
+      }
+    },
+    {
+      "id": "the-fiddlers-elbow",
+      "name": "The Fiddler's Elbow",
+      "area": "Camden",
+      "capacity": 120,
+      "scenes": {
+        "metal": 0.6,
+        "rock": 0.4
+      }
+    },
+    {
+      "id": "pizza-express-soho",
+      "name": "Pizza Express Jazz Club",
+      "area": "Soho",
+      "capacity": 120,
+      "scenes": {
+        "prog": 0.6,
+        "pop": 0.2,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "servant-jazz-quarters",
+      "name": "Servant Jazz Quarters",
+      "area": "Dalston",
+      "capacity": 90,
+      "scenes": {
+        "folk": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "omeara",
+      "name": "Omeara",
+      "area": "London Bridge",
+      "capacity": 320,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "camden-assembly",
+      "name": "Camden Assembly",
+      "area": "Chalk Farm",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "boston-music-room",
+      "name": "Boston Music Room",
+      "area": "Tufnell Park",
+      "capacity": 200,
+      "scenes": {
+        "metal": 0.6,
+        "rock": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "nambucca",
+      "name": "Nambucca",
+      "area": "Holloway",
+      "capacity": 200,
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "pizza-express-holborn",
+      "name": "Pizza Express Live",
+      "area": "Holborn",
+      "capacity": 300,
+      "scenes": {
+        "prog": 0.5,
+        "pop": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "the-dome",
+      "name": "The Dome",
+      "area": "Tufnell Park",
+      "capacity": 500,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "area": "King's Cross",
+      "capacity": 800,
+      "scenes": {
+        "pop": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "jazz-cafe",
+      "name": "Jazz Cafe",
+      "area": "Camden",
+      "capacity": 440,
+      "scenes": {
+        "pop": 0.4,
+        "prog": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "cadogan-hall",
+      "name": "Cadogan Hall",
+      "area": "Chelsea",
+      "capacity": 900,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "o2-academy-islington",
+      "name": "O2 Academy Islington",
+      "area": "Islington",
+      "capacity": 800,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "the-229",
+      "name": "The 229",
+      "area": "Great Portland Street",
+      "capacity": 620,
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "cecil-sharp-house",
+      "name": "Cecil Sharp House",
+      "area": "Camden",
+      "capacity": 450,
+      "scenes": {
+        "folk": 1.0
+      }
+    },
+    {
+      "id": "heaven",
+      "name": "Heaven",
+      "area": "Charing Cross",
+      "capacity": 1600,
+      "scenes": {
+        "pop": 0.8,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "barbican-hall",
+      "name": "Barbican Hall",
+      "area": "Barbican",
+      "capacity": 1900,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "royal-festival-hall",
+      "name": "Royal Festival Hall",
+      "area": "South Bank",
+      "capacity": 2700,
+      "scenes": {
+        "prog": 0.4,
+        "folk": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-unicorn",
+      "name": "The Unicorn",
+      "area": "Camden",
+      "capacity": 200,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    }
+  ]
+}

@@ -17,5 +17,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../../../Assets/StreamingAssets/BandCareer/**/*.json" LinkBase="LiveData" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -543,6 +543,7 @@
       "capacity": 2000,
       "status": "closed, historic",
       "closed": "2009",
+      "iconic": true,
       "scenes": {
         "rock": 0.4,
         "indie": 0.3,
@@ -557,11 +558,63 @@
       "capacity": 700,
       "status": "closed, historic",
       "closed": "1988",
+      "iconic": true,
       "scenes": {
         "rock": 0.4,
         "prog": 0.3,
         "punk": 0.3
       }
+    }
+  ],
+  "placesNote": "S4 special gigs that aren't music venues: same fields as a venue plus a kind. Never bookable from the venue directory; only an event's offer takes the band there. Rough Trade East and St John at Hackney really host gigs; the rest are made up.",
+  "places": [
+    {
+      "id": "rough-trade-east",
+      "name": "Rough Trade East",
+      "kind": "record shop",
+      "area": "Brick Lane",
+      "capacity": 200,
+      "scenes": { "indie": 0.45, "punk": 0.2, "folk": 0.2, "rock": 0.15 }
+    },
+    {
+      "id": "st-john-at-hackney",
+      "name": "St John at Hackney",
+      "kind": "church",
+      "area": "Hackney",
+      "capacity": 1000,
+      "scenes": { "folk": 0.4, "indie": 0.4, "prog": 0.2 }
+    },
+    {
+      "id": "tannery-gallery",
+      "name": "The Tannery Gallery",
+      "kind": "gallery",
+      "area": "Bermondsey",
+      "capacity": 150,
+      "scenes": { "indie": 0.5, "prog": 0.3, "folk": 0.2 }
+    },
+    {
+      "id": "pumphouse-museum",
+      "name": "The Pumphouse Museum",
+      "kind": "museum",
+      "area": "Rotherhithe",
+      "capacity": 250,
+      "scenes": { "folk": 0.35, "indie": 0.35, "prog": 0.3 }
+    },
+    {
+      "id": "portland-row-studio",
+      "name": "Studio 4, Portland Row",
+      "kind": "radio studio",
+      "area": "Marylebone",
+      "capacity": 40,
+      "scenes": { "indie": 0.2, "rock": 0.2, "pop": 0.2, "folk": 0.2, "punk": 0.1, "prog": 0.1 }
+    },
+    {
+      "id": "hackney-marshes",
+      "name": "Hackney Marshes",
+      "kind": "festival field",
+      "area": "Hackney",
+      "capacity": 5000,
+      "scenes": { "indie": 0.25, "rock": 0.25, "pop": 0.2, "punk": 0.15, "folk": 0.15 }
     }
   ]
 }

@@ -59,6 +59,23 @@ namespace BandCareer.Sim
         /// <summary>The band's public identity and its eras (S3). Empty until filled by the identity rules (T45).</summary>
         public BandIdentity Identity = new BandIdentity();
 
+        // ---- S4 random events (specs/S4-events.md "State additions"). All sparse: empty with events off. ----
+        /// <summary>Every event that fired, oldest first. Cooldowns, one-time events and EventSim read it.</summary>
+        public List<EventRecord> EventLog = new List<EventRecord>();
+        /// <summary>Open and answered offers (opportunities and decisions).</summary>
+        public List<Offer> Offers = new List<Offer>();
+        /// <summary>The save's recurring made-up people, created when an event first needs their role.</summary>
+        public List<CastMember> Cast = new List<CastMember>();
+        public List<EventThread> Threads = new List<EventThread>();
+        /// <summary>artist key -> the save's active roster of real artists and their career states (T63).</summary>
+        public Dictionary<string, RosterArtist> Roster = new Dictionary<string, RosterArtist>();
+        /// <summary>Sparks waiting on a decision.</summary>
+        public List<HeldSpark> HeldSparks = new List<HeldSpark>();
+        /// <summary>Venues closed in this save, for a while (with a reopening date) or for good.</summary>
+        public List<VenueClosure> VenueClosures = new List<VenueClosure>();
+        /// <summary>Publications, shows, stations and festivals closed in this save.</summary>
+        public List<ClosedOutlet> ClosedOutlets = new List<ClosedOutlet>();
+
         public int TakeId() => NextId++;
 
         public string ToJson() => JsonConvert.SerializeObject(this, Formatting.None);
@@ -176,8 +193,10 @@ namespace BandCareer.Sim
         public GameDate Date;
         public GameDate BookedOn;
         public BookingStatus Status;
+        /// <summary>S4: a special gig from an event (its own crowd, set length, fee). Null for ordinary bookings.</summary>
+        public SpecialGig Special;
 
-        internal Booking Copy() => new Booking { Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status };
+        internal Booking Copy() => new Booking { Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy() };
     }
 
     public sealed class VenueRelation
@@ -246,10 +265,15 @@ namespace BandCareer.Sim
         public int? RecordingId;
         /// <summary>The EP or album a message is about (album news, reviews, articles), so the inbox can open its album page (S3).</summary>
         public int? ReleaseId;
+        /// <summary>S4: the event, the person (cast id) and the venue a message is about, so the inbox can open their histories.</summary>
+        public int? EventId;
+        public int? PersonId;
+        public string VenueId;
 
         internal Message Copy() => new Message
         {
             Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId, RecordingId = RecordingId, ReleaseId = ReleaseId,
+            EventId = EventId, PersonId = PersonId, VenueId = VenueId,
         };
     }
 

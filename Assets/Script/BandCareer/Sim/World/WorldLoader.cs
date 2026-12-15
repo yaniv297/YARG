@@ -51,13 +51,23 @@ namespace BandCareer.Sim
             return list;
         }
 
+        /// <summary>
+        /// The world from its files' texts. The S4 files are optional: without events.json or cast.json there are no events or
+        /// cast roles, and without real_artists.json (not written until the ratings are in) no event can name a real artist.
+        /// </summary>
         public static World Load(string attributesJson, string scenesJson, string cityJson, string tuningJson,
-            string songAttributesJson, IEnumerable<LibrarySong> library, string publicationsJson = null)
+            string songAttributesJson, IEnumerable<LibrarySong> library, string publicationsJson = null, string eventsJson = null,
+            string castJson = null, string realArtistsJson = null)
         {
             var attributes = Attributes(attributesJson);
             var rated = string.IsNullOrEmpty(songAttributesJson) ? new List<RatedSong>() : RatedSongs(songAttributesJson);
             var catalog = new SongCatalog(attributes.Select(a => a.Id).ToList(), rated, library);
-            return new World(attributes, Scenes(scenesJson), City(cityJson), Tuning(tuningJson), catalog, Publications(publicationsJson));
+            var scenes = Scenes(scenesJson);
+            var tuning = Tuning(tuningJson);
+            var cast = EventsLoader.Cast(castJson);
+            var events = EventsLoader.Events(eventsJson, EventsLoader.ScopeFor(scenes, attributes, tuning, cast));
+            return new World(attributes, scenes, City(cityJson), tuning, catalog, Publications(publicationsJson), events, cast,
+                EventsLoader.RealArtists(realArtistsJson));
         }
     }
 }

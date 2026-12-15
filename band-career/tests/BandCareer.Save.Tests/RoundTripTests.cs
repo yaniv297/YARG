@@ -160,6 +160,117 @@ namespace BandCareer.Save.Tests
         }
 
         [Test]
+        public void TheEventsAdditionsSaveAndLoad()
+        {
+            // S4 (T54): the event log, offers, cast, threads, roster, held sparks, closures and the message/booking links ride in the state JSON.
+            var s = RichState();
+            var crowd = new CrowdSpec { Scenes = { ["punk"] = 0.7, ["folk"] = 0.3 }, Size = 300, FanShare = 0.4, DevotedOnly = true };
+            var luck = new EventCircumstances { PersonId = 7001, ArtistKey = "pavement", VenueId = "punk-pub", PlaceId = "test-shop", Crowd = crowd, LuckSeed = 18446744073709551000UL };
+            s.EventLog.Add(new EventRecord
+            {
+                Id = 6001, Archetype = "support-slot", Variant = "plain", Date = new GameDate(80), Format = EventFormat.Opportunity,
+                Subjects = { ["venue"] = new EventSubject(SubjectKind.Venue, "big-hall"), ["headliner"] = new EventSubject(SubjectKind.Artist, "pavement") },
+                ThreadId = 6100, OfferId = 6200, Answer = "yes", AnsweredOn = new GameDate(82), MessageId = 5001, Digest = true, Circumstances = luck,
+            });
+            var special = new SpecialGig
+            {
+                Kind = "supportSlot", PlaceId = "test-shop", Crowd = crowd, SetMinutes = 30, Fee = 150, Costs = 40,
+                Request = new SetlistRequest { Kind = "album", SongKeys = { "loud", "quiet" }, ReleaseId = 3 }, Brief = "covers", BriefReleaseId = 3, BriefEraId = 4, OfferId = 6200,
+            };
+            s.Offers.Add(new Offer
+            {
+                Id = 6200, EventId = 6001, Archetype = "support-slot", Kind = "supportSlot", PersonId = 7001, ArtistKey = "pavement", Opens = new GameDate(80),
+                Closes = new GameDate(90), GigDate = new GameDate(95), Special = special, Idea = new ReleaseIdea { Kind = "liveRecord", RecordingId = 2, ReleaseId = 3 },
+                Conflicts = { "booking:12" }, Status = OfferStatus.Accepted, AnsweredOn = new GameDate(82), BookingId = 6300, NoticeDays = 13, Circumstances = luck,
+            });
+            s.Bookings.Add(new Booking { Id = 6300, VenueId = "big-hall", Date = new GameDate(95), Special = special });
+            s.Cast.Add(new CastMember
+            {
+                Id = 7001, Role = "promoter", Name = "Dana Hollis", Personality = new Personality { Curiosity = 0.8, Risk = 0.3, Influence = 0.5, Loyalty = 0.6, WorkingStyle = 0.2 },
+                Step = 1, Career = { new CareerStepRecord { Date = new GameDate(200), Step = 1, Left = false, LinkedId = "big-hall" } }, LinkedKind = "venue", LinkedId = "big-hall",
+                Scene = "punk", Size = 3, MetOn = new GameDate(80), StepDay = 200, AwayUntil = new GameDate(300), Events = { 6001 }, Warmth = 0.4, LetDowns = 1,
+            });
+            s.Threads.Add(new EventThread
+            {
+                Id = 6100, Family = "the-headliner", People = { 7001 }, Subjects = { new EventSubject(SubjectKind.Artist, "pavement") }, State = ThreadState.Dormant,
+                Steps = { "support-slot" }, Events = { 6001 }, StartedOn = new GameDate(80), LastActivity = new GameDate(82),
+            });
+            s.Roster["pavement"] = new RosterArtist
+            {
+                Key = "pavement", Name = "Pavement", State = ArtistState.Returning, ChangedYear = 3,
+                History = { new ArtistStateChange { Year = 1, State = ArtistState.Inactive }, new ArtistStateChange { Year = 3, State = ArtistState.Returning } },
+            };
+            s.HeldSparks.Add(new HeldSpark { RecordingId = 2, SceneId = "punk", Size = 0.9, Date = new GameDate(85), OfferId = 6200, EventId = 6001 });
+            s.VenueClosures.Add(new VenueClosure { VenueId = "punk-pub", From = new GameDate(100), ReopensOn = new GameDate(160), Kind = ClosureKind.Temporary, Reason = "flood", EventId = 6001 });
+            s.ClosedOutlets.Add(new ClosedOutlet { Kind = "publication", Id = "the-crate", On = new GameDate(120), EventId = 6001 });
+            s.Inbox.Add(new Message { Id = 5001, Date = new GameDate(80), Kind = "event", Title = "A support slot", Body = "b", EventId = 6001, PersonId = 7001, VenueId = "big-hall" });
+
+            string path;
+            using (var save = Library().Create(s)) path = save.Path;
+            using (var again = Reopen(path))
+            {
+                Assert.That(Json(again.State), Is.EqualTo(Json(s)));
+                var back = again.State;
+                Assert.That(back.EventLog.Single().Subjects["headliner"].Id, Is.EqualTo("pavement"));
+                Assert.That(back.EventLog.Single().Circumstances.LuckSeed, Is.EqualTo(18446744073709551000UL));
+                Assert.That(back.Offers.Single().Special.Request.SongKeys, Is.EqualTo(new[] { "loud", "quiet" }));
+                Assert.That(back.Offers.Single().Status, Is.EqualTo(OfferStatus.Accepted));
+                Assert.That(back.Bookings.Single(b => b.Id == 6300).Special.Fee, Is.EqualTo(150));
+                Assert.That(back.Cast.Single().Personality.Loyalty, Is.EqualTo(0.6));
+                Assert.That(back.Threads.Single().State, Is.EqualTo(ThreadState.Dormant));
+                Assert.That(back.Roster["pavement"].History.Count, Is.EqualTo(2));
+                Assert.That(back.VenueClosures.Single().ReopensOn, Is.EqualTo(new GameDate(160)));
+                Assert.That(back.Inbox.Single(m => m.Id == 5001).PersonId, Is.EqualTo(7001));
+                Assert.That(back.Inbox.Single(m => m.Id == 5001).VenueId, Is.EqualTo("big-hall"));
+            }
+        }
+
+        [Test]
+        public void ASaveFromBeforeTheEventsLoadsWithThemEmpty()
+        {
+            var fields = new[] { "EventLog", "Offers", "Cast", "Threads", "Roster", "HeldSparks", "VenueClosures", "ClosedOutlets" };
+            var doc = Newtonsoft.Json.Linq.JObject.Parse(Band().ToJson());
+            foreach (var f in fields) doc.Remove(f);
+            var json = doc.ToString(Newtonsoft.Json.Formatting.None);
+            foreach (var f in fields) Assert.That(json, Does.Not.Contain("\"" + f + "\""));
+
+            var s = StateJson.Read(json);
+            Assert.That(s.EventLog, Is.Empty);
+            Assert.That(s.Offers, Is.Empty);
+            Assert.That(s.Cast, Is.Empty);
+            Assert.That(s.Threads, Is.Empty);
+            Assert.That(s.Roster, Is.Empty);
+            Assert.That(s.HeldSparks, Is.Empty);
+            Assert.That(s.VenueClosures, Is.Empty);
+            Assert.That(s.ClosedOutlets, Is.Empty);
+
+            // Nulls (and null lists inside the new records) come back as empty ones.
+            var nulls = Newtonsoft.Json.Linq.JObject.Parse(Band().ToJson());
+            foreach (var f in fields) nulls[f] = null;
+            nulls["EventLog"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":1,\"Subjects\":null,\"Circumstances\":null}]");
+            nulls["Offers"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":2,\"Conflicts\":null,\"Circumstances\":null}]");
+            nulls["Cast"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":3,\"Personality\":null,\"Career\":null,\"Events\":null}]");
+            nulls["Threads"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":4,\"People\":null,\"Subjects\":null,\"Steps\":null,\"Events\":null}]");
+            nulls["Roster"] = Newtonsoft.Json.Linq.JObject.Parse("{\"x\":{\"Key\":\"x\",\"History\":null}}");
+            var n = StateJson.Read(nulls.ToString(Newtonsoft.Json.Formatting.None));
+            Assert.That(n.HeldSparks, Is.Not.Null);
+            Assert.That(n.VenueClosures, Is.Not.Null);
+            Assert.That(n.ClosedOutlets, Is.Not.Null);
+            Assert.That(n.EventLog[0].Subjects, Is.Not.Null);
+            Assert.That(n.EventLog[0].Circumstances, Is.Not.Null);
+            Assert.That(n.Offers[0].Conflicts, Is.Not.Null);
+            Assert.That(n.Offers[0].Circumstances, Is.Not.Null);
+            Assert.That(n.Cast[0].Personality, Is.Not.Null);
+            Assert.That(n.Cast[0].Career, Is.Not.Null);
+            Assert.That(n.Cast[0].Events, Is.Not.Null);
+            Assert.That(n.Threads[0].People, Is.Not.Null);
+            Assert.That(n.Threads[0].Subjects, Is.Not.Null);
+            Assert.That(n.Threads[0].Steps, Is.Not.Null);
+            Assert.That(n.Threads[0].Events, Is.Not.Null);
+            Assert.That(n.Roster["x"].History, Is.Not.Null);
+        }
+
+        [Test]
         public void AnOldSaveWithoutTheRecordsAdditionsLoads()
         {
             var json = Band().ToJson().Replace(",\"StudioSessions\":[]", "").Replace(",\"UsualTakes\":{}", "");

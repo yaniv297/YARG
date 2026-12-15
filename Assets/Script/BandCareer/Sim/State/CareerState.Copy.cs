@@ -41,6 +41,14 @@ namespace BandCareer.Sim
             UsualTakes = StateCopy.Dict(UsualTakes, x => x?.Copy()),
             Press = StateCopy.Dict(Press, x => x?.Copy()),
             Identity = Identity?.Copy(),
+            EventLog = StateCopy.List(EventLog, x => x?.Copy()),
+            Offers = StateCopy.List(Offers, x => x?.Copy()),
+            Cast = StateCopy.List(Cast, x => x?.Copy()),
+            Threads = StateCopy.List(Threads, x => x?.Copy()),
+            Roster = StateCopy.Dict(Roster, x => x?.Copy()),
+            HeldSparks = StateCopy.List(HeldSparks, x => x?.Copy()),
+            VenueClosures = StateCopy.List(VenueClosures, x => x?.Copy()),
+            ClosedOutlets = StateCopy.List(ClosedOutlets, x => x?.Copy()),
         };
     }
 

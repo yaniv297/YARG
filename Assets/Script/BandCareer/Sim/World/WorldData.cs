@@ -102,6 +102,19 @@ namespace BandCareer.Sim
         /// <summary>1..5, filled from capacity by <see cref="World"/>.</summary>
         public int Tier;
 
+        // ---- Marks (S5 city data, S4 "Venue closures"). Every status is open and bookable in the default world. ----
+        /// <summary>"open" (or null), "closed, historic" (really closed in real life), "unconfirmed". Words and later world options only.</summary>
+        public string Status;
+        /// <summary>The year it really closed, for words.</summary>
+        public string Closed;
+        /// <summary>One of the best-known venues: it never closes for good in a save.</summary>
+        public bool Iconic;
+        /// <summary>For a place (not a venue): what it is ("record shop", "gallery", "church", "radio studio"...). Null for venues.</summary>
+        public string Kind;
+
+        /// <summary>Really closed in real life: it can hold a farewell night and then close for good in a save (unless iconic).</summary>
+        [Newtonsoft.Json.JsonIgnore] public bool Historic => Status != null && Status.Split(',').Any(w => w.Trim() == "historic");
+
         /// <summary>Booking weight of a scene, normalized so the venue's top scene is 1.</summary>
         public double Affinity(string sceneId)
         {
@@ -121,9 +134,17 @@ namespace BandCareer.Sim
         /// <summary>The city's gig-goers per scene. Sets diminishing returns on fan growth.</summary>
         public Dictionary<string, int> SceneAudience = new Dictionary<string, int>();
         public List<VenueDef> Venues = new List<VenueDef>();
+        /// <summary>
+        /// Places for special gigs that aren't music venues (a record shop, a gallery, a church, a radio studio, a festival field):
+        /// the same fields as a venue plus a kind, never bookable from the venue directory (S4).
+        /// </summary>
+        public List<VenueDef> Places = new List<VenueDef>();
 
         public VenueDef Venue(string id) =>
             Venues.FirstOrDefault(v => v.Id == id) ?? throw new KeyNotFoundException("venue " + id);
+
+        public VenueDef Place(string id) =>
+            Places.FirstOrDefault(v => v.Id == id) ?? throw new KeyNotFoundException("place " + id);
     }
 
     /// <summary>Every balancing number. Mirrors tuning.json; all values provisional.</summary>
@@ -144,6 +165,8 @@ namespace BandCareer.Sim
         public AlbumTuning Album = new AlbumTuning();
         public StandingTuning Standing = new StandingTuning();
         public VarietyTuning Variety = new VarietyTuning();
+        public EventsTuning Events = new EventsTuning();
+        public UniverseTuning Universe = new UniverseTuning();
     }
 
     /// <summary>How scene taste combines (World/Taste.cs).</summary>
@@ -417,19 +440,36 @@ namespace BandCareer.Sim
         public SongCatalog Songs;
         /// <summary>The press (publications.json, S3). Empty in worlds without it.</summary>
         public IReadOnlyList<PublicationDef> Publications;
+        /// <summary>S4: the event archetypes and the media list (events.json). Empty in worlds without it.</summary>
+        public EventsData Events;
+        /// <summary>S4: the cast roles and name parts (cast.json). Empty in worlds without it.</summary>
+        public CastData Cast;
+        /// <summary>S4: the real artists (real_artists.json). Empty without the file: events about real artists then aren't eligible.</summary>
+        public IReadOnlyList<RealArtistDef> RealArtists;
+        private readonly Dictionary<string, RealArtistDef> _artists;
 
         public World(IReadOnlyList<AttributeDef> attributes, IReadOnlyList<SceneDef> scenes, CityDef city, Tuning tuning, SongCatalog songs,
-            IReadOnlyList<PublicationDef> publications = null)
+            IReadOnlyList<PublicationDef> publications = null, EventsData events = null, CastData cast = null,
+            IReadOnlyList<RealArtistDef> realArtists = null)
         {
             Attributes = attributes;
             Publications = publications ?? new List<PublicationDef>();
+            Events = events ?? EventsData.Empty;
+            Cast = cast ?? CastData.Empty;
+            RealArtists = realArtists ?? new List<RealArtistDef>();
+            _artists = new Dictionary<string, RealArtistDef>();
+            foreach (var a in RealArtists) _artists[a.Key] = a;
             Scenes = scenes;
             City = city;
             Tuning = tuning;
             Songs = songs;
             foreach (var v in city.Venues) v.Tier = tuning.Tiers.TierFor(v.Capacity);
+            foreach (var v in city.Places ?? new List<VenueDef>()) v.Tier = tuning.Tiers.TierFor(v.Capacity);
             MissingReferences = SceneTaste.CompileAll(this);
         }
+
+        /// <summary>The real artist with this key, or null.</summary>
+        public RealArtistDef RealArtist(string key) => key != null && _artists.TryGetValue(key, out var a) ? a : null;
 
         /// <summary>Reference songs named in scenes.json that have no rating (ignored; the loader should warn).</summary>
         public IReadOnlyList<string> MissingReferences { get; }

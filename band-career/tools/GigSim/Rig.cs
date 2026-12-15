@@ -35,7 +35,8 @@ namespace GigSim
             }
 
             var world = WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("cities", "london.json"),
-                Read("tuning.json"), Read("song_attributes.json"), library, Read("publications.json"));
+                Read("tuning.json"), Read("song_attributes.json"), library, Read("publications.json"),
+                Read("events.json"), Read("cast.json"), File.Exists(Path.Combine(data, "real_artists.json")) ? Read("real_artists.json") : null);
             var rig = new Rig { World = world, Career = new Career(world), Library = library };
             foreach (var s in library)
             {

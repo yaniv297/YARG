@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "note": "S4 cast (specs/S4-events.md 'The cast'): the roles a save's 15-25 recurring made-up people can have. ladder: career steps, smallest first, with influence 0-1 at each. personality: [min, max] for a new person of the role, each 0-1 (curiosity conservative..adventurous, risk, influence local..industry, loyalty, workingStyle commercial..artist-minded). linked: what the person is tied to. band: a fictional band with a scene and a size. names: parts for made-up names only; T59 checks a drawn name isn't a real artist. Placeholders.",
+  "roles": [
+    {
+      "id": "presenter",
+      "name": "radio presenter",
+      "linked": "station",
+      "ladder": [
+        { "id": "local-show", "name": "a late-night show on local radio", "influence": 0.15 },
+        { "id": "regional-show", "name": "an evening show on regional radio", "influence": 0.35 },
+        { "id": "national-show", "name": "a show on national radio", "influence": 0.65 },
+        { "id": "flagship-show", "name": "a flagship national show", "influence": 0.85 }
+      ],
+      "personality": { "curiosity": [0.3, 1.0], "risk": [0.2, 0.9], "influence": [0.05, 0.25], "loyalty": [0.3, 1.0], "workingStyle": [0.3, 1.0] }
+    },
+    {
+      "id": "promoter",
+      "name": "promoter",
+      "linked": "venue",
+      "ladder": [
+        { "id": "pub-promoter", "name": "puts on nights at a pub", "influence": 0.1 },
+        { "id": "club-promoter", "name": "runs a club night", "influence": 0.3 },
+        { "id": "venue-promoter", "name": "books a mid-size venue", "influence": 0.5 },
+        { "id": "festival-organiser", "name": "runs their own festival", "influence": 0.75 }
+      ],
+      "personality": { "curiosity": [0.2, 0.9], "risk": [0.2, 0.9], "influence": [0.05, 0.2], "loyalty": [0.3, 1.0], "workingStyle": [0.1, 0.8] }
+    },
+    {
+      "id": "critic",
+      "name": "music writer",
+      "linked": "publication",
+      "ladder": [
+        { "id": "zine-writer", "name": "writes for a zine", "influence": 0.1 },
+        { "id": "blog-editor", "name": "edits a music blog", "influence": 0.3 },
+        { "id": "magazine-critic", "name": "reviews for a magazine", "influence": 0.55 },
+        { "id": "senior-critic", "name": "a senior critic at a big title", "influence": 0.8 }
+      ],
+      "personality": { "curiosity": [0.3, 1.0], "risk": [0.1, 0.8], "influence": [0.05, 0.3], "loyalty": [0.2, 1.0], "workingStyle": [0.4, 1.0] }
+    },
+    {
+      "id": "curator",
+      "name": "curator",
+      "linked": "place",
+      "ladder": [
+        { "id": "gallery-nights", "name": "programmes music nights at a gallery", "influence": 0.2 },
+        { "id": "arts-programmer", "name": "programmes an arts centre", "influence": 0.45 },
+        { "id": "arts-festival", "name": "directs an arts festival", "influence": 0.7 }
+      ],
+      "personality": { "curiosity": [0.5, 1.0], "risk": [0.3, 1.0], "influence": [0.1, 0.3], "loyalty": [0.2, 0.9], "workingStyle": [0.6, 1.0] }
+    },
+    {
+      "id": "booker",
+      "name": "booker",
+      "linked": "venue",
+      "ladder": [
+        { "id": "venue-booker", "name": "books a small venue", "influence": 0.2 },
+        { "id": "big-venue-booker", "name": "books a big venue", "influence": 0.5 },
+        { "id": "agency-booker", "name": "books tours for an agency", "influence": 0.75 }
+      ],
+      "personality": { "curiosity": [0.1, 0.7], "risk": [0.1, 0.6], "influence": [0.1, 0.3], "loyalty": [0.2, 0.9], "workingStyle": [0.0, 0.6] }
+    },
+    {
+      "id": "fellowBand",
+      "name": "band",
+      "band": true,
+      "ladder": [
+        { "id": "pub-band", "name": "plays pubs", "influence": 0.1 },
+        { "id": "club-band", "name": "plays clubs", "influence": 0.3 },
+        { "id": "theatre-band", "name": "plays theatres", "influence": 0.55 },
+        { "id": "big-band", "name": "plays the biggest halls", "influence": 0.8 }
+      ],
+      "personality": { "curiosity": [0.1, 1.0], "risk": [0.1, 1.0], "influence": [0.05, 0.2], "loyalty": [0.2, 1.0], "workingStyle": [0.1, 1.0] }
+    },
+    {
+      "id": "superfan",
+      "name": "fan",
+      "ladder": [
+        { "id": "regular", "name": "comes to every gig", "influence": 0.05 },
+        { "id": "archivist", "name": "keeps the band's history online", "influence": 0.15 },
+        { "id": "organiser", "name": "organises the fans", "influence": 0.25 }
+      ],
+      "personality": { "curiosity": [0.2, 0.9], "risk": [0.1, 0.7], "influence": [0.0, 0.1], "loyalty": [0.7, 1.0], "workingStyle": [0.5, 1.0] }
+    },
+    {
+      "id": "musicSupervisor",
+      "name": "music supervisor",
+      "ladder": [
+        { "id": "short-films", "name": "picks music for short films", "influence": 0.15 },
+        { "id": "tv-dramas", "name": "picks music for TV dramas", "influence": 0.45 },
+        { "id": "feature-films", "name": "picks music for feature films", "influence": 0.7 }
+      ],
+      "personality": { "curiosity": [0.3, 1.0], "risk": [0.2, 0.8], "influence": [0.1, 0.3], "loyalty": [0.1, 0.7], "workingStyle": [0.1, 0.8] }
+    },
+    {
+      "id": "recordShopOwner",
+      "name": "record shop owner",
+      "linked": "place",
+      "ladder": [
+        { "id": "market-stall", "name": "runs a record stall", "influence": 0.05 },
+        { "id": "record-shop", "name": "runs a record shop", "influence": 0.2 },
+        { "id": "shop-and-label", "name": "runs a shop and a small label", "influence": 0.35 }
+      ],
+      "personality": { "curiosity": [0.3, 1.0], "risk": [0.1, 0.7], "influence": [0.05, 0.2], "loyalty": [0.4, 1.0], "workingStyle": [0.5, 1.0] }
+    }
+  ],
+  "names": {
+    "first": [
+      "Aileen", "Ash", "Bea", "Cal", "Callum", "Carys", "Dee", "Dominic", "Edie", "Ewan", "Fen", "Freya", "Gail", "Hamish", "Ines", "Ivo",
+      "Jas", "Jude", "Kemi", "Kit", "Lorna", "Malik", "Maeve", "Nell", "Niamh", "Odile", "Owen", "Petra", "Priya", "Quinn", "Rafe", "Rhian",
+      "Rosa", "Sanjay", "Sol", "Tamsin", "Theo", "Una", "Vic", "Wendell", "Yusuf", "Zora"
+    ],
+    "last": [
+      "Abbot", "Ashdown", "Bellweather", "Birtles", "Calloway", "Corrigan", "Dunmore", "Eckersley", "Fairlie", "Fenwick", "Garside", "Halloran",
+      "Hesketh", "Ilsley", "Jessop", "Kavanagh", "Lomax", "Lusk", "Marwood", "McAteer", "Nancarrow", "Okafor", "Pennock", "Quayle",
+      "Rennard", "Rushworth", "Saltash", "Shrigley", "Tolley", "Treloar", "Underhill", "Varga", "Wedlake", "Whitlow", "Yeardley", "Zeller"
+    ],
+    "bandWords": [
+      "Paper", "Velvet", "Hollow", "Copper", "Midnight", "Static", "Wild", "Silver", "Rusted", "Northern", "Pale", "Crooked", "Gentle",
+      "Broken", "Golden", "Distant", "Little", "Burning", "Quiet", "Cardboard"
+    ],
+    "bandNouns": [
+      "Lanterns", "Foxes", "Harbours", "Pylons", "Satellites", "Orchards", "Magpies", "Tramlines", "Lighthouses", "Gardens", "Rivals",
+      "Mirrors", "Kites", "Engines", "Parades", "Weathervanes", "Ferries", "Hymns", "Pigeons", "Antennas"
+    ]
+  }
+}

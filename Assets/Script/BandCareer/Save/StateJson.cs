@@ -118,6 +118,48 @@ namespace BandCareer.Save
             s.Identity.Public ??= new Dictionary<string, double>();
             s.Identity.Eras ??= new List<Era>();
             s.Identity.Pending ??= new List<int>();
+            // S4: a save from before events has none of these; they load empty.
+            s.EventLog ??= new List<EventRecord>();
+            s.Offers ??= new List<Offer>();
+            s.Cast ??= new List<CastMember>();
+            s.Threads ??= new List<EventThread>();
+            s.Roster ??= new Dictionary<string, RosterArtist>();
+            s.HeldSparks ??= new List<HeldSpark>();
+            s.VenueClosures ??= new List<VenueClosure>();
+            s.ClosedOutlets ??= new List<ClosedOutlet>();
+            foreach (var e in s.EventLog)
+                if (e != null)
+                {
+                    e.Subjects ??= new Dictionary<string, EventSubject>();
+                    e.Circumstances ??= new EventCircumstances();
+                }
+
+            foreach (var o in s.Offers)
+                if (o != null)
+                {
+                    o.Conflicts ??= new List<string>();
+                    o.Circumstances ??= new EventCircumstances();
+                }
+
+            foreach (var c in s.Cast)
+                if (c != null)
+                {
+                    c.Personality ??= new Personality();
+                    c.Career ??= new List<CareerStepRecord>();
+                    c.Events ??= new List<int>();
+                }
+
+            foreach (var t in s.Threads)
+                if (t != null)
+                {
+                    t.People ??= new List<int>();
+                    t.Subjects ??= new List<EventSubject>();
+                    t.Steps ??= new List<string>();
+                    t.Events ??= new List<int>();
+                }
+
+            foreach (var r in s.Roster.Values)
+                if (r != null) r.History ??= new List<ArtistStateChange>();
             foreach (var e in s.Identity.Eras)
                 if (e != null)
                 {

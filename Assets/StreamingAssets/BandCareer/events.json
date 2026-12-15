@@ -1,0 +1,396 @@
+{
+  "format": 1,
+  "note": "S4 random events (specs/S4-events.md). The first content pass (80 archetypes) is T68-T70; this is the starting set from T54/T55, one or more for every condition group and selector kind. Conditions: { all: [...] }, { any: [...] }, { not: node } or { conditionName: { args } }. Subjects are picked in order; a later selector can name an earlier slot. Consequences: [{ name: { args } }] (operations in T56). Lines: {slot} placeholders (T66). Real artists and real media only in positive or neutral archetypes; negative ones and dilemmas take made-up names. specificity: specific = names one of the band's songs, recordings or records.",
+  "families": [
+    { "id": "the-radio-champion", "name": "the radio champion" },
+    { "id": "the-overlooked-song", "name": "the overlooked song" },
+    { "id": "the-headliner", "name": "the headliner" },
+    { "id": "the-band-you-knew", "name": "the band you knew" },
+    { "id": "the-promoter", "name": "the promoter" },
+    { "id": "the-early-critic", "name": "the early critic" },
+    { "id": "the-curator", "name": "the curator" },
+    { "id": "the-sync", "name": "the sync" },
+    { "id": "the-superfan", "name": "the superfan" },
+    { "id": "the-first-venue", "name": "the first venue" }
+  ],
+  "media": [
+    { "id": "black-mirror", "name": "Black Mirror", "kind": "tv", "real": true, "scenes": ["indie", "prog", "pop"], "sizes": ["large", "huge"] },
+    { "id": "skins", "name": "Skins", "kind": "tv", "real": true, "scenes": ["indie", "punk", "pop"], "sizes": ["medium", "large"] },
+    { "id": "greys-anatomy", "name": "Grey's Anatomy", "kind": "tv", "real": true, "scenes": ["pop", "indie", "folk"], "sizes": ["large", "huge"] },
+    { "id": "fifa-soundtrack", "name": "a FIFA soundtrack", "kind": "game", "real": true, "scenes": ["indie", "rock", "pop", "punk"], "sizes": ["large", "huge"] },
+    { "id": "tony-hawk", "name": "a Tony Hawk's Pro Skater game", "kind": "game", "real": true, "scenes": ["punk", "metal", "rock"], "sizes": ["large", "huge"] },
+    { "id": "wes-anderson", "name": "a new Wes Anderson film", "kind": "film", "real": true, "scenes": ["indie", "folk", "pop"], "sizes": ["large", "huge"] },
+    { "id": "radio-6-music", "name": "BBC Radio 6 Music", "kind": "radio", "real": true, "scenes": ["indie", "rock", "punk", "folk", "prog"], "sizes": ["small", "medium"] },
+    { "id": "planet-rock", "name": "Planet Rock", "kind": "radio", "real": true, "scenes": ["rock", "metal", "prog"], "sizes": ["small", "medium"] },
+    { "id": "saltmarsh-road", "name": "Saltmarsh Road", "kind": "tv", "real": false, "note": "made up: a coastal police drama" },
+    { "id": "the-halberd-inquiry", "name": "The Halberd Inquiry", "kind": "tv", "real": false, "note": "made up: a political thriller" },
+    { "id": "glasshouse-summer", "name": "Glasshouse Summer", "kind": "film", "real": false, "note": "made up: a coming-of-age film" },
+    { "id": "low-orchard", "name": "Low Orchard", "kind": "film", "real": false, "note": "made up: a slow rural drama" },
+    { "id": "kerbside-racer", "name": "Kerbside Racer", "kind": "game", "real": false, "note": "made up: a street racing game" },
+    { "id": "wharfside-fm", "name": "Wharfside FM", "kind": "radio", "real": false, "note": "made up: a small community station" }
+  ],
+  "archetypes": [
+    {
+      "id": "support-slot",
+      "name": "Support slot",
+      "note": "L1",
+      "category": "live",
+      "areas": ["live", "relationships"],
+      "source": "conditional",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "family": "the-headliner",
+      "cooldownDays": 120,
+      "conditions": {
+        "all": [
+          { "gigsPlayed": { "min": 4 } },
+          { "playedTierAtLeast": { "tier": 1 } },
+          { "freeDaysWithin": { "days": 21, "min": 3 } },
+          { "noOpenOfferOf": { "kind": "supportSlot" } }
+        ]
+      },
+      "boosters": [
+        { "when": { "rosterChanged": { "to": "returning" } }, "factor": 1.5 }
+      ],
+      "subjects": [
+        { "slot": "headliner", "selector": "artistAny", "args": { "role": "headline", "minState": "established" } },
+        { "slot": "venue", "selector": "venue", "args": { "aboveBest": 1 } }
+      ],
+      "offer": { "kind": "supportSlot", "venue": "venue", "headliner": "headliner" },
+      "consequences": [ { "offer": {} } ],
+      "followUps": [ { "archetype": "invited-back", "minDays": 60, "maxDays": 720 } ],
+      "variants": [
+        {
+          "id": "tour-support",
+          "lines": [
+            "{headliner} need a band to open their night at {venue}, and your name came up.",
+            "The people looking after {headliner} at {venue} are after a local support act. They asked for you."
+          ]
+        },
+        {
+          "id": "comeback",
+          "conditions": { "rosterChanged": { "to": "returning" } },
+          "lines": [ "{headliner} are back on stage after years away, and they want an independent band to open their comeback show at {venue}." ]
+        }
+      ]
+    },
+    {
+      "id": "invited-back",
+      "name": "Invited back by the headliner",
+      "note": "L2",
+      "category": "live",
+      "areas": ["live", "relationships"],
+      "source": "conditional",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "family": "the-headliner",
+      "cooldownDays": 180,
+      "conditions": { "thread": { "family": "the-headliner", "state": "any", "minSteps": 1 } },
+      "subjects": [
+        { "slot": "headliner", "selector": "artistAny", "args": { "role": "headline" } },
+        { "slot": "venue", "selector": "venue", "args": { "minTier": 2 } }
+      ],
+      "offer": { "kind": "supportSlot", "venue": "venue", "headliner": "headliner" },
+      "consequences": [ { "offer": {} }, { "advanceThread": {} } ],
+      "variants": [
+        { "id": "asked-again", "lines": [ "{headliner} remembered the last time you opened for them. They're playing {venue} and want you on first again." ] }
+      ]
+    },
+    {
+      "id": "musician-recommends",
+      "name": "A musician's recommendation",
+      "note": "M5",
+      "category": "media",
+      "areas": ["media", "relationships"],
+      "source": "simulation",
+      "format": "news",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "specific",
+      "cooldownDays": 90,
+      "conditions": { "all": [ { "trigger": { "kind": "spark" } }, { "sparkSize": { "min": "medium" } } ] },
+      "subjects": [
+        { "slot": "recording", "selector": "triggerRecording" },
+        { "slot": "artist", "selector": "artistFor", "args": { "of": "recording", "role": "recommend" } }
+      ],
+      "consequences": [ { "deliverSpark": {} }, { "post": {} } ],
+      "variants": [
+        { "id": "interview", "lines": [ "In an interview this week, {artist} said your new song was the one they kept putting back on." ] },
+        { "id": "guest-slot", "lines": [ "{artist} got to pick a few songs on a radio show and played one of yours." ] }
+      ]
+    },
+    {
+      "id": "tv-drama-sync",
+      "name": "TV drama sync",
+      "note": "M6",
+      "category": "media",
+      "areas": ["media"],
+      "source": "simulation",
+      "format": "news",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "specific",
+      "family": "the-sync",
+      "cooldownDays": 180,
+      "conditions": { "all": [ { "trigger": { "kind": "spark" } }, { "sparkSize": { "min": "large" } } ] },
+      "subjects": [
+        { "slot": "recording", "selector": "triggerRecording" },
+        { "slot": "show", "selector": "media", "args": { "kind": "tv" } }
+      ],
+      "consequences": [ { "deliverSpark": {} }, { "post": {} } ],
+      "variants": [
+        { "id": "end-of-episode", "lines": [ "{recording} played over the end of an episode of {show}, and people went looking for it." ] }
+      ]
+    },
+    {
+      "id": "shorter-edit",
+      "name": "The shorter edit",
+      "note": "R5",
+      "category": "recording",
+      "areas": ["media", "artistic"],
+      "source": "simulation",
+      "format": "decision",
+      "dilemma": true,
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "neutral",
+      "specificity": "specific",
+      "family": "the-sync",
+      "cooldownDays": 365,
+      "conditions": { "all": [ { "trigger": { "kind": "spark" } }, { "sparkSize": { "min": "medium" } } ] },
+      "subjects": [
+        { "slot": "recording", "selector": "triggerRecording" },
+        { "slot": "film", "selector": "media", "args": { "kind": "film" } },
+        { "slot": "supervisor", "selector": "castBy", "args": { "role": "musicSupervisor" } }
+      ],
+      "consequences": [ { "holdSpark": {} } ],
+      "options": [
+        { "id": "cut-it", "label": "Make the shorter edit", "consequences": [ { "deliverSpark": {} }, { "warmth": { "person": "supervisor", "by": 0.1 } } ] },
+        { "id": "keep-it", "label": "Keep the song as it is", "consequences": [ { "dropSpark": {} } ] }
+      ],
+      "variants": [
+        { "id": "director-wants-it", "lines": [ "{supervisor} wants {recording} for a scene in {film}, but only if you cut it down to something shorter and easier." ] }
+      ]
+    },
+    {
+      "id": "first-fan-tattoo",
+      "name": "First fan tattoo",
+      "note": "F1",
+      "category": "fans",
+      "areas": ["fans"],
+      "source": "world",
+      "format": "news",
+      "band": "meaningful",
+      "importance": 3,
+      "tone": "positive",
+      "specificity": "specific",
+      "oneTime": true,
+      "conditions": { "songWith": { "selector": "lovedSong", "args": { "minAttachment": 0.5, "minKnown": 20 } } },
+      "boosters": [ { "when": { "devotedAtLeast": { "count": 50 } }, "factor": 1.5 } ],
+      "subjects": [ { "slot": "song", "selector": "lovedSong", "args": { "minAttachment": 0.5, "minKnown": 20 } } ],
+      "consequences": [ { "post": {} }, { "history": { "on": "song" } } ],
+      "variants": [
+        { "id": "merch-table", "lines": [ "Someone at the merch table rolled up a sleeve to show you a line from {song}, in ink, for good." ] },
+        { "id": "photo", "lines": [ "A fan sent a photo of their new tattoo. It's the title of {song}." ] }
+      ]
+    },
+    {
+      "id": "farewell-night",
+      "name": "Farewell night at a historic venue",
+      "note": "G5: only venues marked historic and not iconic; London's two are iconic, so S5's cities bring the first candidates",
+      "category": "legacy",
+      "areas": ["live", "legacy"],
+      "source": "world",
+      "format": "opportunity",
+      "band": "major",
+      "importance": 3,
+      "tone": "neutral",
+      "specificity": "broad",
+      "family": "the-first-venue",
+      "cooldownDays": 730,
+      "conditions": {
+        "all": [
+          { "yearsActive": { "min": 2 } },
+          { "has": { "selector": "venue", "args": { "historic": true, "iconic": false } } }
+        ]
+      },
+      "boosters": [ { "when": { "venueHistory": { "venue": "first", "minTimes": 3 } }, "factor": 1.5 } ],
+      "subjects": [ { "slot": "venue", "selector": "venue", "args": { "historic": true, "iconic": false } } ],
+      "offer": { "kind": "farewellNight", "venue": "venue", "request": { "kind": "firstSetlist" } },
+      "consequences": [ { "offer": {} } ],
+      "variants": [
+        { "id": "last-night", "lines": [ "{venue} is closing its doors after one last night, and they'd like you to play it." ] }
+      ]
+    },
+    {
+      "id": "early-critic-returns",
+      "name": "The early critic returns",
+      "note": "I5",
+      "category": "industry",
+      "areas": ["industry", "relationships", "reputation"],
+      "source": "conditional",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "specific",
+      "family": "the-early-critic",
+      "cooldownDays": 365,
+      "conditions": { "all": [ { "publicationChampion": {} }, { "albumAgeYears": { "min": 2 } } ] },
+      "subjects": [
+        { "slot": "publication", "selector": "championPublication" },
+        { "slot": "critic", "selector": "castBy", "args": { "role": "critic" } },
+        { "slot": "album", "selector": "album", "args": { "kind": "album", "minYears": 2 } }
+      ],
+      "offer": { "kind": "interview", "person": "critic" },
+      "consequences": [ { "offer": {} }, { "meet": { "role": "critic" } } ],
+      "variants": [
+        { "id": "somewhere-bigger", "lines": [ "{critic}, who wrote about you early on in {publication}, has moved somewhere bigger and wants to talk about {album}." ] }
+      ]
+    },
+    {
+      "id": "bad-weather",
+      "name": "Bad weather",
+      "note": "S4",
+      "category": "setbacks",
+      "areas": ["setbacks"],
+      "source": "conditional",
+      "format": "news",
+      "band": "detail",
+      "importance": 0,
+      "tone": "negative",
+      "specificity": "broad",
+      "cooldownDays": 60,
+      "conditions": { "bookingWithin": { "days": 1 } },
+      "consequences": [ { "turnout": { "factor": 0.85 } }, { "digest": {} } ],
+      "variants": [
+        { "id": "rain", "lines": [ "Rain all day. Some people who meant to come stayed in." ] },
+        { "id": "strike", "conditions": { "gigsPlayed": { "min": 10 } }, "lines": [ "The trains were off tonight, and a few people couldn't get there." ] }
+      ]
+    },
+    {
+      "id": "dog-named-after-b-side",
+      "name": "A dog named after a B-side",
+      "note": "X8",
+      "category": "strange",
+      "areas": ["strange", "fans"],
+      "source": "world",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "specific",
+      "cooldownDays": 365,
+      "conditions": { "releasedAtLeast": { "kind": "single" } },
+      "subjects": [ { "slot": "recording", "selector": "bSideRecording" } ],
+      "consequences": [ { "digest": {} } ],
+      "variants": [
+        { "id": "puppy", "lines": [ "A fan wrote in to say their new puppy is called {recording}. After the B-side, not the single." ] }
+      ]
+    },
+    {
+      "id": "genre-revival",
+      "name": "A genre revival",
+      "note": "M3: rare; T57 adds its booster on archetypes about the scene",
+      "category": "media",
+      "areas": ["media", "legacy"],
+      "source": "world",
+      "format": "news",
+      "band": "major",
+      "importance": 1,
+      "tone": "neutral",
+      "specificity": "broad",
+      "rare": true,
+      "weight": 0.3,
+      "cooldownDays": 1095,
+      "conditions": { "yearsActive": { "min": 1 } },
+      "subjects": [ { "slot": "scene", "selector": "scene" } ],
+      "consequences": [ { "digest": {} } ],
+      "variants": [
+        { "id": "second-look", "lines": [ "People are talking about a {scene} revival. Old records in that style are getting a second look." ] }
+      ]
+    },
+    {
+      "id": "unusual-venue",
+      "name": "Unusual venue",
+      "note": "L9",
+      "category": "live",
+      "areas": ["live", "artistic"],
+      "source": "conditional",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "family": "the-curator",
+      "cooldownDays": 240,
+      "conditions": { "all": [ { "gigsPlayed": { "min": 8 } }, { "freeDaysWithin": { "days": 28, "min": 5 } } ] },
+      "boosters": [ { "when": { "castMember": { "role": "curator", "curiosity": [0.6, 1.0] } }, "factor": 1.5 } ],
+      "subjects": [
+        { "slot": "curator", "selector": "castBy", "args": { "role": "curator" } },
+        { "slot": "place", "selector": "place", "args": { "kind": ["gallery", "church", "museum"] } }
+      ],
+      "offer": { "kind": "unusualVenue", "place": "place", "person": "curator", "brief": "atmosphere" },
+      "consequences": [ { "offer": {} }, { "meet": { "role": "curator" } } ],
+      "variants": [
+        { "id": "set-for-the-space", "lines": [ "{curator} puts on music at {place} and wants a set that suits the space." ] }
+      ]
+    },
+    {
+      "id": "b-side-people-want",
+      "name": "The B-side people want",
+      "note": "R3",
+      "category": "recording",
+      "areas": ["recording", "fans"],
+      "source": "simulation",
+      "format": "decision",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "neutral",
+      "specificity": "specific",
+      "cooldownDays": 365,
+      "conditions": { "bSideOutdidASide": {} },
+      "subjects": [ { "slot": "recording", "selector": "bSideRecording", "args": { "outdid": true } } ],
+      "options": [
+        { "id": "get-behind-it", "label": "Promote it as the main song", "consequences": [ { "releaseIdea": { "idea": "promoteBSide" } } ] },
+        { "id": "leave-it", "label": "Leave it as a B-side", "consequences": [] }
+      ],
+      "variants": [
+        { "id": "the-one-they-play", "lines": [ "{recording} was only the B-side, but it's the one people keep playing. Do you get behind it?" ] }
+      ]
+    },
+    {
+      "id": "station-picks-song",
+      "name": "The station picks a song itself",
+      "note": "I2",
+      "category": "industry",
+      "areas": ["media", "industry", "relationships"],
+      "source": "simulation",
+      "format": "news",
+      "band": "meaningful",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "specific",
+      "family": "the-radio-champion",
+      "cooldownDays": 120,
+      "conditions": { "all": [ { "trigger": { "kind": "radio" } }, { "stationPlaying": {} } ] },
+      "subjects": [
+        { "slot": "recording", "selector": "triggerRecording" },
+        { "slot": "scene", "selector": "triggerScene" },
+        { "slot": "presenter", "selector": "castBy", "args": { "role": "presenter" } }
+      ],
+      "consequences": [ { "meet": { "role": "presenter" } }, { "startThread": {} }, { "post": {} } ],
+      "variants": [
+        { "id": "nobody-pitched-it", "lines": [ "Nobody sent {recording} to {presenter}. They found it themselves, and now it's on their {scene} show." ] }
+      ]
+    }
+  ]
+}

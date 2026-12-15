@@ -571,5 +571,59 @@
     "note": "Artist variety where the game picks songs for the player (T53). 0 = no cap.",
     "startingPerArtist": 1,
     "suggestionsPerArtist": 2
+  },
+  "events": {
+    "note": "S4 random events (specs/S4-events.md). Placeholders for EventSim and the CareerSim balance check. enabled: the switch (off = S1-S3 exactly; off until the engine, T57). bands: about one event per meanDays at full activity, never closer than minGapDays. windows: offer windows by kind, [min, max] days. sparkMagnitudes: quantile of a spark's size draw from which it is medium, large, huge. recentSubject*: selectors lean away from recently used subjects. specialGigs arrive with T65.",
+    "enabled": false,
+    "bands": {
+      "detail": { "meanDays": 21.0, "minGapDays": 10 },
+      "meaningful": { "meanDays": 42.0, "minGapDays": 21 },
+      "major": { "meanDays": 365.0, "minGapDays": 150 },
+      "extraordinary": { "meanDays": 3650.0, "minGapDays": 730 }
+    },
+    "activityWeeks": 8,
+    "maxOpenOffers": 2,
+    "ownMessageAt": 2,
+    "dormantAfterDays": 365,
+    "castMin": 15,
+    "castMax": 25,
+    "recentSubjectFactor": 0.25,
+    "recentSubjectDays": 365,
+    "windows": {
+      "lastMinute": [1, 2],
+      "radioSession": [5, 7],
+      "supportSlot": [7, 14],
+      "secretShow": [7, 21],
+      "acousticSession": [7, 14],
+      "festivalSlot": [21, 42],
+      "recordStoreShow": [7, 21],
+      "unusualVenue": [14, 28],
+      "benefit": [7, 21],
+      "residency": [14, 28],
+      "universityNight": [7, 21],
+      "doubleBill": [7, 21],
+      "tvSpot": [3, 7],
+      "anniversary": [30, 120],
+      "farewellNight": [14, 42],
+      "firstVenue": [14, 42],
+      "interview": [5, 14],
+      "releaseIdea": [14, 28],
+      "decision": [7, 14]
+    },
+    "sparkMagnitudes": { "medium": 0.5, "large": 0.85, "huge": 0.97 },
+    "unseenRareBoost": 2.0,
+    "revivalWeeks": 52,
+    "balance": {
+      "medianTolerance": 0.1,
+      "bucketPoints": 5.0,
+      "maxArchetypeFanShare": 0.15,
+      "maxArchetypeCareerShare": 0.1
+    }
+  },
+  "universe": {
+    "note": "S4 musical universe: the save's active roster of real artists (T63). Placeholders.",
+    "rosterSize": 220,
+    "headliners": 30,
+    "reversalChance": 0.05
   }
 }

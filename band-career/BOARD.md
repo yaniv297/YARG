@@ -61,8 +61,8 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T51](tickets/T51-rated-songs-playlist.md) | Rated-songs playlist in YARG song select | code written, untested | Windows check | T14 |
 | [T52](tickets/T52-records-sim-additions.md) | Records Sim additions: studio days, Fridays, move/cancel, usual take, sung-back history, popularity words | done | Mac | T31 |
 | [T53](tickets/T53-artist-variety.md) | Artist variety where the game picks songs for you | done | Mac | T41 |
-| [T54](tickets/T54-events-data-and-state.md) | S4: events data files, state and tuning | todo | Mac | T38 |
-| [T55](tickets/T55-event-conditions-and-subjects.md) | S4: named conditions, subjects and boosters (never a real artist with their own song) | todo | Mac | T54 |
+| [T54](tickets/T54-events-data-and-state.md) | S4: events data files, state and tuning | done | Mac | T38 |
+| [T55](tickets/T55-event-conditions-and-subjects.md) | S4: named conditions, subjects and boosters (never a real artist with their own song) | done | Mac | T54 |
 | [T56](tickets/T56-event-consequences.md) | S4: named consequences through existing mechanics | todo | Mac | T54 |
 | [T57](tickets/T57-event-engine.md) | S4: event engine: hooks, frequency bands, activity, cooldowns, scarcity | todo | Mac | T55, T56 |
 | [T58](tickets/T58-spark-stories.md) | S4: spark stories (deliver, hold, drop; same sparks on and off) | todo | Mac | T57, T30 |

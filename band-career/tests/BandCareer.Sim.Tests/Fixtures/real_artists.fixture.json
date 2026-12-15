@@ -1,0 +1,754 @@
+{
+ "format": 1,
+ "scenes": [
+  "indie",
+  "rock",
+  "pop",
+  "punk",
+  "metal",
+  "folk",
+  "prog"
+ ],
+ "tiers": [
+  "legendary",
+  "major_international",
+  "established_alternative",
+  "respected_cult",
+  "specialist",
+  "smaller_independent"
+ ],
+ "roles": [
+  "recommend",
+  "headline",
+  "cite",
+  "curate",
+  "cover"
+ ],
+ "artists": [
+  {
+   "key": "radiohead",
+   "name": "Radiohead",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "slacker & lo-fi",
+    "jangle & indie pop"
+   ],
+   "soundLeaning": 4,
+   "stature": 4,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "crossScene": [],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1985,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "pavement",
+   "name": "Pavement",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "slacker & lo-fi",
+    "jangle & indie pop"
+   ],
+   "soundLeaning": 2,
+   "stature": 5,
+   "credibility": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "folk"
+   ],
+   "events": [
+    "recommend",
+    "cite",
+    "curate"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1999,
+      "return": 2010
+     },
+     {
+      "split": 2010,
+      "return": 2022
+     }
+    ],
+    "reunions": [
+     2010,
+     2022
+    ]
+   },
+   "confidence": "high",
+   "notes": "fake, with a comma",
+   "source": "fixture-01",
+   "overridden": [
+    "roles"
+   ]
+  },
+  {
+   "key": "stephen malkmus",
+   "name": "Stephen Malkmus",
+   "aliases": [
+    "stephen malkmus and the jicks",
+    "stephen malkmus the jicks"
+   ],
+   "scene": "indie",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "slacker & lo-fi",
+    "jangle & indie pop"
+   ],
+   "soundLeaning": 2,
+   "stature": 4,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "prog"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "the beatles",
+   "name": "The Beatles",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "heartland"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "credibility": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "folk"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1960,
+    "activeTo": 1970,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "jimi hendrix",
+   "name": "Jimi Hendrix",
+   "aliases": [
+    "the jimi hendrix experience"
+   ],
+   "scene": "rock",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 1,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "heartland"
+   ],
+   "soundLeaning": 3,
+   "stature": 4,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 1,
+    "punk": 1,
+    "metal": 1,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "pop",
+    "metal"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1966,
+    "activeTo": 1970,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "david bowie",
+   "name": "David Bowie",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "heartland"
+   ],
+   "soundLeaning": 8,
+   "stature": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 1,
+    "punk": 0,
+    "metal": 1,
+    "folk": 1,
+    "prog": 1
+   },
+   "crossScene": [],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1964,
+    "activeTo": 2016,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "abba",
+   "name": "ABBA",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "disco & dance",
+    "synth pop"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 2,
+    "punk": 1,
+    "metal": 1,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1972,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "paul mccartney",
+   "name": "Paul McCartney",
+   "aliases": [
+    "paul and linda mccartney",
+    "paul mccartney wings",
+    "wings"
+   ],
+   "scene": "pop",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 3,
+    "punk": 1,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "disco & dance",
+    "synth pop"
+   ],
+   "soundLeaning": 3,
+   "stature": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 2,
+    "punk": 1,
+    "metal": 1,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "punk",
+    "metal"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1970,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "patti smith",
+   "name": "Patti Smith",
+   "aliases": [
+    "patti smith group"
+   ],
+   "scene": "punk",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 3,
+    "metal": 1,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "77 punk",
+    "pop punk"
+   ],
+   "soundLeaning": 9,
+   "stature": 5,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 1,
+    "punk": 2,
+    "metal": 1,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "metal",
+    "folk"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1974,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "television",
+   "name": "Television",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 1,
+    "punk": 3,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "77 punk",
+    "pop punk"
+   ],
+   "soundLeaning": 3,
+   "stature": 5,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 1,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "metal"
+   ],
+   "events": [
+    "recommend",
+    "headline"
+   ],
+   "era": {
+    "activeFrom": 1973,
+    "activeTo": 2023,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 1978,
+      "return": 1992
+     }
+    ],
+    "reunions": [
+     1992
+    ]
+   },
+   "confidence": "high",
+   "notes": "fake, with a comma",
+   "source": "fixture-01",
+   "overridden": [
+    "roles"
+   ]
+  },
+  {
+   "key": "iron maiden",
+   "name": "Iron Maiden",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 1,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "classic heavy metal",
+    "thrash & speed"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 1,
+    "metal": 2,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "prog"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1975,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "opeth",
+   "name": "Opeth",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 1,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic heavy metal",
+    "thrash & speed"
+   ],
+   "soundLeaning": 5,
+   "stature": 1,
+   "credibility": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 1,
+    "punk": 1,
+    "metal": 2,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "punk"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1990,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "joni mitchell",
+   "name": "Joni Mitchell",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "troubadours",
+    "country & americana"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1964,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  },
+  {
+   "key": "pink floyd",
+   "name": "Pink Floyd",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 3
+   },
+   "branches": [
+    "symphonic prog",
+    "dark 70s prog"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "credibility": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 2
+   },
+   "crossScene": [
+    "pop",
+    "folk"
+   ],
+   "events": [
+    "recommend",
+    "headline",
+    "cite"
+   ],
+   "era": {
+    "activeFrom": 1965,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "fake, with a comma",
+   "source": "fixture-01"
+  }
+ ]
+}

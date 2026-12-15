@@ -32,7 +32,7 @@
   "archetypes": [
     {
       "id": "support-slot",
-      "name": "Support slot",
+      "name": "Let Me Entertain You",
       "note": "L1",
       "category": "live",
       "areas": ["live", "relationships"],
@@ -67,19 +67,29 @@
           "id": "tour-support",
           "lines": [
             "{headliner} need a band to open their night at {venue}, and your name came up.",
-            "The people looking after {headliner} at {venue} are after a local support act. They asked for you."
+            "The people looking after {headliner} at {venue} are after a local support act. They asked for you.",
+            "Fancy opening for {headliner} at {venue}? Their lot asked for you by name.",
+            "Support slot going with {headliner} at {venue}. Half an hour, a corner of their stage and a much bigger crowd.",
+            "{headliner} are playing {venue} and need someone to warm the crowd up. Someone in their camp has heard of you.",
+            "A call from {headliner}'s people: open for them at {venue}, play loud, finish on time."
           ]
         },
         {
           "id": "comeback",
           "conditions": { "rosterChanged": { "to": "returning" } },
-          "lines": [ "{headliner} are back on stage after years away, and they want an independent band to open their comeback show at {venue}." ]
+          "lines": [
+            "{headliner} are back on stage after years away, and they want an independent band to open their comeback show at {venue}.",
+            "Look who's back in town. {headliner} are playing again and want you on first at {venue}.",
+            "Comeback night for {headliner} at {venue}. They want a fresh band on before them. That's you.",
+            "{headliner} have dusted off the gear for another go. Fancy opening their return at {venue}?",
+            "{headliner} are back after a long break, {venue} is booked, and they need a support act. Your number came up."
+          ]
         }
       ]
     },
     {
       "id": "invited-back",
-      "name": "Invited back by the headliner",
+      "name": "One More Time",
       "note": "L2",
       "category": "live",
       "areas": ["live", "relationships"],
@@ -99,12 +109,21 @@
       "offer": { "kind": "supportSlot", "venue": "venue", "headliner": "headliner" },
       "consequences": [ { "offer": {} }, { "advanceThread": {} } ],
       "variants": [
-        { "id": "asked-again", "lines": [ "{headliner} remembered the last time you opened for them. They're playing {venue} and want you on first again." ] }
+        {
+          "id": "asked-again",
+          "lines": [
+            "{headliner} remembered the last time you opened for them. They're playing {venue} and want you on first again.",
+            "{headliner} must have liked what they heard. They're at {venue} and want you opening again.",
+            "Remember {headliner}? They remember you. Another support slot, this time at {venue}.",
+            "{headliner} are asking for you again. It's {venue} this time, and the crowd's bigger.",
+            "Word from {headliner}'s camp: you were good last time, so come and do it again at {venue}."
+          ]
+        }
       ]
     },
     {
       "id": "musician-recommends",
-      "name": "A musician's recommendation",
+      "name": "Mr. Tambourine Man",
       "note": "M5",
       "category": "media",
       "areas": ["media", "relationships"],
@@ -122,13 +141,33 @@
       ],
       "consequences": [ { "deliverSpark": {} }, { "post": {} } ],
       "variants": [
-        { "id": "interview", "lines": [ "In an interview this week, {artist} said your new song was the one they kept putting back on." ] },
-        { "id": "guest-slot", "lines": [ "{artist} got to pick a few songs on a radio show and played one of yours." ] }
+        {
+          "id": "interview",
+          "lines": [
+            "In an interview this week, {artist} said your new song was the one they kept putting back on.",
+            "{artist} was asked what they're listening to. The answer was {recording}. Yours.",
+            "{artist} told a magazine that {recording} hasn't left their headphones all week.",
+            "Big name, big compliment. {artist} called {recording} one of the best things they've heard in ages.",
+            "{artist} name-checked {recording} in an interview. Your phone hasn't stopped buzzing since.",
+            "Asked about new music, {artist} brought up {recording} without anyone prompting."
+          ]
+        },
+        {
+          "id": "guest-slot",
+          "lines": [
+            "{artist} got to pick a few songs on a radio show and played one of yours.",
+            "{artist} took over a radio show for an hour and slipped {recording} in between the classics.",
+            "Guest DJ {artist} played {recording}, then said nice things about it, on air.",
+            "{artist} was handed the radio for the evening and put {recording} on. Your mum heard it.",
+            "A radio show let {artist} play whatever they liked. One of the picks was {recording}.",
+            "{artist} played {recording} on the radio and told everyone listening to go and find it."
+          ]
+        }
       ]
     },
     {
       "id": "tv-drama-sync",
-      "name": "TV drama sync",
+      "name": "Video Killed the Radio Star",
       "note": "M6",
       "category": "media",
       "areas": ["media"],
@@ -147,12 +186,22 @@
       ],
       "consequences": [ { "deliverSpark": {} }, { "post": {} } ],
       "variants": [
-        { "id": "end-of-episode", "lines": [ "{recording} played over the end of an episode of {show}, and people went looking for it." ] }
+        {
+          "id": "end-of-episode",
+          "lines": [
+            "{recording} played over the end of an episode of {show}, and people went looking for it.",
+            "{show} used {recording} over the closing scene. Half the country is now trying to find it.",
+            "The credits of {show} rolled over {recording}, and your listens went through the roof.",
+            "{recording} played under a big tearful scene in {show}. People want to know who you are.",
+            "That song at the end of {show}? {recording}. The internet worked it out in minutes.",
+            "{show} picked {recording} for the last scene of the week. Cue a lot of people asking who sang that."
+          ]
+        }
       ]
     },
     {
       "id": "shorter-edit",
-      "name": "The shorter edit",
+      "name": "Cut Here",
       "note": "R5",
       "category": "recording",
       "areas": ["media", "artistic"],
@@ -173,16 +222,25 @@
       ],
       "consequences": [ { "holdSpark": {} } ],
       "options": [
-        { "id": "cut-it", "label": "Make the shorter edit", "consequences": [ { "deliverSpark": {} }, { "warmth": { "person": "supervisor", "by": 0.1 } } ] },
-        { "id": "keep-it", "label": "Keep the song as it is", "consequences": [ { "dropSpark": {} } ] }
+        { "id": "cut-it", "label": "Cut it down", "consequences": [ { "deliverSpark": {} }, { "warmth": { "person": "supervisor", "by": 0.1 } } ] },
+        { "id": "keep-it", "label": "Not a second shorter", "consequences": [ { "dropSpark": {} } ] }
       ],
       "variants": [
-        { "id": "director-wants-it", "lines": [ "{supervisor} wants {recording} for a scene in {film}, but only if you cut it down to something shorter and easier." ] }
+        {
+          "id": "director-wants-it",
+          "lines": [
+            "{supervisor} wants {recording} for a scene in {film}, but only if you cut it down to something shorter and easier.",
+            "{film} wants {recording}. Well, most of it. {supervisor} is asking for a shorter edit.",
+            "{supervisor} loves {recording} for {film}, all except the long bit in the middle. Can you trim it?",
+            "Big screen, small catch: {supervisor} will only use {recording} in {film} if it's cut right down.",
+            "{supervisor} says {recording} is perfect for {film}, apart from the length. They want the radio edit you never made."
+          ]
+        }
       ]
     },
     {
       "id": "first-fan-tattoo",
-      "name": "First fan tattoo",
+      "name": "Tattoo",
       "note": "F1",
       "category": "fans",
       "areas": ["fans"],
@@ -198,13 +256,31 @@
       "subjects": [ { "slot": "song", "selector": "lovedSong", "args": { "minAttachment": 0.5, "minKnown": 20 } } ],
       "consequences": [ { "post": {} }, { "history": { "on": "song" } } ],
       "variants": [
-        { "id": "merch-table", "lines": [ "Someone at the merch table rolled up a sleeve to show you a line from {song}, in ink, for good." ] },
-        { "id": "photo", "lines": [ "A fan sent a photo of their new tattoo. It's the title of {song}." ] }
+        {
+          "id": "merch-table",
+          "lines": [
+            "Someone at the merch table rolled up a sleeve to show you a line from {song}, in ink, for good.",
+            "A fan has got {song} under their skin. Literally. They showed you at the merch table.",
+            "Someone showed you their new tattoo after the gig. It's {song}. They said it didn't hurt. It did.",
+            "A fan queued at the merch table just to show you their arm. {song} is on it now, for life.",
+            "Fresh ink at the merch table tonight: {song}, on a fan's forearm. No pressure, but you're playing it forever now."
+          ]
+        },
+        {
+          "id": "photo",
+          "lines": [
+            "A fan sent a photo of their new tattoo. It's the title of {song}.",
+            "A fan's sent a photo of fresh ink: the title of {song}, still a bit red round the edges.",
+            "Your first fan tattoo has arrived, by photo. {song}, across a shoulder blade. Spelt right, too.",
+            "Someone has had {song} tattooed on them and sent proof. No going back now, for either of you.",
+            "The photo came with a note: 'Worth every second.' It's {song}, inked on an ankle."
+          ]
+        }
       ]
     },
     {
       "id": "farewell-night",
-      "name": "Farewell night at a historic venue",
+      "name": "Closing Time",
       "note": "G5: only venues marked historic and not iconic; London's two are iconic, so S5's cities bring the first candidates",
       "category": "legacy",
       "areas": ["live", "legacy"],
@@ -227,12 +303,21 @@
       "offer": { "kind": "farewellNight", "venue": "venue", "request": { "kind": "firstSetlist" } },
       "consequences": [ { "offer": {} }, { "closeVenue": { "kind": "farewell", "reason": "farewell" } } ],
       "variants": [
-        { "id": "last-night", "lines": [ "{venue} is closing its doors after one last night, and they'd like you to play it." ] }
+        {
+          "id": "last-night",
+          "lines": [
+            "{venue} is closing its doors after one last night, and they'd like you to play it.",
+            "{venue} is calling it a day. They'd like you on the bill for the farewell night.",
+            "After all these years {venue} is shutting for good. One last party, and they're asking you to play it.",
+            "The lights go off at {venue} for the last time soon. They want you up there for the final night.",
+            "Last orders at {venue}. One farewell night, then it's gone, and they want the old songs from you."
+          ]
+        }
       ]
     },
     {
       "id": "early-critic-returns",
-      "name": "The early critic returns",
+      "name": "Paperback Writer",
       "note": "I5",
       "category": "industry",
       "areas": ["industry", "relationships", "reputation"],
@@ -253,12 +338,21 @@
       "offer": { "kind": "interview", "person": "critic" },
       "consequences": [ { "offer": {} }, { "meet": { "role": "critic" } } ],
       "variants": [
-        { "id": "somewhere-bigger", "lines": [ "{critic}, who wrote about you early on in {publication}, has moved somewhere bigger and wants to talk about {album}." ] }
+        {
+          "id": "somewhere-bigger",
+          "lines": [
+            "{critic}, who wrote about you early on in {publication}, has moved somewhere bigger and wants to talk about {album}.",
+            "{critic} backed you in {publication} before most people had heard of you. Now they're somewhere bigger and want to talk {album}.",
+            "Remember {critic} from {publication}? They've gone up in the world and want an interview about {album}.",
+            "An old friend of the band: {critic}, who championed you in {publication}, wants a proper sit-down about {album}.",
+            "{critic} called it first in {publication}. Now they want to look back at {album} with you, for a much bigger readership."
+          ]
+        }
       ]
     },
     {
       "id": "bad-weather",
-      "name": "Bad weather",
+      "name": "Bad Moon Rising",
       "note": "S4",
       "category": "setbacks",
       "areas": ["setbacks"],
@@ -272,13 +366,33 @@
       "conditions": { "bookingWithin": { "days": 1 } },
       "consequences": [ { "turnout": { "factor": 0.85 } }, { "digest": {} } ],
       "variants": [
-        { "id": "rain", "lines": [ "Rain all day. Some people who meant to come stayed in." ] },
-        { "id": "strike", "conditions": { "gigsPlayed": { "min": 10 } }, "lines": [ "The trains were off tonight, and a few people couldn't get there." ] }
+        {
+          "id": "rain",
+          "lines": [
+            "It poured all day, and a few people who swore they'd come stayed on the sofa.",
+            "Here comes the rain again. Some of tonight's crowd took one look out the window and stayed in.",
+            "Sideways rain all evening. The hardy ones came. The rest didn't.",
+            "Who'll stop the rain? Not you. A few people stayed home and dry.",
+            "It bucketed down, and the walk-ins went home instead of in.",
+            "Stormy weather, thinner crowd. Can't blame them, really."
+          ]
+        },
+        {
+          "id": "strike",
+          "conditions": { "gigsPlayed": { "min": 10 } },
+          "lines": [
+            "The trains were off tonight, and a few people couldn't get there.",
+            "The trains were on strike, and so, it seems, were a few of your fans.",
+            "Train strike. A few people got as far as the platform and gave up.",
+            "No last train to Clarksville tonight, or anywhere else. A few fans never made it.",
+            "No trains and the buses rammed. Some of the crowd couldn't face it."
+          ]
+        }
       ]
     },
     {
       "id": "venue-shuts-for-a-while",
-      "name": "The venue shuts for a while",
+      "name": "We'll Meet Again",
       "note": "S1: a temporary closure; bookings there in that stretch are cancelled with nobody at fault, no cost",
       "category": "setbacks",
       "areas": ["setbacks", "live"],
@@ -294,13 +408,31 @@
       "subjects": [ { "slot": "venue", "selector": "venue", "args": { "played": true } } ],
       "consequences": [ { "closeVenue": { "kind": "temporary", "minDays": 21, "maxDays": 90, "reason": "building work" } }, { "post": {} } ],
       "variants": [
-        { "id": "building-work", "lines": [ "{venue} is shut for building work. They say it'll open again in a few weeks, and any gig you had there is off, nobody's fault." ] },
-        { "id": "flood", "lines": [ "A pipe burst at {venue} and the place is shut until it dries out. Anything booked there is off for now, no charge." ] }
+        {
+          "id": "building-work",
+          "lines": [
+            "{venue} is shut for building work. They say it'll open again in a few weeks, and any gig you had there is off, nobody's fault.",
+            "Scaffolding up at {venue}. It's shut for a while, so any gig you had there is cancelled, no harm done.",
+            "Builders in at {venue}. Shows are off until they're done, through no fault of yours.",
+            "{venue} is getting a facelift and stays shut until it's finished. Your booking there is off, no charge.",
+            "Hard hats only at {venue} for a few weeks. Gigs there are off, nobody to blame."
+          ]
+        },
+        {
+          "id": "flood",
+          "lines": [
+            "A pipe burst at {venue} and the stage is a paddling pool. Anything booked there is off for now, no charge.",
+            "When the levee breaks: a burst pipe has flooded {venue}. It's shut while it dries, and any gig there is off, no charge.",
+            "{venue} is under water after a burst pipe. Shut for now, bookings cancelled, nobody's fault.",
+            "The basement at {venue} flooded. Mops out, doors shut, and anything booked there is off for now.",
+            "Bad news from {venue}: a flood. Good news: nobody's fault, nothing to pay. Gigs there are off until it's dry."
+          ]
+        }
       ]
     },
     {
       "id": "dog-named-after-b-side",
-      "name": "A dog named after a B-side",
+      "name": "Hound Dog",
       "note": "X8",
       "category": "strange",
       "areas": ["strange", "fans"],
@@ -315,12 +447,21 @@
       "subjects": [ { "slot": "recording", "selector": "bSideRecording" } ],
       "consequences": [ { "digest": {} } ],
       "variants": [
-        { "id": "puppy", "lines": [ "A fan wrote in to say their new puppy is called {recording}. After the B-side, not the single." ] }
+        {
+          "id": "puppy",
+          "lines": [
+            "A fan wrote in to say their new puppy is called {recording}. After the B-side, not the single.",
+            "A fan's new puppy is called {recording}. It's already chewed the sleeve of the single.",
+            "A fan has called their dog {recording}. Not the single. The B-side. Respect.",
+            "There's a spaniel out there called {recording}. Its owner says the B-side was always the better song.",
+            "Somewhere a dog answers to {recording}. Well, sometimes. A fan named it after your B-side."
+          ]
+        }
       ]
     },
     {
       "id": "genre-revival",
-      "name": "A genre revival",
+      "name": "Hey Hey, My My",
       "note": "M3: rare; T57 adds its booster on archetypes about the scene",
       "category": "media",
       "areas": ["media", "legacy"],
@@ -337,12 +478,22 @@
       "subjects": [ { "slot": "scene", "selector": "scene" } ],
       "consequences": [ { "digest": {} } ],
       "variants": [
-        { "id": "second-look", "lines": [ "People are talking about a {scene} revival. Old records in that style are getting a second look." ] }
+        {
+          "id": "second-look",
+          "lines": [
+            "People are talking about a {scene} revival. Old records in that style are getting a second look.",
+            "Suddenly {scene} is cool again. Old records in that style are flying out of the second-hand shops.",
+            "Turns out {scene} never really went away. Everyone's digging out the old records.",
+            "A {scene} revival is under way. Cue think pieces, vintage shirts and old records getting a fresh spin.",
+            "Get back: {scene} is in fashion again, and the old stuff sounds new.",
+            "The kids have found {scene}. Old records in that style are suddenly everywhere."
+          ]
+        }
       ]
     },
     {
       "id": "unusual-venue",
-      "name": "Unusual venue",
+      "name": "Space Oddity",
       "note": "L9",
       "category": "live",
       "areas": ["live", "artistic"],
@@ -363,12 +514,21 @@
       "offer": { "kind": "unusualVenue", "place": "place", "person": "curator", "brief": "atmosphere" },
       "consequences": [ { "offer": {} }, { "meet": { "role": "curator" } } ],
       "variants": [
-        { "id": "set-for-the-space", "lines": [ "{curator} puts on music at {place} and wants a set that suits the space." ] }
+        {
+          "id": "set-for-the-space",
+          "lines": [
+            "{curator} puts on music at {place} and wants a set that suits the space.",
+            "{curator} runs music nights at {place} and wants something that fits the building. Maybe lose the smoke machine.",
+            "A gig at {place}, of all places. {curator} wants a set that suits it.",
+            "Big echo, quiet crowd, odd lighting. {curator} wants you at {place}, with a set to match.",
+            "Not a pub, not a club: {place}. {curator} wants you to play it, and to play to the space."
+          ]
+        }
       ]
     },
     {
       "id": "b-side-people-want",
-      "name": "The B-side people want",
+      "name": "The Masterplan",
       "note": "R3",
       "category": "recording",
       "areas": ["recording", "fans"],
@@ -382,16 +542,25 @@
       "conditions": { "bSideOutdidASide": {} },
       "subjects": [ { "slot": "recording", "selector": "bSideRecording", "args": { "outdid": true } } ],
       "options": [
-        { "id": "get-behind-it", "label": "Promote it as the main song", "consequences": [ { "releaseIdea": { "idea": "promoteBSide" } } ] },
-        { "id": "leave-it", "label": "Leave it as a B-side", "consequences": [] }
+        { "id": "get-behind-it", "label": "Get behind it", "consequences": [ { "releaseIdea": { "idea": "promoteBSide" } } ] },
+        { "id": "leave-it", "label": "Leave it on the flip side", "consequences": [] }
       ],
       "variants": [
-        { "id": "the-one-they-play", "lines": [ "{recording} was only the B-side, but it's the one people keep playing. Do you get behind it?" ] }
+        {
+          "id": "the-one-they-play",
+          "lines": [
+            "{recording} was only the B-side, but it's the one people keep playing. Do you get behind it?",
+            "{recording} was meant to hide on the flip side. People found it anyway. Push it as the main song?",
+            "Nobody's asking for the A-side. Everyone's asking for {recording}. Time to get behind it?",
+            "The fans flipped the record over and stayed there. {recording} is the one they want. Promote it?",
+            "Turns out the B-side was the hit. {recording} keeps getting played. Back it, or leave it be?"
+          ]
+        }
       ]
     },
     {
       "id": "station-picks-song",
-      "name": "The station picks a song itself",
+      "name": "Radio Radio",
       "note": "I2",
       "category": "industry",
       "areas": ["media", "industry", "relationships"],
@@ -411,7 +580,17 @@
       ],
       "consequences": [ { "meet": { "role": "presenter" } }, { "startThread": {} }, { "post": {} } ],
       "variants": [
-        { "id": "nobody-pitched-it", "lines": [ "Nobody sent {recording} to {presenter}. They found it themselves, and now it's on their {scene} show." ] }
+        {
+          "id": "nobody-pitched-it",
+          "lines": [
+            "Nobody sent {recording} to {presenter}. They found it themselves, and now it's on their {scene} show.",
+            "Nobody sent it, nobody asked. {presenter} just likes {recording}, and it's on their {scene} show now.",
+            "{presenter} went crate digging and came up with {recording}. It's on their {scene} show now.",
+            "Turn it up: {presenter} is playing {recording} on their {scene} show, and you never even sent it.",
+            "No email, no plugger, no begging. {presenter} found {recording} and played it on the {scene} show.",
+            "{presenter} stumbled on {recording} and put it straight on their {scene} show. Lovely when that happens."
+          ]
+        }
       ]
     }
   ]

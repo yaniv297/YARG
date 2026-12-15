@@ -944,14 +944,45 @@ namespace BandCareer.Sim
         };
 
         /// <summary>
-        /// Automatic era names (T45), from the era's defining record. The player can rename any era. Keep it at three: the
-        /// name is saved state picked by rng.Int over the pool, so a longer pool changes the EventsOff fingerprint.
+        /// Automatic era names (T45), from the era's defining record. The player can rename any era. Each one starts with
+        /// "the" and reads mid-sentence ("Welcome to {era}", "{oldera} is behind you").
         /// </summary>
         public static readonly string[] EraNames =
         {
             "the {record} years",
             "the {record} days",
             "the {record} period",
+            "the {record} era",
+            "the {record} glory days",
+            "the {record} golden years",
+            "the {record} salad days",
+            "the {record} heyday",
+            "the {record} chapter",
+            "the {record} phase",
+            "the {record} wonder years",
+            "the {record} high times",
+            "the {record} good old days",
+            "the {record} crazy days",
+            "the days of {record}",
+            "the {record} reign",
+            "the {record} season",
+            "the age of {record}",
+            "the {record} stretch",
+            "the {record} run",
+            "the {record} sound",
+            "the {record} glory years",
+            "the {record} heady days",
+            "the {record} golden age",
+            "the {record} wild years",
+            "the {record} rock and roll years",
+            "the {record} halcyon days",
+            "the {record} boom years",
+            "the {record} days of wine and roses",
+            "the {record} summer of love",
+            "the {record} long hot summer",
+            "the {record} blue period",
+            "the {record} purple patch",
+            "the {record} hazy days",
         };
 
         /// <summary>The review lines for a publication style: plain, fan or critic.</summary>

@@ -92,8 +92,17 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T82](tickets/T82-favourites-per-audience.md) | S3: favourites per audience, four levels of surprise | todo | Mac (needs dotnet) | T42, T47, T49 |
 | [T83](tickets/T83-reassessment-trajectories.md) | S3: reassessment trajectories, per publication | todo | Mac (needs dotnet) | T44, T49 |
 | [T84](tickets/T84-album-shapes-concentration.md) | S3: album shapes (singles vehicle, beloved, album listener's) | todo | Mac (needs dotnet) | T42, T48 |
-| [T85](tickets/T85-devotion.md) | Devotion: depth of a following (design first) | design | Mac, then Yaniv + ChatGPT | T46 |
+| [T85](tickets/T85-devotion.md) | Devotion: depth of a following (design first) | done: spec FANS-devotion | Mac, then Yaniv + ChatGPT | T46 |
 | [T86](tickets/T86-voice-pass.md) | Voice pass: lighter, funnier, more rock and roll | todo | Mac | |
+| [T87](tickets/T87-fans-six-counts.md) | Fans: six counts, alienated and lost, era attachment | todo | Mac (needs dotnet) | T46 |
+| [T88](tickets/T88-fans-climbing.md) | Fans: climbing through meaningful encounters | todo | Mac (needs dotnet) | T87 |
+| [T89](tickets/T89-fans-dormancy.md) | Fans: engagement, dormancy and reach | todo | Mac (needs dotnet) | T87 |
+| [T90](tickets/T90-fans-tier-behaviour.md) | Fans: what each tier does | todo | Mac (needs dotnet) | T87 |
+| [T91](tickets/T91-fans-change-resilience.md) | Fans: eras, alienation and devoted resilience | todo | Mac (needs dotnet) | T87, T88 |
+| [T92](tickets/T92-announcements-anticipation.md) | Announcements, anticipation and comebacks | todo | Mac (needs dotnet) | T89, T44 |
+| [T93](tickets/T93-audience-words.md) | Audience words and screen data | todo | Mac (needs dotnet) | T87, T91 |
+| [T94](tickets/T94-audience-screen.md) | Audience screen | todo | Windows | T93, T16 |
+| [T95](tickets/T95-careersim-devotion.md) | CareerSim: devotion measures, strategies, hiatus and comeback tests | todo | Mac (heavy, overnight) | T88-T92 |
 | [T100](tickets/T100-world-data-regions-cities.md) | S5: world data: regions, cities, multi-city world | todo | Mac | T03, T04 |
 | [T101](tickets/T101-home-city-and-migration.md) | S5: home city and the save migration ("home fans") | todo | Mac | T100, T15 |
 | [T102](tickets/T102-fans-by-place-and-attendance.md) | S5: fans by place, attendance anywhere, fatigue from overlapping audiences | todo | Mac | T101 |

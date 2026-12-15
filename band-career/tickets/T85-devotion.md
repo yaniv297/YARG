@@ -1,6 +1,6 @@
 # T85 Devotion: the depth of a band's following (design first)
 
-**Status:** design · **Where:** Mac, then Yaniv + ChatGPT · **Depends on:** T46 · **Spec:** to write (S1 fans, S3 albums); DECISIONS "Album questions answered (2026-12-16)"
+**Status:** done (2026-12-16): spec `specs/FANS-devotion.md`, tickets T87-T95 · **Where:** Mac, then Yaniv + ChatGPT · **Depends on:** T46 · **Spec:** to write (S1 fans, S3 albums); DECISIONS "Album questions answered (2026-12-16)"
 
 Devotion measures how deep the relationship is, not how big the audience. Today fans are two tiers (devoted, casual) per city. The ruling asks for casual, established and devoted fans; devotion grown from several good encounters with no fixed checklist; real consequences (steadier ticket demand, catalogue discovery, deep cuts, stronger opening weeks, patience in quiet spells); and no blind loyalty (attached to an era, they can dislike a new direction).
 

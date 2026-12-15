@@ -301,7 +301,7 @@ namespace BandCareer.Sim
         private static ConsequenceFn Cost(DataArgs a, CompileScope s)
         {
             var r = Amount(a);
-            return fx => fx.State.Funds -= Draw(fx, "cost", r);
+            return fx => Money.Bill(fx.State, LedgerKinds.Event, Draw(fx, "cost", r)); // MONEY T127: never below zero
         }
 
         /// <summary>A fee: on the offer's special gig when there is one (paid when it's played), else paid now.</summary>
@@ -312,7 +312,7 @@ namespace BandCareer.Sim
             {
                 int fee = Draw(fx, "fee", r);
                 if (fx.Offer?.Special != null) fx.Offer.Special.Fee = fee;
-                else fx.State.Funds += fee;
+                else Money.Record(fx.State, LedgerKinds.Event, fee); // MONEY T127
             };
         }
 

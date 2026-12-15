@@ -33,8 +33,8 @@ namespace BandCareer.Sim
                 CityId = World.City.Id,
                 StartedOn = start,
                 Today = start,
-                Funds = Tuning.Start.Funds,
             };
+            Money.Record(state, LedgerKinds.Start, Tuning.Start.Funds); // MONEY T127
             foreach (var song in startingSongs ?? Enumerable.Empty<LibrarySong>())
             {
                 AddToRepertoire(state, song);

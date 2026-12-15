@@ -102,6 +102,8 @@ namespace BandCareer.Save
             s.Fans ??= new Dictionary<string, SceneFans>();
             s.Announcements ??= new List<Announcement>();
             s.TurnedAway ??= new Dictionary<string, double>();
+            s.Ledger ??= new List<LedgerEntry>();
+            s.Commitments ??= new List<Commitment>();
             s.Repertoire ??= new Dictionary<string, RepertoireEntry>();
             s.Bookings ??= new List<Booking>();
             s.Venues ??= new Dictionary<string, VenueRelation>();

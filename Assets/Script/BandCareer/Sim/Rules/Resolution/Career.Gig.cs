@@ -201,7 +201,9 @@ namespace BandCareer.Sim
             // ---- 3. money ----
             result.Costs = World.GigCost(venue);
             result.Fee = result.GatePassed ? World.Fee(venue) : 0;
-            next.Funds += result.Fee - result.Costs;
+            Money.Release(next, booking.Id); // MONEY T127: settle the reservation
+            if (result.Fee > 0) Money.Record(next, LedgerKinds.GigFee, result.Fee, booking: booking.Id);
+            Money.Record(next, LedgerKinds.GigCosts, -result.Costs, booking: booking.Id);
             var money = bd.Add("Money", result.Net);
             money.Add("fee", result.Fee, result.GatePassed ? "paid in full" : cutShort ? "cut short: no fee" : "nothing performed: no fee");
             money.Add("gig costs", -result.Costs, "tier " + venue.Tier);

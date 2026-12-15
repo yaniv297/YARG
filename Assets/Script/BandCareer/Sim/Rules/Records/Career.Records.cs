@@ -90,8 +90,7 @@ namespace BandCareer.Sim
 
             if (result.NotMastered.Count > 0) return new Outcome<SessionResult>(next, result);
 
-            if (next.Funds < t.RecordingCost) throw new InvalidOperationException("not enough money for a studio session");
-            next.Funds -= t.RecordingCost;
+            Money.Spend(next, LedgerKinds.Recording, t.RecordingCost, "a studio session"); // MONEY T127
             result.Cost = t.RecordingCost;
 
             foreach (var k in keys)
@@ -293,8 +292,7 @@ namespace BandCareer.Sim
             var rec = next.Recordings.FirstOrDefault(r => r.Id == recordingId) ?? throw new ArgumentException("no such recording", nameof(recordingId));
             if (!rec.ReleasedOn.HasValue) throw new ArgumentException("only a recording with a release date can be promoted", nameof(recordingId));
             int cost = PromotionCost(t, kind);
-            if (next.Funds < cost) throw new InvalidOperationException("not enough money for that");
-            next.Funds -= cost;
+            Money.Spend(next, LedgerKinds.Promotion, cost, "that", recording: recordingId); // MONEY T127
             // A campaign for a single still to come starts with it (a later single from a record that's out, S3, too).
             var upcoming = next.Releases.Where(r => r.Kind == ReleaseKind.Single && (r.ASide == rec.Id || r.BSide == rec.Id) && r.Date > next.Today)
                 .OrderBy(r => r.Date.Day).FirstOrDefault();

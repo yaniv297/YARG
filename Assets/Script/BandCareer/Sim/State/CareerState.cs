@@ -35,6 +35,8 @@ namespace BandCareer.Sim
         /// seeded streams) of recordings, releases, gigs or anything else.
         /// </summary>
         public int NextEventId = FirstEventId;
+        /// <summary>MONEY T127: ledger and commitment ids, apart from every other id so the rest of the career never shifts.</summary>
+        public int NextMoneyId = 1;
 
         public const int FirstEventId = 1000000000;
 
@@ -55,6 +57,9 @@ namespace BandCareer.Sim
         public List<Airplay> Airplay = new List<Airplay>();
         /// <summary>EP and album projects, in progress or done (S3).</summary>
         public List<AlbumProject> Projects = new List<AlbumProject>();
+        /// <summary>MONEY T127: every money movement (funds = their sum) and the money set aside for confirmed costs.</summary>
+        public List<LedgerEntry> Ledger = new List<LedgerEntry>();
+        public List<Commitment> Commitments = new List<Commitment>();
         /// <summary>PACKED T97: scene id -> people turned away at the door lately (keener to come next time; fades weekly).</summary>
         public Dictionary<string, double> TurnedAway = new Dictionary<string, double>();
         /// <summary>FANS T92: announced albums and tours, oldest first.</summary>
@@ -91,6 +96,7 @@ namespace BandCareer.Sim
         public int TakeId() => NextId++;
 
         public int TakeEventId() => NextEventId++;
+        public int TakeMoneyId() => NextMoneyId++;
 
         public string ToJson() => JsonConvert.SerializeObject(this, Formatting.None);
 

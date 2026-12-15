@@ -154,8 +154,7 @@ namespace BandCareer.Sim
             if (toRecord.Count == 0) return new Outcome<ProjectSessionResult>(next, result);
 
             int cost = t.TrackCost * toRecord.Count;
-            if (next.Funds < cost) throw new InvalidOperationException("not enough money for the studio");
-            next.Funds -= cost;
+            Money.Spend(next, LedgerKinds.Recording, cost, "the studio", project: projectId); // MONEY T127
             result.Cost = cost;
 
             var first = next.Today;

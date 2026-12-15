@@ -134,7 +134,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T124](tickets/T124-where-your-audience-lives.md) | S5: where your audience lives (map and list) | todo | Windows | T16, T103, T104 |
 | [T125](tickets/T125-venue-looks-away-and-festivals.md) | S5: venue looks abroad and on festival stages | todo | Windows (Yaniv + Claude) | T37, T110 |
 | [T126](tickets/T126-recording-demands.md) | Recording demands: songs that cost more to record | approved (money) | Mac | money spec |
-| [T127](tickets/T127-money-ledger.md) | Money: ledger, commitments, day jobs | todo | Mac (needs dotnet) | |
+| [T127](tickets/T127-money-ledger.md) | Money: ledger, commitments, day jobs | done | Mac (needs dotnet) | |
 | [T128](tickets/T128-money-gig-deals.md) | Money: venue deals, booking estimates, merch | todo | Mac (needs dotnet) | T127, T97 |
 | [T129](tickets/T129-money-record-income.md) | Money: streaming, direct sales, catalogue | todo | Mac (needs dotnet) | T127 |
 | [T130](tickets/T130-money-recording-levels.md) | Money: recording levels per song | todo | Mac (needs dotnet) | T127, T126 |

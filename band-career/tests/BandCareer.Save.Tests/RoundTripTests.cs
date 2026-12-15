@@ -66,6 +66,23 @@ namespace BandCareer.Save.Tests
         }
 
         [Test]
+        public void TheLedgerAndCommitmentsSaveAndLoad()
+        {
+            // MONEY T127.
+            var s = RichState();
+            s.Ledger.Add(new LedgerEntry { Id = 900, Date = new GameDate(10), Kind = LedgerKinds.GigFee, Amount = 180, BookingId = 7 });
+            s.Commitments.Add(new Commitment { Id = 901, Date = new GameDate(11), Kind = LedgerKinds.GigCosts, Amount = 90, BookingId = 8 });
+            s.NextMoneyId = 902;
+            string path;
+            using (var save = Library().Create(s)) path = save.Path;
+            using (var again = Reopen(path))
+            {
+                Assert.That(Json(again.State), Is.EqualTo(Json(s)));
+                Assert.That(again.State.Commitments.Single().BookingId, Is.EqualTo(8));
+            }
+        }
+
+        [Test]
         public void TheFanTiersSaveAndLoad()
         {
             // FANS-devotion T87: three tiers, engaged and dormant, alienated, lost and overlapping era attachment.

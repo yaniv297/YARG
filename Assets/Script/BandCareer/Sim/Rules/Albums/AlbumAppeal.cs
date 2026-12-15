@@ -170,8 +170,7 @@ namespace BandCareer.Sim
             var next = state.Clone();
             var rel = AlbumRelease(next, releaseId);
             int cost = kind == PromotionKind.CampaignBig ? t.CampaignBigCost : t.CampaignSmallCost;
-            if (next.Funds < cost) throw new InvalidOperationException("not enough money for that");
-            next.Funds -= cost;
+            Money.Spend(next, LedgerKinds.Promotion, cost, "that", release: releaseId); // MONEY T127
             var start = rel.Date > next.Today ? rel.Date : next.Today;
             var p = new Promotion { Id = next.TakeId(), RecordingId = 0, ReleaseId = rel.Id, Kind = kind, Start = start, Cost = cost };
             next.Promotions.Add(p);

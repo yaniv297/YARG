@@ -56,6 +56,7 @@ namespace BandCareer.Sim
                 if (next.Today.IsMonday)
                 {
                     next.Buzz *= Tuning.Calendar.BuzzWeeklyDecay;
+                    if (Tuning.Money.DayJobsPerWeek > 0) Money.Record(next, LedgerKinds.DayJobs, Tuning.Money.DayJobsPerWeek); // MONEY T127
                     var bd = explain ? new Breakdown("Monday", next.Today.Day, next.Today.ToString()) : null;
                     if (bd != null) result.Breakdowns.Add(bd);
                     // S2 singles, then S3 records as a whole (each EP or album and its tracks), then the press, then how the

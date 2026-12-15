@@ -691,5 +691,9 @@
     "turnedAwayWeeks": 6,
     "soldOutAcceptBonus": 0.03,
     "soldOutAcceptCap": 0.1
+  },
+  "money": {
+    "note": "MONEY T127 onward. Placeholders for CareerSim.",
+    "dayJobsPerWeek": 40
   }
 }

@@ -32,7 +32,7 @@ namespace BandCareer.Save.Tests
             Assert.That(list.All(x => x.Status == BandSaveStatus.Ready), Is.True);
             var second = list.Single(x => x.Path == b);
             Assert.That(second.Today.Value.Day, Is.EqualTo(21), "three weeks of Continue");
-            Assert.That(second.Funds, Is.EqualTo(50000));
+            Assert.That(second.Funds, Is.EqualTo(50000 + 3 * Career.Tuning.Money.DayJobsPerWeek), "three Mondays of day jobs (MONEY T127)");
             Assert.That(Path.GetFileName(b), Does.StartWith("second-band-"));
             Assert.That(Directory.GetFiles(Folder).Where(f => !f.EndsWith(BandLibrary.Extension)), Is.Empty, "no temp files left");
         }

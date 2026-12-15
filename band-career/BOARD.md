@@ -93,6 +93,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T83](tickets/T83-reassessment-trajectories.md) | S3: reassessment trajectories, per publication | todo | Mac (needs dotnet) | T44, T49 |
 | [T84](tickets/T84-album-shapes-concentration.md) | S3: album shapes (singles vehicle, beloved, album listener's) | todo | Mac (needs dotnet) | T42, T48 |
 | [T85](tickets/T85-devotion.md) | Devotion: depth of a following (design first) | design | Mac, then Yaniv + ChatGPT | T46 |
+| [T86](tickets/T86-voice-pass.md) | Voice pass: lighter, funnier, more rock and roll | todo | Mac | |
 | [T100](tickets/T100-world-data-regions-cities.md) | S5: world data: regions, cities, multi-city world | todo | Mac | T03, T04 |
 | [T101](tickets/T101-home-city-and-migration.md) | S5: home city and the save migration ("home fans") | todo | Mac | T100, T15 |
 | [T102](tickets/T102-fans-by-place-and-attendance.md) | S5: fans by place, attendance anywhere, fatigue from overlapping audiences | todo | Mac | T101 |

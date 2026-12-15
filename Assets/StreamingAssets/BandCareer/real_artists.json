@@ -1906,10 +1906,10 @@
    "key": "big star",
    "name": "Big Star",
    "aliases": [],
-   "scene": "pop",
+   "scene": "indie",
    "tier": "respected_cult",
    "affinities": {
-    "indie": 1,
+    "indie": 3,
     "rock": 2,
     "pop": 3,
     "punk": 0,
@@ -1919,8 +1919,8 @@
    },
    "branches": [
     "power pop",
-    "classic rock songwriting",
-    "modern pop"
+    "jangle & indie pop",
+    "classic rock songwriting"
    ],
    "soundLeaning": 5,
    "stature": 2,
@@ -1960,6 +1960,10 @@
    "source": "batch-01",
    "measured": [
     "aff_folk",
+    "aff_indie",
+    "branches"
+   ],
+   "overridden": [
     "aff_indie",
     "branches"
    ]

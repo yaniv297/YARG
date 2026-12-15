@@ -86,6 +86,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T76](tickets/T76-event-screens-histories.md) | S4: event screens: histories, people, digest | todo | Windows | T36, T50, T67 |
 | [T77](tickets/T77-artist-exclusions-support.md) | Real artists: player exclusion list, support role, Bones Garage | todo | Mac, Windows | T55, T61 |
 | [T78](tickets/T78-live-familiarity-reach.md) | S2: live familiarity helps a record's reach | todo | Mac (needs dotnet) | T52 |
+| [T79](tickets/T79-agent-built-career-venue.md) | Agent-built career venue (Unity batch mode, CC0 art, per-gig dressing) | todo | Windows laptop | T14, T37 |
 | [T100](tickets/T100-world-data-regions-cities.md) | S5: world data: regions, cities, multi-city world | todo | Mac | T03, T04 |
 | [T101](tickets/T101-home-city-and-migration.md) | S5: home city and the save migration ("home fans") | todo | Mac | T100, T15 |
 | [T102](tickets/T102-fans-by-place-and-attendance.md) | S5: fans by place, attendance anywhere, fatigue from overlapping audiences | todo | Mac | T101 |

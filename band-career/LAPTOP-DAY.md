@@ -164,7 +164,7 @@ From BOARD.md, the Windows screen tickets, in this order:
 6. **T21** Setlist builder + playing the gig. Moves `CareerSession` onto `BandSave` and retires `CareerDb`; closes T15's kill-mid-song check.
 7. **T22** Gig report.
 
-Then T23 Inbox, T24 Designer view, and T25 (first playtest). T36 (Records screens) and T37 (venue looks) come after.
+Then T23 Inbox, T24 Designer view, and T25 (first playtest). T36 (Records screens) and T37 (venue looks) come after. Then **T79**: an agent builds the career venue in Unity batch mode (research/yarg-venues-2026-12-16.md); Yaniv doesn't hand-build venues.
 
 ## 8. What to send back
 

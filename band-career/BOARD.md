@@ -96,7 +96,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T86](tickets/T86-voice-pass.md) | Voice pass: lighter, funnier, more rock and roll | todo | Mac | |
 | [T87](tickets/T87-fans-six-counts.md) | Fans: six counts, alienated and lost, era attachment | done | Mac (needs dotnet) | T46 |
 | [T88](tickets/T88-fans-climbing.md) | Fans: climbing through meaningful encounters | done (balance in T95) | Mac (needs dotnet) | T87 |
-| [T89](tickets/T89-fans-dormancy.md) | Fans: engagement, dormancy and reach | todo | Mac (needs dotnet) | T87 |
+| [T89](tickets/T89-fans-dormancy.md) | Fans: engagement, dormancy and reach | done (balance in T95) | Mac (needs dotnet) | T87 |
 | [T90](tickets/T90-fans-tier-behaviour.md) | Fans: what each tier does | todo | Mac (needs dotnet) | T87 |
 | [T91](tickets/T91-fans-change-resilience.md) | Fans: eras, alienation and devoted resilience | todo | Mac (needs dotnet) | T87, T88 |
 | [T92](tickets/T92-announcements-anticipation.md) | Announcements, anticipation and comebacks | todo | Mac (needs dotnet) | T89, T44 |

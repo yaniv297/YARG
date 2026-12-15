@@ -286,7 +286,7 @@ namespace BandCareer.Sim.Tests
             }
 
             int won = t2.Recordings.Sum(r => r.FansWon) + t2.Releases.Where(r => r.Album != null).Sum(r => r.Album.FansWon);
-            int gained = t2.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed) - 200;
+            int gained = t2.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed + f.Lost + f.ElsewhereLost) - 200;
             Assert.That(Rel(t2, album.Id).Album.FansWon, Is.GreaterThan(0), "the album won fans of its own");
             Assert.That(gained, Is.EqualTo(won).Within(3), "every fan was counted once, by singles or by the album");
         }

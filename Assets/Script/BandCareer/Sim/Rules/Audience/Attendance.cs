@@ -67,10 +67,11 @@ namespace BandCareer.Sim
                 if (!state.Fans.TryGetValue(scene.Id, out var fans) || fans.Total <= 0) continue;
                 double aff = venue.Affinity(scene.Id);
                 double pDev = Math.Min(1, a.PDevoted * scene.LiveCommitment), pCas = Math.Min(1, a.PCasual * scene.LiveCommitment);
-                double dev = fans.Devoted * pDev * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
-                double cas = fans.Casual * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
+                double dormantShare = world.Tuning.Fans.DormantAttendance; // FANS T89: dormant fans come rarely
+                double dev = (fans.Devoted + fans.DevotedDormant * dormantShare) * pDev * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
+                double cas = (fans.Casual + fans.CasualDormant * dormantShare) * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
                 double pEst = Math.Min(1, a.PEstablished * scene.LiveCommitment);
-                double est = fans.Established * pEst * (a.DevFloor + (1 - a.DevFloor) * aff) * estFatigue;
+                double est = (fans.Established + fans.EstablishedDormant * dormantShare) * pEst * (a.DevFloor + (1 - a.DevFloor) * aff) * estFatigue;
                 fansTotal += dev + est + cas;
                 var p = fanPart.Add(scene.Id, dev + est + cas, "affinity " + aff.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
                 if (scene.LiveCommitment != 1) p.Add("live commitment", scene.LiveCommitment);

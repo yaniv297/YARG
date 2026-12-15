@@ -138,7 +138,7 @@ namespace BandCareer.Sim.Tests
                 .Concat(Enumerable.Range(1, 9).Select(i => TestWorld.Lib("punk" + i, "Band " + i, "Punk " + i, "punk", 190)))
                 .ToArray();
             var s = TestWorld.NewBand(_career, 42, songs);
-            for (int gig = 0; gig < 16; gig++)
+            for (int gig = 0; gig < 30; gig++)
             {
                 s = ToGigDay(s, "punk-pub", latest: true);
                 // A real set list: the opener stays, the rest rotates.

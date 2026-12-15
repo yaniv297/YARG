@@ -66,6 +66,7 @@ namespace BandCareer.Sim
                     week.AddRange(PressWeek.Run(World, next, bd?.Add("press", 0)));
                     week.AddRange(ReassessWeek.Run(World, next, bd?.Add("reassessment", 0)));
                     week.AddRange(IdentityWeek.Run(World, next, bd?.Add("identity", 0)));
+                    FanEngagement.Run(World, next, bd?.Add("fan engagement", 0)); // FANS T89
                     week.AddRange(AlbumNews.Events(World, next, advance));
                     foreach (var ev in week)
                     {

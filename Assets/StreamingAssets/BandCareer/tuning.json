@@ -640,5 +640,18 @@
     "rosterSize": 220,
     "headliners": 30,
     "reversalChance": 0.05
+  },
+  "fans": {
+    "note": "FANS-devotion T89: engagement and dormancy (half-lives in weeks without anything reaching the fans). Placeholders for CareerSim.",
+    "casualDormantWeeks": 26,
+    "establishedDormantWeeks": 52,
+    "devotedDormantWeeks": 104,
+    "casualLostWeeks": 156,
+    "establishedLostWeeks": 520,
+    "devotedLostWeeks": 2600,
+    "gigReach": 0.5,
+    "listenReach": 0.5,
+    "reawaken": 0.3,
+    "dormantAttendance": 0.2
   }
 }

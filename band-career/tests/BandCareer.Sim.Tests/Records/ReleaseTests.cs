@@ -245,7 +245,7 @@ namespace BandCareer.Sim.Tests
             int won = Rec(s, a.Id).FansWon;
             var f = s.Fans["punk"];
             Assert.That(won, Is.GreaterThan(20));
-            int londonGain = f.Devoted + f.Casual - 1000;
+            int londonGain = f.Total + f.Lost - 1000; // FANS T89: dormant and lost fans still count as people won
             Assert.That(londonGain, Is.EqualTo(won * c.Tuning.Release.LondonShare).Within(won * 0.05 + 3));
             Assert.That(f.ElsewhereCasual, Is.GreaterThan(londonGain));
         }
@@ -294,7 +294,7 @@ namespace BandCareer.Sim.Tests
             }
 
             int won = s.Recordings.Sum(r => r.FansWon);
-            int gained = s.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed) - 200;
+            int gained = s.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed + f.Lost + f.ElsewhereLost) - 200;
             Assert.That(won, Is.GreaterThan(0));
             Assert.That(won, Is.LessThanOrEqualTo(c.World.Scenes.Count * world - 200), "nobody converts twice");
             Assert.That(gained, Is.EqualTo(won).Within(2), "every release fan was counted once");
@@ -317,7 +317,7 @@ namespace BandCareer.Sim.Tests
             var rec = Rec(s2, second.Id);
             Assert.That(rec.Scenes.Values.Sum(x => x.FansHeard), Is.GreaterThan(fansAfterFirst * 0.5), "the fans heard the new single, as new listeners");
             Assert.That(rec.FansWon, Is.Zero, "people who are already fans can't become fans again");
-            Assert.That(s2.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed), Is.EqualTo(fansAfterFirst), "some may lapse over the change of sound (S3), none are new");
+            Assert.That(s2.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed + f.Lost + f.ElsewhereLost), Is.EqualTo(fansAfterFirst), "some may lapse over the change of sound (S3) or move on (FANS T89), none are new");
         }
 
         [Test]

@@ -95,8 +95,7 @@ namespace BandCareer.Sim.Tests
             // day 0 is a Monday; a 7-day Continue crosses exactly one Monday (day 7)
             var r = c.Continue(s);
             Assert.That(r.State.Buzz, Is.EqualTo(0.8 * c.Tuning.Calendar.BuzzWeeklyDecay).Within(1e-9));
-            Assert.That(r.State.Fans["punk"].Devoted, Is.EqualTo(12));
-            Assert.That(r.State.Fans["punk"].Casual, Is.EqualTo(30));
+            Assert.That(r.State.Fans["punk"].Total + r.State.Fans["punk"].Lost, Is.EqualTo(42), "no fan appears or vanishes (some may go dormant, FANS T89)");
         }
 
         [Test] public void BuzzDoesNotFadeWhenNoMondayIsCrossed()

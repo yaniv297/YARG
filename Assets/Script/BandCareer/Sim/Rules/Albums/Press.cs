@@ -353,8 +353,10 @@ namespace BandCareer.Sim
         /// <summary>A quote-style line in its style and verdict band, steering away from lines the band's reviews have used.</summary>
         private static string Line(World world, CareerState s, Release rel, PublicationDef pub, VerdictBand band, Dictionary<string, AlbumAppealParts> appeal)
         {
-            var pool = AlbumWordTemplates.ReviewLines(pub.Style)[(int) band];
             var used = s.Press.Values.SelectMany(m => m.Reviews).OrderByDescending(r => r.Date.Day).Select(r => r.Line).Where(x => x != null).Take(40).ToList();
+            // The publication's own voice first, while one of its lines is still fresh for this band; then the shared style pool.
+            var own = pub.OwnLines(band.ToString().ToLowerInvariant());
+            var pool = own.Any(l => !used.Any(u => WordVariety.UsedIn(l, u))) ? own : AlbumWordTemplates.ReviewLines(pub.Style)[(int) band];
             var rng = Rng.For(s.Seed, "review-line", pub.Id, rel.Id);
 
             // The standout: the track its scenes like best.

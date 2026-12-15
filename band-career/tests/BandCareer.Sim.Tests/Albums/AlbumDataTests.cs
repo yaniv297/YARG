@@ -17,6 +17,24 @@ namespace BandCareer.Sim.Tests
                 Enumerable.Empty<LibrarySong>(), Live("publications.json"));
 
         [Test]
+        public void PublicationsOwnReviewLinesUseKnownBandsAndPlaceholdersAndNoBannedWords()
+        {
+            var bands = System.Enum.GetNames(typeof(VerdictBand)).Select(b => b.ToLowerInvariant()).ToHashSet();
+            foreach (var pub in LiveWorld().Publications)
+            foreach (var kv in pub.Lines ?? new Dictionary<string, string[]>())
+            {
+                Assert.That(bands, Does.Contain(kv.Key), pub.Id + ": unknown verdict band " + kv.Key);
+                foreach (var line in kv.Value)
+                {
+                    Assert.That(BannedWords.Find(line), Is.Null, pub.Id + ": banned word in: " + line);
+                    Assert.That(line, Does.Not.Match(@"\d"), pub.Id + ": numbers only through placeholders: " + line);
+                    foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(line, @"\{(\w+)\}"))
+                        Assert.That(new[] { "record", "song", "band" }, Does.Contain(m.Groups[1].Value), pub.Id + ": unknown placeholder in: " + line);
+                }
+            }
+        }
+
+        [Test]
         public void PublicationsLoadWithFifteenToTwentyOfManyKindsAndEveryScenesReachedByAtLeastTwo()
         {
             var world = LiveWorld();

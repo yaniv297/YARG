@@ -174,7 +174,6 @@ namespace BandCareer.Sim.Tests
         [Test]
         public void EventTextAvoidsTheBannedPhrasesAndNumbers()
         {
-            var banned = new[] { "landed", " land", "room", "moment", "electric", "testament", "palpable", "unforgettable", "—", "–" };
             var world = LiveWorld(null);
             var lines = world.Events.Archetypes.SelectMany(a => a.Variants.SelectMany(v => v.Lines)
                     .Concat(a.Options.Select(o => o.Label)).Concat(new[] { a.Name }))
@@ -185,7 +184,7 @@ namespace BandCareer.Sim.Tests
             var names = world.Events.Media.Select(m => m.Name).ToHashSet();
             foreach (var line in lines)
             {
-                foreach (var b in banned) Assert.That(line.ToLowerInvariant(), Does.Not.Contain(b), "banned phrase '" + b + "' in: " + line);
+                Assert.That(BannedWords.Find(line), Is.Null, "banned word in: " + line);
                 if (!names.Contains(line)) Assert.That(line, Does.Not.Match(@"\d"), "numbers come in through placeholders: " + line);
             }
 

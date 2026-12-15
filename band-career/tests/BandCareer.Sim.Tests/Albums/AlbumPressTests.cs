@@ -221,6 +221,30 @@ namespace BandCareer.Sim.Tests
             Assert.That(lines.Distinct().Count(), Is.GreaterThan(lines.Count / 2), "lines vary across records");
         }
 
+        [Test]
+        public void APublicationUsesItsOwnLinesFirstAndNoOtherPublicationBorrowsThem()
+        {
+            // Two fan-style publications share the fan pool; only the zine has lines of its own.
+            var pubs = Publications();
+            var zine = pubs.First(p => p.Id == "punk-zine");
+            foreach (var b in Enum.GetNames(typeof(VerdictBand)))
+                zine.Lines[b.ToLowerInvariant()] = new[] { "Zine says {record} is " + b.ToLowerInvariant() + ".", "Zine again: {song} on " + b.ToLowerInvariant() + " form." };
+            var c = new Career(Build(new Tuning(), pubs));
+            var keys = Keys("k", 8);
+            int own = 0;
+            for (ulong seed = 1; seed <= 6; seed++)
+            {
+                var (s, album) = Out(c, Known(c, seed, 30000, keys), 4, keys);
+                foreach (var r in c.Reviews(s, album.Id).Reviews)
+                {
+                    if (r.PublicationId == "punk-zine" && r.Line.StartsWith("Zine")) own++;
+                    if (r.PublicationId != "punk-zine") Assert.That(r.Line, Does.Not.StartWith("Zine"), r.PublicationId + " borrowed the zine's line");
+                }
+            }
+
+            Assert.That(own, Is.GreaterThan(0), "the zine reviewed in its own voice");
+        }
+
         // ---- memory ----
 
         [Test]

@@ -414,13 +414,11 @@ namespace BandCareer.Sim.Tests
         public void TemplatesAvoidBannedPhrases()
         {
             // Yaniv: no AI-sounding language. Never "landed"/"land" or "the room" (or "room" for a crowd), no em dashes.
-            var banned = new[] { "landed", " land", "room", "moment", "electric", "testament", "palpable", "unforgettable", "\u2014", "\u2013" };
             var all = AllTemplates().Values.SelectMany(x => x).ToList();
             Assert.That(all.Count, Is.GreaterThan(500));
             foreach (var line in all)
             {
-                foreach (var b in banned)
-                    Assert.That(line.ToLowerInvariant(), Does.Not.Contain(b), "banned phrase '" + b + "' in: " + line);
+                Assert.That(BannedWords.Find(line), Is.Null, "banned word in: " + line);
                 Assert.That(line, Does.Not.Match(@"\d"), "numbers only come in through placeholders: " + line);
             }
         }

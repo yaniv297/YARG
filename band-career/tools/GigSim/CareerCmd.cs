@@ -84,8 +84,8 @@ namespace GigSim
             bool detail = a.ContainsKey("detail");
             DiagOn = a.ContainsKey("diag");
             GigPattern = a.Get("gigs", "weekly");
-            BookingStyle = a.Get("booking", "ambitious");
-            if (BookingStyle != "ambitious") Console.WriteLine("Booking style: " + BookingStyle + " (conservative = rooms it expects to sell out; balanced = rooms it expects three-quarters full; ambitious = the biggest that accepts)");
+            BookingStyle = a.Get("booking", "balanced"); // 12-16: benchmarks use balanced booking (ChatGPT); ambitious was the old default
+            Console.WriteLine("Booking style: " + BookingStyle + " (conservative = rooms it expects to sell out; balanced = rooms it expects three-quarters full; ambitious = the biggest that accepts)");
             if (GigPattern != "weekly") Console.WriteLine("Gig pattern: " + GigPattern + " (weekly = book whenever possible; monthly = at most one gig every four weeks; studiofirst = no gigs in year one, then weekly)");
             FlopPlays = a.Dbl("flopplays", FlopPlays);
             Override(rig.World, a.Get("set", ""));
@@ -644,7 +644,7 @@ namespace GigSim
 
         /// <summary>12-16: how often the band gigs, crossed with every release strategy (--gigs weekly|monthly|studiofirst).</summary>
         static string GigPattern = "weekly";
-        static string BookingStyle = "ambitious";
+        static string BookingStyle = "balanced";
         static readonly int[] CrowdMarks = { 50, 100, 250, 500, 1000, 5000 };
 
         static Func<Player, bool> PatternBook(VenueFn venues)

@@ -33,11 +33,13 @@ How full the room is becomes part of the night. A packed room has atmosphere: th
 
 ## Implementation Decisions
 
-- **Fill:** attendance / capacity, with demand above capacity counted as packed (turned away > 0). Three bands: packed (fill at or near capacity), comfortable, and thin (well under half full).
-- **Atmosphere in reception:** a fill-based term added to every crowd group's reaction: a bonus for packed rooms, nothing in the middle, a penalty for thin ones. Small enough that a great set in a thin room still goes down well; never turns a bad set into a good one.
+- **Fill:** attendance / capacity, with demand above capacity counted as packed (turned away > 0). **A continuous occupancy curve, not bands or a sell-out bonus** (ChatGPT, 2026-12-16): 98% full feels practically the same as 100%. No large artificial bonus: the effect is a nuance, and the exposure of a bigger room stays real.
+- **Venue type moderates it:** a sweaty punk club or small music pub feels the curve most; a seated theatre or concert hall much less (a seated hall two-thirds full can still feel fine). Venues get a small `atmosphere` sensitivity by kind (data in the city files or derived from the venue's kind).
+- **Atmosphere in reception:** a fill-based term (from the occupancy curve, times the venue's sensitivity) added to every crowd group's reaction: positive for full rooms, about nothing in the middle, negative for thin ones. Small enough that a great set in a thin room still goes down well; never turns a bad set into a good one.
 - **Conversion:** new faces to casual, casual to established, established to devoted, all multiplied by an atmosphere factor from fill (above 1 when packed, below 1 when thin). It multiplies the existing meaningful-encounter factor (FANS T88), so a packed room of beloved songs is the best night there is.
 - **Turned away:** people turned away are remembered per scene and venue area as pending demand that decays over a few weeks; they come to the band's next London gig more readily. No new people are invented: they are the band's fans and locals who already wanted in.
 - **Buzz:** today's fullness x reaction stays; a sold-out show adds a fixed extra.
+- **Song attachment and coming back:** a full room raises the night's attachment to the songs played (sing-alongs) and the chance attendees come again, both from the same curve.
 - **Promoters:** a sold-out show warms the venue's relationship (acceptance share or wariness), alongside existing booking rules.
 - **Exposure stays:** a big room still holds more regulars and new faces; the trade-off is that a thinner room converts a smaller share of them.
 - **Words:** gig reports get lines for packed, sold out with people turned away, and thin rooms (VOICE.md; several of these pools already exist and can carry it).

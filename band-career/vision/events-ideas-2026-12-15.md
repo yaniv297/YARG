@@ -95,3 +95,6 @@ The source list for the events engine. Decisions are in DECISIONS.md "Random eve
 
 ## Example decision
 A well-known electronic act invites you to support them at a 1,500-capacity venue. Little audience overlap, but they liked the atmospheric material on your latest album. 25-minute set, audience familiarity very low, musical fit uncertain. Accept, or decline with no penalty. The real decision is which songs you play.
+
+## Added 2026-12-16
+- **The first-ever show (studio-first bands):** a band that built a real following on records before playing live gets news about the unusual anticipation around its first-ever live performance: tickets going fast, fans travelling in, a writer who wants to be there. Scales with the demand records built (CareerSim part 1: 2,000 record fans can sell out an 800 room at gig one).

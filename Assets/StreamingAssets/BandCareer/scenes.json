@@ -24,6 +24,13 @@
           ]
         },
         {
+          "name": "power pop",
+          "songs": [
+            "rb:1005700135",
+            "at:the pretenders|brass in pocket"
+          ]
+        },
+        {
           "name": "shoegaze & dream pop",
           "albumShape": { "variation": -0.5, "development": 0.0, "length": 0.0 },
           "songs": [
@@ -272,13 +279,6 @@
             "rb:1005624",
             "rb:1010239",
             "rb:1675600602"
-          ]
-        },
-        {
-          "name": "power pop",
-          "songs": [
-            "rb:1005700135",
-            "at:the pretenders|brass in pocket"
           ]
         },
         {

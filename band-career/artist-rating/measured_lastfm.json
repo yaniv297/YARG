@@ -2801,7 +2801,8 @@
     "rock",
     "alternative",
     "art rock",
-    "alternative rock"
+    "alternative rock",
+    "funk"
    ],
    "countryRanks": {
     "us": 285,
@@ -3085,14 +3086,16 @@
     "prog": 0
    },
    "branches": [
-    "alternative rock"
+    "alternative rock",
+    "funk pop"
    ],
    "tagsUsed": [
     "alternative",
     "rock",
     "alternative rock",
     "indie",
-    "indie rock"
+    "indie rock",
+    "funk"
    ],
    "countryRanks": {
     "us": 789,
@@ -3219,16 +3222,16 @@
    "affinities": {
     "indie": 2,
     "rock": 3,
-    "pop": 2,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
     "folk": 0,
     "prog": 0
    },
    "branches": [
-    "jangle & indie pop",
     "power pop",
-    "classic rock songwriting"
+    "classic rock songwriting",
+    "modern pop"
    ],
    "tagsUsed": [
     "power pop",
@@ -3358,16 +3361,16 @@
    "affinities": {
     "indie": 3,
     "rock": 0,
-    "pop": 1,
+    "pop": 0,
     "punk": 0,
     "metal": 0,
     "folk": 0,
     "prog": 0
    },
    "branches": [
-    "jangle & indie pop",
+    "power pop",
     "alternative rock",
-    "power pop"
+    "jangle & indie pop"
    ],
    "tagsUsed": [
     "power pop",
@@ -3863,8 +3866,8 @@
    },
    "branches": [
     "alternative rock",
-    "jangle & indie pop",
-    "power pop"
+    "power pop",
+    "77 punk"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -4558,7 +4561,7 @@
    "branches": [
     "alternative rock",
     "jangle & indie pop",
-    "proto-punk & garage"
+    "power pop"
    ],
    "tagsUsed": [
     "indie rock",
@@ -5077,8 +5080,8 @@
    },
    "branches": [
     "alternative rock",
-    "jangle & indie pop",
-    "power pop"
+    "power pop",
+    "jangle & indie pop"
    ],
    "tagsUsed": [
     "indie rock",
@@ -6795,12 +6798,14 @@
    },
    "branches": [
     "alternative rock",
+    "funk pop",
     "77 punk"
    ],
    "tagsUsed": [
     "rock",
     "alternative rock",
     "alternative",
+    "funk",
     "punk"
    ],
    "countryRanks": {
@@ -9130,9 +9135,9 @@
     "prog": 0
    },
    "branches": [
+    "power pop",
     "glam",
-    "jangle & indie pop",
-    "power pop"
+    "big ballads"
    ],
    "tagsUsed": [
     "power pop",
@@ -9158,7 +9163,7 @@
    "affinities": {
     "indie": 3,
     "rock": 2,
-    "pop": 0,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
     "folk": 0,
@@ -9166,13 +9171,14 @@
    },
    "branches": [
     "alternative rock",
-    "southern & boogie",
-    "classic hard rock"
+    "funk pop",
+    "southern & boogie"
    ],
    "tagsUsed": [
     "indie",
     "indie rock",
     "rock",
+    "funk",
     "blues",
     "blues rock",
     "alternative",
@@ -9667,11 +9673,12 @@
     "prog": 0
    },
    "branches": [
+    "funk pop",
     "modern pop",
-    "soul & motown pop",
-    "synth pop"
+    "soul & motown pop"
    ],
    "tagsUsed": [
+    "funk",
     "pop",
     "soul",
     "rock",
@@ -9765,11 +9772,12 @@
    },
    "branches": [
     "soul & motown pop",
-    "modern pop",
-    "troubadours"
+    "funk pop",
+    "modern pop"
    ],
    "tagsUsed": [
     "soul",
+    "funk",
     "motown",
     "pop",
     "rnb",
@@ -10250,10 +10258,12 @@
     "prog": 0
    },
    "branches": [
-    "soul & motown pop"
+    "soul & motown pop",
+    "funk pop"
    ],
    "tagsUsed": [
     "soul",
+    "funk",
     "motown",
     "rnb",
     "r&b"
@@ -11325,8 +11335,8 @@
    },
    "branches": [
     "alternative rock",
-    "jangle & indie pop",
-    "power pop"
+    "power pop",
+    "college & modern punk"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -12505,9 +12515,9 @@
     "prog": 0
    },
    "branches": [
-    "jangle & indie pop",
+    "power pop",
     "alternative rock",
-    "power pop"
+    "modern pop"
    ],
    "tagsUsed": [
     "power pop",
@@ -12669,7 +12679,7 @@
    "branches": [
     "classic rock songwriting",
     "prog rock",
-    "jangle & indie pop"
+    "power pop"
    ],
    "tagsUsed": [
     "classic rock",
@@ -13031,10 +13041,12 @@
     "prog": 0
    },
    "branches": [
+    "funk pop",
     "soul & motown pop",
     "space rock"
    ],
    "tagsUsed": [
+    "funk",
     "soul",
     "psychedelic"
    ],
@@ -13065,11 +13077,12 @@
    },
    "branches": [
     "disco & dance",
-    "soul & motown pop",
-    "avant & fusion"
+    "funk pop",
+    "soul & motown pop"
    ],
    "tagsUsed": [
     "disco",
+    "funk",
     "soul",
     "dance",
     "rock",
@@ -13237,10 +13250,12 @@
     "prog": 0
    },
    "branches": [
-    "soul & motown pop"
+    "soul & motown pop",
+    "funk pop"
    ],
    "tagsUsed": [
     "soul",
+    "funk",
     "rnb",
     "motown"
    ],
@@ -13326,10 +13341,12 @@
     "prog": 0
    },
    "branches": [
-    "soul & motown pop"
+    "soul & motown pop",
+    "funk pop"
    ],
    "tagsUsed": [
     "soul",
+    "funk",
     "motown",
     "rnb",
     "r&b"
@@ -13383,11 +13400,12 @@
    },
    "branches": [
     "soul & motown pop",
-    "troubadours",
-    "southern & boogie"
+    "funk pop",
+    "troubadours"
    ],
    "tagsUsed": [
     "soul",
+    "funk",
     "rnb",
     "singer-songwriter",
     "blues"
@@ -13477,10 +13495,12 @@
    },
    "branches": [
     "synth pop",
+    "funk pop",
     "disco & dance"
    ],
    "tagsUsed": [
     "synthpop",
+    "funk",
     "disco"
    ],
    "countryRanks": {
@@ -13809,16 +13829,16 @@
    "affinities": {
     "indie": 3,
     "rock": 0,
-    "pop": 1,
+    "pop": 0,
     "punk": 0,
     "metal": 0,
     "folk": 0,
     "prog": 0
    },
    "branches": [
-    "jangle & indie pop",
     "alternative rock",
-    "power pop"
+    "power pop",
+    "jangle & indie pop"
    ],
    "tagsUsed": [
     "power pop",
@@ -17578,7 +17598,7 @@
    "affinities": {
     "indie": 3,
     "rock": 0,
-    "pop": 1,
+    "pop": 0,
     "punk": 0,
     "metal": 0,
     "folk": 0,
@@ -17586,8 +17606,8 @@
    },
    "branches": [
     "alternative rock",
-    "jangle & indie pop",
-    "power pop"
+    "power pop",
+    "troubadours"
    ],
    "tagsUsed": [
     "power pop",
@@ -17608,9 +17628,9 @@
    "playcount": 1779009,
    "stature": 2,
    "affinities": {
-    "indie": 1,
+    "indie": 2,
     "rock": 0,
-    "pop": 1,
+    "pop": 0,
     "punk": 3,
     "metal": 0,
     "folk": 0,
@@ -17618,8 +17638,8 @@
    },
    "branches": [
     "77 punk",
-    "jangle & indie pop",
-    "power pop"
+    "power pop",
+    "pop punk"
    ],
    "tagsUsed": [
     "power pop",
@@ -27885,12 +27905,14 @@
    },
    "branches": [
     "avant & fusion",
+    "funk pop",
     "prog rock"
    ],
    "tagsUsed": [
     "jazz",
     "fusion",
     "jazz fusion",
+    "funk",
     "progressive rock",
     "progressive"
    ],
@@ -28565,6 +28587,7 @@
     "pop",
     "dance",
     "soul",
+    "funk",
     "rock"
    ],
    "countryRanks": {

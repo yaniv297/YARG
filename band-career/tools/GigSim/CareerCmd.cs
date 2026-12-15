@@ -84,6 +84,8 @@ namespace GigSim
             bool detail = a.ContainsKey("detail");
             DiagOn = a.ContainsKey("diag");
             GigPattern = a.Get("gigs", "weekly");
+            Promo = a.Get("promo", "");
+            if (Promo != "") Console.WriteLine("Promotion for every single: " + Promo + " (none; small = small campaign + radio pitch; big = big campaign + video + radio pitch)");
             BookingStyle = a.Get("booking", "balanced"); // 12-16: benchmarks use balanced booking (ChatGPT); ambitious was the old default
             Console.WriteLine("Booking style: " + BookingStyle + " (conservative = rooms it expects to sell out; balanced = rooms it expects three-quarters full; ambitious = the biggest that accepts)");
             if (GigPattern != "weekly") Console.WriteLine("Gig pattern: " + GigPattern + " (weekly = book whenever possible; monthly = at most one gig every four weeks; studiofirst = no gigs in year one, then weekly)");
@@ -645,6 +647,8 @@ namespace GigSim
         /// <summary>12-16: how often the band gigs, crossed with every release strategy (--gigs weekly|monthly|studiofirst).</summary>
         static string GigPattern = "weekly";
         static string BookingStyle = "balanced";
+        /// <summary>12-16: --promo none|small|big overrides every strategy's promotion (the investment benchmark); empty = the strategy's own.</summary>
+        static string Promo = "";
         static readonly int[] CrowdMarks = { 50, 100, 250, 500, 1000, 5000 };
 
         static Func<Player, bool> PatternBook(VenueFn venues)
@@ -683,6 +687,11 @@ namespace GigSim
                 case "inconsistent":
                     every = rng.Int(45, 270); promoteSmall = rng.Chance(0.5); pitch = rng.Chance(0.5); break;
             }
+
+            // 12-16 investment benchmark (--promo): the same promotion for every single, whatever the strategy.
+            if (Promo == "none") { promoteSmall = false; pitch = false; big = false; video = false; }
+            else if (Promo == "small") { promoteSmall = true; pitch = true; big = false; video = false; }
+            else if (Promo == "big") { promoteSmall = false; pitch = true; big = true; video = true; }
 
             EnsureMaterial(rig, p, strategy, run, pct);
             var unreleased = Unreleased(rig, p);

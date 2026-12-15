@@ -25,5 +25,25 @@ namespace BandCareer.Sim
         public double Reawaken = 0.3;
         /// <summary>Dormant fans come to gigs at this share of their tier's rate.</summary>
         public double DormantAttendance = 0.2;
+
+        // ---- T90: what each tier does with records ----
+        /// <summary>A new release's follow rate (the share of fans who hear it in a week) times this, by tier.</summary>
+        public double FollowCasual = 0.6;
+        public double FollowEstablished = 1.0;
+        public double FollowDevoted = 1.3;
+        /// <summary>Older records (the catalogue rate) times this, by tier: devoted fans dig into deep cuts, casual ones rarely.</summary>
+        public double DeepCasual = 0.3;
+        public double DeepEstablished = 1.0;
+        public double DeepDevoted = 1.6;
+        /// <summary>Dormant fans follow at this share of their tier.</summary>
+        public double DormantFollow = 0.3;
+        /// <summary>Word of mouth from fans who took to a record, by tier (the public's is 1): devoted fans talk about it most.</summary>
+        public double TalkEstablished = 1.5;
+        public double TalkDevoted = 2.5;
+        /// <summary>
+        /// Word of mouth spilling into other scenes goes by how compatible the record is with each (appeal above the liking
+        /// midpoint) times its size; this floor keeps a little cross-scene discovery always possible.
+        /// </summary>
+        public double SpillCompatFloor = 0.05;
     }
 }

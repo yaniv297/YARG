@@ -40,7 +40,7 @@ namespace BandCareer.Sim.Tests
                 .Concat(s.Repertoire.Keys.Select(k => Take(k, 0.96)))).State;
             Assert.That(s.Repertoire.Values.All(e => RepertoireRules.IsMastered(e, c.Tuning)), Is.True);
             s.Funds = funds;
-            if (fans > 0) s.Fans[scene] = new SceneFans { Casual = fans };
+            if (fans > 0) s.Fans[scene] = new SceneFans { Established = fans }; // FANS T90: established fans follow releases at the base rate
             return s;
         }
 

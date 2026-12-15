@@ -135,7 +135,7 @@ namespace BandCareer.Sim.Tests
             var s = c.CreateBand("Album Band", 42, new GameDate(0), keys.Select(Song));
             s = c.RecordRehearsal(s, keys.Select(k => Take(k, 1.0, true))).State;
             s.Funds = 100000;
-            s.Fans["punk"] = new SceneFans { Casual = 500 };
+            s.Fans["punk"] = new SceneFans { Established = 500 }; // FANS T90: base follow rate
             return s;
         }
 

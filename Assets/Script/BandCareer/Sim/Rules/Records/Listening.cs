@@ -134,7 +134,9 @@ namespace BandCareer.Sim
                     // The band's own fans (and those who heard it on an EP or album last week, S3).
                     double unheardFans = Math.Max(0, F - aud.FansHeard);
                     double extraFollow = promo.TryGetValue(("follow", sc), out var cf) && F > 0 ? 1 - Math.Exp(-cf / F) : 0;
-                    double rate = followRate.TryGetValue(rec.Id, out var fr) ? fr : catalogue;
+                    bool current = followRate.TryGetValue(rec.Id, out var fr);
+                    // T90: a scene's fans hear new releases and dig into older ones by their mix of tiers.
+                    double rate = Math.Min(1, (current ? fr : catalogue) * FanTiers.Follow(world.Tuning, s, sc, deep: !current));
                     double fromRecord = aud.PendingFans > 0 && F > 0 ? Math.Exp(-aud.PendingFans / F) : 1;
                     aud.PendingFans = 0;
                     double notFollowing = (1 - rate) * (1 - extraFollow) * fromRecord;
@@ -218,7 +220,8 @@ namespace BandCareer.Sim
                     aud.Core *= t.CoreRetain;
 
                     // Word of mouth for next week comes only from this week's newly engaged.
-                    double w = newEngaged * t.Wom * att + liveNew * likeFans * t.Wom * t.LiveFamiliarWom;
+                    // T90: fans who took to it talk by tier (devoted most); the public as before.
+                    double w = (engagedPublic + engagedFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att + liveNew * likeFans * t.Wom * t.LiveFamiliarWom;
                     if (w > 0) wom[sc] = w;
                     newEngagedAll += newEngaged;
 
@@ -227,7 +230,7 @@ namespace BandCareer.Sim
                     listens += aud.LastListens;
                 }
 
-                SpreadWordOfMouth(t, rec, wom, scenes);
+                SpreadWordOfMouth(world, s, rec, wom, scenes);
                 Clean(rec);
 
                 rec.WeeklyListens.Add(listens);
@@ -540,14 +543,18 @@ namespace BandCareer.Sim
 
         // ---- word of mouth ----
 
-        private static void SpreadWordOfMouth(ReleaseTuning t, Recording rec, Dictionary<string, double> wom, List<string> scenes)
+        /// <summary>T90: what spills into other scenes goes by their size times how compatible the record is there (a floor keeps crossovers possible).</summary>
+        private static void SpreadWordOfMouth(World world, CareerState s, Recording rec, Dictionary<string, double> wom, List<string> scenes)
         {
+            var t = world.Tuning.Release;
+            var weight = scenes.ToDictionary(x => x, x => FanTiers.SpillWeight(world.Tuning, WorldSize(t, x), Appeal(world, s, rec, x)));
             foreach (var kv in wom)
             {
                 rec.In(kv.Key).Pending += kv.Value * (1 - t.WomSpill);
                 var others = scenes.Where(x => x != kv.Key).ToList();
-                double sum = others.Sum(x => WorldSize(t, x));
-                foreach (var o in others) rec.In(o).Pending += kv.Value * t.WomSpill * WorldSize(t, o) / sum;
+                double sum = others.Sum(x => weight[x]);
+                if (sum <= 0) continue;
+                foreach (var o in others) rec.In(o).Pending += kv.Value * t.WomSpill * weight[o] / sum;
             }
         }
 

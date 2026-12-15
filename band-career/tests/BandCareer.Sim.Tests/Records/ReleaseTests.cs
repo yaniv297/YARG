@@ -25,7 +25,7 @@ namespace BandCareer.Sim.Tests
             var s = TestWorld.NewBand(c, seed, TestWorld.Loud, TestWorld.Quiet, TestWorld.Hook, TestWorld.Twisty, TestWorld.Middle);
             s = c.RecordRehearsal(s, s.Repertoire.Keys.Select(k => Take(k, 1.0, true))).State;
             s.Funds = funds;
-            if (fans > 0) s.Fans[scene] = new SceneFans { Casual = fans };
+            if (fans > 0) s.Fans[scene] = new SceneFans { Established = fans }; // FANS T90: established fans follow releases at the base rate
             return s;
         }
 

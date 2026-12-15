@@ -111,7 +111,8 @@ namespace BandCareer.Sim
                     // 1-2. Exposure: the band's fans, then everyone else (saturating on the scene's people not yet reached).
                     double unheardFans = Math.Max(0, F - aud.FansHeard);
                     double extraFollow = promo.TryGetValue(("follow", sc), out var cf) && F > 0 ? 1 - Math.Exp(-cf / F) : 0;
-                    double fanNew = unheardFans * (1 - (1 - rate) * (1 - extraFollow));
+                    double tierRate = Math.Min(1, rate * FanTiers.Follow(world.Tuning, s, sc, deep: false)); // T90: by the fans' tiers
+                    double fanNew = unheardFans * (1 - (1 - tierRate) * (1 - extraFollow));
                     double contacts = aud.Pending + (promo.TryGetValue(("public", sc), out var pc) ? pc : 0) + (spill.TryGetValue(sc, out var sp) ? sp : 0);
                     aud.Pending = 0;
                     double unheard = Math.Max(0, Wp - aud.PublicHeard);
@@ -233,7 +234,7 @@ namespace BandCareer.Sim
                     aud.Core *= t.CoreRetain;
 
                     // 8. Word of mouth only from this week's newly committed.
-                    double w = newCommitted * t.Wom * att;
+                    double w = (committedPublic + committedFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att; // T90: devoted fans talk most
                     if (w > 0) wom[sc] = w;
 
                     aud.LastListens = (int) Math.Round(plays);

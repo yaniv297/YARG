@@ -80,6 +80,7 @@
   },
   "attendance": {
     "pDevoted": 0.6,
+    "pEstablished": 0.5,
     "pCasual": 0.35,
     "devFloor": 0.7,
     "casFloor": 0.25,
@@ -89,7 +90,9 @@
     "fanFatigue": {
       "casualUnder7": 0.75,
       "casualUnder14": 0.9,
-      "devotedUnder7": 0.9
+      "devotedUnder7": 0.9,
+      "establishedUnder7": 0.85,
+      "establishedUnder14": 0.95
     },
     "venueFatigue": {
       "under14": 0.5,
@@ -103,6 +106,7 @@
     "wRecog": 0.03,
     "wAttach": 0.25,
     "devotedWarmth": 0.05,
+    "establishedWarmth": 0.025,
     "reactionNoise": 0.05,
     "skipReaction": -0.3,
     "skipMinutes": 1,
@@ -152,6 +156,12 @@
   "resolution": {
     "convLocal": 1.0,
     "convCasual": 1.0,
+    "convEstablished": 0.6,
+    "meaningFloor": 0.35,
+    "meaningRecentGigs": 4,
+    "meaningBeloved": 0.5,
+    "meaningSameSet": 0.8,
+    "meaningRepeatDecay": 0.75,
     "attachRate": 0.25,
     "badGig": -0.15,
     "badGigCasualLoss": 0.3,
@@ -425,7 +435,8 @@
     "singleSpill": 0.25,
     "liveSpill": 0.3,
     "fanConv": 0.12,
-    "devotedShare": 0.3,
+    "instantDevoted": 0.3,
+    "instantEstablished": 0.45,
     "campaignSmallCost": 300,
     "campaignBigCost": 1000,
     "campaignSmallReach": 2500.0,

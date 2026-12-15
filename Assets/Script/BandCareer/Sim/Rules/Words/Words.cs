@@ -214,7 +214,7 @@ namespace BandCareer.Sim
             }
 
             double friends = crowd.Count(CrowdGroup.Friends) / (double) att;
-            double fans = (crowd.Count(CrowdGroup.Devoted) + crowd.Count(CrowdGroup.Casual)) / (double) att;
+            double fans = (crowd.Count(CrowdGroup.Devoted) + crowd.Count(CrowdGroup.Established) + crowd.Count(CrowdGroup.Casual)) / (double) att;
             double locals = crowd.Count(CrowdGroup.Local) / (double) att;
             if (friends >= FriendsShare) return WordTemplates.CtxFriends;
             bool mention = rng.Chance(CommonContextChance);

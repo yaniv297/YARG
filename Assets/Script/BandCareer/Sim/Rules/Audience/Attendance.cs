@@ -49,17 +49,19 @@ namespace BandCareer.Sim
             raw.Add(friends);
 
             // ---- fans, by scene ----
-            double casFatigue = 1, devFatigue = 1;
+            double casFatigue = 1, devFatigue = 1, estFatigue = 1;
             int? daysSinceGig = lastGig.HasValue ? date.DaysSince(lastGig.Value) : (int?) null;
             if (daysSinceGig.HasValue)
             {
-                if (daysSinceGig.Value < 7) { casFatigue = a.FanFatigue.CasualUnder7; devFatigue = a.FanFatigue.DevotedUnder7; }
-                else if (daysSinceGig.Value < 14) { casFatigue = a.FanFatigue.CasualUnder14; }
+                if (daysSinceGig.Value < 7) { casFatigue = a.FanFatigue.CasualUnder7; devFatigue = a.FanFatigue.DevotedUnder7; estFatigue = a.FanFatigue.EstablishedUnder7; }
+                else if (daysSinceGig.Value < 14) { casFatigue = a.FanFatigue.CasualUnder14; estFatigue = a.FanFatigue.EstablishedUnder14; }
             }
 
             var fanPart = bd.Add("Fans", 0, daysSinceGig.HasValue ? daysSinceGig.Value + " days since last gig" : "no gig yet");
             fanPart.Add("fan fatigue devoted", devFatigue);
+            fanPart.Add("fan fatigue established", estFatigue);
             fanPart.Add("fan fatigue casual", casFatigue);
+            double fansTotal = 0;
             foreach (var scene in world.Scenes)
             {
                 if (!state.Fans.TryGetValue(scene.Id, out var fans) || fans.Total <= 0) continue;
@@ -67,17 +69,23 @@ namespace BandCareer.Sim
                 double pDev = Math.Min(1, a.PDevoted * scene.LiveCommitment), pCas = Math.Min(1, a.PCasual * scene.LiveCommitment);
                 double dev = fans.Devoted * pDev * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
                 double cas = fans.Casual * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
-                var p = fanPart.Add(scene.Id, dev + cas, "affinity " + aff.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
+                double pEst = Math.Min(1, a.PEstablished * scene.LiveCommitment);
+                double est = fans.Established * pEst * (a.DevFloor + (1 - a.DevFloor) * aff) * estFatigue;
+                fansTotal += dev + est + cas;
+                var p = fanPart.Add(scene.Id, dev + est + cas, "affinity " + aff.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
                 if (scene.LiveCommitment != 1) p.Add("live commitment", scene.LiveCommitment);
                 p.Add("devoted", dev);
+                if (est > 0) p.Add("established", est);
                 p.Add("casual", cas);
                 demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Devoted });
                 raw.Add(dev);
+                demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Established });
+                raw.Add(est);
                 demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Casual });
                 raw.Add(cas);
             }
 
-            fanPart.Value = fanPart.Parts.Where(p => p.Parts.Count == 2).Sum(p => p.Value);
+            fanPart.Value = fansTotal;
 
             // ---- curious locals ----
             double venueFatigue = 1;
@@ -135,7 +143,7 @@ namespace BandCareer.Sim
             int room = venue.Capacity;
             var groups = new[]
             {
-                demand.Where(s => s.Group == CrowdGroup.Friends || s.Group == CrowdGroup.Devoted).ToList(),
+                demand.Where(s => s.Group == CrowdGroup.Friends || s.Group == CrowdGroup.Devoted || s.Group == CrowdGroup.Established).ToList(),
                 demand.Where(s => s.Group == CrowdGroup.Casual).ToList(),
                 demand.Where(s => s.Group == CrowdGroup.Local).ToList(),
             };

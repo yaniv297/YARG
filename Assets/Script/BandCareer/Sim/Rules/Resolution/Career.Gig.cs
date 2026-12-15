@@ -22,11 +22,16 @@ namespace BandCareer.Sim
     public sealed class SceneFanChange
     {
         public string SceneId;
-        public int DevotedBefore, CasualBefore;
+        public int DevotedBefore, CasualBefore, EstablishedBefore;
         public int NewCasual;
+        /// <summary>Casual fans who became established tonight (FANS T88; before T88 this was casual → devoted).</summary>
         public int Promoted;
+        /// <summary>FANS T88: established fans who became devoted tonight.</summary>
+        public int Deepened;
+        /// <summary>FANS T88: how meaningful the night was for this scene's fans (0..1): new or beloved songs, not a repeated set.</summary>
+        public double Meaning = 1;
         public int DriftedAway;
-        public int DevotedAfter, CasualAfter;
+        public int DevotedAfter, CasualAfter, EstablishedAfter;
         /// <summary>Minutes-weighted reaction of this scene's locals and fans (null where none came).</summary>
         public double? LocalReaction, CasualReaction;
     }
@@ -178,6 +183,7 @@ namespace BandCareer.Sim
             }
 
             var heard = result.Slots.Where(s => s.Reaction != null).ToList();
+            var setKeys = heard.Where(l => l.Performance.Outcome != SlotOutcome.Skipped).Select(l => l.SongKey).Distinct().ToList();
             var reactions = heard.Select(s => s.Reaction).ToList();
             double setMinutes = heard.Where(s => s.Performance.Outcome != SlotOutcome.Skipped).Sum(s => s.Reaction.Minutes);
             double slotMinutes = World.SlotMinutes(venue);
@@ -250,9 +256,12 @@ namespace BandCareer.Sim
                     SceneId = sceneId,
                     DevotedBefore = fans.Devoted,
                     CasualBefore = fans.Casual,
+                    EstablishedBefore = fans.Established,
                 };
                 var rLocal = ConversionReaction(fanReaction, sceneId, CrowdGroup.Local, t.Resolution.StandoutWeight);
                 var rCasual = ConversionReaction(fanReaction, sceneId, CrowdGroup.Casual, t.Resolution.StandoutWeight);
+                var rEstablished = ConversionReaction(fanReaction, sceneId, CrowdGroup.Established, t.Resolution.StandoutWeight);
+                change.Meaning = Meaning(next, setKeys, sceneId);
                 change.LocalReaction = rLocal;
                 change.CasualReaction = rCasual;
                 var part = fansPart.Add(sceneId, 0);
@@ -278,13 +287,23 @@ namespace BandCareer.Sim
                         part.Add("locals -> casual", change.NewCasual, Num(want) + " expected from " + Num(newcomers) + " new faces at r " + Num(rLocal.Value));
                     }
 
+                    double devotion = World.Scenes.FirstOrDefault(x => x.Id == sceneId)?.Devotion ?? 1;
                     if (rCasual.HasValue && casualThere > 0)
                     {
-                        double devotion = World.Scenes.FirstOrDefault(x => x.Id == sceneId)?.Devotion ?? 1;
-                        double want = casualThere * t.Resolution.ConvCasual * t.Resolution.Conversion(rCasual.Value) * devotion * room * coverage;
+                        double want = casualThere * t.Resolution.ConvCasual * t.Resolution.Conversion(rCasual.Value) * devotion * room * coverage * change.Meaning;
                         change.Promoted = Math.Min(fans.Casual, Whole(want, ref rng));
-                        part.Add("casual -> devoted", change.Promoted, Num(want) + " expected from " + casualThere + " casual at r " + Num(rCasual.Value)
-                                                                       + (devotion != 1 ? ", scene devotion " + Num(devotion) : ""));
+                        part.Add("casual -> established", change.Promoted, Num(want) + " expected from " + casualThere + " casual at r " + Num(rCasual.Value)
+                                                                           + (devotion != 1 ? ", scene devotion " + Num(devotion) : "")
+                                                                           + ", meaning " + Num(change.Meaning));
+                    }
+
+                    int establishedThere = crowd.Count(CrowdGroup.Established, sceneId);
+                    if (rEstablished.HasValue && establishedThere > 0)
+                    {
+                        // FANS T88: the next step is harder (convEstablished), and needs a meaningful night just the same.
+                        double want = establishedThere * t.Resolution.ConvEstablished * t.Resolution.Conversion(rEstablished.Value) * devotion * coverage * change.Meaning;
+                        change.Deepened = Math.Min(fans.Established, Whole(want, ref rng));
+                        part.Add("established -> devoted", change.Deepened, Num(want) + " expected from " + establishedThere + " established at r " + Num(rEstablished.Value));
                     }
                 }
 
@@ -297,9 +316,11 @@ namespace BandCareer.Sim
 
                 int oldTotal = fans.Total;
                 fans.Casual += change.NewCasual - change.Promoted - change.DriftedAway;
-                fans.Devoted += change.Promoted;
+                fans.Established += change.Promoted - change.Deepened;
+                fans.Devoted += change.Deepened;
                 change.DevotedAfter = fans.Devoted;
                 change.CasualAfter = fans.Casual;
+                change.EstablishedAfter = fans.Established;
                 part.Value = fans.Total - oldTotal;
 
                 // Leavers take their share of what the scene knows; newcomers know tonight's songs.
@@ -671,6 +692,32 @@ namespace BandCareer.Sim
         /// The reaction that converts people: the night as a whole plus a standout effect, so one extraordinary
         /// song can be why someone follows the band (mean + standout × (best − mean)).
         /// </summary>
+        /// <summary>
+        /// FANS T88, how meaningful tonight was for a scene's fans (0..1): floor + (1 - floor) x the share of the set that is new
+        /// to them (not in the last few gigs) or beloved by them (attachment at least meaningBeloved), times repeatDecay for
+        /// each of the latest gigs that played nearly the same set. Signature songs keep counting; grinding one set wears off.
+        /// </summary>
+        private double Meaning(CareerState s, List<string> set, string sceneId)
+        {
+            var t = World.Tuning.Resolution;
+            if (set.Count == 0) return t.MeaningFloor;
+            var recent = s.Gigs.Where(g => g.SongKeys != null && g.SongKeys.Count > 0).Reverse().Take(t.MeaningRecentGigs).Select(g => new HashSet<string>(g.SongKeys)).ToList();
+            if (recent.Count == 0) return 1;
+            int counts = set.Count(k =>
+                !recent.Any(r => r.Contains(k))
+                || (s.Reputation.TryGetValue(k, out var rep) && rep.Scenes.TryGetValue(sceneId, out var mem) && mem.Attachment >= t.MeaningBeloved));
+            double meaning = t.MeaningFloor + (1 - t.MeaningFloor) * counts / set.Count;
+            var mine = new HashSet<string>(set);
+            foreach (var r in recent)
+            {
+                double overlap = mine.Intersect(r).Count() / (double) Math.Max(mine.Count, r.Count);
+                if (overlap < t.MeaningSameSet) break;
+                meaning *= t.MeaningRepeatDecay;
+            }
+
+            return Math.Max(0, Math.Min(1, meaning));
+        }
+
         private static double? ConversionReaction(Dictionary<(string, CrowdGroup), (double mean, double peak)> r, string scene, CrowdGroup group, double standout)
         {
             if (!r.TryGetValue((scene, group), out var v)) return null;

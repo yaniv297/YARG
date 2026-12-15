@@ -115,16 +115,90 @@ namespace BandCareer.Sim.Tests
         // ---- fans ----
 
         [Test]
-        public void CasualToDevotedIsATransfer()
+        public void FansMoveUpOneTierAtATimeAsTransfers()
         {
+            // FANS T88: casual fans who were there can become established; established fans can become devoted.
             var s = ToGigDay(TestWorld.NewBand(_career), "punk-pub");
-            s = WithFans(s, "punk", 10, 200);
+            s = s.Clone();
+            s.Fans["punk"] = new SceneFans { Devoted = 5, Established = 40, Casual = 200 }; // the pub holds 100: established fans get in before casual ones
             var o = Play(s, new[] { Played("loud", 1.0, true) });
             var punk = o.Value.Fans.Single(f => f.SceneId == "punk");
 
-            Assert.That(punk.Promoted, Is.GreaterThan(0));
-            Assert.That(punk.DevotedAfter, Is.EqualTo(punk.DevotedBefore + punk.Promoted));
+            Assert.That(punk.Promoted, Is.GreaterThan(0), "casual -> established");
+            Assert.That(punk.Deepened, Is.GreaterThan(0), "established -> devoted");
+            Assert.That(punk.DevotedAfter, Is.EqualTo(punk.DevotedBefore + punk.Deepened));
+            Assert.That(punk.EstablishedAfter, Is.EqualTo(punk.EstablishedBefore + punk.Promoted - punk.Deepened));
             Assert.That(punk.CasualAfter, Is.EqualTo(punk.CasualBefore + punk.NewCasual - punk.Promoted - punk.DriftedAway));
+        }
+
+        [Test]
+        public void ALiveOnlyBandsRegularsBecomeDevoted()
+        {
+            var songs = new[] { TestWorld.Loud }
+                .Concat(Enumerable.Range(1, 9).Select(i => TestWorld.Lib("punk" + i, "Band " + i, "Punk " + i, "punk", 190)))
+                .ToArray();
+            var s = TestWorld.NewBand(_career, 42, songs);
+            for (int gig = 0; gig < 16; gig++)
+            {
+                s = ToGigDay(s, "punk-pub", latest: true);
+                // A real set list: the opener stays, the rest rotates.
+                var set = new[] { songs[0] }.Concat(songs.Skip(1).Skip(gig % 3 * 3).Take(5)).ToArray();
+                s = Play(s, set.Select(x => Played(x.Key, 0.95))).State;
+            }
+
+            var punk = s.Fans["punk"];
+            Assert.That(punk.Established, Is.GreaterThan(0), "regulars became established through gigs alone");
+            Assert.That(punk.Devoted, Is.GreaterThan(0), "and some of them devoted, without a single record");
+        }
+
+        [Test]
+        public void TheSameSetEveryWeekMeansLessThanAVariedOne()
+        {
+            var songs = new[] { TestWorld.Loud }
+                .Concat(Enumerable.Range(1, 9).Select(i => TestWorld.Lib("punk" + i, "Band " + i, "Punk " + i, "punk", 190)))
+                .ToArray();
+            double Fifth(bool varied)
+            {
+                _career = TestWorld.Career();
+                var s = TestWorld.NewBand(_career, 42, songs);
+                SceneFanChange last = null;
+                for (int gig = 0; gig < 5; gig++)
+                {
+                    s = ToGigDay(s, "punk-pub", latest: true);
+                    var set = varied ? songs.Skip(gig * 2 % 10).Concat(songs).Take(5).ToArray() : songs.Take(5).ToArray();
+                    var o = Play(s, set.Select(x => Played(x.Key, 0.95)));
+                    s = o.State;
+                    last = o.Value.Fans.FirstOrDefault(f => f.SceneId == "punk");
+                }
+
+                return last?.Meaning ?? 1;
+            }
+
+            Assert.That(Fifth(false), Is.LessThan(0.6 * Fifth(true)), "grinding one set wears off");
+        }
+
+        [Test]
+        public void ABelovedSignatureSongKeepsCountingWhenItsPlayedAgain()
+        {
+            var songs = new[] { TestWorld.Loud }
+                .Concat(Enumerable.Range(1, 5).Select(i => TestWorld.Lib("punk" + i, "Band " + i, "Punk " + i, "punk", 190)))
+                .ToArray();
+            double Second(bool beloved)
+            {
+                _career = TestWorld.Career();
+                var s = TestWorld.NewBand(_career, 42, songs);
+                s = ToGigDay(s, "punk-pub", latest: true);
+                s = Play(s, songs.Take(3).Select(x => Played(x.Key, 0.95))).State;
+                if (beloved)
+                    foreach (var k in songs.Take(3).Select(x => x.Key))
+                        s.ReputationOf(k).Scenes["punk"] = new SceneSongMemory { Known = 50, Attachment = 0.8, Evidence = 6 };
+                s = ToGigDay(s, "punk-pub", latest: true);
+                // The same three songs plus three new ones: only the new ones are new.
+                var o = Play(s, songs.Select(x => Played(x.Key, 0.95)));
+                return o.Value.Fans.FirstOrDefault(f => f.SceneId == "punk")?.Meaning ?? 1;
+            }
+
+            Assert.That(Second(true), Is.GreaterThan(Second(false)), "songs they love count as much as songs they haven't heard");
         }
 
         [Test]

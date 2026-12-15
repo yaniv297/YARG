@@ -87,6 +87,7 @@ namespace BandCareer.Sim
 
                     newMaterial = -t.WNew * (1 - sceneDef.NewMaterialAppetite) * (1 - recognition);
                     if (seg.Group == CrowdGroup.Devoted) devotedWarmth = t.DevotedWarmth;
+                    else if (seg.Group == CrowdGroup.Established) devotedWarmth = t.EstablishedWarmth;
                     // S3: fans who heard a recent album take its songs a little warmer for a few months. Never a cost.
                     if (seg.IsFan) recentAlbum = ChangeModel.RecentLive(world, state, perf.SongKey, scene);
                 }

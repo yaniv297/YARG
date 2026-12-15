@@ -673,3 +673,6 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - **Word of mouth:** devotion raises how much fans talk; compatibility decides whether it converts. A little cross-scene discovery stays possible (less likely to succeed, never impossible).
 - **Ten-year comeback test, four bands:** one moderately successful single (mostly forgotten); a small, deeply loved cult discography (strong niche revival); several commercially successful but weakly attached singles (recognition, uncertain demand); several beloved albums and a big devoted following (a major comeback). Past commercial success isn't the same as lasting demand: a comeback rewards the relationship, not the years away.
 - **Keep it simple:** no more machinery than the six-count model.
+
+### The band's streaming page (Yaniv, 2026-12-16)
+- **Idea:** see the band's page on a streaming service in the game: most successful songs, streaming numbers, monthly listeners and so on. A made-up service styled like the real ones (no real brand), built from what the Sim already tracks (recordings' weekly and total listens, popularity, peak, fans by scene). Not designed yet; ticket T96.

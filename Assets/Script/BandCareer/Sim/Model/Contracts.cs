@@ -24,6 +24,8 @@ namespace BandCareer.Sim
         Devoted,
         Casual,
         Local,
+        /// <summary>FANS-devotion T88: established fans, between casual and devoted. Appended so saved values keep their meaning.</summary>
+        Established,
     }
 
     /// <summary>A part of the admitted crowd: one scene × one group. Friends have no scene.</summary>
@@ -33,7 +35,7 @@ namespace BandCareer.Sim
         public CrowdGroup Group;
         public int Count;
 
-        public bool IsFan => Group == CrowdGroup.Devoted || Group == CrowdGroup.Casual;
+        public bool IsFan => Group == CrowdGroup.Devoted || Group == CrowdGroup.Established || Group == CrowdGroup.Casual;
     }
 
     public sealed class Crowd

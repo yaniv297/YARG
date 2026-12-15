@@ -186,7 +186,8 @@ namespace BandCareer.Sim
                     newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc] - ChangeModel.LapsedIn(s, sc))));
                     if (newFans > 0)
                     {
-                        AddFans(world.Tuning, s, sc, newFans);
+                        var depthRng = Rng.For(s.Seed, "album-fan-depth", rel.Id, sc, today.Day);
+                        AddFans(world.Tuning, s, sc, newFans, att, ref depthRng);
                         fans[sc] += newFans;
                     }
 
@@ -388,18 +389,27 @@ namespace BandCareer.Sim
             }
         }
 
-        /// <summary>Album fans: London share as in S2, with album.devotedShare of them devoted from the start.</summary>
-        private static void AddFans(Tuning t, CareerState s, string sceneId, int n)
+        /// <summary>
+        /// Album fans: London share as in S2. FANS T88: how deep they start depends on this audience's attachment to the
+        /// record (instantDevoted x attachment², instantEstablished x attachment, the rest casual).
+        /// </summary>
+        private static void AddFans(Tuning t, CareerState s, string sceneId, int n, double attachment, ref Rng rng)
         {
+            // Seeded rounding: a few new fans a week would otherwise always round their deeper share down to nobody.
+            int Part(int of, double share, ref Rng r) => Math.Min(of, (int) Math.Floor(of * share + r.NextDouble()));
             var f = s.FansIn(sceneId);
+            double a = Math.Max(0, Math.Min(1, attachment));
+            double devShare = Math.Min(1, t.Album.InstantDevoted * a * a), estShare = Math.Min(1 - devShare, t.Album.InstantEstablished * a);
             int london = (int) Math.Round(n * t.Release.LondonShare);
             int elsewhere = n - london;
-            int devotedLondon = (int) Math.Round(london * t.Album.DevotedShare);
-            int devotedElsewhere = (int) Math.Round(elsewhere * t.Album.DevotedShare);
+            int devotedLondon = Part(london, devShare, ref rng), establishedLondon = Part(london - devotedLondon, estShare / Math.Max(1e-9, 1 - devShare), ref rng);
+            int devotedElsewhere = Part(elsewhere, devShare, ref rng), establishedElsewhere = Part(elsewhere - devotedElsewhere, estShare / Math.Max(1e-9, 1 - devShare), ref rng);
             f.Devoted += devotedLondon;
-            f.Casual += london - devotedLondon;
+            f.Established += establishedLondon;
+            f.Casual += london - devotedLondon - establishedLondon;
             f.ElsewhereDevoted += devotedElsewhere;
-            f.ElsewhereCasual += elsewhere - devotedElsewhere;
+            f.ElsewhereEstablished += establishedElsewhere;
+            f.ElsewhereCasual += elsewhere - devotedElsewhere - establishedElsewhere;
         }
 
         private static void Add<TK>(Dictionary<TK, double> d, TK k, double v) => d[k] = (d.TryGetValue(k, out var x) ? x : 0) + v;

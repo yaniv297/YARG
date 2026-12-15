@@ -228,6 +228,8 @@ namespace BandCareer.Sim
     public sealed class AttendanceTuning
     {
         public double PDevoted = 0.6;
+        /// <summary>FANS T88: established fans come more often than casual ones, less than devoted.</summary>
+        public double PEstablished = 0.5;
         public double PCasual = 0.35;
         public double DevFloor = 0.7;
         public double CasFloor = 0.25;
@@ -244,6 +246,8 @@ namespace BandCareer.Sim
         public double CasualUnder7 = 0.75;
         public double CasualUnder14 = 0.9;
         public double DevotedUnder7 = 0.9;
+        public double EstablishedUnder7 = 0.85;
+        public double EstablishedUnder14 = 0.95;
     }
 
     public sealed class VenueFatigueTuning
@@ -259,6 +263,8 @@ namespace BandCareer.Sim
         public double WRecog = 0.03;
         public double WAttach = 0.25;
         public double DevotedWarmth = 0.05;
+        /// <summary>FANS T88: established fans' warmth toward the band, half the devoted's.</summary>
+        public double EstablishedWarmth = 0.025;
         public double ReactionNoise = 0.05;
         public double SkipReaction = -0.3;
         public double SkipMinutes = 1;
@@ -345,8 +351,20 @@ namespace BandCareer.Sim
         };
         /// <summary>Multiplier on the curve for new faces → casual fans.</summary>
         public double ConvLocal = 1.0;
-        /// <summary>Multiplier on the curve for casual fans who were there → devoted.</summary>
+        /// <summary>Multiplier on the curve for casual fans who were there → established (FANS T88; was → devoted).</summary>
         public double ConvCasual = 1.0;
+        /// <summary>FANS T88: multiplier on the curve for established fans who were there → devoted. Each step is harder.</summary>
+        public double ConvEstablished = 0.6;
+        /// <summary>
+        /// FANS T88, meaningful encounters: a gig's pull toward devotion = floor + (1 - floor) x (share of the set that is new
+        /// to this crowd or beloved by it), times repeatDecay for each recent gig with nearly the same set. Signature songs
+        /// keep counting; only grinding one set wears off.
+        /// </summary>
+        public double MeaningFloor = 0.35;
+        public int MeaningRecentGigs = 4;
+        public double MeaningBeloved = 0.5;
+        public double MeaningSameSet = 0.8;
+        public double MeaningRepeatDecay = 0.75;
 
         /// <summary>The conversion share for a reaction, from <see cref="ConversionCurve"/>.</summary>
         public double Conversion(double r) => Piecewise.At(ConversionCurve, r);

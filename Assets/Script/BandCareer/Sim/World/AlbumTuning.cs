@@ -83,8 +83,14 @@ namespace BandCareer.Sim
         public double LiveSpill = 0.3;
         /// <summary>Share of newly committed non-fans who become fans: FanConv x attachment (S2 repeat rate for people who met the band already).</summary>
         public double FanConv = 0.12;
-        /// <summary>Share of an album's new fans who start devoted (a single's start casual).</summary>
-        public double DevotedShare = 0.3;
+        /// <summary>
+        /// FANS T88: an album's new fans start deeper the more that audience took to it (attachment 0..1): devoted share =
+        /// instantDevoted x attachment², established share = instantEstablished x attachment, the rest casual. A small
+        /// audience that adores a record makes devoted fans at once; a broad hit converts a smaller share. (Replaces the
+        /// fixed devotedShare.) A single's new fans start casual.
+        /// </summary>
+        public double InstantDevoted = 0.3;
+        public double InstantEstablished = 0.45;
         /// <summary>Album campaigns: fixed prices and week-one contacts (decay, following and compatible shares as release campaigns).</summary>
         public int CampaignSmallCost = 300;
         public int CampaignBigCost = 1000;

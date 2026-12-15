@@ -69,6 +69,37 @@ namespace BandCareer.Sim.Tests
         private static double Engaged(CareerState s, string key) =>
             s.Recordings.Single(r => r.SongKey == key).Scenes.Values.Sum(a => a.Engaged + a.Core);
 
+        // ---- FANS T88: how deep new album fans start ----
+
+        [Test]
+        public void AnAudienceThatAdoresARecordStartsDeeperThanOneThatOnlyLikesIt()
+        {
+            // The same record; only how attached its listeners get differs (attachment base). More album fans than usual,
+            // since only how deep they start is under test, not how many.
+            (double deep, int won) Run(double attachBase)
+            {
+                var c = NewCareer(t => { Plain(t); NoLuck(t); t.Release.ResonanceSpread = 0.2; t.Album.FanConv = 1.0; t.Release.AttachBase = attachBase; });
+                var keys = Keys("x", 5).Concat(Keys("m", 3)).ToArray();
+                var band = Band(c, keys);
+                foreach (var sc in c.World.Scenes) band.Fans[sc.Id] = new SceneFans { Casual = 20000 };
+                var (s, album) = Album(c, band, keys, keys);
+                s.Funds = 10000;
+                s = c.PromoteAlbum(s, album.Id, PromotionKind.CampaignBig).State;
+                int deepBefore = s.Fans.Values.Sum(f => f.AllDevoted + f.AllEstablished);
+                s = Weeks(c, s, 40);
+                int won = Rel(s, album.Id).Album.FansWon; // the album's own fans (fans won through its tracks start casual, like a single's)
+                int deep = s.Fans.Values.Sum(f => f.AllDevoted + f.AllEstablished) - deepBefore;
+                return (won > 0 ? deep / (double) won : 0, won);
+            }
+
+            var adored = Run(0.9);
+            var liked = Run(0.35);
+            TestContext.WriteLine($"adored {adored.won} won, {adored.deep:0.00} deep; liked {liked.won} won, {liked.deep:0.00} deep");
+            Assert.That(adored.won, Is.GreaterThan(10));
+            Assert.That(liked.won, Is.GreaterThan(10));
+            Assert.That(adored.deep, Is.GreaterThan(liked.deep + 0.1), "the more an audience takes to a record, the deeper its new fans start");
+        }
+
         // ---- samplers and committed listeners ----
 
         [Test]

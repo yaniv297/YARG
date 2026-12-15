@@ -1,0 +1,35 @@
+{
+  "_help": "Library artist -> Deezer artist, for names that don't match. Keys are library artist names (matched loosely). Values: {\"deezer_id\": N} pins an exact Deezer artist; {\"search\": \"Name\"} searches another name and accepts it; {\"skip\": true} leaves the artist out; \"related\": [names] adds library artists whose songs also count as this artist's (e.g. a band and its leader's solo name). Add entries from review/artist_review.csv.",
+  "The Jimi Hendrix Experience": {
+    "deezer_id": 849,
+    "note": "Deezer files the Experience records under Jimi Hendrix"
+  },
+  "Paul McCartney & Wings": {
+    "deezer_id": 2709,
+    "note": "Deezer: Wings",
+    "related": [
+      "Paul McCartney",
+      "Paul and Linda McCartney"
+    ]
+  },
+  "Paul McCartney": {
+    "related": [
+      "Paul McCartney & Wings",
+      "Wings",
+      "Paul and Linda McCartney"
+    ],
+    "note": "Deezer files many Wings songs under Paul McCartney"
+  },
+  "Cat Stevens": {
+    "deezer_id": 282417,
+    "note": "Deezer: Yusuf / Cat Stevens"
+  },
+  "Bones Garage": {
+    "skip": true,
+    "note": "Yaniv's own band: left out of the world until he decides it belongs there"
+  },
+  "The Original Broadway Cast of Hamilton": {
+    "skip": true,
+    "note": "a cast recording, not an artist with a career"
+  }
+}

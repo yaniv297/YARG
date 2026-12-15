@@ -125,6 +125,24 @@ namespace BandCareer.Sim
 
             localPart.Value = localTotal;
 
+            // ---- word of mouth (T136): friends of fans and curious newcomers. They follow the band, not the venue. ----
+            var talkPart = bd.Add("Word of mouth", 0);
+            foreach (var scene in world.Scenes)
+            {
+                double come = WordOfMouth.ComeShare(world, venue, scene.Id);
+                double brought = come * WordOfMouth.Expected(world, state, state.TalkFriends, scene.Id, date, forecast);
+                double curious = come * repFactor * WordOfMouth.Expected(world, state, state.TalkCurious, scene.Id, date, forecast);
+                if (brought + curious <= 0) continue;
+                var p = talkPart.Add(scene.Id, brought + curious);
+                p.Add("friends of fans", brought);
+                p.Add("curious newcomers", curious);
+                talkPart.Value += brought + curious;
+                demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Brought });
+                raw.Add(brought);
+                demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Curious });
+                raw.Add(curious);
+            }
+
             // ---- noise ----
             double noise = 1;
             if (!forecast) noise = 1 + Rng.For(state.Seed, "attendance", venue.Id, date.Day).Signed(a.AttendanceNoise);
@@ -151,10 +169,10 @@ namespace BandCareer.Sim
             var groups = new[]
             {
                 demand.Where(s => s.Group == CrowdGroup.Friends || s.Group == CrowdGroup.Devoted || s.Group == CrowdGroup.Established).ToList(),
-                demand.Where(s => s.Group == CrowdGroup.Casual).ToList(),
-                demand.Where(s => s.Group == CrowdGroup.Local).ToList(),
+                demand.Where(s => s.Group == CrowdGroup.Casual || s.Group == CrowdGroup.Brought).ToList(),
+                demand.Where(s => s.Group == CrowdGroup.Local || s.Group == CrowdGroup.Curious).ToList(),
             };
-            var names = new[] { "friends + devoted", "casual", "locals" };
+            var names = new[] { "friends + devoted", "casual + their friends", "locals + curious" };
             for (int g = 0; g < groups.Length; g++)
             {
                 int want = groups[g].Sum(s => s.Count);

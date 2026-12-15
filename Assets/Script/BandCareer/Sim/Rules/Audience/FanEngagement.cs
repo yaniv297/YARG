@@ -18,6 +18,7 @@ namespace BandCareer.Sim
             // PACKED T97: turned-away keenness fades.
             double fade = Math.Pow(0.5, 1 / Math.Max(0.1, world.Tuning.Atmosphere.TurnedAwayWeeks));
             foreach (var sc in s.TurnedAway.Keys.ToList()) { s.TurnedAway[sc] *= fade; if (s.TurnedAway[sc] < 0.5) s.TurnedAway.Remove(sc); }
+            WordOfMouth.Week(world, s); // T136
             bool gigThisWeek = s.Gigs.Any(g => g.Date.Day > today.Day - 7 && g.Date.Day <= today.Day);
             foreach (var sceneId in s.Fans.Keys.OrderBy(k => k, StringComparer.Ordinal).ToList())
             {

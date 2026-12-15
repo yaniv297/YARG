@@ -26,6 +26,10 @@ namespace BandCareer.Sim
         Local,
         /// <summary>FANS-devotion T88: established fans, between casual and devoted. Appended so saved values keep their meaning.</summary>
         Established,
+        /// <summary>T136: friends that fans brought along after an earlier gig. New to the band.</summary>
+        Brought,
+        /// <summary>T136: people who came because others were talking about the band. New to the band, not this venue's regulars.</summary>
+        Curious,
     }
 
     /// <summary>A part of the admitted crowd: one scene × one group. Friends have no scene.</summary>
@@ -36,6 +40,8 @@ namespace BandCareer.Sim
         public int Count;
 
         public bool IsFan => Group == CrowdGroup.Devoted || Group == CrowdGroup.Established || Group == CrowdGroup.Casual;
+        /// <summary>Not a fan and not a mate: venue regulars, friends of fans, curious newcomers.</summary>
+        public bool IsStranger => SceneId != null && !IsFan && Group != CrowdGroup.Friends;
     }
 
     public sealed class Crowd

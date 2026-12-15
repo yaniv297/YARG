@@ -320,7 +320,9 @@ namespace GigSim
                 if (Attendance.Compute(p.R.World, p.S, v, date, true).Demand >= fill * v.Capacity) fits.Add(id);
             }
 
-            var rest = order.Where(id => !fits.Contains(id)).OrderBy(id => p.R.World.City.Venue(id).Capacity).ThenBy(id => id, StringComparer.Ordinal);
+            // Nothing it expects to fill: the smallest size of room, and there the ones that suit the band and it hasn't just played
+            // (Climb's order). Until 12-15 this took the smallest capacity, so an indie band kept playing a folk cafe.
+            var rest = order.Where(id => !fits.Contains(id)).OrderBy(id => p.R.World.City.Venue(id).Tier);
             return fits.Concat(rest).ToList();
         };
 

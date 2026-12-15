@@ -72,7 +72,7 @@ namespace BandCareer.Sim
                         attachment = memory.Attachment;
                         familiar = recognition * (t.WRecog + t.WAttach * attachment);
                     }
-                    else if (seg.Group == CrowdGroup.Local && released != null)
+                    else if (seg.IsStranger && released != null)
                     {
                         // S2: locals may have heard the record (S2-singles "Gigs"). Kept apart on purpose:
                         //  - recognition = awareness only (who has heard it), never popularity;
@@ -110,7 +110,7 @@ namespace BandCareer.Sim
                 part.Add("noise", noise);
                 part.Add("warmth", warmth + devotedWarmth);
                 if (recentAlbum != 0) part.Add("recent album", recentAlbum, "fans who heard the new record");
-                if (released != null && seg.Group == CrowdGroup.Local && scene != null)
+                if (released != null && seg.IsStranger)
                     part.Add("recognition", recognition, "from the record: " + Aware(released, scene).ToString("0", System.Globalization.CultureInfo.InvariantCulture)
                                                          + " aware worldwide, London audience " + world.SceneAudience(scene));
                 else part.Add("recognition", recognition);

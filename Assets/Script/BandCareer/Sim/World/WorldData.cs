@@ -169,6 +169,7 @@ namespace BandCareer.Sim
         public UniverseTuning Universe = new UniverseTuning();
         public FansTuning Fans = new FansTuning();
         public AtmosphereTuning Atmosphere = new AtmosphereTuning();
+        public TalkTuning Talk = new TalkTuning();
         public MoneyTuning Money = new MoneyTuning();
     }
 

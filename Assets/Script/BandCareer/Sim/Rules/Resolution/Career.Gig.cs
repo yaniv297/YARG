@@ -27,6 +27,8 @@ namespace BandCareer.Sim
         /// <summary>Diagnostics (12-16): locals of this scene in the crowd, and how many of them hadn't seen the band before.</summary>
         public int Locals;
         public double Newcomers;
+        /// <summary>T136: friends of fans and curious newcomers in the crowd (all new to the band).</summary>
+        public int Brought, Curious;
         /// <summary>Casual fans who became established tonight (FANS T88; before T88 this was casual → devoted).</summary>
         public int Promoted;
         /// <summary>FANS T88: established fans who became devoted tonight.</summary>
@@ -280,18 +282,33 @@ namespace BandCareer.Sim
                 double newFraction = pool <= 0 ? 1 : Math.Max(0, 1 - seen / pool);
                 double newcomers = locals * newFraction;
                 change.Locals = locals;
-                change.Newcomers = newcomers;
+                change.Brought = crowd.Count(CrowdGroup.Brought, sceneId);
+                change.Curious = crowd.Count(CrowdGroup.Curious, sceneId);
+                change.Newcomers = newcomers + change.Brought + change.Curious;
                 newShare[sceneId] = newFraction;
                 part.Add("new faces", newcomers, Num(seen) + " of " + Num(pool) + " of this venue's crowd already saw you");
                 if (pool > 0 && locals > 0) here.Reached[sceneId] = Math.Min(pool, seen + newcomers);
 
                 if (result.GatePassed)
                 {
+                    double wantNew = 0;
                     if (rLocal.HasValue && newcomers > 0)
                     {
-                        double want = newcomers * t.Resolution.ConvLocal * t.Resolution.Conversion(rLocal.Value) * room * coverage * (1 + t.Atmosphere.Conversion * Atmosphere.Of(World, crowd)); // PACKED T97
-                        change.NewCasual = Whole(want, ref rng);
-                        part.Add("locals -> casual", change.NewCasual, Num(want) + " expected from " + Num(newcomers) + " new faces at r " + Num(rLocal.Value));
+                        wantNew += newcomers * t.Resolution.Conversion(rLocal.Value);
+                    }
+
+                    foreach (var (group, n) in new[] { (CrowdGroup.Brought, change.Brought), (CrowdGroup.Curious, change.Curious) }) // T136
+                    {
+                        var r = ConversionReaction(fanReaction, sceneId, group, t.Resolution.StandoutWeight);
+                        if (r.HasValue && n > 0) wantNew += n * t.Resolution.Conversion(r.Value);
+                    }
+
+                    if (wantNew > 0)
+                    {
+                        wantNew *= t.Resolution.ConvLocal * room * coverage * (1 + t.Atmosphere.Conversion * Atmosphere.Of(World, crowd)); // PACKED T97
+                        change.NewCasual = Whole(wantNew, ref rng);
+                        part.Add("new faces -> casual", change.NewCasual, Num(wantNew) + " expected from " + Num(change.Newcomers) + " new faces"
+                                                                          + (rLocal.HasValue ? ", regulars at r " + Num(rLocal.Value) : ""));
                     }
 
                     double devotion = World.Scenes.FirstOrDefault(x => x.Id == sceneId)?.Devotion ?? 1;
@@ -349,6 +366,9 @@ namespace BandCareer.Sim
 
                 if (change.NewCasual + change.Promoted + change.DriftedAway > 0 || oldTotal > 0) result.Fans.Add(change);
             }
+
+            // ---- 5a. word of mouth (T136) ----
+            WordOfMouth.AfterGig(World, next, venue, crowd, result, (sc, g) => fanReaction.TryGetValue((sc, g), out var fr) ? fr.mean : (double?) null, bd);
 
             // ---- 5b. released songs: live play as exposure, sung back, first plays (S2) ----
             LivePlay(next, state, heard, newShare, bd, result);
@@ -514,8 +534,8 @@ namespace BandCareer.Sim
                 foreach (var sr in line.Reaction.Segments)
                 {
                     var seg = sr.Segment;
-                    if (seg.Group != CrowdGroup.Local || seg.SceneId == null || seg.Count <= 0) continue;
-                    double fresh = newShare.TryGetValue(seg.SceneId, out var ns) ? ns : 1;
+                    if (!seg.IsStranger || seg.Count <= 0) continue;
+                    double fresh = seg.Group != CrowdGroup.Local ? 1 : newShare.TryGetValue(seg.SceneId, out var ns) ? ns : 1;
                     double recognition = Reception.LocalRecognition(World, rec, seg.SceneId);
                     double newToIt = seg.Count * fresh * (1 - recognition);
                     double ramp = t.LookUpFullReaction <= 0 ? (sr.Total > 0 ? 1 : 0) : Math.Min(1, Math.Max(0, sr.Total) / t.LookUpFullReaction);

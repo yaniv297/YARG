@@ -1,0 +1,92 @@
+using System.Linq;
+using BandCareer.Sim;
+using NUnit.Framework;
+
+namespace BandCareer.Sim.Tests
+{
+    /// <summary>T136: people who enjoyed a gig talk about it; friends and curious newcomers come to the next ones.</summary>
+    public class WordOfMouthTests
+    {
+        private static CareerState GigAt(Career c, CareerState s, string venue, double percent, out GigResult result)
+        {
+            s = c.RequestBooking(s, venue, c.BookingDates(s, venue).First()).State;
+            for (int i = 0; i < 80 && c.GigToday(s) == null; i++) s = c.Continue(s).State;
+            var plan = new GigPlan { BookingId = c.GigToday(s).Id };
+            plan.Slots.Add(new SlotPlan { SongKey = "loud", Mode = SlotMode.Play });
+            var o = c.PlayGig(s, plan, new[] { new RawSlotResult { SongKey = "loud", BestHumanPercent = percent } }, false);
+            result = o.Value;
+            return o.State;
+        }
+
+        private static CareerState WithFans(Career c)
+        {
+            var s = TestWorld.NewBand(c);
+            s.Fans["punk"] = new SceneFans { Established = 20, Casual = 40 };
+            return s;
+        }
+
+        private static Crowd Next(Career c, CareerState s, string venue, int days) =>
+            Attendance.Compute(c.World, s, c.World.City.Venue(venue), s.Today.AddDays(days), true);
+
+        [Test]
+        public void AGoodNightBringsFriendsAndCuriousPeopleToAnotherVenue()
+        {
+            var c = TestWorld.Career();
+            var s = GigAt(c, WithFans(c), "punk-pub", 0.97, out var r);
+            Assert.That(r.Reaction, Is.GreaterThan(0.1));
+            Assert.That(s.TalkFriends["punk"], Is.GreaterThan(0));
+            Assert.That(s.TalkCurious["punk"], Is.GreaterThan(0));
+            var next = Next(c, s, "mixed-club", 14);
+            Assert.That(next.Count(CrowdGroup.Brought) + next.Count(CrowdGroup.Curious), Is.GreaterThan(0), "they follow the band, not the venue");
+        }
+
+        [Test]
+        public void ANewBandWithNoFansStillGetsTalkedAbout()
+        {
+            var c = TestWorld.Career();
+            var s = GigAt(c, TestWorld.NewBand(c), "punk-pub", 0.97, out _);
+            Assert.That(s.TalkCurious["punk"], Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void ABadNightStartsNoTalk()
+        {
+            var c = TestWorld.Career();
+            var s0 = WithFans(c);
+            s0 = c.RequestBooking(s0, "punk-pub", c.BookingDates(s0, "punk-pub").First()).State;
+            for (int i = 0; i < 80 && c.GigToday(s0) == null; i++) s0 = c.Continue(s0).State;
+            var plan = new GigPlan { BookingId = c.GigToday(s0).Id };
+            plan.Slots.Add(new SlotPlan { SongKey = "quiet", Mode = SlotMode.Play });
+            var o = c.PlayGig(s0, plan, new[] { new RawSlotResult { SongKey = "quiet", BestHumanPercent = 0.4 } }, false);
+            Assert.That(o.Value.Reaction, Is.LessThan(0), "the fixture: quiet songs, played badly, in a punk pub");
+            Assert.That(o.State.TalkFriends.Values.Sum() + o.State.TalkCurious.Values.Sum(), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void TheTalkFadesOverWeeksAndTheForecastKnowsIt()
+        {
+            var c = TestWorld.Career();
+            var s = TestWorld.NewBand(c);
+            s.TalkCurious["punk"] = 100;
+            int soon = Next(c, s, "punk-pub", 2).Count(CrowdGroup.Curious), later = Next(c, s, "punk-pub", 44).Count(CrowdGroup.Curious);
+            Assert.That(later, Is.LessThan(soon * 0.6).And.GreaterThan(soon * 0.35), "about half after six weeks");
+            int start = s.Today.Day;
+            for (int i = 0; i < 400 && s.Today.Day < start + 365; i++) s = c.Continue(s).State;
+            Assert.That(s.TalkCurious.TryGetValue("punk", out var left) ? left : 0, Is.LessThan(1));
+        }
+
+        [Test]
+        public void SomePeopleComeNowAndTheRestLater()
+        {
+            var c = TestWorld.Career();
+            var s = TestWorld.NewBand(c);
+            s.TalkCurious["punk"] = 60;
+            var before = s.TalkCurious["punk"];
+            s = GigAt(c, s, "punk-pub", 0.97, out var r);
+            Assert.That(r.Crowd.Count(CrowdGroup.Curious), Is.GreaterThan(10));
+            var change = r.Fans.Single(f => f.SceneId == "punk");
+            Assert.That(change.Newcomers, Is.EqualTo(change.Locals + change.Curious).Within(0.01), "first night at this pub: everyone who isn't a fan is new");
+            Assert.That(s.TalkCurious["punk"], Is.LessThan(before), "those who came are no longer waiting to come");
+        }
+    }
+}

@@ -692,6 +692,14 @@
     "soldOutAcceptBonus": 0.03,
     "soldOutAcceptCap": 0.1
   },
+  "talk": {
+    "note": "T136: word of mouth after a gig (friends of fans, curious newcomers). Placeholders for CareerSim.",
+    "fullReaction": 0.4,
+    "friendsPerFan": 0.4,
+    "curiousPerHead": 0.3,
+    "come": 0.5,
+    "halfLifeWeeks": 6
+  },
   "money": {
     "note": "MONEY T127 onward. Placeholders for CareerSim.",
     "dayJobsPerWeek": 40

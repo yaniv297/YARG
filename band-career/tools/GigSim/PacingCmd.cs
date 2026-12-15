@@ -25,6 +25,7 @@ namespace GigSim
             string policy = a.Get("policy", "best");
             StartFans = a.Int("start-fans", 0);
             Booking = a.Get("booking", "");
+            CareerCmd.Override(rig.World, a.Get("set", ""));
             bool quiet = a.ContainsKey("quiet");
             double pct = a.Dbl("percent", 0.93);
 
@@ -34,6 +35,7 @@ namespace GigSim
                 Console.WriteLine();
                 Console.WriteLine("=== {0}, seed {1}, policy {2}: {3} songs adopted, rehearsed to mastery, all played manually at ~{4:0}% ===", scene, seed, policy, 40, pct * 100);
                 if (!quiet) Table(s.P, rig);
+                if (a.ContainsKey("why")) Why(s.P);
                 Console.WriteLine("first sell-out: gig {0}   first tier 2: gig {1}   tier 3: gig {2}   tier 4: gig {3}   tier 5: gig {4}   (0 = never in {5} gigs)",
                     s.FirstSellOut, s.FirstT2, s.FirstT3, s.FirstT4, s.FirstT5, gigs);
             }
@@ -101,21 +103,53 @@ namespace GigSim
             return S(l[l.Count / 2]) + " (" + S(l[0]) + ".." + S(l[l.Count - 1]) + ") " + hit + "/" + l.Count;
         }
 
+        /// <summary>12-15: where strangers' reactions come from, averaged over every song and gig (people-weighted), first and last ten gigs.</summary>
+        static void Why(Player p)
+        {
+            var played = p.Log.Where(l => !l.Cancelled && l.Result != null).ToList();
+            foreach (var (name, gigs) in new[] { ("first 10 gigs", played.Take(10)), ("the rest", played.Skip(10)) })
+            {
+                var sum = new SortedDictionary<string, double>(StringComparer.Ordinal);
+                double w = 0;
+                var totals = new List<double>();
+                foreach (var g in gigs)
+                    foreach (var slot in g.Result.Slots.Where(x => x.Reaction != null))
+                        foreach (var seg in slot.Reaction.Segments.Where(x => x.Segment.IsStranger && x.Segment.Count > 0))
+                        {
+                            double n = seg.Segment.Count;
+                            w += n;
+                            totals.Add(seg.Total);
+                            void Put(string k, double v) => sum[k] = (sum.TryGetValue(k, out var x) ? x : 0) + v * n;
+                            Put("TOTAL", seg.Total);
+                            var bd = slot.Reaction.Breakdown;
+                            foreach (var part in bd.Parts.Where(x => x.Label == "resonance" || x.Label == "execution" || x.Label == "atmosphere")) Put(part.Label, part.Value);
+                            var mine = bd.Parts.FirstOrDefault(x => x.Label == "segment " + seg.Segment.SceneId + " " + seg.Segment.Group);
+                            foreach (var part in mine?.Parts ?? new List<Breakdown>())
+                                if (part.Label == "wFit x fit (saturated)" || part.Label == "newMaterial" || part.Label == "familiar" || part.Label == "noise") Put(part.Label, part.Value);
+                        }
+                if (w <= 0) continue;
+                totals.Sort();
+                Console.WriteLine("strangers' reaction, {0}: {1}; songs' spread: worst tenth {2:0.00}, median {3:0.00}, best tenth {4:0.00}", name,
+                    string.Join(", ", sum.Select(k => k.Key + " " + (k.Value / w).ToString("0.000"))), totals[totals.Count / 10], totals[totals.Count / 2], totals[totals.Count * 9 / 10]);
+            }
+        }
+
         static void Table(Player p, Rig rig)
         {
-            Console.WriteLine("{0,3} {1,-10} {2,-16} {3,9} {4,6} {5,6} {6,6} {7,6} {8,6} {9,6} {10,6} {11,6} {12,6}",
-                "#", "date", "venue", "att/cap", "demand", "react", "locals", "new", "+cas", "+est", "+dev", "fans", "next");
+            Console.WriteLine("{0,3} {1,-7} {2,-16} {3,9} {4,6} {5,6} | {6,5} {7,5} {8,7} {9,7} {10,7} | {11,5} {12,5} {13,5} {14,5} {15,6} {16,5}",
+                "#", "date", "venue", "att/cap", "demand", "react", "mates", "fans", "friends", "curious", "regular", "new", "+cas", "+est", "+dev", "total", "next");
             int n = 0;
             foreach (var g in p.Log.Where(l => !l.Cancelled))
             {
                 n++;
                 var fx = g.Result?.Fans ?? new List<SceneFanChange>();
                 int fansNow = g.FansTotal;
-                Console.WriteLine("{0,3} {1,-10} {2,-16} {3,9} {4,6} {5,6} {6,6} {7,6:0} {8,6} {9,6} {10,6} {11,6} {12,6}{13}", n,
-                    "Y" + g.Date.Year + " " + g.Date.Calendar.ToString("dd-MMM", System.Globalization.CultureInfo.InvariantCulture),
-                    g.VenueId.Length > 16 ? g.VenueId.Substring(0, 16) : g.VenueId, g.Attendance + "/" + g.Capacity, g.Result?.Crowd?.Demand ?? 0,
-                    F.N(g.Reaction), fx.Sum(f => f.Locals), fx.Sum(f => f.Newcomers), fx.Sum(f => f.NewCasual), fx.Sum(f => f.Promoted), fx.Sum(f => f.Deepened),
-                    fansNow, g.NextForecast, g.SoldOut ? "  SOLD OUT" : "");
+                int In(Func<CrowdSegment, bool> w) => g.Result?.Crowd?.Segments.Where(w).Sum(x => x.Count) ?? 0;
+                Console.WriteLine("{0,3} {1,-7} {2,-16} {3,9} {4,6} {5,6} | {6,5} {7,5} {8,7} {9,7} {10,7} | {11,5:0} {12,5} {13,5} {14,5} {15,6} {16,5}{17}", n,
+                    "Y" + g.Date.Year + " d" + g.Date.Day, g.VenueId.Length > 16 ? g.VenueId.Substring(0, 16) : g.VenueId, g.Attendance + "/" + g.Capacity,
+                    g.Result?.Crowd?.Demand ?? 0, F.N(g.Reaction), In(x => x.Group == CrowdGroup.Friends), In(x => x.IsFan), In(x => x.Group == CrowdGroup.Brought),
+                    In(x => x.Group == CrowdGroup.Curious), In(x => x.Group == CrowdGroup.Local), fx.Sum(f => f.Newcomers), fx.Sum(f => f.NewCasual),
+                    fx.Sum(f => f.Promoted), fx.Sum(f => f.Deepened), fansNow, g.NextForecast, g.SoldOut ? "  SOLD OUT" : "");
             }
         }
     }

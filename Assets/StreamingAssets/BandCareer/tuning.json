@@ -677,5 +677,19 @@
     "announceDemand": 0.6,
     "announceExpireDays": 182,
     "announceBoostDays": 56
+  },
+  "atmosphere": {
+    "note": "PACKED-rooms T97: how full the room is, as a continuous curve (fill Low/Mid/High). Placeholders for CareerSim.",
+    "low": 0.25,
+    "mid": 0.6,
+    "high": 0.95,
+    "sensitivityByTier": [1.0, 1.0, 0.85, 0.65, 0.5],
+    "reaction": 0.04,
+    "conversion": 0.25,
+    "soldOutBuzz": 0.05,
+    "turnedAwayReturn": 0.5,
+    "turnedAwayWeeks": 6,
+    "soldOutAcceptBonus": 0.03,
+    "soldOutAcceptCap": 0.1
   }
 }

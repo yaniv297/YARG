@@ -71,6 +71,8 @@ namespace BandCareer.Sim
                 double tour = 1 + Announcements.TourDemand(world, state); // FANS T92: an announced comeback tour
                 double dev = (fans.Devoted + fans.DevotedDormant * dormantShare) * pDev * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
                 double cas = (fans.Casual + fans.CasualDormant * dormantShare) * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
+                // PACKED T97: people turned away lately are keener to come (they're fans who wanted in; nobody is invented).
+                if (state.TurnedAway != null && state.TurnedAway.TryGetValue(scene.Id, out var turned)) cas += turned * world.Tuning.Atmosphere.TurnedAwayReturn;
                 double pEst = Math.Min(1, a.PEstablished * scene.LiveCommitment);
                 double est = (fans.Established + fans.EstablishedDormant * dormantShare) * pEst * (a.DevFloor + (1 - a.DevFloor) * aff) * estFatigue;
                 dev *= tour;

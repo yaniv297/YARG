@@ -261,7 +261,7 @@ namespace BandCareer.Sim
                 var rLocal = ConversionReaction(fanReaction, sceneId, CrowdGroup.Local, t.Resolution.StandoutWeight);
                 var rCasual = ConversionReaction(fanReaction, sceneId, CrowdGroup.Casual, t.Resolution.StandoutWeight);
                 var rEstablished = ConversionReaction(fanReaction, sceneId, CrowdGroup.Established, t.Resolution.StandoutWeight);
-                change.Meaning = Meaning(next, setKeys, sceneId);
+                change.Meaning = Meaning(next, setKeys, sceneId) * (1 + World.Tuning.Atmosphere.Conversion * Atmosphere.Of(World, crowd)); // PACKED T97
                 change.LocalReaction = rLocal;
                 change.CasualReaction = rCasual;
                 var part = fansPart.Add(sceneId, 0);
@@ -282,7 +282,7 @@ namespace BandCareer.Sim
                 {
                     if (rLocal.HasValue && newcomers > 0)
                     {
-                        double want = newcomers * t.Resolution.ConvLocal * t.Resolution.Conversion(rLocal.Value) * room * coverage;
+                        double want = newcomers * t.Resolution.ConvLocal * t.Resolution.Conversion(rLocal.Value) * room * coverage * (1 + t.Atmosphere.Conversion * Atmosphere.Of(World, crowd)); // PACKED T97
                         change.NewCasual = Whole(want, ref rng);
                         part.Add("locals -> casual", change.NewCasual, Num(want) + " expected from " + Num(newcomers) + " new faces at r " + Num(rLocal.Value));
                     }
@@ -355,6 +355,23 @@ namespace BandCareer.Sim
                 double gain = t.Resolution.BuzzGain * fullness * Math.Max(0, result.Reaction);
                 next.Buzz += gain;
                 buzzPart.Add("gain", gain, "fullness " + Num(fullness) + " x reaction " + Num(result.Reaction));
+            }
+
+            // PACKED T97: a sell-out makes more noise, the promoter warms to the band, and the people turned away are keener next time.
+            if (crowd.SoldOut)
+            {
+                if (result.GatePassed) next.Buzz += t.Atmosphere.SoldOutBuzz;
+                next.VenueWith(venue.Id).SoldOuts++;
+                buzzPart.Add("sold out", t.Atmosphere.SoldOutBuzz);
+            }
+
+            foreach (var sc in next.TurnedAway.Keys.ToList()) next.TurnedAway[sc] *= 1 - t.Atmosphere.TurnedAwayReturn; // the keen ones came tonight
+            if (crowd.TurnedAway > 0)
+            {
+                var fanSegs = crowd.Segments.Where(x => x.SceneId != null).GroupBy(x => x.SceneId).ToDictionary(g => g.Key, g => (double) g.Sum(x => x.Count));
+                double sum = fanSegs.Values.Sum();
+                if (sum > 0)
+                    foreach (var kv in fanSegs) next.TurnedAway[kv.Key] = (next.TurnedAway.TryGetValue(kv.Key, out var v) ? v : 0) + crowd.TurnedAway * kv.Value / sum;
             }
 
             if (result.BadGig)

@@ -55,6 +55,8 @@ namespace BandCareer.Sim
         public List<Airplay> Airplay = new List<Airplay>();
         /// <summary>EP and album projects, in progress or done (S3).</summary>
         public List<AlbumProject> Projects = new List<AlbumProject>();
+        /// <summary>PACKED T97: scene id -> people turned away at the door lately (keener to come next time; fades weekly).</summary>
+        public Dictionary<string, double> TurnedAway = new Dictionary<string, double>();
         /// <summary>FANS T92: announced albums and tours, oldest first.</summary>
         public List<Announcement> Announcements = new List<Announcement>();
         /// <summary>Studio sessions that recorded something, singles and album sessions: their days (the header strip's STUDIO).</summary>
@@ -291,13 +293,15 @@ namespace BandCareer.Sim
         /// <summary>After a bad show here the venue is less keen until this date.</summary>
         public GameDate? WaryUntil;
         public int TimesPlayed;
+        /// <summary>PACKED T97: times the band sold this venue out (the promoter warms to it).</summary>
+        public int SoldOuts;
         /// <summary>scene id -> this venue's regulars of that scene who have already seen the band (they don't convert twice).</summary>
         public Dictionary<string, double> Reached = new Dictionary<string, double>();
 
         internal VenueRelation Copy() => new VenueRelation
         {
             LastPlayed = LastPlayed, RefuseUntil = RefuseUntil, RefuseReason = RefuseReason, WaryUntil = WaryUntil,
-            TimesPlayed = TimesPlayed, Reached = StateCopy.Dict(Reached, x => x),
+            TimesPlayed = TimesPlayed, SoldOuts = SoldOuts, Reached = StateCopy.Dict(Reached, x => x),
         };
     }
 

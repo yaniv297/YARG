@@ -104,7 +104,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T94](tickets/T94-audience-screen.md) | Audience screen | todo | Windows | T93, T16 |
 | [T95](tickets/T95-careersim-devotion.md) | CareerSim: devotion measures, strategies, hiatus and comeback tests | todo | Mac (heavy, overnight) | T88-T92 |
 | [T96](tickets/T96-streaming-page.md) | The band's Spotify page | idea | Mac, Windows | T36 |
-| [T97](tickets/T97-packed-rooms.md) | Packed rooms: atmosphere, conversion, turned-away demand, buzz | todo | Mac (needs dotnet) | T88 |
+| [T97](tickets/T97-packed-rooms.md) | Packed rooms: atmosphere, conversion, turned-away demand, buzz | done (tuning in T98) | Mac (needs dotnet) | T88 |
 | [T98](tickets/T98-booking-balance-check.md) | CareerSim booking balance check (three styles x gig patterns) | todo | Mac (heavy) | T97 |
 | [T99](tickets/T99-familiar-non-fans.md) | Familiar non-fans: songs remembered from gigs | todo | Mac (needs dotnet) | T78 |
 | [T100](tickets/T100-world-data-regions-cities.md) | S5: world data: regions, cities, multi-city world | todo | Mac | T03, T04 |

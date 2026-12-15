@@ -1,6 +1,6 @@
 # T97 Packed rooms: atmosphere, conversion, turned-away demand, buzz
 
-**Status:** todo · **Where:** Mac (needs dotnet) · **Depends on:** T88 · **Spec:** PACKED-rooms
+**Status:** done 2026-12-16 (packed and turned-away gig words left for T135; tuning in T98) · **Where:** Mac (needs dotnet) · **Depends on:** T88 · **Spec:** PACKED-rooms
 
 Fill (attendance / capacity, demand above capacity = packed) feeds an atmosphere term in reception, an atmosphere factor on every conversion step (multiplying T88's meaning), a turned-away demand memory that brings those people back more readily next time, an extra buzz for sell-outs, and a warmer promoter after a sell-out. A big thin room keeps its exposure but converts a smaller share. Gig report lines for packed, turned away and thin rooms. Tuning section `atmosphere`.
 

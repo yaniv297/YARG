@@ -45,6 +45,8 @@ namespace BandCareer.Sim
             bd.Add("resonance", resonance);
             bd.Add("execution", execution, perf.Outcome + " " + perf.Percent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + (perf.FullCombo ? " FC" : ""));
 
+            double atmosphere = world.Tuning.Atmosphere.Reaction * Atmosphere.Of(world, crowd); // PACKED T97
+            if (atmosphere != 0) bd.Add("atmosphere", atmosphere, "how full the room is");
             double sum = 0;
             int people = 0;
             for (int i = 0; i < crowd.Segments.Count; i++)
@@ -94,7 +96,7 @@ namespace BandCareer.Sim
 
                 double noise = Rng.For(state.Seed, "reaction", crowd.VenueId, state.Today.Day, perf.SongKey, i).Signed(t.ReactionNoise);
                 double fitTerm = t.WFit * Saturate(fit, t.FitKnee);
-                double baseReaction = fitTerm + resonance + execution + newMaterial + noise + warmth;
+                double baseReaction = fitTerm + resonance + execution + newMaterial + noise + warmth + atmosphere;
                 double total = Clamp(baseReaction + familiar + devotedWarmth + recentAlbum);
 
                 result.Segments.Add(new SegmentReaction { Segment = seg, Base = baseReaction, Familiar = familiar, Total = total });

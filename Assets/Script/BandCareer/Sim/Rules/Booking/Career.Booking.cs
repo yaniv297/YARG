@@ -89,6 +89,8 @@ namespace BandCareer.Sim
             else
             {
                 double share = World.AcceptShare(venue);
+                // PACKED T97: a promoter whose room the band sold out asks for a little less next time.
+                if (rel != null && rel.SoldOuts > 0) share = Math.Max(0, share - Math.Min(Tuning.Atmosphere.SoldOutAcceptCap, Tuning.Atmosphere.SoldOutAcceptBonus * rel.SoldOuts));
                 bool wary = rel != null && rel.WaryUntil.HasValue && rel.WaryUntil.Value > next.Today;
                 bool damaged = next.LiveRepDamagedUntil.HasValue && date < next.LiveRepDamagedUntil.Value;
                 double repPenalty = damaged ? Tuning.Resolution.RepAcceptPenalty : 0;

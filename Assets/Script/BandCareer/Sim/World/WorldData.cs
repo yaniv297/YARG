@@ -168,6 +168,7 @@ namespace BandCareer.Sim
         public EventsTuning Events = new EventsTuning();
         public UniverseTuning Universe = new UniverseTuning();
         public FansTuning Fans = new FansTuning();
+        public AtmosphereTuning Atmosphere = new AtmosphereTuning();
     }
 
     /// <summary>How scene taste combines (World/Taste.cs).</summary>

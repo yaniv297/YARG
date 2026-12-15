@@ -17,5 +17,22 @@ namespace BandCareer.Sim
         public double Come = 0.5;
         /// <summary>Weeks for half of the talk to fade.</summary>
         public double HalfLifeWeeks = 6;
+
+        /// <summary>
+        /// People talk about what is new to them. Newcomers, and fans won over lately, talk at full; everyone else at this share,
+        /// times how meaningful the night was for them (new or beloved songs: the gig's Meaning).
+        /// </summary>
+        public double ReturningTalk = 0.25;
+        /// <summary>
+        /// Word of mouth needs something to hear. Around this many people per scene get by without a record; beyond them it only
+        /// carries as far as the band's records are known in London. 0 = no such limit.
+        /// </summary>
+        public double LiveCircle = 300;
+
+        // ---- T137: someone who has just discovered the band is keener than a casual fan of two years ----
+        /// <summary>Share of newly won fans who come to a gig that suits them (casual fans: attendance.pCasual). Busy weeks put them off as little as established fans.</summary>
+        public double PKeen = 0.6;
+        /// <summary>Weeks for half of the newly won fans to settle into ordinary casual fans.</summary>
+        public double KeenHalfLifeWeeks = 10;
     }
 }

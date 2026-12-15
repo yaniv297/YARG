@@ -88,5 +88,42 @@ namespace BandCareer.Sim.Tests
             Assert.That(change.Newcomers, Is.EqualTo(change.Locals + change.Curious).Within(0.01), "first night at this pub: everyone who isn't a fan is new");
             Assert.That(s.TalkCurious["punk"], Is.LessThan(before), "those who came are no longer waiting to come");
         }
+
+        private static double TalkAfter(Career c, CareerState s)
+        {
+            s = GigAt(c, s, "punk-pub", 0.97, out _);
+            return s.TalkFriends.Values.Sum() + s.TalkCurious.Values.Sum();
+        }
+
+        [Test]
+        public void LatelyWonFansTalkMoreThanLongTimeOnes()
+        {
+            var c = TestWorld.Career();
+            CareerState Band(double keen)
+            {
+                var s = TestWorld.NewBand(c);
+                s.Fans["punk"] = new SceneFans { Casual = 60 };
+                if (keen > 0) s.Keen["punk"] = keen;
+                return s;
+            }
+
+            Assert.That(TalkAfter(c, Band(60)), Is.GreaterThan(TalkAfter(c, Band(0)) * 1.3));
+        }
+
+        [Test]
+        public void WithNothingToHearTalkCarriesLessFarAsTheBandGrows()
+        {
+            var c = TestWorld.Career();
+            var s = TestWorld.NewBand(c);
+            s.Fans["punk"] = new SceneFans { Established = 900, Casual = 900 };
+            double limited = TalkAfter(c, s);
+            double before = c.World.Tuning.Talk.LiveCircle;
+            try
+            {
+                c.World.Tuning.Talk.LiveCircle = 0;
+                Assert.That(limited, Is.LessThan(TalkAfter(c, s) * 0.5), "1,800 fans and no record: well past the live circle");
+            }
+            finally { c.World.Tuning.Talk.LiveCircle = before; }
+        }
     }
 }

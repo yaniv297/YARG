@@ -126,7 +126,9 @@ namespace GigSim
         /// <summary>Tries the candidates in order and books the first that accepts.</summary>
         public Booking BookFirst(IEnumerable<string> venues)
         {
-            int target = LastCommittedDay() + GapDays;
+            // The gap is between gigs (never from today, or a gap longer than a small room's booking window never books at all).
+            int last = Pending.Select(b => b.Date.Day).Concat(new[] { S.LastGigDate?.Day ?? S.Today.Day + 7 - GapDays }).Max();
+            int target = Math.Max(S.Today.Day + 1, last + GapDays);
             foreach (var v in venues)
             {
                 var a = TryBook(v, target);

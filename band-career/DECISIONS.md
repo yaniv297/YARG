@@ -765,3 +765,10 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - **CareerSim reporting shows distributions, not just medians:** the worst and best tenth of careers on one strategy, when trajectories diverge, how many break through, grow steadily without a hit, or recover from a failed album; plus the unexpectedly good and bad saves with what happened. Plus effort.
 - **Investment test isolates ambition** (same songs, accuracy, audience, seeds; low vs high promotion and recording). **x10 world: local growth and global potential must be separable** (a bigger world means longer progression and bigger breakthroughs, not a busier first pub gig).
 - Change one thing at a time so CareerSim can tell which helped. No broad mid-career or top-end changes yet. Goal: the first ten gigs are interesting, the first album is consequential, the fiftieth gig opens possibilities the tenth didn't.
+
+### First twenty gigs (ChatGPT via Yaniv, 2026-12-15)
+- **Approved order:** local word of mouth and friends; temporary enthusiasm of newly won fans; investigate venue-independent demand and the reaction scale; an early conversion lift only if those aren't enough. Fix missing audience behaviour before adding early-game bonuses.
+- **Two kinds of word of mouth:** friends that fans bring, and people who have never seen the band and get curious. Keenness is counted in weeks, not gigs. A band's own demand travels with it between suitable venues; regulars supplement it.
+- **Familiarity helps but is never required:** strangers can be blown away. Any early lift should come from the intimacy of small rooms, not a hidden bonus for young bands.
+- **Illustrative crowds:** gig 1: 25, 3: 35, 5: 50, 8: 70 (first packed pub), 12: 110, 16: 150 (a meaningful sell-out), 20: 180-220.
+- **Built (T136, T137)** and measured in reports/early-career-2026-12-15.md. No conversion lift added. The two brakes on word of mouth (regulars talk less; talk needs a record to travel beyond the live circle) are Claude's, to keep gig-only careers from running away; not yet reviewed.

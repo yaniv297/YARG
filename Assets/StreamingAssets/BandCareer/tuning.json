@@ -698,7 +698,11 @@
     "friendsPerFan": 0.4,
     "curiousPerHead": 0.3,
     "come": 0.5,
-    "halfLifeWeeks": 6
+    "halfLifeWeeks": 6,
+    "returningTalk": 0.25,
+    "liveCircle": 300,
+    "pKeen": 0.6,
+    "keenHalfLifeWeeks": 10
   },
   "money": {
     "note": "MONEY T127 onward. Placeholders for CareerSim.",

@@ -25,6 +25,7 @@ namespace GigSim
             string policy = a.Get("policy", "best");
             StartFans = a.Int("start-fans", 0);
             Booking = a.Get("booking", "");
+            Gap = a.Int("gap", 7);
             CareerCmd.Override(rig.World, a.Get("set", ""));
             bool quiet = a.ContainsKey("quiet");
             double pct = a.Dbl("percent", 0.93);
@@ -48,6 +49,12 @@ namespace GigSim
                 var all = Par.Seeds(seeds, sd => Play(rig, scene, sd, gigs, policy, pct));
                 Console.WriteLine("{0,-7}{1,18}{2,18}{3,18}{4,18}{5,18}{6,17}{7,18}", scene, MedFirst(all.Select(x => x.FirstSellOut)), MedFirst(all.Select(x => x.FirstT2)),
                     MedFirst(all.Select(x => x.FirstT3)), MedFirst(all.Select(x => x.FirstT4)), MedFirst(all.Select(x => x.FirstT5)), Med(all.Select(x => x.Fans)), Med(all.Select(x => x.Funds)));
+                int At(Summary x, int g) { var l = x.P.Log.Where(y => !y.Cancelled).ToList(); return g <= l.Count ? l[g - 1].Attendance : 0; }
+                string Mid(IEnumerable<int> v) { var l = v.OrderBy(x => x).ToList(); return l[l.Count / 10] + "/" + l[l.Count / 2] + "/" + l[l.Count * 9 / 10]; }
+                Console.WriteLine("        crowd at gig (worst tenth/median/best tenth): " + string.Join("  ", new[] { 1, 3, 5, 8, 12, 16, 20, 30, 40, 60, 80, 100 }.Where(g => g <= gigs).Select(g => g + ": " + Mid(all.Select(x => At(x, g))))));
+                Console.WriteLine("        first 90%-full gig: " + MedFirst(all.Select(x => { int k = x.P.Log.Where(y => !y.Cancelled).ToList().FindIndex(y => y.Attendance >= 0.9 * y.Capacity); return k + 1; }))
+                                  + "   strangers of all seen in the last 5 gigs: " + (100.0 * all.Average(x => { var l = x.P.Log.Where(y => !y.Cancelled && y.Result != null).Reverse().Take(5).ToList();
+                                        double t = l.Sum(y => y.Attendance); return t <= 0 ? 0 : l.Sum(y => y.Result.Crowd.Segments.Where(z => z.Group == CrowdGroup.Local).Sum(z => z.Count)) / t; })).ToString("0") + "% venue regulars");
             }
 
             return 0;
@@ -58,11 +65,15 @@ namespace GigSim
         static int StartFans;
         /// <summary>12-16: a CareerSim booking style (conservative, balanced, ambitious) instead of the policy.</summary>
         static string Booking = "";
+        /// <summary>12-15: days between gigs (7 = weekly, 28 = monthly).</summary>
+        static int Gap = 7;
 
         public static Summary Play(Rig rig, string scene, int seed, int gigs, string policy, double pct = 0.93)
         {
             var songs = rig.TopFit(scene, 40);
             var p = new Player(rig, (ulong) seed, songs);
+            p.GapDays = Gap;
+            if (Gap > 14) p.Ahead = 1; // small rooms only book a few weeks ahead
             p.RehearseToMastery(songs.Select(x => x.Key), pct);
             if (StartFans > 0)
             {

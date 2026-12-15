@@ -41,6 +41,7 @@ namespace BandCareer.Sim
             TurnedAway = StateCopy.Dict(TurnedAway, x => x),
             TalkFriends = StateCopy.Dict(TalkFriends, x => x),
             TalkCurious = StateCopy.Dict(TalkCurious, x => x),
+            Keen = StateCopy.Dict(Keen, x => x),
             Ledger = StateCopy.List(Ledger, x => x?.Copy()),
             Commitments = StateCopy.List(Commitments, x => x?.Copy()),
             StudioSessions = StateCopy.List(StudioSessions, x => x?.Copy()),

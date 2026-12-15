@@ -342,6 +342,7 @@ namespace BandCareer.Sim
                 fans.Casual += change.NewCasual - change.Promoted - change.DriftedAway;
                 if (change.NewCasual > 0) Eras.Discovered(next, sceneId, change.NewCasual); // T91
                 fans.Established += change.Promoted - change.Deepened;
+                WordOfMouth.KeenAfterGig(next, change); // T137
                 fans.Devoted += change.Deepened;
                 change.DevotedAfter = fans.Devoted;
                 change.CasualAfter = fans.Casual;
@@ -368,7 +369,7 @@ namespace BandCareer.Sim
             }
 
             // ---- 5a. word of mouth (T136) ----
-            WordOfMouth.AfterGig(World, next, venue, crowd, result, (sc, g) => fanReaction.TryGetValue((sc, g), out var fr) ? fr.mean : (double?) null, bd);
+            WordOfMouth.AfterGig(World, state, next, venue, crowd, result, (sc, g) => fanReaction.TryGetValue((sc, g), out var fr) ? fr.mean : (double?) null, bd);
 
             // ---- 5b. released songs: live play as exposure, sung back, first plays (S2) ----
             LivePlay(next, state, heard, newShare, bd, result);

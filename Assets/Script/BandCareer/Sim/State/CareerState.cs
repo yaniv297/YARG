@@ -65,6 +65,8 @@ namespace BandCareer.Sim
         /// <summary>T136: scene id -> friends of fans, and curious newcomers, who heard about the band and may come soon. Fade weekly.</summary>
         public Dictionary<string, double> TalkFriends = new Dictionary<string, double>();
         public Dictionary<string, double> TalkCurious = new Dictionary<string, double>();
+        /// <summary>T137: scene id -> how many of the casual fans were won at a gig lately and are still keen. Fades weekly.</summary>
+        public Dictionary<string, double> Keen = new Dictionary<string, double>();
         /// <summary>FANS T92: announced albums and tours, oldest first.</summary>
         public List<Announcement> Announcements = new List<Announcement>();
         /// <summary>Studio sessions that recorded something, singles and album sessions: their days (the header strip's STUDIO).</summary>

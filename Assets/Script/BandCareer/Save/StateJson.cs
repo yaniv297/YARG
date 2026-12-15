@@ -104,6 +104,7 @@ namespace BandCareer.Save
             s.TurnedAway ??= new Dictionary<string, double>();
             s.TalkFriends ??= new Dictionary<string, double>();
             s.TalkCurious ??= new Dictionary<string, double>();
+            s.Keen ??= new Dictionary<string, double>();
             s.Ledger ??= new List<LedgerEntry>();
             s.Commitments ??= new List<Commitment>();
             s.Repertoire ??= new Dictionary<string, RepertoireEntry>();

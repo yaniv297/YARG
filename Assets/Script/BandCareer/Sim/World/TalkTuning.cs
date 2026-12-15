@@ -30,7 +30,7 @@ namespace BandCareer.Sim
         public double LiveCircle = 300;
 
         // ---- T137: someone who has just discovered the band is keener than a casual fan of two years ----
-        /// <summary>Share of newly won fans who come to a gig that suits them (casual fans: attendance.pCasual). Busy weeks put them off as little as established fans.</summary>
+        /// <summary>Share of newly won fans who come to a gig that suits them (casual fans: attendance.pCasual). They don't tire of seeing the band yet.</summary>
         public double PKeen = 0.6;
         /// <summary>Weeks for half of the newly won fans to settle into ordinary casual fans.</summary>
         public double KeenHalfLifeWeeks = 10;

@@ -145,7 +145,8 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T135](tickets/T135-words-match-the-song.md) | Gig words match the song's character (quiet songs) | todo | Mac | T86 |
 | [T136](tickets/T136-word-of-mouth.md) | Word of mouth after gigs (friends of fans, curious newcomers) | done | Mac | T97 |
 | [T137](tickets/T137-keen-new-fans.md) | Newly won fans are keen | done | Mac | T136 |
-| [T138](tickets/T138-overplaying-london.md) | Overplaying: the same fans don't come every week | proposed | Mac | T137 |
+| [T138](tickets/T138-overplaying-london.md) | Overplaying: the same fans don't come every week | done | Mac | T137 |
+| [T139](tickets/T139-strangers-and-unknown-songs.md) | Strangers mind unknown songs by venue size; nine small venues | done | Mac | T136 |
 
 **S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.
 **S4 random events:** spec `specs/S4-events.md` (draft 2026-12-15, questions answered 2026-12-15), tickets T54-T76. Then S5 the road (cities, tours, festivals).

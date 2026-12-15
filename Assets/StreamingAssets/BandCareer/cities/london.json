@@ -564,6 +564,98 @@
         "prog": 0.3,
         "punk": 0.3
       }
+    },
+    {
+      "id": "the-camden-club",
+      "name": "The Camden Club",
+      "area": "Chalk Farm",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.7,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "the-bedford",
+      "name": "The Bedford",
+      "area": "Balham",
+      "capacity": 150,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "cafe-oto",
+      "name": "Cafe OTO",
+      "area": "Dalston",
+      "capacity": 150,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-vortex",
+      "name": "The Vortex",
+      "area": "Dalston",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "the-harrison",
+      "name": "The Harrison",
+      "area": "King's Cross",
+      "capacity": 60,
+      "scenes": {
+        "folk": 1.0
+      }
+    },
+    {
+      "id": "the-slaughtered-lamb",
+      "name": "The Slaughtered Lamb",
+      "area": "Clerkenwell",
+      "capacity": 120,
+      "scenes": {
+        "folk": 0.8,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-waiting-room",
+      "name": "The Waiting Room",
+      "area": "Stoke Newington",
+      "capacity": 100,
+      "scenes": {
+        "pop": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "notting-hill-arts-club",
+      "name": "Notting Hill Arts Club",
+      "area": "Notting Hill",
+      "capacity": 218,
+      "scenes": {
+        "pop": 0.7,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "the-lower-third",
+      "name": "The Lower Third",
+      "area": "Soho",
+      "capacity": 250,
+      "scenes": {
+        "pop": 0.6,
+        "rock": 0.2,
+        "indie": 0.2
+      }
     }
   ],
   "placesNote": "S4 special gigs that aren't music venues: same fields as a venue plus a kind. Never bookable from the venue directory; only an event's offer takes the band there. Rough Trade East and St John at Hackney really host gigs; the rest are made up.",

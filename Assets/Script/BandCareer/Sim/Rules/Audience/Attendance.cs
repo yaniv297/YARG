@@ -51,13 +51,16 @@ namespace BandCareer.Sim
             // ---- fans, by scene ----
             double casFatigue = 1, devFatigue = 1, estFatigue = 1;
             int? daysSinceGig = lastGig.HasValue ? date.DaysSince(lastGig.Value) : (int?) null;
-            if (daysSinceGig.HasValue)
+            double load = GigLoad(world, state, date, forecast, out bool launch); // T138: how much London has seen of them lately
+            if (load > 0)
             {
-                if (daysSinceGig.Value < 7) { casFatigue = a.FanFatigue.CasualUnder7; devFatigue = a.FanFatigue.DevotedUnder7; estFatigue = a.FanFatigue.EstablishedUnder7; }
-                else if (daysSinceGig.Value < 14) { casFatigue = a.FanFatigue.CasualUnder14; estFatigue = a.FanFatigue.EstablishedUnder14; }
+                casFatigue = 1 / (1 + a.FanFatigue.Casual * load);
+                estFatigue = 1 / (1 + a.FanFatigue.Established * load);
+                devFatigue = 1 / (1 + a.FanFatigue.Devoted * load);
             }
 
             var fanPart = bd.Add("Fans", 0, daysSinceGig.HasValue ? daysSinceGig.Value + " days since last gig" : "no gig yet");
+            fanPart.Add("gigs lately", load, launch ? "recent ones count most; halved: a new record is just out" : "recent ones count most");
             fanPart.Add("fan fatigue devoted", devFatigue);
             fanPart.Add("fan fatigue established", estFatigue);
             fanPart.Add("fan fatigue casual", casFatigue);
@@ -71,12 +74,12 @@ namespace BandCareer.Sim
                 double tour = 1 + Announcements.TourDemand(world, state); // FANS T92: an announced comeback tour
                 double dev = (fans.Devoted + fans.DevotedDormant * dormantShare) * pDev * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
                 double cas = (fans.Casual + fans.CasualDormant * dormantShare) * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
-                // T137: newly won fans come far more readily than long-time casual ones, and a busy diary puts them off less.
+                // T137: newly won fans come far more readily than long-time casual ones, and don't tire of it yet.
                 double keen = WordOfMouth.Keen(world, state, scene.Id, date);
                 if (keen > 0)
                 {
                     double pKeen = Math.Min(1, world.Tuning.Talk.PKeen * scene.LiveCommitment);
-                    cas += keen * Math.Max(0, pKeen * estFatigue - pCas * casFatigue) * (a.CasFloor + (1 - a.CasFloor) * aff);
+                    cas += keen * Math.Max(0, pKeen - pCas * casFatigue) * (a.CasFloor + (1 - a.CasFloor) * aff);
                 }
                 // PACKED T97: people turned away lately are keener to come (they're fans who wanted in; nobody is invented).
                 if (state.TurnedAway != null && state.TurnedAway.TryGetValue(scene.Id, out var turned)) cas += turned * world.Tuning.Atmosphere.TurnedAwayReturn;
@@ -196,6 +199,18 @@ namespace BandCareer.Sim
             bd.Add("turned away", crowd.TurnedAway);
             bd.Value = crowd.Attendance;
             return crowd;
+        }
+
+        /// <summary>T138: the band's gigs in the last fatigue window before <paramref name="date"/>, recent ones weighing most. Halved around a release.</summary>
+        private static double GigLoad(World world, CareerState state, GameDate date, bool forecast, out bool launch)
+        {
+            var t = world.Tuning.Attendance.FanFatigue;
+            var days = new HashSet<int>(state.Gigs.Select(g => g.Date.Day));
+            if (state.LastGigDate.HasValue) days.Add(state.LastGigDate.Value.Day);
+            if (forecast) days.UnionWith(state.Bookings.Where(b => b.Status == BookingStatus.Booked).Select(b => b.Date.Day));
+            double load = days.Where(d => d < date.Day && d > date.Day - t.WindowDays).Sum(d => 1 - (date.Day - d) / t.WindowDays);
+            launch = state.Recordings.Any(r => r.ReleasedOn.HasValue && r.ReleasedOn.Value.Day <= date.Day && r.ReleasedOn.Value.Day > date.Day - t.LaunchDays);
+            return launch ? load * t.LaunchLoad : load;
         }
 
         /// <summary>Buzz after the weekly fades between <paramref name="from"/> (exclusive) and <paramref name="to"/> (inclusive).</summary>

@@ -62,6 +62,21 @@ namespace GigSim
 
         public int Fans => S.Fans.Values.Sum(f => f.Total);
 
+        /// <summary>song -> how much better it goes down than its fit promised (in fit points), averaged over the nights it was played.</summary>
+        readonly Dictionary<string, (double sum, int n)> _learned = new Dictionary<string, (double, int)>();
+
+        public double Learned(string key) => _learned.TryGetValue(key, out var x) ? x.sum / (x.n + 0.5) : 0;
+
+        void Learn(GigResult r, VenueDef v)
+        {
+            var played = r.Slots.Where(x => x.Reaction != null).ToList();
+            foreach (var s in played)
+            {
+                _learned.TryGetValue(s.SongKey, out var x);
+                _learned[s.SongKey] = (x.sum + s.Reaction.Reaction / 0.5 - R.VenueFit(s.SongKey, v), x.n + 1);
+            }
+        }
+
         // ---- results as the game would report them ----
         public RawSlotResult Raw(string key, double pct, string tag, int n = 0, bool skip = false)
         {
@@ -183,6 +198,7 @@ namespace GigSim
             var o = C.PlayGig(S, plan, manual, script.CutShort);
             S = o.State;
             var r = o.Value;
+            Learn(r, venue);
             var line = new GigLine
             {
                 Date = r.Record.Date, VenueId = venue.Id, Tier = venue.Tier, Attendance = r.Record.Attendance, Capacity = venue.Capacity,
@@ -248,6 +264,8 @@ namespace GigSim
         public bool KeepOrder;
         /// <summary>Played first, always.</summary>
         public string Always;
+        /// <summary>12-15: learn from the nights so far: songs that went down better than their fit promised move up, flops move down.</summary>
+        public bool Learn;
     }
 
     static class Sets
@@ -257,7 +275,7 @@ namespace GigSim
         public static GigScript Script(Player p, VenueDef v, SetOpts o)
         {
             var pool = (o.Pool ?? p.S.Repertoire.Keys.ToList()).Where(k => k != o.Always).ToList();
-            if (!o.KeepOrder) pool = pool.OrderByDescending(k => p.R.VenueFit(k, v)).ThenBy(k => k, StringComparer.Ordinal).ToList();
+            if (!o.KeepOrder) pool = pool.OrderByDescending(k => p.R.VenueFit(k, v) + (o.Learn ? p.Learned(k) : 0)).ThenBy(k => k, StringComparer.Ordinal).ToList();
             if (o.Always != null) pool.Insert(0, o.Always);
             double target = p.R.World.SlotMinutes(v) * o.Fill;
             double minutes = 0;

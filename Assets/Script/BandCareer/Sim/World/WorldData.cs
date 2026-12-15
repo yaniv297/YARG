@@ -245,13 +245,20 @@ namespace BandCareer.Sim
         public double AttendanceNoise = 0.1;
     }
 
+    /// <summary>
+    /// T138: overplaying a city. Every gig there in the last WindowDays counts, recent ones most (1 down to 0); a fan's wish to
+    /// buy another ticket is divided by 1 + tier x that sum. It is about the ticket, not the love: nobody stops being a fan.
+    /// Fans won lately are exempt (talk.pKeen). Only London exists today; with more cities (S5) it counts nearby venues.
+    /// </summary>
     public sealed class FanFatigueTuning
     {
-        public double CasualUnder7 = 0.75;
-        public double CasualUnder14 = 0.9;
-        public double DevotedUnder7 = 0.9;
-        public double EstablishedUnder7 = 0.85;
-        public double EstablishedUnder14 = 0.95;
+        public double WindowDays = 56;
+        public double Casual = 0.35;
+        public double Established = 0.25;
+        public double Devoted = 0.12;
+        /// <summary>A gig this soon after a release is an event: the tiredness counts for LaunchLoad of itself.</summary>
+        public int LaunchDays = 21;
+        public double LaunchLoad = 0.5;
     }
 
     public sealed class VenueFatigueTuning
@@ -264,6 +271,11 @@ namespace BandCareer.Sim
     {
         public double WFit = 0.6;
         public double WNew = 0.15;
+        /// <summary>
+        /// T139: how much strangers mind not knowing the songs, by venue tier (times wNew). A pub expects bands it has never
+        /// heard of; a big hall expects songs it knows. Fans always count in full: they came for the ones they know.
+        /// </summary>
+        public double[] StrangersExpect = { 0.3, 0.5, 0.75, 1.0, 1.0 };
         public double WRecog = 0.03;
         public double WAttach = 0.25;
         public double DevotedWarmth = 0.05;

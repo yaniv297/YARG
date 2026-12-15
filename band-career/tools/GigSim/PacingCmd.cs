@@ -26,6 +26,7 @@ namespace GigSim
             StartFans = a.Int("start-fans", 0);
             Booking = a.Get("booking", "");
             Gap = a.Int("gap", 7);
+            Learning = a.ContainsKey("learn");
             CareerCmd.Override(rig.World, a.Get("set", ""));
             bool quiet = a.ContainsKey("quiet");
             double pct = a.Dbl("percent", 0.93);
@@ -57,6 +58,50 @@ namespace GigSim
                                         double t = l.Sum(y => y.Attendance); return t <= 0 ? 0 : l.Sum(y => y.Result.Crowd.Segments.Where(z => z.Group == CrowdGroup.Local).Sum(z => z.Count)) / t; })).ToString("0") + "% venue regulars");
             }
 
+            if (a.ContainsKey("matched"))
+            {
+                Console.WriteLine();
+                Console.WriteLine("=== Matched bands: each scene's first 10 gigs over {0} seeds. own = strangers of the band's scene; react and parts are people-weighted ===", seeds);
+                Console.WriteLine("{0,-7}{1,9}{2,9}{3,10} |{4,8}{5,8}{6,8}{7,8}{8,8} |{9,10}{10,10}{11,10} |{12,9}{13,9}", "scene", "crowd", "regulars", "own share", "own r", "fit", "luck", "new mat", "thin", "other r", "gig react", "r spread", "new/gig", "won/gig");
+                foreach (var scene in scenes)
+                {
+                    var all = Par.Seeds(seeds, sd => Play(rig, scene, sd, 10, policy, pct));
+                    double own = 0, other = 0, ownR = 0, otherR = 0, fit = 0, luck = 0, mat = 0, thin = 0, crowd = 0, regs = 0, fresh = 0, won = 0, gigN = 0, ownHeads = 0, strangers = 0;
+                    var gigR = new List<double>();
+                    foreach (var g in all.SelectMany(x => x.P.Log.Where(l => !l.Cancelled && l.Result != null)))
+                    {
+                        gigN++;
+                        crowd += g.Attendance;
+                        regs += g.Result.Crowd.Count(CrowdGroup.Local);
+                        fresh += g.Result.Fans.Sum(f => f.Newcomers);
+                        won += g.Result.Fans.Sum(f => f.NewCasual);
+                        gigR.Add(g.Reaction);
+                        strangers += g.Result.Crowd.Segments.Where(x => x.IsStranger).Sum(x => x.Count);
+                        ownHeads += g.Result.Crowd.Segments.Where(x => x.IsStranger && x.SceneId == scene).Sum(x => x.Count);
+                        foreach (var slot in g.Result.Slots.Where(x => x.Reaction != null))
+                            foreach (var seg in slot.Reaction.Segments.Where(x => x.Segment.IsStranger && x.Segment.Count > 0))
+                            {
+                                double n = seg.Segment.Count;
+                                if (seg.Segment.SceneId != scene) { other += n; otherR += n * seg.Total; continue; }
+                                own += n;
+                                ownR += n * seg.Total;
+                                var bd = slot.Reaction.Breakdown;
+                                double V(IEnumerable<Breakdown> ps, string l) => ps.FirstOrDefault(x => x.Label == l)?.Value ?? 0;
+                                luck += n * V(bd.Parts, "resonance");
+                                thin += n * V(bd.Parts, "atmosphere");
+                                var mine = bd.Parts.First(x => x.Label == "segment " + scene + " " + seg.Segment.Group).Parts;
+                                fit += n * V(mine, "wFit x fit (saturated)");
+                                mat += n * V(mine, "newMaterial");
+                            }
+                    }
+
+                    gigR.Sort();
+                    own = Math.Max(1, own);
+                    Console.WriteLine("{0,-7}{1,9:0}{2,9:0}{3,9:0}% |{4,8:0.000}{5,8:0.000}{6,8:0.000}{7,8:0.000}{8,8:0.000} |{9,10:0.000}{10,10:0.000}{11,10} |{12,9:0}{13,9:0.0}", scene, crowd / gigN, regs / gigN, 100 * ownHeads / Math.Max(1, strangers),
+                        ownR / own, fit / own, luck / own, mat / own, thin / own, otherR / Math.Max(1, other), gigR.Average(), gigR[gigR.Count / 10].ToString("0.00") + "-" + gigR[gigR.Count * 9 / 10].ToString("0.00"), fresh / gigN, won / gigN);
+                }
+            }
+
             return 0;
         }
 
@@ -67,6 +112,7 @@ namespace GigSim
         static string Booking = "";
         /// <summary>12-15: days between gigs (7 = weekly, 28 = monthly).</summary>
         static int Gap = 7;
+        static bool Learning;
 
         public static Summary Play(Rig rig, string scene, int seed, int gigs, string policy, double pct = 0.93)
         {
@@ -81,7 +127,7 @@ namespace GigSim
                 p.S.Fans[scene] = new SceneFans { Devoted = dev, Established = est, Casual = StartFans - dev - est };
             }
 
-            p.Run(gigs, Booking != "" ? Venues.Style(Booking) : Venues.Climb(policy == "climb"), Sets.Best(new SetOpts { Pct = pct }));
+            p.Run(gigs, Booking != "" ? Venues.Style(Booking) : Venues.Climb(policy == "climb"), Sets.Best(new SetOpts { Pct = pct, Learn = Learning }));
             return Summarize(p);
         }
 

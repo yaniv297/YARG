@@ -772,3 +772,12 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - **Familiarity helps but is never required:** strangers can be blown away. Any early lift should come from the intimacy of small rooms, not a hidden bonus for young bands.
 - **Illustrative crowds:** gig 1: 25, 3: 35, 5: 50, 8: 70 (first packed pub), 12: 110, 16: 150 (a meaningful sell-out), 20: 180-220.
 - **Built (T136, T137)** and measured in reports/early-career-2026-12-15.md. No conversion lift added. The two brakes on word of mouth (regulars talk less; talk needs a record to travel beyond the live circle) are Claude's, to keep gig-only careers from running away; not yet reviewed.
+
+### Seven scenes (ChatGPT via Yaniv, 2026-12-16)
+- **Every scene should have an enjoyable beginning.** Scenes may differ in how far they can go, not in how hard it is to fill the first pub. Choosing prog is an artistic identity, not the highest difficulty.
+- **Attendance fatigue is approved,** separate from setlist fatigue and from disappointment: it lowers the urge to buy a ticket, never the love. Rolling two months, nearby venues only, newly won fans exempt for a while, launches and special shows overcome some of it, devoted fans resist but don't come weekly, gaps restore it. (Built: launches. Other "special shows" not yet.)
+- **Word of mouth without records:** smooth diminishing returns, no threshold (it already is a smooth curve).
+- **No early conversion bonus.** The conversion curve was investigated and left alone: venues and the new-song penalty were the causes.
+- **Five-year simulations wait for the economy.** Short matched-band tests first.
+- **Flops (Yaniv, 2026-12-16):** the rule stays: a song can flop because of the crowd, a hidden per-career draw, or being unknown, however well it is played.
+- Measured in reports/seven-scenes-2026-12-16.md.

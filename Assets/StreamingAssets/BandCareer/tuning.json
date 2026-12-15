@@ -88,11 +88,12 @@
     "localBuzz": 0.35,
     "localFit": 0.6,
     "fanFatigue": {
-      "casualUnder7": 0.75,
-      "casualUnder14": 0.9,
-      "devotedUnder7": 0.9,
-      "establishedUnder7": 0.85,
-      "establishedUnder14": 0.95
+      "windowDays": 56,
+      "casual": 0.35,
+      "established": 0.25,
+      "devoted": 0.12,
+      "launchDays": 21,
+      "launchLoad": 0.5
     },
     "venueFatigue": {
       "under14": 0.5,
@@ -103,6 +104,7 @@
   "reception": {
     "wFit": 0.6,
     "wNew": 0.15,
+    "strangersExpect": [0.3, 0.5, 0.75, 1.0, 1.0],
     "wRecog": 0.03,
     "wAttach": 0.25,
     "devotedWarmth": 0.05,

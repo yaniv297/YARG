@@ -225,6 +225,19 @@ namespace BandCareer.Sim.Tests
             Assert.That(world.Tuning.Reception.FitKnee, Is.EqualTo(0.65));
         }
 
+        /// <summary>12-16: a prog band with one room of its own spent its first months playing to other scenes' crowds.</summary>
+        [Test]
+        public void EverySceneHasAtLeastFourSmallVenuesOfItsOwn()
+        {
+            var world = WorldLoader.Load(Live("attributes.json"), Live("scenes.json"), Live("cities/london.json"), Live("tuning.json"),
+                null, Enumerable.Empty<LibrarySong>());
+            foreach (var scene in world.Scenes)
+            {
+                int own = world.City.Venues.Count(v => v.Capacity <= 220 && v.Share(scene.Id) >= 0.4 && v.Affinity(scene.Id) >= 1);
+                Assert.That(own, Is.GreaterThanOrEqualTo(4), scene.Id);
+            }
+        }
+
         [Test]
         public void TuningJsonMirrorsTheCodeDefaults()
         {

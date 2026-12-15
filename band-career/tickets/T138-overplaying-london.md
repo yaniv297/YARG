@@ -1,5 +1,5 @@
 # T138 Overplaying: the same fans don't come every week
 
-**Status:** proposed 2026-12-15, needs Yaniv's yes · **Where:** Mac · **Depends on:** T137
+**Status:** done 2026-12-16 · **Where:** Mac · **Depends on:** T137 · **Source:** DECISIONS "Seven scenes"
 
-About half of a bigger band's London fans turn up at every weekly gig. Proposal: fans tire with how many London gigs they could have seen in the last two months (not just the gap since the last one); newly won fans are exempt at first. Must not slow the first 20 gigs. See reports/early-career-2026-12-15.md section 6.
+Every gig in the city in the last eight weeks counts, recent ones most; ticket demand falls with the sum (casual most, devoted least). Lately won fans are exempt, a gig within three weeks of a release counts half, a break restores everyone. Replaces the old "days since the last gig" fatigue. With more cities (S5) it must count nearby venues only. Tuning `attendance.fanFatigue`.

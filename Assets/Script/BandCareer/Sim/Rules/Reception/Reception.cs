@@ -47,6 +47,7 @@ namespace BandCareer.Sim
 
             double atmosphere = world.Tuning.Atmosphere.Reaction * Atmosphere.Of(world, crowd); // PACKED T97
             if (atmosphere != 0) bd.Add("atmosphere", atmosphere, "how full the room is");
+            double expects = StrangersExpect(world, crowd); // T139
             double sum = 0;
             int people = 0;
             for (int i = 0; i < crowd.Segments.Count; i++)
@@ -87,7 +88,7 @@ namespace BandCareer.Sim
                         }
                     }
 
-                    newMaterial = -t.WNew * (1 - sceneDef.NewMaterialAppetite) * (1 - recognition);
+                    newMaterial = -t.WNew * (1 - sceneDef.NewMaterialAppetite) * (1 - recognition) * (seg.IsStranger ? expects : 1);
                     if (seg.Group == CrowdGroup.Devoted) devotedWarmth = t.DevotedWarmth;
                     else if (seg.Group == CrowdGroup.Established) devotedWarmth = t.EstablishedWarmth;
                     // S3: fans who heard a recent album take its songs a little warmer for a few months. Never a cost.
@@ -122,6 +123,14 @@ namespace BandCareer.Sim
             result.Reaction = people == 0 ? 0 : Clamp(sum / people);
             bd.Value = result.Reaction;
             return result;
+        }
+
+        /// <summary>T139: how much strangers at this venue expect songs they know (0..1), by its tier. An unknown venue: in full.</summary>
+        private static double StrangersExpect(World world, Crowd crowd)
+        {
+            var byTier = world.Tuning.Reception.StrangersExpect;
+            var venue = crowd.VenueId == null ? null : world.City.Venues.FirstOrDefault(v => v.Id == crowd.VenueId);
+            return venue == null || byTier == null || byTier.Length == 0 ? 1 : byTier[Math.Max(0, Math.Min(byTier.Length, venue.Tier) - 1)];
         }
 
         // ---- released songs (S2) ----

@@ -554,7 +554,7 @@ namespace GigSim
                 // Fans by year come from the gig log (London) and the state at the end (elsewhere); good enough for medians.
                 var last = p.Log.Where(l => !l.Cancelled && l.Date.Day < y * 364).LastOrDefault();
                 int london = last?.FansTotal ?? 0;
-                int elsewhere = y == years ? p.S.Fans.Values.Sum(f => f.ElsewhereCasual + f.ElsewhereDevoted) : 0; // elsewhere is only known at the end
+                int elsewhere = y == years ? p.S.Fans.Values.Sum(f => f.ElsewhereTotal) : 0; // elsewhere is only known at the end
                 run.Years.Add((y, y == years ? p.Fans : london, elsewhere));
             }
 
@@ -885,7 +885,7 @@ namespace GigSim
             var p = r.P;
             Console.WriteLine("=== {0} band, strategy {1}, seed {2} ({3}) ===", r.Scene, r.Strategy, r.Seed, r.Bucket);
             Console.WriteLine("London fans {0}, elsewhere {1}, funds {2}, first sell-out gig {3}, top tier {4} (sold out {5}), radio adds {6}, sparks {7}, songs adopted {8}",
-                p.Fans, p.S.Fans.Values.Sum(f => f.ElsewhereCasual + f.ElsewhereDevoted), p.S.Funds, r.FirstSellOut, r.MaxTier, r.MaxSoldTier, r.RadioAdds, r.Sparks, r.Adopted);
+                p.Fans, p.S.Fans.Values.Sum(f => f.ElsewhereTotal), p.S.Funds, r.FirstSellOut, r.MaxTier, r.MaxSoldTier, r.RadioAdds, r.Sparks, r.Adopted);
             Console.WriteLine("Fans won by A-sides {0}, by B-sides {1}; biggest B-sides: {2}", p.S.Recordings.Where(x => !x.BSide).Sum(x => x.FansWon), p.S.Recordings.Where(x => x.BSide).Sum(x => x.FansWon),
                 string.Join(", ", p.S.Recordings.Where(x => x.BSide).OrderByDescending(x => x.FansWon).Take(3).Select(x => p.S.Repertoire[x.SongKey].Song.Title + " " + x.FansWon + " fans, peak " + x.PeakListens)));
             Console.WriteLine("Fans by scene (London+elsewhere): " + string.Join(", ", p.S.Fans.Where(f => f.Value.Everywhere > 0).OrderByDescending(f => f.Value.Everywhere).Select(f => f.Key + " " + f.Value.Everywhere)));

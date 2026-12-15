@@ -25,6 +25,8 @@ namespace GigSim
             --set Name=value,... overrides tuning (bare = ReleaseTuning field, dotted = Tuning path, Scene.punk.Devotion=1.3).
             --scene-table: per-scene retention, album reception, catalogue longevity, live attendance vs fans, sustainable careers.
   time      Real playing time to each milestone (see TimeCmd.cs for flags).
+  hiatus    [--scenes indie] [--types onebig,a-underground,frequent,every18] [--away 2,5,10] [--active 4] [--seeds 6]
+            FANS T95: breaks and comebacks: active years, silence, an announcement, four comeback gigs.
   choice    [--scenes ...] [--seeds 100] [--gigs 16] [--weeks 104] [--percent 0.93] [--promo small+pitch] [--set ...] [--no-promo-bench]
             The single-choice experiment: ten mastered songs, each released from the same saved state; picks compared. Plus the promotion benchmark.
 
@@ -46,6 +48,7 @@ All commands take --root <repo> (default: found from the binary) and are determi
                     case "career": return CareerCmd.Run_(rig, a);
                     case "time": return TimeCmd.Run_(rig, a);
                     case "choice": return ChoiceCmd.Run_(rig, a);
+                    case "hiatus": return CareerCmd.Hiatus(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

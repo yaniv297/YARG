@@ -749,3 +749,9 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - **Calibration across the career:** emerging bands can always make affordable recordings; established local bands regularly afford studio recording and modest promotion; successful cult bands fund ambitious albums and occasional international tours; major independents fund big campaigns without a label; international stars are limited by ambition, not money. An established band with thousands of fans never agonises over £150 for a song.
 - **Left for S6:** labels, recording budgets from labels, producers, ownership and royalties.
 - **Principle:** money gives the player control over the scale of their ambition, not just a way to pay for the next recording.
+
+### UI review of the mock (ChatGPT via Yaniv, 2026-12-16)
+- Full review in band-career/UI_REVIEW-2026-12-16.md. Keep the design, no redesign: **less dashboard, more personal music history.** Priorities for the screens: controller usability (predictable green/red, count presses for repeated tasks, saved setlists), TV readability (contrast, bigger secondary text, visible focus), artwork and band identity (square covers you import or generate, never the songs' real artwork), scalability to year 20, special presentation for milestones, the public-facing world (Spotify, charts, posters, publications).
+- **Game text says what happened, never what to do** (two best-song lines that did were replaced). A silent, rapt crowd for an intimate song is as good a reaction as a wild one: best-song and night lines should match the song's character (T135).
+- **Spotify page numbers:** monthly listeners are unique listeners over the last 28 days; Popular is current popularity.
+- **A band you aren't playing doesn't age:** putting a save aside in real life is never an in-game hiatus.

@@ -133,7 +133,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T123](tickets/T123-festival-poster-and-history-screens.md) | S5: festival lineup poster and history screens | todo | Windows | T16, T112, T113 |
 | [T124](tickets/T124-where-your-audience-lives.md) | S5: where your audience lives (map and list) | todo | Windows | T16, T103, T104 |
 | [T125](tickets/T125-venue-looks-away-and-festivals.md) | S5: venue looks abroad and on festival stages | todo | Windows (Yaniv + Claude) | T37, T110 |
-| [T126](tickets/T126-recording-demands.md) | Recording demands: songs that cost more to record (idea) | idea | Mac | money spec |
+| [T126](tickets/T126-recording-demands.md) | Recording demands: songs that cost more to record | approved (money) | Mac | money spec |
 
 **S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.
 **S4 random events:** spec `specs/S4-events.md` (draft 2026-12-15, questions answered 2026-12-15), tickets T54-T76. Then S5 the road (cities, tours, festivals).

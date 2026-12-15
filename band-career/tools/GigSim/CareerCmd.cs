@@ -42,6 +42,18 @@ namespace GigSim
             public List<(int year, int london, int elsewhere)> Years = new List<(int, int, int)>();
             public List<Single> Singles = new List<Single>();
             public int FirstSellOut, MaxTier, MaxSoldTier, RadioAdds, Sparks, Funds, Adopted, Recorded, BreakDays;
+            /// <summary>
+            /// 12-16 (Yaniv: "what's a sellout? the size of the venue matters"): months from the career's start to the first sold-out
+            /// gig in a room of at least each tier (index 1..5: up to 150, 400, 1,000, 2,500, 5,000); -1 = never. Time, not gig count,
+            /// so a band that gets there through a big single shows it.
+            /// </summary>
+            public int[] SoldTierMonths = { -1, -1, -1, -1, -1, -1 };
+            /// <summary>12-16: months to the first gig played to at least 50, 100, 250, 500, 1,000, 5,000 people (-1 never), whatever the room.</summary>
+            public int[] CrowdMonths = { -1, -1, -1, -1, -1, -1 };
+            /// <summary>Effort: gigs played and records released (singles, EPs and albums).</summary>
+            public int GigsPlayed, SinglesOut, LongOut;
+            /// <summary>Every listen of every released recording over the career.</summary>
+            public long TotalListens;
             public string Bucket = "obscure";
             public List<string> Stories = new List<string>(), LiveFavFlops = new List<string>(), StoriesOld = new List<string>();
             /// <summary>Debut reactions of every song that met the rest of the story (hit, sung back later), whatever its debut.</summary>
@@ -71,6 +83,10 @@ namespace GigSim
             double pct = a.Dbl("percent", 0.93);
             bool detail = a.ContainsKey("detail");
             DiagOn = a.ContainsKey("diag");
+            GigPattern = a.Get("gigs", "weekly");
+            BookingStyle = a.Get("booking", "ambitious");
+            if (BookingStyle != "ambitious") Console.WriteLine("Booking style: " + BookingStyle + " (conservative = rooms it expects to sell out; balanced = rooms it expects three-quarters full; ambitious = the biggest that accepts)");
+            if (GigPattern != "weekly") Console.WriteLine("Gig pattern: " + GigPattern + " (weekly = book whenever possible; monthly = at most one gig every four weeks; studiofirst = no gigs in year one, then weekly)");
             FlopPlays = a.Dbl("flopplays", FlopPlays);
             Override(rig.World, a.Get("set", ""));
 
@@ -120,6 +136,42 @@ namespace GigSim
             }
 
             Console.WriteLine();
+            Console.WriteLine("Sell-outs by room size (12-16): share of careers that sold out a room of at least that size, and the median months from the start");
+            Console.WriteLine("to the first one (among those that did). Rooms: tier 1 up to 150, 2 up to 400, 3 up to 1,000, 4 up to 2,500, 5 up to 5,000.");
+            Console.WriteLine("Record side: every listen over the career, listens a week in the last year, the best single's best week (medians).");
+            Console.WriteLine("{0,-13}{1,12}{2,12}{3,12}{4,12}{5,12}{6,14}{7,12}{8,12}", "strategy", "<=150", "<=400", "<=1,000", "<=2,500", "<=5,000", "all listens", "wk last yr", "best wk");
+            foreach (var st in strategies)
+            {
+                var runs = all.Where(r => r.Strategy == st).ToList();
+                string Cell(int k)
+                {
+                    var got = runs.Where(r => r.SoldTierMonths[k] >= 0).Select(r => r.SoldTierMonths[k]).ToList();
+                    return got.Count == 0 ? "0%" : (100.0 * got.Count / runs.Count).ToString("0") + "% " + Med(got) + "mo";
+                }
+
+                Console.WriteLine("{0,-13}{1,12}{2,12}{3,12}{4,12}{5,12}{6,14}{7,12}{8,12}", st, Cell(1), Cell(2), Cell(3), Cell(4), Cell(5),
+                    MedL(runs.Select(r => r.TotalListens)), runs.Count == 0 || runs[0].BandListensByYear == null ? "-" : MedD(runs.Select(r => r.BandListensByYear.Last())).ToString("0"),
+                    Med(runs.Select(r => r.Best)));
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Crowds and effort (12-16): months to the first gig played to at least that many people (share of careers that got there),");
+            Console.WriteLine("whatever the room; then effort over the career: gigs played, singles, EPs and albums released (medians).");
+            Console.WriteLine("{0,-13}{1,11}{2,11}{3,11}{4,11}{5,11}{6,11}{7,7}{8,7}{9,7}", "strategy", "50", "100", "250", "500", "1,000", "5,000", "gigs", "sngls", "EP/LP");
+            foreach (var st in strategies)
+            {
+                var runs = all.Where(r => r.Strategy == st).ToList();
+                string Cell(int k)
+                {
+                    var got = runs.Where(r => r.CrowdMonths[k] >= 0).Select(r => r.CrowdMonths[k]).ToList();
+                    return got.Count == 0 ? "-" : Med(got) + "mo " + (100.0 * got.Count / runs.Count).ToString("0") + "%";
+                }
+
+                Console.WriteLine("{0,-13}{1,11}{2,11}{3,11}{4,11}{5,11}{6,11}{7,7}{8,7}{9,7}", st, Cell(0), Cell(1), Cell(2), Cell(3), Cell(4), Cell(5),
+                    Med(runs.Select(r => r.GigsPlayed)), Med(runs.Select(r => r.SinglesOut)), Med(runs.Select(r => r.LongOut)));
+            }
+
+            Console.WriteLine();
             Console.WriteLine("Where release fans come from (medians): total fans won by records, share from the top recording, from the top 3, A-sides' median fans won");
             foreach (var st in strategies.Where(x => x != "live"))
             {
@@ -153,6 +205,7 @@ namespace GigSim
             Measures(all, strategies, scenes, years);
             AlbumReport(rig, all, strategies, years);
             if (DiagOn) DiagReport(rig, all, strategies);
+            if (a.ContainsKey("scene-table")) SceneTable(rig, all, scenes, years);
 
             Console.WriteLine();
             Console.WriteLine("Career outcomes (% of careers). obscure: sold out nothing over 400 and no single over 5k/wk; modest: sold out up to 1,000 or a 5k+ single;");
@@ -399,6 +452,11 @@ namespace GigSim
         }
 
         static string Med(IEnumerable<int> xs) => Pct(xs, 0.5);
+        static string MedL(IEnumerable<long> xs)
+        {
+            var l = xs.OrderBy(x => x).ToList();
+            return l.Count == 0 ? "0" : l[l.Count / 2].ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+        }
 
         static string Pct(IEnumerable<int> xs, double q)
         {
@@ -425,7 +483,7 @@ namespace GigSim
             var run = new Run { Scene = scene, Home = scene, Strategy = strategy, Seed = seed, P = p };
             var opts = new SetOpts { Pct = pct };
             var set = Sets.Best(opts);
-            var climb = Venues.Climb(false);
+            var climb = Venues.Style(BookingStyle);
             // Underground: small rooms only (up to 400), never chasing bigger venues.
             VenueFn venues = strategy == "underground" || strategy == "a-underground"
                 ? (VenueFn) (pl => climb(pl).Where(id => rig.World.City.Venue(id).Tier <= 2).ToList())
@@ -459,7 +517,8 @@ namespace GigSim
                 }
 
                 bool onBreak = before < breakUntil;
-                p.Run(int.MaxValue, venues, set, until, onBreak ? (Func<Player, bool>) (_ => false) : null);
+                Func<Player, bool> book = onBreak ? _ => false : PatternBook(venues);
+                p.Run(int.MaxValue, venues, set, until, book);
                 // Make sure a month passes even when no venue would have us.
                 while (p.S.Today.Day < until && !p.Pending.Any(b => b.Date.Day <= until))
                 {
@@ -502,6 +561,20 @@ namespace GigSim
             run.FirstSellOut = so < 0 ? 0 : so + 1;
             run.MaxTier = played.Select(l => l.Tier).DefaultIfEmpty(0).Max();
             run.MaxSoldTier = played.Where(l => l.SoldOut).Select(l => l.Tier).DefaultIfEmpty(0).Max();
+            for (int k = 1; k <= 5; k++)
+            {
+                var first = played.FirstOrDefault(l => l.SoldOut && l.Tier >= k);
+                if (first != null) run.SoldTierMonths[k] = (int) Math.Round(first.Date.DaysSince(p.S.StartedOn) / 30.44);
+            }
+            run.TotalListens = p.S.Recordings.Sum(r => (long) r.TotalListens);
+            for (int k = 0; k < CrowdMarks.Length; k++)
+            {
+                var first = played.FirstOrDefault(l => l.Attendance >= CrowdMarks[k]);
+                if (first != null) run.CrowdMonths[k] = (int) Math.Round(first.Date.DaysSince(p.S.StartedOn) / 30.44);
+            }
+            run.GigsPlayed = played.Count;
+            run.SinglesOut = p.S.Releases.Count(r => r.Kind == ReleaseKind.Single);
+            run.LongOut = p.S.Releases.Count(r => r.Kind != ReleaseKind.Single);
             run.Funds = p.S.Funds;
             run.Bucket = Bucket(run);
             Diagnose(rig, run, played, years);
@@ -567,6 +640,25 @@ namespace GigSim
             if (r.MaxSoldTier >= 4 || best >= 25000 || lasting) return "niche";
             if (r.MaxSoldTier >= 3 || best >= 5000) return "modest";
             return "obscure";
+        }
+
+        /// <summary>12-16: how often the band gigs, crossed with every release strategy (--gigs weekly|monthly|studiofirst).</summary>
+        static string GigPattern = "weekly";
+        static string BookingStyle = "ambitious";
+        static readonly int[] CrowdMarks = { 50, 100, 250, 500, 1000, 5000 };
+
+        static Func<Player, bool> PatternBook(VenueFn venues)
+        {
+            switch (GigPattern)
+            {
+                case "monthly":
+                    return pl => !pl.Pending.Any() && (pl.S.LastGigDate == null || pl.S.Today.DaysSince(pl.S.LastGigDate.Value) >= 28)
+                                 && pl.BookFirst(venues(pl)) != null;
+                case "studiofirst":
+                    return pl => pl.S.Today.Day >= 364 && pl.BookFirst(venues(pl)) != null;
+                default:
+                    return null;
+            }
         }
 
         /// <summary>The strategy's move: record and release (and promote). Returns days until the next move.</summary>

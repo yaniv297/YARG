@@ -293,6 +293,34 @@ namespace GigSim
         /// The biggest venues first. gated = only up to one tier above the best tier that has sold out (a cautious player);
         /// not gated = the best venue that accepts (what the game lets you do). Within a tier: the venue that fits the band's identity best, and not one it played lately.
         /// </summary>
+        /// <summary>
+        /// 12-16 booking styles (ChatGPT's diagnostic): conservative = the biggest room it expects to sell out; balanced = the
+        /// biggest it expects about three-quarters full; ambitious = the biggest that accepts (Climb(false), what CareerSim did
+        /// until now). The first two fall back to the smallest rooms when nothing is expected to fill. Within a size, the room
+        /// whose crowd fits the band best, as Climb.
+        /// </summary>
+        public static VenueFn Style(string style)
+        {
+            if (style == "conservative") return Draw(1.0);
+            if (style == "balanced") return Draw(0.75);
+            return Climb(false);
+        }
+
+        static VenueFn Draw(double fill) => p =>
+        {
+            var order = Climb(false)(p);
+            var date = new GameDate(Math.Max(p.S.Today.Day + 1, p.LastCommittedDay() + p.GapDays));
+            var fits = new List<string>();
+            foreach (var id in order)
+            {
+                var v = p.R.World.City.Venue(id);
+                if (Attendance.Compute(p.R.World, p.S, v, date, true).Demand >= fill * v.Capacity) fits.Add(id);
+            }
+
+            var rest = order.Where(id => !fits.Contains(id)).OrderBy(id => p.R.World.City.Venue(id).Capacity).ThenBy(id => id, StringComparer.Ordinal);
+            return fits.Concat(rest).ToList();
+        };
+
         public static VenueFn Climb(bool gated) => p =>
         {
             int allowed = 1;

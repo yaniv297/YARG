@@ -23,6 +23,7 @@ namespace GigSim
             q7 (the seven approaches: q7-punk,q7-prog,q7-eclectic,q7-shoegaze,q7-commercial,q7-intimate,q7-reinvent), s2 (the single ones).
             Album runs add record outcomes, story shapes, the resonance check and the artist cap.
             --set Name=value,... overrides tuning (bare = ReleaseTuning field, dotted = Tuning path, Scene.punk.Devotion=1.3).
+            --scene-table: per-scene retention, album reception, catalogue longevity, live attendance vs fans, sustainable careers.
   time      Real playing time to each milestone (see TimeCmd.cs for flags).
   choice    [--scenes ...] [--seeds 100] [--gigs 16] [--weeks 104] [--percent 0.93] [--promo small+pitch] [--set ...] [--no-promo-bench]
             The single-choice experiment: ten mastered songs, each released from the same saved state; picks compared. Plus the promotion benchmark.

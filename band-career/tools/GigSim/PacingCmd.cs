@@ -23,6 +23,8 @@ namespace GigSim
             int seed = a.Int("seed", 1);
             int seeds = a.Int("seeds", 10);
             string policy = a.Get("policy", "best");
+            StartFans = a.Int("start-fans", 0);
+            Booking = a.Get("booking", "");
             bool quiet = a.ContainsKey("quiet");
             double pct = a.Dbl("percent", 0.93);
 
@@ -50,12 +52,23 @@ namespace GigSim
         }
 
         /// <summary>The standard pacing band: top-fit songs of one scene, rehearsed, then gigs.</summary>
+        /// <summary>12-16 studio-first diagnostic: London fans in the band's scene before its first gig (70% casual, 25% established, 5% devoted).</summary>
+        static int StartFans;
+        /// <summary>12-16: a CareerSim booking style (conservative, balanced, ambitious) instead of the policy.</summary>
+        static string Booking = "";
+
         public static Summary Play(Rig rig, string scene, int seed, int gigs, string policy, double pct = 0.93)
         {
             var songs = rig.TopFit(scene, 40);
             var p = new Player(rig, (ulong) seed, songs);
             p.RehearseToMastery(songs.Select(x => x.Key), pct);
-            p.Run(gigs, Venues.Climb(policy == "climb"), Sets.Best(new SetOpts { Pct = pct }));
+            if (StartFans > 0)
+            {
+                int dev = StartFans / 20, est = StartFans / 4;
+                p.S.Fans[scene] = new SceneFans { Devoted = dev, Established = est, Casual = StartFans - dev - est };
+            }
+
+            p.Run(gigs, Booking != "" ? Venues.Style(Booking) : Venues.Climb(policy == "climb"), Sets.Best(new SetOpts { Pct = pct }));
             return Summarize(p);
         }
 
@@ -90,14 +103,14 @@ namespace GigSim
 
         static void Table(Player p, Rig rig)
         {
-            Console.WriteLine("{0,3} {1,-10} {2,-16} {3,2} {4,9} {5,6} {6,6} {7,7} {8,5}  fans per scene (devoted)", "#", "date", "venue", "T", "att/cap", "react", "net", "funds", "buzz");
+            Console.WriteLine("{0,3} {1,-10} {2,-16} {3,2} {4,9} {5,6} {6,6} {7,7} {8,5} {9,6}  fans per scene (devoted)", "#", "date", "venue", "T", "att/cap", "react", "net", "funds", "buzz", "demand");
             int n = 0;
             foreach (var g in p.Log.Where(l => !l.Cancelled))
             {
                 n++;
                 string fans = string.Join(" ", g.Fans.OrderByDescending(f => f.Value.dev + f.Value.cas).Select(f => f.Key + " " + (f.Value.dev + f.Value.cas) + "(" + f.Value.dev + ")"));
-                Console.WriteLine("{0,3} {1,-10} {2,-16} {3,2} {4,9} {5,6} {6,6} {7,7} {8,5}  {9}{10}", n, "Y" + g.Date.Year + " " + g.Date.Calendar.ToString("dd-MMM", System.Globalization.CultureInfo.InvariantCulture),
-                    g.VenueId.Length > 16 ? g.VenueId.Substring(0, 16) : g.VenueId, g.Tier, g.Attendance + "/" + g.Capacity, F.N(g.Reaction), g.Net, g.Funds, F.N(g.Buzz), fans, g.SoldOut ? "  SOLD OUT" : "");
+                Console.WriteLine("{0,3} {1,-10} {2,-16} {3,2} {4,9} {5,6} {6,6} {7,7} {8,5} {11,6}  {9}{10}", n, "Y" + g.Date.Year + " " + g.Date.Calendar.ToString("dd-MMM", System.Globalization.CultureInfo.InvariantCulture),
+                    g.VenueId.Length > 16 ? g.VenueId.Substring(0, 16) : g.VenueId, g.Tier, g.Attendance + "/" + g.Capacity, F.N(g.Reaction), g.Net, g.Funds, F.N(g.Buzz), fans, g.SoldOut ? "  SOLD OUT" : "", g.Result?.Crowd?.Demand ?? 0);
             }
         }
     }

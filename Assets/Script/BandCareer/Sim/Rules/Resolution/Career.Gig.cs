@@ -434,6 +434,9 @@ namespace BandCareer.Sim
                 Post(next, "milestone", story.Title, story.Body, record.Id, result.SingAlongStory.RecordingId);
             }
 
+            // S4: gig-driven events (with events on).
+            if (Tuning.Events.Enabled) EventEngine.AfterGig(this, next, record, bd.Add("events", 0));
+
             bd.Value = result.Reaction;
             return new Outcome<GigResult>(next, result);
         }

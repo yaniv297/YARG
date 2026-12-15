@@ -21,6 +21,8 @@ namespace BandCareer.Sim
         public int? GigId;
         public int? ReleaseId;
         public string PublicationId;
+        /// <summary>A spark's contacts (what it adds to the recording's pending exposure).</summary>
+        public double Contacts;
     }
 
     /// <summary>

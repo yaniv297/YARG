@@ -276,7 +276,7 @@ namespace GigSim
         /// <summary>
         /// --set Name=value,Name=value for a tuning run without rebuilding. A bare name is a ReleaseTuning field
         /// (Wom=1.6); WorldSize.pop=... sets one scene's world size; a dotted path walks the Tuning
-        /// (Reception.FitKnee=0.45, Reception.Resonance.Large=0.3, Resolution.ConvLocal=1.2); Scene.punk.Devotion=1.3 sets scene data.
+        /// (Reception.FitKnee=0.45, Reception.Resonance.Large=0.3, Resolution.ConvLocal=1.2, Events.Enabled=true); Scene.punk.Devotion=1.3 sets scene data.
         /// </summary>
         public static void Override(World world, string spec)
         {
@@ -299,7 +299,8 @@ namespace GigSim
                 }
 
                 var f = target.GetType().GetField(path[0]) ?? throw new ArgumentException("no tuning field " + kv[0]);
-                f.SetValue(target, Convert.ChangeType(double.Parse(kv[1], inv), f.FieldType, inv));
+                if (f.FieldType == typeof(bool)) f.SetValue(target, bool.Parse(kv[1]));
+                else f.SetValue(target, Convert.ChangeType(double.Parse(kv[1], inv), f.FieldType, inv));
             }
         }
 

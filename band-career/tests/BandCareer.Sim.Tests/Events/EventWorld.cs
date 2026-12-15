@@ -84,6 +84,42 @@ namespace BandCareer.Sim.Tests
 
         public static Career Career(string eventsJson = null) => new Career(Build(eventsJson));
 
+        /// <summary>A career with events switched on (the engine runs in Continue and PlayGig), tuning changed by <paramref name="tweak"/>.</summary>
+        public static Career On(string eventsJson = null, Action<Tuning> tweak = null)
+        {
+            var t = new Tuning();
+            t.Events.Enabled = true;
+            tweak?.Invoke(t);
+            return new Career(Build(eventsJson, t));
+        }
+
+        public static EventSubject S(SubjectKind kind, object id) => new EventSubject(kind, Convert.ToString(id, System.Globalization.CultureInfo.InvariantCulture));
+
+        /// <summary>Fires an archetype with these subjects straight away (no conditions, no selectors), on the state itself.</summary>
+        public static EventEffects Fire(Career c, CareerState s, string archetype, Dictionary<string, EventSubject> subjects = null, EventTrigger trigger = null)
+        {
+            var a = c.World.Events.Archetype(archetype);
+            return EventEngine.Fire(c, s, new EventCandidate { Archetype = a, Subjects = subjects ?? new Dictionary<string, EventSubject>(), Variants = a.Variants, Weight = 1 }, trigger);
+        }
+
+        /// <summary>An archetype with these subjects (slot, selector, args) and consequences; specificity follows the subjects.</summary>
+        public static JObject Arch(string id, string consequences, string subjects = "[]", Action<JObject> change = null) => ArchetypeJson(id, a =>
+        {
+            a["subjects"] = JArray.Parse(subjects);
+            a["consequences"] = JArray.Parse(consequences);
+            bool specific = ((JArray) a["subjects"]).Any(x => new[] { "anySong", "oldRecording", "album", "triggerRecording", "lovedSong", "bSideRecording" }.Contains((string) x["selector"]));
+            a["specificity"] = specific ? "specific" : "broad";
+            change?.Invoke(a);
+        });
+
+        public const string VenueSlot = "{ \"slot\": \"venue\", \"selector\": \"venue\" }";
+        public const string PersonSlot = "{ \"slot\": \"person\", \"selector\": \"castBy\", \"args\": { \"role\": \"promoter\" } }";
+        public const string RecordingSlot = "{ \"slot\": \"recording\", \"selector\": \"oldRecording\", \"args\": { \"minYears\": 0 } }";
+        public const string AlbumSlot = "{ \"slot\": \"album\", \"selector\": \"album\" }";
+        public const string PublicationSlot = "{ \"slot\": \"publication\", \"selector\": \"publication\" }";
+        public const string ShowSlot = "{ \"slot\": \"show\", \"selector\": \"media\" }";
+        public const string PlaceSlot = "{ \"slot\": \"place\", \"selector\": \"place\" }";
+
         /// <summary>A band on day 1000 (about three years in) with these songs adopted and the given artists active in its roster.</summary>
         public static CareerState Band(Career c, IEnumerable<LibrarySong> songs = null, params string[] activeArtists)
         {

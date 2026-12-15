@@ -63,8 +63,8 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T53](tickets/T53-artist-variety.md) | Artist variety where the game picks songs for you | done | Mac | T41 |
 | [T54](tickets/T54-events-data-and-state.md) | S4: events data files, state and tuning | done | Mac | T38 |
 | [T55](tickets/T55-event-conditions-and-subjects.md) | S4: named conditions, subjects and boosters (never a real artist with their own song) | done | Mac | T54 |
-| [T56](tickets/T56-event-consequences.md) | S4: named consequences through existing mechanics | todo | Mac | T54 |
-| [T57](tickets/T57-event-engine.md) | S4: event engine: hooks, frequency bands, activity, cooldowns, scarcity | todo | Mac | T55, T56 |
+| [T56](tickets/T56-event-consequences.md) | S4: named consequences through existing mechanics | done | Mac | T54 |
+| [T57](tickets/T57-event-engine.md) | S4: event engine: hooks, frequency bands, activity, cooldowns, scarcity | done | Mac | T55, T56 |
 | [T58](tickets/T58-spark-stories.md) | S4: spark stories (deliver, hold, drop; same sparks on and off) | todo | Mac | T57, T30 |
 | [T59](tickets/T59-the-cast.md) | S4: the cast: recurring people, personalities, careers | todo | Mac | T54 |
 | [T60](tickets/T60-threads-and-families.md) | S4: threads and the ten families | todo | Mac | T57, T59 |

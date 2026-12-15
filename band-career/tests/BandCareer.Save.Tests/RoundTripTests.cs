@@ -171,6 +171,7 @@ namespace BandCareer.Save.Tests
                 Id = 6001, Archetype = "support-slot", Variant = "plain", Date = new GameDate(80), Format = EventFormat.Opportunity,
                 Subjects = { ["venue"] = new EventSubject(SubjectKind.Venue, "big-hall"), ["headliner"] = new EventSubject(SubjectKind.Artist, "pavement") },
                 ThreadId = 6100, OfferId = 6200, Answer = "yes", AnsweredOn = new GameDate(82), MessageId = 5001, Digest = true, Circumstances = luck,
+                Line = "They want you on first.", History = { "venue" },
             });
             var special = new SpecialGig
             {
@@ -183,7 +184,11 @@ namespace BandCareer.Save.Tests
                 Closes = new GameDate(90), GigDate = new GameDate(95), Special = special, Idea = new ReleaseIdea { Kind = "liveRecord", RecordingId = 2, ReleaseId = 3 },
                 Conflicts = { "booking:12" }, Status = OfferStatus.Accepted, AnsweredOn = new GameDate(82), BookingId = 6300, NoticeDays = 13, Circumstances = luck,
             });
-            s.Bookings.Add(new Booking { Id = 6300, VenueId = "big-hall", Date = new GameDate(95), Special = special });
+            s.Bookings.Add(new Booking { Id = 6300, VenueId = "big-hall", Date = new GameDate(95), Special = special, Turnout = 0.85 });
+            // T56: an event's factor on a release's first week, and a review it pushed back.
+            s.Releases.First().FirstWeekReach = 1.4;
+            s.NextEventId = CareerState.FirstEventId + 50;
+            s.Press["the-crate"] = new PublicationMemory { Delayed = { new DelayedReview { ReleaseId = 3, Until = new GameDate(130), EventId = 6001 } } };
             s.Cast.Add(new CastMember
             {
                 Id = 7001, Role = "promoter", Name = "Dana Hollis", Personality = new Personality { Curiosity = 0.8, Risk = 0.3, Influence = 0.5, Loyalty = 0.6, WorkingStyle = 0.2 },
@@ -222,19 +227,26 @@ namespace BandCareer.Save.Tests
                 Assert.That(back.VenueClosures.Single().ReopensOn, Is.EqualTo(new GameDate(160)));
                 Assert.That(back.Inbox.Single(m => m.Id == 5001).PersonId, Is.EqualTo(7001));
                 Assert.That(back.Inbox.Single(m => m.Id == 5001).VenueId, Is.EqualTo("big-hall"));
+                Assert.That(back.EventLog.Single().History, Is.EqualTo(new[] { "venue" }));
+                Assert.That(back.EventLog.Single().Line, Is.EqualTo("They want you on first."));
+                Assert.That(back.Bookings.Single(b => b.Id == 6300).Turnout, Is.EqualTo(0.85));
+                Assert.That(back.Releases.First().FirstWeekReach, Is.EqualTo(1.4));
+                Assert.That(back.Press["the-crate"].Delayed.Single().Until, Is.EqualTo(new GameDate(130)));
+                Assert.That(back.NextEventId, Is.EqualTo(CareerState.FirstEventId + 50));
             }
         }
 
         [Test]
         public void ASaveFromBeforeTheEventsLoadsWithThemEmpty()
         {
-            var fields = new[] { "EventLog", "Offers", "Cast", "Threads", "Roster", "HeldSparks", "VenueClosures", "ClosedOutlets" };
+            var fields = new[] { "EventLog", "Offers", "Cast", "Threads", "Roster", "HeldSparks", "VenueClosures", "ClosedOutlets", "NextEventId" };
             var doc = Newtonsoft.Json.Linq.JObject.Parse(Band().ToJson());
             foreach (var f in fields) doc.Remove(f);
             var json = doc.ToString(Newtonsoft.Json.Formatting.None);
             foreach (var f in fields) Assert.That(json, Does.Not.Contain("\"" + f + "\""));
 
             var s = StateJson.Read(json);
+            Assert.That(s.NextEventId, Is.EqualTo(CareerState.FirstEventId), "an old save starts the events' own ids");
             Assert.That(s.EventLog, Is.Empty);
             Assert.That(s.Offers, Is.Empty);
             Assert.That(s.Cast, Is.Empty);
@@ -246,8 +258,9 @@ namespace BandCareer.Save.Tests
 
             // Nulls (and null lists inside the new records) come back as empty ones.
             var nulls = Newtonsoft.Json.Linq.JObject.Parse(Band().ToJson());
-            foreach (var f in fields) nulls[f] = null;
-            nulls["EventLog"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":1,\"Subjects\":null,\"Circumstances\":null}]");
+            foreach (var f in fields.Where(f => f != "NextEventId")) nulls[f] = null;
+            nulls["EventLog"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":1,\"Subjects\":null,\"Circumstances\":null,\"History\":null}]");
+            nulls["Press"] = Newtonsoft.Json.Linq.JObject.Parse("{\"zine\":{\"Delayed\":null}}");
             nulls["Offers"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":2,\"Conflicts\":null,\"Circumstances\":null}]");
             nulls["Cast"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":3,\"Personality\":null,\"Career\":null,\"Events\":null}]");
             nulls["Threads"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"Id\":4,\"People\":null,\"Subjects\":null,\"Steps\":null,\"Events\":null}]");
@@ -258,6 +271,8 @@ namespace BandCareer.Save.Tests
             Assert.That(n.ClosedOutlets, Is.Not.Null);
             Assert.That(n.EventLog[0].Subjects, Is.Not.Null);
             Assert.That(n.EventLog[0].Circumstances, Is.Not.Null);
+            Assert.That(n.EventLog[0].History, Is.Not.Null);
+            Assert.That(n.Press["zine"].Delayed, Is.Not.Null);
             Assert.That(n.Offers[0].Conflicts, Is.Not.Null);
             Assert.That(n.Offers[0].Circumstances, Is.Not.Null);
             Assert.That(n.Cast[0].Personality, Is.Not.Null);

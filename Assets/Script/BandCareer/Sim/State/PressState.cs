@@ -19,12 +19,24 @@ namespace BandCareer.Sim
         public GameDate? SouredOn;
         /// <summary>Its last verdict on the band, 0..1; null before its first review.</summary>
         public double? LastImpression;
+        /// <summary>S4: records whose review an event pushed back (delayReview): it decides on them on that date instead of release week.</summary>
+        public List<DelayedReview> Delayed = new List<DelayedReview>();
 
         internal PublicationMemory Copy() => new PublicationMemory
         {
             Reviews = StateCopy.List(Reviews, r => r?.Copy()), Passed = StateCopy.List(Passed, x => x), Champion = Champion,
-            ChampionSince = ChampionSince, SouredOn = SouredOn, LastImpression = LastImpression,
+            ChampionSince = ChampionSince, SouredOn = SouredOn, LastImpression = LastImpression, Delayed = StateCopy.List(Delayed, d => d?.Copy()),
         };
+    }
+
+    /// <summary>A review an event pushed back: the publication decides on the record on Until (the first Monday on or after it).</summary>
+    public sealed class DelayedReview
+    {
+        public int ReleaseId;
+        public GameDate Until;
+        public int? EventId;
+
+        internal DelayedReview Copy() => new DelayedReview { ReleaseId = ReleaseId, Until = Until, EventId = EventId };
     }
 
     /// <summary>One review of one record. The verdict is hidden; the player sees the line and words.</summary>

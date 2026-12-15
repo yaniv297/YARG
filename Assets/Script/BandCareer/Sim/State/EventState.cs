@@ -86,15 +86,19 @@ namespace BandCareer.Sim
         public GameDate? AnsweredOn;
         /// <summary>Its own message, or null when it went to the digest.</summary>
         public int? MessageId;
-        /// <summary>It went out in an "Around the scene" digest.</summary>
+        /// <summary>It goes (or went) out in an "Around the scene" digest: MessageId is the digest's once it's sent.</summary>
         public bool Digest;
         public EventCircumstances Circumstances = new EventCircumstances();
+        /// <summary>Its words, filled from this career's facts when it fired (T66 refines them).</summary>
+        public string Line;
+        /// <summary>The slots whose histories it joins (the history consequence): a song, album, venue or person page.</summary>
+        public List<string> History = new List<string>();
 
         internal EventRecord Copy() => new EventRecord
         {
             Id = Id, Archetype = Archetype, Variant = Variant, Date = Date, Format = Format, Subjects = StateCopy.Dict(Subjects, x => x?.Copy()),
             ThreadId = ThreadId, OfferId = OfferId, Answer = Answer, AnsweredOn = AnsweredOn, MessageId = MessageId, Digest = Digest,
-            Circumstances = Circumstances?.Copy(),
+            Circumstances = Circumstances?.Copy(), Line = Line, History = StateCopy.List(History, x => x),
         };
     }
 

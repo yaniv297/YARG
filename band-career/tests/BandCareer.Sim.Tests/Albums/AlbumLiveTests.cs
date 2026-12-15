@@ -16,7 +16,17 @@ namespace BandCareer.Sim.Tests
         private static World _world;
         private static List<LibrarySong> _library;
 
-        private static World Live()
+        /// <summary>The rated library behind the live world (S4 engine tests run on it too).</summary>
+        internal static List<LibrarySong> LiveLibrary
+        {
+            get
+            {
+                Live();
+                return _library;
+            }
+        }
+
+        internal static World Live()
         {
             if (_world != null) return _world;
             string dir = TestContext.CurrentContext.TestDirectory;

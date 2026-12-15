@@ -68,11 +68,13 @@ namespace BandCareer.Sim
             return World.Songs.Profile(songKey);
         }
 
-        internal Message Post(CareerState state, string kind, string title, string body, int? gigId = null, int? recordingId = null, int? releaseId = null)
+        /// <param name="id">The message id; the band's next id when null (S4 messages bring their own, from the events counter).</param>
+        internal Message Post(CareerState state, string kind, string title, string body, int? gigId = null, int? recordingId = null, int? releaseId = null,
+            int? id = null)
         {
             var m = new Message
             {
-                Id = state.TakeId(), Date = state.Today, Kind = kind, Title = title, Body = body, GigId = gigId, RecordingId = recordingId,
+                Id = id ?? state.TakeId(), Date = state.Today, Kind = kind, Title = title, Body = body, GigId = gigId, RecordingId = recordingId,
                 ReleaseId = releaseId,
             };
             state.Inbox.Add(m);

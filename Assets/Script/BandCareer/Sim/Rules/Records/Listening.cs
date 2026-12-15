@@ -51,7 +51,16 @@ namespace BandCareer.Sim
         public int? ReleaseId;
         /// <summary>S3: the publication, for reviews and champions.</summary>
         public string PublicationId;
+        /// <summary>S4: the event that told this spark's story (then the S2 spark words aren't posted). Null with events off.</summary>
+        public int? EventId;
     }
+
+    /// <summary>
+    /// S4: asks the event engine for a spark's story before its contacts are added (specs/S4-events.md "Sparks get stories").
+    /// Returns true when the story holds the contacts until the player answers. The spark itself (recording, scene, size, week) is
+    /// already decided and never changes.
+    /// </summary>
+    public delegate bool SparkTeller(Recording rec, string sceneId, double contacts, double quantile, ListeningEvent ev);
 
     /// <summary>
     /// The Monday tick for releases (specs/S2-singles.md "The weekly listening model"). People, not listens:
@@ -60,7 +69,8 @@ namespace BandCareer.Sim
     /// </summary>
     public static class Listening
     {
-        public static List<ListeningEvent> Week(World world, CareerState s)
+        /// <param name="sparks">S4: the spark story hook (null with events off: every spark is delivered, as in S2).</param>
+        public static List<ListeningEvent> Week(World world, CareerState s, SparkTeller sparks = null)
         {
             var t = world.Tuning.Release;
             var events = new List<ListeningEvent>();
@@ -107,7 +117,7 @@ namespace BandCareer.Sim
             foreach (var rec in outNow)
             {
                 var promo = PromotionContacts(world, s, rec, fans, totalFans);
-                Spark(world, s, rec, fans, events, outNow.Count);
+                Spark(world, s, rec, fans, events, outNow.Count, sparks);
                 double felt = known ? ChangeModel.FeltFor(world, s, rec) : 0;
 
                 int listens = 0;
@@ -315,6 +325,18 @@ namespace BandCareer.Sim
                     Math.Min(1, t.FollowNewest * at.FollowWeight) * f * f / Math.Pow(Math.Max(1, freshSum), t.AttentionSplit));
             }
 
+            // S4 firstWeekReach: an event's factor on a release's first week of following (null on every release with events off).
+            foreach (var rel in s.Releases)
+            {
+                if (!rel.FirstWeekReach.HasValue || rel.Date > today || today.Day - rel.Date.Day >= 7) continue;
+                double reach = rel.FirstWeekReach.Value;
+                if (rel.Kind == ReleaseKind.Single)
+                {
+                    if (followRate.TryGetValue(rel.ASide, out var r)) followRate[rel.ASide] = Math.Min(1, r * reach);
+                }
+                else if (res.Albums.TryGetValue(rel.Id, out var r)) res.Albums[rel.Id] = Math.Min(1, r * reach);
+            }
+
             return res;
         }
 
@@ -450,7 +472,8 @@ namespace BandCareer.Sim
         /// A rare pickup (playlist, DJ, blog). The band's chance is shared across its catalogue: past SparkCatalogue
         /// recordings, each one's chance shrinks, so releasing many songs doesn't buy many more tickets.
         /// </summary>
-        private static void Spark(World world, CareerState s, Recording rec, Dictionary<string, double> fans, List<ListeningEvent> events, int recordingsOut)
+        private static void Spark(World world, CareerState s, Recording rec, Dictionary<string, double> fans, List<ListeningEvent> events, int recordingsOut,
+            SparkTeller sparks)
         {
             var t = world.Tuning.Release;
             var rng = Rng.For(s.Seed, "spark", rec.Id, s.Today.Day);
@@ -477,11 +500,23 @@ namespace BandCareer.Sim
                 if ((pick -= w) <= 0) { sc = id; break; }
             }
 
-            double size = WorldSize(t, sc) * t.SparkSize * Math.Exp(t.SparkSizeSpread * Normal(ref rng) - t.SparkSizeSpread * t.SparkSizeSpread / 2);
-            rec.In(sc).Pending += size;
+            double z = Normal(ref rng);
+            double size = WorldSize(t, sc) * t.SparkSize * Math.Exp(t.SparkSizeSpread * z - t.SparkSizeSpread * t.SparkSizeSpread / 2);
+            var ev = new ListeningEvent { Kind = ListeningEventKind.Spark, RecordingId = rec.Id, SceneId = sc };
+            bool held = sparks != null && sparks(rec, sc, size, NormalCdf(z), ev);
+            if (!held) rec.In(sc).Pending += size;
             rec.Sparks++;
-            events.Add(new ListeningEvent { Kind = ListeningEventKind.Spark, RecordingId = rec.Id, SceneId = sc });
+            events.Add(ev);
             AddMoment(rec, s.Today, RecordingMomentKind.Spark, sc);
+        }
+
+        /// <summary>The standard normal distribution function (Abramowitz and Stegun 7.1.26): a spark's size draw as a quantile.</summary>
+        internal static double NormalCdf(double z)
+        {
+            double x = Math.Abs(z) / Math.Sqrt(2);
+            double k = 1 / (1 + 0.3275911 * x);
+            double erf = 1 - (((((1.061405429 * k - 1.453152027) * k) + 1.421413741) * k - 0.284496736) * k + 0.254829592) * k * Math.Exp(-x * x);
+            return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
         }
 
         private static double Normal(ref Rng rng)

@@ -45,6 +45,10 @@ namespace BandCareer.Sim
                 return new Outcome<ContinueResult>(next, new ContinueResult { DaysAdvanced = 0, Reason = StopReason.GigToday, BookingId = here.Id });
 
             var result = new ContinueResult { Reason = StopReason.WeekPassed, Breakdowns = explain ? new System.Collections.Generic.List<Breakdown>() : null };
+            bool events = Tuning.Events.Enabled;
+            // S4: each spark asks the event engine for its story before its contacts are added (null with events off).
+            SparkTeller sparks = null;
+            if (events) sparks = (rec, scene, contacts, quantile, ev) => EventEngine.Spark(this, next, rec, scene, contacts, quantile, ev);
             for (int i = 0; i < Tuning.Calendar.ContinueMaxDays; i++)
             {
                 next.Today = next.Today.AddDays(1);
@@ -57,7 +61,7 @@ namespace BandCareer.Sim
                     // S2 singles, then S3 records as a whole (each EP or album and its tracks), then the press, then how the
                     // band's records are seen years on, then its identity and eras. Then the album news the week made (T47).
                     var advance = AlbumNews.Snapshot(next);
-                    var week = Listening.Week(World, next);
+                    var week = Listening.Week(World, next, sparks);
                     week.AddRange(AlbumWeek.Run(World, next, bd?.Add("albums", 0)));
                     week.AddRange(PressWeek.Run(World, next, bd?.Add("press", 0)));
                     week.AddRange(ReassessWeek.Run(World, next, bd?.Add("reassessment", 0)));
@@ -67,12 +71,29 @@ namespace BandCareer.Sim
                     {
                         result.Events.Add(ev);
                         var words = ReleaseWords.For(World, next, ev);
+                        // A spark whose story an event told has its own words (S4) instead of the S2 spark words. The id those words
+                        // would have taken is still used up, so every later id (and the streams keyed by them) stays as with events off.
+                        if (ev.EventId.HasValue)
+                        {
+                            if (words.HasValue) next.TakeId();
+                            continue;
+                        }
+
                         if (words.HasValue) Post(next, "release", words.Value.title, words.Value.body, recordingId: ev.RecordingId);
                     }
 
                     foreach (var m in AlbumNews.For(World, next, week))
                         Post(next, m.Kind, m.Title, m.Body, recordingId: m.RecordingId, releaseId: m.ReleaseId);
+                    if (events) EventEngine.Monday(this, next, week, bd?.Add("events", 0));
                 }
+
+                if (events)
+                {
+                    var ebd = explain ? new Breakdown("Events", next.Today.Day, next.Today.ToString()) : null;
+                    EventEngine.Day(this, next, ebd);
+                    if (ebd != null) result.Breakdowns.Add(ebd);
+                }
+
                 var gig = GigToday(next);
                 if (gig != null)
                 {

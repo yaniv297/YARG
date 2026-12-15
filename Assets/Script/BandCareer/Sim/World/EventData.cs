@@ -233,11 +233,12 @@ namespace BandCareer.Sim
         public List<ConsequenceSpec> Consequences = new List<ConsequenceSpec>();
     }
 
-    /// <summary>A named consequence and its arguments. The operations themselves are T56's.</summary>
+    /// <summary>A named consequence and its arguments, compiled at load (EventConsequences).</summary>
     public sealed class ConsequenceSpec
     {
         public string Op;
         public JObject Args = new JObject();
+        internal ConsequenceFn Run;
     }
 
     /// <summary>One situation an archetype can take.</summary>

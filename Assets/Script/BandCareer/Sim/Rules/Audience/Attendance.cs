@@ -114,6 +114,13 @@ namespace BandCareer.Sim
             double noise = 1;
             if (!forecast) noise = 1 + Rng.For(state.Seed, "attendance", venue.Id, date.Day).Signed(a.AttendanceNoise);
             bd.Add("noise factor", noise, forecast ? "forecast: none" : "seeded");
+            // S4: an event's factor on this gig's turnout (bad weather, a strike). A surprise: never in the forecast.
+            var turnout = forecast ? null : state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venue.Id && b.Date == date && b.Turnout.HasValue);
+            if (turnout != null)
+            {
+                noise *= turnout.Turnout.Value;
+                bd.Add("event turnout", turnout.Turnout.Value);
+            }
 
             // ---- whole people ----
             for (int i = 0; i < demand.Count; i++)

@@ -573,7 +573,7 @@
     "suggestionsPerArtist": 2
   },
   "events": {
-    "note": "S4 random events (specs/S4-events.md). Placeholders for EventSim and the CareerSim balance check. enabled: the switch (off = S1-S3 exactly; off until the engine, T57). bands: about one event per meanDays at full activity, never closer than minGapDays. windows: offer windows by kind, [min, max] days. sparkMagnitudes: quantile of a spark's size draw from which it is medium, large, huge. recentSubject*: selectors lean away from recently used subjects. specialGigs arrive with T65.",
+    "note": "S4 random events (specs/S4-events.md). Placeholders for EventSim and the CareerSim balance check. enabled: the switch (off = S1-S3 exactly; off until the engine, T57). bands: about one event per meanDays at full activity, never closer than minGapDays. windows: offer windows by kind, [min, max] days. sparkMagnitudes: quantile of a spark's size draw from which it is medium, large, huge. recentSubject*: selectors lean away from recently used subjects. activity: 1 at activityFull things in the look-back (gigs, studio sessions, offers taken, releases whose recordings had activityListens or more last week). specialGigs arrive with T65.",
     "enabled": false,
     "bands": {
       "detail": { "meanDays": 21.0, "minGapDays": 10 },
@@ -582,6 +582,8 @@
       "extraordinary": { "meanDays": 3650.0, "minGapDays": 730 }
     },
     "activityWeeks": 8,
+    "activityFull": 4.0,
+    "activityListens": 100,
     "maxOpenOffers": 2,
     "ownMessageAt": 2,
     "dormantAfterDays": 365,

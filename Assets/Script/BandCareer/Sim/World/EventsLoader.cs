@@ -144,7 +144,7 @@ namespace BandCareer.Sim
             {
                 var o = new DataArgs(ot, where + ", option");
                 var opt = new OptionSpec { Id = o.Required("id"), Label = o.Required("label") };
-                opt.Consequences = Consequences(o.Array("consequences"), where + ", option " + opt.Id);
+                opt.Consequences = Consequences(o.Array("consequences"), scope.At(where + ", option " + opt.Id));
                 o.Done();
                 if (arch.Options.Any(x => x.Id == opt.Id)) throw o.Fail("option '" + opt.Id + "' twice");
                 arch.Options.Add(opt);
@@ -153,7 +153,8 @@ namespace BandCareer.Sim
             if (arch.Format == EventFormat.Decision && arch.Options.Count < 2) throw a.Fail("a decision needs two or more options");
             if (arch.Format != EventFormat.Decision && arch.Options.Count > 0) throw a.Fail("only a decision has options");
 
-            arch.Consequences = Consequences(a.Array("consequences"), where);
+            arch.Consequences = Consequences(a.Array("consequences"), scope.At(where));
+            if (arch.Format == EventFormat.Opportunity && arch.Consequences.All(c => c.Op != "offer")) throw a.Fail("an opportunity needs an offer consequence");
             arch.FollowUps = FollowUps(a.Array("followUps"), where);
 
             foreach (var vt in a.Array("variants"))
@@ -207,17 +208,16 @@ namespace BandCareer.Sim
             return spec;
         }
 
-        private static List<ConsequenceSpec> Consequences(List<JToken> list, string where)
+        private static List<ConsequenceSpec> Consequences(List<JToken> list, CompileScope scope)
         {
             var res = new List<ConsequenceSpec>();
             foreach (var t in list)
             {
-                if (!(t is JObject o) || o.Count != 1) throw new EventDataException(where + ": a consequence is an object with one key, its name");
+                if (!(t is JObject o) || o.Count != 1) throw new EventDataException(scope.Where + ": a consequence is an object with one key, its name");
                 var p = o.Properties().First();
-                if (!EventConsequences.Has(p.Name)) throw new EventDataException(where + ": unknown consequence '" + p.Name + "'");
-                if (p.Value.Type != JTokenType.Object && p.Value.Type != JTokenType.Null)
-                    throw new EventDataException(where + ": consequence " + p.Name + " takes an object of arguments");
-                res.Add(new ConsequenceSpec { Op = p.Name, Args = p.Value as JObject ?? new JObject() });
+                if (!EventConsequences.Has(p.Name)) throw new EventDataException(scope.Where + ": unknown consequence '" + p.Name + "'");
+                var run = EventConsequences.Compile(p.Name, p.Value, scope);
+                res.Add(new ConsequenceSpec { Op = p.Name, Args = p.Value as JObject ?? new JObject(), Run = run });
             }
 
             return res;

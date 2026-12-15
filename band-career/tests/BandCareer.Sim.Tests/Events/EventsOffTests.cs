@@ -18,10 +18,14 @@ namespace BandCareer.Sim.Tests
         /// <summary>SHA-256 of the run's final state JSON without the S4 fields, from the code before T54 (2026-12-15).</summary>
         private const string PreS4Fingerprint = "ba67f05549c45f81e36c1c11ec06f62712d9aa83a13349265fb291647a06d90e";
 
-        /// <summary>The fields S4 adds to the state (and Message.VenueId, below). Everything else must be untouched.</summary>
+        /// <summary>
+        /// The fields S4 adds to the state (and Message.VenueId, below): empty or null with events off. Everything else must be
+        /// untouched. T56 added Booking.Turnout, Release.FirstWeekReach and PublicationMemory.Delayed.
+        /// </summary>
         private static readonly string[] S4Fields =
         {
             "EventLog", "Offers", "Cast", "Threads", "Roster", "HeldSparks", "VenueClosures", "ClosedOutlets", "Special", "EventId", "PersonId",
+            "Turnout", "FirstWeekReach", "Delayed", "NextEventId",
         };
 
         internal static CareerState Run(Career c)
@@ -74,10 +78,11 @@ namespace BandCareer.Sim.Tests
             return s;
         }
 
-        internal static string WithoutS4(CareerState s)
+        internal static string WithoutS4(CareerState s, bool inbox = true)
         {
             var doc = JObject.Parse(s.ToJson());
             Strip(doc, null);
+            if (!inbox) doc.Remove("Inbox");
             return doc.ToString(Newtonsoft.Json.Formatting.None);
         }
 
@@ -129,6 +134,37 @@ namespace BandCareer.Sim.Tests
             Assert.That(s.Offers, Is.Empty);
             Assert.That(s.Cast, Is.Empty);
             Assert.That(s.Roster, Is.Empty);
+        }
+
+        [Test]
+        public void EventsThatOnlyTalkChangeNothingElseInACareer()
+        {
+            // Events on, with archetypes whose consequences are words, people and threads only: every hook runs (daily bands, Mondays,
+            // sparks, gigs), yet gigs, listening, sparks, radio, fans and money are exactly as with events off.
+            var tuning = new Tuning();
+            tuning.Events.Enabled = true;
+            tuning.Events.Bands.Detail.MeanDays = 3;
+            tuning.Events.Bands.Detail.MinGapDays = 1;
+            var plain = AlbumWorld.Build(tuning);
+            var cast = EventWorld.LiveCast();
+            JObject Sim(string id, string trigger, string cons) => EventWorld.Arch(id, cons, "[]", a =>
+            {
+                a["source"] = "simulation";
+                if (trigger != null) a["conditions"] = JObject.Parse("{ \"trigger\": { \"kind\": \"" + trigger + "\" } }");
+            });
+            var json = EventWorld.EventsJson(
+                EventWorld.Arch("hum", "[ { \"digest\": {} }, { \"history\": { \"on\": \"song\" } } ]", "[ { \"slot\": \"song\", \"selector\": \"anySong\" } ]", a => a["band"] = "detail"),
+                EventWorld.Arch("chat", "[ { \"meet\": { \"role\": \"promoter\" } }, { \"startThread\": { \"family\": \"the-headliner\" } }, { \"post\": {} } ]", "[]", a => a["band"] = "detail"),
+                Sim("story", "spark", "[ { \"deliverSpark\": {} }, { \"post\": {} } ]"),
+                Sim("taped", "gig", "[ { \"digest\": {} } ]"),
+                Sim("picked", "radio", "[ { \"meet\": { \"role\": \"presenter\" } }, { \"post\": {} } ]"),
+                Sim("weekly", null, "[ { \"digest\": {} } ]"));
+            var events = EventsLoader.Events(json, EventsLoader.ScopeFor(plain.Scenes, plain.Attributes, tuning, cast));
+            var on = Run(new Career(new World(plain.Attributes, plain.Scenes, plain.City, tuning, plain.Songs, plain.Publications, events, cast)));
+            var off = Run(AlbumWorld.Career());
+            Assert.That(on.EventLog.Select(e => e.Archetype).Distinct(), Is.SupersetOf(new[] { "hum", "chat", "taped", "weekly" }), "the hooks ran");
+            Assert.That(WithoutS4(on, false), Is.EqualTo(WithoutS4(off, false)));
+            Assert.That(on.Inbox.Where(m => m.Id < CareerState.FirstEventId).Select(m => m.Id), Is.SubsetOf(off.Inbox.Select(m => m.Id)));
         }
     }
 }

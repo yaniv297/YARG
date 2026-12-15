@@ -225,7 +225,7 @@
       "boosters": [ { "when": { "venueHistory": { "venue": "first", "minTimes": 3 } }, "factor": 1.5 } ],
       "subjects": [ { "slot": "venue", "selector": "venue", "args": { "historic": true, "iconic": false } } ],
       "offer": { "kind": "farewellNight", "venue": "venue", "request": { "kind": "firstSetlist" } },
-      "consequences": [ { "offer": {} } ],
+      "consequences": [ { "offer": {} }, { "closeVenue": { "kind": "farewell", "reason": "farewell" } } ],
       "variants": [
         { "id": "last-night", "lines": [ "{venue} is closing its doors after one last night, and they'd like you to play it." ] }
       ]
@@ -274,6 +274,28 @@
       "variants": [
         { "id": "rain", "lines": [ "Rain all day. Some people who meant to come stayed in." ] },
         { "id": "strike", "conditions": { "gigsPlayed": { "min": 10 } }, "lines": [ "The trains were off tonight, and a few people couldn't get there." ] }
+      ]
+    },
+    {
+      "id": "venue-shuts-for-a-while",
+      "name": "The venue shuts for a while",
+      "note": "S1: a temporary closure; bookings there in that stretch are cancelled with nobody at fault, no cost",
+      "category": "setbacks",
+      "areas": ["setbacks", "live"],
+      "source": "conditional",
+      "format": "news",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "negative",
+      "specificity": "broad",
+      "family": "the-first-venue",
+      "cooldownDays": 365,
+      "conditions": { "gigsPlayed": { "min": 6 } },
+      "subjects": [ { "slot": "venue", "selector": "venue", "args": { "played": true } } ],
+      "consequences": [ { "closeVenue": { "kind": "temporary", "minDays": 21, "maxDays": 90, "reason": "building work" } }, { "post": {} } ],
+      "variants": [
+        { "id": "building-work", "lines": [ "{venue} is shut for building work. They say it'll open again in a few weeks, and any gig you had there is off, nobody's fault." ] },
+        { "id": "flood", "lines": [ "A pipe burst at {venue} and the place is shut until it dries out. Anything booked there is off for now, no charge." ] }
       ]
     },
     {

@@ -17,6 +17,10 @@ namespace BandCareer.Sim
         public EventBandsTuning Bands = new EventBandsTuning();
         /// <summary>Activity (0-1) looks back this many weeks: gigs, releases with listeners, studio sessions, offers taken.</summary>
         public int ActivityWeeks = 8;
+        /// <summary>Activity is 1 at this many things in the look-back (each gig, studio session, offer taken, release with listeners).</summary>
+        public double ActivityFull = 4;
+        /// <summary>A release counts as having listeners while its recordings' last weekly listens add up to at least this.</summary>
+        public int ActivityListens = 100;
         /// <summary>At most this many unanswered offers at once.</summary>
         public int MaxOpenOffers = 2;
         /// <summary>An event with this importance (0-3) or more posts its own message; smaller ones go to the Monday digest.</summary>

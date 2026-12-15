@@ -79,7 +79,9 @@ namespace BandCareer.Sim
                 bool release = week == 1;
                 bool growing = !release && week <= t.LateWeeks + 1 && week >= 2
                                && rel.Album.WeeklyListens[week - 1] > rel.Album.WeeklyListens[week - 2] * t.LateGrowth;
-                if (!release && !growing) continue;
+                // S4 delayReview: a publication an event held back decides on its date instead (none with events off).
+                bool delayDue = s.Press.Values.Any(m => m?.Delayed != null && m.Delayed.Any(d => d.ReleaseId == rel.Id && d.Until <= s.Today));
+                if (!release && !growing && !delayDue) continue;
 
                 var profile = AlbumTracks.ProfileOf(world, s, rel.Tracks);
                 var appeal = world.Scenes.ToDictionary(x => x.Id, x => AlbumAppealModel.Of(world, s, rel, x.Id, profile));
@@ -87,15 +89,25 @@ namespace BandCareer.Sim
                 foreach (var pub in world.Publications)
                 {
                     s.Press.TryGetValue(pub.Id, out var mem);
-                    if (release)
+                    var delay = mem?.Delayed?.FirstOrDefault(d => d.ReleaseId == rel.Id);
+                    bool decide = release;
+                    if (delay != null)
+                    {
+                        if (delay.Until > s.Today) continue;
+                        decide = true;
+                        mem.Delayed.Remove(delay);
+                    }
+                    else if (!release && !growing) continue;
+
+                    if (decide)
                     {
                         if (mem != null && (mem.Passed.Contains(rel.Id) || mem.Reviews.Any(r => r.ReleaseId == rel.Id))) continue;
                     }
                     else if (mem == null || !mem.Passed.Contains(rel.Id)) continue;
 
                     var chance = Chance(world, s, rel, pub, appeal, profile);
-                    double p = release ? chance.Chance : Math.Min(1, chance.Chance * t.LateFactor);
-                    var rng = Rng.For(s.Seed, release ? "review-attention" : "review-late", pub.Id, rel.Id, s.Today.Day);
+                    double p = decide ? chance.Chance : Math.Min(1, chance.Chance * t.LateFactor);
+                    var rng = Rng.For(s.Seed, decide ? "review-attention" : "review-late", pub.Id, rel.Id, s.Today.Day);
                     var pb = rb?.Add("pub " + pub.Id, 0, pub.Name);
                     if (pb != null)
                     {
@@ -117,12 +129,12 @@ namespace BandCareer.Sim
                     pb?.Find("chance")?.Add("roll", drawn, "reviewed when under the chance");
                     if (!rng.Chance(p))
                     {
-                        if (release) mem.Passed.Add(rel.Id);
+                        if (decide) mem.Passed.Add(rel.Id);
                         continue;
                     }
 
                     mem.Passed.Remove(rel.Id);
-                    Review(world, s, rel, pub, mem, chance, appeal, !release, events, pb);
+                    Review(world, s, rel, pub, mem, chance, appeal, !decide, events, pb);
                     if (pb != null)
                     {
                         pb.Value = 1;

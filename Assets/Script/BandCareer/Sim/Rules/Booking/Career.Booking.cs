@@ -52,6 +52,7 @@ namespace BandCareer.Sim
                 if (Rng.For(state.Seed, "busy", venueId, day).NextDouble() < busy) continue;
                 if (state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date.Day == day)) continue;
                 if (InStudio(state, new GameDate(day))) continue;
+                if (state.VenueClosures.Count > 0 && VenueClosures.ClosedOn(state, venueId, new GameDate(day))) continue;
                 result.Add(new GameDate(day));
             }
 

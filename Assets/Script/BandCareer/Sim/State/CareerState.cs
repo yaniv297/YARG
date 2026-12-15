@@ -29,6 +29,14 @@ namespace BandCareer.Sim
         /// <summary>After repeated bad gigs, word gets round: venues are warier and locals stay away until this date.</summary>
         public GameDate? LiveRepDamagedUntil;
         public int NextId = 1;
+        /// <summary>
+        /// S4: ids for everything the event engine makes (events, offers, people, threads, their messages and special gig bookings)
+        /// come from their own counter, far above the band's own, so switching events on never shifts the ids (and with them the
+        /// seeded streams) of recordings, releases, gigs or anything else.
+        /// </summary>
+        public int NextEventId = FirstEventId;
+
+        public const int FirstEventId = 1000000000;
 
         /// <summary>scene id -> the band's fans with that scene's taste. No entry = nobody there knows the band.</summary>
         public Dictionary<string, SceneFans> Fans = new Dictionary<string, SceneFans>();
@@ -77,6 +85,8 @@ namespace BandCareer.Sim
         public List<ClosedOutlet> ClosedOutlets = new List<ClosedOutlet>();
 
         public int TakeId() => NextId++;
+
+        public int TakeEventId() => NextEventId++;
 
         public string ToJson() => JsonConvert.SerializeObject(this, Formatting.None);
 
@@ -195,8 +205,13 @@ namespace BandCareer.Sim
         public BookingStatus Status;
         /// <summary>S4: a special gig from an event (its own crowd, set length, fee). Null for ordinary bookings.</summary>
         public SpecialGig Special;
+        /// <summary>S4: a factor on this gig's attendance from an event (bad weather, a strike). Null = none.</summary>
+        public double? Turnout;
 
-        internal Booking Copy() => new Booking { Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy() };
+        internal Booking Copy() => new Booking
+        {
+            Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout,
+        };
     }
 
     public sealed class VenueRelation

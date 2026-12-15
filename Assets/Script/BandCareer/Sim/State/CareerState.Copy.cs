@@ -24,7 +24,7 @@ namespace BandCareer.Sim
             FirstSellOutDone = FirstSellOutDone,
             FirstSungBackDone = FirstSungBackDone,
             LiveRepDamagedUntil = LiveRepDamagedUntil,
-            NextId = NextId,
+            NextId = NextId, NextEventId = NextEventId,
             Fans = StateCopy.Dict(Fans, f => f?.Copy()),
             Repertoire = StateCopy.Dict(Repertoire, r => r?.Copy()),
             Bookings = StateCopy.List(Bookings, b => b?.Copy()),

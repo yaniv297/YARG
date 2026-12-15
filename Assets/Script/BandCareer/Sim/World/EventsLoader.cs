@@ -315,6 +315,7 @@ namespace BandCareer.Sim
                 a.Affinities ??= new Dictionary<string, int>();
                 a.Credibility ??= new Dictionary<string, int>();
                 a.CrossScene ??= new List<string>();
+                a.KnownIn = (a.KnownIn ?? new List<string>()).Select(x => x.ToLowerInvariant()).ToList();
                 a.Branches ??= new List<string>();
                 a.Era ??= new RealArtistEra();
                 a.Overridden ??= new List<string>();
@@ -322,6 +323,8 @@ namespace BandCareer.Sim
                     if (!EventVocabulary.ArtistRoles.Contains(role)) throw new EventDataException(where + ": unknown role '" + role + "'");
                 if (a.Stature < 1 || a.Stature > 5) throw new EventDataException(where + ": stature " + a.Stature + " isn't 1-5");
                 if (a.SoundLeaning < 0 || a.SoundLeaning > 10) throw new EventDataException(where + ": soundLeaning " + a.SoundLeaning + " isn't 0-10");
+                if (a.Acclaim < 0 || a.Acclaim > 3 || a.Openness < 0 || a.Openness > 3)
+                    throw new EventDataException(where + ": acclaim and openness are 0-3");
                 if (a.Affinities.Values.Concat(a.Credibility.Values).Any(v => v < 0 || v > 3))
                     throw new EventDataException(where + ": affinities and credibility are 0-3");
                 list.Add(a);

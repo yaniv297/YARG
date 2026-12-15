@@ -399,3 +399,27 @@ yes,Moon Safari,moon safari,prog,smaller_independent,no,0,,active,,,Swedish band
 yes,Pure Reason Revolution,pure reason revolution,prog,smaller_independent,no,0,,active,,,,
 yes,The Tangent,the tangent,prog,smaller_independent,no,0,,active,,,,
 yes,Knifeworld,knifeworld,prog,smaller_independent,no,0,,,,,,
+yes,Michael Jackson,michael jackson,pop,legendary,yes,6,,,,,,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Marilyn Manson,marilyn manson,metal,major_international,yes,1,,,,,,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Rammstein,rammstein,metal,major_international,no,0,,,,,German industrial metal,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Kanye West,kanye west,pop,legendary,yes,8,,,,,,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Brand New,brand new,punk,established_alternative,yes,1,,,,,Long Island emo / post-hardcore,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Neurosis,neurosis,metal,respected_cult,no,0,,,,,Oakland post-metal,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Lostprophets,lostprophets,rock,established_alternative,no,0,,,,,Welsh alt rock,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Burzum,burzum,metal,specialist,no,0,,,,,Norwegian black metal,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Mayhem,mayhem,metal,specialist,no,0,,,,,Norwegian black metal,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Emperor,emperor,metal,specialist,no,0,,,,,Norwegian black metal,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Ryan Adams,ryan adams,folk,established_alternative,no,0,,,,,alt-country songwriter,re-added 12-16 (no controversy exclusions; player exclusion list instead)
+yes,Bones Garage,bones garage,indie,smaller_independent,yes,9,,,,,"small Israeli indie rock band, albums 2015-2020","Yaniv's old band: easter egg (tiny, Israeli lineups, can support the player's band); songs stay out of the world catalogue"
+yes,Grey,grey,prog,smaller_independent,yes,9,,,,,"Israeli prog-rock band, album Ish Katan Sovel (2011)",identified from library albums 12-16
+yes,No Point Baby,no point baby,indie,smaller_independent,yes,9,,,,,"Israeli indie rock band, albums Pro and 8 1/2 (2021)",identified from library albums 12-16
+yes,Aviv Guedj,aviv guedj,indie,smaller_independent,yes,6,,,,,"Israeli alt-rock singer-songwriter, albums Tfila Leyachid (2009), Yeladim Shel Meagrim (2013)",identified from library albums 12-16
+yes,Yehu Yaron,yehu yaron,indie,smaller_independent,yes,4,,,,,"Israeli indie songwriter, albums Dvarim Yomyomiim Kaele (2011), Im Lo Nirkod Lo Navin Klum (2017)",identified from library albums 12-16
+yes,Girafot,girafot,indie,smaller_independent,yes,1,,,,,"Israeli alt-rock band (Hebrew for Giraffes), album Gag (2006)",identified from library albums 12-16
+yes,Algier,algier,indie,smaller_independent,yes,2,,,,,"Israeli alternative band, album Menoim Kadima (2004)",identified from library albums 12-16
+yes,Metutelet Fuko,metutelet fuko,rock,smaller_independent,yes,2,,,,,"Israeli rock band, albums Haderech (2007), Live at Kamelot (2008)",identified from library albums 12-16
+yes,Yoni Deutsch,yoni deutsch,indie,smaller_independent,yes,1,,,,,"Israeli alternative artist, single Bli Teruzim (2021)",identified from library albums 12-16
+yes,Pacifica,pacifica,indie,smaller_independent,yes,3,,,,,"indie rock band, albums Freak Scene (2023), In Your Face! (2025)",country unsure; ChatGPT to say
+yes,Angine de Poitrine,angine de poitrine,rock,smaller_independent,yes,2,,,,,"Quebec microtonal psych-rock duo, Vol. II (2026)",identified from library albums 12-16
+yes,Men An Tol,men an tol,indie,smaller_independent,yes,1,,,,,"alternative band, album This Land (2025)",country unsure; ChatGPT to say
+yes,Station Model Violence,station model violence,punk,smaller_independent,yes,1,,,,,"small band, song Falling Down (a Yaniv V2 upgrade)","unsure who; ChatGPT to say, low confidence is fine"

@@ -82,11 +82,17 @@ namespace BandCareer.Sim
         public int SoundLeaning;
         /// <summary>Real commercial stature 1-5 (cult .. legend): only the starting tendency for a save's career states.</summary>
         public int Stature;
+        /// <summary>Artistic reputation 0-3: standing among critics and musicians, apart from sales and from any one scene.</summary>
+        public int Acclaim;
         /// <summary>Scene id -> 0-3. Trust, separate from stature (reach).</summary>
         public Dictionary<string, int> Credibility = new Dictionary<string, int>();
         /// <summary>Scenes outside their own where a link is believable.</summary>
         public List<string> CrossScene = new List<string>();
-        /// <summary>Roles they can take: recommend, headline, cite, curate, cover.</summary>
+        /// <summary>0-3: how readily they reach outside their own music (a game tendency drawn from their real record).</summary>
+        public int Openness;
+        /// <summary>Where they are especially well known: two-letter country codes, or "worldwide".</summary>
+        public List<string> KnownIn = new List<string>();
+        /// <summary>Roles they can take: recommend, headline, cite, curate, cover, support.</summary>
         public List<string> Events = new List<string>();
         public RealArtistEra Era = new RealArtistEra();
         /// <summary>high, medium or low.</summary>
@@ -99,6 +105,7 @@ namespace BandCareer.Sim
 
         public int Affinity(string sceneId) => sceneId != null && Affinities.TryGetValue(sceneId, out var v) ? v : 0;
         public int CredibilityIn(string sceneId) => sceneId != null && Credibility.TryGetValue(sceneId, out var v) ? v : 0;
+        public bool KnownInCountry(string country) => KnownIn.Contains("worldwide") || (country != null && KnownIn.Contains(country.ToLowerInvariant()));
         public bool Takes(string role) => role == null || Events.Contains(role);
     }
 

@@ -40,17 +40,17 @@ namespace BandCareer.Sim
         /// <summary>
         /// Fit saturation for records (appeal = wFit x knee x tanh(fit / knee) + recorded resonance + take quality). Kept
         /// apart from reception.fitKnee (0.65 since the 12-16 accuracy fix) so the live accuracy-vs-choice balance moved
-        /// without retuning records. 0.65 here as well roughly doubles record success across the board
-        /// (reports/careersim-2026-12-16-accuracy.md); a raise belongs with a recentred LikeMid, Yaniv's call.
+        /// without retuning records. Raised to 0.65 together with LikeMid 0.29 on 12-16 (Yaniv + ChatGPT approved,
+        /// reports/single-choice-2026-12-16.md): the best-fitting single beats the band's median song 64% of the time.
         /// </summary>
-        public double FitKnee = 0.45;
+        public double FitKnee = 0.65;
         /// <summary>
         /// Multiplier on each song's hidden recorded resonance (1 = as drawn). Below 1 the record's fit matters more and
         /// luck less. Live resonance is not affected.
         /// </summary>
         public double ResonanceSpread = 1.0;
         /// <summary>Appeal at which half of new listeners like the recording.</summary>
-        public double LikeMid = 0.25;
+        public double LikeMid = 0.29;
         /// <summary>Width of the liking S-curve (smaller = sharper).</summary>
         public double LikeWidth = 0.08;
         /// <summary>Band fans start a little warmer toward a new song.</summary>

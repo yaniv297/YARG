@@ -35,8 +35,11 @@ A scene is an audience with its own taste. Each has branches, the musical direct
 | `branches` | Up to three branch names from the table above, the ones the artist's music sits closest to, copied exactly and separated by `;`. | names |
 | `sound_leaning` | How experimental or conventional their music is, across the career. 0 very experimental, 10 very conventional. Captain Beefheart and His Magic Band about 1, Bon Jovi about 9. | 0-10 |
 | `stature` | **Reach**: their real commercial size at their peak. See the scale below. | 1-5 |
+| `acclaim` | **Artistic reputation**: their standing among critics and other musicians, across all scenes and apart from sales. 0 little regard, 1 respected, 2 highly regarded, 3 among the most admired of their time. Silver Jews and Michael Jackson can both be 3; a big-selling act can be 0 or 1. | 0-3 |
 | `cred_indie` ... `cred_prog` | **Credibility**, one column per scene: how much that scene's listeners trust the artist's taste, apart from fame. 0 their word means nothing there, 1 some respect, 2 well respected, 3 a trusted figure whose nod makes fans go and listen. A small artist can be 3 (Stephen Malkmus in indie); a huge star can be 1. Credibility can be high where affinity is low (prog fans can respect a metal guitarist). | 0-3 |
 | `cross_scene` | Scene ids outside their own where a link would still be believable, separated by `;`. Surprising but believable matches are welcome (a metal guitarist praising a folk record). Can be empty. | scene ids |
+| `openness` | How readily they reach outside their own music: championing, touring with or collaborating with artists unlike them. A game tendency, so base it on their real record and guess where you have to. 0 stays in their lane, 1 now and then, 2 often, 3 famously open (David Bowie, Dave Grohl). | 0-3 |
+| `known_in` | Where they are especially well known, as lowercase two-letter country codes separated by `;` (`gb;ie`, `il`, `us;ca`), or `worldwide` for artists big everywhere. At least one value. | codes |
 | `roles` | The events the artist could believably take, separated by `;`. See the list below. Most artists can `recommend`; leave a role out only when it really wouldn't fit. | role ids |
 | `active_from` | First year the artist was active. | year |
 | `active_to` | Last year active, or `active` if still going. | year or `active` |
@@ -62,6 +65,7 @@ you know, and say so in the note if the draft looks wrong.
 - `cite`: names the band as an influence or a favourite.
 - `curate`: picks the band for a festival, playlist or compilation they put together.
 - `cover`: plays one of the band's songs live or records it.
+- `support`: opens a show the band headlines (mostly small acts, or a big one doing a favour).
 
 ## Answer format
 
@@ -72,37 +76,37 @@ Reply with **one CSV code block and nothing else**:
 - no blank numbers, no extra columns; quote any field that contains a comma.
 
 ```
-artist_key,name,aff_indie,aff_rock,aff_pop,aff_punk,aff_metal,aff_folk,aff_prog,branches,sound_leaning,stature,cred_indie,cred_rock,cred_pop,cred_punk,cred_metal,cred_folk,cred_prog,cross_scene,roles,active_from,active_to,breaks,confidence,note
+artist_key,name,aff_indie,aff_rock,aff_pop,aff_punk,aff_metal,aff_folk,aff_prog,branches,sound_leaning,stature,acclaim,cred_indie,cred_rock,cred_pop,cred_punk,cred_metal,cred_folk,cred_prog,cross_scene,openness,known_in,roles,active_from,active_to,breaks,confidence,note
 ```
 
-## Artists to rate (batch 10 of 16, 29 artists)
+## Artists to rate (batch 10 of 17, 29 artists)
 
 - `the beatles` The Beatles (draft: Rock; legendary; active 1960-1970)
 - `pavement` Pavement (draft: Indie & alternative; established alternative; active 1989-now)
 - `television` Television (draft: Punk; respected cult; active 1973-2023)
 - `opeth` Opeth (draft: Metal; established alternative; active 1990-now)
-- `dirty honey` Dirty Honey (draft: Rock; smaller independent; active 2017-now)
-- `the aquadolls` The Aquadolls (draft: Indie & alternative; smaller independent; still active; Californian surf-pop band)
-- `andrew bird` Andrew Bird (draft: Folk & singer-songwriter; established alternative; still active)
+- `talking heads` Talking Heads (draft: Indie & alternative; established alternative; active 1975-1991)
+- `the smiths` The Smiths (draft: Indie & alternative; legendary; active 1982-1987)
+- `manic street preachers` Manic Street Preachers (draft: Rock; established alternative; active 1986-now)
+- `haunt` Haunt (draft: Metal; smaller independent; active 2015-now; Californian band)
+- `basement` Basement (draft: Punk; smaller independent; active 2009-now; English band)
+- `kanye west` Kanye West (draft: Pop; legendary)
+- `ride` Ride (draft: Indie & alternative; respected cult; active 1988-now)
+- `wipers` Wipers (draft: Punk; respected cult; active 1977-1999)
+- `boris` Boris (draft: Metal; specialist; active 1992-now; Tokyo band)
+- `nazareth` Nazareth (draft: Rock; respected cult; active 1968-now)
+- `peter gabriel` Peter Gabriel (draft: Prog; major international; still active; solo, formerly of Genesis)
+- `nirvana` Nirvana (draft: Rock; major international; active 1987-1994)
+- `simon garfunkel` Simon & Garfunkel (draft: Folk & singer-songwriter; legendary)
+- `spirit adrift` Spirit Adrift (draft: Metal; smaller independent; active 2015-now)
+- `the mountain goats` The Mountain Goats (draft: Folk & singer-songwriter; respected cult; active 1991-now)
+- `the interrupters` The Interrupters (draft: Punk; respected cult; active 2011-now)
 - `teenage fanclub` Teenage Fanclub (draft: Indie & alternative; respected cult; active 1989-now)
-- `dream theater` Dream Theater (draft: Prog; major international; active 1985-now)
-- `hatchie` Hatchie (draft: Pop; smaller independent; still active; Brisbane singer Harriette Pilbeam)
-- `elton john` Elton John (draft: Pop; legendary; still active)
-- `american football` American Football (draft: Punk; specialist; active 1997-now)
-- `turnstile` Turnstile (draft: Punk; established alternative; active 2010-now)
-- `kate bush` Kate Bush (draft: Prog; legendary; still active)
-- `genesis` Genesis (draft: Prog; major international; active 1967-2022)
-- `twrp` TWRP (draft: Pop; smaller independent; still active; Canadian synth-funk band)
-- `red hot chili peppers` Red Hot Chili Peppers (draft: Rock; major international; active 1983-now)
-- `magma` Magma (draft: Prog; specialist; active 1969-now)
-- `steely dan` Steely Dan (draft: Prog; major international; active 1972-now)
-- `cream` Cream (draft: Rock; established alternative; active 1966-2005)
-- `nightwish` Nightwish (draft: Metal; specialist; active 1996-now)
-- `the damned` The Damned (draft: Punk; established alternative; active 1976-now)
+- `judas priest` Judas Priest (draft: Metal; legendary; active 1969-now)
+- `stephen malkmus` Stephen Malkmus (draft: Indie & alternative; respected cult; active 2000-now; solo, formerly of Pavement)
 - `vaudeville smash` Vaudeville Smash (draft: Pop; smaller independent; still active; Melbourne disco-funk band)
-- `queen` Queen (draft: Rock; legendary; active 1970-now)
-- `system of a down` System of a Down (draft: Metal; major international; active 1994-now)
-- `tears for fears` Tears for Fears (draft: Pop; major international; active 1981-now)
-- `porcupine tree` Porcupine Tree (draft: Prog; established alternative; active 1987-now)
-- `pixies` Pixies (draft: Indie & alternative; major international; active 1986-now)
-- `hand habits` Hand Habits (draft: Folk & singer-songwriter; smaller independent; still active)
+- `rory gallagher` Rory Gallagher (draft: Rock; specialist; active until 1995)
+- `beck` Beck (draft: Indie & alternative; established alternative; still active)
+- `enslaved` Enslaved (draft: Metal; specialist; active 1991-now)
+- `paul mccartney` Paul McCartney (draft: Pop; legendary; active 1970-now; solo and with Wings)
+- `superorganism` Superorganism (draft: Pop; smaller independent; active 2017-now)

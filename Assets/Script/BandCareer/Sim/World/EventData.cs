@@ -80,7 +80,7 @@ namespace BandCareer.Sim
         public static readonly string[] MediaKinds = { "tv", "film", "game", "radio" };
 
         /// <summary>Real-artist event roles (band-career/artist-rating/make_batches.py ROLES).</summary>
-        public static readonly string[] ArtistRoles = { "recommend", "headline", "cite", "curate", "cover" };
+        public static readonly string[] ArtistRoles = { "recommend", "headline", "cite", "curate", "cover", "support" };
 
         /// <summary>Briefs an offer can carry (S4 "Special gigs"). Moods in attributes or a song-set preference; never objectives.</summary>
         public static readonly string[] Briefs = { "intimate", "atmosphere", "rawness", "experimental", "newAlbum", "deepCuts", "oneEra", "oldSongs" };

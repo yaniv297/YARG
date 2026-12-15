@@ -64,7 +64,7 @@ class Fields:
         self.columns = header(scenes).split(",")
         self.ranges = {f"aff_{i}": (0, 3) for i in self.scene_ids}
         self.ranges.update({f"cred_{i}": (0, 3) for i in self.scene_ids})
-        self.ranges.update({"sound_leaning": (0, 10), "stature": (1, 5)})
+        self.ranges.update({"sound_leaning": (0, 10), "stature": (1, 5), "acclaim": (0, 3), "openness": (0, 3)})
 
     def parse(self, col, raw):
         raw = (raw or "").strip()
@@ -90,6 +90,16 @@ class Fields:
             if unknown:
                 raise ValueError(f"unknown scene {unknown}")
             return sorted(set(ids), key=self.scene_ids.index)
+        if col == "known_in":
+            vals = [x.lower() for x in split_list(raw)]
+            bad = [x for x in vals if x != "worldwide" and not re.fullmatch(r"[a-z]{2}", x)]
+            if bad:
+                raise ValueError(f"known_in {bad} isn't two-letter country codes or worldwide")
+            if not vals:
+                raise ValueError("known_in is empty")
+            if "worldwide" in vals and len(vals) > 1:
+                raise ValueError("known_in: worldwide stands alone")
+            return list(dict.fromkeys(vals))
         if col == "roles":
             ids = [x.lower() for x in split_list(raw)]
             unknown = [x for x in ids if x not in ROLE_IDS]
@@ -273,8 +283,11 @@ def main():
             "branches": v["branches"],
             "soundLeaning": v["sound_leaning"],
             "stature": v["stature"],
+            "acclaim": v["acclaim"],
             "credibility": {s: v[f"cred_{s}"] for s in fields.scene_ids},
             "crossScene": v["cross_scene"],
+            "openness": v["openness"],
+            "knownIn": v["known_in"],
             "events": v["roles"],
             "era": {
                 "activeFrom": era["active_from"],

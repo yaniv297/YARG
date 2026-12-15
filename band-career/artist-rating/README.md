@@ -38,7 +38,7 @@ When a draft row has years, they win over the reply's; the import warns where th
 - **specialist:** big inside one corner of a scene (death metal, power metal, Irish trad, jazz fusion, blues guitar).
 - **smaller independent:** today's small acts, many from the library.
 
-## Spread (400 artists, 2026-12-15)
+## Spread (400 artists, 2026-12-15; 424 after the 12-16 additions, see the end of artists_draft.csv)
 
 | Tier | indie | rock | pop | punk | metal | folk | prog | Total | Share |
 |---|---|---|---|---|---|---|---|---|---|
@@ -53,23 +53,12 @@ When a draft row has years, they win over the reply's; the import warns where th
 
 297 of the 400 have library songs (216 have 3 or more). Library artists with more songs were picked first; the rest fill the gaps, mostly metal and prog specialists and small independents.
 
-## Left out on purpose (Yaniv to decide)
+## No exclusions for controversy (2026-12-16)
 
-Their public story is dominated by serious crimes or abuse allegations:
-- **Michael Jackson** (6 library songs): child sexual abuse allegations.
-- **Marilyn Manson** (1): many abuse allegations.
-- **Brand New** (1): sexual misconduct allegations against the singer, involving minors.
-- **Neurosis:** the singer admitted abusing his family (2022).
-- **Lostprophets:** the singer's child sex abuse convictions.
-- **Burzum, Mayhem, Emperor:** murder convictions and church burnings around early black metal.
-- **Rammstein:** 2023 allegations against the singer (the cases were dropped, but they dominate the coverage).
-- **Ryan Adams:** abuse allegations (2019).
-- **Kanye West** (8): not a crime, but his antisemitic and pro-Nazi statements now dominate his story.
-
-Kept, but worth a look (their `note` says so): **Arcade Fire** (2022 allegations against Win Butler), **Pantera** (a 2016 Nazi salute by the singer). Left out for space, and borderline anyway: **Morrissey** (political statements), **Chuck Berry** (a 1962 conviction), **Mötley Crüe** (a fatal 1984 drink-driving crash).
+The artists first left out over crimes or allegations (Michael Jackson, Marilyn Manson, Brand New, Neurosis, Lostprophets, Burzum, Mayhem, Emperor, Rammstein, Ryan Adams, Kanye West) are back in: a private fantasy simulation isn't an endorsement. Each player can exclude any artist in the career settings (T77). Set `keep` to `no` here only to drop someone from everyone's game.
 
 ## Library artists not in the list
 
-- **Not real artists for this list:** Bones Garage (Yaniv's own band: a player might be them), the Hamilton cast, SpongeBob, The Lonely Island and other novelty or soundtrack entries; hip hop with no scene here (Eminem, Kendrick Lamar, Outkast).
-- **Not sure who they are,** so left for Yaniv: Grey (9 songs), No Point Baby (9), Aviv Guedj (6), Yehu Yaron (4), Pacifica (3), Metutelet Fuko, Girafot, Yoni Deutsch, Angine de Poitrine, Algier, Men An Tol, Station Model Violence. Good Flying Birds is in, without a hint.
+- **Not real artists for this list:** the Hamilton cast, SpongeBob, The Lonely Island and other novelty or soundtrack entries; hip hop with no scene here (Eminem, Kendrick Lamar, Outkast).
+- **Identified from their library albums (2026-12-16) and added:** Bones Garage (an easter egg, a tiny Israeli act; its songs stay out of the world catalogue), Grey, No Point Baby, Aviv Guedj, Yehu Yaron, Girafot, Algier, Metutelet Fuko, Yoni Deutsch, Angine de Poitrine, Pacifica, Men An Tol, Station Model Violence. The hint gives albums and years so ChatGPT rates the right act.
 - **Cut for space** (famous acts the tiers had no room for): Bee Gees (12), Bon Jovi (11), The Last Shadow Puppets (9), Van Halen, The Allman Brothers Band, Chicago, Bruno Mars, The Doors, Sam Cooke, Lynyrd Skynyrd, Gorky's Zygotic Mynci, Bob Seger, Aerosmith, Spoon, Death Cab for Cutie, Foo Fighters, KISS, Eric Clapton, Foreigner, Boston, Men at Work and more. `refresh_draft.py --missing 3` lists them all.

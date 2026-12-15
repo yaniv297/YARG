@@ -33,6 +33,7 @@ ROLES = [
     ("cite", "names the band as an influence or a favourite"),
     ("curate", "picks the band for a festival, playlist or compilation they put together"),
     ("cover", "plays one of the band's songs live or records it"),
+    ("support", "opens a show the band headlines (mostly small acts, or a big one doing a favour)"),
 ]
 STATURE = [
     (1, "cult", "a small, devoted following; mostly known to people who dig deep"),
@@ -63,9 +64,9 @@ def load_scenes():
 def header(scenes):
     ids = [s["id"] for s in scenes]
     return ",".join(
-        ["artist_key", "name"] + [f"aff_{i}" for i in ids] + ["branches", "sound_leaning", "stature"]
+        ["artist_key", "name"] + [f"aff_{i}" for i in ids] + ["branches", "sound_leaning", "stature", "acclaim"]
         + [f"cred_{i}" for i in ids]
-        + ["cross_scene", "roles", "active_from", "active_to", "breaks", "confidence", "note"])
+        + ["cross_scene", "openness", "known_in", "roles", "active_from", "active_to", "breaks", "confidence", "note"])
 
 
 def guide(scenes):
@@ -109,6 +110,9 @@ def guide(scenes):
         "| `sound_leaning` | How experimental or conventional their music is, across the career. 0 very experimental,"
         " 10 very conventional. Captain Beefheart and His Magic Band about 1, Bon Jovi about 9. | 0-10 |",
         "| `stature` | **Reach**: their real commercial size at their peak. See the scale below. | 1-5 |",
+        "| `acclaim` | **Artistic reputation**: their standing among critics and other musicians, across all scenes and"
+        " apart from sales. 0 little regard, 1 respected, 2 highly regarded, 3 among the most admired of their time."
+        " Silver Jews and Michael Jackson can both be 3; a big-selling act can be 0 or 1. | 0-3 |",
         f"| `cred_{ids[0]}` ... `cred_{ids[-1]}` | **Credibility**, one column per scene: how much that scene's"
         " listeners trust the artist's taste, apart from fame. 0 their word means nothing there, 1 some respect,"
         " 2 well respected, 3 a trusted figure whose nod makes fans go and listen. A small artist can be 3 (Stephen"
@@ -116,6 +120,11 @@ def guide(scenes):
         " respect a metal guitarist). | 0-3 |",
         "| `cross_scene` | Scene ids outside their own where a link would still be believable, separated by `;`."
         " Surprising but believable matches are welcome (a metal guitarist praising a folk record). Can be empty. | scene ids |",
+        "| `openness` | How readily they reach outside their own music: championing, touring with or collaborating with"
+        " artists unlike them. A game tendency, so base it on their real record and guess where you have to. 0 stays"
+        " in their lane, 1 now and then, 2 often, 3 famously open (David Bowie, Dave Grohl). | 0-3 |",
+        "| `known_in` | Where they are especially well known, as lowercase two-letter country codes separated by `;`"
+        " (`gb;ie`, `il`, `us;ca`), or `worldwide` for artists big everywhere. At least one value. | codes |",
         "| `roles` | The events the artist could believably take, separated by `;`. See the list below. Most artists"
         " can `recommend`; leave a role out only when it really wouldn't fit. | role ids |",
         "| `active_from` | First year the artist was active. | year |",

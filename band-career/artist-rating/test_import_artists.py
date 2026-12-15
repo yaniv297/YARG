@@ -35,6 +35,9 @@ def fake_row(key, rnd, bump=0):
     row["branches"] = ";".join(BRANCHES[own][:2])
     row["sound_leaning"] = rnd.randint(2, 9)
     row["stature"] = min(5, rnd.randint(1, 5) + bump)
+    row["acclaim"] = min(3, rnd.randint(0, 3) + bump)
+    row["openness"] = rnd.randint(0, 3)
+    row["known_in"] = rnd.choice(["worldwide", "gb;ie", "us", "il"])
     row["cross_scene"] = ";".join(s["id"] for s in SCENES if s["id"] != own and row[f"aff_{s['id']}"])
     row["roles"] = "recommend;headline;cite"
     row["active_from"], row["active_to"], row["breaks"] = "1990", "active", ""

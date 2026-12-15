@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from make_batches import DRAFT, IMPORTED, ROLES, header, listed_keys, load_scenes  # noqa: E402
+from make_batches import CALIBRATION, DRAFT, IMPORTED, ROLES, header, listed_keys, load_scenes  # noqa: E402
 
 SCENES = load_scenes()
 COLS = header(SCENES).split(",")
@@ -23,6 +23,15 @@ DRAFT_ROWS = {r["artist_key"]: r for r in csv.DictReader(DRAFT.open(encoding="ut
 
 def batch_keys(n):
     return listed_keys((HERE / "batches" / f"batch-{n:02d}.md").read_text())
+
+
+def two_replies():
+    """Every batched artist split into two fake replies, the calibration four in both, whatever the batch layout."""
+    keys = list(dict.fromkeys(k for f in sorted((HERE / "batches").glob("batch-*.md")) for k in listed_keys(f.read_text())))
+    cal = [k for k in keys if k in CALIBRATION]
+    rest = [k for k in keys if k not in CALIBRATION]
+    half = len(rest) // 2
+    return cal + rest[:half], cal + rest[half:]
 
 
 def fake_row(key, rnd, bump=0):
@@ -87,15 +96,16 @@ def good_run():
         tmp = Path(t)
         (tmp / "replies").mkdir()
         rnd = random.Random(1)
-        b1 = [fake_row(k, rnd) for k in batch_keys(1)]
-        b2 = [fake_row(k, rnd, bump=2) for k in batch_keys(2)]  # calibration rows drift here
+        k1, k2 = two_replies()
+        b1 = [fake_row(k, rnd) for k in k1]
+        b2 = [fake_row(k, rnd, bump=2) for k in k2]  # calibration rows drift here
         write_reply(tmp / "replies" / "fake-01.csv", b1)
         write_reply(tmp / "replies" / "fake-02.csv", b2)
         code, text, out = run(tmp, "pavement,stature,3\npavement,roles,recommend;curate\n")
         assert code == 0, text
         data = json.loads(out.read_text())
         keys = {a["key"] for a in data["artists"]}
-        expected = set(batch_keys(1)) | set(batch_keys(2))
+        expected = set(k1) | set(k2)
         assert keys == expected, f"{len(keys)} artists, expected {len(expected)}"
         pav = next(a for a in data["artists"] if a["key"] == "pavement")
         assert pav["stature"] == 3 and pav["events"] == ["recommend", "curate"], pav

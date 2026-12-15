@@ -10,7 +10,7 @@ namespace GigSim
     /// Reports fans over time, career outcome buckets, the biggest songs and how often each single shape happened.
     /// The shapes and buckets are measured here for balancing only; the game never labels a song or a career.
     /// </summary>
-    static class CareerCmd
+    static partial class CareerCmd
     {
         public static readonly string[] Strategies =
         {
@@ -55,6 +55,8 @@ namespace GigSim
             public int SuperCritical;
             public double SuperCriticalFanShare;
             public Player P;
+            /// <summary>Album strategies' plan and records (CareerAlbums.cs).</summary>
+            public AlbumExtras A = new AlbumExtras();
             public int London => Years.Last().london;
             public int Elsewhere => Years.Last().elsewhere;
             public int Best => Singles.Count == 0 ? 0 : Singles.Max(x => x.Rec.PeakListens);
@@ -63,7 +65,7 @@ namespace GigSim
         public static int Run_(Rig rig, Dictionary<string, string> a)
         {
             var scenes = a.Get("scenes", "indie,rock,pop,punk,metal,folk,prog").Split(',');
-            var strategies = a.Get("strategies", string.Join(",", Strategies)).Split(',');
+            var strategies = ExpandStrategies(a.Get("strategies", string.Join(",", Strategies)));
             int years = a.Int("years", 5);
             int seeds = a.Int("seeds", 6);
             double pct = a.Dbl("percent", 0.93);
@@ -81,7 +83,9 @@ namespace GigSim
             }
 
             // Every career is independent: run strategies x scenes x seeds all at once.
-            var jobs = (from st in strategies from sc in scenes from sd in Enumerable.Range(1, seeds) select (st, sc, sd)).ToList();
+            // A Q7 approach picks its own home scene: the scenes then only vary the seed.
+            var jobs = (from st in strategies from sc in scenes from sd in Enumerable.Range(1, seeds)
+                select (st, sc, sd: IsQ7(st) && st != "q7-reinvent" ? sd + 100 * Array.IndexOf(scenes, sc) : sd)).ToList();
             var results = new Run[jobs.Count];
             var clock = System.Diagnostics.Stopwatch.StartNew();
             System.Threading.Tasks.Parallel.For(0, jobs.Count, i => results[i] = Play(rig, jobs[i].sc, jobs[i].st, jobs[i].sd, years, pct));
@@ -146,6 +150,7 @@ namespace GigSim
                 Console.WriteLine("  {0,-13}{1}", st, string.Join(" / ", Enumerable.Range(0, years).Select(y => Med(all.Where(r => r.Strategy == st).Select(r => r.Years[y].london)))));
 
             Measures(all, strategies, scenes, years);
+            AlbumReport(rig, all, strategies, years);
 
             Console.WriteLine();
             Console.WriteLine("Career outcomes (% of careers). obscure: sold out nothing over 400 and no single over 5k/wk; modest: sold out up to 1,000 or a 5k+ single;");
@@ -410,7 +415,8 @@ namespace GigSim
 
         static Run Play(Rig rig, string scene, string strategy, int seed, int years, double pct)
         {
-            var songs = rig.Career.StartingSongs(rig.TopFit(scene, rig.Library.Count), 40).ToList(); // T53: one song per artist
+            var ranked = IsQ7(strategy) ? ApproachLibrary(rig, strategy, scene, out scene) : rig.TopFit(scene, rig.Library.Count);
+            var songs = rig.Career.StartingSongs(ranked, 40).ToList(); // T53: one song per artist
             var p = new Player(rig, (ulong) seed, songs);
             p.RehearseToMastery(songs.Select(x => x.Key), pct);
             var run = new Run { Scene = scene, Home = scene, Strategy = strategy, Seed = seed, P = p };
@@ -418,27 +424,30 @@ namespace GigSim
             var set = Sets.Best(opts);
             var climb = Venues.Climb(false);
             // Underground: small rooms only (up to 400), never chasing bigger venues.
-            VenueFn venues = strategy == "underground"
+            VenueFn venues = strategy == "underground" || strategy == "a-underground"
                 ? (VenueFn) (pl => climb(pl).Where(id => rig.World.City.Venue(id).Tier <= 2).ToList())
                 : climb;
             int end = years * 364;
             int nextRelease = 56; // first single after about two months
             int breakUntil = -1;
             bool reinvented = false;
+            run.A.Venues = venues;
+            run.A.Set = set;
+            run.A.Opts = opts;
 
             while (p.S.Today.Day < end)
             {
                 int until = Math.Min(end, p.S.Today.Day + 28);
                 int before = p.S.Today.Day;
 
-                if (strategy == "reinvention" && !reinvented && before >= end / 2)
+                if ((strategy == "reinvention" || strategy == "a-reinvention") && !reinvented && before >= end / 2)
                 {
                     Reinvent(rig, p, run, opts, pct);
                     reinvented = true;
                 }
 
                 // Inconsistent: now and then the band stops gigging for two to four months.
-                if (strategy == "inconsistent" && before >= breakUntil && Rng.For(p.Seed, "break", before).Chance(0.1))
+                if ((strategy == "inconsistent" || strategy == "a-inconsistent") && before >= breakUntil && Rng.For(p.Seed, "break", before).Chance(0.1))
                 {
                     int len = Rng.For(p.Seed, "breaklen", before).Int(56, 120);
                     breakUntil = before + len;
@@ -455,7 +464,8 @@ namespace GigSim
                     if (p.S.Today.Day == before) break;
                 }
 
-                if (strategy != "live" && p.S.Today.Day >= nextRelease) nextRelease = p.S.Today.Day + Act(rig, p, strategy, run, pct);
+                if (strategy != "live" && p.S.Today.Day >= nextRelease)
+                    nextRelease = p.S.Today.Day + (IsAlbumStrategy(strategy) ? AlbumAct(rig, p, strategy, run, pct) : Act(rig, p, strategy, run, pct));
             }
 
             // Events that passed inside Player.Run's own Continue calls: count sparks/radio from the state instead.
@@ -492,6 +502,7 @@ namespace GigSim
             run.Funds = p.S.Funds;
             run.Bucket = Bucket(run);
             Diagnose(rig, run, played, years);
+            if (IsAlbumStrategy(strategy)) AlbumStats(rig, run);
             return run;
         }
 
@@ -654,11 +665,11 @@ namespace GigSim
         }
 
         /// <summary>Reinvention: halfway through, the band turns to another scene's songs (adopted and mastered), plays them and releases them.</summary>
-        static void Reinvent(Rig rig, Player p, Run run, SetOpts opts, double pct)
+        static void Reinvent(Rig rig, Player p, Run run, SetOpts opts, double pct, string to = null, bool ratedOnly = false)
         {
             var others = rig.World.Scenes.Select(s => s.Id).Where(s => s != run.Scene).ToList();
-            string to = others[Rng.For(p.Seed, "reinvent", run.Scene).Int(0, others.Count)];
-            var songs = ArtistVariety.Spread(rig.TopFit(to, rig.Library.Count), s => s.Artist, rig.World.Tuning.Variety.SuggestionsPerArtist, 30); // T53
+            to ??= others[Rng.For(p.Seed, "reinvent", run.Scene).Int(0, others.Count)];
+            var songs = ArtistVariety.Spread(ratedOnly ? Rated(rig, rig.TopFit(to, rig.Library.Count)) : rig.TopFit(to, rig.Library.Count), s => s.Artist, rig.World.Tuning.Variety.SuggestionsPerArtist, 30); // T53
             foreach (var s in songs.Where(s => !p.S.Repertoire.ContainsKey(s.Key)))
             {
                 p.S = rig.Career.Adopt(p.S, s).State;

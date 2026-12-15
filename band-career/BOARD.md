@@ -54,8 +54,8 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T44](tickets/T44-reputation-and-reassessment.md) | S3: artistic reputation and retrospective reassessment | done | Mac | T43 |
 | [T45](tickets/T45-identities-and-eras.md) | S3: identities and eras | done | Mac | T40, T42 |
 | [T46](tickets/T46-fans-and-change.md) | S3: fans and change (with the `changeTolerance` spread; later singles from a released album added too) | done | Mac | T45 |
-| [T47](tickets/T47-album-words-inbox-story.md) | S3: album words, inbox, story and breakdown | todo | Mac | T41, T43, T44, T46 |
-| [T48](tickets/T48-careersim-albums.md) | S3: CareerSim albums | todo | Mac (needs dotnet) | T47, T34 |
+| [T47](tickets/T47-album-words-inbox-story.md) | S3: album words, inbox, story and breakdown | done | Mac | T41, T43, T44, T46 |
+| [T48](tickets/T48-careersim-albums.md) | S3: CareerSim albums | done | Mac (needs dotnet) | T47, T34 |
 | [T49](tickets/T49-s3-tuning-report.md) | S3: tuning report | todo | Mac, then Yaniv + ChatGPT | T48 |
 | [T50](tickets/T50-album-screens.md) | S3: album screens | todo | Windows | T36, T47 |
 | [T51](tickets/T51-rated-songs-playlist.md) | Rated-songs playlist in YARG song select | code written, untested | Windows check | T14 |

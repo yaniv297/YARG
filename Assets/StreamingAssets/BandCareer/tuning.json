@@ -342,7 +342,7 @@
     "sungBackLateDays": 730
   },
   "album": {
-    "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number, and every whole-album appeal, weekly album model (T42), press (T43), reputation and reassessment (T44), identity and era (T45) and fans-and-change (T46) number.",
+    "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number, and every whole-album appeal, weekly album model (T42), press (T43), reputation and reassessment (T44), identity and era (T45), fans-and-change (T46) and album words (T47) number.",
     "formats": {
       "single": { "minTracks": 1, "maxTracks": 2, "minMinutes": 3.0, "maxMinutes": 12.0 },
       "ep": { "minTracks": 3, "maxTracks": 6, "minMinutes": 12.0, "maxMinutes": 30.0 },
@@ -518,7 +518,35 @@
       "stakesWeight": 0.1
     },
     "recentLiveMonths": 6,
-    "recentLiveBonus": 0.03
+    "recentLiveBonus": 0.03,
+    "words": {
+      "note": "T47: when album news is worth a message and which words a record's story uses. Words only; nothing here changes what happens.",
+      "setPoints": [ 1000, 5000, 25000, 100000, 500000 ],
+      "setPointHoldWeeks": 4,
+      "advancePopularity": 45,
+      "lapsedMin": 10,
+      "returnedMin": 5,
+      "commitMany": 0.4,
+      "commitSome": 0.2,
+      "triedMin": 50,
+      "openerStrong": 0.6,
+      "openerWeak": 0.35,
+      "followUpLoved": 0.3,
+      "followUpDrop": 0.7,
+      "attentionFew": 2,
+      "attentionWide": 4,
+      "attentionEverywhere": 8,
+      "splitSpread": 0.45,
+      "seenMoved": 0.1,
+      "reputationSome": 0.1,
+      "reputationRespected": 0.35,
+      "reputationWide": 0.65,
+      "knownForOldGap": 2.0,
+      "rediscoverAfterWeeks": 52,
+      "rediscoverWindow": 13,
+      "rediscoverRise": 2.0,
+      "rediscoverPeakShare": 0.25
+    }
   },
   "standing": {
     "note": "Standing among fans (T52): people who love a song against the band's own following. Placeholders.",

@@ -244,10 +244,12 @@ namespace BandCareer.Sim
         public int? GigId;
         /// <summary>The recording a message is about (release messages, sung-back stories), so the inbox can open its song page.</summary>
         public int? RecordingId;
+        /// <summary>The EP or album a message is about (album news, reviews, articles), so the inbox can open its album page (S3).</summary>
+        public int? ReleaseId;
 
         internal Message Copy() => new Message
         {
-            Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId, RecordingId = RecordingId,
+            Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId, RecordingId = RecordingId, ReleaseId = ReleaseId,
         };
     }
 

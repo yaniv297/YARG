@@ -38,11 +38,13 @@ namespace BandCareer.Sim
         public string Name;
         /// <summary>The player renamed it; an automatic name never replaces theirs.</summary>
         public bool Renamed;
+        /// <summary>The Monday the change was recognised (in hindsight, after its start); null for the band's first era.</summary>
+        public GameDate? RecognisedOn;
 
         internal Era Copy() => new Era
         {
             Id = Id, Start = Start, End = End, Releases = StateCopy.List(Releases, x => x), Departures = StateCopy.List(Departures, x => x),
-            Name = Name, Renamed = Renamed,
+            Name = Name, Renamed = Renamed, RecognisedOn = RecognisedOn,
         };
     }
 }

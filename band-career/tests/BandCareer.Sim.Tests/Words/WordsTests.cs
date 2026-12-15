@@ -487,6 +487,42 @@ namespace BandCareer.Sim.Tests
                 ["LiveReleaseWordTemplates.SungBackLateTitle"] = none, ["LiveReleaseWordTemplates.SungBackLateBody"] = new[] { "song", "venue" },
                 ["LiveReleaseWordTemplates.SungBackOverlookedTitle"] = none, ["LiveReleaseWordTemplates.SungBackOverlookedBody"] = new[] { "song", "venue" },
                 ["RecordWordTemplates.Popularity"] = none, ["RecordWordTemplates.Standing"] = none,
+
+                // T47 album news and story (AlbumNews, AlbumStoryModel, Career.ReputationWords / IdentityWords).
+                ["AlbumNewsWordTemplates.ReleasedTitle"] = new[] { "record", "kind" },
+                ["AlbumNewsWordTemplates.ReleasedTried"] = new[] { "n", "record", "kind" },
+                ["AlbumNewsWordTemplates.OpenerStrong"] = song, ["AlbumNewsWordTemplates.OpenerWeak"] = song,
+                ["AlbumNewsWordTemplates.AdvanceHelped"] = song, ["AlbumNewsWordTemplates.FollowUp"] = new[] { "prev", "record" },
+                ["AlbumNewsWordTemplates.ReviewsNone"] = none, ["AlbumNewsWordTemplates.ReviewsIntroOne"] = none,
+                ["AlbumNewsWordTemplates.ReviewsIntroMany"] = new[] { "n" },
+                ["AlbumNewsWordTemplates.ReviewsTitleOne"] = new[] { "pub", "record" },
+                ["AlbumNewsWordTemplates.ReviewsTitleMany"] = new[] { "n", "record" },
+                ["AlbumNewsWordTemplates.ReviewsLateIntro"] = none,
+                ["AlbumNewsWordTemplates.ChampionLine"] = new[] { "pub" }, ["AlbumNewsWordTemplates.SouredLine"] = new[] { "pub" },
+                ["AlbumNewsWordTemplates.ChampionTitle"] = new[] { "pub" }, ["AlbumNewsWordTemplates.ChampionBody"] = new[] { "pub", "record" },
+                ["AlbumNewsWordTemplates.SurpriseTitle"] = new[] { "song", "record" },
+                ["AlbumNewsWordTemplates.SurpriseBody"] = new[] { "song", "nth", "single", "record" },
+                ["AlbumNewsWordTemplates.RisingTitle"] = new[] { "record", "n" }, ["AlbumNewsWordTemplates.RisingBody"] = new[] { "record", "n" },
+                ["AlbumNewsWordTemplates.FallingTitle"] = new[] { "record" }, ["AlbumNewsWordTemplates.FallingBody"] = new[] { "record", "n", "peak" },
+                ["AlbumNewsWordTemplates.AdvanceTitle"] = new[] { "song", "record" },
+                ["AlbumNewsWordTemplates.AdvanceBody"] = new[] { "song", "record", "kind" },
+                ["AlbumNewsWordTemplates.EraTitle"] = new[] { "era" }, ["AlbumNewsWordTemplates.EraBody"] = new[] { "era", "oldera", "record" },
+                ["AlbumNewsWordTemplates.ArticleTitle"] = new[] { "pub", "record" },
+                ["AlbumNewsWordTemplates.ArticleBody"] = new[] { "pub", "record", "years" },
+                ["AlbumNewsWordTemplates.DriftingTitle"] = new[] { "scene" }, ["AlbumNewsWordTemplates.DriftingBody"] = new[] { "n", "scene", "record" },
+                ["AlbumNewsWordTemplates.ReturnedTitle"] = new[] { "scene" }, ["AlbumNewsWordTemplates.ReturnedBody"] = new[] { "n", "scene", "record" },
+                ["AlbumNewsWordTemplates.FormatWords"] = none, ["AlbumNewsWordTemplates.AttentionWords"] = none,
+                ["AlbumNewsWordTemplates.AcclaimWords"] = none, ["AlbumNewsWordTemplates.AcclaimSplit"] = none,
+                ["AlbumNewsWordTemplates.SeenNow"] = none, ["AlbumNewsWordTemplates.EraPart"] = new[] { "era" },
+                ["AlbumNewsWordTemplates.EraDeparture"] = new[] { "era" }, ["AlbumNewsWordTemplates.ReputationWords"] = new[] { "scene" },
+                ["AlbumNewsWordTemplates.KnownForOld"] = new[] { "era" }, ["AlbumNewsWordTemplates.KnownForOther"] = none,
+                ["AlbumNewsWordTemplates.StoryAdvance"] = song, ["AlbumNewsWordTemplates.StoryReleased"] = new[] { "record", "kind" },
+                ["AlbumNewsWordTemplates.StoryReview"] = new[] { "pub" }, ["AlbumNewsWordTemplates.StoryLateReview"] = new[] { "pub" },
+                ["AlbumNewsWordTemplates.StoryChampion"] = new[] { "pub" }, ["AlbumNewsWordTemplates.StorySoured"] = new[] { "pub" },
+                ["AlbumNewsWordTemplates.StoryPeak"] = new[] { "n" }, ["AlbumNewsWordTemplates.StorySurprise"] = song,
+                ["AlbumNewsWordTemplates.StoryLater"] = song, ["AlbumNewsWordTemplates.StoryRediscovered"] = none,
+                ["AlbumNewsWordTemplates.StoryReassessed"] = new[] { "pub", "years" },
+                ["AlbumNewsWordTemplates.StoryEraStart"] = new[] { "era" }, ["AlbumNewsWordTemplates.StoryEraJoined"] = new[] { "era" },
             };
 
             foreach (var kv in AllTemplates())
@@ -527,6 +563,26 @@ namespace BandCareer.Sim.Tests
             Every(ReleaseWordTemplates.ReleasedBody.SelectMany(x => x), "{n} listens", "says the listens");
             Every(ReleaseWordTemplates.SparkBody, "{source}", "names who picked it up");
             Every(LiveReleaseWordTemplates.SungBackLine.Concat(LiveReleaseWordTemplates.FirstPlayCaughtOnLine), "{song}", "names the song");
+
+            // T47: album news names its record, publication, song and the facts behind it.
+            Every(AlbumNewsWordTemplates.ReleasedTried.Take(3).SelectMany(x => x), "{n}", "says how many tried it");
+            Every(AlbumNewsWordTemplates.ChampionBody, "{pub}", "names the publication");
+            Every(AlbumNewsWordTemplates.ChampionBody, "{record}", "names the record");
+            Every(AlbumNewsWordTemplates.SurpriseBody, "{song}", "names the song");
+            Every(AlbumNewsWordTemplates.SurpriseBody, "{single}", "names the single it outdid");
+            Every(AlbumNewsWordTemplates.RisingBody.Concat(AlbumNewsWordTemplates.FallingBody), "{n}", "says the set point");
+            Every(AlbumNewsWordTemplates.FallingBody, "{peak}", "says the peak");
+            Every(AlbumNewsWordTemplates.AdvanceBody, "{song}", "names the single");
+            Every(AlbumNewsWordTemplates.EraBody, "{era}", "names the new era");
+            Every(AlbumNewsWordTemplates.EraBody, "{oldera}", "names what came before");
+            Every(AlbumNewsWordTemplates.ArticleBody.SelectMany(x => x), "{pub}", "names who wrote it");
+            Every(AlbumNewsWordTemplates.ArticleBody.SelectMany(x => x), "{record}", "names the record");
+            Every(AlbumNewsWordTemplates.ArticleBody.SelectMany(x => x), "{years}", "says how long on");
+            Every(AlbumNewsWordTemplates.DriftingBody.Concat(AlbumNewsWordTemplates.ReturnedBody), "{scene}", "names the scene");
+            Every(AlbumNewsWordTemplates.DriftingBody.Concat(AlbumNewsWordTemplates.ReturnedBody), "{record}", "names the release");
+            Every(AlbumNewsWordTemplates.DriftingBody.Concat(AlbumNewsWordTemplates.ReturnedBody), "{n}", "says how many");
+            Every(AlbumNewsWordTemplates.KnownForOld, "{era}", "names the era");
+            foreach (var pool in AlbumNewsWordTemplates.ReleasedTried) Assert.That(pool.Length, Is.GreaterThanOrEqualTo(5));
         }
 
         [Test]

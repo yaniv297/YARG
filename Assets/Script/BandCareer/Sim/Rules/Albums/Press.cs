@@ -67,7 +67,8 @@ namespace BandCareer.Sim
     /// </summary>
     public static class PressWeek
     {
-        public static List<ListeningEvent> Run(World world, CareerState s)
+        /// <param name="bd">The designer breakdown, filled when given: each publication's decision and each verdict with its parts.</param>
+        public static List<ListeningEvent> Run(World world, CareerState s, Breakdown bd = null)
         {
             var events = new List<ListeningEvent>();
             if (world.Publications == null || world.Publications.Count == 0) return events;
@@ -82,6 +83,7 @@ namespace BandCareer.Sim
 
                 var profile = AlbumTracks.ProfileOf(world, s, rel.Tracks);
                 var appeal = world.Scenes.ToDictionary(x => x.Id, x => AlbumAppealModel.Of(world, s, rel, x.Id, profile));
+                var rb = bd?.Add("release " + rel.Id, 0, (rel.Title ?? "") + (release ? ", release week" : ", growing: late reviews"));
                 foreach (var pub in world.Publications)
                 {
                     s.Press.TryGetValue(pub.Id, out var mem);
@@ -94,12 +96,25 @@ namespace BandCareer.Sim
                     var chance = Chance(world, s, rel, pub, appeal, profile);
                     double p = release ? chance.Chance : Math.Min(1, chance.Chance * t.LateFactor);
                     var rng = Rng.For(s.Seed, release ? "review-attention" : "review-late", pub.Id, rel.Id, s.Today.Day);
+                    var pb = rb?.Add("pub " + pub.Id, 0, pub.Name);
+                    if (pb != null)
+                    {
+                        var cb = pb.Add("chance", p, release ? "logistic(relevance + memory + interest - threshold)" : "x press.lateFactor");
+                        cb.Add("relevance", chance.Relevance, "fans where it reaches, buzz, advance singles, reputation");
+                        cb.Add("memory", chance.Memory);
+                        cb.Add("interest", chance.Interest, "press.interestWeight x (taste - verdictMid)");
+                        cb.Add("threshold", chance.Threshold);
+                        cb.Add("taste", chance.Taste, "its scenes' album appeal + shape and attribute leanings + album resonance");
+                    }
                     if (mem == null)
                     {
                         mem = new PublicationMemory();
                         s.Press[pub.Id] = mem;
                     }
 
+                    var roll = rng;
+                    double drawn = roll.NextDouble();
+                    pb?.Find("chance")?.Add("roll", drawn, "reviewed when under the chance");
                     if (!rng.Chance(p))
                     {
                         if (release) mem.Passed.Add(rel.Id);
@@ -107,7 +122,12 @@ namespace BandCareer.Sim
                     }
 
                     mem.Passed.Remove(rel.Id);
-                    Review(world, s, rel, pub, mem, chance, appeal, !release, events);
+                    Review(world, s, rel, pub, mem, chance, appeal, !release, events, pb);
+                    if (pb != null)
+                    {
+                        pb.Value = 1;
+                        rb.Value += 1;
+                    }
                 }
 
                 UpdateReception(world, s, rel);
@@ -200,24 +220,40 @@ namespace BandCareer.Sim
         }
 
         private static void Review(World world, CareerState s, Release rel, PublicationDef pub, PublicationMemory mem, ReviewChance chance,
-            Dictionary<string, AlbumAppealParts> appeal, bool late, List<ListeningEvent> events)
+            Dictionary<string, AlbumAppealParts> appeal, bool late, List<ListeningEvent> events, Breakdown pb = null)
         {
             var t = world.Tuning.Album.Press;
             var temp = pub.Temperament ?? new PublicationTemperament();
             double hype = Math.Min(1, s.Buzz + SinglesPopularity(s, rel));
             double loyalty = mem.Champion ? temp.Loyalty * t.LoyaltyWeight : 0;
-            double score = chance.Taste
-                           + temp.Generosity * t.GenerosityWeight
-                           + temp.Contrarianism * t.ContrarianWeight * (1 - 2 * chance.Relevance)
-                           + temp.Fashion * t.FashionWeight * (2 * hype - 1)
-                           + (mem.LastImpression.HasValue ? t.HistoryWeight * 2 * (mem.LastImpression.Value - 0.5) : 0)
-                           + Rng.For(s.Seed, "review-verdict", pub.Id, rel.Id).Signed(t.Noise);
+            double generosity = temp.Generosity * t.GenerosityWeight;
+            double contrarian = temp.Contrarianism * t.ContrarianWeight * (1 - 2 * chance.Relevance);
+            double fashion = temp.Fashion * t.FashionWeight * (2 * hype - 1);
+            double history = mem.LastImpression.HasValue ? t.HistoryWeight * 2 * (mem.LastImpression.Value - 0.5) : 0;
+            double noise = Rng.For(s.Seed, "review-verdict", pub.Id, rel.Id).Signed(t.Noise);
+            double score = chance.Taste + generosity + contrarian + fashion + history + noise;
             // A publication that liked the band's last record gives a respected band a little patience (T44). One that loved
             // it judges this one partly against it: the difficult follow-up (T46).
+            double patience = 0, stakes = 0;
             if (mem.LastImpression.HasValue && t.Bands != null && t.Bands.Length > 1 && mem.LastImpression.Value >= t.Bands[1])
-                score += t.RespectPatience * ArtisticReputationModel.Of(world, s, rel.Id).Value;
-            if (mem.LastImpression.HasValue) score -= t.StakesWeight * Math.Max(0, mem.LastImpression.Value - Verdict(t, score));
+                patience = t.RespectPatience * ArtisticReputationModel.Of(world, s, rel.Id).Value;
+            score += patience;
+            if (mem.LastImpression.HasValue) stakes = t.StakesWeight * Math.Max(0, mem.LastImpression.Value - Verdict(t, score));
+            score -= stakes;
             double verdict = Verdict(t, score + loyalty);
+            if (pb != null)
+            {
+                var vb = pb.Add("verdict", verdict, Band(t, verdict) + (late ? ", late" : ""));
+                vb.Add("taste", chance.Taste);
+                vb.Add("generosity", generosity);
+                vb.Add("contrarianism", contrarian, "harsher on bands that matter to it already");
+                vb.Add("fashion", fashion, "hype " + hype.ToString("0.00"));
+                vb.Add("history", history, "its last impression of the band");
+                vb.Add("noise", noise);
+                vb.Add("patience", patience, "liked the last record: artistic reputation");
+                vb.Add("stakes", -stakes, "loved the last record: judged against it");
+                vb.Add("loyalty", loyalty, "a champion");
+            }
             bool first = mem.Reviews.Count == 0;
             var review = new PressReview
             {
@@ -229,11 +265,17 @@ namespace BandCareer.Sim
             events.Add(new ListeningEvent { Kind = ListeningEventKind.Reviewed, ReleaseId = rel.Id, PublicationId = pub.Id });
 
             // Each review is exposure in its scenes, more for a warm one. Liking still depends on the record.
+            var readersB = pb?.Add("readers reached", 0, "contacts for the record next Monday, by scene");
             foreach (var kv in pub.Reach.Where(kv => kv.Value > 0))
             {
                 double readers = kv.Value * Listening.WorldSize(world.Tuning.Release, kv.Key);
                 double contacts = readers * t.ReadShare * (t.WarmthMin + (1 - t.WarmthMin) * verdict);
                 if (contacts > 0) rel.Album.In(kv.Key).Pending += contacts;
+                if (readersB != null)
+                {
+                    readersB.Add(kv.Key, contacts);
+                    readersB.Value += contacts;
+                }
             }
 
             if (mem.Champion)
@@ -243,6 +285,7 @@ namespace BandCareer.Sim
                 {
                     mem.Champion = false;
                     mem.SouredOn = s.Today;
+                    pb?.Add("soured", 1, "a champion went off the band");
                     events.Add(new ListeningEvent { Kind = ListeningEventKind.Soured, ReleaseId = rel.Id, PublicationId = pub.Id });
                 }
             }
@@ -251,6 +294,7 @@ namespace BandCareer.Sim
                 // Loved it while the band was still small to it, or found the band late and loved it.
                 mem.Champion = true;
                 mem.ChampionSince = s.Today;
+                pb?.Add("championed", 1);
                 events.Add(new ListeningEvent { Kind = ListeningEventKind.Championed, ReleaseId = rel.Id, PublicationId = pub.Id });
             }
         }

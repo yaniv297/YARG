@@ -29,6 +29,15 @@ namespace BandCareer.Sim
         FansLapsed,
         /// <summary>Lapsed fans in a scene came back with a later release (T46). SceneId, Listens = how many.</summary>
         FansReturned,
+        /// <summary>
+        /// An advance single caught on before its record is out (T47): RecordingId (its A-side), ReleaseId (the record, once
+        /// finalised). Once per single, when its popularity first reaches album.words.advancePopularity.
+        /// </summary>
+        AdvanceSingleCaughtOn,
+        /// <summary>An EP or album first rose past a set point of weekly listens (T47): ReleaseId, Listens = the set point.</summary>
+        AlbumListenersRose,
+        /// <summary>An EP or album settled below the highest set point it reached (T47): ReleaseId, Listens = the set point.</summary>
+        AlbumListenersFell,
     }
 
     /// <summary>Something that happened to a recording this week (words and inbox read these).</summary>

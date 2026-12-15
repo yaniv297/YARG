@@ -78,7 +78,8 @@ namespace BandCareer.Sim
     /// </summary>
     public static class ReassessWeek
     {
-        public static List<ListeningEvent> Run(World world, CareerState s)
+        /// <param name="bd">The designer breakdown, filled when given: every input of each checkpoint run and whether it made a story.</param>
+        public static List<ListeningEvent> Run(World world, CareerState s, Breakdown bd = null)
         {
             var events = new List<ListeningEvent>();
             var years = (world.Tuning.Album.ReassessYears ?? new int[0]).OrderBy(x => x).ToList();
@@ -102,6 +103,7 @@ namespace BandCareer.Sim
                     rel.Standing.Reassessments.Add(r);
                     rel.Standing.Retrospective = r.After;
                     rel.Standing.Baseline = Ever(al);
+                    bd?.Add(Explain(world, rel, r));
                     if (r.Story != ReassessmentStory.None)
                         events.Add(new ListeningEvent { Kind = ListeningEventKind.Reassessed, ReleaseId = rel.Id, PublicationId = r.PublicationId });
                     break; // one checkpoint a week
@@ -112,6 +114,22 @@ namespace BandCareer.Sim
         }
 
         private static double Ever(AlbumListening al) => al.Scenes.Values.Sum(a => a.CommittedEver);
+
+        /// <summary>A checkpoint's inputs and outcome, for the designer breakdown.</summary>
+        internal static Breakdown Explain(World world, Release rel, Reassessment r)
+        {
+            var b = new Breakdown("checkpoint " + rel.Id, r.Years, (rel.Title ?? "") + ", " + r.Years + " years on");
+            b.Add("before", r.Before ?? double.NaN, r.Before.HasValue ? "retrospective, else reception" : "never reviewed");
+            b.Add("caring", r.Caring, "share of everyone who committed still with it");
+            b.Add("attachment", r.Attachment, "fans' attachment to its songs");
+            b.Add("rediscovery", r.Rediscovery, "share of its committed listeners who came since the last look");
+            b.Add("reconsideration", r.Reconsideration, "the press judging it again, no hype");
+            b.Add("development", r.Development, "a record later eras grew from, or the peak nothing matched");
+            b.Add("after", r.After);
+            b.Add("story", r.Story == ReassessmentStory.None ? 0 : 1, r.Story.ToString());
+            if (r.PublicationId != null) b.Add("writer", 0, world.Publications?.FirstOrDefault(p => p.Id == r.PublicationId)?.Name ?? r.PublicationId);
+            return b;
+        }
 
         /// <summary>The next checkpoint for a record, worked out now. Pure: the state is not changed.</summary>
         internal static Reassessment Assess(World world, CareerState s, Release rel, int years)

@@ -34,37 +34,49 @@ namespace BandCareer.Sim
     /// </summary>
     public static class IdentityWeek
     {
-        public static List<ListeningEvent> Run(World world, CareerState s)
+        /// <param name="bd">The designer breakdown, filled when given: each new release's era decision and the public identity's movement.</param>
+        public static List<ListeningEvent> Run(World world, CareerState s, Breakdown bd = null)
         {
             var events = new List<ListeningEvent>();
-            Eras(world, s, events);
-            UpdatePublic(world, s);
+            Eras(world, s, events, bd);
+            UpdatePublic(world, s, bd);
             return events;
         }
 
         // ---- eras ----
 
-        private static void Eras(World world, CareerState s, List<ListeningEvent> events)
+        private static void Eras(World world, CareerState s, List<ListeningEvent> events, Breakdown bd)
         {
             var id = s.Identity;
             var t = world.Tuning.Album;
             var seen = new HashSet<int>(id.Eras.SelectMany(e => e.Releases.Concat(e.Departures)).Concat(id.Pending));
             var fresh = s.Releases.Where(r => r.Date <= s.Today && !seen.Contains(r.Id) && Recordings(r).Count > 0)
                 .OrderBy(r => r.Date.Day).ThenBy(r => r.Id).ToList();
+            var eb = fresh.Count > 0 ? bd?.Add("eras", fresh.Count, "new releases placed") : null;
             foreach (var rel in fresh)
             {
                 var sound = IdentityModel.SoundOf(world, s, rel);
+                var rb = eb?.Add("release " + rel.Id, 0, rel.Title);
                 if (id.Eras.Count == 0)
                 {
                     var first = new Era { Id = 1, Start = rel.Date, Releases = { rel.Id } };
                     id.Eras.Add(first);
                     Rename(world, s, first);
+                    if (rb != null) rb.Note = (rel.Title ?? "") + ": the first era";
                     continue;
                 }
 
                 var era = id.Eras[id.Eras.Count - 1];
-                if (IdentityModel.Distance(t, sound, IdentityModel.SoundOf(world, s, era.Releases)) <= t.EraDistance)
+                double toEra = IdentityModel.Distance(t, sound, IdentityModel.SoundOf(world, s, era.Releases));
+                if (rb != null)
                 {
+                    rb.Add("distance to era", toEra, "change past album.eraDistance " + t.EraDistance.ToString("0.0#"));
+                    if (id.Pending.Count > 0) rb.Add("distance to waiting changes", IdentityModel.Distance(t, sound, IdentityModel.SoundOf(world, s, id.Pending)));
+                }
+
+                if (toEra <= t.EraDistance)
+                {
+                    if (rb != null) rb.Note = (rel.Title ?? "") + ": joins " + era.Name + (id.Pending.Count > 0 ? "; the changes waiting were one-offs" : "");
                     // Back to the era's sound: whatever wandered off in between was a temporary departure.
                     era.Departures.AddRange(id.Pending);
                     id.Pending.Clear();
@@ -82,12 +94,18 @@ namespace BandCareer.Sim
 
                 id.Pending.Add(rel.Id);
                 double weight = id.Pending.Sum(x => IdentityModel.Weight(t.Identity, s.Releases.First(r => r.Id == x)));
+                if (rb != null)
+                {
+                    rb.Add("changed weight", weight, "a new era at album.eraSustain " + t.EraSustain.ToString("0.0#"));
+                    rb.Note = (rel.Title ?? "") + (weight < t.EraSustain ? ": a change; waits to see if it holds" : ": the change has held, a new era");
+                }
+
                 if (weight < t.EraSustain) continue;
 
                 // The change has held: a new era, starting with its first record.
                 var start = s.Releases.First(r => r.Id == id.Pending[0]).Date;
                 era.End = start;
-                var next = new Era { Id = era.Id + 1, Start = start, Releases = id.Pending.ToList() };
+                var next = new Era { Id = era.Id + 1, Start = start, Releases = id.Pending.ToList(), RecognisedOn = s.Today };
                 id.Pending.Clear();
                 id.Eras.Add(next);
                 Rename(world, s, next);
@@ -114,20 +132,29 @@ namespace BandCareer.Sim
         /// sound by its engaged listeners and core, each EP or album by its committed listeners and core, and the recent
         /// live songs by the London fans. A record few people took to barely counts.
         /// </summary>
-        private static void UpdatePublic(World world, CareerState s)
+        private static void UpdatePublic(World world, CareerState s, Breakdown bd)
         {
             var target = IdentityModel.PublicTarget(world, s);
             if (target == null) return;
             var pub = s.Identity.Public;
+            var was = bd == null ? null : new Dictionary<string, double>(pub);
             if (pub.Count == 0)
             {
                 foreach (var kv in target) pub[kv.Key] = kv.Value;
-                return;
+            }
+            else
+            {
+                double drift = world.Tuning.Album.IdentityDrift;
+                foreach (var kv in target)
+                    pub[kv.Key] = pub.TryGetValue(kv.Key, out var v) ? v + drift * (kv.Value - v) : kv.Value;
             }
 
-            double drift = world.Tuning.Album.IdentityDrift;
-            foreach (var kv in target)
-                pub[kv.Key] = pub.TryGetValue(kv.Key, out var v) ? v + drift * (kv.Value - v) : kv.Value;
+            if (bd == null) return;
+            var pb = bd.Add("public identity", 0, was.Count == 0 ? "set for the first time" : "moves album.identityDrift of the way each week");
+            pb.Add("moved", was.Count == 0 ? 0 : IdentityModel.Distance(pub, was), "root-mean-square, 0..10");
+            pb.Add("still to go", IdentityModel.Distance(target, pub), "to what the people who care hear now");
+            var dir = IdentityModel.Direction(world, s);
+            if (dir.Count > 0) pb.Add("gap to current direction", IdentityModel.Distance(pub, dir));
         }
 
         internal static List<int> Recordings(Release r) => IdentityModel.RecordingsOf(r);

@@ -68,7 +68,8 @@ namespace BandCareer.Save.Tests
         [Test]
         public void TheAlbumAdditionsSaveAndLoad()
         {
-            // S3 (T38/T42/T43): album projects and listening, standing, press memory, identity and lapsed fans ride in the state JSON.
+            // S3 (T38/T42/T43/T47): album projects and listening, standing, press memory, identity (eras with when they were recognised),
+            // lapsed fans and album messages' links ride in the state JSON.
             var s = RichState();
             var rec = s.Recordings.First();
             int albumId = s.Releases.Max(r => r.Id) + 1;
@@ -104,7 +105,13 @@ namespace BandCareer.Save.Tests
             };
             s.Press["sunday-ledger"] = new PublicationMemory { Passed = { albumId }, SouredOn = new GameDate(70) };
             s.Identity.Public["energy"] = 0.7;
-            s.Identity.Eras.Add(new Era { Id = 99, Start = new GameDate(60), Releases = { albumId }, Departures = { rec.Id + 1000 }, Name = "the loud years", Renamed = true });
+            s.Identity.Eras.Add(new Era
+            {
+                Id = 99, Start = new GameDate(60), Releases = { albumId }, Departures = { rec.Id + 1000 }, Name = "the loud years", Renamed = true,
+                RecognisedOn = new GameDate(400),
+            });
+            // T47: album news links its record (and a track when it's about one).
+            s.Inbox.Add(new Message { Id = 5000, Date = new GameDate(74), Kind = "album", Title = "Song is the one", Body = "b", ReleaseId = albumId, RecordingId = rec.Id });
             s.Identity.Pending.Clear();
             s.Identity.Pending.Add(albumId + 1000);
             s.FansIn("punk").Lapsed = 14;
@@ -131,6 +138,9 @@ namespace BandCareer.Save.Tests
                 Assert.That(back.Press["spit-and-sawdust"].Reviews.Single().Line, Is.EqualTo("Good fun from start to finish."));
                 Assert.That(back.Press["sunday-ledger"].Passed, Is.EqualTo(new[] { albumId }));
                 Assert.That(back.Identity.Eras.Single(e => e.Id == 99).Name, Is.EqualTo("the loud years"));
+                Assert.That(back.Identity.Eras.Single(e => e.Id == 99).RecognisedOn, Is.EqualTo(new GameDate(400)));
+                Assert.That(back.Inbox.Single(m => m.Id == 5000).ReleaseId, Is.EqualTo(albumId));
+                Assert.That(back.Inbox.Single(m => m.Id == 5000).RecordingId, Is.EqualTo(rec.Id));
                 Assert.That(back.Identity.Eras.Single(e => e.Id == 99).Departures, Is.EqualTo(new[] { rec.Id + 1000 }));
                 Assert.That(back.Identity.Pending, Is.EqualTo(new[] { albumId + 1000 }));
                 Assert.That(back.Identity.Public["energy"], Is.EqualTo(0.7));

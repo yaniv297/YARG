@@ -19,6 +19,9 @@ namespace GigSim
             One band per scene from day 1: per-gig table, then first sell-out and first gig at each tier.
   career    [--scenes ...] [--strategies live,quarterly,onebig,frequent,livefav,untested,niche,crossover] [--years 5] [--seeds 6] [--percent 0.93]
             [--detail --seed 1]  CareerSim (S2): years of weekly gigs plus a release strategy; fans, biggest songs, single shapes.
+            S3 (T48): --strategies albums (debut,every18,eproute,albumsonly,a-underground,a-inconsistent,a-reinvention,a-followup),
+            q7 (the seven approaches: q7-punk,q7-prog,q7-eclectic,q7-shoegaze,q7-commercial,q7-intimate,q7-reinvent), s2 (the single ones).
+            Album runs add record outcomes, story shapes, the resonance check and the artist cap.
             --set Name=value,... overrides tuning (bare = ReleaseTuning field, dotted = Tuning path, Scene.punk.Devotion=1.3).
   time      Real playing time to each milestone (see TimeCmd.cs for flags).
   choice    [--scenes ...] [--seeds 100] [--gigs 16] [--weeks 104] [--percent 0.93] [--promo small+pitch] [--set ...] [--no-promo-bench]

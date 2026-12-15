@@ -80,6 +80,8 @@ The words the code, specs and tickets use. When a term changes, change it here f
 | **Era** | A stretch of the body of work with a consistent sound across all 22 attributes, recognised in hindsight after sustained change. One unusual release is a temporary departure, not an era. The player can rename eras. |
 | **Tolerance of change** | How a scene's fans take a change of sound, with a spread (some love it). Separate from **appetite for new material**. |
 | **Lapsed fans** | Fans who drifted away over a change of sound. Kept per scene; a later record can win them back. |
+| **Album story** | The read model behind an EP's or album's page (`Career.AlbumStory`): its sound in words, tracks, singles, reviews, listeners over time, how it's seen now, its era and dated events. Computed, never stored. Album messages carry `ReleaseId` (as T52's carry `RecordingId`) so they link to it. |
+| **Release-week report** | The one inbox message for a new EP or album: who tried it, the opener, the advance singles, that day's reviews. Later news posts only on events (a later review bundle, set points, surprise favourite, new era, retrospective article, fans drifting or returning). |
 
 
 **S5: the road** (`specs/S5-the-road.md`)

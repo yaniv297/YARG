@@ -121,6 +121,55 @@ namespace BandCareer.Sim
         /// <summary>For this many months after an album, fans who heard it take its songs live a little warmer (RecentLiveBonus, fading to nothing).</summary>
         public int RecentLiveMonths = 6;
         public double RecentLiveBonus = 0.03;
+
+        // ---- Album words, the inbox and the album story (T47). Placeholders. ----
+        public AlbumWordsTuning Words = new AlbumWordsTuning();
+    }
+
+    /// <summary>
+    /// When album news is worth a message and which words a record's story uses (specs/S3-albums.md "Words and inbox",
+    /// "The album story and page data"). Thresholds for words only: nothing here changes what happens.
+    /// </summary>
+    public sealed class AlbumWordsTuning
+    {
+        /// <summary>Album listens a week worth a message when a record first rises past one (after its release week), and when it settles below the highest one it reached.</summary>
+        public int[] SetPoints = { 1000, 5000, 25000, 100000, 500000 };
+        /// <summary>Settling below its highest set point is news only after it held above it this many weeks.</summary>
+        public int SetPointHoldWeeks = 4;
+        /// <summary>An advance single is news once its popularity first reaches this before the record is out ("getting around").</summary>
+        public double AdvancePopularity = 45;
+        /// <summary>Fans drifting away (or coming back) in one week before it's worth a message; one message per release each.</summary>
+        public int LapsedMin = 10;
+        public int ReturnedMin = 5;
+        /// <summary>Release-week report: the share of the people who tried it who played it right through (many / some); fewer than TriedMin people is a quiet week.</summary>
+        public double CommitMany = 0.4;
+        public double CommitSome = 0.2;
+        public int TriedMin = 50;
+        /// <summary>Release-week report: the share of samplers who got past the opener, above Strong or below Weak, is worth a line.</summary>
+        public double OpenerStrong = 0.6;
+        public double OpenerWeak = 0.35;
+        /// <summary>The difficult follow-up: after a record at least this loved (share who committed), a first week committing under FollowUpDrop x that share gets a line.</summary>
+        public double FollowUpLoved = 0.3;
+        public double FollowUpDrop = 0.7;
+        /// <summary>Critical attention in words: one review, a few (from AttentionFew), widely (from AttentionWide), almost everywhere (from AttentionEverywhere).</summary>
+        public int AttentionFew = 2;
+        public int AttentionWide = 4;
+        public int AttentionEverywhere = 8;
+        /// <summary>Reviews this far apart (highest verdict minus lowest) read as the critics not agreeing.</summary>
+        public double SplitSpread = 0.45;
+        /// <summary>A record's standing now this far from its reception (either way) reads as risen or fallen.</summary>
+        public double SeenMoved = 0.1;
+        /// <summary>Artistic reputation in words: a name among one scene's writers from ReputationSome, respected from Respected, widely respected from Wide.</summary>
+        public double ReputationSome = 0.1;
+        public double ReputationRespected = 0.35;
+        public double ReputationWide = 0.65;
+        /// <summary>Known for old material: public identity this far (root-mean-square, 0..10) from the current direction.</summary>
+        public double KnownForOldGap = 2.0;
+        /// <summary>The story's rediscovery: after RediscoverAfterWeeks, the first week listens reach RediscoverRise x the lowest of the last RediscoverWindow weeks and RediscoverPeakShare of the peak.</summary>
+        public int RediscoverAfterWeeks = 52;
+        public int RediscoverWindow = 13;
+        public double RediscoverRise = 2.0;
+        public double RediscoverPeakShare = 0.25;
     }
 
     /// <summary>

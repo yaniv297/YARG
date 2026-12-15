@@ -13,7 +13,8 @@ namespace BandCareer.Sim
     /// </summary>
     public static class AlbumWeek
     {
-        public static List<ListeningEvent> Run(World world, CareerState s)
+        /// <param name="bd">The designer breakdown, filled when given (Continue with explain): every weekly number with its parts.</param>
+        public static List<ListeningEvent> Run(World world, CareerState s, Breakdown bd = null)
         {
             var events = new List<ListeningEvent>();
             var albums = Listening.OutAlbums(s);
@@ -60,7 +61,18 @@ namespace BandCareer.Sim
                 double felt = known ? ChangeModel.Felt(world, s, IdentityModel.SoundOf(world, s, rel).Average) : 0;
                 var prev = ChangeModel.Previous(s, rel);
                 var prevAppeal = prev == null ? null : scenes.ToDictionary(x => x, x => AlbumAppealModel.Of(world, s, prev, x).Total);
+                double plainRate = rate;
                 if (prev != null && rate > catalogueRate) rate = Math.Min(1, rate + (rate - catalogueRate) * ct.AnticipationMax * ChangeModel.Loved(prev));
+
+                var ab = bd?.Add("album " + rel.Id, 0, rel.Title);
+                if (ab != null)
+                {
+                    var follow = ab.Add("following's pull", rate, firstWeek ? "release week" : "week " + (al.WeeklyListens.Count + 1));
+                    follow.Add("catalogue rate", catalogueRate);
+                    follow.Add("anticipation", rate - plainRate, prev == null ? "no record before" : "after " + prev.Title + ", loved " + ChangeModel.Loved(prev).ToString("0.00"));
+                    ab.Add("felt change", felt, "distance from the public identity past album.change.free");
+                    ab.Add("sustained change", sustained ? 1 : 0, "devoted fans can lapse too");
+                }
 
                 int listens = 0;
                 var wom = new Dictionary<string, double>();
@@ -68,6 +80,18 @@ namespace BandCareer.Sim
                 {
                     var parts = appeal[sc];
                     double a = parts.Total;
+                    var sb = ab?.Add("scene " + sc, a, "album appeal");
+                    if (sb != null)
+                    {
+                        var ap = sb.Add("appeal", a);
+                        ap.Add("tracks", parts.Tracks, "soft mix of the best tracks");
+                        ap.Add("shape", parts.Shape);
+                        ap.Add("closer", parts.Closer);
+                        ap.Add("order", parts.Order);
+                        ap.Add("resonance", parts.Resonance, "hidden, per record");
+                        ap.Add("noise", parts.Noise);
+                    }
+
                     double att = AlbumAppealModel.Attach(world.Tuning, a);
                     double W = Listening.WorldSize(rt, sc);
                     double F = fans[sc];
@@ -92,6 +116,15 @@ namespace BandCareer.Sim
                     aud.Pending = 0;
                     double unheard = Math.Max(0, Wp - aud.PublicHeard);
                     double publicNew = unheard * (1 - Math.Exp(-contacts / Wp));
+                    if (sb != null)
+                    {
+                        var ex = sb.Add("exposure", fanNew + publicNew, "new people trying it");
+                        ex.Add("fans hearing it", fanNew, "of " + unheardFans.ToString("0") + " fans who hadn't");
+                        ex.Add("word of mouth, reviews and live", contacts - (pc + sp), "contacts waiting from last week");
+                        ex.Add("campaigns", pc + (extraFollow > 0 ? extraFollow * unheardFans : 0), "public contacts + extra following share");
+                        ex.Add("single spill", sp, "singles' listeners looking it up");
+                        ex.Add("new public", publicNew, "of " + unheard.ToString("0") + " not reached");
+                    }
 
                     // 3. Committed (the album liking curve) or sampler. Fans feel a change of sound by their tolerance, and the
                     // low-tolerance ones hold the last record against it.
@@ -105,14 +138,33 @@ namespace BandCareer.Sim
                     double newCommitted = committedFans + committedPublic;
                     double newSamplers = samplerFans + samplerPublic;
                     double newCore = newCommitted * t.CoreShare * att * att;
+                    if (sb != null)
+                    {
+                        var cb = sb.Add("committed", newCommitted, "whole-record listeners, album liking curve");
+                        cb.Add("fans", committedFans, "stakes " + stakes.ToString("0.000"));
+                        cb.Add("public", committedPublic);
+                        cb.Add("new core", newCore);
+                        var smp = sb.Add("samplers", newSamplers, "stop early");
+                        smp.Add("fans", samplerFans);
+                        smp.Add("public", samplerPublic);
+                    }
 
                     // 4 and 6. Samplers play from the top and stop early; the committed hear every track. Each track heard by a new
                     // listener is one contact for its recording (fans as fans), counted by S2 next Monday.
                     var reach = Continuation(world, parts.TrackAppeal);
+                    var cont = sb?.Add("continuation", 0, "share of samplers reaching each track");
+                    var handed = sb?.Add("track contacts", 0, "handed to each recording (fans + public), counted by S2 next Monday");
                     for (int i = 0; i < tracks.Count; i++)
                     {
                         double fanHeard = committedFans + samplerFans * reach[i];
                         double publicHeard = committedPublic + samplerPublic * reach[i];
+                        cont?.Add("track " + (i + 1), reach[i], "own appeal " + parts.TrackAppeal[i].ToString("0.000"));
+                        if (handed != null)
+                        {
+                            var h = handed.Add("track " + (i + 1), Math.Max(0, fanHeard) + Math.Max(0, publicHeard), tracks[i].SongKey);
+                            handed.Value += h.Value;
+                        }
+
                         if (fanHeard <= 0 && publicHeard <= 0) continue;
                         var ra = tracks[i].In(sc);
                         ra.PendingFans += fanHeard;
@@ -167,6 +219,13 @@ namespace BandCareer.Sim
 
                     aud.FansHeard += fanNew + newFans;
                     aud.PublicHeard += publicNew - newFans;
+                    if (sb != null)
+                    {
+                        var fw = sb.Add("fans won", newFans, "newly committed non-fans, once each across the catalogue");
+                        fw.Add("new to the band", newToBand);
+                        fw.Add("lapsed", lapsedNow.TryGetValue(sc, out var lx) ? lx : 0, "running total this week");
+                        fw.Add("returned", returnedNow.TryGetValue(sc, out var rx) ? rx : 0, "running total this week");
+                    }
 
                     // 5. Drift: the committed slowly, the core very slowly.
                     aud.Committed *= t.RetainLow + (t.RetainHigh - t.RetainLow) * att;
@@ -180,6 +239,13 @@ namespace BandCareer.Sim
                     aud.LastNewCommitted = newCommitted;
                     aud.LastNewSamplers = newSamplers;
                     listens += aud.LastListens;
+                    if (sb != null)
+                    {
+                        var lb = sb.Add("listens", aud.LastListens, "first plays + whole-record plays");
+                        lb.Add("committed now", aud.Committed);
+                        lb.Add("core now", aud.Core);
+                        lb.Add("word of mouth out", w);
+                    }
                 }
 
                 SpreadWordOfMouth(rt, al, wom, scenes);
@@ -188,6 +254,13 @@ namespace BandCareer.Sim
 
                 al.WeeklyListens.Add(listens);
                 al.TotalListens += listens;
+                if (ab != null)
+                {
+                    ab.Value = listens;
+                    ab.Add("listens", listens);
+                    ab.Add("fans won", al.FansWon, "so far");
+                }
+
                 if (listens > al.PeakListens)
                 {
                     al.PeakListens = listens;

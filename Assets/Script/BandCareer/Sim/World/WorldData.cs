@@ -98,6 +98,8 @@ namespace BandCareer.Sim
         public int? Fee;
         public int? SlotMinutes;
         public int? Regulars;
+        /// <summary>MONEY T128: flat, guarantee or door (DealKinds). Null = the usual deal for its size.</summary>
+        public string Deal;
 
         /// <summary>1..5, filled from capacity by <see cref="World"/>.</summary>
         public int Tier;
@@ -515,7 +517,10 @@ namespace BandCareer.Sim
             Scenes.FirstOrDefault(s => s.Id == id) ?? throw new KeyNotFoundException("scene " + id);
 
         public int Fee(VenueDef v) => v.Fee ?? Tuning.Tiers.Fee[v.Tier - 1];
-        public int GigCost(VenueDef v) => Tuning.Tiers.GigCost[v.Tier - 1];
+        public string DealKind(VenueDef v) => v.Deal ?? Tuning.Money.DealByTier[v.Tier - 1];
+        /// <summary>The band's costs for a night there; under a door split its share of the venue's costs too (MONEY T128).</summary>
+        public int GigCost(VenueDef v) => Tuning.Tiers.GigCost[v.Tier - 1]
+                                          + (DealKind(v) == DealKinds.Door ? (int) Math.Round(Tuning.Money.DoorCostPerPlaceByTier[v.Tier - 1] * v.Capacity, MidpointRounding.AwayFromZero) : 0);
         public int SlotMinutes(VenueDef v) => v.SlotMinutes ?? Tuning.Tiers.SlotMinutes[v.Tier - 1];
         public int Regulars(VenueDef v) => v.Regulars ?? (int) Math.Round(v.Capacity * Tuning.Tiers.RegularsShare[v.Tier - 1]);
         public int LeadDaysMin(VenueDef v) => Tuning.Tiers.LeadDaysMin[v.Tier - 1];

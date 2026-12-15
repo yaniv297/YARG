@@ -301,7 +301,7 @@ namespace BandCareer.Sim
         private static ConsequenceFn Cost(DataArgs a, CompileScope s)
         {
             var r = Amount(a);
-            return fx => Money.Bill(fx.State, LedgerKinds.Event, Draw(fx, "cost", r)); // MONEY T127: never below zero
+            return fx => Money.Bill(fx.State, LedgerKinds.Event, Draw(fx, "cost", r), eventId: fx.Event?.Id); // MONEY T127: never below zero
         }
 
         /// <summary>A fee: on the offer's special gig when there is one (paid when it's played), else paid now.</summary>
@@ -312,7 +312,7 @@ namespace BandCareer.Sim
             {
                 int fee = Draw(fx, "fee", r);
                 if (fx.Offer?.Special != null) fx.Offer.Special.Fee = fee;
-                else Money.Record(fx.State, LedgerKinds.Event, fee); // MONEY T127
+                else Money.Record(fx.State, LedgerKinds.Event, fee, eventId: fx.Event?.Id); // MONEY T127
             };
         }
 
@@ -348,12 +348,18 @@ namespace BandCareer.Sim
                 {
                     var v = fx.Subject(venueSlot)?.Id;
                     foreach (var b in fx.State.Bookings.Where(b => b.Status == BookingStatus.Booked && b.VenueId == v && b.Date >= fx.Today))
+                    {
                         b.Status = BookingStatus.Cancelled;
+                        Money.Release(fx.State, b.Id); // MONEY: nobody's fault, so it all comes back
+                    }
+
                     return;
                 }
 
                 var next = NextBooking(fx, days);
-                if (next != null) next.Status = BookingStatus.Cancelled;
+                if (next == null) return;
+                next.Status = BookingStatus.Cancelled;
+                Money.Release(fx.State, next.Id);
             };
         }
 
@@ -606,7 +612,10 @@ namespace BandCareer.Sim
             if (s.VenueClosures.Any(c => c.VenueId == venueId && c.ClosedOn(from))) return;
             s.VenueClosures.Add(new VenueClosure { VenueId = venueId, From = from, ReopensOn = reopens, Kind = kind, Reason = reason, EventId = eventId });
             foreach (var b in s.Bookings.Where(b => b.Status == BookingStatus.Booked && b.VenueId == venueId && b.Date >= from && (!reopens.HasValue || b.Date < reopens.Value)))
+            {
                 b.Status = BookingStatus.Cancelled;
+                Money.Release(s, b.Id); // MONEY: nobody's fault, so it all comes back
+            }
         }
     }
 }

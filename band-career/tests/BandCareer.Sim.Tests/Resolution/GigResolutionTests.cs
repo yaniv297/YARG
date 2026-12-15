@@ -59,7 +59,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(o.Value.GatePassed, Is.True);
             Assert.That(o.Value.Fee, Is.EqualTo(_career.World.Fee(venue)));
             Assert.That(o.Value.Costs, Is.EqualTo(_career.World.GigCost(venue)));
-            Assert.That(o.State.Funds, Is.EqualTo(s.Funds + o.Value.Fee - o.Value.Costs));
+            Assert.That(o.State.Funds, Is.EqualTo(s.Funds + o.Value.Fee + o.Value.Merch - o.Value.Costs));
             Assert.That(o.State.Bookings.Single().Status, Is.EqualTo(BookingStatus.Played));
             Assert.That(o.State.Gigs, Has.Count.EqualTo(1));
             Assert.That(o.State.LastGigDate, Is.EqualTo(s.Today));

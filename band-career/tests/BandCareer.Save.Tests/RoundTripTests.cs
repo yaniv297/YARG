@@ -73,12 +73,15 @@ namespace BandCareer.Save.Tests
             s.Ledger.Add(new LedgerEntry { Id = 900, Date = new GameDate(10), Kind = LedgerKinds.GigFee, Amount = 180, BookingId = 7 });
             s.Commitments.Add(new Commitment { Id = 901, Date = new GameDate(11), Kind = LedgerKinds.GigCosts, Amount = 90, BookingId = 8 });
             s.NextMoneyId = 902;
+            // T128: the deal agreed at booking.
+            s.Bookings.Add(new Booking { Id = 8, VenueId = "mixed-club", Date = new GameDate(400), Deal = new VenueDeal { Kind = DealKinds.Door, Share = 0.25, Ticket = 16, Costs = 2020 } });
             string path;
             using (var save = Library().Create(s)) path = save.Path;
             using (var again = Reopen(path))
             {
                 Assert.That(Json(again.State), Is.EqualTo(Json(s)));
                 Assert.That(again.State.Commitments.Single().BookingId, Is.EqualTo(8));
+                Assert.That(again.State.Bookings.Last().Deal.Costs, Is.EqualTo(2020));
             }
         }
 

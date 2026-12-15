@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    /// <summary>What a gig could pay, before the player decides (MONEY T128). Every figure is after costs, in pounds.</summary>
+    public sealed class GigEstimate
+    {
+        public VenueDeal Deal;
+        /// <summary>The most the night can cost: the band's costs, with nothing coming in. A positive number.</summary>
+        public int MaxLoss;
+        /// <summary>The fee or door money plus merch, minus costs, for the expected crowd. Negative = a loss.</summary>
+        public int Expected;
+        /// <summary>The same with every ticket sold.</summary>
+        public int SoldOut;
+        /// <summary>What is set aside when the booking is confirmed. Under MaxLoss only when a pub takes a band that is short of money.</summary>
+        public int Reserved;
+        /// <summary>False when the costs are more than the band has available.</summary>
+        public bool Affordable;
+        public int ExpectedAttendance;
+    }
+
+    /// <summary>
+    /// MONEY T128: venue deals, ticket prices, merch and the booking estimates. Money only: nothing here changes who comes or how
+    /// they take it.
+    /// </summary>
+    internal static class Deals
+    {
+        /// <summary>The deal a venue offers the band today. Fixed on the booking once confirmed.</summary>
+        public static VenueDeal For(World world, CareerState s, VenueDef venue)
+        {
+            var t = world.Tuning.Money;
+            int i = venue.Tier - 1;
+            string kind = world.DealKind(venue);
+            var deal = new VenueDeal { Kind = kind, Costs = world.GigCost(venue) };
+            if (kind == DealKinds.Flat)
+            {
+                deal.Fee = world.Fee(venue);
+                return deal;
+            }
+
+            deal.Ticket = (int) Math.Round(t.TicketByTier[i] * (1 + t.StatureTicketMax * Stature(t, s)), MidpointRounding.AwayFromZero);
+            deal.Share = kind == DealKinds.Guarantee ? t.GuaranteeShareByTier[i] : t.DoorShareByTier[i];
+            if (kind == DealKinds.Guarantee) deal.Fee = venue.Fee ?? t.GuaranteeByTier[i];
+            return deal;
+        }
+
+        /// <summary>The band's stature in the city, 0..1, from how many fans it has there (log scale).</summary>
+        private static double Stature(MoneyTuning t, CareerState s)
+        {
+            double fans = s.Fans.Values.Sum(f => f?.Total ?? 0);
+            if (fans <= t.StatureFromFans) return 0;
+            return Math.Min(1, Math.Log(fans / t.StatureFromFans) / Math.Log(t.StatureFullFans / t.StatureFromFans));
+        }
+
+        /// <summary>Merch after its own costs: so much a head by how deep a fan is, a little more in a packed house.</summary>
+        public static int Merch(World world, Crowd crowd) =>
+            (int) Math.Round(PerHeads(world.Tuning.Money, crowd) * PackedLift(world, crowd), MidpointRounding.AwayFromZero);
+
+        private static double PackedLift(World world, Crowd crowd) => 1 + world.Tuning.Money.MerchPackedLift * Math.Max(0, Atmosphere.Of(world, crowd));
+
+        private static double PerHeads(MoneyTuning t, Crowd crowd) => crowd.Segments.Sum(seg => seg.Count * PerHead(t, seg.Group));
+
+        private static double PerHead(MoneyTuning t, CrowdGroup group)
+        {
+            switch (group)
+            {
+                case CrowdGroup.Friends: return 0;
+                case CrowdGroup.Devoted: return t.MerchDevoted;
+                case CrowdGroup.Established: return t.MerchEstablished;
+                case CrowdGroup.Casual: return t.MerchCasual;
+                default: return t.MerchLocal;
+            }
+        }
+
+        public static GigEstimate Estimate(World world, CareerState s, VenueDeal deal, Crowd forecast)
+        {
+            int available = Math.Max(0, Money.Available(s));
+            int here = forecast.Attendance;
+            // Sold out: the expected crowd's mix in a full house.
+            var full = new Crowd { VenueId = forecast.VenueId, Capacity = forecast.Capacity, Demand = forecast.Capacity + 1, Segments = new List<CrowdSegment>() };
+            double scale = here <= 0 ? 0 : forecast.Capacity / (double) here;
+            double fullMerch = PerHeads(world.Tuning.Money, forecast) * scale * PackedLift(world, full);
+            return new GigEstimate
+            {
+                Deal = deal,
+                MaxLoss = deal.Costs,
+                Expected = deal.Pays(here) + Merch(world, forecast) - deal.Costs,
+                SoldOut = deal.Pays(forecast.Capacity) + (int) Math.Round(fullMerch, MidpointRounding.AwayFromZero) - deal.Costs,
+                Reserved = Math.Min(deal.Costs, available),
+                // A pub pays on the night and takes anyone: the fee covers the costs. Everywhere else the money has to be there.
+                Affordable = deal.Kind == DealKinds.Flat || available >= deal.Costs,
+                ExpectedAttendance = here,
+            };
+        }
+    }
+
+    public sealed partial class Career
+    {
+        /// <summary>The three figures for a gig at this venue on this date (a booked gig there keeps its own deal). Changes nothing.</summary>
+        public GigEstimate EstimateGig(CareerState state, string venueId, GameDate date)
+        {
+            var venue = Venue(venueId);
+            var booked = state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venueId && b.Date == date);
+            var estimate = Deals.Estimate(World, state, booked?.Deal ?? Deals.For(World, state, venue), Attendance.Compute(World, state, venue, date, true));
+            if (booked != null)
+            {
+                estimate.Reserved = state.Commitments.Where(c => c.BookingId == booked.Id).Sum(c => c.Amount);
+                estimate.Affordable = true;
+            }
+
+            return estimate;
+        }
+    }
+}

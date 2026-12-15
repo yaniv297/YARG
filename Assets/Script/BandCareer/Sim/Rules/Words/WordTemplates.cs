@@ -1891,6 +1891,16 @@ namespace BandCareer.Sim
             "Not this time.", "Not this time, sorry.", "We'll pass for now.", "Not for us, for now.", "Thanks, but we'll give it a miss.",
             "It's a no, sorry.", "Not right now. Try again later.", "Can't help you this time.", "No, but thanks for asking.",
         };
+        /// <summary>MONEY T128: the venue said yes, the band's money said no.</summary>
+        public static readonly string[] RefusedCantCoverCosts =
+        {
+            "{venue} would have you, but the band can't cover the costs.",
+            "{venue} said yes. The bank account said no.",
+            "The band hasn't got the money for a night at {venue}.",
+            "{venue} costs more up front than the band has free.",
+            "A night at {venue} costs more than there is in the kitty.",
+            "{venue} was up for it, but there isn't enough in the jar for the costs.",
+        };
         /// <summary>The band's own diary, not the venue: a studio day can't take a gig.</summary>
         public static readonly string[] RefusedInTheStudio =
         {

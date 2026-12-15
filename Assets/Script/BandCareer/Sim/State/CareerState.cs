@@ -288,10 +288,12 @@ namespace BandCareer.Sim
         public SpecialGig Special;
         /// <summary>S4: a factor on this gig's attendance from an event (bad weather, a strike). Null = none.</summary>
         public double? Turnout;
+        /// <summary>MONEY T128: the deal agreed at booking. Null on bookings from older saves and special gigs: the venue's deal on the night.</summary>
+        public VenueDeal Deal;
 
         internal Booking Copy() => new Booking
         {
-            Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout,
+            Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(),
         };
     }
 
@@ -411,6 +413,7 @@ namespace BandCareer.Sim
         public bool SoldOut;
         public int Fee;
         public int Costs;
+        public int Merch;
         public double Reaction;
         public bool CutShort;
         public List<string> SongKeys = new List<string>();
@@ -419,7 +422,7 @@ namespace BandCareer.Sim
         internal GigRecord Copy() => new GigRecord
         {
             Id = Id, BookingId = BookingId, VenueId = VenueId, Date = Date, Attendance = Attendance, Capacity = Capacity,
-            SoldOut = SoldOut, Fee = Fee, Costs = Costs, Reaction = Reaction, CutShort = CutShort,
+            SoldOut = SoldOut, Fee = Fee, Costs = Costs, Merch = Merch, Reaction = Reaction, CutShort = CutShort,
             SongKeys = StateCopy.List(SongKeys, k => k), Outcomes = StateCopy.List(Outcomes, o => o),
         };
     }

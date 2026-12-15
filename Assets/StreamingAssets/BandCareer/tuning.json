@@ -708,6 +708,56 @@
   },
   "money": {
     "note": "MONEY T127 onward. Placeholders for CareerSim.",
-    "dayJobsPerWeek": 40
+    "dayJobsPerWeek": 40,
+    "dealByTier": [
+      "flat",
+      "guarantee",
+      "door",
+      "door",
+      "door"
+    ],
+    "guaranteeByTier": [
+      60,
+      80,
+      300,
+      800,
+      1800
+    ],
+    "guaranteeShareByTier": [
+      0.15,
+      0.15,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "doorShareByTier": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "doorCostPerPlaceByTier": [
+      1,
+      1.5,
+      2,
+      3,
+      4
+    ],
+    "ticketByTier": [
+      6,
+      10,
+      16,
+      25,
+      35
+    ],
+    "statureTicketMax": 0.3,
+    "statureFromFans": 100,
+    "statureFullFans": 10000,
+    "merchLocal": 0.25,
+    "merchCasual": 0.5,
+    "merchEstablished": 1.5,
+    "merchDevoted": 3.5,
+    "merchPackedLift": 0.2
   }
 }

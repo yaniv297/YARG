@@ -35,9 +35,34 @@ namespace BandCareer.Sim
         internal Commitment Copy() => new Commitment { Id = Id, Date = Date, Kind = Kind, Amount = Amount, BookingId = BookingId, ProjectId = ProjectId };
     }
 
+    /// <summary>MONEY T128: what a venue pays and what the night costs the band. Agreed at booking and kept on the booking.</summary>
+    public sealed class VenueDeal
+    {
+        /// <summary>One of DealKinds.</summary>
+        public string Kind;
+        /// <summary>The flat fee, or the guarantee. 0 under a door split.</summary>
+        public int Fee;
+        /// <summary>The band's share of ticket money (0 for a flat fee).</summary>
+        public double Share;
+        /// <summary>The ticket price, pounds. 0 at a flat-fee pub.</summary>
+        public int Ticket;
+        /// <summary>The band's costs for the night, its share of the venue's included.</summary>
+        public int Costs;
+
+        /// <summary>What the venue pays for this many people, before costs.</summary>
+        public int Pays(int people) => Fee + (int) System.Math.Floor(Share * Ticket * people + 1e-9);
+
+        internal VenueDeal Copy() => new VenueDeal { Kind = Kind, Fee = Fee, Share = Share, Ticket = Ticket, Costs = Costs };
+    }
+
+    public static class DealKinds
+    {
+        public const string Flat = "flat", Guarantee = "guarantee", Door = "door";
+    }
+
     public static class LedgerKinds
     {
         public const string Start = "start", DayJobs = "day jobs", GigFee = "gig fee", GigCosts = "gig costs", Cancellation = "cancellation",
-            Recording = "recording", Promotion = "promotion", Event = "event";
+            Recording = "recording", Promotion = "promotion", Event = "event", Merch = "merch";
     }
 }

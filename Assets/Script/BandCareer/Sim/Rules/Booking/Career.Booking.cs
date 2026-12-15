@@ -14,6 +14,8 @@ namespace BandCareer.Sim
         BadReputation,
         /// <summary>The band is in the studio that day (asked of nobody: no inbox message).</summary>
         InTheStudio,
+        /// <summary>MONEY T128: the venue would have them, but the costs are more than the band has available (no inbox message).</summary>
+        CantCoverCosts,
     }
 
     public sealed class BookingAnswer
@@ -26,6 +28,8 @@ namespace BandCareer.Sim
         /// <summary>The attendance the venue wanted to see.</summary>
         public int PeopleNeeded;
         public Breakdown Breakdown;
+        /// <summary>MONEY T128: the three figures (null when refused before the forecast).</summary>
+        public GigEstimate Estimate;
     }
 
     public sealed class CancelResult
@@ -97,6 +101,7 @@ namespace BandCareer.Sim
                 double penalty = (wary ? Tuning.Resolution.BadGigAcceptPenalty : 0) + repPenalty;
                 var forecast = Attendance.Compute(World, state, venue, date, true);
                 answer.Forecast = forecast;
+                answer.Estimate = Deals.Estimate(World, next, Deals.For(World, next, venue), forecast);
                 double baseNeed = share * venue.Capacity;
                 double need = (share + penalty) * venue.Capacity;
                 answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);
@@ -116,11 +121,19 @@ namespace BandCareer.Sim
                 }
             }
 
+            if (answer.Accepted && !answer.Estimate.Affordable)
+            {
+                answer.Accepted = false;
+                answer.Reason = BookingRefusal.CantCoverCosts;
+                answer.Breakdown.Add("costs", answer.Estimate.MaxLoss, "available " + Money.Available(next));
+                return new Outcome<BookingAnswer>(next, answer);
+            }
+
             if (answer.Accepted)
             {
-                var booking = new Booking { Id = next.TakeId(), VenueId = venueId, Date = date, BookedOn = next.Today, Status = BookingStatus.Booked };
+                var booking = new Booking { Id = next.TakeId(), VenueId = venueId, Date = date, BookedOn = next.Today, Status = BookingStatus.Booked, Deal = answer.Estimate.Deal };
                 next.Bookings.Add(booking);
-                Money.Reserve(next, LedgerKinds.GigCosts, World.GigCost(venue), booking: booking.Id); // MONEY T127: the gig's costs, set aside
+                Money.Reserve(next, LedgerKinds.GigCosts, answer.Estimate.Reserved, booking: booking.Id); // MONEY T127: the gig's costs, set aside
                 answer.Booking = booking;
             }
 
@@ -131,7 +144,7 @@ namespace BandCareer.Sim
             var copy = new BookingAnswer
             {
                 Accepted = answer.Accepted, Booking = answer.Booking, Reason = answer.Reason,
-                Forecast = answer.Forecast, PeopleNeeded = answer.PeopleNeeded, Breakdown = answer.Breakdown,
+                Forecast = answer.Forecast, PeopleNeeded = answer.PeopleNeeded, Breakdown = answer.Breakdown, Estimate = answer.Estimate,
             };
             return new Outcome<BookingAnswer>(next, copy);
         }
@@ -146,10 +159,11 @@ namespace BandCareer.Sim
             var venue = Venue(booking.VenueId);
             var result = new CancelResult { Booking = booking, Late = next.Today >= booking.Date };
             int cooldown = Tuning.Booking.CancelCooldownDays;
+            Money.Release(next, booking.Id); // MONEY T127: the reservation comes back, minus any charge below
             if (result.Late)
             {
-                result.Cost = (int) Math.Round(Tuning.Booking.LateCancelShare * World.GigCost(venue), MidpointRounding.AwayFromZero);
-                Money.Bill(next, LedgerKinds.Cancellation, result.Cost, booking: booking.Id);
+                result.Cost = (int) Math.Round(Tuning.Booking.LateCancelShare * (booking.Deal?.Costs ?? World.GigCost(venue)), MidpointRounding.AwayFromZero);
+                result.Cost = Money.Bill(next, LedgerKinds.Cancellation, result.Cost, booking: booking.Id);
                 double before = next.Buzz;
                 next.Buzz = Math.Max(0, next.Buzz - Tuning.Booking.LateCancelBuzz);
                 result.BuzzLost = before - next.Buzz;
@@ -157,7 +171,6 @@ namespace BandCareer.Sim
             }
 
             booking.Status = BookingStatus.Cancelled;
-            Money.Release(next, booking.Id); // MONEY T127: the reservation comes back (minus any charge above)
             var rel = next.VenueWith(booking.VenueId);
             var until = next.Today.AddDays(cooldown);
             if (!rel.RefuseUntil.HasValue || until > rel.RefuseUntil.Value) rel.RefuseUntil = until;

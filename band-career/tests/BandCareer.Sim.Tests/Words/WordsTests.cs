@@ -490,6 +490,7 @@ namespace BandCareer.Sim.Tests
                 ["AudienceWordTemplates.MostlyCasual"] = new string[0], ["AudienceWordTemplates.Headline"] = new[] { "n" },
                 ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
                 ["WordTemplates.RefusedInTheStudio"] = venueDate,
+                ["WordTemplates.RefusedCantCoverCosts"] = venueDate,
                 ["LiveReleaseWordTemplates.SungBackLateTitle"] = none, ["LiveReleaseWordTemplates.SungBackLateBody"] = new[] { "song", "venue" },
                 ["LiveReleaseWordTemplates.SungBackOverlookedTitle"] = none, ["LiveReleaseWordTemplates.SungBackOverlookedBody"] = new[] { "song", "venue" },
                 ["RecordWordTemplates.Popularity"] = none, ["RecordWordTemplates.Standing"] = none,

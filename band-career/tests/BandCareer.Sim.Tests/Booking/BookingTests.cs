@@ -68,6 +68,7 @@ namespace BandCareer.Sim.Tests
         {
             var s = Band();
             s.Fans["pop"] = new SceneFans { Devoted = 1000, Casual = 500 };
+            s.Funds = 5000; // MONEY T128: a door split needs its costs up front
             var o = _career.RequestBooking(s, "big-hall", _career.BookingDates(s, "big-hall").First());
             Assert.That(o.Value.Accepted, Is.True);
         }

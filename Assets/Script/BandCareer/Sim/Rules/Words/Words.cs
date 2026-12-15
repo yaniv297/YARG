@@ -344,6 +344,7 @@ namespace BandCareer.Sim
                 case BookingRefusal.BadLastShow: return WordTemplates.RefusedBadLastShow;
                 case BookingRefusal.BadReputation: return WordTemplates.RefusedBadReputation;
                 case BookingRefusal.InTheStudio: return WordTemplates.RefusedInTheStudio;
+                case BookingRefusal.CantCoverCosts: return WordTemplates.RefusedCantCoverCosts;
                 default: return WordTemplates.RefusedNone;
             }
         }

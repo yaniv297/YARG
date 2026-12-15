@@ -256,9 +256,11 @@ namespace BandCareer.Sim.Tests
             s.Buzz = 0.5;
             var b = new Booking { Id = s.TakeId(), VenueId = "mixed-club", Date = s.Today, Status = BookingStatus.Booked };
             s.Bookings.Add(b);
+            s.Commitments.Add(new Commitment { Id = 9000, Kind = LedgerKinds.GigCosts, Amount = 90, BookingId = b.Id });
             int funds = s.Funds;
             Fire(c, s, "closed");
             Assert.That(b.Status, Is.EqualTo(BookingStatus.Cancelled));
+            Assert.That(s.Commitments, Is.Empty, "the money set aside comes back");
             Assert.That(s.Funds, Is.EqualTo(funds));
             Assert.That(s.Buzz, Is.EqualTo(0.5));
             Assert.That(s.Venues.ContainsKey("mixed-club") && s.Venues["mixed-club"].RefuseUntil.HasValue, Is.False, "no cooldown with the venue");

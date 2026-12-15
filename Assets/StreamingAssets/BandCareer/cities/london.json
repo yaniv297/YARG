@@ -413,6 +413,7 @@
       "name": "Cadogan Hall",
       "area": "Chelsea",
       "capacity": 900,
+      "deal": "guarantee",
       "scenes": {
         "prog": 0.5,
         "folk": 0.5
@@ -464,6 +465,7 @@
       "name": "Barbican Hall",
       "area": "Barbican",
       "capacity": 1900,
+      "deal": "guarantee",
       "scenes": {
         "prog": 0.5,
         "folk": 0.3,
@@ -475,6 +477,7 @@
       "name": "Royal Festival Hall",
       "area": "South Bank",
       "capacity": 2700,
+      "deal": "guarantee",
       "scenes": {
         "prog": 0.4,
         "folk": 0.4,

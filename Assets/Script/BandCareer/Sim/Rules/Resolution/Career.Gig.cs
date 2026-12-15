@@ -81,7 +81,12 @@ namespace BandCareer.Sim
         public bool BadGig;
         public int Fee;
         public int Costs;
+        /// <summary>The fee or door money minus costs, as the gig report says it. Merch is on top.</summary>
         public int Net => Fee - Costs;
+        /// <summary>MONEY T128: merch sold on the night, after its own costs.</summary>
+        public int Merch;
+        /// <summary>Everything the night made.</summary>
+        public int Earned => Net + Merch;
         public double BuzzBefore, BuzzAfter;
         public bool FirstSellOut;
         /// <summary>True while repeated bad gigs have word going round (this one included).</summary>
@@ -204,13 +209,19 @@ namespace BandCareer.Sim
             result.BadGig = reactions.Count > 0 && result.Reaction < t.Resolution.BadGig;
 
             // ---- 3. money ----
-            result.Costs = World.GigCost(venue);
-            result.Fee = result.GatePassed ? World.Fee(venue) : 0;
-            Money.Release(next, booking.Id); // MONEY T127: settle the reservation
-            if (result.Fee > 0) Money.Record(next, LedgerKinds.GigFee, result.Fee, booking: booking.Id);
-            Money.Record(next, LedgerKinds.GigCosts, -result.Costs, booking: booking.Id);
-            var money = bd.Add("Money", result.Net);
-            money.Add("fee", result.Fee, result.GatePassed ? "paid in full" : cutShort ? "cut short: no fee" : "nothing performed: no fee");
+            var deal = booking.Deal ?? Deals.For(World, state, venue); // MONEY T128
+            if (result.GatePassed)
+            {
+                result.Fee = deal.Pays(crowd.Attendance);
+                result.Merch = Deals.Merch(World, crowd);
+            }
+
+            int firstEntry = next.NextMoneyId;
+            result.Costs = Money.Settle(next, booking.Id, result.Fee, result.Merch, deal.Costs);
+            var money = bd.Add("Money", result.Earned, deal.Kind + ", ticket " + deal.Ticket);
+            money.Add("fee", result.Fee, result.GatePassed ? deal.Kind == DealKinds.Flat ? "paid in full" : Num(deal.Share) + " of " + crowd.Attendance + " tickets, guarantee " + deal.Fee
+                : cutShort ? "cut short: no fee" : "nothing performed: no fee");
+            money.Add("merch", result.Merch);
             money.Add("gig costs", -result.Costs, "tier " + venue.Tier);
 
             // ---- 4. the songs: mastery, debut, reputation ----
@@ -444,6 +455,7 @@ namespace BandCareer.Sim
                 SoldOut = crowd.SoldOut,
                 Fee = result.Fee,
                 Costs = result.Costs,
+                Merch = result.Merch,
                 Reaction = result.Reaction,
                 CutShort = cutShort,
                 SongKeys = result.Slots.Select(s => s.SongKey).ToList(),
@@ -451,6 +463,7 @@ namespace BandCareer.Sim
             };
             next.Gigs.Add(record);
             result.Record = record;
+            foreach (var e in next.Ledger.Where(e => e.Id >= firstEntry)) e.GigId = record.Id; // MONEY T128
             LogReleasedSongs(next, state, heard, result, record.Id);
 
             // ---- 7b. repeated bad gigs damage the live reputation (one bad gig never does) ----

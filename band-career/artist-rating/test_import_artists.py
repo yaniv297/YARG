@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Fake-reply test for import_artists.py. Writes only to a temp folder, never to real_artists.json.
+
+    python3 band-career/artist-rating/test_import_artists.py
+"""
+import csv
+import json
+import random
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from make_batches import DRAFT, IMPORTED, ROLES, header, listed_keys, load_scenes  # noqa: E402
+
+SCENES = load_scenes()
+COLS = header(SCENES).split(",")
+BRANCHES = {s["id"]: [b["name"] for b in s["branches"]] for s in SCENES}
+DRAFT_ROWS = {r["artist_key"]: r for r in csv.DictReader(DRAFT.open(encoding="utf-8"))}
+
+
+def batch_keys(n):
+    return listed_keys((HERE / "batches" / f"batch-{n:02d}.md").read_text())
+
+
+def fake_row(key, rnd, bump=0):
+    d = DRAFT_ROWS[key]
+    own = d["scene"]
+    row = {"artist_key": key, "name": d["name"]}
+    for s in SCENES:
+        row[f"aff_{s['id']}"] = 3 if s["id"] == own else rnd.choice([0, 0, 1])
+        row[f"cred_{s['id']}"] = min(3, (2 if s["id"] == own else rnd.choice([0, 1])) + bump)
+    row["branches"] = ";".join(BRANCHES[own][:2])
+    row["sound_leaning"] = rnd.randint(2, 9)
+    row["stature"] = min(5, rnd.randint(1, 5) + bump)
+    row["cross_scene"] = ";".join(s["id"] for s in SCENES if s["id"] != own and row[f"aff_{s['id']}"])
+    row["roles"] = "recommend;headline;cite"
+    row["active_from"], row["active_to"], row["breaks"] = "1990", "active", ""
+    row["confidence"] = rnd.choice(["high", "medium", "low"])
+    row["note"] = "fake, with a comma"
+    return row
+
+
+def write_reply(path, rows, cols=COLS):
+    with path.open("w", newline="", encoding="utf-8") as f:
+        f.write("```\n")
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+        f.write("```\n")
+
+
+def run(tmp, overrides=""):
+    out = tmp / "real_artists.json"
+    ov = tmp / "overrides.csv"
+    ov.write_text("artist_key,field,value\n" + overrides)
+    p = subprocess.run([sys.executable, str(HERE / "import_artists.py"), "--replies", str(tmp / "replies"),
+                        "--out", str(out), "--overrides", str(ov)], capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr, out
+
+
+def case(name, mutate, expect, overrides=""):
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t)
+        (tmp / "replies").mkdir()
+        rnd = random.Random(1)
+        rows = [fake_row(k, rnd) for k in batch_keys(1)]
+        cols = list(COLS)
+        cols = mutate(rows, cols) or cols
+        write_reply(tmp / "replies" / "fake-01.csv", rows, cols)
+        code, text, out = run(tmp, overrides)
+        assert code != 0, f"{name}: expected a failure\n{text}"
+        assert expect in text, f"{name}: expected {expect!r} in\n{text}"
+        assert not out.exists(), f"{name}: wrote a file despite errors"
+        print(f"ok  rejects {name}")
+
+
+def good_run():
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t)
+        (tmp / "replies").mkdir()
+        rnd = random.Random(1)
+        b1 = [fake_row(k, rnd) for k in batch_keys(1)]
+        b2 = [fake_row(k, rnd, bump=2) for k in batch_keys(2)]  # calibration rows drift here
+        write_reply(tmp / "replies" / "fake-01.csv", b1)
+        write_reply(tmp / "replies" / "fake-02.csv", b2)
+        code, text, out = run(tmp, "pavement,stature,3\npavement,roles,recommend;curate\n")
+        assert code == 0, text
+        data = json.loads(out.read_text())
+        keys = {a["key"] for a in data["artists"]}
+        expected = set(batch_keys(1)) | set(batch_keys(2))
+        assert keys == expected, f"{len(keys)} artists, expected {len(expected)}"
+        pav = next(a for a in data["artists"] if a["key"] == "pavement")
+        assert pav["stature"] == 3 and pav["events"] == ["recommend", "curate"], pav
+        assert pav["overridden"] == ["roles", "stature"], pav
+        # the draft's years win over the reply's fake 1990-active
+        assert pav["era"]["activeFrom"] == 1989 and pav["era"]["reunions"] == [2010, 2022], pav["era"]
+        assert set(data["roles"]) == {r for r, _ in ROLES}
+        assert "calibration drift" in text, "expected calibration drift warnings"
+        assert not any(a.get("songs") or a.get("albums") for a in data["artists"])
+        print(f"ok  imports {len(keys)} fake artists, applies overrides, keeps draft years, reports drift")
+        with_alias = [a for a in data["artists"] if a["aliases"]]
+        if with_alias:
+            print(f"    e.g. {with_alias[0]['name']}: aliases {with_alias[0]['aliases']}")
+
+
+def main():
+    before = IMPORTED.stat().st_mtime if IMPORTED.exists() else None
+    good_run()
+
+    def bad_header(rows, cols):
+        return [c for c in cols if c != "stature"]
+    case("a bad header", bad_header, "header doesn't match")
+
+    def unknown_name(rows, cols):
+        rows[5]["artist_key"] = "not a real band"
+    case("an unknown name", unknown_name, "unknown artist_key 'not a real band'")
+
+    def out_of_range(rows, cols):
+        rows[6]["aff_rock"] = 4
+        rows[7]["stature"] = 0
+    case("out-of-range values", out_of_range, "out of range")
+
+    def unknown_role(rows, cols):
+        rows[8]["roles"] = "recommend;feud"
+    case("an unknown role", unknown_role, "unknown role ['feud']")
+
+    def unknown_branch(rows, cols):
+        rows[9]["branches"] = "yacht rock"
+    case("an unknown branch", unknown_branch, "unknown branch")
+
+    def bad_year(rows, cols):
+        rows[10]["active_to"] = "soon"
+    case("a bad year", bad_year, "isn't a year")
+
+    case("a bad override", lambda rows, cols: None, "unknown field 'songs'", overrides="pavement,songs,x\n")
+    after = IMPORTED.stat().st_mtime if IMPORTED.exists() else None
+    assert before == after, "the real real_artists.json was touched"
+    print("all passed; real_artists.json untouched")
+
+
+if __name__ == "__main__":
+    main()

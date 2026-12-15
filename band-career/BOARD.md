@@ -68,7 +68,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T58](tickets/T58-spark-stories.md) | S4: spark stories (deliver, hold, drop; same sparks on and off) | todo | Mac | T57, T30 |
 | [T59](tickets/T59-the-cast.md) | S4: the cast: recurring people, personalities, careers | todo | Mac | T54 |
 | [T60](tickets/T60-threads-and-families.md) | S4: threads and the ten families | todo | Mac | T57, T59 |
-| [T61](tickets/T61-real-artist-pipeline.md) | S4: real-artist list, guide and import pipeline | todo | Mac | none |
+| [T61](tickets/T61-real-artist-pipeline.md) | S4: real-artist list, guide and import pipeline | done | Mac | none |
 | [T62](tickets/T62-rate-the-artists.md) | S4: rate the real artists | todo | Yaniv + ChatGPT, then Mac | T61 |
 | [T63](tickets/T63-musical-universe-roster.md) | S4: musical universe: per-save roster and artist career states | todo | Mac | T54, T61 |
 | [T64](tickets/T64-offers-windows-conflicts.md) | S4: offers, windows and conflicts | todo | Mac | T56, T57 |

@@ -166,12 +166,34 @@ namespace BandCareer.Sim.Tests
             var c = NewCareer(t => t.Album.Reassess.Noise = 0);
             var (s, id) = Album(c);
             var now = c.ReassessPreview(s, id);
-            // Received as the press would judge it today, listeners as typical, nobody new, fans lukewarm: nothing to write.
-            var plain = Remembered(s, id, reception: now.Reconsideration, still: 50, ever: 1000, baseline: 1000, attachment: c.Tuning.Album.Reassess.AttachmentMid);
+            // Received as the press would judge it today, listeners as typical (as many still with it, as many new ones found it
+            // as usual), fans lukewarm: nothing to write.
+            var rt = c.Tuning.Album.Reassess;
+            var plain = Remembered(s, id, reception: now.Reconsideration, still: 1000 * rt.CaringMid, ever: 1000, baseline: 1000 * (1 - rt.RediscoveryMid),
+                attachment: rt.AttachmentMid);
             var r = c.ReassessPreview(plain, id);
             Assert.That(Math.Abs(r.After - r.Before.Value), Is.LessThan(c.Tuning.Album.ReassessStory));
             Assert.That(r.Story, Is.EqualTo(ReassessmentStory.None));
             Assert.That(r.PublicationId, Is.Null);
+        }
+
+        [Test]
+        public void ARecordNobodyNewFindsFadesAndOneThatKeepsBeingFoundRises()
+        {
+            // T49: the usual trickle of new listeners finding a record is no reason to rate it higher; fewer than usual and it
+            // fades, more than usual and it rises. Everything else typical.
+            var c = NewCareer(t => t.Album.Reassess.Noise = 0);
+            var (s, id) = Album(c);
+            var rt = c.Tuning.Album.Reassess;
+            double reception = c.ReassessPreview(s, id).Reconsideration;
+            CareerState With(double rediscovery) => Remembered(s, id, reception, still: 1000 * rt.CaringMid, ever: 1000, baseline: 1000 * (1 - rediscovery), attachment: rt.AttachmentMid);
+            var usual = c.ReassessPreview(With(rt.RediscoveryMid), id);
+            var forgotten = c.ReassessPreview(With(0), id);
+            var found = c.ReassessPreview(With(Math.Min(0.95, rt.RediscoveryMid + rt.RediscoveryFull)), id);
+            TestContext.Out.WriteLine($"usual {usual.After:0.000}, forgotten {forgotten.After:0.000}, found {found.After:0.000}, before {usual.Before:0.000}");
+            Assert.That(usual.After, Is.EqualTo(usual.Before.Value).Within(0.03));
+            Assert.That(forgotten.After, Is.LessThan(usual.After - 0.05));
+            Assert.That(found.After, Is.GreaterThan(usual.After + 0.05));
         }
 
         [Test]

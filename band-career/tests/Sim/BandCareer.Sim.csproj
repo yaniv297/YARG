@@ -14,6 +14,10 @@
     <Compile Include="../../../Assets/Script/BandCareer/Sim/**/*.cs" />
   </ItemGroup>
   <ItemGroup>
+    <!-- GigSim's tuning diagnostics read the rules' internal parts (felt change, era distances). Tools only; Unity never sees this. -->
+    <InternalsVisibleTo Include="GigSim" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 </Project>

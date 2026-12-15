@@ -41,7 +41,18 @@ namespace BandCareer.Sim
             parts.TrackAppeal = recs.Select(r => Listening.Appeal(world, s, r, sceneId)).ToList();
             var a = parts.TrackAppeal;
 
-            // Tracks: the best few, length-weighted, each rank weighing PeakWeight times the one above.
+            parts.Tracks = Peak(t, a, minutes);
+            parts.Shape = ShapeTaste(Leaning(world, s, scene, recs, minutes), profile, t);
+            parts.Closer = a.Count >= 2 ? Clamp(t.CloserWeight * (a[a.Count - 1] - parts.Tracks), t.CloserMax) : 0;
+            parts.Order = OrderCost(world, s, recs, a, profile);
+            parts.Resonance = Resonance.Album(s.Seed, rel, t.Resonance);
+            parts.Noise = Rng.For(s.Seed, "album-appeal", rel.Id, sceneId).Signed(t.AppealNoise);
+            return parts;
+        }
+
+        /// <summary>The tracks term: the best few track appeals, length-weighted, each rank weighing album.peakWeight times the one above.</summary>
+        internal static double Peak(AlbumTuning t, IReadOnlyList<double> a, IReadOnlyList<double> minutes)
+        {
             var ranked = Enumerable.Range(0, a.Count).OrderByDescending(i => a[i]).ThenBy(i => i).Take(Math.Max(1, t.PeakTracks)).ToList();
             double num = 0, den = 0;
             for (int k = 0; k < ranked.Count; k++)
@@ -51,13 +62,7 @@ namespace BandCareer.Sim
                 den += w;
             }
 
-            parts.Tracks = den > 0 ? num / den : 0;
-            parts.Shape = ShapeTaste(Leaning(world, s, scene, recs, minutes), profile, t);
-            parts.Closer = a.Count >= 2 ? Clamp(t.CloserWeight * (a[a.Count - 1] - parts.Tracks), t.CloserMax) : 0;
-            parts.Order = OrderCost(world, s, recs, a, profile);
-            parts.Resonance = Resonance.Album(s.Seed, rel, t.Resonance);
-            parts.Noise = Rng.For(s.Seed, "album-appeal", rel.Id, sceneId).Signed(t.AppealNoise);
-            return parts;
+            return den > 0 ? num / den : 0;
         }
 
         /// <summary>

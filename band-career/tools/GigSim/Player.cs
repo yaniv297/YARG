@@ -143,10 +143,21 @@ namespace GigSim
             return b;
         }
 
+        /// <summary>Called after every Continue with the new state and what happened (CareerSim's album diagnostics). Null: nothing extra.</summary>
+        public Action<CareerState, ContinueResult> OnContinue;
+
+        /// <summary>One Continue, through OnContinue when set.</summary>
+        public CareerState Step()
+        {
+            var o = C.Continue(S);
+            OnContinue?.Invoke(o.State, o.Value);
+            return o.State;
+        }
+
         public void ContinueToGig()
         {
             if (!Pending.Any()) throw new InvalidOperationException("no booking to continue to");
-            for (int i = 0; i < 400 && C.GigToday(S) == null; i++) S = C.Continue(S).State;
+            for (int i = 0; i < 400 && C.GigToday(S) == null; i++) S = Step();
         }
 
         // ---- playing ----
@@ -205,7 +216,7 @@ namespace GigSim
                 if (next == null)
                 {
                     if (untilDay.HasValue && S.Today.Day >= untilDay.Value) break;
-                    S = C.Continue(S).State; // nobody will have us right now: let a week pass
+                    S = Step(); // nobody will have us right now: let a week pass
                     if (S.Today.Day > 3000) throw new InvalidOperationException("career stuck");
                     continue;
                 }

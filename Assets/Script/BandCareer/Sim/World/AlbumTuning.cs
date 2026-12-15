@@ -92,6 +92,10 @@ namespace BandCareer.Sim
         public double CampaignBigReach = 9000;
         /// <summary>A surprise favourite needs at least this many engaged listeners (and more than every single from the album).</summary>
         public double SurpriseMinEngaged = 50;
+        /// <summary>T49: a surprise favourite is clearly ahead: SurpriseMargin x the best single's engaged listeners ...</summary>
+        public double SurpriseMargin = 4.0;
+        /// <summary>... within the record's first SurpriseWeeks weeks (overtaking singles that faded years on is no surprise).</summary>
+        public int SurpriseWeeks = 26;
 
         // ---- Publications and reviews (T43). Placeholders. ----
         public PressTuning Press = new PressTuning();
@@ -111,7 +115,7 @@ namespace BandCareer.Sim
         /// <summary>Public identity moves this share of the way to what people currently care about, each week.</summary>
         public double IdentityDrift = 0.05;
         /// <summary>A release this far from the current era's sound (root-mean-square attribute distance, 0..10 scale, plus variation) is a change.</summary>
-        public double EraDistance = 2.0;
+        public double EraDistance = 1.7;
         /// <summary>A new era once the changed releases add up to this weight (an album 1, an EP and a single less: IdentityTuning).</summary>
         public double EraSustain = 2.0;
         public IdentityTuning Identity = new IdentityTuning();
@@ -204,9 +208,14 @@ namespace BandCareer.Sim
         /// <summary>AttachmentWeight x (fans' attachment to its tracks - AttachmentMid). Both directions.</summary>
         public double AttachmentWeight = 0.1;
         public double AttachmentMid = 0.2;
-        /// <summary>RediscoveryWeight x min(1, share of its committed listeners who came since the last look / RediscoveryFull).</summary>
+        /// <summary>
+        /// RediscoveryWeight x clamp((share of its committed listeners who came since the last look - RediscoveryMid) / RediscoveryFull, -1, 1).
+        /// Both directions (T49): the usual trickle of new listeners moves nothing; fewer and it fades, more and it rises.
+        /// </summary>
         public double RediscoveryWeight = 0.15;
         public double RediscoveryFull = 0.25;
+        /// <summary>The share of a record's committed listeners who usually arrive between two looks (CareerSim median, T49).</summary>
+        public double RediscoveryMid = 0.42;
         /// <summary>DevelopmentWeight x how it relates to later work (0..1).</summary>
         public double DevelopmentWeight = 0.08;
         /// <summary>A record peaks over later ones when its standing beats all of theirs by this.</summary>
@@ -232,6 +241,8 @@ namespace BandCareer.Sim
         public double LiveWeight = 0.5;
         /// <summary>An album's committed listeners and core count this much toward its sound (its tracks' listeners count already).</summary>
         public double AlbumListenerWeight = 1.0;
+        /// <summary>T49: a single is compared to an era with this much more room than album.eraDistance (one song strays further than a record).</summary>
+        public double SingleSlack = 0.6;
     }
 
     /// <summary>
@@ -244,8 +255,15 @@ namespace BandCareer.Sim
         /// <summary>Shares of low- and high-tolerance fans at changeTolerance 1 (low / tolerance, high x tolerance; the rest are in the middle).</summary>
         public double LowShare = 0.25;
         public double HighShare = 0.2;
+        /// <summary>A record's distance from the public identity past Free is felt as change, fully at Free + Scale.</summary>
         public double Free = 2.0;
         public double Scale = 1.5;
+        /// <summary>
+        /// A song on its own (a single not from an EP or album) is felt only past SongFree: one song strays further from what
+        /// the band is known for than a record's average does, and that is ordinary variety (T49). Tracks of an EP or album,
+        /// advance singles included, are felt as their record.
+        /// </summary>
+        public double SongFree = 2.6;
         /// <summary>Appeal points at full change: low-tolerance fans like it less, the middle a little less, high-tolerance fans more.</summary>
         public double LowPenalty = 0.12;
         public double MidPenalty = 0.03;
@@ -313,6 +331,12 @@ namespace BandCareer.Sim
         // ---- Acclaim ----
         /// <summary>Its leanings: LeaningWeight x the weighted mean of (profile average - 5)/5 over the attributes it leans on.</summary>
         public double LeaningWeight = 0.1;
+        /// <summary>
+        /// T49: a publication hears the whole record. For each scene whose ears it listens with, the best few tracks (the album's
+        /// tracks part) count less FillerWeight x how far the record's average track falls below them, past FillerFree.
+        /// </summary>
+        public double FillerWeight = 0.3;
+        public double FillerFree = 0.2;
         /// <summary>Temperament and history terms, in appeal points.</summary>
         public double GenerosityWeight = 0.05;
         public double ContrarianWeight = 0.06;

@@ -32,6 +32,9 @@ namespace GigSim
         };
 
         static bool IsAlbumStrategy(string st) => Array.IndexOf(AlbumStrategies, st) >= 0 || Array.IndexOf(Approaches, st) >= 0;
+        /// <summary>--diag: collect and print the album diagnostics (slower).</summary>
+        static bool DiagOn;
+
         static bool IsQ7(string st) => Array.IndexOf(Approaches, st) >= 0;
 
         /// <summary>"albums" and "q7" stand for their groups, "s2" for the single strategies.</summary>
@@ -41,7 +44,10 @@ namespace GigSim
         // Thresholds for the shapes and the Q7 success checks (CareerSim's own, for reporting).
         const double CultStanding = 0.6, CultPeakMax = 25000, CultTail = 0.3;
         const double HighAcclaim = 0.7, MasterpieceMin = 0.55;
+        const double CoreFollowing = 0.05;
         const int BreakthroughMinFans = 1000, DevotedFollowing = 1000, BigRecordPeak = 25000, LateTrack = 6;
+        // T49's proposed measure: a devoted following is 40%+ of the band's fans devoted (and still 1000+ devoted)
+        const double DevotedShareBar = 0.4;
 
         sealed class RecordSpec
         {
@@ -68,8 +74,9 @@ namespace GigSim
             public double? Reception, Retro;
             public double Loved, Tracks, Resonance, SwapDrop, Committed;
             public int? Surprise;
-            public bool CapOver;
+            public bool CapOver, TwoSinglesLoose;
             public HashSet<string> Shapes = new HashSet<string>();
+            public string Scene;
             public double? Standing => Retro ?? Reception;
         }
 
@@ -82,6 +89,7 @@ namespace GigSim
             public List<AlbumLine> Records = new List<AlbumLine>();
             public int CapOver, CapForced, FormatFails, NewsMessages, NewsWeekMax, Eras, FansReturned, FansLapsed;
             public HashSet<int> CapOverRecords = new HashSet<int>();
+            public AlbumDiag Diag;
         }
 
         // ---- songs for the approaches ----
@@ -421,6 +429,7 @@ namespace GigSim
                 // Album appeal in its best scene, and the same record with weaker-fitting songs (the library's middle for that scene).
                 string sc = a.Scenes.Count == 0 ? run.Home : a.Scenes.OrderByDescending(kv => kv.Value.CommittedEver + kv.Value.FansHeard).ThenBy(kv => kv.Key, StringComparer.Ordinal).First().Key;
                 var parts = c.AlbumAppeal(s, r.Id, sc);
+                line.Scene = sc;
                 line.Tracks = parts.Tracks;
                 line.Resonance = parts.Resonance;
                 var clone = s.Clone();
@@ -438,6 +447,8 @@ namespace GigSim
                     var top2 = tracks.OrderByDescending(q => q.TotalListens).Take(2).ToList();
                     var rest = tracks.Except(top2).ToList();
                     if (top2.All(early.Contains) && rest.Average(q => (double) q.TotalListens) < 0.25 * top2.Min(q => q.TotalListens)) line.Shapes.Add("two singles");
+                    // a looser reading for the report: the rest average under half the smaller single
+                    line.TwoSinglesLoose = top2.All(early.Contains) && rest.Average(q => (double) q.TotalListens) < 0.5 * top2.Min(q => q.TotalListens);
                 }
 
                 var L = a.WeeklyListens;
@@ -540,6 +551,8 @@ namespace GigSim
                 var recs = all.Where(r => IsAlbumStrategy(r.Strategy)).SelectMany(r => r.A.Records).ToList();
                 Console.WriteLine("  {0,-15}{1,6} {2}", "all", recs.Count, string.Join(" ", RecordShapes.Select(sh => Pc(recs.Count(l => l.Shapes.Contains(sh)), recs.Count).PadLeft(6))));
                 Console.WriteLine("  counts: " + string.Join(", ", RecordShapes.Select(sh => sh + " " + recs.Count(l => l.Shapes.Contains(sh)))) + ", none " + recs.Count(l => l.Shapes.Count == 0));
+                Console.WriteLine("  two singles, looser (the rest under half the smaller single, not a quarter): {0} of {1} debuts",
+                    recs.Count(l => l.TwoSinglesLoose), recs.Count(l => l.Index == 0));
                 var shaped = recs.Where(l => l.Shapes.Count > 0).ToList();
                 var topShape = RecordShapes.OrderByDescending(sh => recs.Count(l => l.Shapes.Contains(sh))).First();
                 Console.WriteLine("  most common shape: {0} ({1}% of records, {2}% of shaped records)", topShape, Pc(recs.Count(l => l.Shapes.Contains(topShape)), recs.Count),
@@ -582,6 +595,7 @@ namespace GigSim
                 HighAcclaim, DevotedFollowing, BigRecordPeak);
             Console.WriteLine("  {0,-14}{1,-22}{2,32}{3,8}{4,9}{5,9}{6,8}{7,7}{8,7}{9,7}", "", "home scenes", "acclaim p10/p25/p50/p75/p90", "peak", "fans", "devoted", " acclaim", " devot", " break", "  any");
             var iqr = new Dictionary<string, (double lo, double hi)>();
+            var q7Extra = new List<string>();
             foreach (var st in q7)
             {
                 var runs = all.Where(r => r.Strategy == st).ToList();
@@ -591,6 +605,14 @@ namespace GigSim
                 bool Acclaim(Run r) => r.A.Records.Any(l => Math.Max(l.Reception ?? 0, l.Retro ?? 0) >= HighAcclaim);
                 bool Devoted(Run r) => r.P.S.Fans.Values.Sum(f => f.Devoted + f.ElsewhereDevoted) >= DevotedFollowing;
                 bool Break(Run r) => r.A.Records.Any(l => l.Shapes.Contains("breakthrough") || l.Rel.Album.PeakListens >= BigRecordPeak);
+                double Share(Run r) => r.P.S.Fans.Values.Sum(f => f.Devoted + f.ElsewhereDevoted) / Math.Max(1.0, r.P.S.Fans.Values.Sum(f => f.Everywhere));
+                double CoreShare(Run r) => r.A.Records.Count == 0 ? 0 : r.A.Records.Max(l => l.Rel.Album.Scenes.Values.Sum(v => v.Core) / Math.Max(1.0, l.Rel.Album.Scenes.Values.Sum(v => v.FansHeard + v.PublicHeard)));
+                bool DevotedNew(Run r) => Devoted(r) && Share(r) >= DevotedShareBar;
+                q7Extra.Add(string.Format("  {0,-14} new measure ({1:0}%+ of fans devoted, and {2}+): devoted following {3}%, any success {4}%",
+                    st, 100 * DevotedShareBar, DevotedFollowing, Pc(runs.Count(DevotedNew), runs.Count),
+                    Pc(runs.Count(r => Acclaim(r) || DevotedNew(r) || Break(r)), runs.Count)));
+                q7Extra.Add(string.Format("  {0,-14} devoted share of fans p25/p50/p75 {1:0.00} / {2:0.00} / {3:0.00}; best record's core / everyone who tried it p50 {4:0.000}; careers with a record whose core is {5:0}%+ of its listeners {6}%",
+                    st, Pq(runs.Select(Share), 0.25), MedD(runs.Select(Share)), Pq(runs.Select(Share), 0.75), MedD(runs.Select(CoreShare)), 100 * CoreFollowing, Pc(runs.Count(r => CoreShare(r) >= CoreFollowing), runs.Count)));
                 string homes = string.Join(",", runs.GroupBy(r => r.Scene).OrderByDescending(g => g.Count()).Select(g => g.Key + (g.Count() == runs.Count ? "" : " " + g.Count())));
                 Console.WriteLine("  {0,-14}{1,-22}{2,32}{3,8}{4,9}{5,9}{6,7}%{7,6}%{8,6}%{9,6}%", st, homes.Length > 21 ? homes.Substring(0, 21) : homes,
                     Dist(acc), Med(recs.Select(l => l.Rel.Album.PeakListens)), Med(runs.Select(r => r.London + r.Elsewhere)),
@@ -605,6 +627,8 @@ namespace GigSim
                 if (string.CompareOrdinal(a.Key, b.Key) < 0 && (a.Value.hi < b.Value.lo || b.Value.hi < a.Value.lo)) apart.Add(a.Key + " / " + b.Key);
             Console.WriteLine("  acclaim middle halves (p25..p75) that don't overlap: {0}", apart.Count == 0 ? "none, every pair overlaps" : string.Join("; ", apart));
             Console.WriteLine("  Q7 records past the artist cap: {0}", all.Where(r => IsQ7(r.Strategy)).Sum(r => r.A.CapOver));
+            Console.WriteLine("Devoted followings, other measures:");
+            foreach (var l in q7Extra) Console.WriteLine(l);
         }
 
         static string Abbrev(string shape)

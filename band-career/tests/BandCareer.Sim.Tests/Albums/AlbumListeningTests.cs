@@ -175,6 +175,45 @@ namespace BandCareer.Sim.Tests
             Assert.That(album.SurpriseOn, Is.Not.Null);
         }
 
+        [Test]
+        public void ASurpriseFavouriteIsClearlyAheadOfTheSinglesAndFoundInTheRecordsFirstMonths()
+        {
+            // T49: a track that only edges past the singles isn't a surprise, nor is one that overtakes them once the singles
+            // have faded years on. Engaged listeners are set by hand; one Monday decides.
+            var c = NewCareer(NoLuck);
+            var order = Keys("m", 8).ToArray();
+            var s = Band(c, order);
+            var start = c.StartProject(s, "Debut", ReleaseKind.Album);
+            s = Record(c, start.State, start.Value.Id, order);
+            foreach (var k in order) s = c.AddTrack(s, start.Value.Id, RecId(s, k)).State;
+            var firstFriday = Project(s, start.Value.Id).LastSessionOn.Value.AddDays(14).OnOrAfter(DayOfWeek.Friday);
+            s = c.ScheduleSingle(s, RecId(s, "m1"), null, firstFriday).State;
+            var fin = c.FinalizeProject(s, start.Value.Id, firstFriday.AddDays(28));
+            s = fin.State;
+            for (int i = 0; i < 30 && Rel(s, fin.Value.Id).Album.WeeklyListens.Count < 2; i++) s = c.Continue(s).State;
+            Assert.That(Rel(s, fin.Value.Id).Album.WeeklyListens, Has.Count.EqualTo(2), "two weeks out");
+
+            CareerState With(CareerState from, double single, double track, int weeksOn)
+            {
+                var x = from.Clone();
+                int weeks = x.Releases.Single(r => r.Id == fin.Value.Id).Album.WeeklyListens.Count;
+                for (int i = 0; i < 400 && x.Releases.Single(r => r.Id == fin.Value.Id).Album.WeeklyListens.Count < weeks + weeksOn; i++) x = c.Continue(x).State;
+                foreach (var r in x.Recordings) r.Scenes.Clear();
+                x.Releases.Single(r => r.Id == fin.Value.Id).Album.SurpriseFavourite = null;
+                x.Recordings.Single(r => r.SongKey == "m1").Scenes["punk"] = new RecordingAudience { Engaged = single, FansHeard = 3 * single };
+                x.Recordings.Single(r => r.SongKey == "m5").Scenes["punk"] = new RecordingAudience { Engaged = track, FansHeard = 3 * track };
+                int now = x.Releases.Single(r => r.Id == fin.Value.Id).Album.WeeklyListens.Count;
+                for (int i = 0; i < 20 && x.Releases.Single(r => r.Id == fin.Value.Id).Album.WeeklyListens.Count == now; i++) x = c.Continue(x).State;
+                return x;
+            }
+
+            double margin = c.Tuning.Album.SurpriseMargin;
+            Assert.That(margin, Is.GreaterThan(1));
+            Assert.That(Rel(With(s, 20000, 20000 * margin * 1.2, 0), fin.Value.Id).Album.SurpriseFavourite, Is.EqualTo(RecId(s, "m5")), "clearly ahead, early on");
+            Assert.That(Rel(With(s, 20000, 20000 * (1 + (margin - 1) / 2), 0), fin.Value.Id).Album.SurpriseFavourite, Is.Null, "only just ahead");
+            Assert.That(Rel(With(s, 20000, 20000 * margin * 1.2, c.Tuning.Album.SurpriseWeeks + 2), fin.Value.Id).Album.SurpriseFavourite, Is.Null, "too late to be a surprise");
+        }
+
         // ---- people, not listens ----
 
         [Test]

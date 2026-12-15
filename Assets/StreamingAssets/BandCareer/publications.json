@@ -114,7 +114,7 @@
         "indie": 0.02,
         "pop": 0.01,
         "punk": 0.01,
-        "folk": 0.01
+        "folk": 0.02
       },
       "taste": {
         "scenes": {
@@ -126,6 +126,11 @@
           "atmosphere": 0.3,
           "intimacy": 0.2,
           "experimentalism": 0.2
+        },
+        "shape": {
+          "variation": -0.5,
+          "development": 0.0,
+          "length": 0.0
         }
       },
       "temperament": {
@@ -218,7 +223,8 @@
         "leanings": {
           "lyrical_depth": 0.5,
           "intimacy": 0.4,
-          "emotional_intensity": 0.3
+          "emotional_intensity": 0.3,
+          "atmosphere": 0.2
         }
       },
       "temperament": {

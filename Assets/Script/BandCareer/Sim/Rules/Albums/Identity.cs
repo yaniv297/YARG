@@ -67,14 +67,48 @@ namespace BandCareer.Sim
                 }
 
                 var era = id.Eras[id.Eras.Count - 1];
-                double toEra = IdentityModel.Distance(t, sound, IdentityModel.SoundOf(world, s, era.Releases));
+                // T49: an era of singles only was the band finding its sound; its first EP or album joins it (with any changes
+                // waiting) and from then on the era sounds like its records.
+                if (rel.Kind != ReleaseKind.Single && !HasRecord(s, era.Releases))
+                {
+                    era.Releases.AddRange(id.Pending);
+                    id.Pending.Clear();
+                    era.Releases.Add(rel.Id);
+                    Rename(world, s, era);
+                    if (rb != null) rb.Note = (rel.Title ?? "") + ": the first record, joins " + era.Name;
+                    continue;
+                }
+
+                double toEra = IdentityModel.Distance(t, sound, IdentityModel.SoundOfRecords(world, s, era.Releases));
                 if (rb != null)
                 {
                     rb.Add("distance to era", toEra, "change past album.eraDistance " + t.EraDistance.ToString("0.0#"));
-                    if (id.Pending.Count > 0) rb.Add("distance to waiting changes", IdentityModel.Distance(t, sound, IdentityModel.SoundOf(world, s, id.Pending)));
+                    if (id.Pending.Count > 0) rb.Add("distance to waiting changes", IdentityModel.Distance(t, sound, IdentityModel.SoundOfRecords(world, s, id.Pending)));
                 }
 
-                if (toEra <= t.EraDistance)
+                // T49: one song strays further than a record's average, so a single gets album.identity.singleSlack more room;
+                // and a single never decides the fate of an EP or album change that is waiting.
+                bool single = rel.Kind == ReleaseKind.Single;
+                double room = t.EraDistance + (single ? t.Identity.SingleSlack : 0);
+                bool recordWaiting = HasRecord(s, id.Pending);
+                if (single && recordWaiting)
+                {
+                    double toPending = IdentityModel.Distance(t, sound, IdentityModel.SoundOfRecords(world, s, id.Pending));
+                    if (toEra <= room && toEra <= toPending)
+                    {
+                        era.Releases.Add(rel.Id);
+                        if (rb != null) rb.Note = (rel.Title ?? "") + ": joins " + era.Name + "; the change waiting goes on waiting";
+                        continue;
+                    }
+
+                    if (toPending > room)
+                    {
+                        era.Departures.Add(rel.Id);
+                        if (rb != null) rb.Note = (rel.Title ?? "") + ": a one-off single; the change waiting goes on waiting";
+                        continue;
+                    }
+                }
+                else if (toEra <= room)
                 {
                     if (rb != null) rb.Note = (rel.Title ?? "") + ": joins " + era.Name + (id.Pending.Count > 0 ? "; the changes waiting were one-offs" : "");
                     // Back to the era's sound: whatever wandered off in between was a temporary departure.
@@ -86,7 +120,7 @@ namespace BandCareer.Sim
                 }
 
                 // A change. If it doesn't sound like the other changes waiting either, those were one-offs.
-                if (id.Pending.Count > 0 && IdentityModel.Distance(t, sound, IdentityModel.SoundOf(world, s, id.Pending)) > t.EraDistance)
+                if (id.Pending.Count > 0 && IdentityModel.Distance(t, sound, IdentityModel.SoundOfRecords(world, s, id.Pending)) > room)
                 {
                     era.Departures.AddRange(id.Pending);
                     id.Pending.Clear();
@@ -158,6 +192,9 @@ namespace BandCareer.Sim
         }
 
         internal static List<int> Recordings(Release r) => IdentityModel.RecordingsOf(r);
+
+        private static bool HasRecord(CareerState s, IEnumerable<int> releaseIds) =>
+            releaseIds.Any(x => s.Releases.Any(r => r.Id == x && r.Kind != ReleaseKind.Single));
     }
 
     internal static class IdentityModel
@@ -186,6 +223,13 @@ namespace BandCareer.Sim
             }
 
             return res;
+        }
+
+        /// <summary>The sound of an era or of the changes waiting: its EPs and albums when it has any, else its singles (T49).</summary>
+        internal static Sound SoundOfRecords(World world, CareerState s, IReadOnlyCollection<int> releaseIds)
+        {
+            var records = releaseIds.Where(x => s.Releases.Any(r => r.Id == x && r.Kind != ReleaseKind.Single)).ToList();
+            return SoundOf(world, s, records.Count > 0 ? records : releaseIds);
         }
 
         /// <summary>The sound of several releases together, each weighted by its kind (albums most).</summary>

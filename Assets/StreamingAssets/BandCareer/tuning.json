@@ -429,6 +429,8 @@
     "campaignSmallReach": 2500.0,
     "campaignBigReach": 9000.0,
     "surpriseMinEngaged": 50.0,
+    "surpriseMargin": 4.0,
+    "surpriseWeeks": 26,
     "press": {
       "relevanceFans": 2000.0,
       "relevanceBuzz": 1.0,
@@ -442,6 +444,8 @@
       "lateFactor": 0.15,
       "lateGrowth": 1.1,
       "leaningWeight": 0.1,
+      "fillerWeight": 0.3,
+      "fillerFree": 0.2,
       "generosityWeight": 0.05,
       "contrarianWeight": 0.06,
       "fashionWeight": 0.06,
@@ -483,6 +487,7 @@
       "attachmentMid": 0.2,
       "rediscoveryWeight": 0.15,
       "rediscoveryFull": 0.25,
+      "rediscoveryMid": 0.42,
       "developmentWeight": 0.08,
       "peakMargin": 0.05,
       "noise": 0.02,
@@ -490,7 +495,7 @@
       "definingMargin": 0.05
     },
     "identityDrift": 0.05,
-    "eraDistance": 2.0,
+    "eraDistance": 1.7,
     "eraSustain": 2.0,
     "identity": {
       "albumWeight": 1.0,
@@ -499,13 +504,15 @@
       "variationWeight": 0.5,
       "liveGigs": 8,
       "liveWeight": 0.5,
-      "albumListenerWeight": 1.0
+      "albumListenerWeight": 1.0,
+      "singleSlack": 0.6
     },
     "change": {
       "lowShare": 0.25,
       "highShare": 0.2,
       "free": 2.0,
       "scale": 1.5,
+      "songFree": 2.6,
       "lowPenalty": 0.12,
       "midPenalty": 0.03,
       "highBonus": 0.05,

@@ -355,11 +355,13 @@ namespace BandCareer.Sim
             return outp;
         }
 
-        /// <summary>The album track with more engaged listeners than every single from the album (once per album).</summary>
+        /// <summary>The album track clearly ahead of every single from the album (album.surpriseMargin x the best) in its first album.surpriseWeeks (once per album).</summary>
         private static void SurpriseFavourite(World world, CareerState s, Release rel, List<Recording> tracks, List<ListeningEvent> events)
         {
             var al = rel.Album;
             if (al.SurpriseFavourite.HasValue) return;
+            // T49: found in the record's first months, not when the singles have faded years on.
+            if (al.WeeklyListens.Count > world.Tuning.Album.SurpriseWeeks) return;
             bool IsSingle(Recording r) => r.AppearsOn.Any(id => s.Releases.Any(x => x.Id == id && x.Kind == ReleaseKind.Single && x.Date <= s.Today));
             double Engaged(Recording r) => r.Scenes.Values.Sum(a => a.Engaged + a.Core);
             var singles = tracks.Where(IsSingle).ToList();
@@ -368,7 +370,7 @@ namespace BandCareer.Sim
             var top = tracks.Where(r => !IsSingle(r)).OrderByDescending(Engaged).ThenBy(r => r.Id).FirstOrDefault();
             if (top == null) return;
             double e = Engaged(top);
-            if (e < world.Tuning.Album.SurpriseMinEngaged || e <= best) return;
+            if (e < world.Tuning.Album.SurpriseMinEngaged || e <= best * Math.Max(1, world.Tuning.Album.SurpriseMargin)) return;
             al.SurpriseFavourite = top.Id;
             al.SurpriseOn = s.Today;
             events.Add(new ListeningEvent { Kind = ListeningEventKind.SurpriseFavourite, ReleaseId = rel.Id, RecordingId = top.Id });

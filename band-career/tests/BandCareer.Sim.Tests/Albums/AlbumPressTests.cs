@@ -96,6 +96,30 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void APublicationWithSeveralScenesEarsHearsEachTrackWithAllOfThem()
+        {
+            // T49: a magazine that listens with pop, punk and folk ears is one listener. A record of three punk, three sad and
+            // two happy songs isn't the best of three records to it: each song is weighed by all its ears at once. Taste only,
+            // the records' resonance held at zero.
+            var c = NewCareer(t => t.Album.Resonance.Small = t.Album.Resonance.Medium = t.Album.Resonance.Large = 0);
+            var mixed = Keys("k", 3).Concat(Keys("s", 3)).Concat(Keys("h", 2)).ToArray();
+            var band = Known(c, 1, 3000, Keys("k", 8).Concat(Keys("s", 8)).Concat(Keys("h", 8)).Distinct().ToArray());
+            double Taste(string pub, params string[] keys)
+            {
+                var (st, rel) = Record(c, band, keys);
+                return c.ReviewChance(st, rel.Id, pub).Taste;
+            }
+
+            double best = new[] { Taste("big-mag", Keys("k", 8)), Taste("big-mag", Keys("s", 8)), Taste("big-mag", Keys("h", 8)) }.Max();
+            double mix = Taste("big-mag", mixed);
+            TestContext.Out.WriteLine($"big magazine: best whole record {best:0.000}, mixed record {mix:0.000}");
+            Assert.That(mix, Is.LessThan(best + 0.05), "no better than the record that suits it best");
+
+            // A one-scene publication still hears the songs for its ears, and likes its own kind of record better.
+            Assert.That(Taste("folk-journal", mixed), Is.LessThan(Taste("folk-journal", Keys("s", 8))));
+        }
+
+        [Test]
         public void AttentionAndAcclaimAreKeptApart()
         {
             var c = NewCareer();

@@ -108,7 +108,7 @@ namespace BandCareer.Sim
             {
                 var promo = PromotionContacts(world, s, rec, fans, totalFans);
                 Spark(world, s, rec, fans, events, outNow.Count);
-                double felt = known ? ChangeModel.Felt(world, s, ChangeModel.SongSound(world, s, rec.SongKey)) : 0;
+                double felt = known ? ChangeModel.FeltFor(world, s, rec) : 0;
 
                 int listens = 0;
                 double newEngagedAll = 0;

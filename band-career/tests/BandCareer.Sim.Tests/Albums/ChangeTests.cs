@@ -92,6 +92,38 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void ASongALittleOffTheBandsUsualSoundLosesNobody()
+        {
+            // T49: one song varies more than a record does; a plain mid-tempo song (m1) from a loud raw band is ordinary
+            // variety, not a change of sound. Only a song well away from it (s1, quiet and sad) is felt.
+            var c = NewCareer();
+            var s = Band(c, Keys("k", 1, 4).Concat(new[] { "m1" }).ToArray());
+            s.Fans.Clear();
+            s.Fans["punk"] = new SceneFans { Casual = 2400, Devoted = 600 };
+            (s, _) = IdentityTests.Out(c, s, ReleaseKind.EP, "Loud Tape", Keys("k", 1, 4));
+            s = Weeks(c, s, 8);
+            (s, _) = Single(c, s, "m1");
+            s = Weeks(c, s, 8);
+            Assert.That(Lapsed(s), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void AnAlbumInTheBandsSoundLosesNobodyThroughItsOddTracks()
+        {
+            // T49: an album's tracks are heard as part of the record. Two odd tracks among six in the band's sound are variety
+            // on a record that sounds like the band, so nobody drifts away over them.
+            var c = NewCareer();
+            var s = Band(c, Keys("k", 1, 10).Concat(new[] { "e1", "e8" }).ToArray());
+            s.Fans.Clear();
+            s.Fans["punk"] = new SceneFans { Casual = 2400, Devoted = 600 };
+            (s, _) = IdentityTests.Out(c, s, ReleaseKind.EP, "Loud Tape", Keys("k", 1, 4));
+            s = Weeks(c, s, 8);
+            (s, _) = IdentityTests.Out(c, s, ReleaseKind.Album, "Loud Record", Keys("k", 5, 10).Concat(new[] { "e1", "e8" }).ToArray());
+            s = Weeks(c, s, 12);
+            Assert.That(Lapsed(s), Is.EqualTo(0));
+        }
+
+        [Test]
         public void LapsedFansCanReturnWithALaterReleaseAndArentCountedAsNewFans()
         {
             var c = NewCareer(0.4);

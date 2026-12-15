@@ -91,6 +91,50 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void AnOddSingleDuringAChangeDoesntUndoIt()
+        {
+            // T49: a band moving to a new sound puts out an odd single between the two new albums. The single is a one-off;
+            // the change keeps waiting and the second album makes it an era.
+            var c = NewCareer();
+            var s = Band(c, Keys("k", 1, 8).Concat(Keys("m", 1, 8)).Concat(Keys("l", 1, 8)).Concat(new[] { "h1" }).ToArray());
+            int m1, m2;
+            (s, _) = Out(c, s, ReleaseKind.Album, "Loud One", Keys("k", 1, 8));
+            (s, m1) = Out(c, s, ReleaseKind.Album, "Middle One", Keys("m", 1, 8));
+            var rec = c.RecordSingle(s, "h1");
+            s = rec.State;
+            int single = rec.Value.Recordings[0].Id;
+            s = c.ScheduleSingle(s, single, null, c.EarliestRelease(s, single)).State;
+            for (int i = 0; i < 6; i++) s = c.Continue(s).State;
+            Assert.That(s.Identity.Pending, Does.Contain(m1), "the change is still waiting");
+            (s, m2) = Out(c, s, ReleaseKind.Album, "Middle Two", Keys("l", 1, 8));
+            Assert.That(s.Identity.Eras, Has.Count.EqualTo(2), "two albums in the new sound start an era");
+            Assert.That(s.Identity.Eras[1].Releases, Does.Contain(m1).And.Contain(m2));
+        }
+
+        [Test]
+        public void EarlySinglesDontMakeTheFirstRecordAChange()
+        {
+            // T49: a band that put out a few singles before its first record was still finding its sound. The first record
+            // joins the first era (and from then on the era sounds like its records), so two albums in the band's sound are
+            // one era, not a new one.
+            var c = NewCareer();
+            var s = Band(c, Keys("k", 1, 16).Concat(new[] { "s1" }).ToArray());
+            var rec = c.RecordSingle(s, "s1");
+            s = rec.State;
+            int single = rec.Value.Recordings[0].Id;
+            s = c.ScheduleSingle(s, single, null, c.EarliestRelease(s, single)).State;
+            for (int i = 0; i < 6; i++) s = c.Continue(s).State;
+            Assert.That(s.Identity.Eras, Has.Count.EqualTo(1), "the first single starts the first era");
+            int a1, a2;
+            (s, a1) = Out(c, s, ReleaseKind.Album, "Loud One", Keys("k", 1, 8));
+            Assert.That(s.Identity.Pending, Is.Empty, "the first record isn't a change from a single");
+            (s, a2) = Out(c, s, ReleaseKind.Album, "Loud Two", Keys("k", 9, 16));
+            Assert.That(s.Identity.Eras, Has.Count.EqualTo(1));
+            Assert.That(s.Identity.Eras[0].Releases, Does.Contain(a1).And.Contain(a2));
+            Assert.That(s.Identity.Eras[0].Departures, Is.Empty);
+        }
+
+        [Test]
         public void ARenamedEraKeepsThePlayersName()
         {
             var c = NewCareer();

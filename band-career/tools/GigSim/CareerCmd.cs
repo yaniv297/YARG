@@ -70,6 +70,7 @@ namespace GigSim
             int seeds = a.Int("seeds", 6);
             double pct = a.Dbl("percent", 0.93);
             bool detail = a.ContainsKey("detail");
+            DiagOn = a.ContainsKey("diag");
             FlopPlays = a.Dbl("flopplays", FlopPlays);
             Override(rig.World, a.Get("set", ""));
 
@@ -151,6 +152,7 @@ namespace GigSim
 
             Measures(all, strategies, scenes, years);
             AlbumReport(rig, all, strategies, years);
+            if (DiagOn) DiagReport(rig, all, strategies);
 
             Console.WriteLine();
             Console.WriteLine("Career outcomes (% of careers). obscure: sold out nothing over 400 and no single over 5k/wk; modest: sold out up to 1,000 or a 5k+ single;");
@@ -434,6 +436,7 @@ namespace GigSim
             run.A.Venues = venues;
             run.A.Set = set;
             run.A.Opts = opts;
+            if (DiagOn && IsAlbumStrategy(strategy)) AttachDiag(rig, p, run);
 
             while (p.S.Today.Day < end)
             {
@@ -459,8 +462,7 @@ namespace GigSim
                 // Make sure a month passes even when no venue would have us.
                 while (p.S.Today.Day < until && !p.Pending.Any(b => b.Date.Day <= until))
                 {
-                    var o = rig.Career.Continue(p.S);
-                    p.S = o.State;
+                    p.S = p.Step();
                     if (p.S.Today.Day == before) break;
                 }
 

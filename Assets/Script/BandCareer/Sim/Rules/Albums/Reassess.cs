@@ -153,7 +153,7 @@ namespace BandCareer.Sim
             double after = prev + rt.ReconsiderWeight * (recon - prev)
                            + rt.CaringWeight * Clamp((r.Caring - rt.CaringMid) / Math.Max(1e-6, rt.CaringMid), -1, 1)
                            + rt.AttachmentWeight * (r.Attachment - rt.AttachmentMid)
-                           + rt.RediscoveryWeight * Math.Min(1, r.Rediscovery / Math.Max(1e-6, rt.RediscoveryFull))
+                           + rt.RediscoveryWeight * Clamp((r.Rediscovery - rt.RediscoveryMid) / Math.Max(1e-6, rt.RediscoveryFull), -1, 1)
                            + rt.DevelopmentWeight * r.Development
                            + Rng.For(s.Seed, "reassess", rel.Id, years).Signed(rt.Noise);
             r.After = Clamp(after, 0, 1);
@@ -238,10 +238,10 @@ namespace BandCareer.Sim
             if (own >= 0)
             {
                 var sound = IdentityModel.SoundOf(world, s, rel);
-                var ownSound = IdentityModel.SoundOf(world, s, eras[own].Releases);
+                var ownSound = IdentityModel.SoundOfRecords(world, s, eras[own].Releases);
                 for (int i = own + 1; i < eras.Count; i++)
                 {
-                    var next = IdentityModel.SoundOf(world, s, eras[i].Releases);
+                    var next = IdentityModel.SoundOfRecords(world, s, eras[i].Releases);
                     double ahead = (IdentityModel.Distance(t, ownSound, next) - IdentityModel.Distance(t, sound, next)) / Math.Max(1e-6, t.EraDistance);
                     grew = Math.Max(grew, Clamp(ahead, 0, 1));
                 }

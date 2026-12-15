@@ -338,7 +338,7 @@ namespace BandCareer.Sim
             double best = double.MaxValue;
             foreach (var era in eras)
             {
-                var sound = IdentityModel.SoundOf(World, state, era.Releases).Average;
+                var sound = IdentityModel.SoundOfRecords(World, state, era.Releases).Average;
                 double d = IdentityModel.Distance(view.Public, sound);
                 if (d < best)
                 {
@@ -348,7 +348,7 @@ namespace BandCareer.Sim
             }
 
             // Known for an era the band has left behind, or for something else inside the same one.
-            var direction = IdentityModel.Distance(view.Direction, nearest == null ? view.Public : IdentityModel.SoundOf(World, state, nearest.Releases).Average);
+            var direction = IdentityModel.Distance(view.Direction, nearest == null ? view.Public : IdentityModel.SoundOfRecords(World, state, nearest.Releases).Average);
             if (nearest != null && direction >= Tuning.Album.Words.KnownForOldGap)
                 return AlbumWords.Capitalise(WordVariety.Pick(AlbumNewsWordTemplates.KnownForOld, ref rng, null).Replace("{era}", nearest.Name));
             return WordVariety.Pick(AlbumNewsWordTemplates.KnownForOther, ref rng, null);

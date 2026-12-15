@@ -192,10 +192,26 @@ namespace BandCareer.Sim
         {
             var at = world.Tuning.Album;
             double score = 0;
-            foreach (var kv in pub.TasteScenes())
+            // T49: a publication is one listener with blended ears. Each track is heard with all its scenes at once (a sad
+            // ballad on a record is weighed by the folk and the pop ears together), then the best few count, less the filler.
+            var taste = pub.TasteScenes().Where(kv => appeal.ContainsKey(kv.Key)).ToList();
+            int n = rel.Tracks.Count;
+            var blended = new double[n];
+            foreach (var kv in taste)
             {
-                if (!appeal.TryGetValue(kv.Key, out var p)) continue;
-                score += kv.Value * (p.Tracks + p.Shape + p.Closer + p.Order);
+                var p = appeal[kv.Key];
+                for (int i = 0; i < n && i < p.TrackAppeal.Count; i++) blended[i] += kv.Value * p.TrackAppeal[i];
+                score += kv.Value * (p.Shape + p.Closer + p.Order);
+            }
+
+            if (taste.Count > 0 && n > 0)
+            {
+                var minutes = rel.Tracks.Select(id => s.Recordings.FirstOrDefault(r => r.Id == id)).Select(r => r == null ? 1 : AlbumTracks.Minutes(world, s, r.SongKey)).ToList();
+                double weight = taste.Sum(kv => kv.Value);
+                for (int i = 0; i < n; i++) blended[i] /= weight;
+                double peak = AlbumAppealModel.Peak(at, blended, minutes);
+                double mean = Enumerable.Range(0, n).Sum(i => Math.Max(0.1, minutes[i]) * blended[i]) / minutes.Sum(m => Math.Max(0.1, m));
+                score += weight * (peak - at.Press.FillerWeight * Math.Max(0, peak - mean - at.Press.FillerFree));
             }
 
             score += AlbumAppealModel.ShapeTaste(pub.Taste?.Shape, profile, at);

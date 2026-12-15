@@ -36,13 +36,30 @@ namespace BandCareer.Sim
         }
 
         /// <summary>How much a sound is felt as change by the band's fans, 0..1. 0 before people know the band for anything.</summary>
-        internal static double Felt(World world, CareerState s, IReadOnlyDictionary<string, double> sound)
+        internal static double Felt(World world, CareerState s, IReadOnlyDictionary<string, double> sound, double? free = null)
         {
             var pub = s.Identity?.Public;
             if (pub == null || pub.Count == 0 || sound == null) return 0;
             var t = world.Tuning.Album.Change;
             double d = IdentityModel.Distance(sound, pub);
-            return Math.Max(0, Math.Min(1, (d - t.Free) / Math.Max(1e-6, t.Scale)));
+            return Math.Max(0, Math.Min(1, (d - (free ?? t.Free)) / Math.Max(1e-6, t.Scale)));
+        }
+
+        /// <summary>
+        /// How a recording is felt (T49): a track of an EP or album (advance singles included) as its record, the record's
+        /// average sound; a song on its own past album.change.songFree.
+        /// </summary>
+        internal static double FeltFor(World world, CareerState s, Recording rec)
+        {
+            var project = rec.ProjectId.HasValue ? s.Projects.FirstOrDefault(p => p.Id == rec.ProjectId.Value && p.Tracks.Contains(rec.Id)) : null;
+            if (project != null)
+            {
+                var profile = AlbumTracks.ProfileOf(world, s, project.Tracks);
+                var avg = world.Attributes.ToDictionary(a => a.Id, a => profile.Has(a.Id) ? profile[a.Id].Average : SongCatalog.Neutral);
+                return Felt(world, s, avg);
+            }
+
+            return Felt(world, s, SongSound(world, s, rec.SongKey), world.Tuning.Album.Change.SongFree);
         }
 
         internal static Dictionary<string, double> SongSound(World world, CareerState s, string songKey)

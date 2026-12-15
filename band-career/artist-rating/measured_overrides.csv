@@ -1,0 +1,940 @@
+artist_key,field,value
+the velvet underground,aff_indie,2
+the velvet underground,aff_rock,3
+the velvet underground,aff_punk,2
+the velvet underground,aff_folk,1
+the velvet underground,branches,classic rock songwriting;proto-punk & garage;space rock
+radiohead,aff_rock,3
+radiohead,aff_folk,1
+radiohead,aff_prog,2
+radiohead,branches,alternative rock;art rock
+r e m,aff_pop,1
+r e m,aff_punk,1
+r e m,aff_folk,1
+r e m,branches,alternative rock;modern pop;jangle & indie pop
+the smiths,aff_pop,2
+the smiths,aff_folk,1
+the smiths,branches,post-punk;goth & post-punk;synth pop
+the cure,aff_pop,2
+the cure,branches,post-punk;synth pop;goth & post-punk
+arctic monkeys,aff_rock,1
+arctic monkeys,aff_pop,1
+arctic monkeys,aff_punk,1
+arctic monkeys,branches,alternative rock;post-punk;britpop
+the strokes,aff_punk,1
+the strokes,branches,alternative rock;garage revival;proto-punk & garage
+coldplay,aff_indie,3
+coldplay,aff_folk,1
+coldplay,branches,alternative rock;britpop;modern pop
+arcade fire,aff_rock,1
+arcade fire,aff_pop,1
+arcade fire,aff_folk,1
+arcade fire,branches,alternative rock;chamber folk;art rock
+the national,aff_folk,1
+the national,branches,alternative rock;post-punk;goth & post-punk
+blur,branches,britpop;alternative rock;modern pop
+pixies,aff_punk,2
+pixies,branches,alternative rock;grunge & 90s rock;post-punk
+the smashing pumpkins,aff_rock,3
+the smashing pumpkins,aff_prog,1
+the smashing pumpkins,branches,alternative rock;grunge & 90s rock;shoegaze & dream pop
+pavement,aff_punk,1
+pavement,branches,alternative rock;slacker & lo-fi;us underground
+wilco,aff_prog,1
+wilco,branches,country & americana;alternative rock;troubadours
+modest mouse,aff_punk,1
+modest mouse,branches,alternative rock;slacker & lo-fi;jangle & indie pop
+the breeders,aff_punk,1
+the breeders,branches,alternative rock;grunge & 90s rock;post-punk
+pj harvey,aff_punk,1
+pj harvey,aff_folk,2
+pj harvey,branches,alternative rock;troubadours;art rock
+wolf alice,aff_rock,1
+wolf alice,aff_pop,1
+wolf alice,aff_punk,1
+wolf alice,branches,alternative rock;shoegaze & dream pop
+lcd soundsystem,aff_punk,1
+lcd soundsystem,branches,synth pop;disco & dance;alternative rock
+sonic youth,aff_punk,2
+sonic youth,branches,alternative rock;post-punk;art rock
+dinosaur jr,aff_punk,1
+dinosaur jr,branches,alternative rock;grunge & 90s rock;us underground
+beck,aff_pop,2
+beck,aff_folk,1
+beck,aff_prog,1
+beck,branches,alternative rock;troubadours;art rock
+slowdive,aff_rock,1
+slowdive,branches,shoegaze & dream pop;alternative rock;art rock
+mitski,aff_pop,1
+mitski,aff_folk,1
+mitski,branches,alternative rock;jangle & indie pop;troubadours
+mac demarco,aff_pop,1
+mac demarco,aff_folk,1
+mac demarco,branches,slacker & lo-fi;post-punk;art rock
+fiona apple,aff_rock,2
+fiona apple,branches,troubadours;alternative rock;modern pop
+suede,branches,britpop;alternative rock;glam
+talking heads,aff_prog,1
+talking heads,branches,post-punk;synth pop;goth & post-punk
+joy division,aff_pop,1
+joy division,aff_punk,2
+joy division,branches,post-punk;goth & post-punk;synth pop
+the stone roses,branches,britpop;alternative rock;disco & dance
+cake,aff_pop,1
+cake,branches,alternative rock;funk pop
+silver jews,branches,country & americana;slacker & lo-fi;alternative rock
+big star,aff_indie,1
+big star,aff_folk,1
+big star,branches,power pop;classic rock songwriting;modern pop
+the sundays,aff_pop,1
+the sundays,aff_folk,1
+the sundays,branches,shoegaze & dream pop;alternative rock;jangle & indie pop
+teenage fanclub,aff_rock,1
+teenage fanclub,aff_folk,1
+teenage fanclub,branches,power pop;alternative rock;jangle & indie pop
+the dismemberment plan,aff_rock,1
+the dismemberment plan,aff_prog,1
+the dismemberment plan,branches,alternative rock;post-punk;goth & post-punk
+the magnetic fields,aff_pop,1
+the magnetic fields,aff_folk,2
+the magnetic fields,branches,jangle & indie pop;slacker & lo-fi;alternative rock
+camera obscura,aff_pop,1
+camera obscura,aff_folk,1
+camera obscura,branches,jangle & indie pop;modern pop;alternative rock
+ride,aff_rock,1
+ride,aff_punk,1
+ride,branches,shoegaze & dream pop;alternative rock
+my bloody valentine,aff_rock,1
+my bloody valentine,branches,shoegaze & dream pop;alternative rock;troubadours
+stephen malkmus,aff_prog,1
+stephen malkmus,branches,alternative rock;troubadours;slacker & lo-fi
+parquet courts,aff_rock,1
+parquet courts,branches,post-punk;alternative rock;garage revival
+the walkmen,aff_rock,1
+the walkmen,branches,alternative rock;post-punk;goth & post-punk
+the lemonheads,aff_pop,1
+the lemonheads,aff_punk,1
+the lemonheads,aff_folk,1
+the lemonheads,branches,alternative rock;power pop;77 punk
+echo the bunnymen,aff_rock,1
+echo the bunnymen,aff_pop,1
+echo the bunnymen,branches,post-punk;synth pop;goth & post-punk
+mogwai,aff_rock,1
+mogwai,branches,art rock;space rock;alternative rock
+explosions in the sky,aff_rock,1
+explosions in the sky,branches,art rock;space rock;avant & fusion
+low,aff_folk,2
+low,aff_prog,1
+low,branches,melancholic indie;alternative rock;art rock
+the microphones,aff_prog,1
+the microphones,branches,slacker & lo-fi;troubadours;art rock
+beach bunny,aff_punk,1
+beach bunny,branches,alternative rock;jangle & indie pop;modern pop
+summer salt,aff_pop,1
+summer salt,branches,jangle & indie pop;classic rock songwriting;alternative rock
+sir chloe,aff_rock,1
+sir chloe,branches,alternative rock;proto-punk & garage;garage revival
+sorry,aff_pop,1
+sorry,branches,alternative rock;post-punk;goth & post-punk
+kiwi jr,aff_pop,1
+kiwi jr,branches,alternative rock;jangle & indie pop;power pop
+radio free alice,aff_punk,1
+radio free alice,branches,alternative rock;garage revival;proto-punk & garage
+etta marcus,branches,jangle & indie pop;troubadours;alternative rock
+dressed like boys,aff_folk,1
+dressed like boys,branches,jangle & indie pop;alternative rock;troubadours
+the aquadolls,aff_pop,1
+the aquadolls,branches,slacker & lo-fi;jangle & indie pop;classic rock songwriting
+newdad,aff_pop,1
+newdad,branches,shoegaze & dream pop;alternative rock;jangle & indie pop
+frankie cosmos,aff_pop,1
+frankie cosmos,aff_folk,1
+frankie cosmos,branches,jangle & indie pop;slacker & lo-fi;alternative rock
+good flying birds,aff_pop,1
+good flying birds,branches,jangle & indie pop;slacker & lo-fi
+beach fossils,aff_pop,1
+beach fossils,branches,slacker & lo-fi;classic rock songwriting;garage revival
+the drums,aff_pop,1
+the drums,branches,alternative rock;classic rock songwriting;jangle & indie pop
+the beths,branches,alternative rock;power pop;jangle & indie pop
+the beatles,aff_indie,1
+the beatles,aff_pop,1
+the beatles,branches,classic rock songwriting;modern pop;space rock
+led zeppelin,aff_metal,1
+led zeppelin,aff_prog,1
+led zeppelin,branches,classic rock songwriting;classic hard rock;prog rock
+the rolling stones,branches,classic rock songwriting;southern & boogie;classic hard rock
+the who,aff_pop,1
+the who,aff_punk,1
+the who,aff_prog,1
+the who,branches,classic rock songwriting;classic hard rock;prog rock
+jimi hendrix,aff_folk,1
+jimi hendrix,aff_prog,1
+jimi hendrix,branches,classic rock songwriting;southern & boogie;space rock
+queen,aff_pop,1
+queen,aff_metal,1
+queen,aff_prog,1
+queen,branches,classic rock songwriting;classic hard rock;glam
+bruce springsteen,branches,classic rock songwriting;troubadours;heartland
+neil young,aff_indie,1
+neil young,branches,troubadours;classic rock songwriting;country & americana
+david bowie,aff_indie,2
+david bowie,aff_pop,1
+david bowie,aff_prog,1
+david bowie,branches,glam;classic rock songwriting;alternative rock
+the kinks,aff_indie,1
+the kinks,aff_pop,1
+the kinks,aff_punk,1
+the kinks,aff_folk,1
+the kinks,branches,classic rock songwriting;modern pop;classic hard rock
+deep purple,aff_metal,1
+deep purple,aff_prog,1
+deep purple,branches,classic hard rock;classic rock songwriting;prog rock
+ac dc,branches,classic hard rock;classic rock songwriting;classic heavy metal
+elvis presley,aff_pop,1
+elvis presley,aff_folk,1
+elvis presley,branches,classic rock songwriting;country & americana
+john lennon,aff_pop,1
+john lennon,aff_folk,1
+john lennon,branches,classic rock songwriting;troubadours;modern pop
+george harrison,aff_rock,3
+george harrison,aff_pop,1
+george harrison,aff_folk,2
+george harrison,branches,classic rock songwriting;troubadours;modern pop
+nirvana,aff_indie,2
+nirvana,aff_punk,1
+nirvana,branches,grunge & 90s rock;alternative rock;77 punk
+pearl jam,aff_punk,1
+pearl jam,aff_folk,1
+pearl jam,branches,grunge & 90s rock;alternative rock;classic hard rock
+red hot chili peppers,aff_punk,1
+red hot chili peppers,branches,alternative rock;funk pop;77 punk
+u2,aff_indie,1
+u2,aff_pop,1
+u2,branches,classic rock songwriting;troubadours;alternative rock
+queens of the stone age,branches,modern riff rock;alternative rock;groove & sludge
+the white stripes,aff_punk,1
+the white stripes,branches,alternative rock;proto-punk & garage;garage revival
+the black keys,branches,southern & boogie;classic hard rock;alternative rock
+guns n roses,aff_metal,1
+guns n roses,branches,classic hard rock;classic rock songwriting;modern heavy
+the killers,aff_indie,3
+the killers,aff_rock,2
+the killers,aff_pop,1
+the killers,branches,alternative rock;post-punk;modern pop
+creedence clearwater revival,aff_folk,1
+creedence clearwater revival,branches,classic rock songwriting;southern & boogie;troubadours
+dire straits,aff_folk,1
+dire straits,branches,classic rock songwriting;southern & boogie;classic hard rock
+oasis,branches,britpop;alternative rock
+eagles,aff_folk,1
+eagles,branches,classic rock songwriting;country & americana
+cream,aff_metal,1
+cream,aff_prog,1
+cream,branches,classic rock songwriting;southern & boogie;classic hard rock
+the band,branches,classic rock songwriting;troubadours;country & americana
+t rex,aff_indie,1
+t rex,aff_pop,1
+t rex,aff_punk,1
+t rex,aff_folk,1
+t rex,branches,glam;classic rock songwriting;classic hard rock
+royal blood,aff_indie,2
+royal blood,branches,garage revival;proto-punk & garage;alternative rock
+the gaslight anthem,aff_punk,3
+the gaslight anthem,branches,77 punk;alternative rock
+manic street preachers,aff_indie,3
+manic street preachers,aff_punk,1
+manic street preachers,branches,britpop;alternative rock;classic hard rock
+jack white,aff_punk,1
+jack white,branches,southern & boogie;troubadours;classic hard rock
+the raconteurs,aff_indie,3
+the raconteurs,aff_punk,1
+the raconteurs,branches,alternative rock;garage revival;proto-punk & garage
+lou reed,aff_indie,2
+lou reed,aff_punk,1
+lou reed,aff_folk,1
+lou reed,aff_prog,1
+lou reed,branches,classic rock songwriting;glam;troubadours
+screaming trees,branches,grunge & 90s rock;alternative rock
+mott the hoople,aff_indie,1
+mott the hoople,aff_punk,1
+mott the hoople,branches,glam;classic rock songwriting;classic hard rock
+free,aff_folk,1
+free,branches,classic rock songwriting;classic hard rock;southern & boogie
+mountain,aff_metal,1
+mountain,branches,classic hard rock;classic rock songwriting;southern & boogie
+them crooked vultures,branches,classic hard rock;modern riff rock;groove & sludge
+nazareth,branches,classic hard rock;classic rock songwriting;classic heavy metal
+rory gallagher,aff_folk,1
+rory gallagher,branches,southern & boogie;classic hard rock;classic rock songwriting
+stevie ray vaughan,branches,southern & boogie;classic hard rock;classic rock songwriting
+dick dale,branches,classic rock songwriting
+gary moore,aff_metal,1
+gary moore,branches,southern & boogie;classic hard rock;classic rock songwriting
+jeff beck,aff_folk,1
+jeff beck,aff_prog,1
+jeff beck,branches,classic rock songwriting;southern & boogie;avant & fusion
+joe bonamassa,branches,southern & boogie;classic hard rock;classic rock songwriting
+muddy waters,branches,southern & boogie;classic hard rock
+albert king,branches,southern & boogie;classic hard rock
+the lemon twigs,aff_indie,1
+the lemon twigs,aff_folk,1
+the lemon twigs,branches,power pop;glam;big ballads
+little barrie,aff_indie,3
+little barrie,aff_pop,1
+little barrie,branches,alternative rock;funk pop;southern & boogie
+starcrawler,branches,garage revival;proto-punk & garage;classic hard rock
+black pistol fire,branches,southern & boogie;classic hard rock;proto-punk & garage
+the sheepdogs,aff_folk,1
+the sheepdogs,branches,southern & boogie;alternative rock;classic hard rock
+kadavar,branches,modern riff rock;space rock;groove & sludge
+graveyard,aff_prog,1
+graveyard,branches,classic hard rock;modern riff rock;space rock
+dirty honey,branches,classic hard rock;southern & boogie
+larkin poe,aff_folk,3
+larkin poe,branches,country & americana;troubadours;southern & boogie
+blues pills,aff_prog,1
+blues pills,branches,classic hard rock;southern & boogie;space rock
+abba,branches,modern pop;disco & dance
+elton john,aff_rock,3
+elton john,branches,modern pop;classic rock songwriting;troubadours
+prince,aff_indie,1
+prince,aff_folk,1
+prince,aff_prog,1
+prince,branches,funk pop;modern pop;soul & motown pop
+stevie wonder,aff_folk,1
+stevie wonder,aff_prog,1
+stevie wonder,branches,soul & motown pop;funk pop;modern pop
+the beach boys,aff_indie,1
+the beach boys,aff_rock,3
+the beach boys,aff_pop,2
+the beach boys,aff_folk,1
+the beach boys,branches,classic rock songwriting;modern pop;chamber folk
+paul mccartney,aff_rock,3
+paul mccartney,aff_pop,2
+paul mccartney,aff_folk,1
+paul mccartney,branches,classic rock songwriting;troubadours;modern pop
+aretha franklin,aff_folk,1
+aretha franklin,aff_prog,1
+aretha franklin,branches,soul & motown pop;avant & fusion;southern & boogie
+roy orbison,aff_rock,3
+roy orbison,aff_pop,2
+roy orbison,aff_folk,1
+roy orbison,branches,classic rock songwriting;country & americana;troubadours
+marvin gaye,aff_folk,1
+marvin gaye,branches,soul & motown pop;funk pop
+fleetwood mac,aff_pop,1
+fleetwood mac,aff_folk,1
+fleetwood mac,branches,classic rock songwriting;southern & boogie;modern pop
+billy joel,aff_rock,3
+billy joel,aff_pop,2
+billy joel,branches,classic rock songwriting;modern pop;troubadours
+robbie williams,aff_indie,1
+robbie williams,branches,modern pop;britpop;alternative rock
+duran duran,aff_rock,1
+duran duran,branches,synth pop;post-punk;modern pop
+depeche mode,aff_indie,2
+depeche mode,aff_punk,1
+depeche mode,branches,synth pop;post-punk;alternative rock
+the police,aff_pop,2
+the police,branches,classic rock songwriting;synth pop;post-punk
+tears for fears,aff_rock,1
+tears for fears,branches,synth pop;post-punk;modern pop
+gorillaz,aff_rock,1
+gorillaz,branches,synth pop;alternative rock;modern pop
+blondie,aff_punk,2
+blondie,branches,synth pop;post-punk;modern pop
+lorde,branches,modern pop;jangle & indie pop;synth pop
+weezer,aff_pop,1
+weezer,aff_punk,1
+weezer,branches,alternative rock;power pop;college & modern punk
+twenty one pilots,aff_punk,1
+twenty one pilots,branches,synth pop;alternative rock;modern pop
+the cars,branches,synth pop;post-punk;classic rock songwriting
+pulp,branches,britpop;alternative rock;jangle & indie pop
+elvis costello,aff_rock,3
+elvis costello,aff_punk,2
+elvis costello,branches,synth pop;post-punk;classic rock songwriting
+new order,branches,synth pop;post-punk;goth & post-punk
+lily allen,aff_indie,1
+lily allen,branches,modern pop;britpop;troubadours
+crowded house,aff_indie,1
+crowded house,aff_rock,3
+crowded house,aff_folk,1
+crowded house,branches,modern pop;alternative rock;classic rock songwriting
+garbage,aff_rock,3
+garbage,aff_pop,1
+garbage,aff_punk,1
+garbage,branches,alternative rock;grunge & 90s rock;synth pop
+mgmt,aff_rock,1
+mgmt,branches,synth pop;alternative rock;space rock
+devo,aff_prog,1
+devo,branches,post-punk;synth pop;goth & post-punk
+madness,aff_rock,1
+madness,aff_pop,3
+madness,branches,college & modern punk;synth pop;post-punk
+xtc,aff_prog,1
+xtc,branches,post-punk;synth pop;goth & post-punk
+prefab sprout,branches,modern pop;synth pop;post-punk
+fountains of wayne,aff_punk,1
+fountains of wayne,branches,power pop;alternative rock;modern pop
+the zombies,aff_indie,1
+the zombies,aff_rock,3
+the zombies,aff_pop,2
+the zombies,aff_folk,1
+the zombies,branches,classic rock songwriting;space rock;modern pop
+todd rundgren,aff_indie,1
+todd rundgren,aff_rock,3
+todd rundgren,aff_folk,1
+todd rundgren,branches,classic rock songwriting;prog rock;power pop
+nilsson,aff_rock,3
+nilsson,aff_pop,2
+nilsson,branches,troubadours;classic rock songwriting;modern pop
+scott walker,aff_folk,2
+scott walker,branches,avant & fusion;art rock;troubadours
+dexys midnight runners,aff_rock,1
+dexys midnight runners,branches,post-punk;synth pop;modern pop
+black box recorder,aff_pop,2
+black box recorder,aff_folk,1
+black box recorder,branches,jangle & indie pop;britpop;modern pop
+parliament,aff_rock,1
+parliament,aff_prog,1
+parliament,branches,funk pop;soul & motown pop;space rock
+chic,branches,disco & dance;funk pop;soul & motown pop
+kraftwerk,aff_indie,2
+kraftwerk,aff_prog,1
+kraftwerk,branches,synth pop;avant & fusion;art rock
+al green,branches,soul & motown pop;funk pop
+the isley brothers,aff_rock,1
+the isley brothers,aff_folk,1
+the isley brothers,branches,soul & motown pop;funk pop
+bill withers,aff_folk,1
+bill withers,branches,soul & motown pop;funk pop;troubadours
+twrp,aff_prog,1
+twrp,branches,synth pop;funk pop;disco & dance
+vaudeville smash,branches,modern pop;disco & dance;synth pop
+getdown services,aff_indie,3
+getdown services,aff_pop,2
+getdown services,branches,alternative rock;post-punk;goth & post-punk
+men i trust,branches,shoegaze & dream pop;jangle & indie pop;synth pop
+magdalena bay,aff_prog,1
+magdalena bay,branches,synth pop;shoegaze & dream pop;jangle & indie pop
+charly bliss,aff_rock,1
+charly bliss,aff_punk,1
+charly bliss,branches,power pop;alternative rock;jangle & indie pop
+hatchie,aff_pop,1
+hatchie,branches,shoegaze & dream pop;jangle & indie pop;modern pop
+superorganism,aff_indie,3
+superorganism,branches,jangle & indie pop;art rock;synth pop
+cults,aff_pop,1
+cults,branches,jangle & indie pop;slacker & lo-fi;art rock
+ramones,aff_indie,1
+ramones,branches,77 punk;classic rock songwriting;pop punk
+the clash,aff_indie,1
+the clash,branches,77 punk;classic rock songwriting
+sex pistols,aff_rock,1
+sex pistols,branches,77 punk;classic rock songwriting
+iggy pop,aff_indie,1
+iggy pop,branches,77 punk;classic rock songwriting;proto-punk & garage
+patti smith,aff_indie,2
+patti smith,branches,77 punk;troubadours;proto-punk & garage
+green day,aff_indie,1
+green day,aff_pop,1
+green day,branches,77 punk;pop punk;alternative rock
+blink 182,branches,77 punk;pop punk;alternative rock
+my chemical romance,aff_rock,3
+my chemical romance,aff_pop,1
+my chemical romance,branches,77 punk;alternative rock;college & modern punk
+fall out boy,aff_pop,1
+fall out boy,branches,pop punk;alternative rock;college & modern punk
+avril lavigne,aff_pop,3
+avril lavigne,aff_punk,2
+avril lavigne,branches,modern pop;pop punk;alternative rock
+panic at the disco,aff_indie,2
+panic at the disco,aff_rock,3
+panic at the disco,aff_pop,2
+panic at the disco,branches,alternative rock;pop punk;college & modern punk
+the jam,branches,77 punk;synth pop;post-punk
+buzzcocks,aff_indie,1
+buzzcocks,aff_pop,1
+buzzcocks,branches,77 punk;synth pop;post-punk
+idles,aff_rock,1
+idles,branches,post-punk;goth & post-punk;77 punk
+the damned,aff_indie,1
+the damned,branches,77 punk;post-punk;goth & post-punk
+siouxsie and the banshees,aff_pop,1
+siouxsie and the banshees,branches,post-punk;goth & post-punk;synth pop
+sleater kinney,aff_rock,1
+sleater kinney,branches,us underground;alternative rock;77 punk
+turnstile,aff_indie,1
+turnstile,aff_rock,1
+turnstile,branches,us underground;77 punk;alternative rock
+the stooges,aff_indie,2
+the stooges,aff_rock,1
+the stooges,branches,proto-punk & garage;77 punk;garage revival
+violent femmes,aff_rock,2
+violent femmes,aff_punk,2
+violent femmes,aff_folk,1
+violent femmes,branches,alternative rock;post-punk;goth & post-punk
+sublime,branches,college & modern punk;77 punk;alternative rock
+the interrupters,aff_rock,1
+the interrupters,branches,college & modern punk;77 punk
+television,aff_rock,1
+television,aff_pop,1
+television,branches,post-punk;77 punk;synth pop
+the replacements,branches,77 punk;alternative rock;post-punk
+minutemen,aff_indie,2
+minutemen,aff_prog,1
+minutemen,branches,77 punk;us underground;post-punk
+wire,aff_pop,1
+wire,aff_prog,1
+wire,branches,post-punk;goth & post-punk;77 punk
+gang of four,aff_rock,1
+gang of four,aff_pop,1
+gang of four,branches,post-punk;goth & post-punk;synth pop
+x,aff_indie,1
+x,aff_rock,1
+x,aff_folk,2
+x,branches,77 punk
+wipers,aff_rock,1
+wipers,branches,77 punk;post-punk;goth & post-punk
+the undertones,aff_indie,1
+the undertones,aff_pop,1
+the undertones,aff_folk,1
+the undertones,branches,77 punk;troubadours;synth pop
+magazine,aff_pop,1
+magazine,branches,post-punk;goth & post-punk;synth pop
+fugazi,aff_indie,2
+fugazi,aff_rock,1
+fugazi,aff_metal,1
+fugazi,branches,us underground;77 punk;modern heavy
+bauhaus,aff_pop,1
+bauhaus,aff_prog,1
+bauhaus,branches,goth & post-punk;post-punk;synth pop
+jeff rosenstock,aff_pop,1
+jeff rosenstock,branches,pop punk;77 punk;alternative rock
+yard act,branches,post-punk;alternative rock;goth & post-punk
+death from above 1979,aff_indie,3
+death from above 1979,aff_rock,2
+death from above 1979,aff_punk,2
+death from above 1979,branches,alternative rock;us underground;77 punk
+bad brains,aff_metal,1
+bad brains,branches,us underground;77 punk
+minor threat,branches,us underground;77 punk
+descendents,aff_indie,1
+descendents,branches,77 punk;us underground;pop punk
+dead kennedys,aff_indie,1
+dead kennedys,branches,77 punk;us underground
+converge,aff_indie,1
+converge,aff_prog,1
+converge,branches,us underground;extreme & progressive;modern heavy
+refused,aff_indie,1
+refused,aff_metal,2
+refused,aff_prog,1
+refused,branches,us underground;77 punk;modern heavy
+american football,aff_folk,1
+american football,branches,college & modern punk;alternative rock;prog rock
+sunny day real estate,aff_rock,1
+sunny day real estate,branches,college & modern punk;alternative rock;us underground
+the specials,aff_indie,1
+the specials,aff_rock,1
+the specials,branches,college & modern punk;77 punk;synth pop
+nofx,branches,77 punk;college & modern punk;pop punk
+the chats,aff_rock,1
+the chats,branches,77 punk;proto-punk & garage;garage revival
+screaming females,branches,77 punk;slacker & lo-fi;garage revival
+origami angel,branches,college & modern punk;pop punk;alternative rock
+pool kids,branches,college & modern punk;alternative rock;prog rock
+mannequin pussy,aff_indie,3
+mannequin pussy,aff_rock,1
+mannequin pussy,branches,alternative rock;77 punk;us underground
+pup,branches,77 punk;alternative rock;pop punk
+chris farren,aff_pop,3
+chris farren,aff_punk,2
+chris farren,branches,power pop;alternative rock;troubadours
+the exploding hearts,aff_indie,1
+the exploding hearts,aff_rock,1
+the exploding hearts,branches,77 punk;power pop;pop punk
+basement,aff_indie,1
+basement,aff_rock,1
+basement,branches,us underground;college & modern punk;pop punk
+modern baseball,aff_folk,1
+modern baseball,branches,college & modern punk;pop punk;77 punk
+the linda lindas,aff_indie,1
+the linda lindas,aff_pop,1
+the linda lindas,branches,77 punk;us underground;garage revival
+viagra boys,aff_indie,3
+viagra boys,branches,post-punk;goth & post-punk;77 punk
+black sabbath,aff_prog,1
+black sabbath,branches,classic heavy metal;classic hard rock;classic rock songwriting
+iron maiden,aff_rock,1
+iron maiden,aff_prog,1
+iron maiden,branches,classic heavy metal;modern heavy;classic hard rock
+metallica,aff_prog,1
+metallica,branches,classic heavy metal;modern heavy;classic hard rock
+judas priest,branches,classic heavy metal;modern heavy;classic hard rock
+motörhead,aff_punk,1
+motörhead,branches,classic heavy metal;classic hard rock;thrash & speed
+slayer,aff_punk,1
+slayer,branches,thrash & speed;modern heavy;classic heavy metal
+megadeth,aff_prog,1
+megadeth,branches,thrash & speed;classic heavy metal;modern heavy
+pantera,aff_punk,1
+pantera,branches,thrash & speed;groove & sludge;classic heavy metal
+system of a down,aff_punk,2
+system of a down,aff_prog,1
+system of a down,branches,nu & alt metal;modern heavy;alternative rock
+linkin park,aff_indie,2
+linkin park,aff_rock,3
+linkin park,aff_pop,1
+linkin park,aff_punk,1
+linkin park,branches,nu & alt metal;alternative rock;modern heavy
+avenged sevenfold,aff_punk,1
+avenged sevenfold,aff_prog,1
+avenged sevenfold,branches,modern heavy;classic hard rock;us underground
+ozzy osbourne,branches,classic heavy metal;classic hard rock;modern heavy
+rage against the machine,aff_rock,3
+rage against the machine,aff_punk,2
+rage against the machine,aff_metal,2
+rage against the machine,branches,alternative rock;modern heavy;nu & alt metal
+evanescence,aff_rock,3
+evanescence,aff_punk,1
+evanescence,aff_metal,2
+evanescence,branches,goth & post-punk;alternative rock;classic heavy metal
+gojira,aff_prog,2
+gojira,branches,extreme & progressive;prog metal;modern heavy
+alice in chains,aff_metal,2
+alice in chains,branches,grunge & 90s rock;alternative rock;classic hard rock
+mastodon,aff_rock,1
+mastodon,aff_prog,2
+mastodon,branches,groove & sludge;extreme & progressive;prog metal
+deftones,aff_prog,1
+deftones,branches,nu & alt metal;alternative rock;modern heavy
+opeth,branches,extreme & progressive;prog metal;modern heavy
+lamb of god,branches,modern heavy;groove & sludge;thrash & speed
+deafheaven,aff_indie,2
+deafheaven,aff_rock,1
+deafheaven,aff_prog,1
+deafheaven,branches,extreme & progressive;shoegaze & dream pop;art rock
+faith no more,aff_rock,3
+faith no more,aff_punk,1
+faith no more,aff_metal,2
+faith no more,aff_prog,2
+faith no more,branches,alternative rock;modern heavy;nu & alt metal
+mr bungle,aff_rock,1
+mr bungle,aff_punk,1
+mr bungle,aff_metal,2
+mr bungle,branches,avant & fusion;art rock;alternative rock
+type o negative,aff_punk,1
+type o negative,branches,groove & sludge;goth & post-punk;classic heavy metal
+kyuss,aff_rock,3
+kyuss,branches,modern riff rock;groove & sludge;classic hard rock
+melvins,aff_indie,1
+melvins,aff_rock,2
+melvins,aff_punk,2
+melvins,aff_prog,1
+melvins,branches,groove & sludge;grunge & 90s rock;modern riff rock
+voivod,aff_prog,2
+voivod,branches,thrash & speed;extreme & progressive;prog metal
+celtic frost,aff_prog,2
+celtic frost,branches,extreme & progressive;thrash & speed;groove & sludge
+agalloch,aff_folk,2
+agalloch,aff_prog,1
+agalloch,branches,groove & sludge;extreme & progressive;prog metal
+cathedral,branches,groove & sludge;modern riff rock;modern heavy
+helmet,aff_indie,1
+helmet,aff_rock,1
+helmet,branches,nu & alt metal;us underground;modern heavy
+meshuggah,branches,extreme & progressive;prog metal;modern heavy
+electric wizard,aff_prog,1
+electric wizard,branches,groove & sludge;modern riff rock;modern heavy
+sleep,aff_prog,1
+sleep,branches,groove & sludge;modern riff rock;modern heavy
+cannibal corpse,branches,extreme & progressive;modern heavy;thrash & speed
+death,aff_prog,2
+death,branches,extreme & progressive;prog metal;modern heavy
+napalm death,aff_punk,1
+napalm death,branches,extreme & progressive;modern heavy;us underground
+carcass,branches,extreme & progressive;modern heavy
+at the gates,branches,extreme & progressive;modern heavy;thrash & speed
+enslaved,aff_prog,2
+enslaved,branches,extreme & progressive;prog metal;modern heavy
+candlemass,aff_prog,1
+candlemass,branches,groove & sludge;classic heavy metal;modern heavy
+boris,aff_prog,2
+boris,branches,groove & sludge;modern riff rock;art rock
+helloween,aff_prog,1
+helloween,branches,classic heavy metal;thrash & speed;modern heavy
+nightwish,aff_punk,1
+nightwish,aff_prog,1
+nightwish,branches,classic heavy metal;goth & post-punk;modern heavy
+symphony x,aff_prog,2
+symphony x,branches,classic heavy metal;extreme & progressive;prog metal
+dragonforce,aff_prog,1
+dragonforce,branches,classic heavy metal;thrash & speed;modern heavy
+yngwie malmsteen,aff_prog,2
+yngwie malmsteen,branches,classic heavy metal;modern heavy;classic hard rock
+nekrogoblikon,aff_prog,1
+nekrogoblikon,branches,extreme & progressive;classic heavy metal;modern heavy
+green lung,branches,groove & sludge;modern riff rock;classic hard rock
+wytch hazel,branches,classic heavy metal;classic hard rock;modern heavy
+khemmis,aff_prog,1
+khemmis,branches,groove & sludge;classic heavy metal;modern heavy
+svalbard,branches,us underground;groove & sludge;modern heavy
+conjurer,aff_prog,1
+conjurer,branches,groove & sludge;modern heavy;extreme & progressive
+hellripper,aff_punk,1
+hellripper,branches,thrash & speed;extreme & progressive;modern heavy
+haunt,branches,classic heavy metal;extreme & progressive;modern heavy
+spirit adrift,aff_prog,1
+spirit adrift,branches,groove & sludge;classic heavy metal;modern heavy
+frozen soul,branches,extreme & progressive;modern heavy
+bob dylan,branches,troubadours;classic rock songwriting;southern & boogie
+leonard cohen,aff_pop,1
+leonard cohen,branches,troubadours;southern & boogie;classic rock songwriting
+joni mitchell,aff_pop,1
+joni mitchell,aff_prog,1
+joni mitchell,branches,troubadours;avant & fusion;classic rock songwriting
+johnny cash,branches,country & americana;troubadours;classic rock songwriting
+simon garfunkel,aff_pop,1
+simon garfunkel,branches,troubadours;classic rock songwriting;modern pop
+dolly parton,aff_pop,1
+dolly parton,branches,country & americana;troubadours;modern pop
+paul simon,branches,troubadours;classic rock songwriting;modern pop
+crosby stills nash young,aff_rock,3
+crosby stills nash young,branches,troubadours;classic rock songwriting
+grateful dead,aff_rock,3
+grateful dead,aff_folk,2
+grateful dead,aff_prog,2
+grateful dead,branches,classic rock songwriting;space rock;troubadours
+carole king,branches,troubadours;modern pop;classic rock songwriting
+van morrison,aff_rock,3
+van morrison,branches,troubadours;classic rock songwriting;southern & boogie
+nick cave and the bad seeds,aff_folk,2
+nick cave and the bad seeds,branches,post-punk;goth & post-punk;alternative rock
+tom waits,aff_indie,2
+tom waits,aff_rock,2
+tom waits,aff_pop,1
+tom waits,branches,southern & boogie;troubadours;avant & fusion
+randy newman,aff_pop,3
+randy newman,branches,troubadours;modern pop;southern & boogie
+john prine,aff_rock,1
+john prine,branches,troubadours;country & americana
+elliott smith,aff_indie,2
+elliott smith,branches,troubadours;alternative rock;modern indie folk
+sufjan stevens,aff_pop,1
+sufjan stevens,aff_prog,1
+sufjan stevens,branches,troubadours;alternative rock;modern indie folk
+father john misty,aff_pop,1
+father john misty,branches,troubadours;modern indie folk;country & americana
+big thief,aff_rock,1
+big thief,branches,alternative rock;troubadours;modern indie folk
+phoebe bridgers,aff_pop,1
+phoebe bridgers,branches,troubadours;modern indie folk;alternative rock
+andrew bird,aff_pop,1
+andrew bird,aff_prog,1
+andrew bird,branches,troubadours;jangle & indie pop;alternative rock
+jeff buckley,aff_rock,3
+jeff buckley,aff_pop,1
+jeff buckley,branches,troubadours;alternative rock
+the byrds,aff_indie,2
+the byrds,aff_rock,3
+the byrds,aff_pop,1
+the byrds,aff_folk,2
+the byrds,branches,classic rock songwriting;space rock;troubadours
+buffalo springfield,aff_rock,3
+buffalo springfield,aff_folk,2
+buffalo springfield,branches,classic rock songwriting;troubadours;country & americana
+nick drake,aff_indie,1
+nick drake,branches,troubadours
+gram parsons,aff_rock,1
+gram parsons,branches,country & americana;troubadours;southern & boogie
+gene clark,aff_indie,1
+gene clark,aff_rock,1
+gene clark,branches,troubadours;country & americana;southern & boogie
+richard thompson,aff_indie,1
+richard thompson,branches,troubadours
+judee sill,aff_indie,1
+judee sill,branches,troubadours
+songs ohia,aff_indie,2
+songs ohia,branches,troubadours;country & americana;alternative rock
+neutral milk hotel,branches,troubadours;slacker & lo-fi;alternative rock
+the mountain goats,branches,troubadours;slacker & lo-fi;alternative rock
+townes van zandt,branches,country & americana;troubadours
+warren zevon,aff_indie,1
+warren zevon,aff_rock,3
+warren zevon,aff_pop,1
+warren zevon,branches,troubadours;classic rock songwriting;alternative rock
+the handsome family,aff_indie,1
+the handsome family,branches,country & americana;troubadours;dark songwriters
+purple mountains,branches,country & americana;alternative rock;troubadours
+fairport convention,branches,troubadours;space rock
+pentangle,aff_prog,2
+pentangle,branches,troubadours;cosmic 70s songwriters;avant & fusion
+the flying burrito brothers,branches,country & americana;southern & boogie;classic rock songwriting
+alison krauss,aff_rock,1
+alison krauss,branches,country & americana;troubadours
+doc watson,branches,country & americana;troubadours;southern & boogie
+the chieftains,branches,troubadours
+the dubliners,branches,troubadours
+steeleye span,branches,troubadours
+shirley collins,branches,troubadours
+gregory alan isakov,branches,troubadours;country & americana;modern indie folk
+andy shauf,branches,troubadours;modern indie folk;jangle & indie pop
+the crane wives,branches,troubadours;modern indie folk;southern & boogie
+cass mccombs,aff_pop,1
+cass mccombs,branches,troubadours;alternative rock;modern indie folk
+laura stevenson,aff_punk,1
+laura stevenson,branches,troubadours;alternative rock;modern indie folk
+sierra ferrell,aff_rock,1
+sierra ferrell,branches,country & americana;troubadours
+jake xerxes fussell,branches,troubadours;country & americana
+bonny light horseman,aff_indie,1
+bonny light horseman,branches,troubadours;country & americana
+hiss golden messenger,aff_rock,1
+hiss golden messenger,branches,troubadours;country & americana
+hand habits,branches,troubadours;modern indie folk
+faye webster,aff_pop,1
+faye webster,branches,modern indie folk;troubadours;jangle & indie pop
+richard dawson,aff_indie,2
+richard dawson,aff_prog,1
+richard dawson,branches,troubadours;art rock;avant & fusion
+pink floyd,branches,prog rock;space rock;classic rock songwriting
+rush,branches,prog rock;classic rock songwriting;classic hard rock
+kate bush,aff_rock,2
+kate bush,aff_pop,3
+kate bush,aff_prog,2
+kate bush,branches,modern pop;troubadours;alternative rock
+genesis,aff_pop,2
+genesis,branches,prog rock;classic rock songwriting;art rock
+muse,aff_indie,3
+muse,aff_metal,1
+muse,aff_prog,2
+muse,branches,alternative rock;prog rock;space rock
+tool,aff_rock,1
+tool,branches,prog rock;extreme & progressive;prog metal
+peter gabriel,aff_indie,1
+peter gabriel,aff_rock,3
+peter gabriel,aff_pop,2
+peter gabriel,branches,prog rock;classic rock songwriting;troubadours
+electric light orchestra,aff_rock,3
+electric light orchestra,aff_pop,2
+electric light orchestra,branches,classic rock songwriting;prog rock;symphonic prog
+steely dan,aff_rock,3
+steely dan,aff_pop,2
+steely dan,aff_folk,1
+steely dan,aff_prog,2
+steely dan,branches,classic rock songwriting;avant & fusion;big ballads
+dream theater,branches,prog rock;extreme & progressive;prog metal
+king crimson,aff_folk,1
+king crimson,branches,prog rock;art rock;classic rock songwriting
+porcupine tree,aff_indie,1
+porcupine tree,aff_rock,1
+porcupine tree,aff_metal,2
+porcupine tree,branches,prog rock;extreme & progressive;prog metal
+the mars volta,aff_indie,2
+the mars volta,aff_metal,1
+the mars volta,branches,prog rock;art rock;avant & fusion
+camel,branches,prog rock;classic rock songwriting
+mike oldfield,aff_pop,2
+mike oldfield,aff_folk,1
+mike oldfield,branches,prog rock;synth pop
+the moody blues,aff_rock,3
+the moody blues,aff_pop,1
+the moody blues,aff_folk,1
+the moody blues,branches,prog rock;classic rock songwriting;space rock
+king gizzard and the lizard wizard,aff_indie,2
+king gizzard and the lizard wizard,aff_punk,1
+king gizzard and the lizard wizard,aff_folk,1
+king gizzard and the lizard wizard,branches,space rock;garage revival;proto-punk & garage
+the alan parsons project,aff_pop,2
+the alan parsons project,branches,prog rock;classic rock songwriting;synth pop
+david gilmour,aff_folk,1
+david gilmour,branches,prog rock;classic rock songwriting;troubadours
+van der graaf generator,branches,prog rock;art rock;classic rock songwriting
+gentle giant,branches,prog rock;art rock;classic rock songwriting
+can,aff_rock,1
+can,branches,avant & fusion;art rock;prog rock
+talk talk,aff_folk,1
+talk talk,aff_prog,2
+talk talk,branches,synth pop;art rock;post-punk
+caravan,aff_folk,2
+caravan,branches,prog rock;avant & fusion;space rock
+hawkwind,aff_folk,1
+hawkwind,branches,space rock;prog rock;classic hard rock
+squid,aff_rock,1
+squid,aff_prog,2
+squid,branches,post-punk;goth & post-punk;art rock
+procol harum,aff_rock,3
+procol harum,aff_folk,1
+procol harum,branches,prog rock;classic rock songwriting;space rock
+focus,branches,prog rock;classic rock songwriting;symphonic prog
+magma,branches,avant & fusion;prog rock;art rock
+snarky puppy,branches,avant & fusion;prog rock
+mahavishnu orchestra,aff_rock,1
+mahavishnu orchestra,branches,avant & fusion;prog rock
+riverside,aff_metal,2
+riverside,branches,prog rock;extreme & progressive;prog metal
+haken,branches,prog rock;extreme & progressive;prog metal
+leprous,branches,extreme & progressive;prog metal;weird metal
+big big train,aff_indie,1
+big big train,aff_folk,1
+big big train,branches,prog rock;art rock;symphonic prog
+animals as leaders,branches,prog metal;extreme & progressive;modern heavy
+bent knee,branches,prog rock;art rock;alternative rock
+thank you scientist,branches,prog rock;avant & fusion;extreme & progressive
+plini,branches,prog metal;extreme & progressive;prog rock
+chon,aff_indie,2
+chon,branches,prog rock;alternative rock;extreme & progressive
+covet,aff_indie,3
+covet,branches,alternative rock;prog rock;art rock
+elder,aff_rock,1
+elder,aff_prog,2
+elder,branches,groove & sludge;modern riff rock;space rock
+kikagaku moyo,aff_indie,2
+kikagaku moyo,branches,space rock;cosmic 70s songwriters;troubadours
+moon safari,aff_pop,1
+moon safari,branches,prog rock;symphonic prog;modern pop
+pure reason revolution,aff_rock,1
+pure reason revolution,branches,prog rock;art rock
+the tangent,branches,prog rock;symphonic prog
+knifeworld,aff_indie,2
+knifeworld,branches,prog rock;space rock;avant & fusion
+michael jackson,aff_rock,1
+michael jackson,branches,modern pop;disco & dance;soul & motown pop
+marilyn manson,branches,nu & alt metal;modern heavy;alternative rock
+rammstein,aff_rock,1
+rammstein,branches,nu & alt metal;modern heavy;classic hard rock
+kanye west,branches,modern pop;soul & motown pop;synth pop
+brand new,aff_indie,3
+brand new,aff_rock,2
+brand new,branches,alternative rock;college & modern punk;us underground
+neurosis,aff_indie,1
+neurosis,aff_prog,2
+neurosis,branches,groove & sludge;art rock;avant & fusion
+lostprophets,aff_rock,3
+lostprophets,aff_metal,2
+lostprophets,branches,alternative rock;college & modern punk;modern heavy
+burzum,branches,extreme & progressive;modern heavy
+mayhem,branches,extreme & progressive;modern heavy
+emperor,aff_prog,1
+emperor,branches,extreme & progressive;modern heavy;classic heavy metal
+ryan adams,aff_indie,1
+ryan adams,branches,country & americana;troubadours;alternative rock
+bones garage,aff_punk,1
+bones garage,branches,classic rock songwriting;alternative rock;post-punk
+aviv guedj,aff_indie,2
+aviv guedj,aff_rock,3
+aviv guedj,aff_folk,1
+aviv guedj,branches,alternative rock;troubadours;shoegaze & dream pop
+yehu yaron,aff_rock,2
+yehu yaron,aff_folk,2
+yehu yaron,branches,troubadours
+girafot,aff_pop,1
+girafot,branches,alternative rock;space rock
+pacifica,aff_pop,1
+pacifica,aff_punk,1
+pacifica,aff_prog,1
+pacifica,branches,alternative rock;prog rock;jangle & indie pop
+angine de poitrine,branches,prog rock;alternative rock;art rock
+station model violence,branches,post-punk;goth & post-punk;77 punk

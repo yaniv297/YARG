@@ -32,7 +32,7 @@ yes,Joy Division,joy division,indie,established_alternative,yes,10,1976,1980,,,,
 yes,The Stone Roses,the stone roses,indie,established_alternative,yes,6,1983,2017,1996-2011,,,
 yes,Cake,cake,indie,respected_cult,yes,21,1991,active,,,,
 yes,Silver Jews,silver jews,indie,respected_cult,yes,21,1989,2009,,,,
-yes,Big Star,big star,indie,respected_cult,yes,16,1971,2010,1974-1993,,,
+yes,Big Star,big star,pop,respected_cult,yes,16,1971,2010,1974-1993,,,scene from Last.fm tags 12-16
 yes,The Sundays,the sundays,indie,respected_cult,yes,17,1987,1997,,,,
 yes,Teenage Fanclub,teenage fanclub,indie,respected_cult,yes,12,1989,active,,,,
 yes,The Dismemberment Plan,the dismemberment plan,indie,respected_cult,yes,14,1993,,,,,
@@ -134,7 +134,7 @@ yes,Paul McCartney,paul mccartney,pop,legendary,yes,65,1970,active,,Wings;Paul M
 yes,Aretha Franklin,aretha franklin,pop,legendary,yes,3,1956,2018,,,,
 yes,Roy Orbison,roy orbison,pop,major_international,yes,8,,1988,,,,
 yes,Marvin Gaye,marvin gaye,pop,legendary,yes,3,1961,1984,,,,
-yes,Fleetwood Mac,fleetwood mac,pop,major_international,yes,14,1967,,,,,
+yes,Fleetwood Mac,fleetwood mac,rock,major_international,yes,14,1967,,,,,scene from Last.fm tags 12-16
 yes,Billy Joel,billy joel,pop,major_international,yes,24,,active,,,,
 yes,Robbie Williams,robbie williams,pop,major_international,yes,11,1996,active,,,solo,
 yes,Duran Duran,duran duran,pop,major_international,yes,9,1978,active,,,,
@@ -144,7 +144,7 @@ yes,Tears for Fears,tears for fears,pop,major_international,yes,15,1981,active,,
 yes,Gorillaz,gorillaz,pop,major_international,yes,10,1998,active,,,,
 yes,Blondie,blondie,pop,major_international,yes,27,1974,active,1982-1997,,,
 yes,Lorde,lorde,pop,major_international,yes,6,2013,active,,,,
-yes,Weezer,weezer,pop,major_international,yes,50,1992,active,,,,
+yes,Weezer,weezer,indie,major_international,yes,50,1992,active,,,,scene from Last.fm tags 12-16
 yes,Twenty One Pilots,twenty one pilots,pop,major_international,yes,51,2009,active,,,,
 yes,The Cars,the cars,pop,established_alternative,yes,9,1976,2011,1988-2010,,,
 yes,Pulp,pulp,pop,established_alternative,yes,24,1978,active,2002-2011;2013-2022,,,
@@ -152,7 +152,7 @@ yes,Elvis Costello,elvis costello,pop,established_alternative,yes,31,1977,active
 yes,New Order,new order,pop,established_alternative,yes,17,1980,active,,,,
 yes,Lily Allen,lily allen,pop,established_alternative,yes,4,2005,active,,,,
 yes,Crowded House,crowded house,pop,established_alternative,yes,2,1985,active,1996-2007,,,
-yes,Garbage,garbage,pop,established_alternative,yes,5,1993,active,,,,
+yes,Garbage,garbage,indie,established_alternative,yes,5,1993,active,,,,scene from Last.fm tags 12-16
 yes,MGMT,mgmt,pop,established_alternative,yes,2,2002,active,,,,
 yes,Devo,devo,pop,established_alternative,yes,8,1973,active,,,,
 yes,Madness,madness,pop,established_alternative,yes,6,1976,active,1986-1992,,,
@@ -177,9 +177,9 @@ yes,Getdown Services,getdown services,pop,smaller_independent,yes,1,,active,,,En
 yes,Men I Trust,men i trust,pop,smaller_independent,no,0,2014,active,,,Montreal band,
 yes,Magdalena Bay,magdalena bay,pop,smaller_independent,no,0,2016,active,,,,
 yes,Charly Bliss,charly bliss,pop,smaller_independent,no,0,,active,,,Brooklyn band,
-yes,Hatchie,hatchie,pop,smaller_independent,no,0,,active,,,Brisbane singer Harriette Pilbeam,
+yes,Hatchie,hatchie,indie,smaller_independent,no,0,,active,,,Brisbane singer Harriette Pilbeam,scene from Last.fm tags 12-16
 yes,Superorganism,superorganism,pop,smaller_independent,no,0,2017,active,,,,
-yes,Cults,cults,pop,smaller_independent,yes,1,2010,active,,,,
+yes,Cults,cults,indie,smaller_independent,yes,1,2010,active,,,,scene from Last.fm tags 12-16
 yes,Ramones,ramones,punk,legendary,yes,6,1974,1996,,,,
 yes,The Clash,the clash,punk,legendary,yes,41,1976,1986,,,,
 yes,Sex Pistols,sex pistols,punk,legendary,no,0,1975,,,,,
@@ -420,6 +420,6 @@ yes,Algier,algier,indie,smaller_independent,yes,2,,,,,"Israeli alternative band,
 yes,Metutelet Fuko,metutelet fuko,rock,smaller_independent,yes,2,,,,,"Israeli rock band, albums Haderech (2007), Live at Kamelot (2008)",identified from library albums 12-16
 yes,Yoni Deutsch,yoni deutsch,indie,smaller_independent,yes,1,,,,,"Israeli alternative artist, single Bli Teruzim (2021)",identified from library albums 12-16
 yes,Pacifica,pacifica,indie,smaller_independent,yes,3,,,,,"indie rock band, albums Freak Scene (2023), In Your Face! (2025)",country unsure; ChatGPT to say
-yes,Angine de Poitrine,angine de poitrine,rock,smaller_independent,yes,2,,,,,"Quebec microtonal psych-rock duo, Vol. II (2026)",identified from library albums 12-16
+yes,Angine de Poitrine,angine de poitrine,prog,smaller_independent,yes,2,,,,,"Quebec microtonal psych-rock duo, Vol. II (2026)",identified from library albums 12-16 ; scene from Last.fm tags 12-16
 yes,Men An Tol,men an tol,indie,smaller_independent,yes,1,,,,,"alternative band, album This Land (2025)",country unsure; ChatGPT to say
 yes,Station Model Violence,station model violence,punk,smaller_independent,yes,1,,,,,"small band, song Falling Down (a Yaniv V2 upgrade)","unsure who; ChatGPT to say, low confidence is fine"

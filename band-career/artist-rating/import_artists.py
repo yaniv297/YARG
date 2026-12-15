@@ -181,6 +181,7 @@ def main():
     ap.add_argument("--replies", type=Path, default=REPLIES)
     ap.add_argument("--out", type=Path, default=IMPORTED)
     ap.add_argument("--overrides", type=Path, default=OVERRIDES)
+    ap.add_argument("--measured", type=Path, default=HERE / "measured_overrides.csv")
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
     args = ap.parse_args()
 
@@ -266,11 +267,15 @@ def main():
             warnings.append(f"{path.name}: {len(missed)} rated artists not in this fix, they keep their old "
                             f"{', '.join(fixed)}: {', '.join(missed[:20])}{' ...' if len(missed) > 20 else ''}")
 
-    if args.overrides.exists():
-        with args.overrides.open(newline="", encoding="utf-8") as f:
+    # measured_overrides.csv (apply_measured.py: Last.fm tags, Last.fm + Deezer stature) first, then Yaniv's
+    # overrides.csv, which wins. Same format: artist_key,field,value.
+    for path, tag in ((args.measured, "measured"), (args.overrides, "overridden")):
+        if not path.exists():
+            continue
+        with path.open(newline="", encoding="utf-8") as f:
             for n, r in enumerate(csv.DictReader(f), 2):
                 key, col = (r.get("artist_key") or "").strip(), (r.get("field") or "").strip().lower()
-                where = f"{args.overrides.name} line {n}"
+                where = f"{path.name} line {n}"
                 if key not in rated:
                     errors.append(f"{where}: {key!r} isn't rated (or isn't in the draft)")
                     continue
@@ -282,7 +287,8 @@ def main():
                 except ValueError as e:
                     errors.append(f"{where}: {e}")
                     continue
-                rated[key]["overridden"] = sorted(set(rated[key]["overridden"]) | {col})
+                rated[key].setdefault(tag, [])
+                rated[key][tag] = sorted(set(rated[key][tag]) | {col})
 
     artists = []
     for key in wanted:
@@ -336,6 +342,7 @@ def main():
             "confidence": v["confidence"],
             "notes": v["note"],
             "source": rated[key]["source"],
+            **({"measured": rated[key]["measured"]} if rated[key].get("measured") else {}),
             **({"overridden": rated[key]["overridden"]} if rated[key]["overridden"] else {}),
         })
     dropped = [draft[k]["name"] for k in rated if k not in wanted]

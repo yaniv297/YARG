@@ -63,7 +63,7 @@ TAG_MAP = {
     # indie
     "indie": [("indie", None, 1)], "indie rock": [("indie", "alternative rock", 1)],
     "alternative": [("indie", "alternative rock", 0.7), ("rock", None, 0.3)],
-    "alternative rock": [("indie", "alternative rock", 0.7), ("rock", "grunge & 90s rock", 0.3)],
+    "alternative rock": [("indie", "alternative rock", 0.7), ("rock", None, 0.3)],
     "lo-fi": [("indie", "slacker & lo-fi", 1)], "slacker rock": [("indie", "slacker & lo-fi", 1)],
     "indie pop": [("indie", "jangle & indie pop", 0.8), ("pop", None, 0.2)], "jangle pop": [("indie", "jangle & indie pop", 1)],
     "twee": [("indie", "jangle & indie pop", 1)], "c86": [("indie", "jangle & indie pop", 1)],
@@ -138,7 +138,7 @@ TAG_MAP = {
     "blackgaze": [("metal", "extreme & progressive", 0.5), ("indie", "shoegaze & dream pop", 0.5)],
     "mathcore": [("metal", "extreme & progressive", 1)], "atmospheric black metal": [("metal", "extreme & progressive", 1)],
     # folk
-    "folk": [("folk", "troubadours", 1)], "singer-songwriter": [("folk", "troubadours", 1)],
+    "folk": [("folk", "troubadours", 1)], "singer-songwriter": [("folk", "troubadours", 0.5), ("pop", None, 0.25), ("rock", None, 0.25)],
     "folk rock": [("folk", "troubadours", 0.6), ("rock", None, 0.4)], "country": [("folk", "country & americana", 1)],
     "americana": [("folk", "country & americana", 1)], "alt-country": [("folk", "country & americana", 1)],
     "bluegrass": [("folk", "country & americana", 1)], "outlaw country": [("folk", "country & americana", 1)],

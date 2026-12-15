@@ -1,0 +1,2977 @@
+{
+ "source": "Deezer + MusicBrainz",
+ "artists": {
+  "the velvet underground": {
+   "name": "The Velvet Underground",
+   "deezerId": 1559,
+   "deezerName": "The Velvet Underground",
+   "fans": 414958,
+   "deezerNote": "search+2_same_name"
+  },
+  "radiohead": {
+   "name": "Radiohead",
+   "deezerId": 399,
+   "deezerName": "Radiohead",
+   "fans": 4142614,
+   "deezerNote": "search+1_same_name"
+  },
+  "r e m": {
+   "name": "R.E.M.",
+   "deezerId": 129,
+   "deezerName": "R.E.M.",
+   "fans": 2683853,
+   "deezerNote": "search+2_same_name"
+  },
+  "the smiths": {
+   "name": "The Smiths",
+   "deezerId": 1297,
+   "deezerName": "The Smiths",
+   "fans": 1518446,
+   "deezerNote": "search+2_same_name"
+  },
+  "the cure": {
+   "name": "The Cure",
+   "deezerId": 381,
+   "deezerName": "The Cure",
+   "fans": 2562291,
+   "deezerNote": "search+2_same_name"
+  },
+  "arctic monkeys": {
+   "name": "Arctic Monkeys",
+   "deezerId": 1182,
+   "deezerName": "Arctic Monkeys",
+   "fans": 5000047,
+   "deezerNote": "search+1_same_name"
+  },
+  "the strokes": {
+   "name": "The Strokes",
+   "deezerId": 569,
+   "deezerName": "The Strokes",
+   "fans": 1767132,
+   "deezerNote": "search"
+  },
+  "coldplay": {
+   "name": "Coldplay",
+   "deezerId": 892,
+   "deezerName": "Coldplay",
+   "fans": 18508864,
+   "deezerNote": "search"
+  },
+  "arcade fire": {
+   "name": "Arcade Fire",
+   "deezerId": 1201,
+   "deezerName": "Arcade Fire",
+   "fans": 725330,
+   "deezerNote": "search"
+  },
+  "the national": {
+   "name": "The National",
+   "deezerId": 1578,
+   "deezerName": "The National",
+   "fans": 341945,
+   "deezerNote": "search"
+  },
+  "blur": {
+   "name": "Blur",
+   "deezerId": 743,
+   "deezerName": "Blur",
+   "fans": 1513910,
+   "deezerNote": "search+3_same_name"
+  },
+  "pixies": {
+   "name": "Pixies",
+   "deezerId": 652,
+   "deezerName": "Pixies",
+   "fans": 1113665,
+   "deezerNote": "search"
+  },
+  "the smashing pumpkins": {
+   "name": "The Smashing Pumpkins",
+   "deezerId": 193331,
+   "deezerName": "The Smashing Pumpkins",
+   "fans": 1780336,
+   "deezerNote": "search"
+  },
+  "pavement": {
+   "name": "Pavement",
+   "deezerId": 1676,
+   "deezerName": "Pavement",
+   "fans": 61382,
+   "deezerNote": "search+1_same_name"
+  },
+  "wilco": {
+   "name": "Wilco",
+   "deezerId": 1700,
+   "deezerName": "Wilco",
+   "fans": 92927,
+   "deezerNote": "search+1_same_name"
+  },
+  "modest mouse": {
+   "name": "Modest Mouse",
+   "deezerId": 1237,
+   "deezerName": "Modest Mouse",
+   "fans": 182982,
+   "deezerNote": "search"
+  },
+  "the breeders": {
+   "name": "The Breeders",
+   "deezerId": 1625,
+   "deezerName": "The Breeders",
+   "fans": 63359,
+   "deezerNote": "search"
+  },
+  "pj harvey": {
+   "name": "PJ Harvey",
+   "deezerId": 1544,
+   "deezerName": "PJ Harvey",
+   "fans": 366248,
+   "deezerNote": "search+1_same_name"
+  },
+  "wolf alice": {
+   "name": "Wolf Alice",
+   "deezerId": 4710481,
+   "deezerName": "Wolf Alice",
+   "fans": 71822,
+   "deezerNote": "search"
+  },
+  "lcd soundsystem": {
+   "name": "LCD Soundsystem",
+   "deezerId": 642,
+   "deezerName": "LCD Soundsystem",
+   "fans": 181477,
+   "deezerNote": "search"
+  },
+  "sonic youth": {
+   "name": "Sonic Youth",
+   "deezerId": 1302,
+   "deezerName": "Sonic Youth",
+   "fans": 345785,
+   "deezerNote": "search"
+  },
+  "dinosaur jr": {
+   "name": "Dinosaur Jr.",
+   "deezerId": 3378,
+   "deezerName": "Dinosaur Jr.",
+   "fans": 86069,
+   "deezerNote": "search"
+  },
+  "beck": {
+   "name": "Beck",
+   "deezerId": 408,
+   "deezerName": "Beck",
+   "fans": 416662,
+   "deezerNote": "search+1_same_name"
+  },
+  "slowdive": {
+   "name": "Slowdive",
+   "deezerId": 2021,
+   "deezerName": "Slowdive",
+   "fans": 85388,
+   "deezerNote": "search+1_same_name"
+  },
+  "mitski": {
+   "name": "Mitski",
+   "deezerId": 6630050,
+   "deezerName": "Mitski",
+   "fans": 537749,
+   "deezerNote": "search+1_same_name"
+  },
+  "mac demarco": {
+   "name": "Mac DeMarco",
+   "deezerId": 1619572,
+   "deezerName": "Mac Demarco",
+   "fans": 574322,
+   "deezerNote": "search+1_same_name"
+  },
+  "fiona apple": {
+   "name": "Fiona Apple",
+   "deezerId": 422,
+   "deezerName": "Fiona Apple",
+   "fans": 150729,
+   "deezerNote": "search+1_same_name"
+  },
+  "suede": {
+   "name": "Suede",
+   "deezerId": 6365,
+   "deezerName": "Suede",
+   "fans": 84842,
+   "deezerNote": "search+1_same_name"
+  },
+  "talking heads": {
+   "name": "Talking Heads",
+   "deezerId": 181,
+   "deezerName": "Talking Heads",
+   "fans": 451961,
+   "deezerNote": "search+2_same_name"
+  },
+  "joy division": {
+   "name": "Joy Division",
+   "deezerId": 1249,
+   "deezerName": "Joy Division",
+   "fans": 814068,
+   "deezerNote": "search+1_same_name"
+  },
+  "the stone roses": {
+   "name": "The Stone Roses",
+   "deezerId": 2731,
+   "deezerName": "The Stone Roses",
+   "fans": 265802,
+   "deezerNote": "search+2_same_name"
+  },
+  "cake": {
+   "name": "Cake",
+   "deezerId": 428,
+   "deezerName": "CAKE",
+   "fans": 105241,
+   "deezerNote": "search+4_same_name"
+  },
+  "silver jews": {
+   "name": "Silver Jews",
+   "deezerId": 4425,
+   "deezerName": "Silver Jews",
+   "fans": 5501,
+   "deezerNote": "search"
+  },
+  "big star": {
+   "name": "Big Star",
+   "deezerId": 2411,
+   "deezerName": "Big Star",
+   "fans": 12086,
+   "deezerNote": "search+5_same_name"
+  },
+  "the sundays": {
+   "name": "The Sundays",
+   "deezerId": 1058,
+   "deezerName": "The Sundays",
+   "fans": 17868,
+   "deezerNote": "search+1_same_name"
+  },
+  "teenage fanclub": {
+   "name": "Teenage Fanclub",
+   "deezerId": 2821,
+   "deezerName": "Teenage Fanclub",
+   "fans": 17000,
+   "deezerNote": "search+1_same_name"
+  },
+  "the dismemberment plan": {
+   "name": "The Dismemberment Plan",
+   "deezerId": 1330121,
+   "deezerName": "Dismemberment Plan",
+   "fans": 1692,
+   "deezerNote": "search"
+  },
+  "the magnetic fields": {
+   "name": "The Magnetic Fields",
+   "deezerId": 5106,
+   "deezerName": "The Magnetic Fields",
+   "fans": 13280,
+   "deezerNote": "search+1_same_name"
+  },
+  "camera obscura": {
+   "name": "Camera Obscura",
+   "deezerId": 2030,
+   "deezerName": "Camera Obscura",
+   "fans": 31965,
+   "deezerNote": "search"
+  },
+  "ride": {
+   "name": "Ride",
+   "deezerId": 1303,
+   "deezerName": "Ride",
+   "fans": 25359,
+   "deezerNote": "search+2_same_name"
+  },
+  "my bloody valentine": {
+   "name": "My Bloody Valentine",
+   "deezerId": 2465,
+   "deezerName": "my bloody valentine",
+   "fans": 98574,
+   "deezerNote": "search"
+  },
+  "stephen malkmus": {
+   "name": "Stephen Malkmus",
+   "deezerId": 75908,
+   "deezerName": "Stephen Malkmus",
+   "fans": 4904,
+   "deezerNote": "search"
+  },
+  "parquet courts": {
+   "name": "Parquet Courts",
+   "deezerId": 4329966,
+   "deezerName": "Parquet Courts",
+   "fans": 25816,
+   "deezerNote": "search"
+  },
+  "the walkmen": {
+   "name": "The Walkmen",
+   "deezerId": 1282,
+   "deezerName": "The Walkmen",
+   "fans": 21612,
+   "deezerNote": "search"
+  },
+  "the lemonheads": {
+   "name": "The Lemonheads",
+   "deezerId": 8016,
+   "deezerName": "The Lemonheads",
+   "fans": 18534,
+   "deezerNote": "search+1_same_name"
+  },
+  "echo the bunnymen": {
+   "name": "Echo & the Bunnymen",
+   "deezerId": 166763,
+   "deezerName": "Echo and the Bunnymen",
+   "fans": 213261,
+   "deezerNote": "search+1_same_name"
+  },
+  "mogwai": {
+   "name": "Mogwai",
+   "deezerId": 1207,
+   "deezerName": "Mogwai",
+   "fans": 142559,
+   "deezerNote": "search+2_same_name"
+  },
+  "explosions in the sky": {
+   "name": "Explosions in the Sky",
+   "deezerId": 1234,
+   "deezerName": "Explosions in the Sky",
+   "fans": 80707,
+   "deezerNote": "search"
+  },
+  "low": {
+   "name": "Low",
+   "deezerId": 4377,
+   "deezerName": "Low",
+   "fans": 22961,
+   "deezerNote": "search+8_same_name"
+  },
+  "the microphones": {
+   "name": "The Microphones",
+   "deezerId": 73696,
+   "deezerName": "The Microphones",
+   "fans": 7772,
+   "deezerNote": "search+1_same_name"
+  },
+  "beach bunny": {
+   "name": "Beach Bunny",
+   "deezerId": 10919522,
+   "deezerName": "Beach Bunny",
+   "fans": 70484,
+   "deezerNote": "search+1_same_name"
+  },
+  "summer salt": {
+   "name": "Summer Salt",
+   "deezerId": 1619257,
+   "deezerName": "Summer Salt",
+   "fans": 7505,
+   "deezerNote": "search"
+  },
+  "sir chloe": {
+   "name": "Sir Chloe",
+   "deezerId": 59636972,
+   "deezerName": "Sir Chloe",
+   "fans": 44447,
+   "deezerNote": "search"
+  },
+  "sorry": {
+   "name": "Sorry",
+   "deezerId": 1088210,
+   "deezerName": "Sorry",
+   "fans": 6176,
+   "deezerNote": "search+5_same_name"
+  },
+  "kiwi jr": {
+   "name": "Kiwi Jr.",
+   "deezerId": 56852792,
+   "deezerName": "Kiwi jr.",
+   "fans": 912,
+   "deezerNote": "search"
+  },
+  "radio free alice": {
+   "name": "Radio Free Alice",
+   "deezerId": 92463262,
+   "deezerName": "Radio Free Alice",
+   "fans": 1705,
+   "deezerNote": "search"
+  },
+  "etta marcus": {
+   "name": "Etta Marcus",
+   "deezerId": 145990522,
+   "deezerName": "Etta Marcus",
+   "fans": 1116,
+   "deezerNote": "search"
+  },
+  "dressed like boys": {
+   "name": "Dressed Like Boys",
+   "deezerId": 255040672,
+   "deezerName": "Dressed Like Boys",
+   "fans": 876,
+   "deezerNote": "search"
+  },
+  "the aquadolls": {
+   "name": "The Aquadolls",
+   "deezerId": 4496437,
+   "deezerName": "The Aquadolls",
+   "fans": 942,
+   "deezerNote": "search"
+  },
+  "newdad": {
+   "name": "NewDad",
+   "deezerId": 89126002,
+   "deezerName": "NewDad",
+   "fans": 6778,
+   "deezerNote": "search"
+  },
+  "frankie cosmos": {
+   "name": "Frankie Cosmos",
+   "deezerId": 5518845,
+   "deezerName": "Frankie Cosmos",
+   "fans": 9769,
+   "deezerNote": "search"
+  },
+  "good flying birds": {
+   "name": "Good Flying Birds",
+   "deezerId": 328154391,
+   "deezerName": "Good Flying Birds",
+   "fans": 118,
+   "deezerNote": "search"
+  },
+  "beach fossils": {
+   "name": "Beach Fossils",
+   "deezerId": 398371,
+   "deezerName": "Beach Fossils",
+   "fans": 31244,
+   "deezerNote": "search"
+  },
+  "the drums": {
+   "name": "The Drums",
+   "deezerId": 308867,
+   "deezerName": "The Drums",
+   "fans": 163652,
+   "deezerNote": "search"
+  },
+  "the beths": {
+   "name": "The Beths",
+   "deezerId": 10295530,
+   "deezerName": "The Beths",
+   "fans": 5929,
+   "deezerNote": "search+1_same_name"
+  },
+  "the beatles": {
+   "name": "The Beatles",
+   "deezerId": 1,
+   "deezerName": "The Beatles",
+   "fans": 8203152,
+   "deezerNote": "search+2_same_name"
+  },
+  "led zeppelin": {
+   "name": "Led Zeppelin",
+   "deezerId": 848,
+   "deezerName": "Led Zeppelin",
+   "fans": 5569994,
+   "deezerNote": "search"
+  },
+  "the rolling stones": {
+   "name": "The Rolling Stones",
+   "deezerId": 11,
+   "deezerName": "The Rolling Stones",
+   "fans": 7150842,
+   "deezerNote": "search+1_same_name"
+  },
+  "the who": {
+   "name": "The Who",
+   "deezerId": 817,
+   "deezerName": "The Who",
+   "fans": 2183384,
+   "deezerNote": "search+1_same_name"
+  },
+  "jimi hendrix": {
+   "name": "Jimi Hendrix",
+   "deezerId": 849,
+   "deezerName": "Jimi Hendrix",
+   "fans": 4277804,
+   "deezerNote": "search+1_same_name"
+  },
+  "queen": {
+   "name": "Queen",
+   "deezerId": 412,
+   "deezerName": "Queen",
+   "fans": 12911757,
+   "deezerNote": "search+6_same_name"
+  },
+  "bruce springsteen": {
+   "name": "Bruce Springsteen",
+   "deezerId": 4762,
+   "deezerName": "Bruce Springsteen",
+   "fans": 1834550,
+   "deezerNote": "search+1_same_name"
+  },
+  "neil young": {
+   "name": "Neil Young",
+   "deezerId": 1379,
+   "deezerName": "Neil Young",
+   "fans": 841500,
+   "deezerNote": "search+1_same_name"
+  },
+  "david bowie": {
+   "name": "David Bowie",
+   "deezerId": 997,
+   "deezerName": "David Bowie",
+   "fans": 2501087,
+   "deezerNote": "search+1_same_name"
+  },
+  "the kinks": {
+   "name": "The Kinks",
+   "deezerId": 1415,
+   "deezerName": "The Kinks",
+   "fans": 679129,
+   "deezerNote": "search"
+  },
+  "deep purple": {
+   "name": "Deep Purple",
+   "deezerId": 864,
+   "deezerName": "Deep Purple",
+   "fans": 2033619,
+   "deezerNote": "search+1_same_name"
+  },
+  "ac dc": {
+   "name": "AC/DC",
+   "deezerId": 115,
+   "deezerName": "AC/DC",
+   "fans": 10000039,
+   "deezerNote": "search"
+  },
+  "elvis presley": {
+   "name": "Elvis Presley",
+   "deezerId": 1125,
+   "deezerName": "Elvis Presley",
+   "fans": 3282974,
+   "deezerNote": "search+1_same_name"
+  },
+  "john lennon": {
+   "name": "John Lennon",
+   "deezerId": 226,
+   "deezerName": "John Lennon",
+   "fans": 2614416,
+   "deezerNote": "search+1_same_name"
+  },
+  "george harrison": {
+   "name": "George Harrison",
+   "deezerId": 1129,
+   "deezerName": "George Harrison",
+   "fans": 674184,
+   "deezerNote": "search+1_same_name"
+  },
+  "nirvana": {
+   "name": "Nirvana",
+   "deezerId": 415,
+   "deezerName": "Nirvana",
+   "fans": 10134853,
+   "deezerNote": "search"
+  },
+  "pearl jam": {
+   "name": "Pearl Jam",
+   "deezerId": 1319,
+   "deezerName": "Pearl Jam",
+   "fans": 3562726,
+   "deezerNote": "search"
+  },
+  "red hot chili peppers": {
+   "name": "Red Hot Chili Peppers",
+   "deezerId": 182,
+   "deezerName": "Red Hot Chili Peppers",
+   "fans": 7764829,
+   "deezerNote": "search"
+  },
+  "u2": {
+   "name": "U2",
+   "deezerId": 163,
+   "deezerName": "U2",
+   "fans": 7401873,
+   "deezerNote": "search+1_same_name"
+  },
+  "queens of the stone age": {
+   "name": "Queens of the Stone Age",
+   "deezerId": 1177,
+   "deezerName": "Queens of the Stone Age",
+   "fans": 1380157,
+   "deezerNote": "search+1_same_name"
+  },
+  "the white stripes": {
+   "name": "The White Stripes",
+   "deezerId": 636,
+   "deezerName": "The White Stripes",
+   "fans": 1325499,
+   "deezerNote": "search+2_same_name"
+  },
+  "the black keys": {
+   "name": "The Black Keys",
+   "deezerId": 2483,
+   "deezerName": "The Black Keys",
+   "fans": 1102007,
+   "deezerNote": "search+1_same_name"
+  },
+  "guns n roses": {
+   "name": "Guns N' Roses",
+   "deezerId": 663,
+   "deezerName": "Guns N' Roses",
+   "fans": 8654322,
+   "deezerNote": "search+4_same_name"
+  },
+  "the killers": {
+   "name": "The Killers",
+   "deezerId": 897,
+   "deezerName": "The Killers",
+   "fans": 2253677,
+   "deezerNote": "search+1_same_name"
+  },
+  "creedence clearwater revival": {
+   "name": "Creedence Clearwater Revival",
+   "deezerId": 2468,
+   "deezerName": "Creedence Clearwater Revival",
+   "fans": 1610891,
+   "deezerNote": "search"
+  },
+  "dire straits": {
+   "name": "Dire Straits",
+   "deezerId": 176,
+   "deezerName": "Dire Straits",
+   "fans": 2329352,
+   "deezerNote": "search+1_same_name"
+  },
+  "oasis": {
+   "name": "Oasis",
+   "deezerId": 927,
+   "deezerName": "Oasis",
+   "fans": 4734675,
+   "deezerNote": "search+4_same_name"
+  },
+  "eagles": {
+   "name": "Eagles",
+   "deezerId": 210,
+   "deezerName": "Eagles",
+   "fans": 1415161,
+   "deezerNote": "search"
+  },
+  "cream": {
+   "name": "Cream",
+   "deezerId": 1796,
+   "deezerName": "Cream",
+   "fans": 336312,
+   "deezerNote": "search+4_same_name"
+  },
+  "the band": {
+   "name": "The Band",
+   "deezerId": 3509,
+   "deezerName": "The Band",
+   "fans": 73941,
+   "deezerNote": "search+1_same_name"
+  },
+  "t rex": {
+   "name": "T. Rex",
+   "deezerId": 1206,
+   "deezerName": "T. Rex",
+   "fans": 146671,
+   "deezerNote": "search+1_same_name"
+  },
+  "royal blood": {
+   "name": "Royal Blood",
+   "deezerId": 1035806,
+   "deezerName": "Royal Blood",
+   "fans": 388753,
+   "deezerNote": "search+4_same_name"
+  },
+  "the gaslight anthem": {
+   "name": "The Gaslight Anthem",
+   "deezerId": 61463,
+   "deezerName": "The Gaslight Anthem",
+   "fans": 47116,
+   "deezerNote": "search"
+  },
+  "manic street preachers": {
+   "name": "Manic Street Preachers",
+   "deezerId": 2498,
+   "deezerName": "Manic Street Preachers",
+   "fans": 116693,
+   "deezerNote": "search"
+  },
+  "jack white": {
+   "name": "Jack White",
+   "deezerId": 1945,
+   "deezerName": "Jack White",
+   "fans": 343281,
+   "deezerNote": "search"
+  },
+  "the raconteurs": {
+   "name": "The Raconteurs",
+   "deezerId": 1202,
+   "deezerName": "The Raconteurs",
+   "fans": 167499,
+   "deezerNote": "search"
+  },
+  "lou reed": {
+   "name": "Lou Reed",
+   "deezerId": 1009,
+   "deezerName": "Lou Reed",
+   "fans": 515951,
+   "deezerNote": "search+1_same_name"
+  },
+  "screaming trees": {
+   "name": "Screaming Trees",
+   "deezerId": 16535,
+   "deezerName": "Screaming Trees",
+   "fans": 37373,
+   "deezerNote": "search+1_same_name"
+  },
+  "mott the hoople": {
+   "name": "Mott the Hoople",
+   "deezerId": 2699,
+   "deezerName": "Mott the Hoople",
+   "fans": 15114,
+   "deezerNote": "search"
+  },
+  "free": {
+   "name": "Free",
+   "deezerId": 7525,
+   "deezerName": "Free",
+   "fans": 52265,
+   "deezerNote": "search+6_same_name"
+  },
+  "mountain": {
+   "name": "Mountain",
+   "deezerId": 7361,
+   "deezerName": "Mountain",
+   "fans": 17311,
+   "deezerNote": "search+3_same_name"
+  },
+  "them crooked vultures": {
+   "name": "Them Crooked Vultures",
+   "deezerId": 312888,
+   "deezerName": "Them Crooked Vultures",
+   "fans": 97339,
+   "deezerNote": "search"
+  },
+  "nazareth": {
+   "name": "Nazareth",
+   "deezerId": 4742,
+   "deezerName": "Nazareth",
+   "fans": 222963,
+   "deezerNote": "search+6_same_name"
+  },
+  "rory gallagher": {
+   "name": "Rory Gallagher",
+   "deezerId": 10543,
+   "deezerName": "Rory Gallagher",
+   "fans": 124649,
+   "deezerNote": "search+2_same_name"
+  },
+  "stevie ray vaughan": {
+   "name": "Stevie Ray Vaughan",
+   "deezerId": 12297,
+   "deezerName": "Stevie Ray Vaughan",
+   "fans": 305389,
+   "deezerNote": "search+1_same_name"
+  },
+  "dick dale": {
+   "name": "Dick Dale",
+   "deezerId": 16895,
+   "deezerName": "Dick Dale",
+   "fans": 12590,
+   "deezerNote": "search"
+  },
+  "gary moore": {
+   "name": "Gary Moore",
+   "deezerId": 666,
+   "deezerName": "Gary Moore",
+   "fans": 328369,
+   "deezerNote": "search"
+  },
+  "jeff beck": {
+   "name": "Jeff Beck",
+   "deezerId": 3084,
+   "deezerName": "Jeff Beck",
+   "fans": 221615,
+   "deezerNote": "search"
+  },
+  "joe bonamassa": {
+   "name": "Joe Bonamassa",
+   "deezerId": 4781,
+   "deezerName": "Joe Bonamassa",
+   "fans": 561196,
+   "deezerNote": "search+2_same_name"
+  },
+  "muddy waters": {
+   "name": "Muddy Waters",
+   "deezerId": 5414,
+   "deezerName": "Muddy Waters",
+   "fans": 1463740,
+   "deezerNote": "search"
+  },
+  "albert king": {
+   "name": "Albert King",
+   "deezerId": 4192,
+   "deezerName": "Albert King",
+   "fans": 253696,
+   "deezerNote": "search"
+  },
+  "the lemon twigs": {
+   "name": "The Lemon Twigs",
+   "deezerId": 8204108,
+   "deezerName": "The Lemon Twigs",
+   "fans": 14389,
+   "deezerNote": "search"
+  },
+  "little barrie": {
+   "name": "Little Barrie",
+   "deezerId": 8542,
+   "deezerName": "Little Barrie",
+   "fans": 8732,
+   "deezerNote": "search"
+  },
+  "starcrawler": {
+   "name": "Starcrawler",
+   "deezerId": 11423308,
+   "deezerName": "Starcrawler",
+   "fans": 5038,
+   "deezerNote": "search"
+  },
+  "black pistol fire": {
+   "name": "Black Pistol Fire",
+   "deezerId": 1059974,
+   "deezerName": "Black Pistol Fire",
+   "fans": 28901,
+   "deezerNote": "search"
+  },
+  "the sheepdogs": {
+   "name": "The Sheepdogs",
+   "deezerId": 992425,
+   "deezerName": "The Sheepdogs",
+   "fans": 8787,
+   "deezerNote": "search"
+  },
+  "kadavar": {
+   "name": "Kadavar",
+   "deezerId": 2706571,
+   "deezerName": "Kadavar",
+   "fans": 31472,
+   "deezerNote": "search+1_same_name"
+  },
+  "graveyard": {
+   "name": "Graveyard",
+   "deezerId": 278887,
+   "deezerName": "Graveyard",
+   "fans": 31907,
+   "deezerNote": "search+3_same_name"
+  },
+  "dirty honey": {
+   "name": "Dirty Honey",
+   "deezerId": 14452019,
+   "deezerName": "Dirty Honey",
+   "fans": 8461,
+   "deezerNote": "search"
+  },
+  "larkin poe": {
+   "name": "Larkin Poe",
+   "deezerId": 389902,
+   "deezerName": "Larkin Poe",
+   "fans": 31403,
+   "deezerNote": "search"
+  },
+  "blues pills": {
+   "name": "Blues Pills",
+   "deezerId": 2108971,
+   "deezerName": "Blues Pills",
+   "fans": 27045,
+   "deezerNote": "search"
+  },
+  "abba": {
+   "name": "ABBA",
+   "deezerId": 180,
+   "deezerName": "ABBA",
+   "fans": 3224165,
+   "deezerNote": "search+4_same_name"
+  },
+  "elton john": {
+   "name": "Elton John",
+   "deezerId": 413,
+   "deezerName": "Elton John",
+   "fans": 3049794,
+   "deezerNote": "search+1_same_name"
+  },
+  "prince": {
+   "name": "Prince",
+   "deezerId": 1878,
+   "deezerName": "Prince",
+   "fans": 1390888,
+   "deezerNote": "search+1_same_name"
+  },
+  "stevie wonder": {
+   "name": "Stevie Wonder",
+   "deezerId": 166,
+   "deezerName": "Stevie Wonder",
+   "fans": 2480751,
+   "deezerNote": "search+1_same_name"
+  },
+  "the beach boys": {
+   "name": "The Beach Boys",
+   "deezerId": 2179,
+   "deezerName": "The Beach Boys",
+   "fans": 730026,
+   "deezerNote": "search+1_same_name"
+  },
+  "paul mccartney": {
+   "name": "Paul McCartney",
+   "deezerId": 1446,
+   "deezerName": "Paul McCartney",
+   "fans": 1815251,
+   "deezerNote": "search+1_same_name"
+  },
+  "aretha franklin": {
+   "name": "Aretha Franklin",
+   "deezerId": 2059,
+   "deezerName": "Aretha Franklin",
+   "fans": 1881865,
+   "deezerNote": "search"
+  },
+  "roy orbison": {
+   "name": "Roy Orbison",
+   "deezerId": 1892,
+   "deezerName": "Roy Orbison",
+   "fans": 424085,
+   "deezerNote": "search+1_same_name"
+  },
+  "marvin gaye": {
+   "name": "Marvin Gaye",
+   "deezerId": 1154,
+   "deezerName": "Marvin Gaye",
+   "fans": 1961398,
+   "deezerNote": "search"
+  },
+  "fleetwood mac": {
+   "name": "Fleetwood Mac",
+   "deezerId": 169,
+   "deezerName": "Fleetwood Mac",
+   "fans": 1708131,
+   "deezerNote": "search+1_same_name"
+  },
+  "billy joel": {
+   "name": "Billy Joel",
+   "deezerId": 423,
+   "deezerName": "Billy Joel",
+   "fans": 876021,
+   "deezerNote": "search+1_same_name"
+  },
+  "robbie williams": {
+   "name": "Robbie Williams",
+   "deezerId": 212,
+   "deezerName": "Robbie Williams",
+   "fans": 1926273,
+   "deezerNote": "search+2_same_name"
+  },
+  "duran duran": {
+   "name": "Duran Duran",
+   "deezerId": 596,
+   "deezerName": "Duran Duran",
+   "fans": 1299946,
+   "deezerNote": "search"
+  },
+  "depeche mode": {
+   "name": "Depeche Mode",
+   "deezerId": 545,
+   "deezerName": "Depeche Mode",
+   "fans": 3306954,
+   "deezerNote": "search+1_same_name"
+  },
+  "the police": {
+   "name": "The Police",
+   "deezerId": 1981,
+   "deezerName": "The Police",
+   "fans": 3354875,
+   "deezerNote": "search+1_same_name"
+  },
+  "tears for fears": {
+   "name": "Tears for Fears",
+   "deezerId": 1192,
+   "deezerName": "Tears for Fears",
+   "fans": 1207814,
+   "deezerNote": "search+1_same_name"
+  },
+  "gorillaz": {
+   "name": "Gorillaz",
+   "deezerId": 14,
+   "deezerName": "Gorillaz",
+   "fans": 3053957,
+   "deezerNote": "search+1_same_name"
+  },
+  "blondie": {
+   "name": "Blondie",
+   "deezerId": 425,
+   "deezerName": "Blondie",
+   "fans": 833565,
+   "deezerNote": "search+1_same_name"
+  },
+  "lorde": {
+   "name": "Lorde",
+   "deezerId": 4448485,
+   "deezerName": "Lorde",
+   "fans": 2098650,
+   "deezerNote": "search+1_same_name"
+  },
+  "weezer": {
+   "name": "Weezer",
+   "deezerId": 418,
+   "deezerName": "Weezer",
+   "fans": 738396,
+   "deezerNote": "search+1_same_name"
+  },
+  "twenty one pilots": {
+   "name": "Twenty One Pilots",
+   "deezerId": 647650,
+   "deezerName": "Twenty One Pilots",
+   "fans": 5029693,
+   "deezerNote": "search+1_same_name"
+  },
+  "the cars": {
+   "name": "The Cars",
+   "deezerId": 570,
+   "deezerName": "The Cars",
+   "fans": 152899,
+   "deezerNote": "search+1_same_name"
+  },
+  "pulp": {
+   "name": "Pulp",
+   "deezerId": 2003,
+   "deezerName": "Pulp",
+   "fans": 158708,
+   "deezerNote": "search+1_same_name"
+  },
+  "elvis costello": {
+   "name": "Elvis Costello",
+   "deezerId": 2733,
+   "deezerName": "Elvis Costello",
+   "fans": 62647,
+   "deezerNote": "search+1_same_name"
+  },
+  "new order": {
+   "name": "New Order",
+   "deezerId": 2016,
+   "deezerName": "New Order",
+   "fans": 955780,
+   "deezerNote": "search+3_same_name"
+  },
+  "lily allen": {
+   "name": "Lily Allen",
+   "deezerId": 4607,
+   "deezerName": "Lily Allen",
+   "fans": 1202110,
+   "deezerNote": "search+1_same_name"
+  },
+  "crowded house": {
+   "name": "Crowded House",
+   "deezerId": 1194,
+   "deezerName": "Crowded House",
+   "fans": 78491,
+   "deezerNote": "search"
+  },
+  "garbage": {
+   "name": "Garbage",
+   "deezerId": 485,
+   "deezerName": "Garbage",
+   "fans": 274489,
+   "deezerNote": "search+3_same_name"
+  },
+  "mgmt": {
+   "name": "MGMT",
+   "deezerId": 69627,
+   "deezerName": "MGMT",
+   "fans": 1207413,
+   "deezerNote": "search+1_same_name"
+  },
+  "devo": {
+   "name": "Devo",
+   "deezerId": 1494,
+   "deezerName": "DEVO",
+   "fans": 47596,
+   "deezerNote": "search+1_same_name"
+  },
+  "madness": {
+   "name": "Madness",
+   "deezerId": 1825,
+   "deezerName": "Madness",
+   "fans": 264212,
+   "deezerNote": "search+7_same_name"
+  },
+  "xtc": {
+   "name": "XTC",
+   "deezerId": 2158,
+   "deezerName": "XTC",
+   "fans": 25471,
+   "deezerNote": "search+2_same_name"
+  },
+  "prefab sprout": {
+   "name": "Prefab Sprout",
+   "deezerId": 3781,
+   "deezerName": "Prefab Sprout",
+   "fans": 26710,
+   "deezerNote": "search+1_same_name"
+  },
+  "fountains of wayne": {
+   "name": "Fountains of Wayne",
+   "deezerId": 1750,
+   "deezerName": "Fountains of Wayne",
+   "fans": 15331,
+   "deezerNote": "search"
+  },
+  "the zombies": {
+   "name": "The Zombies",
+   "deezerId": 6173,
+   "deezerName": "The Zombies",
+   "fans": 50005,
+   "deezerNote": "search"
+  },
+  "todd rundgren": {
+   "name": "Todd Rundgren",
+   "deezerId": 1143,
+   "deezerName": "Todd Rundgren",
+   "fans": 12186,
+   "deezerNote": "search"
+  },
+  "nilsson": {
+   "name": "Nilsson",
+   "deezerId": 1936,
+   "deezerName": "Nilsson",
+   "fans": 421,
+   "deezerNote": "search"
+  },
+  "scott walker": {
+   "name": "Scott Walker",
+   "deezerId": 7526,
+   "deezerName": "Scott Walker",
+   "fans": 13696,
+   "deezerNote": "search+4_same_name"
+  },
+  "dexys midnight runners": {
+   "name": "Dexys Midnight Runners",
+   "deezerId": 2209,
+   "deezerName": "Dexys Midnight Runners",
+   "fans": 22826,
+   "deezerNote": "search"
+  },
+  "black box recorder": {
+   "name": "Black Box Recorder",
+   "deezerId": 1916,
+   "deezerName": "Black Box Recorder",
+   "fans": 5306,
+   "deezerNote": "search"
+  },
+  "parliament": {
+   "name": "Parliament",
+   "deezerId": 909,
+   "deezerName": "Parliament",
+   "fans": 41523,
+   "deezerNote": "search+1_same_name"
+  },
+  "chic": {
+   "name": "Chic",
+   "deezerId": 2640,
+   "deezerName": "Chic",
+   "fans": 394431,
+   "deezerNote": "search+1_same_name"
+  },
+  "kraftwerk": {
+   "name": "Kraftwerk",
+   "deezerId": 926,
+   "deezerName": "Kraftwerk",
+   "fans": 275526,
+   "deezerNote": "search"
+  },
+  "al green": {
+   "name": "Al Green",
+   "deezerId": 2369,
+   "deezerName": "Al Green",
+   "fans": 449309,
+   "deezerNote": "search+1_same_name"
+  },
+  "the isley brothers": {
+   "name": "The Isley Brothers",
+   "deezerId": 732,
+   "deezerName": "The Isley Brothers",
+   "fans": 458134,
+   "deezerNote": "search+1_same_name"
+  },
+  "bill withers": {
+   "name": "Bill Withers",
+   "deezerId": 1118,
+   "deezerName": "Bill Withers",
+   "fans": 456826,
+   "deezerNote": "search+1_same_name"
+  },
+  "twrp": {
+   "name": "TWRP",
+   "deezerId": 1034849,
+   "deezerName": "TWRP",
+   "fans": 6414,
+   "deezerNote": "search"
+  },
+  "vaudeville smash": {
+   "name": "Vaudeville Smash",
+   "deezerId": 482715,
+   "deezerName": "VAUDEVILLE SMASH",
+   "fans": 673,
+   "deezerNote": "search"
+  },
+  "getdown services": {
+   "name": "Getdown Services",
+   "deezerId": 118628202,
+   "deezerName": "Getdown Services",
+   "fans": 4668,
+   "deezerNote": "search"
+  },
+  "men i trust": {
+   "name": "Men I Trust",
+   "deezerId": 6390014,
+   "deezerName": "Men I Trust",
+   "fans": 78940,
+   "deezerNote": "search"
+  },
+  "magdalena bay": {
+   "name": "Magdalena Bay",
+   "deezerId": 10468777,
+   "deezerName": "Magdalena Bay",
+   "fans": 20757,
+   "deezerNote": "search"
+  },
+  "charly bliss": {
+   "name": "Charly Bliss",
+   "deezerId": 9730874,
+   "deezerName": "Charly Bliss",
+   "fans": 1750,
+   "deezerNote": "search"
+  },
+  "hatchie": {
+   "name": "Hatchie",
+   "deezerId": 13513907,
+   "deezerName": "Hatchie",
+   "fans": 2648,
+   "deezerNote": "search"
+  },
+  "superorganism": {
+   "name": "Superorganism",
+   "deezerId": 11787877,
+   "deezerName": "Superorganism",
+   "fans": 14355,
+   "deezerNote": "search"
+  },
+  "cults": {
+   "name": "Cults",
+   "deezerId": 427690,
+   "deezerName": "cults",
+   "fans": 71216,
+   "deezerNote": "search+3_same_name"
+  },
+  "ramones": {
+   "name": "Ramones",
+   "deezerId": 1725,
+   "deezerName": "Ramones",
+   "fans": 1417712,
+   "deezerNote": "search"
+  },
+  "the clash": {
+   "name": "The Clash",
+   "deezerId": 2,
+   "deezerName": "The Clash",
+   "fans": 1691002,
+   "deezerNote": "search+4_same_name"
+  },
+  "sex pistols": {
+   "name": "Sex Pistols",
+   "deezerId": 3299,
+   "deezerName": "Sex Pistols",
+   "fans": 590065,
+   "deezerNote": "search+1_same_name"
+  },
+  "iggy pop": {
+   "name": "Iggy Pop",
+   "deezerId": 868,
+   "deezerName": "Iggy Pop",
+   "fans": 673511,
+   "deezerNote": "search+1_same_name"
+  },
+  "patti smith": {
+   "name": "Patti Smith",
+   "deezerId": 3307,
+   "deezerName": "Patti Smith",
+   "fans": 248786,
+   "deezerNote": "search+1_same_name"
+  },
+  "green day": {
+   "name": "Green Day",
+   "deezerId": 52,
+   "deezerName": "Green Day",
+   "fans": 5268864,
+   "deezerNote": "search"
+  },
+  "blink 182": {
+   "name": "Blink-182",
+   "deezerId": 409,
+   "deezerName": "blink-182",
+   "fans": 2347343,
+   "deezerNote": "search+1_same_name"
+  },
+  "my chemical romance": {
+   "name": "My Chemical Romance",
+   "deezerId": 599,
+   "deezerName": "My Chemical Romance",
+   "fans": 1850348,
+   "deezerNote": "search+1_same_name"
+  },
+  "fall out boy": {
+   "name": "Fall Out Boy",
+   "deezerId": 404,
+   "deezerName": "Fall Out Boy",
+   "fans": 2626208,
+   "deezerNote": "search"
+  },
+  "avril lavigne": {
+   "name": "Avril Lavigne",
+   "deezerId": 35,
+   "deezerName": "Avril Lavigne",
+   "fans": 5726717,
+   "deezerNote": "search+1_same_name"
+  },
+  "panic at the disco": {
+   "name": "Panic! at the Disco",
+   "deezerId": 402,
+   "deezerName": "Panic! At the Disco",
+   "fans": 1714801,
+   "deezerNote": "search+1_same_name"
+  },
+  "the jam": {
+   "name": "The Jam",
+   "deezerId": 3944,
+   "deezerName": "The Jam",
+   "fans": 240105,
+   "deezerNote": "search"
+  },
+  "buzzcocks": {
+   "name": "Buzzcocks",
+   "deezerId": 2485,
+   "deezerName": "Buzzcocks",
+   "fans": 59216,
+   "deezerNote": "search+1_same_name"
+  },
+  "idles": {
+   "name": "IDLES",
+   "deezerId": 482539,
+   "deezerName": "IDLES",
+   "fans": 85966,
+   "deezerNote": "search+2_same_name"
+  },
+  "the damned": {
+   "name": "The Damned",
+   "deezerId": 6415,
+   "deezerName": "The Damned",
+   "fans": 43164,
+   "deezerNote": "search"
+  },
+  "siouxsie and the banshees": {
+   "name": "Siouxsie and the Banshees",
+   "deezerId": 1719,
+   "deezerName": "Siouxsie and The Banshees",
+   "fans": 234098,
+   "deezerNote": "search+1_same_name"
+  },
+  "sleater kinney": {
+   "name": "Sleater-Kinney",
+   "deezerId": 1366,
+   "deezerName": "Sleater-Kinney",
+   "fans": 19336,
+   "deezerNote": "search"
+  },
+  "turnstile": {
+   "name": "Turnstile",
+   "deezerId": 1072674,
+   "deezerName": "Turnstile",
+   "fans": 54259,
+   "deezerNote": "search+2_same_name"
+  },
+  "the stooges": {
+   "name": "The Stooges",
+   "deezerId": 1610,
+   "deezerName": "The Stooges",
+   "fans": 110737,
+   "deezerNote": "search+1_same_name"
+  },
+  "violent femmes": {
+   "name": "Violent Femmes",
+   "deezerId": 411,
+   "deezerName": "Violent Femmes",
+   "fans": 50152,
+   "deezerNote": "search+1_same_name"
+  },
+  "sublime": {
+   "name": "Sublime",
+   "deezerId": 410,
+   "deezerName": "Sublime",
+   "fans": 316459,
+   "deezerNote": "search+6_same_name"
+  },
+  "the interrupters": {
+   "name": "The Interrupters",
+   "deezerId": 5945602,
+   "deezerName": "The Interrupters",
+   "fans": 39939,
+   "deezerNote": "search"
+  },
+  "television": {
+   "name": "Television",
+   "deezerId": 8213,
+   "deezerName": "Television",
+   "fans": 20583,
+   "deezerNote": "search"
+  },
+  "the replacements": {
+   "name": "The Replacements",
+   "deezerId": 3379,
+   "deezerName": "The Replacements",
+   "fans": 14985,
+   "deezerNote": "search+1_same_name"
+  },
+  "minutemen": {
+   "name": "Minutemen",
+   "deezerId": 3383,
+   "deezerName": "Minutemen",
+   "fans": 7839,
+   "deezerNote": "search+1_same_name"
+  },
+  "wire": {
+   "name": "Wire",
+   "deezerId": 8461,
+   "deezerName": "Wire",
+   "fans": 21789,
+   "deezerNote": "search+1_same_name"
+  },
+  "gang of four": {
+   "name": "Gang of Four",
+   "deezerId": 4717,
+   "deezerName": "Gang of Four",
+   "fans": 21233,
+   "deezerNote": "search"
+  },
+  "x": {
+   "name": "X",
+   "deezerId": 3400,
+   "deezerName": "X",
+   "fans": 7222,
+   "deezerNote": "search+4_same_name"
+  },
+  "wipers": {
+   "name": "Wipers",
+   "deezerId": 6909,
+   "deezerName": "Wipers",
+   "fans": 4988,
+   "deezerNote": "search+1_same_name"
+  },
+  "the undertones": {
+   "name": "The Undertones",
+   "deezerId": 3473,
+   "deezerName": "The Undertones",
+   "fans": 20904,
+   "deezerNote": "search"
+  },
+  "magazine": {
+   "name": "Magazine",
+   "deezerId": 11028,
+   "deezerName": "Magazine",
+   "fans": 9180,
+   "deezerNote": "search+4_same_name"
+  },
+  "fugazi": {
+   "name": "Fugazi",
+   "deezerId": 2873,
+   "deezerName": "Fugazi",
+   "fans": 67044,
+   "deezerNote": "search"
+  },
+  "bauhaus": {
+   "name": "Bauhaus",
+   "deezerId": 3657,
+   "deezerName": "Bauhaus",
+   "fans": 141104,
+   "deezerNote": "search+3_same_name"
+  },
+  "jeff rosenstock": {
+   "name": "Jeff Rosenstock",
+   "deezerId": 4934801,
+   "deezerName": "Jeff Rosenstock",
+   "fans": 5719,
+   "deezerNote": "search"
+  },
+  "yard act": {
+   "name": "Yard Act",
+   "deezerId": 86162722,
+   "deezerName": "Yard Act",
+   "fans": 11441,
+   "deezerNote": "search"
+  },
+  "death from above 1979": {
+   "name": "Death from Above 1979",
+   "deezerId": 1203,
+   "deezerName": "Death From Above 1979",
+   "fans": 30279,
+   "deezerNote": "search"
+  },
+  "bad brains": {
+   "name": "Bad Brains",
+   "deezerId": 8302,
+   "deezerName": "Bad Brains",
+   "fans": 66942,
+   "deezerNote": "search"
+  },
+  "minor threat": {
+   "name": "Minor Threat",
+   "deezerId": 2950,
+   "deezerName": "Minor Threat",
+   "fans": 46575,
+   "deezerNote": "search"
+  },
+  "descendents": {
+   "name": "Descendents",
+   "deezerId": 7384,
+   "deezerName": "Descendents",
+   "fans": 52086,
+   "deezerNote": "search"
+  },
+  "dead kennedys": {
+   "name": "Dead Kennedys",
+   "deezerId": 683,
+   "deezerName": "Dead Kennedys",
+   "fans": 195403,
+   "deezerNote": "search+2_same_name"
+  },
+  "converge": {
+   "name": "Converge",
+   "deezerId": 2986,
+   "deezerName": "Converge",
+   "fans": 37670,
+   "deezerNote": "search+1_same_name"
+  },
+  "refused": {
+   "name": "Refused",
+   "deezerId": 1400,
+   "deezerName": "Refused",
+   "fans": 47170,
+   "deezerNote": "search+1_same_name"
+  },
+  "american football": {
+   "name": "American Football",
+   "deezerId": 988403,
+   "deezerName": "American Football",
+   "fans": 23542,
+   "deezerNote": "search"
+  },
+  "sunny day real estate": {
+   "name": "Sunny Day Real Estate",
+   "deezerId": 3547,
+   "deezerName": "Sunny Day Real Estate",
+   "fans": 12146,
+   "deezerNote": "search"
+  },
+  "the specials": {
+   "name": "The Specials",
+   "deezerId": 1657,
+   "deezerName": "The Specials",
+   "fans": 124783,
+   "deezerNote": "search+4_same_name"
+  },
+  "nofx": {
+   "name": "NOFX",
+   "deezerId": 941,
+   "deezerName": "NOFX",
+   "fans": 234247,
+   "deezerNote": "search+1_same_name"
+  },
+  "the chats": {
+   "name": "The Chats",
+   "deezerId": 13700325,
+   "deezerName": "The Chats",
+   "fans": 12249,
+   "deezerNote": "search+2_same_name"
+  },
+  "screaming females": {
+   "name": "Screaming Females",
+   "deezerId": 402398,
+   "deezerName": "Screaming Females",
+   "fans": 4537,
+   "deezerNote": "search+1_same_name"
+  },
+  "origami angel": {
+   "name": "Origami Angel",
+   "deezerId": 12956753,
+   "deezerName": "Origami Angel",
+   "fans": 3446,
+   "deezerNote": "search"
+  },
+  "pool kids": {
+   "name": "Pool Kids",
+   "deezerId": 15332511,
+   "deezerName": "Pool Kids",
+   "fans": 1148,
+   "deezerNote": "search+3_same_name"
+  },
+  "mannequin pussy": {
+   "name": "Mannequin Pussy",
+   "deezerId": 6568023,
+   "deezerName": "Mannequin Pussy",
+   "fans": 10317,
+   "deezerNote": "search+2_same_name"
+  },
+  "pup": {
+   "name": "PUP",
+   "deezerId": 117527,
+   "deezerName": "PUP",
+   "fans": 9750,
+   "deezerNote": "search+1_same_name"
+  },
+  "chris farren": {
+   "name": "Chris Farren",
+   "deezerId": 4434690,
+   "deezerName": "Chris Farren",
+   "fans": 519,
+   "deezerNote": "search"
+  },
+  "the exploding hearts": {
+   "name": "The Exploding Hearts",
+   "deezerId": 1347806,
+   "deezerName": "The Exploding Hearts",
+   "fans": 622,
+   "deezerNote": "search"
+  },
+  "basement": {
+   "name": "Basement",
+   "deezerId": 266506,
+   "deezerName": "Basement",
+   "fans": 19003,
+   "deezerNote": "search+2_same_name"
+  },
+  "modern baseball": {
+   "name": "Modern Baseball",
+   "deezerId": 5451768,
+   "deezerName": "Modern Baseball",
+   "fans": 22596,
+   "deezerNote": "search"
+  },
+  "the linda lindas": {
+   "name": "The Linda Lindas",
+   "deezerId": 102676212,
+   "deezerName": "The Linda Lindas",
+   "fans": 7814,
+   "deezerNote": "search+2_same_name"
+  },
+  "viagra boys": {
+   "name": "Viagra Boys",
+   "deezerId": 9652812,
+   "deezerName": "Viagra Boys",
+   "fans": 42319,
+   "deezerNote": "search"
+  },
+  "black sabbath": {
+   "name": "Black Sabbath",
+   "deezerId": 647,
+   "deezerName": "Black Sabbath",
+   "fans": 3052533,
+   "deezerNote": "search+1_same_name"
+  },
+  "iron maiden": {
+   "name": "Iron Maiden",
+   "deezerId": 931,
+   "deezerName": "Iron Maiden",
+   "fans": 3805900,
+   "deezerNote": "search+1_same_name"
+  },
+  "metallica": {
+   "name": "Metallica",
+   "deezerId": 119,
+   "deezerName": "Metallica",
+   "fans": 8203115,
+   "deezerNote": "search+1_same_name"
+  },
+  "judas priest": {
+   "name": "Judas Priest",
+   "deezerId": 533,
+   "deezerName": "Judas Priest",
+   "fans": 1257402,
+   "deezerNote": "search+1_same_name"
+  },
+  "motörhead": {
+   "name": "Motörhead",
+   "deezerId": 2996,
+   "deezerName": "Motörhead",
+   "fans": 1125205,
+   "deezerNote": "search"
+  },
+  "slayer": {
+   "name": "Slayer",
+   "deezerId": 3048,
+   "deezerName": "Slayer",
+   "fans": 941015,
+   "deezerNote": "search+7_same_name"
+  },
+  "megadeth": {
+   "name": "Megadeth",
+   "deezerId": 3487,
+   "deezerName": "Megadeth",
+   "fans": 1808754,
+   "deezerNote": "search"
+  },
+  "pantera": {
+   "name": "Pantera",
+   "deezerId": 2969,
+   "deezerName": "Pantera",
+   "fans": 1627240,
+   "deezerNote": "search+1_same_name"
+  },
+  "system of a down": {
+   "name": "System of a Down",
+   "deezerId": 458,
+   "deezerName": "System of a Down",
+   "fans": 5838144,
+   "deezerNote": "search+1_same_name"
+  },
+  "linkin park": {
+   "name": "Linkin Park",
+   "deezerId": 92,
+   "deezerName": "Linkin Park",
+   "fans": 12312761,
+   "deezerNote": "search+1_same_name"
+  },
+  "avenged sevenfold": {
+   "name": "Avenged Sevenfold",
+   "deezerId": 406,
+   "deezerName": "Avenged Sevenfold",
+   "fans": 1942216,
+   "deezerNote": "search"
+  },
+  "ozzy osbourne": {
+   "name": "Ozzy Osbourne",
+   "deezerId": 823,
+   "deezerName": "Ozzy Osbourne",
+   "fans": 2619056,
+   "deezerNote": "search+1_same_name"
+  },
+  "rage against the machine": {
+   "name": "Rage Against the Machine",
+   "deezerId": 113,
+   "deezerName": "Rage Against the Machine",
+   "fans": 1993685,
+   "deezerNote": "search"
+  },
+  "evanescence": {
+   "name": "Evanescence",
+   "deezerId": 98,
+   "deezerName": "Evanescence",
+   "fans": 3802556,
+   "deezerNote": "search"
+  },
+  "gojira": {
+   "name": "Gojira",
+   "deezerId": 2993,
+   "deezerName": "Gojira",
+   "fans": 521972,
+   "deezerNote": "search+1_same_name"
+  },
+  "alice in chains": {
+   "name": "Alice in Chains",
+   "deezerId": 691,
+   "deezerName": "Alice in Chains",
+   "fans": 1308768,
+   "deezerNote": "search+1_same_name"
+  },
+  "mastodon": {
+   "name": "Mastodon",
+   "deezerId": 9267,
+   "deezerName": "Mastodon",
+   "fans": 210959,
+   "deezerNote": "search"
+  },
+  "deftones": {
+   "name": "Deftones",
+   "deezerId": 535,
+   "deezerName": "Deftones",
+   "fans": 1060869,
+   "deezerNote": "search+1_same_name"
+  },
+  "opeth": {
+   "name": "Opeth",
+   "deezerId": 2814,
+   "deezerName": "Opeth",
+   "fans": 270017,
+   "deezerNote": "search+1_same_name"
+  },
+  "lamb of god": {
+   "name": "Lamb of God",
+   "deezerId": 2216,
+   "deezerName": "Lamb of God",
+   "fans": 492290,
+   "deezerNote": "search"
+  },
+  "deafheaven": {
+   "name": "Deafheaven",
+   "deezerId": 522414,
+   "deezerName": "deafheaven",
+   "fans": 28138,
+   "deezerNote": "search"
+  },
+  "faith no more": {
+   "name": "Faith No More",
+   "deezerId": 2255,
+   "deezerName": "Faith No More",
+   "fans": 644219,
+   "deezerNote": "search"
+  },
+  "mr bungle": {
+   "name": "Mr. Bungle",
+   "deezerId": 2193,
+   "deezerName": "Mr. Bungle",
+   "fans": 52865,
+   "deezerNote": "search+1_same_name"
+  },
+  "type o negative": {
+   "name": "Type O Negative",
+   "deezerId": 824,
+   "deezerName": "Type O Negative",
+   "fans": 161577,
+   "deezerNote": "search+1_same_name"
+  },
+  "kyuss": {
+   "name": "Kyuss",
+   "deezerId": 2982,
+   "deezerName": "Kyuss",
+   "fans": 59141,
+   "deezerNote": "search"
+  },
+  "melvins": {
+   "name": "Melvins",
+   "deezerId": 3382,
+   "deezerName": "Melvins",
+   "fans": 67672,
+   "deezerNote": "search"
+  },
+  "voivod": {
+   "name": "Voivod",
+   "deezerId": 65415,
+   "deezerName": "Voivod",
+   "fans": 20909,
+   "deezerNote": "search"
+  },
+  "celtic frost": {
+   "name": "Celtic Frost",
+   "deezerId": 4810,
+   "deezerName": "Celtic Frost",
+   "fans": 34012,
+   "deezerNote": "search"
+  },
+  "agalloch": {
+   "name": "Agalloch",
+   "deezerId": 10446,
+   "deezerName": "Agalloch",
+   "fans": 24875,
+   "deezerNote": "search"
+  },
+  "cathedral": {
+   "name": "Cathedral",
+   "deezerId": 7271,
+   "deezerName": "Cathedral",
+   "fans": 10327,
+   "deezerNote": "search+1_same_name"
+  },
+  "helmet": {
+   "name": "Helmet",
+   "deezerId": 2872,
+   "deezerName": "Helmet",
+   "fans": 33480,
+   "deezerNote": "search+3_same_name"
+  },
+  "meshuggah": {
+   "name": "Meshuggah",
+   "deezerId": 2175,
+   "deezerName": "Meshuggah",
+   "fans": 132860,
+   "deezerNote": "search+1_same_name"
+  },
+  "electric wizard": {
+   "name": "Electric Wizard",
+   "deezerId": 7278,
+   "deezerName": "Electric Wizard",
+   "fans": 43845,
+   "deezerNote": "search"
+  },
+  "sleep": {
+   "name": "Sleep",
+   "deezerId": 376714021,
+   "deezerName": "Sleep",
+   "fans": 2751,
+   "deezerNote": "search"
+  },
+  "cannibal corpse": {
+   "name": "Cannibal Corpse",
+   "deezerId": 2999,
+   "deezerName": "Cannibal Corpse",
+   "fans": 332260,
+   "deezerNote": "search"
+  },
+  "death": {
+   "name": "Death",
+   "deezerId": 6254,
+   "deezerName": "Death",
+   "fans": 215980,
+   "deezerNote": "search+3_same_name"
+  },
+  "napalm death": {
+   "name": "Napalm Death",
+   "deezerId": 5110,
+   "deezerName": "Napalm Death",
+   "fans": 106159,
+   "deezerNote": "search+1_same_name"
+  },
+  "carcass": {
+   "name": "Carcass",
+   "deezerId": 4502,
+   "deezerName": "Carcass",
+   "fans": 98477,
+   "deezerNote": "search+1_same_name"
+  },
+  "at the gates": {
+   "name": "At the Gates",
+   "deezerId": 5581,
+   "deezerName": "At the Gates",
+   "fans": 33632,
+   "deezerNote": "search"
+  },
+  "enslaved": {
+   "name": "Enslaved",
+   "deezerId": 3266,
+   "deezerName": "Enslaved",
+   "fans": 39179,
+   "deezerNote": "search"
+  },
+  "candlemass": {
+   "name": "Candlemass",
+   "deezerId": 72504,
+   "deezerName": "Candlemass",
+   "fans": 33763,
+   "deezerNote": "search"
+  },
+  "boris": {
+   "name": "Boris",
+   "deezerId": 4570,
+   "deezerName": "Boris",
+   "fans": 11306,
+   "deezerNote": "search+3_same_name"
+  },
+  "helloween": {
+   "name": "Helloween",
+   "deezerId": 2582,
+   "deezerName": "Helloween",
+   "fans": 481347,
+   "deezerNote": "search"
+  },
+  "nightwish": {
+   "name": "Nightwish",
+   "deezerId": 1026,
+   "deezerName": "Nightwish",
+   "fans": 1174101,
+   "deezerNote": "search+1_same_name"
+  },
+  "symphony x": {
+   "name": "Symphony X",
+   "deezerId": 3797,
+   "deezerName": "Symphony X",
+   "fans": 98105,
+   "deezerNote": "search"
+  },
+  "dragonforce": {
+   "name": "DragonForce",
+   "deezerId": 4421,
+   "deezerName": "DragonForce",
+   "fans": 326131,
+   "deezerNote": "search"
+  },
+  "yngwie malmsteen": {
+   "name": "Yngwie Malmsteen",
+   "deezerId": 2089,
+   "deezerName": "Yngwie Malmsteen",
+   "fans": 82684,
+   "deezerNote": "search"
+  },
+  "nekrogoblikon": {
+   "name": "Nekrogoblikon",
+   "deezerId": 485726,
+   "deezerName": "Nekrogoblikon",
+   "fans": 11639,
+   "deezerNote": "search"
+  },
+  "green lung": {
+   "name": "Green Lung",
+   "deezerId": 12555676,
+   "deezerName": "Green Lung",
+   "fans": 5585,
+   "deezerNote": "search"
+  },
+  "wytch hazel": {
+   "name": "Wytch Hazel",
+   "deezerId": 1453348,
+   "deezerName": "Wytch Hazel",
+   "fans": 1658,
+   "deezerNote": "search"
+  },
+  "khemmis": {
+   "name": "Khemmis",
+   "deezerId": 8133160,
+   "deezerName": "Khemmis",
+   "fans": 4014,
+   "deezerNote": "search"
+  },
+  "svalbard": {
+   "name": "Svalbard",
+   "deezerId": 4174400,
+   "deezerName": "Svalbard",
+   "fans": 3082,
+   "deezerNote": "search+3_same_name"
+  },
+  "conjurer": {
+   "name": "Conjurer",
+   "deezerId": 8284000,
+   "deezerName": "Conjurer",
+   "fans": 2647,
+   "deezerNote": "search+1_same_name"
+  },
+  "hellripper": {
+   "name": "Hellripper",
+   "deezerId": 12925061,
+   "deezerName": "Hellripper",
+   "fans": 4653,
+   "deezerNote": "search+1_same_name"
+  },
+  "haunt": {
+   "name": "Haunt",
+   "deezerId": 226341645,
+   "deezerName": "The Haunt",
+   "fans": 2154,
+   "deezerNote": "search+2_same_name"
+  },
+  "spirit adrift": {
+   "name": "Spirit Adrift",
+   "deezerId": 9685116,
+   "deezerName": "Spirit Adrift",
+   "fans": 2797,
+   "deezerNote": "search"
+  },
+  "frozen soul": {
+   "name": "Frozen Soul",
+   "deezerId": 62453252,
+   "deezerName": "Frozen Soul",
+   "fans": 3679,
+   "deezerNote": "search"
+  },
+  "bob dylan": {
+   "name": "Bob Dylan",
+   "deezerId": 808,
+   "deezerName": "Bob Dylan",
+   "fans": 2140255,
+   "deezerNote": "search+2_same_name"
+  },
+  "leonard cohen": {
+   "name": "Leonard Cohen",
+   "deezerId": 1834,
+   "deezerName": "Leonard Cohen",
+   "fans": 744869,
+   "deezerNote": "search+1_same_name"
+  },
+  "joni mitchell": {
+   "name": "Joni Mitchell",
+   "deezerId": 3283,
+   "deezerName": "Joni Mitchell",
+   "fans": 117671,
+   "deezerNote": "search+2_same_name"
+  },
+  "johnny cash": {
+   "name": "Johnny Cash",
+   "deezerId": 405,
+   "deezerName": "Johnny Cash",
+   "fans": 1832784,
+   "deezerNote": "search"
+  },
+  "simon garfunkel": {
+   "name": "Simon & Garfunkel",
+   "deezerId": 2707,
+   "deezerName": "Simon & Garfunkel",
+   "fans": 1176143,
+   "deezerNote": "search+1_same_name"
+  },
+  "dolly parton": {
+   "name": "Dolly Parton",
+   "deezerId": 8741,
+   "deezerName": "Dolly Parton",
+   "fans": 468220,
+   "deezerNote": "search"
+  },
+  "paul simon": {
+   "name": "Paul Simon",
+   "deezerId": 1445,
+   "deezerName": "Paul Simon",
+   "fans": 248315,
+   "deezerNote": "search+1_same_name"
+  },
+  "crosby stills nash young": {
+   "name": "Crosby, Stills, Nash & Young",
+   "deezerId": 5367,
+   "deezerName": "Crosby, Stills, Nash & Young",
+   "fans": 170188,
+   "deezerNote": "search+1_same_name"
+  },
+  "grateful dead": {
+   "name": "Grateful Dead",
+   "deezerId": 1785,
+   "deezerName": "Grateful Dead",
+   "fans": 137717,
+   "deezerNote": "search+1_same_name"
+  },
+  "carole king": {
+   "name": "Carole King",
+   "deezerId": 3330,
+   "deezerName": "Carole King",
+   "fans": 82920,
+   "deezerNote": "search+1_same_name"
+  },
+  "van morrison": {
+   "name": "Van Morrison",
+   "deezerId": 2798,
+   "deezerName": "Van Morrison",
+   "fans": 207805,
+   "deezerNote": "search+1_same_name"
+  },
+  "nick cave and the bad seeds": {
+   "name": "Nick Cave and the Bad Seeds",
+   "deezerId": 1581,
+   "deezerName": "Nick Cave & The Bad Seeds",
+   "fans": 350838,
+   "deezerNote": "search"
+  },
+  "tom waits": {
+   "name": "Tom Waits",
+   "deezerId": 1128,
+   "deezerName": "Tom Waits",
+   "fans": 439487,
+   "deezerNote": "search+1_same_name"
+  },
+  "randy newman": {
+   "name": "Randy Newman",
+   "deezerId": 5679,
+   "deezerName": "Randy Newman",
+   "fans": 112322,
+   "deezerNote": "search+1_same_name"
+  },
+  "john prine": {
+   "name": "John Prine",
+   "deezerId": 80477,
+   "deezerName": "John Prine",
+   "fans": 17657,
+   "deezerNote": "search"
+  },
+  "elliott smith": {
+   "name": "Elliott Smith",
+   "deezerId": 1023,
+   "deezerName": "Elliott Smith",
+   "fans": 117795,
+   "deezerNote": "search+1_same_name"
+  },
+  "sufjan stevens": {
+   "name": "Sufjan Stevens",
+   "deezerId": 1999,
+   "deezerName": "Sufjan Stevens",
+   "fans": 275166,
+   "deezerNote": "search+1_same_name"
+  },
+  "father john misty": {
+   "name": "Father John Misty",
+   "deezerId": 1700836,
+   "deezerName": "Father John Misty",
+   "fans": 53221,
+   "deezerNote": "search"
+  },
+  "big thief": {
+   "name": "Big Thief",
+   "deezerId": 9829340,
+   "deezerName": "Big Thief",
+   "fans": 75068,
+   "deezerNote": "search"
+  },
+  "phoebe bridgers": {
+   "name": "Phoebe Bridgers",
+   "deezerId": 1058631,
+   "deezerName": "Phoebe Bridgers",
+   "fans": 213878,
+   "deezerNote": "search+1_same_name"
+  },
+  "andrew bird": {
+   "name": "Andrew Bird",
+   "deezerId": 1124,
+   "deezerName": "Andrew Bird",
+   "fans": 73066,
+   "deezerNote": "search"
+  },
+  "jeff buckley": {
+   "name": "Jeff Buckley",
+   "deezerId": 664,
+   "deezerName": "Jeff Buckley",
+   "fans": 335444,
+   "deezerNote": "search+1_same_name"
+  },
+  "the byrds": {
+   "name": "The Byrds",
+   "deezerId": 2939,
+   "deezerName": "The Byrds",
+   "fans": 71719,
+   "deezerNote": "search"
+  },
+  "buffalo springfield": {
+   "name": "Buffalo Springfield",
+   "deezerId": 905,
+   "deezerName": "Buffalo Springfield",
+   "fans": 48216,
+   "deezerNote": "search"
+  },
+  "nick drake": {
+   "name": "Nick Drake",
+   "deezerId": 2062,
+   "deezerName": "Nick Drake",
+   "fans": 104884,
+   "deezerNote": "search+1_same_name"
+  },
+  "gram parsons": {
+   "name": "Gram Parsons",
+   "deezerId": 66235,
+   "deezerName": "Gram Parsons",
+   "fans": 9284,
+   "deezerNote": "search+1_same_name"
+  },
+  "gene clark": {
+   "name": "Gene Clark",
+   "deezerId": 66382,
+   "deezerName": "Gene Clark",
+   "fans": 3716,
+   "deezerNote": "search"
+  },
+  "richard thompson": {
+   "name": "Richard Thompson",
+   "deezerId": 8512,
+   "deezerName": "Richard Thompson",
+   "fans": 6271,
+   "deezerNote": "search"
+  },
+  "judee sill": {
+   "name": "Judee Sill",
+   "deezerId": 64418,
+   "deezerName": "Judee Sill",
+   "fans": 3231,
+   "deezerNote": "search"
+  },
+  "songs ohia": {
+   "name": "Songs: Ohia",
+   "deezerId": 4367,
+   "deezerName": "Songs: Ohia",
+   "fans": 18576,
+   "deezerNote": "search+1_same_name"
+  },
+  "neutral milk hotel": {
+   "name": "Neutral Milk Hotel",
+   "deezerId": 2189,
+   "deezerName": "Neutral Milk Hotel",
+   "fans": 42072,
+   "deezerNote": "search"
+  },
+  "the mountain goats": {
+   "name": "The Mountain Goats",
+   "deezerId": 6116,
+   "deezerName": "The Mountain Goats",
+   "fans": 18387,
+   "deezerNote": "search"
+  },
+  "townes van zandt": {
+   "name": "Townes Van Zandt",
+   "deezerId": 2737,
+   "deezerName": "Townes Van Zandt",
+   "fans": 22250,
+   "deezerNote": "search"
+  },
+  "warren zevon": {
+   "name": "Warren Zevon",
+   "deezerId": 2560,
+   "deezerName": "Warren Zevon",
+   "fans": 13836,
+   "deezerNote": "search+1_same_name"
+  },
+  "the handsome family": {
+   "name": "The Handsome Family",
+   "deezerId": 13098,
+   "deezerName": "The Handsome Family",
+   "fans": 16633,
+   "deezerNote": "search+2_same_name"
+  },
+  "purple mountains": {
+   "name": "Purple Mountains",
+   "deezerId": 10893492,
+   "deezerName": "Purple Mountains",
+   "fans": 2810,
+   "deezerNote": "search"
+  },
+  "fairport convention": {
+   "name": "Fairport Convention",
+   "deezerId": 74254,
+   "deezerName": "Fairport Convention",
+   "fans": 14266,
+   "deezerNote": "search"
+  },
+  "pentangle": {
+   "name": "Pentangle",
+   "deezerId": 108402,
+   "deezerName": "Pentangle",
+   "fans": 6733,
+   "deezerNote": "search+1_same_name"
+  },
+  "the flying burrito brothers": {
+   "name": "The Flying Burrito Brothers",
+   "deezerId": 81173,
+   "deezerName": "The Flying Burrito Brothers",
+   "fans": 4671,
+   "deezerNote": "search+1_same_name"
+  },
+  "alison krauss": {
+   "name": "Alison Krauss",
+   "deezerId": 4324,
+   "deezerName": "Alison Krauss",
+   "fans": 70622,
+   "deezerNote": "search"
+  },
+  "doc watson": {
+   "name": "Doc Watson",
+   "deezerId": 94209,
+   "deezerName": "Doc Watson",
+   "fans": 8200,
+   "deezerNote": "search"
+  },
+  "the chieftains": {
+   "name": "The Chieftains",
+   "deezerId": 3332,
+   "deezerName": "The Chieftains",
+   "fans": 18780,
+   "deezerNote": "search"
+  },
+  "the dubliners": {
+   "name": "The Dubliners",
+   "deezerId": 3786,
+   "deezerName": "The Dubliners",
+   "fans": 48525,
+   "deezerNote": "search+1_same_name"
+  },
+  "steeleye span": {
+   "name": "Steeleye Span",
+   "deezerId": 103673,
+   "deezerName": "Steeleye Span",
+   "fans": 5454,
+   "deezerNote": "search"
+  },
+  "shirley collins": {
+   "name": "Shirley Collins",
+   "deezerId": 1218361,
+   "deezerName": "Shirley Collins",
+   "fans": 675,
+   "deezerNote": "search+1_same_name"
+  },
+  "gregory alan isakov": {
+   "name": "Gregory Alan Isakov",
+   "deezerId": 398727,
+   "deezerName": "Gregory Alan Isakov",
+   "fans": 42829,
+   "deezerNote": "search"
+  },
+  "andy shauf": {
+   "name": "Andy Shauf",
+   "deezerId": 201366,
+   "deezerName": "Andy Shauf",
+   "fans": 16292,
+   "deezerNote": "search"
+  },
+  "the crane wives": {
+   "name": "The Crane Wives",
+   "deezerId": 892913,
+   "deezerName": "The Crane Wives",
+   "fans": 17238,
+   "deezerNote": "search"
+  },
+  "cass mccombs": {
+   "name": "Cass McCombs",
+   "deezerId": 1594,
+   "deezerName": "Cass McCombs",
+   "fans": 9572,
+   "deezerNote": "search"
+  },
+  "laura stevenson": {
+   "name": "Laura Stevenson",
+   "deezerId": 411755,
+   "deezerName": "Laura Stevenson",
+   "fans": 1315,
+   "deezerNote": "search"
+  },
+  "sierra ferrell": {
+   "name": "Sierra Ferrell",
+   "deezerId": 109798502,
+   "deezerName": "Sierra Ferrell",
+   "fans": 6946,
+   "deezerNote": "search"
+  },
+  "jake xerxes fussell": {
+   "name": "Jake Xerxes Fussell",
+   "deezerId": 7124379,
+   "deezerName": "Jake Xerxes Fussell",
+   "fans": 2259,
+   "deezerNote": "search"
+  },
+  "bonny light horseman": {
+   "name": "Bonny Light Horseman",
+   "deezerId": 69491012,
+   "deezerName": "Bonny Light Horseman",
+   "fans": 2223,
+   "deezerNote": "search"
+  },
+  "hiss golden messenger": {
+   "name": "Hiss Golden Messenger",
+   "deezerId": 1006252,
+   "deezerName": "Hiss Golden Messenger",
+   "fans": 3107,
+   "deezerNote": "search"
+  },
+  "hand habits": {
+   "name": "Hand Habits",
+   "deezerId": 5354261,
+   "deezerName": "Hand Habits",
+   "fans": 2013,
+   "deezerNote": "search"
+  },
+  "faye webster": {
+   "name": "Faye Webster",
+   "deezerId": 5613564,
+   "deezerName": "Faye Webster",
+   "fans": 36414,
+   "deezerNote": "search"
+  },
+  "richard dawson": {
+   "name": "Richard Dawson",
+   "deezerId": 429793,
+   "deezerName": "RICHARD DAWSON",
+   "fans": 2613,
+   "deezerNote": "search"
+  },
+  "pink floyd": {
+   "name": "Pink Floyd",
+   "deezerId": 860,
+   "deezerName": "Pink Floyd",
+   "fans": 6866616,
+   "deezerNote": "search+1_same_name"
+  },
+  "rush": {
+   "name": "Rush",
+   "deezerId": 8686,
+   "deezerName": "Rush",
+   "fans": 531089,
+   "deezerNote": "search+5_same_name"
+  },
+  "kate bush": {
+   "name": "Kate Bush",
+   "deezerId": 1049,
+   "deezerName": "Kate Bush",
+   "fans": 407771,
+   "deezerNote": "search+1_same_name"
+  },
+  "genesis": {
+   "name": "Genesis",
+   "deezerId": 3037,
+   "deezerName": "Genesis",
+   "fans": 1209261,
+   "deezerNote": "search+10_same_name"
+  },
+  "muse": {
+   "name": "Muse",
+   "deezerId": 705,
+   "deezerName": "Muse",
+   "fans": 5070915,
+   "deezerNote": "search+5_same_name"
+  },
+  "tool": {
+   "name": "Tool",
+   "deezerId": 689,
+   "deezerName": "TOOL",
+   "fans": 547017,
+   "deezerNote": "search+2_same_name"
+  },
+  "peter gabriel": {
+   "name": "Peter Gabriel",
+   "deezerId": 1048,
+   "deezerName": "Peter Gabriel",
+   "fans": 525004,
+   "deezerNote": "search+1_same_name"
+  },
+  "electric light orchestra": {
+   "name": "Electric Light Orchestra",
+   "deezerId": 207,
+   "deezerName": "Electric Light Orchestra",
+   "fans": 480479,
+   "deezerNote": "search+1_same_name"
+  },
+  "steely dan": {
+   "name": "Steely Dan",
+   "deezerId": 1156,
+   "deezerName": "Steely Dan",
+   "fans": 140530,
+   "deezerNote": "search"
+  },
+  "dream theater": {
+   "name": "Dream Theater",
+   "deezerId": 828,
+   "deezerName": "Dream Theater",
+   "fans": 596050,
+   "deezerNote": "search+1_same_name"
+  },
+  "king crimson": {
+   "name": "King Crimson",
+   "deezerId": 1994,
+   "deezerName": "King Crimson",
+   "fans": 174219,
+   "deezerNote": "search"
+  },
+  "porcupine tree": {
+   "name": "Porcupine Tree",
+   "deezerId": 4069,
+   "deezerName": "Porcupine Tree",
+   "fans": 145455,
+   "deezerNote": "search+1_same_name"
+  },
+  "the mars volta": {
+   "name": "The Mars Volta",
+   "deezerId": 1211,
+   "deezerName": "The Mars Volta",
+   "fans": 108403,
+   "deezerNote": "search"
+  },
+  "camel": {
+   "name": "Camel",
+   "deezerId": 12826,
+   "deezerName": "Camel",
+   "fans": 52803,
+   "deezerNote": "search+2_same_name"
+  },
+  "mike oldfield": {
+   "name": "Mike Oldfield",
+   "deezerId": 990,
+   "deezerName": "Mike Oldfield",
+   "fans": 132374,
+   "deezerNote": "search"
+  },
+  "the moody blues": {
+   "name": "The Moody Blues",
+   "deezerId": 4212,
+   "deezerName": "The Moody Blues",
+   "fans": 97492,
+   "deezerNote": "search+1_same_name"
+  },
+  "king gizzard and the lizard wizard": {
+   "name": "King Gizzard and the Lizard Wizard",
+   "deezerId": 3973121,
+   "deezerName": "King Gizzard & The Lizard Wizard",
+   "fans": 95413,
+   "deezerNote": "search"
+  },
+  "the alan parsons project": {
+   "name": "The Alan Parsons Project",
+   "deezerId": 3702,
+   "deezerName": "The Alan Parsons Project",
+   "fans": 302523,
+   "deezerNote": "search+2_same_name"
+  },
+  "david gilmour": {
+   "name": "David Gilmour",
+   "deezerId": 5114,
+   "deezerName": "David Gilmour",
+   "fans": 499546,
+   "deezerNote": "search+1_same_name"
+  },
+  "van der graaf generator": {
+   "name": "Van der Graaf Generator",
+   "deezerId": 5154,
+   "deezerName": "Van der Graaf Generator",
+   "fans": 23573,
+   "deezerNote": "search"
+  },
+  "gentle giant": {
+   "name": "Gentle Giant",
+   "deezerId": 1679,
+   "deezerName": "Gentle Giant",
+   "fans": 32552,
+   "deezerNote": "search"
+  },
+  "can": {
+   "name": "Can",
+   "deezerId": 2344,
+   "deezerName": "CAN",
+   "fans": 32485,
+   "deezerNote": "search+4_same_name"
+  },
+  "talk talk": {
+   "name": "Talk Talk",
+   "deezerId": 8215,
+   "deezerName": "Talk Talk",
+   "fans": 215042,
+   "deezerNote": "search"
+  },
+  "caravan": {
+   "name": "Caravan",
+   "deezerId": 3710,
+   "deezerName": "Caravan",
+   "fans": 15457,
+   "deezerNote": "search+3_same_name"
+  },
+  "hawkwind": {
+   "name": "Hawkwind",
+   "deezerId": 9920,
+   "deezerName": "Hawkwind",
+   "fans": 23945,
+   "deezerNote": "search"
+  },
+  "squid": {
+   "name": "Squid",
+   "deezerId": 805030,
+   "deezerName": "Squid",
+   "fans": 10599,
+   "deezerNote": "search+3_same_name"
+  },
+  "procol harum": {
+   "name": "Procol Harum",
+   "deezerId": 2053,
+   "deezerName": "Procol Harum",
+   "fans": 43202,
+   "deezerNote": "search"
+  },
+  "focus": {
+   "name": "Focus",
+   "deezerId": 3344,
+   "deezerName": "Focus",
+   "fans": 12561,
+   "deezerNote": "search+4_same_name"
+  },
+  "magma": {
+   "name": "Magma",
+   "deezerId": 11111,
+   "deezerName": "Magma",
+   "fans": 28137,
+   "deezerNote": "search+6_same_name"
+  },
+  "snarky puppy": {
+   "name": "Snarky Puppy",
+   "deezerId": 471526,
+   "deezerName": "Snarky Puppy",
+   "fans": 84485,
+   "deezerNote": "search"
+  },
+  "mahavishnu orchestra": {
+   "name": "Mahavishnu Orchestra",
+   "deezerId": 16734,
+   "deezerName": "Mahavishnu Orchestra",
+   "fans": 18977,
+   "deezerNote": "search"
+  },
+  "riverside": {
+   "name": "Riverside",
+   "deezerId": 15972,
+   "deezerName": "Riverside",
+   "fans": 43814,
+   "deezerNote": "search+4_same_name"
+  },
+  "haken": {
+   "name": "Haken",
+   "deezerId": 427183,
+   "deezerName": "Haken",
+   "fans": 36174,
+   "deezerNote": "search"
+  },
+  "leprous": {
+   "name": "Leprous",
+   "deezerId": 261790,
+   "deezerName": "Leprous",
+   "fans": 44874,
+   "deezerNote": "search+1_same_name"
+  },
+  "big big train": {
+   "name": "Big Big Train",
+   "deezerId": 3933351,
+   "deezerName": "Big Big Train",
+   "fans": 6169,
+   "deezerNote": "search"
+  },
+  "animals as leaders": {
+   "name": "Animals as Leaders",
+   "deezerId": 419615,
+   "deezerName": "Animals as Leaders",
+   "fans": 68704,
+   "deezerNote": "search"
+  },
+  "bent knee": {
+   "name": "Bent Knee",
+   "deezerId": 5551224,
+   "deezerName": "Bent Knee",
+   "fans": 2281,
+   "deezerNote": "search"
+  },
+  "thank you scientist": {
+   "name": "Thank You Scientist",
+   "deezerId": 416116,
+   "deezerName": "Thank You Scientist",
+   "fans": 8743,
+   "deezerNote": "search"
+  },
+  "plini": {
+   "name": "Plini",
+   "deezerId": 7003277,
+   "deezerName": "Plini",
+   "fans": 23439,
+   "deezerNote": "search"
+  },
+  "chon": {
+   "name": "Chon",
+   "deezerId": 5523798,
+   "deezerName": "Chon",
+   "fans": 16461,
+   "deezerNote": "search+2_same_name"
+  },
+  "covet": {
+   "name": "Covet",
+   "deezerId": 1444150,
+   "deezerName": "Covet",
+   "fans": 8807,
+   "deezerNote": "search+3_same_name"
+  },
+  "elder": {
+   "name": "Elder",
+   "deezerId": 365198,
+   "deezerName": "Elder",
+   "fans": 12988,
+   "deezerNote": "search+1_same_name"
+  },
+  "kikagaku moyo": {
+   "name": "Kikagaku Moyo",
+   "deezerId": 5795233,
+   "deezerName": "Kikagaku Moyo",
+   "fans": 11357,
+   "deezerNote": "search"
+  },
+  "moon safari": {
+   "name": "Moon Safari",
+   "deezerId": 5297985,
+   "deezerName": "Moon Safari",
+   "fans": 1046,
+   "deezerNote": "search"
+  },
+  "pure reason revolution": {
+   "name": "Pure Reason Revolution",
+   "deezerId": 412334,
+   "deezerName": "Pure Reason Revolution",
+   "fans": 4440,
+   "deezerNote": "search"
+  },
+  "the tangent": {
+   "name": "The Tangent",
+   "deezerId": 619188,
+   "deezerName": "The Tangent",
+   "fans": 1880,
+   "deezerNote": "search+1_same_name"
+  },
+  "knifeworld": {
+   "name": "Knifeworld",
+   "deezerId": 281563,
+   "deezerName": "Knifeworld",
+   "fans": 441,
+   "deezerNote": "search"
+  },
+  "michael jackson": {
+   "name": "Michael Jackson",
+   "deezerId": 259,
+   "deezerName": "Michael Jackson",
+   "fans": 13365849,
+   "deezerNote": "search+2_same_name"
+  },
+  "marilyn manson": {
+   "name": "Marilyn Manson",
+   "deezerId": 482,
+   "deezerName": "Marilyn Manson",
+   "fans": 1718188,
+   "deezerNote": "search"
+  },
+  "rammstein": {
+   "name": "Rammstein",
+   "deezerId": 464,
+   "deezerName": "Rammstein",
+   "fans": 2743902,
+   "deezerNote": "search"
+  },
+  "kanye west": {
+   "name": "Kanye West",
+   "deezerId": 230,
+   "deezerName": "Kanye West",
+   "fans": 4576741,
+   "deezerNote": "search+1_same_name"
+  },
+  "brand new": {
+   "name": "Brand New",
+   "deezerId": 946,
+   "deezerName": "Brand New",
+   "fans": 53950,
+   "deezerNote": "search"
+  },
+  "neurosis": {
+   "name": "Neurosis",
+   "deezerId": 2981,
+   "deezerName": "Neurosis",
+   "fans": 31551,
+   "deezerNote": "search+2_same_name"
+  },
+  "lostprophets": {
+   "name": "Lostprophets",
+   "deezerId": 704,
+   "deezerName": "Lostprophets",
+   "fans": 55127,
+   "deezerNote": "search"
+  },
+  "burzum": {
+   "name": "Burzum",
+   "deezerId": 1095,
+   "deezerName": "Burzum",
+   "fans": 52818,
+   "deezerNote": "search"
+  },
+  "mayhem": {
+   "name": "Mayhem",
+   "deezerId": 6696,
+   "deezerName": "Mayhem",
+   "fans": 85562,
+   "deezerNote": "search+5_same_name"
+  },
+  "emperor": {
+   "name": "Emperor",
+   "deezerId": 5175,
+   "deezerName": "Emperor",
+   "fans": 59797,
+   "deezerNote": "search+3_same_name"
+  },
+  "ryan adams": {
+   "name": "Ryan Adams",
+   "deezerId": 1225,
+   "deezerName": "Ryan Adams",
+   "fans": 61433,
+   "deezerNote": "search"
+  },
+  "bones garage": {
+   "name": "Bones Garage",
+   "deezerId": 12518806,
+   "deezerName": "Bones Garage",
+   "fans": 92,
+   "deezerNote": "search"
+  },
+  "grey": {
+   "name": "Grey",
+   "deezerId": 86338342,
+   "deezerName": "Grey",
+   "fans": 22241,
+   "deezerNote": "search+4_same_name"
+  },
+  "no point baby": {
+   "name": "No Point Baby",
+   "deezerId": 71067762,
+   "deezerName": "No Point Baby",
+   "fans": 3,
+   "deezerNote": "search"
+  },
+  "aviv guedj": {
+   "name": "Aviv Guedj",
+   "deezerId": 9049424,
+   "deezerName": "Aviv Guedj",
+   "fans": 290,
+   "deezerNote": "search"
+  },
+  "yehu yaron": {
+   "name": "Yehu Yaron",
+   "deezerId": 1461995,
+   "deezerName": "Yehu Yaron",
+   "fans": 620,
+   "deezerNote": "search"
+  },
+  "girafot": {
+   "name": "Girafot",
+   "deezerId": 1001373,
+   "deezerName": "Girafot",
+   "fans": 2080,
+   "deezerNote": "search"
+  },
+  "algier": {
+   "name": "Algier",
+   "fans": null,
+   "deezerNote": "no_name_match",
+   "deezerCandidates": [
+    "Algiers (id 7788142, fans 6811)",
+    "The Algiers (id 346611541, fans 1)",
+    "Algiers Brass Band (id 453963, fans 12)"
+   ]
+  },
+  "metutelet fuko": {
+   "name": "Metutelet Fuko",
+   "fans": null,
+   "deezerNote": "no_name_match",
+   "deezerCandidates": []
+  },
+  "yoni deutsch": {
+   "name": "Yoni Deutsch",
+   "fans": null,
+   "deezerNote": "no_name_match",
+   "deezerCandidates": [
+    "Yin & Jan - Deutsch (id 370586402, fans 9)",
+    "Yani & Yogi - Deutsch (id 356735162, fans 0)"
+   ]
+  },
+  "pacifica": {
+   "name": "Pacifica",
+   "deezerId": 219242345,
+   "deezerName": "Pacifica",
+   "fans": 3341,
+   "deezerNote": "search+2_same_name"
+  },
+  "angine de poitrine": {
+   "name": "Angine de Poitrine",
+   "deezerId": 268295892,
+   "deezerName": "Angine de Poitrine",
+   "fans": 42545,
+   "deezerNote": "search"
+  },
+  "men an tol": {
+   "name": "Men An Tol",
+   "deezerId": 161792092,
+   "deezerName": "Men An Tol",
+   "fans": 117,
+   "deezerNote": "search"
+  },
+  "station model violence": {
+   "name": "Station Model Violence",
+   "deezerId": 356993292,
+   "deezerName": "Station Model Violence",
+   "fans": 155,
+   "deezerNote": "search"
+  }
+ }
+}

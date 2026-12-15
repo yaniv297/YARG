@@ -176,7 +176,7 @@
    "branches": [
     "alternative rock",
     "synth pop",
-    "grunge & 90s rock"
+    "art rock"
    ],
    "tagsUsed": [
     "rock",
@@ -275,8 +275,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "modern pop"
+    "modern pop",
+    "jangle & indie pop"
    ],
    "tagsUsed": [
     "rock",
@@ -573,8 +573,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "post-punk"
+    "post-punk",
+    "britpop"
    ],
    "tagsUsed": [
     "indie rock",
@@ -673,8 +673,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "garage revival"
+    "garage revival",
+    "proto-punk & garage"
    ],
    "tagsUsed": [
     "indie rock",
@@ -774,7 +774,7 @@
    "branches": [
     "alternative rock",
     "britpop",
-    "grunge & 90s rock"
+    "modern pop"
    ],
    "tagsUsed": [
     "rock",
@@ -874,7 +874,7 @@
    "branches": [
     "alternative rock",
     "chamber folk",
-    "grunge & 90s rock"
+    "art rock"
    ],
    "tagsUsed": [
     "indie rock",
@@ -973,8 +973,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "post-punk"
+    "post-punk",
+    "goth & post-punk"
    ],
    "tagsUsed": [
     "indie rock",
@@ -1072,7 +1072,7 @@
    "branches": [
     "britpop",
     "alternative rock",
-    "grunge & 90s rock"
+    "modern pop"
    ],
    "tagsUsed": [
     "britpop",
@@ -1268,8 +1268,8 @@
     "prog": 0
    },
    "branches": [
-    "grunge & 90s rock",
     "alternative rock",
+    "grunge & 90s rock",
     "shoegaze & dream pop"
    ],
    "tagsUsed": [
@@ -1370,7 +1370,7 @@
    "branches": [
     "alternative rock",
     "slacker & lo-fi",
-    "grunge & 90s rock"
+    "us underground"
    ],
    "tagsUsed": [
     "indie rock",
@@ -1564,8 +1564,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "slacker & lo-fi"
+    "slacker & lo-fi",
+    "jangle & indie pop"
    ],
    "tagsUsed": [
     "indie rock",
@@ -1726,13 +1726,13 @@
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 2,
+    "folk": 1,
     "prog": 0
    },
    "branches": [
     "alternative rock",
     "troubadours",
-    "grunge & 90s rock"
+    "art rock"
    ],
    "tagsUsed": [
     "alternative",
@@ -1828,7 +1828,6 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
     "shoegaze & dream pop"
    ],
    "tagsUsed": [
@@ -2211,11 +2210,11 @@
    "stature": 5,
    "affinities": {
     "indie": 3,
-    "rock": 1,
+    "rock": 2,
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
@@ -2414,13 +2413,13 @@
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
     "alternative rock",
-    "troubadours",
-    "jangle & indie pop"
+    "jangle & indie pop",
+    "troubadours"
    ],
    "tagsUsed": [
     "indie rock",
@@ -2608,12 +2607,12 @@
    "playcount": 189523672,
    "stature": 4,
    "affinities": {
-    "indie": 2,
-    "rock": 1,
-    "pop": 0,
+    "indie": 3,
+    "rock": 2,
+    "pop": 2,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
@@ -2715,7 +2714,7 @@
    "branches": [
     "britpop",
     "alternative rock",
-    "grunge & 90s rock"
+    "glam"
    ],
    "tagsUsed": [
     "britpop",
@@ -3088,7 +3087,6 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
     "funk pop"
    ],
    "tagsUsed": [
@@ -3586,8 +3584,7 @@
    },
    "branches": [
     "shoegaze & dream pop",
-    "alternative rock",
-    "grunge & 90s rock"
+    "alternative rock"
    ],
    "tagsUsed": [
     "shoegaze",
@@ -3740,11 +3737,11 @@
    "stature": 3,
    "affinities": {
     "indie": 3,
-    "rock": 0,
+    "rock": 1,
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 2,
+    "folk": 1,
     "prog": 0
    },
    "branches": [
@@ -3869,8 +3866,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "power pop"
+    "power pop",
+    "77 punk"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -4700,8 +4697,8 @@
    },
    "branches": [
     "jangle & indie pop",
-    "troubadours",
-    "alternative rock"
+    "alternative rock",
+    "troubadours"
    ],
    "tagsUsed": [
     "indie pop",
@@ -5814,11 +5811,11 @@
    "stature": 4,
    "affinities": {
     "indie": 0,
-    "rock": 2,
+    "rock": 3,
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
@@ -6407,7 +6404,7 @@
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
@@ -6504,7 +6501,7 @@
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
@@ -6801,8 +6798,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "funk pop"
+    "funk pop",
+    "77 punk"
    ],
    "tagsUsed": [
     "rock",
@@ -7097,8 +7094,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "proto-punk & garage"
+    "proto-punk & garage",
+    "garage revival"
    ],
    "tagsUsed": [
     "rock",
@@ -7395,8 +7392,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "post-punk"
+    "post-punk",
+    "modern pop"
    ],
    "tagsUsed": [
     "indie",
@@ -7691,8 +7688,7 @@
    },
    "branches": [
     "britpop",
-    "alternative rock",
-    "grunge & 90s rock"
+    "alternative rock"
    ],
    "tagsUsed": [
     "britpop",
@@ -8235,8 +8231,7 @@
    },
    "branches": [
     "77 punk",
-    "alternative rock",
-    "grunge & 90s rock"
+    "alternative rock"
    ],
    "tagsUsed": [
     "punk rock",
@@ -8270,7 +8265,7 @@
    "branches": [
     "britpop",
     "alternative rock",
-    "grunge & 90s rock"
+    "classic hard rock"
    ],
    "tagsUsed": [
     "rock",
@@ -8327,7 +8322,7 @@
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 2,
+    "folk": 1,
     "prog": 0
    },
    "branches": [
@@ -8412,8 +8407,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "garage revival"
+    "garage revival",
+    "proto-punk & garage"
    ],
    "tagsUsed": [
     "rock",
@@ -8479,13 +8474,13 @@
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
     "classic rock songwriting",
-    "troubadours",
-    "glam"
+    "glam",
+    "troubadours"
    ],
    "tagsUsed": [
     "rock",
@@ -9967,10 +9962,10 @@
    "affinities": {
     "indie": 0,
     "rock": 3,
-    "pop": 0,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
@@ -10162,7 +10157,7 @@
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
@@ -10453,13 +10448,13 @@
     "pop": 1,
     "punk": 0,
     "metal": 0,
-    "folk": 2,
+    "folk": 1,
     "prog": 0
    },
    "branches": [
     "classic rock songwriting",
-    "troubadours",
-    "modern pop"
+    "modern pop",
+    "troubadours"
    ],
    "tagsUsed": [
     "classic rock",
@@ -10556,7 +10551,7 @@
    "branches": [
     "modern pop",
     "britpop",
-    "troubadours"
+    "alternative rock"
    ],
    "tagsUsed": [
     "pop",
@@ -11340,8 +11335,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "power pop"
+    "power pop",
+    "college & modern punk"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -11637,7 +11632,7 @@
    "branches": [
     "britpop",
     "alternative rock",
-    "grunge & 90s rock"
+    "jangle & indie pop"
    ],
    "tagsUsed": [
     "britpop",
@@ -11733,8 +11728,8 @@
    },
    "branches": [
     "synth pop",
-    "troubadours",
-    "post-punk"
+    "post-punk",
+    "classic rock songwriting"
    ],
    "tagsUsed": [
     "new wave",
@@ -12738,11 +12733,11 @@
    "stature": 4,
    "affinities": {
     "indie": 0,
-    "rock": 2,
+    "rock": 3,
     "pop": 1,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
@@ -12814,18 +12809,18 @@
    "playcount": 15176957,
    "stature": 3,
    "affinities": {
-    "indie": 1,
-    "rock": 0,
-    "pop": 1,
+    "indie": 2,
+    "rock": 1,
+    "pop": 2,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
-    "prog": 2
+    "folk": 2,
+    "prog": 3
    },
    "branches": [
     "avant & fusion",
-    "troubadours",
-    "art rock"
+    "art rock",
+    "troubadours"
    ],
    "tagsUsed": [
     "singer-songwriter",
@@ -15651,8 +15646,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "post-punk"
+    "post-punk",
+    "goth & post-punk"
    ],
    "tagsUsed": [
     "alternative",
@@ -17142,7 +17137,7 @@
    "branches": [
     "college & modern punk",
     "alternative rock",
-    "grunge & 90s rock"
+    "us underground"
    ],
    "tagsUsed": [
     "emo",
@@ -17601,12 +17596,12 @@
    "playcount": 1227785,
    "stature": 1,
    "affinities": {
-    "indie": 3,
+    "indie": 2,
     "rock": 0,
-    "pop": 2,
+    "pop": 3,
     "punk": 0,
     "metal": 0,
-    "folk": 1,
+    "folk": 0,
     "prog": 0
    },
    "branches": [
@@ -18875,7 +18870,7 @@
    "branches": [
     "nu & alt metal",
     "alternative rock",
-    "grunge & 90s rock"
+    "modern heavy"
    ],
    "tagsUsed": [
     "nu metal",
@@ -19166,8 +19161,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "modern heavy"
+    "modern heavy",
+    "nu & alt metal"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -20055,8 +20050,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "modern heavy"
+    "modern heavy",
+    "nu & alt metal"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -22127,7 +22122,7 @@
    "stature": 5,
    "affinities": {
     "indie": 0,
-    "rock": 1,
+    "rock": 2,
     "pop": 0,
     "punk": 0,
     "metal": 0,
@@ -22715,7 +22710,7 @@
    "affinities": {
     "indie": 0,
     "rock": 1,
-    "pop": 0,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
     "folk": 3,
@@ -22940,8 +22935,8 @@
    "stature": 4,
    "affinities": {
     "indie": 0,
-    "rock": 0,
-    "pop": 1,
+    "rock": 1,
+    "pop": 2,
     "punk": 0,
     "metal": 0,
     "folk": 3,
@@ -23000,11 +22995,11 @@
    "stature": 4,
    "affinities": {
     "indie": 0,
-    "rock": 2,
+    "rock": 3,
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
@@ -23184,16 +23179,16 @@
    "stature": 4,
    "affinities": {
     "indie": 1,
-    "rock": 2,
-    "pop": 0,
+    "rock": 3,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 1
    },
    "branches": [
-    "troubadours",
     "southern & boogie",
+    "troubadours",
     "avant & fusion"
    ],
    "tagsUsed": [
@@ -23280,11 +23275,11 @@
    "stature": 4,
    "affinities": {
     "indie": 0,
-    "rock": 0,
-    "pop": 1,
+    "rock": 2,
+    "pop": 3,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
@@ -23461,7 +23456,7 @@
    "stature": 5,
    "affinities": {
     "indie": 2,
-    "rock": 0,
+    "rock": 1,
     "pop": 0,
     "punk": 0,
     "metal": 0,
@@ -23859,8 +23854,8 @@
    "stature": 4,
    "affinities": {
     "indie": 2,
-    "rock": 0,
-    "pop": 0,
+    "rock": 1,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
     "folk": 3,
@@ -23933,17 +23928,16 @@
    "stature": 5,
    "affinities": {
     "indie": 1,
-    "rock": 2,
-    "pop": 0,
+    "rock": 3,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
     "troubadours",
-    "alternative rock",
-    "grunge & 90s rock"
+    "alternative rock"
    ],
    "tagsUsed": [
     "singer-songwriter",
@@ -24321,7 +24315,7 @@
    "stature": 2,
    "affinities": {
     "indie": 0,
-    "rock": 0,
+    "rock": 1,
     "pop": 0,
     "punk": 0,
     "metal": 0,
@@ -24353,7 +24347,7 @@
    "stature": 2,
    "affinities": {
     "indie": 0,
-    "rock": 0,
+    "rock": 1,
     "pop": 0,
     "punk": 0,
     "metal": 0,
@@ -24565,12 +24559,12 @@
    "playcount": 90729825,
    "stature": 4,
    "affinities": {
-    "indie": 2,
+    "indie": 3,
     "rock": 0,
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
@@ -24638,8 +24632,8 @@
     "prog": 0
    },
    "branches": [
-    "troubadours",
-    "country & americana"
+    "country & americana",
+    "troubadours"
    ],
    "tagsUsed": [
     "folk",
@@ -24683,11 +24677,11 @@
    "stature": 3,
    "affinities": {
     "indie": 0,
-    "rock": 2,
-    "pop": 0,
+    "rock": 3,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
@@ -24821,8 +24815,8 @@
    },
    "branches": [
     "country & americana",
-    "troubadours",
-    "alternative rock"
+    "alternative rock",
+    "troubadours"
    ],
    "tagsUsed": [
     "alt-country",
@@ -25333,8 +25327,8 @@
    "stature": 3,
    "affinities": {
     "indie": 1,
-    "rock": 0,
-    "pop": 0,
+    "rock": 1,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
     "folk": 3,
@@ -25567,8 +25561,8 @@
     "prog": 0
    },
    "branches": [
-    "troubadours",
     "modern indie folk",
+    "troubadours",
     "jangle & indie pop"
    ],
    "tagsUsed": [
@@ -25887,16 +25881,16 @@
    "stature": 5,
    "affinities": {
     "indie": 2,
-    "rock": 1,
-    "pop": 2,
+    "rock": 2,
+    "pop": 3,
     "punk": 0,
     "metal": 0,
-    "folk": 3,
+    "folk": 2,
     "prog": 0
    },
    "branches": [
-    "troubadours",
     "modern pop",
+    "troubadours",
     "alternative rock"
    ],
    "tagsUsed": [
@@ -26093,7 +26087,7 @@
    "branches": [
     "alternative rock",
     "prog rock",
-    "grunge & 90s rock"
+    "space rock"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -26284,17 +26278,17 @@
    "stature": 4,
    "affinities": {
     "indie": 0,
-    "rock": 2,
-    "pop": 0,
+    "rock": 3,
+    "pop": 1,
     "punk": 0,
     "metal": 0,
     "folk": 1,
-    "prog": 3
+    "prog": 2
    },
    "branches": [
     "prog rock",
-    "troubadours",
-    "classic rock songwriting"
+    "classic rock songwriting",
+    "troubadours"
    ],
    "tagsUsed": [
     "progressive rock",
@@ -29139,8 +29133,8 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
-    "college & modern punk"
+    "college & modern punk",
+    "modern heavy"
    ],
    "tagsUsed": [
     "alternative rock",
@@ -29360,8 +29354,8 @@
     "prog": 0
    },
    "branches": [
-    "troubadours",
     "country & americana",
+    "troubadours",
     "alternative rock"
    ],
    "tagsUsed": [
@@ -29502,12 +29496,12 @@
    "playcount": 43030,
    "stature": 1,
    "affinities": {
-    "indie": 3,
+    "indie": 2,
     "rock": 3,
     "pop": 0,
     "punk": 0,
     "metal": 0,
-    "folk": 2,
+    "folk": 1,
     "prog": 0
    },
    "branches": [
@@ -29540,7 +29534,6 @@
    },
    "branches": [
     "alternative rock",
-    "grunge & 90s rock",
     "space rock"
    ],
    "tagsUsed": [

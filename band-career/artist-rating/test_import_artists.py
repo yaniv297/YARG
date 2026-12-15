@@ -71,7 +71,8 @@ def run(tmp, overrides=""):
     ov = tmp / "overrides.csv"
     ov.write_text("artist_key,field,value\n" + overrides)
     p = subprocess.run([sys.executable, str(HERE / "import_artists.py"), "--replies", str(tmp / "replies"),
-                        "--out", str(out), "--overrides", str(ov)], capture_output=True, text=True)
+                        "--out", str(out), "--overrides", str(ov),
+                        "--measured", str(tmp / "no-measured.csv")], capture_output=True, text=True)
     return p.returncode, p.stdout + p.stderr, out
 
 

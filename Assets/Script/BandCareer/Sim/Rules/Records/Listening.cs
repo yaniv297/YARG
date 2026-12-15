@@ -211,6 +211,7 @@ namespace BandCareer.Sim
                         }
                     }
 
+                    Eras.TookTo(world, s, sc, engagedFans); // T91: fans who took to it attach to the current era
                     aud.FansHeard += fanNew + newFans;
                     aud.PublicAware += publicNew - newFans;
                     ReputationFromListening(world, s, rec, sc, fanNew, appeal + t.FanWarmth, F);
@@ -574,6 +575,7 @@ namespace BandCareer.Sim
             int london = (int) Math.Round(n * t.LondonShare);
             f.Casual += london;
             f.ElsewhereCasual += n - london;
+            Eras.Discovered(s, sceneId, n); // T91
         }
 
         /// <summary>London fans who hear the record now know the song, and their attachment moves with how much they like it (S1-rules 4.7).</summary>

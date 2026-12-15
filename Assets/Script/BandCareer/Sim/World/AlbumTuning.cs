@@ -274,9 +274,17 @@ namespace BandCareer.Sim
         public double LowPenalty = 0.12;
         public double MidPenalty = 0.03;
         public double HighBonus = 0.05;
-        /// <summary>Low-tolerance fans who heard it and didn't take to it lapse at LapseRate x felt change; devoted ones only after sustained change, at DevotedLapse of that.</summary>
+        /// <summary>Low-tolerance fans who heard it and didn't take to it lapse at LapseRate x felt change.</summary>
         public double LapseRate = 0.3;
-        public double DevotedLapse = 0.3;
+        /// <summary>
+        /// FANS T91, who drifts over a change: engaged fans by tier, weighted by these (devoted fans are the most resilient:
+        /// curious, patient, attached to the artist). After sustained change (several releases away) devoted fans weigh
+        /// LapseDevotedSustained instead. Dormant fans haven't heard it, so they never drift over it. Replaces devotedLapse.
+        /// </summary>
+        public double LapseCasual = 1.0;
+        public double LapseEstablished = 0.4;
+        public double LapseDevoted = 0.05;
+        public double LapseDevotedSustained = 0.3;
         /// <summary>Change counts as sustained within this many weeks of a new era, or while changed releases already weigh half of album.eraSustain.</summary>
         public int SustainedWeeks = 52;
         /// <summary>Lapsed fans hear a fresh release at LapsedFollow x its pull on the following; ReturnShare of those who like it come back.</summary>

@@ -45,5 +45,7 @@ namespace BandCareer.Sim
         /// midpoint) times its size; this floor keeps a little cross-scene discovery always possible.
         /// </summary>
         public double SpillCompatFloor = 0.05;
+        /// <summary>FANS T91: share of the fans who took to a release from the current era who become attached to that era.</summary>
+        public double EraJoinShare = 0.5;
     }
 }

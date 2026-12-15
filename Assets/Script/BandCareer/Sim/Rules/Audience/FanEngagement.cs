@@ -33,6 +33,7 @@ namespace BandCareer.Sim
                 Tier(ref f.ElsewhereCasual, ref f.ElsewhereCasualDormant, ref f.ElsewhereLost, elsewhere, t.CasualDormantWeeks, t.CasualLostWeeks, t, ref rng);
                 Tier(ref f.ElsewhereEstablished, ref f.ElsewhereEstablishedDormant, ref f.ElsewhereLost, elsewhere, t.EstablishedDormantWeeks, t.EstablishedLostWeeks, t, ref rng);
                 Tier(ref f.ElsewhereDevoted, ref f.ElsewhereDevotedDormant, ref f.ElsewhereLost, elsewhere, t.DevotedDormantWeeks, t.DevotedLostWeeks, t, ref rng);
+                Eras.Cap(f); // T91: lost fans leave their eras too
                 bd?.Add(sceneId, f.AllDormant, "reached in London " + london.ToString("0.00") + ", elsewhere " + elsewhere.ToString("0.00"));
             }
         }

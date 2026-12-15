@@ -74,7 +74,8 @@ namespace BandCareer.Sim.Tests
                 s = Weeks(c, s, 8);
                 lapsed[tolerance] = Lapsed(s);
                 Assert.That(lapsed[tolerance], Is.LessThanOrEqualTo(before * Math.Min(1, c.Tuning.Album.Change.LowShare / tolerance)), "only low-tolerance fans lapse");
-                Assert.That(s.Fans["punk"].Devoted, Is.EqualTo(devoted), "devoted fans stay over one change");
+                // FANS T91: one divisive release rarely costs devoted fans; they're the most resilient.
+                Assert.That(s.Fans["punk"].Devoted + s.Fans["punk"].DevotedDormant, Is.GreaterThanOrEqualTo((int) (0.97 * devoted)), "devoted fans (nearly all) stay over one change");
                 Assert.That(s.Fans["punk"].Everywhere, Is.GreaterThan(before / 2), "most fans stay");
             }
 
@@ -89,6 +90,37 @@ namespace BandCareer.Sim.Tests
             (t, _) = Single(same, t, "k5");
             t = Weeks(same, t, 8);
             Assert.That(Lapsed(t), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void DevotedFansAreTheMostResilientAndOnlySeveralChangesInARowWearThemDown()
+        {
+            // FANS T91. Known for a punk EP, with six songs far from it ready.
+            var c = NewCareer(0.4);
+            var s = Band(c, Keys("k", 1, 6).Concat(Keys("s", 1, 6)).ToArray());
+            s.Fans.Clear();
+            s.Fans["punk"] = new SceneFans { Casual = 2400, Devoted = 600 };
+            (s, _) = IdentityTests.Out(c, s, ReleaseKind.EP, "Loud Tape", Keys("k", 1, 4));
+            s = Weeks(c, s, 8);
+            int casual0 = s.Fans["punk"].Casual + s.Fans["punk"].ElsewhereCasual, devoted0 = s.Fans["punk"].AllDevoted;
+            (s, _) = Single(c, s, "s1");
+            s = Weeks(c, s, 10);
+            var f = s.Fans["punk"];
+            double casualLost = 1 - (f.Casual + f.ElsewhereCasual + f.CasualDormant + f.ElsewhereCasualDormant) / (double) casual0;
+            double devotedLostOnce = 1 - f.AllDevoted / (double) devoted0;
+            Assert.That(casualLost, Is.GreaterThan(0), "a scene that hates change loses some casual fans");
+            Assert.That(devotedLostOnce, Is.LessThan(casualLost / 3), "devoted fans drift far less than casual ones");
+
+            foreach (var key in new[] { "s2", "s3", "s4", "s5" })
+            {
+                (s, _) = Single(c, s, key);
+                s = Weeks(c, s, 10);
+            }
+
+            double devotedLostMany = 1 - s.Fans["punk"].AllDevoted / (double) devoted0;
+            TestContext.WriteLine($"casual lost {casualLost:P0}; devoted lost after one change {devotedLostOnce:P1}, after five {devotedLostMany:P1}");
+            Assert.That(devotedLostMany, Is.GreaterThan(devotedLostOnce), "sustained change can erode devotion");
+            Assert.That(s.Fans["punk"].EraAttachment.Values.All(v => v <= s.Fans["punk"].Everywhere), Is.True, "era counts never exceed the fans there are");
         }
 
         [Test]

@@ -316,6 +316,7 @@ namespace BandCareer.Sim
 
                 int oldTotal = fans.Total;
                 fans.Casual += change.NewCasual - change.Promoted - change.DriftedAway;
+                if (change.NewCasual > 0) Eras.Discovered(next, sceneId, change.NewCasual); // T91
                 fans.Established += change.Promoted - change.Deepened;
                 fans.Devoted += change.Deepened;
                 change.DevotedAfter = fans.Devoted;

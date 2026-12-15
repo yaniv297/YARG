@@ -137,6 +137,7 @@ namespace BandCareer.Sim
                     double committedPublic = publicNew * AlbumAppealModel.Like(t, a);
                     double samplerFans = fanNew - committedFans, samplerPublic = publicNew - committedPublic;
                     double newCommitted = committedFans + committedPublic;
+                    Eras.TookTo(world, s, sc, committedFans); // T91
                     double newSamplers = samplerFans + samplerPublic;
                     double newCore = newCommitted * t.CoreShare * att * att;
                     if (sb != null)
@@ -411,6 +412,7 @@ namespace BandCareer.Sim
             f.ElsewhereDevoted += devotedElsewhere;
             f.ElsewhereEstablished += establishedElsewhere;
             f.ElsewhereCasual += elsewhere - devotedElsewhere - establishedElsewhere;
+            Eras.Discovered(s, sceneId, n); // T91
         }
 
         private static void Add<TK>(Dictionary<TK, double> d, TK k, double v) => d[k] = (d.TryGetValue(k, out var x) ? x : 0) + v;

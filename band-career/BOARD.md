@@ -98,7 +98,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T88](tickets/T88-fans-climbing.md) | Fans: climbing through meaningful encounters | done (balance in T95) | Mac (needs dotnet) | T87 |
 | [T89](tickets/T89-fans-dormancy.md) | Fans: engagement, dormancy and reach | done (balance in T95) | Mac (needs dotnet) | T87 |
 | [T90](tickets/T90-fans-tier-behaviour.md) | Fans: what each tier does | done (balance in T95) | Mac (needs dotnet) | T87 |
-| [T91](tickets/T91-fans-change-resilience.md) | Fans: eras, alienation and devoted resilience | todo | Mac (needs dotnet) | T87, T88 |
+| [T91](tickets/T91-fans-change-resilience.md) | Fans: eras, alienation and devoted resilience | done | Mac (needs dotnet) | T87, T88 |
 | [T92](tickets/T92-announcements-anticipation.md) | Announcements, anticipation and comebacks | todo | Mac (needs dotnet) | T89, T44 |
 | [T93](tickets/T93-audience-words.md) | Audience words and screen data | todo | Mac (needs dotnet) | T87, T91 |
 | [T94](tickets/T94-audience-screen.md) | Audience screen | todo | Windows | T93, T16 |

@@ -78,22 +78,34 @@ namespace BandCareer.Sim
         internal static double LapseShare(Func<double, double> like, double fanAppeal, ChangeTuning t, Groups g, double felt, double stakes) =>
             g.Low * (1 - like(fanAppeal - t.LowPenalty * felt - stakes)) * t.LapseRate * felt;
 
-        /// <summary>Moves n fans of a scene to lapsed: casual first; devoted too (DevotedLapse of them) only after sustained change. London and elsewhere in proportion.</summary>
+        /// <summary>
+        /// Moves up to n of a scene's engaged fans to lapsed (alienated), by tier weighted for resilience (FANS T91: casual most,
+        /// established less, devoted least, more after sustained change). London and elsewhere in proportion. Dormant fans
+        /// haven't heard the change and stay. Era attachment never counts more than the fans left.
+        /// </summary>
         internal static int Lapse(World world, CareerState s, string sceneId, int n, bool sustained)
         {
             if (n <= 0 || !s.Fans.TryGetValue(sceneId, out var f)) return 0;
-            int devoted = sustained ? (int) Math.Round(n * world.Tuning.Album.Change.DevotedLapse) : 0;
-            int moved = 0;
-            var (cl, ce) = Take(f.Casual, f.ElsewhereCasual, n - devoted);
+            var t = world.Tuning.Album.Change;
+            double wc = t.LapseCasual * (f.Casual + f.ElsewhereCasual);
+            double we = t.LapseEstablished * (f.Established + f.ElsewhereEstablished);
+            double wd = (sustained ? t.LapseDevotedSustained : t.LapseDevoted) * (f.Devoted + f.ElsewhereDevoted);
+            double sum = wc + we + wd;
+            if (sum <= 0) return 0;
+            int nd = (int) Math.Round(n * wd / sum), ne = (int) Math.Round(n * we / sum), nc = Math.Max(0, n - nd - ne);
+            var (cl, ce) = Take(f.Casual, f.ElsewhereCasual, nc);
             f.Casual -= cl;
             f.ElsewhereCasual -= ce;
-            var (dl, de) = Take(f.Devoted, f.ElsewhereDevoted, devoted);
+            var (el, ee) = Take(f.Established, f.ElsewhereEstablished, ne);
+            f.Established -= el;
+            f.ElsewhereEstablished -= ee;
+            var (dl, de) = Take(f.Devoted, f.ElsewhereDevoted, nd);
             f.Devoted -= dl;
             f.ElsewhereDevoted -= de;
-            f.Lapsed += cl + dl;
-            f.ElsewhereLapsed += ce + de;
-            moved = cl + ce + dl + de;
-            return moved;
+            f.Lapsed += cl + el + dl;
+            f.ElsewhereLapsed += ce + ee + de;
+            Eras.Cap(f);
+            return cl + ce + el + ee + dl + de;
         }
 
         /// <summary>n lapsed fans of a scene come back as casual fans (London and elsewhere in proportion). Not new fans.</summary>

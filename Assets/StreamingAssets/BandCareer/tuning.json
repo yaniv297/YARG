@@ -530,7 +530,10 @@
       "midPenalty": 0.03,
       "highBonus": 0.05,
       "lapseRate": 0.3,
-      "devotedLapse": 0.3,
+      "lapseCasual": 1.0,
+      "lapseEstablished": 0.4,
+      "lapseDevoted": 0.05,
+      "lapseDevotedSustained": 0.3,
       "sustainedWeeks": 52,
       "lapsedFollow": 0.3,
       "returnShare": 0.5,
@@ -662,6 +665,7 @@
     "dormantFollow": 0.3,
     "talkEstablished": 1.5,
     "talkDevoted": 2.5,
-    "spillCompatFloor": 0.05
+    "spillCompatFloor": 0.05,
+    "eraJoinShare": 0.5
   }
 }

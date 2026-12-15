@@ -53,7 +53,7 @@ Strangers from a band's own scene, first ten gigs, before any change:
 | 2. pubs don't expect songs they know (T139) | 803 | 510 | 624 | 440 | 430 | 361 | 277 |
 | 3. attendance fatigue (T138) | 627 | 531 | 647 | 435 | 397 | 403 | 278 |
 
-1. **Nine real London venues** (60 in all): The Camden Club, The Bedford, Cafe OTO and The Vortex for prog; The Harrison and The Slaughtered Lamb for folk; The Waiting Room, Notting Hill Arts Club and The Lower Third for pop. Sizes were looked up, except The Bedford (its Club Room, 150) and others where sources disagree, where the commonest figure is used. Which scenes each books is our call; for the three pop venues the sources don't confirm it.
+1. **Nine real London venues** (60 in all): The Camden Club, The Bedford, Cafe OTO and The Vortex for prog; The Harrison and The Slaughtered Lamb for folk; The Waiting Room, Notting Hill Arts Club and The Lower Third for pop. Sizes were looked up; where sources disagree, the commonest figure is used. Which scenes each books is our call; for the three pop venues the sources don't confirm it.
 2. **How much strangers mind unknown songs grows with the venue:** 30% of the penalty in a pub, all of it from the fourth size up. Fans are unchanged.
 3. **Attendance fatigue:** every London gig in the last eight weeks counts, recent ones most. Casual fans tire most, devoted least. Newly won fans don't tire yet, and a gig within three weeks of a release counts as an event. A break brings everyone back. It only affects tickets, never how much fans love the band.
 
@@ -62,7 +62,7 @@ Strangers from a band's own scene, first ten gigs, before any change:
 ## The long run, gigs only
 10 bands per scene, 100 weekly gigs, no records:
 
-| | crowd at gig 60 | at gig 100 | reached a 3,300-capacity hall or bigger |
+| | crowd at gig 60 | at gig 100 | played a hall of 2,700 or more |
 |---|---|---|---|
 | indie | 450 | 1,852 | 4 of 10 |
 | punk | 500 | 1,416 | 0 |

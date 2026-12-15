@@ -342,7 +342,7 @@
     "sungBackLateDays": 730
   },
   "album": {
-    "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number.",
+    "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number, and every whole-album appeal, weekly album model (T42) and press (T43) number.",
     "formats": {
       "single": { "minTracks": 1, "maxTracks": 2, "minMinutes": 3.0, "maxMinutes": 12.0 },
       "ep": { "minTracks": 3, "maxTracks": 6, "minMinutes": 12.0, "maxMinutes": 30.0 },
@@ -378,6 +378,89 @@
       "shortTrackMinutes": 3.0,
       "shortSongsMinTracks": 6,
       "longTrackMinutes": 7.0
+    },
+    "peakTracks": 4,
+    "peakWeight": 0.6,
+    "shapeTaste": {
+      "max": 0.04
+    },
+    "closerWeight": 0.1,
+    "closerMax": 0.02,
+    "order": {
+      "run": 4,
+      "similar": 1.0,
+      "cost": 0.005,
+      "max": 0.02
+    },
+    "resonance": {
+      "smallShare": 0.7,
+      "small": 0.03,
+      "mediumShare": 0.25,
+      "medium": 0.08,
+      "large": 0.15
+    },
+    "appealNoise": 0.02,
+    "likeMid": 0.3,
+    "likeWidth": 0.08,
+    "followWeight": 1.6,
+    "catalogueWeight": 1.5,
+    "openerHold": {
+      "min": 0.2,
+      "max": 0.85
+    },
+    "trackHold": {
+      "min": 0.55,
+      "max": 0.85
+    },
+    "playsBase": 0.5,
+    "playsAttach": 1.0,
+    "corePlays": 0.4,
+    "retainLow": 0.85,
+    "retainHigh": 0.98,
+    "coreShare": 0.35,
+    "coreRetain": 0.997,
+    "wom": 1.2,
+    "singleSpill": 0.25,
+    "liveSpill": 0.3,
+    "fanConv": 0.12,
+    "devotedShare": 0.3,
+    "campaignSmallCost": 300,
+    "campaignBigCost": 1000,
+    "campaignSmallReach": 2500.0,
+    "campaignBigReach": 9000.0,
+    "surpriseMinEngaged": 50.0,
+    "press": {
+      "relevanceFans": 2000.0,
+      "relevanceBuzz": 1.0,
+      "relevanceSingles": 1.0,
+      "attentionWidth": 0.1,
+      "maxChance": 0.9,
+      "interestWeight": 1.0,
+      "championAttention": 0.3,
+      "memoryAttention": 0.1,
+      "lateWeeks": 12,
+      "lateFactor": 0.15,
+      "lateGrowth": 1.1,
+      "leaningWeight": 0.1,
+      "generosityWeight": 0.05,
+      "contrarianWeight": 0.06,
+      "fashionWeight": 0.06,
+      "loyaltyWeight": 0.06,
+      "historyWeight": 0.04,
+      "noise": 0.06,
+      "verdictMid": 0.22,
+      "verdictWidth": 0.08,
+      "bands": [
+        0.85,
+        0.65,
+        0.4,
+        0.2
+      ],
+      "championVerdict": 0.8,
+      "championRelevance": 0.5,
+      "sourBelow": 0.45,
+      "readShare": 0.05,
+      "warmthMin": 0.2
     }
   },
   "standing": {

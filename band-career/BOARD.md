@@ -45,12 +45,12 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T35](tickets/T35-s2-tuning-report.md) | S2: tuning report | todo | Mac, then Yaniv + ChatGPT | T34 |
 | [T36](tickets/T36-records-screens.md) | S2: Records screens | todo | Windows | T16, T19, T33 |
 | [T37](tickets/T37-venue-looks.md) | Venue looks: each gig loads a fitting YARG venue | todo | Windows (Yaniv + Claude) | T14, T21 |
-| [T38](tickets/T38-albums-data.md) | S3: albums data, state and tuning (album part built 12-15; publications, identity, lapsed fans, standing and scenes.json fields left, see ticket) | doing | Mac | T26 |
+| [T38](tickets/T38-albums-data.md) | S3: albums data, state and tuning (publications.json, press memory, identity, lapsed fans, standing; `changeTolerance` replaces `stylisticTolerance`) | done | Mac | T26 |
 | [T39](tickets/T39-album-projects-and-studio.md) | S3: album projects, studio, formats, artist cap (cap shapes suggestions only; `album.enforceArtistCap` false) | done | Mac | T38, T27 |
 | [T40](tickets/T40-album-profile.md) | S3: album profile and its sound in words | done | Mac | T38 |
 | [T41](tickets/T41-track-suggestions.md) | S3: track suggestions | done | Mac | T39, T40 |
-| [T42](tickets/T42-weekly-album-model.md) | S3: weekly album model | todo | Mac | T39, T40, T28 |
-| [T43](tickets/T43-publications-and-reviews.md) | S3: publications and reviews | todo | Mac | T42 |
+| [T42](tickets/T42-weekly-album-model.md) | S3: weekly album model | done | Mac | T39, T40, T28 |
+| [T43](tickets/T43-publications-and-reviews.md) | S3: publications and reviews | done | Mac | T42 |
 | [T44](tickets/T44-reputation-and-reassessment.md) | S3: artistic reputation and retrospective reassessment | todo | Mac | T43 |
 | [T45](tickets/T45-identities-and-eras.md) | S3: identities and eras | todo | Mac | T40, T42 |
 | [T46](tickets/T46-fans-and-change.md) | S3: fans and change | todo | Mac | T45 |

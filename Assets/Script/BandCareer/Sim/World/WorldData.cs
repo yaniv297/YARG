@@ -39,13 +39,21 @@ namespace BandCareer.Sim
         //  retention (how long they stay): release.retainLow / retainHigh / coreRetain for listeners, and
         //    resolution.badGigCasualLoss for fans. Global; no per-scene field yet.
         //  live commitment (how likely fans come to gigs): LiveCommitment below.
-        //  stylistic tolerance (how they take a change of sound): StylisticTolerance below, data only until S3.
+        //  tolerance of change (how they take a change of sound): ChangeTolerance below (S3; was stylisticTolerance).
         /// <summary>Multiplies the casual-to-devoted step at gigs for this scene's fans.</summary>
         public double Devotion = 1;
         /// <summary>Multiplies attendance.pDevoted and pCasual for this scene's fans (capped at 1).</summary>
         public double LiveCommitment = 1;
-        /// <summary>How this scene's fans take a change in the band's sound (S3 eras). No behaviour yet.</summary>
-        public double StylisticTolerance = 1;
+        /// <summary>
+        /// Tolerance of change (S3 "Fans, change and the next album"): how this scene's fans take a change in the band's
+        /// sound, a tendency like Devotion (1 = typical, higher = more of them enjoy a change). Kept apart from
+        /// NewMaterialAppetite. The spread within the scene (some love change, most want something like before, some want
+        /// exactly the same) is applied by the fans-and-change rules (T46). One field: it replaces the data-only
+        /// stylisticTolerance of 12-16.
+        /// </summary>
+        public double ChangeTolerance = 1;
+        /// <summary>The scene's taste for album shape (S3 "Whole-album appeal"); null = no leaning. A branch can override it.</summary>
+        public AlbumShapeTaste AlbumShape;
 
         [Newtonsoft.Json.JsonIgnore] internal SceneTaste Taste;
     }
@@ -54,6 +62,20 @@ namespace BandCareer.Sim
     {
         public string Name;
         public List<string> Songs = new List<string>();
+        /// <summary>This branch's taste for album shape, over the scene's (null = the scene's).</summary>
+        public AlbumShapeTaste AlbumShape;
+    }
+
+    /// <summary>
+    /// Leanings on a record's shape, each -1..+1, 0 = no leaning (specs/S3-albums.md "shape[s]"): variation (+ likes range,
+    /// - likes sustained sameness), development (+ likes a record that builds or moves), length (+ likes long pieces,
+    /// - likes short direct songs). Taste, never quality; tiny on purpose (album.shapeTaste.max).
+    /// </summary>
+    public sealed class AlbumShapeTaste
+    {
+        public double Variation;
+        public double Development;
+        public double Length;
     }
 
     public sealed class TraitRange
@@ -393,10 +415,14 @@ namespace BandCareer.Sim
         public CityDef City;
         public Tuning Tuning;
         public SongCatalog Songs;
+        /// <summary>The press (publications.json, S3). Empty in worlds without it.</summary>
+        public IReadOnlyList<PublicationDef> Publications;
 
-        public World(IReadOnlyList<AttributeDef> attributes, IReadOnlyList<SceneDef> scenes, CityDef city, Tuning tuning, SongCatalog songs)
+        public World(IReadOnlyList<AttributeDef> attributes, IReadOnlyList<SceneDef> scenes, CityDef city, Tuning tuning, SongCatalog songs,
+            IReadOnlyList<PublicationDef> publications = null)
         {
             Attributes = attributes;
+            Publications = publications ?? new List<PublicationDef>();
             Scenes = scenes;
             City = city;
             Tuning = tuning;
@@ -407,6 +433,9 @@ namespace BandCareer.Sim
 
         /// <summary>Reference songs named in scenes.json that have no rating (ignored; the loader should warn).</summary>
         public IReadOnlyList<string> MissingReferences { get; }
+
+        public PublicationDef Publication(string id) =>
+            Publications.FirstOrDefault(p => p.Id == id) ?? throw new KeyNotFoundException("publication " + id);
 
         public SceneDef Scene(string id) =>
             Scenes.FirstOrDefault(s => s.Id == id) ?? throw new KeyNotFoundException("scene " + id);

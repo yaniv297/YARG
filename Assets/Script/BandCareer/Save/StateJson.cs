@@ -113,6 +113,10 @@ namespace BandCareer.Save
             s.Projects ??= new List<AlbumProject>();
             s.StudioSessions ??= new List<StudioSession>();
             s.UsualTakes ??= new Dictionary<string, UsualTake>();
+            s.Press ??= new Dictionary<string, PublicationMemory>();
+            s.Identity ??= new BandIdentity();
+            s.Identity.Public ??= new Dictionary<string, double>();
+            s.Identity.Eras ??= new List<Era>();
 
             foreach (var key in new List<string>(s.Fans.Keys))
             {

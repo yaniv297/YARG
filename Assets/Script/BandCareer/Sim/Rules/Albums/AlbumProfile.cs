@@ -99,22 +99,41 @@ namespace BandCareer.Sim
         public AlbumProfile AlbumProfileOf(CareerState state, int projectId) =>
             AlbumProfile.Of(World.Songs.AttributeIds, ProfileTracks(state, Project(state, projectId).Tracks), Tuning.Album.FaceWeight);
 
-        internal List<AlbumProfile.Track> ProfileTracks(CareerState state, IReadOnlyList<int> recordingIds)
+        internal List<AlbumProfile.Track> ProfileTracks(CareerState state, IReadOnlyList<int> recordingIds) => AlbumTracks.Of(World, state, recordingIds);
+    }
+
+    /// <summary>Song lookups for album rules that run outside a Career (the weekly model, the press).</summary>
+    internal static class AlbumTracks
+    {
+        internal static SongProfile Profile(World world, CareerState s, string songKey) =>
+            s.Repertoire.TryGetValue(songKey, out var e) ? world.Songs.Profile(e.Song) : world.Songs.Profile(songKey);
+
+        internal static double Minutes(World world, CareerState s, string songKey)
+        {
+            var song = s.Repertoire.TryGetValue(songKey, out var e) ? e.Song : world.Songs.Song(songKey);
+            return song != null && song.LengthSeconds > 0 ? song.Minutes : world.Tuning.Album.DefaultTrackMinutes;
+        }
+
+        /// <summary>The tracks for a profile, in running order; the opener, the singles and the closer are its face.</summary>
+        internal static List<AlbumProfile.Track> Of(World world, CareerState s, IReadOnlyList<int> recordingIds)
         {
             var list = new List<AlbumProfile.Track>();
             for (int i = 0; i < recordingIds.Count; i++)
             {
-                var rec = state.Recordings.First(r => r.Id == recordingIds[i]);
-                bool single = rec.AppearsOn.Any(id => state.Releases.Any(x => x.Id == id && x.Kind == ReleaseKind.Single));
+                var rec = s.Recordings.First(r => r.Id == recordingIds[i]);
+                bool single = rec.AppearsOn.Any(id => s.Releases.Any(x => x.Id == id && x.Kind == ReleaseKind.Single));
                 list.Add(new AlbumProfile.Track
                 {
-                    Song = Profile(state, rec.SongKey),
-                    Minutes = TrackMinutes(state, rec.SongKey),
+                    Song = Profile(world, s, rec.SongKey),
+                    Minutes = Minutes(world, s, rec.SongKey),
                     Face = i == 0 || i == recordingIds.Count - 1 || single,
                 });
             }
 
             return list;
         }
+
+        internal static AlbumProfile ProfileOf(World world, CareerState s, IReadOnlyList<int> recordingIds) =>
+            AlbumProfile.Of(world.Songs.AttributeIds, Of(world, s, recordingIds), world.Tuning.Album.FaceWeight);
     }
 }

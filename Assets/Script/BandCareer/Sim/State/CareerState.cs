@@ -54,6 +54,10 @@ namespace BandCareer.Sim
         /// session). Dropped once the song is recorded.
         /// </summary>
         public Dictionary<string, UsualTake> UsualTakes = new Dictionary<string, UsualTake>();
+        /// <summary>publication id -> its memory of the band (S3). Sparse: only publications that have considered a record.</summary>
+        public Dictionary<string, PublicationMemory> Press = new Dictionary<string, PublicationMemory>();
+        /// <summary>The band's public identity and its eras (S3). Empty until filled by the identity rules (T45).</summary>
+        public BandIdentity Identity = new BandIdentity();
 
         public int TakeId() => NextId++;
 
@@ -108,6 +112,12 @@ namespace BandCareer.Sim
         /// <summary>Fans won by releases who don't live in London. They don't come to London gigs (touring later).</summary>
         public int ElsewhereDevoted;
         public int ElsewhereCasual;
+        /// <summary>
+        /// Lapsed fans (S3): fans who drifted away over a change of sound, London and elsewhere. Not fans any more (they're in
+        /// no total), but kept so a later record can win them back.
+        /// </summary>
+        public int Lapsed;
+        public int ElsewhereLapsed;
         /// <summary>London fans: the ones who can come to gigs.</summary>
         [JsonIgnore] public int Total => Devoted + Casual;
         [JsonIgnore] public int Everywhere => Devoted + Casual + ElsewhereDevoted + ElsewhereCasual;
@@ -115,6 +125,7 @@ namespace BandCareer.Sim
         internal SceneFans Copy() => new SceneFans
         {
             Devoted = Devoted, Casual = Casual, ElsewhereDevoted = ElsewhereDevoted, ElsewhereCasual = ElsewhereCasual,
+            Lapsed = Lapsed, ElsewhereLapsed = ElsewhereLapsed,
         };
     }
 

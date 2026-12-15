@@ -414,11 +414,7 @@ namespace BandCareer.Sim
             return p;
         }
 
-        internal double TrackMinutes(CareerState s, string songKey)
-        {
-            var song = s.Repertoire.TryGetValue(songKey, out var e) ? e.Song : World.Songs.Song(songKey);
-            return song != null && song.LengthSeconds > 0 ? song.Minutes : Tuning.Album.DefaultTrackMinutes;
-        }
+        internal double TrackMinutes(CareerState s, string songKey) => AlbumTracks.Minutes(World, s, songKey);
 
         internal string ArtistOf(CareerState s, string songKey)
         {

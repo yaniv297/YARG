@@ -107,14 +107,16 @@ namespace BandCareer.Sim
         public double Engaged;
         /// <summary>A lasting core of people who love it; they drift away very slowly.</summary>
         public double Core;
-        /// <summary>Contacts waiting for next Monday: word of mouth, live play, sparks.</summary>
+        /// <summary>Contacts waiting for next Monday: word of mouth, live play, sparks, album listeners who aren't fans.</summary>
         public double Pending;
+        /// <summary>The band's fans who heard it on an EP or album this week (S3): counted next Monday as fans hearing it.</summary>
+        public double PendingFans;
         public int LastListens;
         public int LastNewListeners;
 
         internal RecordingAudience Copy() => new RecordingAudience
         {
-            FansHeard = FansHeard, PublicAware = PublicAware, Engaged = Engaged, Core = Core, Pending = Pending,
+            FansHeard = FansHeard, PublicAware = PublicAware, Engaged = Engaged, Core = Core, Pending = Pending, PendingFans = PendingFans,
             LastListens = LastListens, LastNewListeners = LastNewListeners,
         };
     }
@@ -144,11 +146,14 @@ namespace BandCareer.Sim
         public string Artwork;
         /// <summary>EP and album: the record's own listeners (null on a single).</summary>
         public AlbumListening Album;
+        /// <summary>EP and album: how it is seen (critical reception, later its retrospective standing). Null until reviewed.</summary>
+        public AlbumStanding Standing;
 
         internal Release Copy() => new Release
         {
             Id = Id, Kind = Kind, Title = Title, Date = Date, ASide = ASide, BSide = BSide, Reported = Reported,
             Tracks = StateCopy.List(Tracks, x => x), ProjectId = ProjectId, Artwork = Artwork, Album = Album?.Copy(),
+            Standing = Standing?.Copy(),
         };
     }
 
@@ -163,13 +168,16 @@ namespace BandCareer.Sim
     public sealed class Promotion
     {
         public int Id;
+        /// <summary>The recording pushed; 0 for an album campaign.</summary>
         public int RecordingId;
+        /// <summary>An album campaign (S3): the EP or album release pushed as a whole. Null for a recording's promotion.</summary>
+        public int? ReleaseId;
         public PromotionKind Kind;
         /// <summary>The first day it works: the booking day, or the release day if that's later.</summary>
         public GameDate Start;
         public int Cost;
 
-        internal Promotion Copy() => new Promotion { Id = Id, RecordingId = RecordingId, Kind = Kind, Start = Start, Cost = Cost };
+        internal Promotion Copy() => new Promotion { Id = Id, RecordingId = RecordingId, ReleaseId = ReleaseId, Kind = Kind, Start = Start, Cost = Cost };
     }
 
     /// <summary>A recording on a scene station's playlist.</summary>

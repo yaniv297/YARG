@@ -27,6 +27,16 @@ namespace BandCareer.Sim
             return rho * Live(seed, songKey, t) + Math.Sqrt(1 - rho * rho) * own;
         }
 
+        /// <summary>
+        /// An EP's or album's hidden resonance (S3), drawn once per release from the seed and keyed on the release and its
+        /// tracklist, so a different tracklist is a different record. Narrower than a song's (album.resonance).
+        /// </summary>
+        public static double Album(ulong seed, Release release, ResonanceTuning t)
+        {
+            var rng = Rng.For(seed, "resonance", "album", release.Id, string.Join(",", release.Tracks));
+            return Draw(ref rng, t);
+        }
+
         private static double Draw(ref Rng rng, ResonanceTuning t)
         {
             double band = rng.NextDouble();

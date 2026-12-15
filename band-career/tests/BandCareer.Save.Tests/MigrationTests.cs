@@ -29,7 +29,13 @@ namespace BandCareer.Save.Tests
             {
                 fans.Remove("ElsewhereDevoted");
                 fans.Remove("ElsewhereCasual");
+                // S3 fields came later still.
+                fans.Remove("Lapsed");
+                fans.Remove("ElsewhereLapsed");
             }
+
+            doc.Remove("Press");
+            doc.Remove("Identity");
 
             doc["Version"] = 1;
             var json = doc.ToString(Formatting.None);

@@ -66,6 +66,67 @@ namespace BandCareer.Save.Tests
         }
 
         [Test]
+        public void TheAlbumAdditionsSaveAndLoad()
+        {
+            // S3 (T38/T42/T43): album projects and listening, standing, press memory, identity and lapsed fans ride in the state JSON.
+            var s = RichState();
+            var rec = s.Recordings.First();
+            int albumId = s.Releases.Max(r => r.Id) + 1;
+            s.Projects.Add(new AlbumProject
+            {
+                Id = 1, Title = "First Record", Format = ReleaseKind.Album, StartedOn = new GameDate(3), Recordings = { rec.Id }, Tracks = { rec.Id },
+                AdvanceSingles = { rec.Id }, Status = ProjectStatus.Released, ReleaseDate = new GameDate(60), ReleaseId = albumId,
+            });
+            var listening = new AlbumListening { WeeklyListens = { 120, 340 }, TotalListens = 460, PeakListens = 340, PeakWeek = 2, FansWon = 7, SurpriseFavourite = rec.Id, SurpriseOn = new GameDate(74) };
+            listening.Scenes["punk"] = new AlbumAudience { FansHeard = 40.5, PublicHeard = 200, Samplers = 90, Committed = 30, Core = 5, Pending = 12.25, LastListens = 340, LastNewCommitted = 3, LastNewSamplers = 8 };
+            s.Releases.Add(new Release
+            {
+                Id = albumId, Kind = ReleaseKind.Album, Title = "First Record", Date = new GameDate(60), Tracks = { rec.Id }, Album = listening,
+                Standing = new AlbumStanding { Reception = 0.62, Checkpoints = { 4, 12 } },
+            });
+            rec.In("punk").PendingFans = 6.5;
+            s.Promotions.Add(new Promotion { Id = 99, RecordingId = 0, ReleaseId = albumId, Kind = PromotionKind.CampaignSmall, Start = new GameDate(60), Cost = 300 });
+            s.Press["spit-and-sawdust"] = new PublicationMemory
+            {
+                Reviews = { new PressReview { ReleaseId = albumId, Date = new GameDate(60), Verdict = 0.88, Line = "Good fun from start to finish." } },
+                Champion = true, ChampionSince = new GameDate(60), LastImpression = 0.88,
+            };
+            s.Press["sunday-ledger"] = new PublicationMemory { Passed = { albumId }, SouredOn = new GameDate(70) };
+            s.Identity.Public["energy"] = 0.7;
+            s.Identity.Eras.Add(new Era { Id = 1, Start = new GameDate(60), Releases = { albumId }, Name = "the loud years", Renamed = true });
+            s.FansIn("punk").Lapsed = 14;
+            s.FansIn("punk").ElsewhereLapsed = 3;
+
+            string path;
+            using (var save = Library().Create(s)) path = save.Path;
+            using (var again = Reopen(path))
+            {
+                Assert.That(Json(again.State), Is.EqualTo(Json(s)));
+                var back = again.State;
+                var album = back.Releases.Single(r => r.Id == albumId);
+                Assert.That(album.Album.Scenes["punk"].Pending, Is.EqualTo(12.25));
+                Assert.That(album.Album.SurpriseFavourite, Is.EqualTo(rec.Id));
+                Assert.That(album.Standing.Reception, Is.EqualTo(0.62));
+                Assert.That(back.Projects.Single().ReleaseId, Is.EqualTo(albumId));
+                Assert.That(back.Recordings.First().In("punk").PendingFans, Is.EqualTo(6.5));
+                Assert.That(back.Promotions.Single(p => p.Id == 99).ReleaseId, Is.EqualTo(albumId));
+                Assert.That(back.Press["spit-and-sawdust"].Champion, Is.True);
+                Assert.That(back.Press["spit-and-sawdust"].Reviews.Single().Line, Is.EqualTo("Good fun from start to finish."));
+                Assert.That(back.Press["sunday-ledger"].Passed, Is.EqualTo(new[] { albumId }));
+                Assert.That(back.Identity.Eras.Single().Name, Is.EqualTo("the loud years"));
+                Assert.That(back.Identity.Public["energy"], Is.EqualTo(0.7));
+                Assert.That(back.Fans["punk"].Lapsed, Is.EqualTo(14));
+                Assert.That(back.Fans["punk"].ElsewhereLapsed, Is.EqualTo(3));
+            }
+
+            // A save from before S3 (no press, no identity) loads with empty ones.
+            var old = StateJson.Read(Band().ToJson().Replace("\"Press\":{}", "\"Press\":null").Replace("\"Identity\":{\"Public\":{},\"Eras\":[]}", "\"Identity\":null"));
+            Assert.That(old.Press, Is.Not.Null);
+            Assert.That(old.Identity, Is.Not.Null);
+            Assert.That(old.Identity.Eras, Is.Not.Null);
+        }
+
+        [Test]
         public void AnOldSaveWithoutTheRecordsAdditionsLoads()
         {
             var json = Band().ToJson().Replace(",\"StudioSessions\":[]", "").Replace(",\"UsualTakes\":{}", "");

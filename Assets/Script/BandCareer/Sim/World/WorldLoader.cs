@@ -14,6 +14,12 @@ namespace BandCareer.Sim
         public static List<SceneDef> Scenes(string scenesJson) =>
             JObject.Parse(scenesJson)["scenes"].ToObject<List<SceneDef>>();
 
+        /// <summary>publications.json: <c>{ "publications": [ { "id", "name", "kind", "reach", "taste", "temperament", ... } ] }</c></summary>
+        public static List<PublicationDef> Publications(string publicationsJson) =>
+            string.IsNullOrEmpty(publicationsJson)
+                ? new List<PublicationDef>()
+                : JObject.Parse(publicationsJson)["publications"]?.ToObject<List<PublicationDef>>() ?? new List<PublicationDef>();
+
         public static CityDef City(string cityJson) => JsonConvert.DeserializeObject<CityDef>(cityJson);
 
         /// <summary>
@@ -46,12 +52,12 @@ namespace BandCareer.Sim
         }
 
         public static World Load(string attributesJson, string scenesJson, string cityJson, string tuningJson,
-            string songAttributesJson, IEnumerable<LibrarySong> library)
+            string songAttributesJson, IEnumerable<LibrarySong> library, string publicationsJson = null)
         {
             var attributes = Attributes(attributesJson);
             var rated = string.IsNullOrEmpty(songAttributesJson) ? new List<RatedSong>() : RatedSongs(songAttributesJson);
             var catalog = new SongCatalog(attributes.Select(a => a.Id).ToList(), rated, library);
-            return new World(attributes, Scenes(scenesJson), City(cityJson), Tuning(tuningJson), catalog);
+            return new World(attributes, Scenes(scenesJson), City(cityJson), Tuning(tuningJson), catalog, Publications(publicationsJson));
         }
     }
 }

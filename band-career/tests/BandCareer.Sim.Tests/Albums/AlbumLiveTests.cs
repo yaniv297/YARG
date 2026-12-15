@@ -46,7 +46,8 @@ namespace BandCareer.Sim.Tests
                 _library.Add(new LibrarySong { Key = row["song_key"], Artist = row["artist"], Title = row["title"], Genre = row["genre"], LengthSeconds = secs });
             }
 
-            _world = WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("london.json"), Read("tuning.json"), Read("song_attributes.json"), _library);
+            _world = WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("london.json"), Read("tuning.json"), Read("song_attributes.json"), _library,
+                Read("publications.json"));
             return _world;
         }
 
@@ -117,6 +118,32 @@ namespace BandCareer.Sim.Tests
             var punkSugg = punk.c.SuggestTracks(punk.s, punk.id);
             foreach (var x in punkSugg) TestContext.Out.WriteLine("  suggest for punk: " + x.Artist + " - " + x.Title + ": " + x.Reason);
             Assert.That(punkSugg, Is.Not.Empty);
+        }
+
+        [Test]
+        public void RealPressHearsRealRecordsThroughTheirScenes()
+        {
+            Assert.That(Live().Publications.Count, Is.InRange(15, 20));
+            double Taste((Career c, CareerState s, int id) x, CareerState released, int rel, string pub) => x.c.ReviewChance(released, rel, pub).Taste;
+            (CareerState s, int id) Release((Career c, CareerState s, int id) x)
+            {
+                var fin = x.c.FinalizeProject(x.s, x.id, x.s.Today.AddDays(30));
+                Assert.That(fin.Value, Is.Not.Null);
+                return (fin.State, fin.Value.Id);
+            }
+
+            var punk = Record("Day of the Deadringers", "London Calling", "Color Me Impressed", "Teenage Kicks", "Ever Fallen In Love (Original Version)",
+                "Window Shop for Love", "Basket Case", "She's Kerosene", "Scotty Doesn't Know", "Paranoid");
+            var prog = Record("Time", "Comfortably Numb", "Medusa", "Aqualung", "Firth of Fifth", "Heart of the Sunrise", "Starless", "Son et Lumiere/Inertiatic ESP");
+            var p = Release(punk);
+            var q = Release(prog);
+            double mid = Live().Tuning.Album.Press.VerdictMid;
+
+            Assert.That(Taste(punk, p.s, p.id, "spit-and-sawdust"), Is.GreaterThan(mid));
+            Assert.That(Taste(punk, p.s, p.id, "spit-and-sawdust"), Is.GreaterThan(Taste(punk, p.s, p.id, "sunday-ledger")));
+            Assert.That(Taste(punk, p.s, p.id, "spit-and-sawdust"), Is.GreaterThan(Taste(punk, p.s, p.id, "tangents")));
+            Assert.That(Taste(prog, q.s, q.id, "tangents"), Is.GreaterThan(mid));
+            Assert.That(Taste(prog, q.s, q.id, "tangents"), Is.GreaterThan(Taste(prog, q.s, q.id, "spit-and-sawdust")));
         }
     }
 }

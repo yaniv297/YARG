@@ -91,6 +91,13 @@ namespace BandCareer.Sim
             return fit;
         }
 
+        /// <summary>The branch whose reference songs the song is closest to (albums use it for a branch's album-shape taste).</summary>
+        internal string NearestBranch(SongProfile song)
+        {
+            RefRaw(Z(song), out var nearest);
+            return nearest;
+        }
+
         internal Breakdown Explain(SongProfile song)
         {
             var bd = new Breakdown("fit " + _scene.Id);

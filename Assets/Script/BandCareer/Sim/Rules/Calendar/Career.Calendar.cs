@@ -47,7 +47,11 @@ namespace BandCareer.Sim
                 if (next.Today.IsMonday)
                 {
                     next.Buzz *= Tuning.Calendar.BuzzWeeklyDecay;
-                    foreach (var ev in Listening.Week(World, next))
+                    // S2 singles, then S3 records as a whole (each EP or album and its tracks), then the press.
+                    var week = Listening.Week(World, next);
+                    week.AddRange(AlbumWeek.Run(World, next));
+                    week.AddRange(PressWeek.Run(World, next));
+                    foreach (var ev in week)
                     {
                         result.Events.Add(ev);
                         var words = ReleaseWords.For(World, next, ev);

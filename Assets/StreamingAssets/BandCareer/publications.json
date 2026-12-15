@@ -1,0 +1,551 @@
+{
+  "format": 1,
+  "note": "Publications (specs/S3-albums.md 'Publications and reviews'). Made-up names. reach: scene -> share of that scene's people who read it. taste.scenes: whose ears it listens with (normalised; empty = its reach); taste.leanings: attribute -> -1..+1, small tendencies on top; taste.shape: album shape leanings like scenes.json albumShape. temperament: generosity -1 harsh..+1 kind, contrarianism / loyalty / fashion 0..1. attentionThreshold: how well known a band must be before it notices (band relevance 0..1). style: plain, fan or critic (review wording only). All placeholders for CareerSim.",
+  "publications": [
+    {
+      "id": "amplifier",
+      "name": "Amplifier Monthly",
+      "kind": "mainstream music magazine",
+      "reach": {
+        "pop": 0.04,
+        "rock": 0.05,
+        "indie": 0.04,
+        "folk": 0.02,
+        "punk": 0.01,
+        "metal": 0.01,
+        "prog": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "pop": 0.35,
+          "rock": 0.4,
+          "indie": 0.25
+        },
+        "leanings": {
+          "catchiness": 0.4,
+          "melodicism": 0.4,
+          "sing_along": 0.3,
+          "accessibility": 0.3,
+          "emotional_intensity": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.1,
+        "contrarianism": 0.1,
+        "loyalty": 0.3,
+        "fashion": 0.6
+      },
+      "attentionThreshold": 0.6,
+      "style": "plain"
+    },
+    {
+      "id": "sunday-ledger",
+      "name": "The Sunday Ledger",
+      "kind": "broadsheet arts pages",
+      "reach": {
+        "indie": 0.02,
+        "folk": 0.03,
+        "rock": 0.02,
+        "pop": 0.01,
+        "prog": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "indie": 0.4,
+          "folk": 0.4,
+          "rock": 0.2
+        },
+        "leanings": {
+          "lyrical_depth": 0.5,
+          "emotional_intensity": 0.3,
+          "melodicism": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.0,
+        "contrarianism": 0.2,
+        "loyalty": 0.4,
+        "fashion": 0.3
+      },
+      "attentionThreshold": 0.55,
+      "style": "critic"
+    },
+    {
+      "id": "loose-leaf",
+      "name": "Loose Leaf",
+      "kind": "indie weekly",
+      "reach": {
+        "indie": 0.06,
+        "punk": 0.01,
+        "folk": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "indie": 0.85,
+          "punk": 0.15
+        },
+        "leanings": {
+          "experimentalism": 0.3,
+          "rawness": 0.2,
+          "atmosphere": 0.2,
+          "catchiness": -0.1
+        }
+      },
+      "temperament": {
+        "generosity": -0.1,
+        "contrarianism": 0.4,
+        "loyalty": 0.5,
+        "fashion": 0.5
+      },
+      "attentionThreshold": 0.3,
+      "style": "critic"
+    },
+    {
+      "id": "static-hum",
+      "name": "Static Hum",
+      "kind": "music blog",
+      "reach": {
+        "indie": 0.02,
+        "pop": 0.01,
+        "punk": 0.01,
+        "folk": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "indie": 0.6,
+          "pop": 0.2,
+          "folk": 0.2
+        },
+        "leanings": {
+          "atmosphere": 0.3,
+          "intimacy": 0.2,
+          "experimentalism": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.3,
+        "contrarianism": 0.3,
+        "loyalty": 0.3,
+        "fashion": 0.4
+      },
+      "attentionThreshold": 0.12,
+      "style": "fan"
+    },
+    {
+      "id": "iron-almanac",
+      "name": "Iron Almanac",
+      "kind": "metal monthly",
+      "reach": {
+        "metal": 0.08,
+        "rock": 0.01,
+        "prog": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "metal": 1.0
+        },
+        "leanings": {
+          "heaviness": 0.3,
+          "technical_musicianship": 0.3,
+          "aggression": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.0,
+        "contrarianism": 0.1,
+        "loyalty": 0.6,
+        "fashion": 0.2
+      },
+      "attentionThreshold": 0.35,
+      "style": "plain"
+    },
+    {
+      "id": "spit-and-sawdust",
+      "name": "Spit and Sawdust",
+      "kind": "punk zine",
+      "reach": {
+        "punk": 0.05
+      },
+      "taste": {
+        "scenes": {
+          "punk": 1.0
+        },
+        "leanings": {
+          "rawness": 0.4,
+          "energy": 0.3,
+          "complexity": -0.3,
+          "lyrical_emphasis": 0.2
+        },
+        "shape": {
+          "variation": 0.0,
+          "development": 0.0,
+          "length": -0.4
+        }
+      },
+      "temperament": {
+        "generosity": 0.2,
+        "contrarianism": 0.5,
+        "loyalty": 0.6,
+        "fashion": 0.1
+      },
+      "attentionThreshold": 0.08,
+      "style": "fan"
+    },
+    {
+      "id": "long-field",
+      "name": "The Long Field",
+      "kind": "folk and singer-songwriter journal",
+      "reach": {
+        "folk": 0.07,
+        "indie": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "folk": 1.0
+        },
+        "leanings": {
+          "lyrical_depth": 0.5,
+          "intimacy": 0.4,
+          "emotional_intensity": 0.3
+        }
+      },
+      "temperament": {
+        "generosity": 0.1,
+        "contrarianism": 0.1,
+        "loyalty": 0.6,
+        "fashion": 0.1
+      },
+      "attentionThreshold": 0.25,
+      "style": "critic"
+    },
+    {
+      "id": "tangents",
+      "name": "Tangents",
+      "kind": "prog magazine",
+      "reach": {
+        "prog": 0.12,
+        "metal": 0.01,
+        "rock": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "prog": 1.0
+        },
+        "leanings": {
+          "complexity": 0.4,
+          "technical_musicianship": 0.4,
+          "experimentalism": 0.3,
+          "dynamics": 0.3
+        },
+        "shape": {
+          "variation": 0.0,
+          "development": 0.4,
+          "length": 0.3
+        }
+      },
+      "temperament": {
+        "generosity": 0.1,
+        "contrarianism": 0.1,
+        "loyalty": 0.6,
+        "fashion": 0.1
+      },
+      "attentionThreshold": 0.3,
+      "style": "critic"
+    },
+    {
+      "id": "sugar-rush",
+      "name": "Sugar Rush",
+      "kind": "pop site",
+      "reach": {
+        "pop": 0.05
+      },
+      "taste": {
+        "scenes": {
+          "pop": 1.0
+        },
+        "leanings": {
+          "catchiness": 0.5,
+          "danceability": 0.3,
+          "euphoria": 0.3,
+          "sing_along": 0.3
+        }
+      },
+      "temperament": {
+        "generosity": 0.3,
+        "contrarianism": 0.0,
+        "loyalty": 0.2,
+        "fashion": 0.8
+      },
+      "attentionThreshold": 0.35,
+      "style": "fan"
+    },
+    {
+      "id": "the-crate",
+      "name": "The Crate",
+      "kind": "classic albums magazine",
+      "reach": {
+        "rock": 0.04,
+        "prog": 0.03,
+        "folk": 0.02,
+        "indie": 0.02
+      },
+      "taste": {
+        "scenes": {
+          "rock": 0.6,
+          "prog": 0.2,
+          "folk": 0.2
+        },
+        "leanings": {
+          "melodicism": 0.3,
+          "lyrical_depth": 0.2,
+          "dynamics": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": -0.1,
+        "contrarianism": 0.1,
+        "loyalty": 0.4,
+        "fashion": 0.0
+      },
+      "attentionThreshold": 0.65,
+      "style": "critic"
+    },
+    {
+      "id": "kerbside",
+      "name": "Kerbside",
+      "kind": "garage and lo-fi zine",
+      "reach": {
+        "indie": 0.02,
+        "punk": 0.02
+      },
+      "taste": {
+        "scenes": {
+          "indie": 0.5,
+          "punk": 0.5
+        },
+        "leanings": {
+          "rawness": 0.4,
+          "energy": 0.2,
+          "accessibility": -0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.2,
+        "contrarianism": 0.6,
+        "loyalty": 0.7,
+        "fashion": 0.1
+      },
+      "attentionThreshold": 0.05,
+      "style": "fan"
+    },
+    {
+      "id": "night-shift",
+      "name": "Night Shift",
+      "kind": "alternative radio show",
+      "reach": {
+        "indie": 0.03,
+        "rock": 0.02,
+        "punk": 0.01,
+        "metal": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "indie": 0.5,
+          "rock": 0.3,
+          "punk": 0.2
+        },
+        "leanings": {
+          "energy": 0.2,
+          "melodicism": 0.2,
+          "groove": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.2,
+        "contrarianism": 0.2,
+        "loyalty": 0.4,
+        "fashion": 0.4
+      },
+      "attentionThreshold": 0.2,
+      "style": "plain"
+    },
+    {
+      "id": "grindstone",
+      "name": "Grindstone",
+      "kind": "heavy underground zine",
+      "reach": {
+        "metal": 0.03,
+        "punk": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "metal": 0.75,
+          "punk": 0.25
+        },
+        "leanings": {
+          "aggression": 0.4,
+          "rawness": 0.3,
+          "heaviness": 0.3,
+          "accessibility": -0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.1,
+        "contrarianism": 0.6,
+        "loyalty": 0.6,
+        "fashion": 0.0
+      },
+      "attentionThreshold": 0.05,
+      "style": "fan"
+    },
+    {
+      "id": "the-backbeat",
+      "name": "The Backbeat",
+      "kind": "rock weekly",
+      "reach": {
+        "rock": 0.05,
+        "metal": 0.01,
+        "punk": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "rock": 0.85,
+          "metal": 0.15
+        },
+        "leanings": {
+          "energy": 0.3,
+          "groove": 0.3,
+          "sing_along": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.1,
+        "contrarianism": 0.1,
+        "loyalty": 0.4,
+        "fashion": 0.4
+      },
+      "attentionThreshold": 0.4,
+      "style": "plain"
+    },
+    {
+      "id": "porch-light",
+      "name": "Porch Light",
+      "kind": "americana and roots blog",
+      "reach": {
+        "folk": 0.03,
+        "rock": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "folk": 0.8,
+          "rock": 0.2
+        },
+        "leanings": {
+          "intimacy": 0.3,
+          "lyrical_emphasis": 0.3,
+          "rawness": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.3,
+        "contrarianism": 0.2,
+        "loyalty": 0.5,
+        "fashion": 0.1
+      },
+      "attentionThreshold": 0.1,
+      "style": "fan"
+    },
+    {
+      "id": "glitter-and-grit",
+      "name": "Glitter and Grit",
+      "kind": "pop culture weekly",
+      "reach": {
+        "pop": 0.03,
+        "rock": 0.02,
+        "indie": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "pop": 0.7,
+          "rock": 0.2,
+          "indie": 0.1
+        },
+        "leanings": {
+          "catchiness": 0.3,
+          "playfulness": 0.3,
+          "danceability": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.0,
+        "contrarianism": 0.1,
+        "loyalty": 0.2,
+        "fashion": 0.9
+      },
+      "attentionThreshold": 0.5,
+      "style": "plain"
+    },
+    {
+      "id": "outer-orbit",
+      "name": "Outer Orbit",
+      "kind": "experimental music webzine",
+      "reach": {
+        "prog": 0.04,
+        "indie": 0.02,
+        "metal": 0.01
+      },
+      "taste": {
+        "scenes": {
+          "prog": 0.5,
+          "indie": 0.5
+        },
+        "leanings": {
+          "experimentalism": 0.5,
+          "atmosphere": 0.3,
+          "accessibility": -0.3
+        },
+        "shape": {
+          "variation": 0.3,
+          "development": 0.0,
+          "length": 0.0
+        }
+      },
+      "temperament": {
+        "generosity": 0.0,
+        "contrarianism": 0.7,
+        "loyalty": 0.5,
+        "fashion": 0.2
+      },
+      "attentionThreshold": 0.1,
+      "style": "critic"
+    },
+    {
+      "id": "dead-letter",
+      "name": "Dead Letter",
+      "kind": "goth and post-punk zine",
+      "reach": {
+        "punk": 0.02,
+        "indie": 0.02
+      },
+      "taste": {
+        "scenes": {
+          "punk": 0.5,
+          "indie": 0.5
+        },
+        "leanings": {
+          "atmosphere": 0.4,
+          "melancholy": 0.4,
+          "rawness": 0.2
+        }
+      },
+      "temperament": {
+        "generosity": 0.1,
+        "contrarianism": 0.5,
+        "loyalty": 0.6,
+        "fashion": 0.1
+      },
+      "attentionThreshold": 0.06,
+      "style": "critic"
+    }
+  ]
+}

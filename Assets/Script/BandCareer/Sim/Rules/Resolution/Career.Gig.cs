@@ -471,7 +471,13 @@ namespace BandCareer.Sim
                     double newToIt = seg.Count * fresh * (1 - recognition);
                     double ramp = t.LookUpFullReaction <= 0 ? (sr.Total > 0 ? 1 : 0) : Math.Min(1, Math.Max(0, sr.Total) / t.LookUpFullReaction);
                     double contacts = newToIt * t.LookUpShare * ramp;
-                    if (contacts > 0) target.In(seg.SceneId).Pending += contacts;
+                    if (contacts > 0)
+                    {
+                        target.In(seg.SceneId).Pending += contacts;
+                        // S3: some of them look up the EP or album the song is on as well.
+                        foreach (var album in Listening.OutAlbums(next).Where(a => a.Tracks.Contains(rec.Id)))
+                            album.Album.In(seg.SceneId).Pending += contacts * Tuning.Album.LiveSpill;
+                    }
                     result.LivePlay.Add(new LivePlayContacts
                     {
                         SongKey = line.SongKey, RecordingId = rec.Id, SceneId = seg.SceneId, NewToIt = newToIt, Reaction = sr.Total, Contacts = contacts,

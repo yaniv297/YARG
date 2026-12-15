@@ -11,6 +11,16 @@ namespace BandCareer.Sim
         RadioAdded,
         RadioDropped,
         NewPeak,
+        /// <summary>An EP's or album's first week (S3). ReleaseId is set; RecordingId is 0.</summary>
+        AlbumReleased,
+        /// <summary>An album track ended up with more engaged listeners than the album's singles (once per album).</summary>
+        SurpriseFavourite,
+        /// <summary>A publication reviewed a record (ReleaseId, PublicationId).</summary>
+        Reviewed,
+        /// <summary>A publication started championing the band.</summary>
+        Championed,
+        /// <summary>A publication that championed the band went off it.</summary>
+        Soured,
     }
 
     /// <summary>Something that happened to a recording this week (words and inbox read these).</summary>
@@ -20,6 +30,10 @@ namespace BandCareer.Sim
         public int RecordingId;
         public string SceneId;
         public int Listens;
+        /// <summary>S3: the EP or album it is about.</summary>
+        public int? ReleaseId;
+        /// <summary>S3: the publication, for reviews and champions.</summary>
+        public string PublicationId;
     }
 
     /// <summary>
@@ -40,7 +54,8 @@ namespace BandCareer.Sim
             foreach (var rel in s.Releases.Where(r => r.Date <= today && !r.Reported))
             {
                 rel.Reported = true;
-                events.Add(new ListeningEvent { Kind = ListeningEventKind.Released, RecordingId = rel.ASide });
+                // An EP or album's first week is the album model's event (AlbumWeek).
+                if (rel.Kind == ReleaseKind.Single) events.Add(new ListeningEvent { Kind = ListeningEventKind.Released, RecordingId = rel.ASide });
             }
 
             var scenes = world.Scenes.Select(x => x.Id).ToList();
@@ -49,29 +64,18 @@ namespace BandCareer.Sim
 
             // Who in each scene has already met the band through another of its records (and didn't become a fan):
             // per recording, the chance a new listener is new to the band, treating the records' audiences as independent.
+            // EPs and albums count too (S3): their listeners met the band as well.
+            var albums = OutAlbums(s);
             var metBand = scenes.ToDictionary(x => x, x =>
             {
                 double wp = Math.Max(1, WorldSize(t, x) - fans[x]);
                 return outNow.ToDictionary(r => r.Id, r => r.Scenes.TryGetValue(x, out var au) ? Math.Log(Math.Max(1e-9, 1 - Math.Min(1, au.PublicAware / wp))) : 0.0);
             });
-            var logNew = metBand.ToDictionary(kv => kv.Key, kv => kv.Value.Values.Sum());
+            var logNew = metBand.ToDictionary(kv => kv.Key, kv => kv.Value.Values.Sum() + AlbumsMet(t, albums, kv.Key, fans[kv.Key]));
 
-            // The soft attention share: fans hear a new A-side quickly while it is fresh (its pull fades with age), and
-            // releases close together split that attention, so a fan skips some of them. Older releases keep a small
-            // catalogue rate (new fans exploring, old ones coming back).
-            var aSides = outNow.Where(r => !r.BSide).ToList();
-            var fresh = aSides.ToDictionary(r => r.Id, r => Math.Exp(-(today.Day - r.ReleasedOn.Value.Day) / 7.0 / Math.Max(0.1, t.AttentionWeeks)));
-            double freshSum = fresh.Values.Sum();
-            var followRate = new Dictionary<int, double>();
-            // A fan's time for the back catalogue is shared too: past CatalogueSplit releases, each older one gets less of it.
-            double catalogue = t.FollowCatalogue * Math.Min(1, t.CatalogueSplit / Math.Max(1.0, aSides.Count));
-            foreach (var r in aSides) followRate[r.Id] = Math.Max(catalogue, t.FollowNewest * fresh[r.Id] * fresh[r.Id] / Math.Pow(Math.Max(1, freshSum), t.AttentionSplit));
-            foreach (var b in outNow.Where(r => r.BSide))
-            {
-                var rel = s.Releases.FirstOrDefault(x => x.BSide == b.Id);
-                double aRate = rel != null && followRate.TryGetValue(rel.ASide, out var ar) ? ar : catalogue;
-                followRate[b.Id] = Math.Max(catalogue * t.BSideCatalogue, aRate * t.BSideFollow);
-            }
+            var attention = FollowRates(world, s, outNow, albums);
+            var followRate = attention.Recordings;
+            double catalogue = attention.Catalogue;
 
             // Radio first: this week's playlists decide airplay contacts.
             var radio = Radio(world, s, outNow, events);
@@ -92,11 +96,13 @@ namespace BandCareer.Sim
                     double appeal = Appeal(world, s, rec, sc);
                     double att = Attach(t, appeal);
 
-                    // The band's own fans.
+                    // The band's own fans (and those who heard it on an EP or album last week, S3).
                     double unheardFans = Math.Max(0, F - aud.FansHeard);
                     double extraFollow = promo.TryGetValue(("follow", sc), out var cf) && F > 0 ? 1 - Math.Exp(-cf / F) : 0;
                     double rate = followRate.TryGetValue(rec.Id, out var fr) ? fr : catalogue;
-                    double fanNew = unheardFans * (1 - (1 - rate) * (1 - extraFollow));
+                    double fromRecord = aud.PendingFans > 0 && F > 0 ? Math.Exp(-aud.PendingFans / F) : 1;
+                    aud.PendingFans = 0;
+                    double fanNew = unheardFans * (1 - (1 - rate) * (1 - extraFollow) * fromRecord);
 
                     // Everyone else: contacts reach unique new people, saturating on the scene's size.
                     double Wp = Math.Max(1, W - F);
@@ -179,6 +185,78 @@ namespace BandCareer.Sim
             return events;
         }
 
+        // ---- attention (shared with the album model) ----
+
+        internal sealed class Attention
+        {
+            /// <summary>recording id -> weekly share of the fans not yet reached who hear it.</summary>
+            public Dictionary<int, double> Recordings = new Dictionary<int, double>();
+            /// <summary>EP or album release id -> the same for the record as a whole.</summary>
+            public Dictionary<int, double> Albums = new Dictionary<int, double>();
+            public double Catalogue;
+        }
+
+        /// <summary>EPs and albums that are out, oldest first.</summary>
+        internal static List<Release> OutAlbums(CareerState s) =>
+            s.Releases.Where(r => r.Kind != ReleaseKind.Single && r.Album != null && r.Date <= s.Today).OrderBy(r => r.Date.Day).ThenBy(r => r.Id).ToList();
+
+        /// <summary>A recording that first came out on an EP or album: fans meet it through the record (AlbumWeek), not on its own.</summary>
+        internal static bool FirstOnARecord(CareerState s, Recording r)
+        {
+            if (!r.FirstReleaseId.HasValue) return false;
+            var first = s.Releases.FirstOrDefault(x => x.Id == r.FirstReleaseId.Value);
+            return first != null && first.Kind != ReleaseKind.Single;
+        }
+
+        /// <summary>
+        /// The soft attention share: fans hear a new A-side quickly while it is fresh (its pull fades with age), and
+        /// releases close together split that attention, so a fan skips some of them. Older releases keep a small
+        /// catalogue rate (new fans exploring, old ones coming back). An EP or album is one release here, a bigger event
+        /// than a single (album.followWeight); its own tracks are heard through it.
+        /// </summary>
+        internal static Attention FollowRates(World world, CareerState s, List<Recording> outNow, List<Release> albums)
+        {
+            var t = world.Tuning.Release;
+            var at = world.Tuning.Album;
+            var today = s.Today;
+            var res = new Attention();
+            var followRate = res.Recordings;
+            var aSides = outNow.Where(r => !r.BSide && !FirstOnARecord(s, r)).ToList();
+            var fresh = aSides.ToDictionary(r => r.Id, r => Math.Exp(-(today.Day - r.ReleasedOn.Value.Day) / 7.0 / Math.Max(0.1, t.AttentionWeeks)));
+            var albumFresh = albums.ToDictionary(r => r.Id, r => Math.Exp(-(today.Day - r.Date.Day) / 7.0 / Math.Max(0.1, t.AttentionWeeks)));
+            double freshSum = fresh.Values.Sum() + albumFresh.Values.Sum();
+            // A fan's time for the back catalogue is shared too: past CatalogueSplit releases, each older one gets less of it.
+            double catalogue = t.FollowCatalogue * Math.Min(1, t.CatalogueSplit / Math.Max(1.0, aSides.Count + albums.Count));
+            res.Catalogue = catalogue;
+            foreach (var r in aSides) followRate[r.Id] = Math.Max(catalogue, t.FollowNewest * fresh[r.Id] * fresh[r.Id] / Math.Pow(Math.Max(1, freshSum), t.AttentionSplit));
+            foreach (var b in outNow.Where(r => r.BSide))
+            {
+                var rel = s.Releases.FirstOrDefault(x => x.BSide == b.Id);
+                double aRate = rel != null && followRate.TryGetValue(rel.ASide, out var ar) ? ar : catalogue;
+                followRate[b.Id] = Math.Max(catalogue * t.BSideCatalogue, aRate * t.BSideFollow);
+            }
+
+            foreach (var r in outNow.Where(r => !r.BSide && FirstOnARecord(s, r))) followRate[r.Id] = 0;
+            foreach (var a in albums)
+            {
+                double f = albumFresh[a.Id];
+                res.Albums[a.Id] = Math.Max(catalogue * at.CatalogueWeight,
+                    Math.Min(1, t.FollowNewest * at.FollowWeight) * f * f / Math.Pow(Math.Max(1, freshSum), t.AttentionSplit));
+            }
+
+            return res;
+        }
+
+        /// <summary>Log-share of a scene's public that hasn't met the band through any of its EPs or albums (independence, as for recordings).</summary>
+        internal static double AlbumsMet(ReleaseTuning t, List<Release> albums, string sceneId, double fans)
+        {
+            double sum = 0;
+            double wp = Math.Max(1, WorldSize(t, sceneId) - fans);
+            foreach (var a in albums)
+                if (a.Album.Scenes.TryGetValue(sceneId, out var au)) sum += Math.Log(Math.Max(1e-9, 1 - Math.Min(1, au.PublicHeard / wp)));
+            return sum;
+        }
+
         // ---- appeal ----
 
         /// <summary>How strongly a scene's listeners respond to this recording, in appeal points (reaction scale).</summary>
@@ -208,7 +286,7 @@ namespace BandCareer.Sim
         {
             var t = world.Tuning.Release;
             var outp = new Dictionary<(string, string), double>();
-            foreach (var p in s.Promotions.Where(p => p.RecordingId == rec.Id && p.Kind != PromotionKind.RadioPitch && p.Start <= s.Today))
+            foreach (var p in s.Promotions.Where(p => p.RecordingId == rec.Id && !p.ReleaseId.HasValue && p.Kind != PromotionKind.RadioPitch && p.Start <= s.Today))
             {
                 int week = (s.Today.Day - p.Start.Day) / 7;
                 if (week >= t.PromotionWeeks) continue;
@@ -364,7 +442,8 @@ namespace BandCareer.Sim
         /// <summary>Keeps the save small: a scene entry nobody has heard (and nothing pending) is dropped.</summary>
         private static void Clean(Recording rec)
         {
-            foreach (var k in rec.Scenes.Where(kv => kv.Value.FansHeard < 0.5 && kv.Value.PublicAware < 0.5 && kv.Value.Pending < 0.5).Select(kv => kv.Key).ToList())
+            foreach (var k in rec.Scenes.Where(kv => kv.Value.FansHeard < 0.5 && kv.Value.PublicAware < 0.5 && kv.Value.Pending < 0.5 && kv.Value.PendingFans < 0.5)
+                         .Select(kv => kv.Key).ToList())
                 rec.Scenes.Remove(k);
         }
 

@@ -60,17 +60,39 @@ namespace BandCareer.Sim
         public int PeakListens;
         public int PeakWeek;
         public int FansWon;
+        /// <summary>
+        /// The album track (recording id) that ended up with more engaged listeners than every single from the album, once
+        /// per album; null until it happens.
+        /// </summary>
+        public int? SurpriseFavourite;
+        public GameDate? SurpriseOn;
+
+        public AlbumAudience In(string sceneId)
+        {
+            if (!Scenes.TryGetValue(sceneId, out var a))
+            {
+                a = new AlbumAudience();
+                Scenes[sceneId] = a;
+            }
+
+            return a;
+        }
 
         internal AlbumListening Copy() => new AlbumListening
         {
             Scenes = StateCopy.Dict(Scenes, a => a?.Copy()), WeeklyListens = StateCopy.List(WeeklyListens, x => x),
             TotalListens = TotalListens, PeakListens = PeakListens, PeakWeek = PeakWeek, FansWon = FansWon,
+            SurpriseFavourite = SurpriseFavourite, SurpriseOn = SurpriseOn,
         };
     }
 
     /// <summary>One scene's people and one album. People, not listens.</summary>
     public sealed class AlbumAudience
     {
+        /// <summary>The band's fans (anywhere) who have tried it.</summary>
+        public double FansHeard;
+        /// <summary>Other people who have tried it. FansHeard + PublicHeard never exceed the scene's world size.</summary>
+        public double PublicHeard;
         /// <summary>People who tried it from the top and stopped early.</summary>
         public double Samplers;
         /// <summary>Whole-record listeners who still come back to it.</summary>
@@ -80,10 +102,34 @@ namespace BandCareer.Sim
         /// <summary>Contacts waiting for next Monday.</summary>
         public double Pending;
         public int LastListens;
+        /// <summary>This week's new whole-record listeners and new samplers (the album page and the breakdown).</summary>
+        public double LastNewCommitted;
+        public double LastNewSamplers;
 
         internal AlbumAudience Copy() => new AlbumAudience
         {
-            Samplers = Samplers, Committed = Committed, Core = Core, Pending = Pending, LastListens = LastListens,
+            FansHeard = FansHeard, PublicHeard = PublicHeard, Samplers = Samplers, Committed = Committed, Core = Core, Pending = Pending,
+            LastListens = LastListens, LastNewCommitted = LastNewCommitted, LastNewSamplers = LastNewSamplers,
+        };
+    }
+
+    /// <summary>
+    /// How an EP or album is seen (specs/S3-albums.md "Album standing"): the original critical reception and, later, its
+    /// retrospective standing and the reassessment checkpoints already run. Null on a release until there's something to say.
+    /// Hidden numbers, words only.
+    /// </summary>
+    public sealed class AlbumStanding
+    {
+        /// <summary>The original reception: reach-weighted mean verdict of its reviews (0..1); null with no reviews.</summary>
+        public double? Reception;
+        /// <summary>Its standing now, after reassessment (0..1); null until the first checkpoint (T44).</summary>
+        public double? Retrospective;
+        /// <summary>Reassessment checkpoints already run, in years after release (3, 5, 10).</summary>
+        public List<int> Checkpoints = new List<int>();
+
+        internal AlbumStanding Copy() => new AlbumStanding
+        {
+            Reception = Reception, Retrospective = Retrospective, Checkpoints = StateCopy.List(Checkpoints, x => x),
         };
     }
 }

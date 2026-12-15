@@ -345,5 +345,165 @@ namespace BandCareer.Sim
         {
             "{song} is already on this {record}.",
         };
+
+        // ---- review lines (T43): quote-style, one per review, by the publication's style and the verdict band ----
+        // Placeholders: {record} (the record's title), {song} (the track its ears like best), {band}. A review can say a
+        // record didn't work for it; it never calls a track filler or a record wrong for being sad, quiet, long or short.
+
+        /// <summary>Measured: mainstream magazines, broadsheets, radio. Index = VerdictBand (rave, warm, mixed, cool, pan).</summary>
+        public static readonly string[][] ReviewPlain =
+        {
+            new[]
+            {
+                "{record} is the best thing {band} have done, and it isn't close.",
+                "A complete record. {song} alone would be worth the money.",
+                "Confident, generous and full of songs. {record} is one to live with.",
+                "Every track earns its place. This is {band} at full strength.",
+                "{band} have made a record people will still be playing in years to come.",
+                "Start with {song}, then play the whole thing again.",
+                "As good a record as you'll hear this year, and {song} is the reason to start.",
+            },
+            new[]
+            {
+                "A strong, likeable record with {song} as its high point.",
+                "{record} rarely puts a foot wrong. Well worth your time.",
+                "Solid songwriting and a clear sense of who {band} are.",
+                "Not every track hits, but {record} holds together nicely.",
+                "{song} is the one you'll come back to, and the rest is good company.",
+                "A record that grows on you. Give it a few plays.",
+                "Warm, well made and easy to like.",
+            },
+            new[]
+            {
+                "Some fine songs, some that drift. {song} is the pick.",
+                "{record} is uneven, but the good parts are very good.",
+                "Half a great record. {song} shows what {band} can do.",
+                "Pleasant enough, though it rarely surprises.",
+                "There's a better record hiding in here somewhere.",
+                "{band} play it safe on {record}, and it shows in places.",
+            },
+            new[]
+            {
+                "A few good ideas, not enough songs.",
+                "{record} never quite comes into focus.",
+                "Hard to love, though {song} has something.",
+                "It sounds fine and leaves little behind.",
+                "{band} seem unsure what this record is for.",
+                "Competent and forgettable, sadly.",
+            },
+            new[]
+            {
+                "A long way short of what {band} can do.",
+                "{record} is a slog, and {song} can't rescue it.",
+                "Hard to recommend to anyone but the faithful.",
+                "Flat and tired from start to finish.",
+                "Nothing here sticks.",
+                "We kept waiting for it to start.",
+            },
+        };
+
+        /// <summary>Casual and excited: zines, blogs, pop sites. Index = VerdictBand.</summary>
+        public static readonly string[][] ReviewFan =
+        {
+            new[]
+            {
+                "Played {record} five times in a row and we're not stopping.",
+                "Honestly? Record of the year. {song} is ridiculous.",
+                "{band} have done it. Buy this, then buy it for a friend.",
+                "Absolutely loved this. {song} on repeat all week.",
+                "This is why we started writing about music.",
+                "Turn it up and leave it there. {record} is a beast.",
+                "We can't shut up about this one. Go and hear {song} now.",
+            },
+            new[]
+            {
+                "Really good stuff. {song} is a proper earworm.",
+                "Nice one, {band}. This one's staying on the stereo.",
+                "Lots to love here, especially {song}.",
+                "Big fan of this. Not perfect, but who cares.",
+                "{record} is a grower. Stick with it.",
+                "Good fun from start to finish.",
+            },
+            new[]
+            {
+                "Some great tracks, some we skipped.",
+                "{song} is great. The rest? Depends on your mood.",
+                "We wanted to love it more than we did.",
+                "Fine on a lazy afternoon, but it didn't grab us.",
+                "A few songs stuck. Most didn't.",
+                "Not bad, not their best.",
+            },
+            new[]
+            {
+                "Didn't do much for us, sorry {band}.",
+                "We tried. {song} was alright.",
+                "Bit of a let-down, if we're honest.",
+                "It's fine. Just fine.",
+                "Couldn't get into it.",
+                "Not for us, this one.",
+            },
+            new[]
+            {
+                "Nope. Not having it.",
+                "Skip this one.",
+                "Honestly a chore to get through.",
+                "We wanted to like it. We really did.",
+                "Turned it off halfway.",
+                "Not even {song} could save it for us.",
+            },
+        };
+
+        /// <summary>Considered: indie weeklies, specialist and retrospective titles. Index = VerdictBand.</summary>
+        public static readonly string[][] ReviewCritic =
+        {
+            new[]
+            {
+                "{record} is a remarkably assured record, and {song} sits at its heart.",
+                "Few records this year carry such a clear sense of purpose.",
+                "{band} have found their voice, and it's a striking one.",
+                "A record that rewards close listening and never demands it.",
+                "Bold, coherent and deeply felt. {record} stays with you.",
+                "The kind of record that changes how you hear a band.",
+            },
+            new[]
+            {
+                "Thoughtful, well made and often lovely. {song} stands out.",
+                "{record} takes its time and mostly earns it.",
+                "A clear step forward, with {song} pointing the way.",
+                "Quietly impressive, if a little cautious in places.",
+                "There's real craft here, and real feeling.",
+                "Not a perfect record, but a very honest one.",
+            },
+            new[]
+            {
+                "Ambitious in parts, ordinary in others.",
+                "{record} has ideas to spare but too few of them settle.",
+                "Admirable more often than it's enjoyable.",
+                "{song} hints at a better record than this one.",
+                "Well played and oddly distant.",
+                "It never quite decides what kind of record it wants to be.",
+            },
+            new[]
+            {
+                "Tasteful to a fault, and rarely more than that.",
+                "{record} goes through the motions with some care.",
+                "Pleasant surfaces, very little underneath.",
+                "A record that seems to be waiting for something to happen.",
+                "Hard to say who this is for.",
+                "There's little here that {band} seem to believe in.",
+            },
+            new[]
+            {
+                "A misjudged record from first track to last.",
+                "{record} mistakes effort for ideas.",
+                "Little here suggests {band} believed in it either.",
+                "Laboured and joyless, despite {song}.",
+                "It's hard to find much to say about it, which says enough.",
+                "An honest effort, but a dull one.",
+            },
+        };
+
+        /// <summary>The review lines for a publication style: plain, fan or critic.</summary>
+        public static string[][] ReviewLines(string style) => style == "fan" ? ReviewFan : style == "critic" ? ReviewCritic : ReviewPlain;
     }
 }

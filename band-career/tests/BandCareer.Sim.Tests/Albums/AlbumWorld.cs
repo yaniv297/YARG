@@ -79,7 +79,35 @@ namespace BandCareer.Sim.Tests
 
         public static IEnumerable<LibrarySong> Library => Defs.Select(d => d.Song).Concat(new[] { Untagged });
 
-        public static World Build(Tuning tuning = null)
+        /// <summary>
+        /// Five made-up publications for press tests: a punk zine, a folk journal, a pop site, a mainstream magazine across
+        /// the three scenes and a small blog.
+        /// </summary>
+        public static List<PublicationDef> Publications() => new List<PublicationDef>
+        {
+            Pub("punk-zine", "Test Zine", "punk zine", 0.08, "fan", new[] { ("punk", 0.05) }, new[] { ("punk", 1.0) },
+                new[] { ("rawness", 0.4), ("energy", 0.3) }, 0.2, 0.5, 0.6, 0.1),
+            Pub("folk-journal", "Test Journal", "folk journal", 0.25, "critic", new[] { ("folk", 0.07) }, new[] { ("folk", 1.0) },
+                new[] { ("intimacy", 0.4), ("melancholy", 0.2) }, 0.1, 0.1, 0.6, 0.1),
+            Pub("pop-site", "Test Pop", "pop site", 0.35, "fan", new[] { ("pop", 0.05) }, new[] { ("pop", 1.0) },
+                new[] { ("catchiness", 0.5), ("euphoria", 0.3) }, 0.3, 0.0, 0.2, 0.8),
+            Pub("big-mag", "Test Monthly", "mainstream music magazine", 0.6, "plain", new[] { ("pop", 0.04), ("punk", 0.01), ("folk", 0.02) },
+                new[] { ("pop", 0.4), ("punk", 0.3), ("folk", 0.3) }, new[] { ("catchiness", 0.3) }, 0.1, 0.1, 0.3, 0.6),
+            Pub("blog", "Test Blog", "music blog", 0.12, "fan", new[] { ("punk", 0.01), ("folk", 0.01), ("pop", 0.01) },
+                new[] { ("punk", 0.34), ("folk", 0.33), ("pop", 0.33) }, new (string, double)[0], 0.3, 0.3, 0.3, 0.4),
+        };
+
+        private static PublicationDef Pub(string id, string name, string kind, double threshold, string style, (string s, double r)[] reach,
+            (string s, double w)[] taste, (string a, double w)[] leanings, double generosity, double contrarianism, double loyalty, double fashion) =>
+            new PublicationDef
+            {
+                Id = id, Name = name, Kind = kind, AttentionThreshold = threshold, Style = style,
+                Reach = reach.ToDictionary(x => x.s, x => x.r),
+                Taste = new PublicationTaste { Scenes = taste.ToDictionary(x => x.s, x => x.w), Leanings = leanings.ToDictionary(x => x.a, x => x.w) },
+                Temperament = new PublicationTemperament { Generosity = generosity, Contrarianism = contrarianism, Loyalty = loyalty, Fashion = fashion },
+            };
+
+        public static World Build(Tuning tuning = null, IReadOnlyList<PublicationDef> publications = null)
         {
             var test = TestWorld.Build();
             var attributes = AttributeIds.Select(id => new AttributeDef { Id = id, Name = id }).ToList();
@@ -91,7 +119,7 @@ namespace BandCareer.Sim.Tests
             };
             var rated = Defs.Select(d => new RatedSong { Key = d.Song.Key, Artist = d.Song.Artist, Title = d.Song.Title, Genre = d.Song.Genre, Values = d.Values }).ToList();
             var catalog = new SongCatalog(AttributeIds, rated, Library);
-            return new World(attributes, scenes, test.City, tuning ?? new Tuning(), catalog);
+            return new World(attributes, scenes, test.City, tuning ?? new Tuning(), catalog, publications);
         }
 
         public static Career Career(Action<AlbumTuning> tweak = null)

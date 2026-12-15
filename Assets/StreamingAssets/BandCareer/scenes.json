@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "note": "Scenes are potential audiences, not judges. likes: attribute -> weight (-1..+1); unlisted attributes don't matter. newMaterialAppetite: 0 = wants the songs it knows, 1 = loves hearing new ones. All values provisional. Audience tendencies (multipliers, 1 = no change, tendencies to test): devotion = how readily casual fans become devoted at gigs; liveCommitment = how likely the scene's fans come to gigs; stylisticTolerance = how fans take a change of sound (S3, no effect yet). Conversion and retention are global (tuning.json resolution / release).",
+  "note": "Scenes are potential audiences, not judges. likes: attribute -> weight (-1..+1); unlisted attributes don't matter. newMaterialAppetite: 0 = wants the songs it knows, 1 = loves hearing new ones. All values provisional. Audience tendencies (multipliers, 1 = no change, tendencies to test): devotion = how readily casual fans become devoted at gigs; liveCommitment = how likely the scene's fans come to gigs; changeTolerance = tolerance of change, how fans take a change of sound (S3 fans and change; replaces stylisticTolerance, one field). albumShape (scene, optionally per branch): leanings -1..+1 on a record's variation, development and length, a taste not a quality, tiny in effect (album.shapeTaste.max); missing = no leaning. Conversion and retention are global (tuning.json resolution / release).",
   "scenes": [
     {
       "id": "indie",
@@ -25,6 +25,7 @@
         },
         {
           "name": "shoegaze & dream pop",
+          "albumShape": { "variation": -0.5, "development": 0.0, "length": 0.0 },
           "songs": [
             "rb:2047000286",
             "rb:2047000411",
@@ -124,7 +125,7 @@
       "openness": 0,
       "devotion": 1.0,
       "liveCommitment": 1.0,
-      "stylisticTolerance": 1.0
+      "changeTolerance": 1.0
     },
     {
       "id": "rock",
@@ -235,7 +236,7 @@
       "openness": 0.1,
       "devotion": 1.0,
       "liveCommitment": 1.0,
-      "stylisticTolerance": 1.0
+      "changeTolerance": 1.0
     },
     {
       "id": "pop",
@@ -349,7 +350,7 @@
       "openness": 0.15,
       "devotion": 1.0,
       "liveCommitment": 1.0,
-      "stylisticTolerance": 1.0
+      "changeTolerance": 1.0
     },
     {
       "id": "punk",
@@ -453,7 +454,8 @@
       "openness": -0.1,
       "devotion": 1.3,
       "liveCommitment": 1.15,
-      "stylisticTolerance": 1.0
+      "changeTolerance": 1.0,
+      "albumShape": { "variation": 0.0, "development": 0.0, "length": -0.5 }
     },
     {
       "id": "metal",
@@ -553,7 +555,7 @@
       "openness": -0.2,
       "devotion": 1.3,
       "liveCommitment": 1.15,
-      "stylisticTolerance": 1.0
+      "changeTolerance": 1.0
     },
     {
       "id": "folk",
@@ -660,7 +662,7 @@
       "openness": 0,
       "devotion": 1.0,
       "liveCommitment": 1.0,
-      "stylisticTolerance": 1.0
+      "changeTolerance": 1.0
     },
     {
       "id": "prog",
@@ -763,7 +765,8 @@
       "openness": -0.15,
       "devotion": 1.0,
       "liveCommitment": 1.0,
-      "stylisticTolerance": 1.0
+      "changeTolerance": 1.0,
+      "albumShape": { "variation": 0.0, "development": 0.5, "length": 0.5 }
     }
   ]
 }

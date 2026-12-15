@@ -103,7 +103,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T93](tickets/T93-audience-words.md) | Audience words and screen data | todo | Mac (needs dotnet) | T87, T91 |
 | [T94](tickets/T94-audience-screen.md) | Audience screen | todo | Windows | T93, T16 |
 | [T95](tickets/T95-careersim-devotion.md) | CareerSim: devotion measures, strategies, hiatus and comeback tests | todo | Mac (heavy, overnight) | T88-T92 |
-| [T96](tickets/T96-streaming-page.md) | The band's streaming page (made-up service) | idea | Mac, Windows | T36 |
+| [T96](tickets/T96-streaming-page.md) | The band's Spotify page | idea | Mac, Windows | T36 |
 | [T100](tickets/T100-world-data-regions-cities.md) | S5: world data: regions, cities, multi-city world | todo | Mac | T03, T04 |
 | [T101](tickets/T101-home-city-and-migration.md) | S5: home city and the save migration ("home fans") | todo | Mac | T100, T15 |
 | [T102](tickets/T102-fans-by-place-and-attendance.md) | S5: fans by place, attendance anywhere, fatigue from overlapping audiences | todo | Mac | T101 |

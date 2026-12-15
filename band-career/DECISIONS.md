@@ -675,4 +675,4 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - **Keep it simple:** no more machinery than the six-count model.
 
 ### The band's streaming page (Yaniv, 2026-12-16)
-- **Idea:** see the band's page on a streaming service in the game: most successful songs, streaming numbers, monthly listeners and so on. A made-up service styled like the real ones (no real brand), built from what the Sim already tracks (recordings' weekly and total listens, popularity, peak, fans by scene). Not designed yet; ticket T96.
+- **Idea:** see the band's page on a streaming service in the game: most successful songs, streaming numbers, monthly listeners and so on. **The real Spotify name is fine (Yaniv: "we can have the real spotify brand nobody cares")**; the logo file stays out of the repo since the fork is public. Built from what the Sim already tracks (recordings' weekly and total listens, popularity, peak, fans by scene). Not designed yet; ticket T96.

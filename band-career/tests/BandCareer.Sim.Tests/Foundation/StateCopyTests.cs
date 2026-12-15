@@ -44,7 +44,7 @@ namespace BandCareer.Sim.Tests
             s = rec.State;
             var a = rec.Value.Recordings[0];
             var b = rec.Value.Recordings[1];
-            s = c.ScheduleSingle(s, a.Id, b.Id, s.Today.AddDays(c.Tuning.Release.MinDaysToRelease)).State;
+            s = c.ScheduleSingle(s, a.Id, b.Id, c.EarliestRelease(s, a.Id, b.Id)).State;
             s = c.Promote(s, a.Id, PromotionKind.RadioPitch).State;
             s = c.Promote(s, a.Id, PromotionKind.CampaignBig).State;
             s = c.Promote(s, a.Id, PromotionKind.Video).State;

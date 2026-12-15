@@ -410,7 +410,7 @@ namespace GigSim
 
         static Run Play(Rig rig, string scene, string strategy, int seed, int years, double pct)
         {
-            var songs = rig.TopFit(scene, 40);
+            var songs = rig.Career.StartingSongs(rig.TopFit(scene, rig.Library.Count), 40).ToList(); // T53: one song per artist
             var p = new Player(rig, (ulong) seed, songs);
             p.RehearseToMastery(songs.Select(x => x.Key), pct);
             var run = new Run { Scene = scene, Home = scene, Strategy = strategy, Seed = seed, P = p };
@@ -591,7 +591,7 @@ namespace GigSim
             var session = c.RecordSingle(p.S, pick.Song.Key, bside.Song.Key, takes);
             p.S = session.State;
             if (session.Value.Recordings.Count == 0) return 14;
-            var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, p.S.Today.AddDays(t.MinDaysToRelease));
+            var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, c.EarliestRelease(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id));
             p.S = release.State;
             int id = release.Value.ASide;
             if (promoteSmall) p.S = c.Promote(p.S, id, PromotionKind.CampaignSmall).State;
@@ -608,8 +608,9 @@ namespace GigSim
         static void EnsureMaterial(Rig rig, Player p, string strategy, Run run, double pct)
         {
             if (Unreleased(rig, p).Count >= 4) return;
-            var fresh = rig.Library.Where(s => !p.S.Repertoire.ContainsKey(s.Key))
-                .OrderByDescending(s => Score(rig, p, strategy, run, s.Key, false)).ThenBy(s => s.Key, StringComparer.Ordinal).Take(6).ToList();
+            var ranked = rig.Library.Where(s => !p.S.Repertoire.ContainsKey(s.Key))
+                .OrderByDescending(s => Score(rig, p, strategy, run, s.Key, false)).ThenBy(s => s.Key, StringComparer.Ordinal);
+            var fresh = rig.Career.NewMaterial(p.S, ranked, 6).ToList(); // T53: a few per artist
             if (fresh.Count == 0) return;
             foreach (var s in fresh) p.S = rig.Career.Adopt(p.S, s).State;
             p.RehearseToMastery(fresh.Select(s => s.Key), pct);
@@ -657,7 +658,7 @@ namespace GigSim
         {
             var others = rig.World.Scenes.Select(s => s.Id).Where(s => s != run.Scene).ToList();
             string to = others[Rng.For(p.Seed, "reinvent", run.Scene).Int(0, others.Count)];
-            var songs = rig.TopFit(to, 30);
+            var songs = ArtistVariety.Spread(rig.TopFit(to, rig.Library.Count), s => s.Artist, rig.World.Tuning.Variety.SuggestionsPerArtist, 30); // T53
             foreach (var s in songs.Where(s => !p.S.Repertoire.ContainsKey(s.Key)))
             {
                 p.S = rig.Career.Adopt(p.S, s).State;

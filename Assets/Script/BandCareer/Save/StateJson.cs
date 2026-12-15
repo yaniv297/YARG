@@ -110,6 +110,9 @@ namespace BandCareer.Save
             s.Releases ??= new List<Release>();
             s.Promotions ??= new List<Promotion>();
             s.Airplay ??= new List<Airplay>();
+            s.Projects ??= new List<AlbumProject>();
+            s.StudioSessions ??= new List<StudioSession>();
+            s.UsualTakes ??= new Dictionary<string, UsualTake>();
 
             foreach (var key in new List<string>(s.Fans.Keys))
             {
@@ -143,6 +146,7 @@ namespace BandCareer.Save
                 if (r == null) continue;
                 r.Scenes ??= new Dictionary<string, RecordingAudience>();
                 r.WeeklyListens ??= new List<int>();
+                r.Moments ??= new List<RecordingMoment>();
             }
         }
     }

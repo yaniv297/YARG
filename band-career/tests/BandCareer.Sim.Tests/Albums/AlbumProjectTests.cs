@@ -30,7 +30,7 @@ namespace BandCareer.Sim.Tests
             var single = c.RecordSingle(s, "m1");
             s = single.State;
             int recId = single.Value.Recordings[0].Id;
-            var rel = c.ScheduleSingle(s, recId, null, s.Today.AddDays(14));
+            var rel = c.ScheduleSingle(s, recId, null, s.Today.AddDays(14).OnOrAfter(System.DayOfWeek.Friday));
             s = Weeks(c, rel.State, 5);
             var before = s.Recordings.Single(r => r.Id == recId);
             Assert.That(before.WeeklyListens, Is.Not.Empty);
@@ -182,7 +182,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(again.State.Recordings.Count, Is.EqualTo(s.Recordings.Count));
             Assert.That(again.Value.Cost, Is.EqualTo(c.Tuning.Album.TrackCost), "a re-take is a studio track like any other");
 
-            var single = c.ScheduleSingle(again.State, first.Id, null, again.State.Today.AddDays(30));
+            var single = c.ScheduleSingle(again.State, first.Id, null, again.State.Today.AddDays(30).OnOrAfter(System.DayOfWeek.Friday));
             Assert.Throws<ArgumentException>(() => c.RecordForProject(single.State, p.Value.Id, new[] { "m1" }), "a released recording can't be replaced");
         }
 
@@ -289,7 +289,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(m9.ProjectId, Is.EqualTo(id), "listed with the project it came from");
             Assert.That(m9.FirstReleaseId, Is.Null);
             Assert.That(c.UnusedRecordings(t, id).Select(r => r.SongKey), Is.EqualTo(new[] { "m9" }));
-            var later = c.ScheduleSingle(t, m9.Id, null, t.Today.AddDays(7));
+            var later = c.ScheduleSingle(t, m9.Id, null, t.Today.AddDays(7).OnOrAfter(System.DayOfWeek.Friday));
             Assert.That(later.State.Recordings.Single(r => r.Id == m9.Id).FirstReleaseId, Is.EqualTo(later.Value.Id));
         }
 
@@ -299,7 +299,7 @@ namespace BandCareer.Sim.Tests
             var c = AlbumWorld.Career();
             var (s, id) = AlbumWorld.Album(c, Band(c, Keys("m", 9)), ReleaseKind.Album, Keys("m", 8));
             int m3 = RecId(s, "m3");
-            var single = c.ScheduleSingle(s, m3, RecId(s, "m1"), Project(s, id).LastSessionOn.Value.AddDays(14));
+            var single = c.ScheduleSingle(s, m3, RecId(s, "m1"), Project(s, id).LastSessionOn.Value.AddDays(14).OnOrAfter(System.DayOfWeek.Friday));
             s = single.State;
             Assert.That(Project(s, id).AdvanceSingles, Is.EqualTo(new[] { single.Value.Id }));
             Assert.That(single.Value.ProjectId, Is.EqualTo(id));
@@ -325,11 +325,12 @@ namespace BandCareer.Sim.Tests
             var fin = c.FinalizeProject(s, id, albumDay);
             s = fin.State;
             int m2 = RecId(s, "m2");
-            Assert.Throws<ArgumentException>(() => c.ScheduleSingle(s, m2, null, albumDay.AddDays(7)), "after the album it's no longer unreleased");
-            var single = c.ScheduleSingle(s, m2, null, albumDay.AddDays(-14));
+            Assert.Throws<ArgumentException>(() => c.ScheduleSingle(s, m2, null, albumDay.AddDays(7).OnOrAfter(System.DayOfWeek.Friday)), "after the album it's no longer unreleased");
+            var singleDay = albumDay.AddDays(-14).OnOrAfter(System.DayOfWeek.Friday);
+            var single = c.ScheduleSingle(s, m2, null, singleDay);
             var rec = single.State.Recordings.Single(r => r.Id == m2);
             Assert.That(rec.FirstReleaseId, Is.EqualTo(single.Value.Id));
-            Assert.That(rec.ReleasedOn, Is.EqualTo(albumDay.AddDays(-14)));
+            Assert.That(rec.ReleasedOn, Is.EqualTo(singleDay));
             Assert.That(rec.AppearsOn, Is.EqualTo(new[] { single.Value.Id, fin.Value.Id }), "in release-date order");
             Assert.That(Project(single.State, id).AdvanceSingles, Is.EqualTo(new[] { single.Value.Id }));
         }

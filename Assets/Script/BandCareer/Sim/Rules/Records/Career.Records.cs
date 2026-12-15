@@ -13,17 +13,41 @@ namespace BandCareer.Sim
         /// <summary>Songs that still need mastering; nothing was recorded or paid.</summary>
         public List<string> NotMastered = new List<string>();
         public int Cost;
+        /// <summary>Per song, in session order: the player's best take and the band's usual take, and which one was used.</summary>
+        public List<TakeOption> TakeOptions = new List<TakeOption>();
+        /// <summary>The studio days used (only when something was recorded).</summary>
+        public GameDate? FirstDay;
+        public GameDate? LastDay;
+        /// <summary>Set when a booked gig is in the way: nothing happened.</summary>
+        public string Refusal;
+        public GameDate? NextFree;
+    }
+
+    /// <summary>The two takes a song can be recorded from (DECISIONS "Recording screens answers": playing never leaves you worse off).</summary>
+    public sealed class TakeOption
+    {
+        public string SongKey;
+        /// <summary>The player's best usable take this session (performed, full speed), or null.</summary>
+        public SongPerformance Played;
+        /// <summary>The band's usual take, drawn before the session; null for a song that wasn't mastered then.</summary>
+        public SongPerformance Usual;
+        /// <summary>The recording was made from the usual take.</summary>
+        public bool UsedUsual;
     }
 
     public sealed partial class Career
     {
         /// <summary>
-        /// A studio session for a single: an A-side and an optional B-side (specs/S2-singles.md "Recording").
-        /// Takes played for real count as rehearsal plays (mastery). A song must be mastered to be recorded; a
-        /// mastered song needs no take (the take is simulated from the band's own results, capped at its best).
-        /// If either song is still unmastered after the takes, the session records nothing and costs nothing.
+        /// A studio session for a single: an A-side and an optional B-side (specs/S2-singles.md "Recording"). It takes today
+        /// and tomorrow (release.studioDays) and is refused, with nothing done, when a gig is booked on either day; the refusal
+        /// says when the band is next free. Takes played for real count as rehearsal plays (mastery). A song must be mastered
+        /// to be recorded. Each song is recorded from the player's best take, or from the band's usual take when there is no
+        /// played take or the player picks it (<paramref name="useUsualTake"/>); the usual take is the one drawn before the
+        /// session (<see cref="DrawUsualTakes"/>), else drawn now from the state before the takes. If either song is still
+        /// unmastered after the takes, the session records nothing and costs nothing.
         /// </summary>
-        public Outcome<SessionResult> RecordSingle(CareerState state, string aSide, string bSide = null, IEnumerable<RawSlotResult> takes = null)
+        public Outcome<SessionResult> RecordSingle(CareerState state, string aSide, string bSide = null, IEnumerable<RawSlotResult> takes = null,
+            IEnumerable<string> useUsualTake = null)
         {
             var keys = new List<string> { aSide };
             if (!string.IsNullOrEmpty(bSide))
@@ -40,7 +64,21 @@ namespace BandCareer.Sim
 
             var takeList = (takes ?? Enumerable.Empty<RawSlotResult>()).ToList();
             if (takeList.Any(t => !keys.Contains(t.SongKey))) throw new ArgumentException("a take is for a song not in this session", nameof(takes));
+            var usualWanted = UsualWanted(keys, useUsualTake);
 
+            var t = Tuning.Release;
+            var studio = Studio.Check(state, t.StudioDays);
+            if (!studio.Free)
+            {
+                return new Outcome<SessionResult>(state.Clone(), new SessionResult
+                {
+                    Refusal = Studio.Refusal(state, studio, "single:" + aSide), NextFree = studio.NextFree,
+                });
+            }
+
+            var usual = keys.ToDictionary(k => k, k => UsualTakeOf(state, k));
+            foreach (var k in usualWanted)
+                if (usual[k] == null) throw new ArgumentException("only a song mastered before the session has a usual take: " + k, nameof(useUsualTake));
             var rehearsed = RecordRehearsal(state, takeList);
             var next = rehearsed.State;
             var result = new SessionResult { Takes = rehearsed.Value };
@@ -52,21 +90,15 @@ namespace BandCareer.Sim
 
             if (result.NotMastered.Count > 0) return new Outcome<SessionResult>(next, result);
 
-            var t = Tuning.Release;
             if (next.Funds < t.RecordingCost) throw new InvalidOperationException("not enough money for a studio session");
             next.Funds -= t.RecordingCost;
             result.Cost = t.RecordingCost;
 
             foreach (var k in keys)
             {
-                var entry = next.Repertoire[k];
-                var played = takeList.Where(x => x.SongKey == k)
-                    .Select(x => new SongPerformance { SongKey = k, Outcome = PerformanceRules.Classify(x), Percent = x.BestHumanPercent, FullCombo = x.BestHumanFullCombo })
-                    .Where(p => p.Outcome == SlotOutcome.Performed)
-                    .OrderByDescending(p => p.FullCombo).ThenByDescending(p => p.Percent)
-                    .FirstOrDefault();
-                bool simulated = played == null;
-                var take = played ?? Reception.Simulate(World, next, entry);
+                var option = ChooseTake(next, k, takeList, usual[k], usualWanted.Contains(k));
+                result.TakeOptions.Add(option);
+                var take = option.UsedUsual ? option.Usual : option.Played;
                 var rec = new Recording
                 {
                     Id = next.TakeId(),
@@ -74,16 +106,83 @@ namespace BandCareer.Sim
                     RecordedOn = next.Today,
                     TakePercent = take.Percent,
                     TakeFullCombo = take.FullCombo,
-                    TakeSimulated = simulated,
+                    TakeSimulated = option.UsedUsual,
                     Quality = TakeQuality(t, take) + t.StudioLevel,
                     BSide = k == bSide,
                 };
                 next.Recordings.Add(rec);
                 result.Recordings.Add(rec);
+                next.UsualTakes.Remove(k);
             }
 
+            result.FirstDay = studio.First;
+            result.LastDay = studio.Last;
+            next.StudioSessions.Add(new StudioSession { First = studio.First, Last = studio.Last });
             return new Outcome<SessionResult>(next, result);
         }
+
+        /// <summary>
+        /// The band's usual take of each mastered song, drawn now and stored, before a manual studio session: a song that
+        /// already has one keeps it (no reroll, also after a reload or a later session) until it is recorded. Songs that
+        /// aren't mastered have none and are left out. The take is simulated from the band's own results, never above its best.
+        /// </summary>
+        public Outcome<Dictionary<string, UsualTake>> DrawUsualTakes(CareerState state, IEnumerable<string> songKeys)
+        {
+            var next = state.Clone();
+            var result = new Dictionary<string, UsualTake>();
+            foreach (var k in (songKeys ?? Enumerable.Empty<string>()).Distinct())
+            {
+                if (!next.Repertoire.TryGetValue(k, out var entry)) throw new ArgumentException("song not in the repertoire: " + k);
+                if (!next.UsualTakes.TryGetValue(k, out var take))
+                {
+                    if (!RepertoireRules.IsMastered(entry, Tuning) || entry.Recent.Count == 0) continue;
+                    var sim = Reception.Simulate(World, next, entry);
+                    take = new UsualTake { Percent = sim.Percent, FullCombo = sim.FullCombo, DrawnOn = next.Today };
+                    next.UsualTakes[k] = take;
+                }
+
+                result[k] = take.Copy();
+            }
+
+            return new Outcome<Dictionary<string, UsualTake>>(next, result);
+        }
+
+        /// <summary>The stored usual take, else one drawn from this state (not stored); null for a song that isn't mastered here.</summary>
+        internal SongPerformance UsualTakeOf(CareerState state, string songKey)
+        {
+            if (state.UsualTakes.TryGetValue(songKey, out var stored))
+                return new SongPerformance { SongKey = songKey, Outcome = SlotOutcome.Simulated, Percent = stored.Percent, FullCombo = stored.FullCombo };
+            var entry = state.Repertoire[songKey];
+            if (!RepertoireRules.IsMastered(entry, Tuning) || entry.Recent.Count == 0) return null;
+            return Reception.Simulate(World, state, entry);
+        }
+
+        /// <summary>
+        /// Which take a song is recorded from: the player's best performed take (an FC first, then the highest percent) unless
+        /// they picked the usual take or played none. A song mastered only during the session and never played cleanly falls
+        /// back to a take simulated from the state after the session.
+        /// </summary>
+        internal TakeOption ChooseTake(CareerState after, string songKey, List<RawSlotResult> takes, SongPerformance usual, bool wantUsual)
+        {
+            var played = takes.Where(x => x.SongKey == songKey)
+                .Select(x => new SongPerformance { SongKey = songKey, Outcome = PerformanceRules.Classify(x), Percent = x.BestHumanPercent, FullCombo = x.BestHumanFullCombo })
+                .Where(x => x.Outcome == SlotOutcome.Performed)
+                .OrderByDescending(x => x.FullCombo).ThenByDescending(x => x.Percent)
+                .FirstOrDefault();
+            if (usual == null && played == null) usual = Reception.Simulate(World, after, after.Repertoire[songKey]);
+            return new TakeOption { SongKey = songKey, Played = played, Usual = usual, UsedUsual = wantUsual || played == null };
+        }
+
+        private static HashSet<string> UsualWanted(List<string> keys, IEnumerable<string> useUsualTake)
+        {
+            var wanted = new HashSet<string>(useUsualTake ?? Enumerable.Empty<string>());
+            foreach (var k in wanted)
+                if (!keys.Contains(k)) throw new ArgumentException("the usual take is for a song not in this session: " + k, nameof(useUsualTake));
+            return wanted;
+        }
+
+        /// <summary>True on a day a studio session (single or album) has booked.</summary>
+        public bool InStudio(CareerState state, GameDate date) => state.StudioSessions.Any(x => x != null && x.Covers(date));
 
         internal static double TakeQuality(ReleaseTuning t, SongPerformance take)
         {
@@ -94,9 +193,37 @@ namespace BandCareer.Sim
             return t.TakeBelow;
         }
 
+        /// <summary>Singles come out on Fridays (DECISIONS "Recording screens answers").</summary>
+        public static bool IsReleaseDay(GameDate date) => date.Weekday == DayOfWeek.Friday;
+
         /// <summary>
-        /// Puts a recording out as a single (with an optional B-side recording) on a date at least MinDaysToRelease after recording.
-        /// From an album project still in development (or finalised but not out yet) it is an advance single (S3).
+        /// The first day a single of these recordings can come out: the first Friday at least release.minDaysToRelease after
+        /// the later recording, and not before today.
+        /// </summary>
+        public GameDate EarliestRelease(CareerState state, int aSide, int? bSide = null)
+        {
+            var from = state.Today;
+            foreach (var id in bSide.HasValue ? new[] { aSide, bSide.Value } : new[] { aSide })
+            {
+                var r = state.Recordings.FirstOrDefault(x => x.Id == id) ?? throw new ArgumentException("no such recording: " + id);
+                var ready = r.RecordedOn.AddDays(Tuning.Release.MinDaysToRelease);
+                if (ready > from) from = ready;
+            }
+
+            return from.OnOrAfter(DayOfWeek.Friday);
+        }
+
+        /// <summary>The release dates the date picker offers: the earliest allowed Friday, then every Friday after it.</summary>
+        public IReadOnlyList<GameDate> ReleaseDays(CareerState state, int aSide, int? bSide, int count)
+        {
+            var first = EarliestRelease(state, aSide, bSide);
+            return Enumerable.Range(0, Math.Max(0, count)).Select(i => first.AddDays(7 * i)).ToList();
+        }
+
+        /// <summary>
+        /// Puts a recording out as a single (with an optional B-side recording) on a Friday at least MinDaysToRelease after
+        /// recording (<see cref="EarliestRelease"/>). From an album project still in development (or finalised but not out
+        /// yet) it is an advance single (S3). Promotion still waiting from a cancelled release starts on the new date.
         /// </summary>
         public Outcome<Release> ScheduleSingle(CareerState state, int aSide, int? bSide, GameDate date)
         {
@@ -118,6 +245,8 @@ namespace BandCareer.Sim
             }
 
             if (date < next.Today) throw new ArgumentException("the release date has passed", nameof(date));
+            if (!IsReleaseDay(date)) throw new ArgumentException("singles come out on Fridays", nameof(date));
+            var waiting = new[] { a, b }.Where(r => r != null && !r.ReleasedOn.HasValue).Select(r => r.Id).ToList();
 
             var release = new Release
             {
@@ -140,6 +269,7 @@ namespace BandCareer.Sim
             }
 
             LinkSingle(next, release, a, b);
+            foreach (var p in next.Promotions.Where(p => waiting.Contains(p.RecordingId))) p.Start = date;
             return new Outcome<Release>(next, release);
         }
 

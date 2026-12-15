@@ -160,11 +160,20 @@ namespace BandCareer.Sim
                 rec.TotalListens += listens;
                 if (listens > rec.PeakListens)
                 {
+                    // A second wave beating the old peak clearly is a moment for the chart, never a message.
+                    if (rec.PeakListens >= t.NewPeakMinListens && listens >= rec.PeakListens * t.NewPeakMargin
+                                                               && rec.WeeklyListens.Count - rec.PeakWeek >= t.NewPeakGapWeeks)
+                    {
+                        rec.Moments.Add(new RecordingMoment { Week = rec.WeeklyListens.Count, Date = today, Kind = RecordingMomentKind.NewPeak });
+                        events.Add(new ListeningEvent { Kind = ListeningEventKind.NewPeak, RecordingId = rec.Id, Listens = listens });
+                    }
+
                     rec.PeakListens = listens;
                     rec.PeakWeek = rec.WeeklyListens.Count;
                 }
 
                 rec.Popularity = Popularity(world, s, rec);
+                rec.PeakPopularity = Math.Max(rec.PeakPopularity, rec.Popularity);
             }
 
             return events;
@@ -259,6 +268,7 @@ namespace BandCareer.Sim
                         {
                             on.DroppedOn = s.Today;
                             events.Add(new ListeningEvent { Kind = ListeningEventKind.RadioDropped, RecordingId = rec.Id, SceneId = sc, Listens = recent });
+                            AddMoment(rec, s.Today, RecordingMomentKind.RadioDropped, sc);
                         }
                         else contacts[(rec.Id, sc)] = W * t.RadioReach * Math.Pow(t.RadioDecay, on.Weeks - 1);
                         continue;
@@ -277,6 +287,7 @@ namespace BandCareer.Sim
                         s.Airplay.Add(new Airplay { SceneId = sc, RecordingId = rec.Id, AddedOn = s.Today, Weeks = 1, Pitched = pitched });
                         contacts[(rec.Id, sc)] = W * t.RadioReach;
                         events.Add(new ListeningEvent { Kind = ListeningEventKind.RadioAdded, RecordingId = rec.Id, SceneId = sc });
+                        AddMoment(rec, s.Today, RecordingMomentKind.RadioAdded, sc);
                     }
                 }
             }
@@ -321,6 +332,7 @@ namespace BandCareer.Sim
             rec.In(sc).Pending += size;
             rec.Sparks++;
             events.Add(new ListeningEvent { Kind = ListeningEventKind.Spark, RecordingId = rec.Id, SceneId = sc });
+            AddMoment(rec, s.Today, RecordingMomentKind.Spark, sc);
         }
 
         private static double Normal(ref Rng rng)
@@ -328,6 +340,13 @@ namespace BandCareer.Sim
             double u1 = Math.Max(1e-12, rng.NextDouble()), u2 = rng.NextDouble();
             return Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2);
         }
+
+        /// <summary>
+        /// A chart marker in the week being worked out (or, for a gig, the next Monday's figure): week n of WeeklyListens is
+        /// the n-th Monday since release.
+        /// </summary>
+        internal static void AddMoment(Recording rec, GameDate date, RecordingMomentKind kind, string sceneId = null, int? gigId = null) =>
+            rec.Moments.Add(new RecordingMoment { Week = rec.WeeklyListens.Count + 1, Date = date, Kind = kind, SceneId = sceneId, GigId = gigId });
 
         // ---- word of mouth ----
 

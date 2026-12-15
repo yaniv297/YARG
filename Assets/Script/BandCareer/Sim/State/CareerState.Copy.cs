@@ -37,6 +37,8 @@ namespace BandCareer.Sim
             Promotions = StateCopy.List(Promotions, p => p?.Copy()),
             Airplay = StateCopy.List(Airplay, a => a?.Copy()),
             Projects = StateCopy.List(Projects, p => p?.Copy()),
+            StudioSessions = StateCopy.List(StudioSessions, x => x?.Copy()),
+            UsualTakes = StateCopy.Dict(UsualTakes, x => x?.Copy()),
         };
     }
 

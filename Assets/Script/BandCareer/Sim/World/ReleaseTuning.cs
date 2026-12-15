@@ -12,6 +12,8 @@ namespace BandCareer.Sim
         public int RecordingCost = 400;
         public int StudioDays = 2;
         public int MinDaysToRelease = 14;
+        /// <summary>A scheduled single can be moved or cancelled, free, until this many days before it comes out; then it's locked.</summary>
+        public int ChangeLockDays = 7;
         /// <summary>Appeal points from the best take, by execution tier. Kept small on purpose.</summary>
         public double TakeFc = 0.04;
         public double Take95 = 0.02;
@@ -163,5 +165,14 @@ namespace BandCareer.Sim
         // ---- Popularity ----
         /// <summary>Popularity = PopularityPerDecade × log10(1 + people who care), capped at 100.</summary>
         public double PopularityPerDecade = 20;
+
+        // ---- Moments (chart markers on the song page) ----
+        /// <summary>
+        /// A new peak is a moment (never a message) when the week beats the old peak by this factor, at least NewPeakGapWeeks
+        /// after it, and the old peak had at least NewPeakMinListens: a second wave, not the first weeks' climb.
+        /// </summary>
+        public double NewPeakMargin = 1.25;
+        public int NewPeakGapWeeks = 4;
+        public int NewPeakMinListens = 50;
     }
 }

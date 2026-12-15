@@ -232,7 +232,14 @@
     "recognitionHigh": 0.5,
     "attachmentLoved": 0.35,
     "attachmentWeak": 0.1,
-    "mainSceneShare": 0.8
+    "mainSceneShare": 0.8,
+    "popularityBarely": 1,
+    "popularityFew": 10,
+    "popularitySmall": 25,
+    "popularityAround": 45,
+    "popularityCaughtOn": 60,
+    "popularityPopular": 75,
+    "popularityHuge": 90
   },
   "taste": {
     "wRef": 0.65,
@@ -246,6 +253,7 @@
     "recordingCost": 400,
     "studioDays": 2,
     "minDaysToRelease": 14,
+    "changeLockDays": 7,
     "takeFc": 0.04,
     "take95": 0.02,
     "take90": 0.0,
@@ -321,13 +329,17 @@
     "sparkSize": 0.012,
     "sparkSizeSpread": 0.8,
     "sparkElsewhere": 0.3,
-    "popularityPerDecade": 20.0
+    "popularityPerDecade": 20.0,
+    "newPeakMargin": 1.25,
+    "newPeakGapWeeks": 4,
+    "newPeakMinListens": 50
   },
   "liveRelease": {
     "lookUpShare": 0.5,
     "lookUpFullReaction": 0.6,
     "sungBackKnownShare": 0.5,
-    "caughtOnPopularity": 60
+    "caughtOnPopularity": 60,
+    "sungBackLateDays": 730
   },
   "album": {
     "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number.",
@@ -367,5 +379,22 @@
       "shortSongsMinTracks": 6,
       "longTrackMinutes": 7.0
     }
+  },
+  "standing": {
+    "note": "Standing among fans (T52): people who love a song against the band's own following. Placeholders.",
+    "minFollowing": 50,
+    "minPeople": 15,
+    "wellLikedShare": 0.1,
+    "favouriteShare": 0.25,
+    "emergingDays": 180,
+    "classicDays": 1095,
+    "divisiveLoved": 0.35,
+    "divisiveDisliked": -0.15,
+    "divisiveMinKnown": 10
+  },
+  "variety": {
+    "note": "Artist variety where the game picks songs for the player (T53). 0 = no cap.",
+    "startingPerArtist": 1,
+    "suggestionsPerArtist": 2
   }
 }

@@ -479,6 +479,10 @@ namespace BandCareer.Sim.Tests
                 ["AlbumWordTemplates.ArtistCapNote"] = new[] { "nth", "artist", "record" },
                 ["AlbumWordTemplates.AlreadyOn"] = new[] { "song", "record" },
                 ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
+                ["WordTemplates.RefusedInTheStudio"] = venueDate,
+                ["LiveReleaseWordTemplates.SungBackLateTitle"] = none, ["LiveReleaseWordTemplates.SungBackLateBody"] = new[] { "song", "venue" },
+                ["LiveReleaseWordTemplates.SungBackOverlookedTitle"] = none, ["LiveReleaseWordTemplates.SungBackOverlookedBody"] = new[] { "song", "venue" },
+                ["RecordWordTemplates.Popularity"] = none, ["RecordWordTemplates.Standing"] = none,
             };
 
             foreach (var kv in AllTemplates())

@@ -94,7 +94,7 @@ namespace BandCareer.Sim.Tests
             var c = middle.c;
             var s = middle.s;
             int x1 = RecId(s, "x1");
-            s = c.ScheduleSingle(s, x1, null, Project(s, middle.id).LastSessionOn.Value.AddDays(14)).State;
+            s = c.ScheduleSingle(s, x1, null, Project(s, middle.id).LastSessionOn.Value.AddDays(14).OnOrAfter(System.DayOfWeek.Friday)).State;
             Assert.That(c.AlbumProfileOf(s, middle.id)["energy"].Average, Is.EqualTo(withOpener).Within(0.15));
         }
 

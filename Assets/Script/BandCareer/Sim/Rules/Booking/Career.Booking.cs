@@ -12,6 +12,8 @@ namespace BandCareer.Sim
         CancelledOnUs,
         BadLastShow,
         BadReputation,
+        /// <summary>The band is in the studio that day (asked of nobody: no inbox message).</summary>
+        InTheStudio,
     }
 
     public sealed class BookingAnswer
@@ -37,7 +39,7 @@ namespace BandCareer.Sim
 
     public sealed partial class Career
     {
-        /// <summary>Dates in the venue's lead window that are free for the venue and for the band.</summary>
+        /// <summary>Dates in the venue's lead window that are free for the venue and for the band (no gig, no studio session).</summary>
         public List<GameDate> BookingDates(CareerState state, string venueId)
         {
             var venue = Venue(venueId);
@@ -49,17 +51,29 @@ namespace BandCareer.Sim
             {
                 if (Rng.For(state.Seed, "busy", venueId, day).NextDouble() < busy) continue;
                 if (state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date.Day == day)) continue;
+                if (InStudio(state, new GameDate(day))) continue;
                 result.Add(new GameDate(day));
             }
 
             return result;
         }
 
+        /// <summary>
+        /// Asks a venue for a date. Studio days are refused before anyone is asked ("You're in the studio."), with no inbox
+        /// message; every other answer comes from the venue and is posted.
+        /// </summary>
         public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date)
         {
             var venue = Venue(venueId);
             var next = state.Clone();
             var answer = new BookingAnswer { Breakdown = new Breakdown("Booking request", 0, venueId + " on day " + date.Day) };
+            if (InStudio(next, date))
+            {
+                answer.Reason = BookingRefusal.InTheStudio;
+                answer.Breakdown.Add("studio day", 1);
+                return new Outcome<BookingAnswer>(next, answer);
+            }
+
             var rel = next.Venues.TryGetValue(venueId, out var r) ? r : null;
 
             if (rel != null && rel.RefuseUntil.HasValue && rel.RefuseUntil.Value > next.Today)

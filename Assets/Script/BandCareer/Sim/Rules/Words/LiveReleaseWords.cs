@@ -31,6 +31,20 @@ namespace BandCareer.Sim
             return Fill(WordVariety.Pick(LiveReleaseWordTemplates.FirstPlayCaughtOnLine, ref rng, WordVariety.RecentGigReports(state, gigId)), TitleOf(state, songKey), null);
         }
 
+        /// <summary>The inbox message for a rare sing-along (a song first sung back long after release, or an overlooked track).</summary>
+        public static WordsMessage SingAlongStory(CareerState state, int gigId, RemarkableSingAlong story, string venue)
+        {
+            var rng = Rng.For(state.Seed, "words", "singalong-story", gigId, story.SongKey);
+            var recent = WordVariety.Recent(state, m => m.Kind == "milestone", WordVariety.OtherMemory);
+            bool late = story.Kind == SingAlongKind.Late;
+            string song = TitleOf(state, story.SongKey);
+            return new WordsMessage
+            {
+                Title = WordVariety.Pick(late ? LiveReleaseWordTemplates.SungBackLateTitle : LiveReleaseWordTemplates.SungBackOverlookedTitle, ref rng, recent),
+                Body = Fill(WordVariety.Pick(late ? LiveReleaseWordTemplates.SungBackLateBody : LiveReleaseWordTemplates.SungBackOverlookedBody, ref rng, recent), song, venue),
+            };
+        }
+
         public static bool SungBackDone(CareerState state) => state.FirstSungBackDone;
 
         private static string TitleOf(CareerState state, string songKey) =>

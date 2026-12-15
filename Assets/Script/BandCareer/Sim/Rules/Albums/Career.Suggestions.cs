@@ -61,7 +61,7 @@ namespace BandCareer.Sim
             var artistCount = new Dictionary<string, int>();
             foreach (var r in trackRecs)
             {
-                string a = SongKey.Normalize(ArtistOf(state, r.SongKey));
+                string a = ArtistVariety.Key(ArtistOf(state, r.SongKey));
                 if (a.Length > 0) artistCount[a] = (artistCount.TryGetValue(a, out var n) ? n : 0) + 1;
             }
 
@@ -74,7 +74,7 @@ namespace BandCareer.Sim
             foreach (var song in songs.Values.OrderBy(x => x.Key, StringComparer.Ordinal))
             {
                 if (chosen.Contains(song.Key)) continue;
-                string artist = SongKey.Normalize(song.Artist);
+                string artist = ArtistVariety.Key(song.Artist);
                 if (artist.Length > 0 && artistCount.TryGetValue(artist, out var already) && already >= t.MaxTracksPerArtist) continue;
                 var rec = state.Recordings.FirstOrDefault(r => r.SongKey == song.Key);
                 if (rec != null && rec.AppearsOn.Any(id => state.Releases.Any(x => x.Id == id && x.Kind != ReleaseKind.Single))) continue;
@@ -111,18 +111,10 @@ namespace BandCareer.Sim
             }
 
             var picks = new List<string>();
-            foreach (var c in tagged.OrderBy(x => x.order).Concat(untagged.OrderBy(x => x.order)))
+            // The list itself keeps to the cap too, counting the tracklist (the shared artist-variety rule, T53).
+            var ranked = tagged.OrderBy(x => x.order).Concat(untagged.OrderBy(x => x.order));
+            foreach (var c in ArtistVariety.Spread(ranked, x => x.song.Artist, t.MaxTracksPerArtist, t.SuggestCount, artistCount))
             {
-                if (result.Count >= t.SuggestCount) break;
-                // The list itself keeps to the cap too.
-                string artist = SongKey.Normalize(c.song.Artist);
-                if (artist.Length > 0)
-                {
-                    int n = artistCount.TryGetValue(artist, out var k) ? k : 0;
-                    if (n >= t.MaxTracksPerArtist) continue;
-                    artistCount[artist] = n + 1;
-                }
-
                 var rec = state.Recordings.FirstOrDefault(r => r.SongKey == c.song.Key);
                 var readiness = state.Repertoire.TryGetValue(c.song.Key, out var entry)
                     ? RepertoireRules.IsMastered(entry, Tuning) ? TrackReadiness.Mastered : TrackReadiness.InRepertoire

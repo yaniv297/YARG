@@ -21,6 +21,8 @@ namespace BandCareer.Sim
         /// <summary>Set when a booked gig is in the way: nothing happened.</summary>
         public string Refusal;
         public GameDate? NextFree;
+        /// <summary>Per recorded song: the player's best take and the band's usual take, and which one was used.</summary>
+        public List<TakeOption> TakeOptions = new List<TakeOption>();
     }
 
     public sealed class TracklistChange
@@ -104,9 +106,10 @@ namespace BandCareer.Sim
         /// real count as rehearsal plays (mastery); a mastered song needs no take (simulated, capped at the band's best).
         /// Songs still unmastered are left out. A song with an unreleased recording gets its take replaced (same recording);
         /// a released recording can't be replaced. Refused, with nothing done, when a booked gig falls on the studio days.
+        /// The usual take works as for singles (<see cref="RecordSingle"/>): drawn before the session, and the player can pick it.
         /// </summary>
         public Outcome<ProjectSessionResult> RecordForProject(CareerState state, int projectId, IEnumerable<string> songKeys,
-            IEnumerable<RawSlotResult> takes = null)
+            IEnumerable<RawSlotResult> takes = null, IEnumerable<string> useUsualTake = null)
         {
             var t = Tuning.Album;
             var keys = (songKeys ?? Enumerable.Empty<string>()).ToList();
@@ -123,6 +126,7 @@ namespace BandCareer.Sim
 
             var takeList = (takes ?? Enumerable.Empty<RawSlotResult>()).ToList();
             if (takeList.Any(x => !keys.Contains(x.SongKey))) throw new ArgumentException("a take is for a song not in this session", nameof(takes));
+            var usualWanted = UsualWanted(keys, useUsualTake);
 
             var studio = Studio.Check(state, SessionDays(t, keys.Count));
             if (!studio.Free)
@@ -133,6 +137,9 @@ namespace BandCareer.Sim
                 });
             }
 
+            var usual = keys.ToDictionary(k => k, k => UsualTakeOf(state, k));
+            foreach (var k in usualWanted)
+                if (usual[k] == null) throw new ArgumentException("only a song mastered before the session has a usual take: " + k, nameof(useUsualTake));
             var rehearsed = RecordRehearsal(state, takeList);
             var next = rehearsed.State;
             var result = new ProjectSessionResult { Takes = rehearsed.Value };
@@ -156,7 +163,11 @@ namespace BandCareer.Sim
             {
                 string k = toRecord[i];
                 var day = first.AddDays((int) Math.Floor(i * Math.Max(0, t.StudioDaysPerTrack)));
-                var take = BestTake(next, k, takeList, out bool simulated);
+                var option = ChooseTake(next, k, takeList, usual[k], usualWanted.Contains(k));
+                result.TakeOptions.Add(option);
+                var take = option.UsedUsual ? option.Usual : option.Played;
+                bool simulated = option.UsedUsual;
+                next.UsualTakes.Remove(k);
                 var rec = next.Recordings.FirstOrDefault(r => r.SongKey == k);
                 if (rec == null)
                 {
@@ -182,6 +193,7 @@ namespace BandCareer.Sim
             result.FirstDay = first;
             result.LastDay = last;
             if (!project.LastSessionOn.HasValue || project.LastSessionOn.Value < last) project.LastSessionOn = last;
+            next.StudioSessions.Add(new StudioSession { First = first, Last = last, ProjectId = project.Id });
             return new Outcome<ProjectSessionResult>(next, result);
         }
 
@@ -400,17 +412,6 @@ namespace BandCareer.Sim
             var p = Project(s, projectId);
             if (p.Status != ProjectStatus.InDevelopment) throw new InvalidOperationException("the record is finalised; its tracklist can't change");
             return p;
-        }
-
-        private SongPerformance BestTake(CareerState s, string key, List<RawSlotResult> takes, out bool simulated)
-        {
-            var played = takes.Where(x => x.SongKey == key)
-                .Select(x => new SongPerformance { SongKey = key, Outcome = PerformanceRules.Classify(x), Percent = x.BestHumanPercent, FullCombo = x.BestHumanFullCombo })
-                .Where(x => x.Outcome == SlotOutcome.Performed)
-                .OrderByDescending(x => x.FullCombo).ThenByDescending(x => x.Percent)
-                .FirstOrDefault();
-            simulated = played == null;
-            return played ?? Reception.Simulate(World, s, s.Repertoire[key]);
         }
 
         internal double TrackMinutes(CareerState s, string songKey)

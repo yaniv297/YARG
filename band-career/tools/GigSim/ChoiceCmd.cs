@@ -18,12 +18,13 @@ namespace GigSim
     /// </summary>
     static class ChoiceCmd
     {
-        static readonly string[] Picks = { "best fit", "random", "live favourite", "most accessible", "most unconventional", "worst fit" };
+        static readonly string[] Picks = { "best fit", "random", "live favourite", "most accessible", "broadest appeal", "most unconventional", "worst fit" };
+        static bool NoHeadStart;
 
         sealed class Song
         {
             public string Key;
-            public double Fit, Live, Access, Unconv;
+            public double Fit, Live, Access, Unconv, Broad;
             public CareerCmd.Single S;
             public int Peak, Fans;
             public long Total;
@@ -47,6 +48,8 @@ namespace GigSim
             string promo = a.Get("promo", "small+pitch");
             bool promoBench = !a.ContainsKey("no-promo-bench");
             CareerCmd.Override(rig.World, a.Get("set", ""));
+            NoHeadStart = a.ContainsKey("no-head-start");
+            if (a.ContainsKey("scenefit")) return SceneFit(rig, a);
 
             var jobs = (from sc in scenes from sd in Enumerable.Range(1, seeds) select (sc, sd)).ToList();
             var res = new Band[jobs.Count];
@@ -61,6 +64,19 @@ namespace GigSim
             Console.WriteLine();
             Table(all, "all scenes");
             foreach (var sc in scenes) Table(all.Where(b => b.Scene == sc).ToList(), sc);
+            Console.WriteLine();
+            Distributions(all);
+            Console.WriteLine();
+            Console.WriteLine("Per scene, P(peak above the band's median song): best fit / random / live favourite / most accessible / broadest appeal / most unconventional; median ten-song fit range (max - min)");
+            foreach (var sc in scenes)
+            {
+                var bs = all.Where(b => b.Scene == sc).ToList();
+                Console.WriteLine("  {0,-6} {1}   fit range {2:0.00}", sc, string.Join(" / ", Picks.Where(x => x != "worst fit").Select(pk =>
+                {
+                    var xs = bs.SelectMany(b => pk == "random" ? b.Songs.Select(q => (b, s: q)) : new[] { (b, s: Pick(b, pk)) }).ToList();
+                    return Pct(xs, x => x.s.Peak > x.b.Median).ToString("0") + "%";
+                })), Median(bs.Select(b => b.Songs.Max(q => q.Fit) - b.Songs.Min(q => q.Fit))));
+            }
 
             // How much does fit explain? Rank correlation of fit and peak inside each band.
             Console.WriteLine();
@@ -117,8 +133,62 @@ namespace GigSim
                 case "live favourite": return b.Songs.OrderByDescending(s => s.Live).First();
                 case "most accessible": return b.Songs.OrderByDescending(s => s.Access).First();
                 case "most unconventional": return b.Songs.OrderByDescending(s => s.Unconv).First();
+                case "broadest appeal": return b.Songs.OrderByDescending(s => s.Broad).First();
                 default: throw new ArgumentException(pick);
             }
+        }
+
+        static readonly double[] Bins = { 0.25, 0.5, 1, 2, 4 };
+        static readonly string[] BinNames = { "<0.25x", "0.25-0.5x", "0.5-1x", "1-2x", "2-4x", "4x+" };
+
+        /// <summary>Full outcome distribution per pick: the peak over the band's median song.</summary>
+        static void Distributions(List<Band> all)
+        {
+            Console.WriteLine("Distribution of peak / the band's median song, per pick (all scenes). flop and breakthrough as in CareerCmd.Classify:");
+            Console.WriteLine("  flop = under 1.6 plays per person reached over its life, or under 40% of the band's usual early peak and down to a quarter of its own by week 12;");
+            Console.WriteLine("  breakthrough = after week 4, a week at 4x the week before and at least 2x the band's usual early peak.");
+            Console.WriteLine("  {0,-20}{1,7}{2,7}{3,7}{4,7}{5,7}{6,7}{7,7}{8,7}{9,7}", "pick", "p10", "p25", "p50", "p75", "p90", ">med", "top", "flop", "break");
+            foreach (var pick in Picks)
+            {
+                var xs = all.SelectMany(b => pick == "random" ? b.Songs.Select(s => (b, s)) : new[] { (b, Pick(b, pick)) }).ToList();
+                var r = xs.Select(x => x.s.Peak / Math.Max(1.0, x.b.Median)).OrderBy(v => v).ToList();
+                double Q(double q) => r[(int) Math.Min(r.Count - 1, Math.Floor(q * r.Count))];
+                Console.WriteLine("  {0,-20}{1,7:0.00}{2,7:0.00}{3,7:0.00}{4,7:0.00}{5,7:0.00}{6,6:0}%{7,6:0}%{8,6:0}%{9,6:0}%", pick, Q(0.1), Q(0.25), Q(0.5), Q(0.75), Q(0.9),
+                    Pct(xs, x => x.s.Peak > x.b.Median), Pct(xs, x => x.s.Peak == x.b.Songs.Max(q => q.Peak)),
+                    Pct(xs, x => x.s.S.Shapes.Contains("flop")), Pct(xs, x => x.s.S.Shapes.Contains("breakthrough")));
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Histogram (% of releases by peak / band median; one # = 2%):");
+            foreach (var pick in Picks)
+            {
+                var xs = all.SelectMany(b => pick == "random" ? b.Songs.Select(s => (b, s)) : new[] { (b, Pick(b, pick)) }).ToList();
+                var r = xs.Select(x => x.s.Peak / Math.Max(1.0, x.b.Median)).ToList();
+                Console.WriteLine("  " + pick);
+                for (int i = 0; i <= Bins.Length; i++)
+                {
+                    double lo = i == 0 ? double.MinValue : Bins[i - 1], hi = i == Bins.Length ? double.MaxValue : Bins[i];
+                    double pc = 100.0 * r.Count(v => v >= lo && v < hi) / r.Count;
+                    Console.WriteLine("    {0,-10}{1,4:0}% {2}", BinNames[i], pc, new string('#', (int) Math.Round(pc / 2)));
+                }
+            }
+        }
+
+        /// <summary>How many library songs each scene likes, and how spread a band's top 40 is.</summary>
+        static int SceneFit(Rig rig, Dictionary<string, string> a)
+        {
+            int n = rig.Library.Count, rated = rig.Library.Count(s => rig.World.Songs.RatedProfile(s.Key) != null);
+            Console.WriteLine("# Scene fit: {0} library songs, {1} rated (the rest use their genre's average)", n, rated);
+            Console.WriteLine("  {0,-6}{1,9}{2,9}{3,9}{4,9}{5,9}{6,9}{7,9}{8,12}", "scene", "fit>0.2", "fit>0.4", "fit>0.6", "#1", "#10", "#20", "#40", "top40 rated");
+            foreach (var sc in rig.World.Scenes.Select(x => x.Id))
+            {
+                var f = rig.Library.Select(s => rig.Fit(s.Key, sc)).OrderByDescending(v => v).ToList();
+                var top = rig.TopFit(sc, 40);
+                Console.WriteLine("  {0,-6}{1,9}{2,9}{3,9}{4,9:0.00}{5,9:0.00}{6,9:0.00}{7,9:0.00}{8,12}", sc, f.Count(v => v > 0.2), f.Count(v => v > 0.4), f.Count(v => v > 0.6),
+                    f[0], f[9], f[19], f[39], top.Count(s => rig.World.Songs.RatedProfile(s.Key) != null));
+            }
+
+            return 0;
         }
 
         static double Pct<T>(List<T> xs, Func<T, bool> f) => xs.Count == 0 ? 0 : 100.0 * xs.Count(f) / xs.Count;
@@ -175,6 +245,9 @@ namespace GigSim
             if (gigs > 0) p.Run(gigs, Venues.Climb(false), Sets.Best(new SetOpts { Pct = pct }));
             var saved = p.S.Clone();
             foreach (var b in saved.Bookings.Where(b => b.Status == BookingStatus.Booked)) b.Status = BookingStatus.Cancelled;
+            // the live favourite is read before any head start is wiped: the pick still uses the crowds' reactions
+            var liveBest = ten.ToDictionary(s => s.Key, s => saved.Reputation.TryGetValue(s.Key, out var rep) && rep.TimesPlayedLive + rep.TimesSimulated > 0 ? rep.BestReaction : -1);
+            if (NoHeadStart) saved.Reputation.Clear(); // what London crowds remember of each song (known, attachment): the only live trace a record could read
             saved.Funds = 100000; // the same budget for every pick: money never decides here
 
             var band = new Band { Scene = scene, Seed = seed };
@@ -184,9 +257,12 @@ namespace GigSim
                 var song = new Song
                 {
                     Key = s.Key, Fit = rig.Fit(s.Key, scene),
-                    Live = saved.Reputation.TryGetValue(s.Key, out var rep) && rep.TimesPlayedLive + rep.TimesSimulated > 0 ? rep.BestReaction : -1,
+                    Live = liveBest[s.Key],
                     Access = prof["catchiness"] + prof["accessibility"],
                     Unconv = prof["experimentalism"] + prof["complexity"],
+                    // what the Sim treats as a wider audience: fit to every scene, weighted by how many people the scene holds
+                    Broad = rig.World.Scenes.Sum(x => Listening.WorldSize(rig.World.Tuning.Release, x.Id) * Math.Max(0, rig.Fit(s.Key, x.Id)))
+                            / rig.World.Scenes.Sum(x => Listening.WorldSize(rig.World.Tuning.Release, x.Id)),
                 };
                 Release(rig, p, saved, song, promo, pct, weeks);
                 band.Songs.Add(song);
@@ -225,7 +301,7 @@ namespace GigSim
             var session = c.RecordSingle(saved, song.Key, null, take);
             var st = session.State;
             int id = session.Value.Recordings[0].Id;
-            st = c.ScheduleSingle(st, id, null, st.Today.AddDays(t.MinDaysToRelease)).State;
+            st = c.ScheduleSingle(st, id, null, c.EarliestRelease(st, id)).State;
             if (promo.Contains("small")) st = c.Promote(st, id, PromotionKind.CampaignSmall).State;
             if (promo.Contains("big")) st = c.Promote(st, id, PromotionKind.CampaignBig).State;
             if (promo.Contains("pitch")) st = c.Promote(st, id, PromotionKind.RadioPitch).State;

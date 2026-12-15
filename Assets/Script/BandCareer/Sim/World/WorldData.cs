@@ -120,6 +120,8 @@ namespace BandCareer.Sim
         public ReleaseTuning Release = new ReleaseTuning();
         public LiveReleaseTuning LiveRelease = new LiveReleaseTuning();
         public AlbumTuning Album = new AlbumTuning();
+        public StandingTuning Standing = new StandingTuning();
+        public VarietyTuning Variety = new VarietyTuning();
     }
 
     /// <summary>How scene taste combines (World/Taste.cs).</summary>
@@ -361,6 +363,15 @@ namespace BandCareer.Sim
         public double AttachmentWeak = 0.1;
         /// <summary>Share of a song's known fans in the band's main scene above which it is "unknown outside".</summary>
         public double MainSceneShare = 0.8;
+        // Popularity words (specs/S2-records-screens.md 6.2), from the bottom: below Barely nobody knows it (shown as -),
+        // then barely known, a few people care, a small following, getting around, caught on, popular, huge.
+        public double PopularityBarely = 1;
+        public double PopularityFew = 10;
+        public double PopularitySmall = 25;
+        public double PopularityAround = 45;
+        public double PopularityCaughtOn = 60;
+        public double PopularityPopular = 75;
+        public double PopularityHuge = 90;
     }
 
     public sealed class MasteryTuning

@@ -809,6 +809,14 @@ namespace BandCareer.Sim
             "People are saying you've gone off the boil live. Fewer walk-ins and fussier venues for a while. Some good gigs will fix it.",
         };
         public static readonly string[] RefusedNone = { "Not this time.", "Not this time, sorry.", "We'll pass for now." };
+        /// <summary>The band's own diary, not the venue: a studio day can't take a gig.</summary>
+        public static readonly string[] RefusedInTheStudio =
+        {
+            "You're in the studio on {date}. Pick another night.",
+            "{date} is a studio day. Try another night.",
+            "You can't play {venue} on {date}: you're in the studio.",
+            "You're booked into the studio on {date}, so that night's out.",
+        };
 
         // ---- Cancellation ----
         public static readonly string[] CancelTitle = { "Cancelled: {venue}", "You cancelled {venue}", "{venue} is off", "Pulled out of {venue}", "Gig off: {venue}" };

@@ -45,6 +45,21 @@ namespace BandCareer.Sim
         public double Contacts;
     }
 
+    public enum SingAlongKind
+    {
+        /// <summary>First sung back at least liveRelease.sungBackLateDays after it came out.</summary>
+        Late,
+        /// <summary>A B-side or album track that never caught on, sung back for the first time.</summary>
+        Overlooked,
+    }
+
+    public sealed class RemarkableSingAlong
+    {
+        public string SongKey;
+        public int RecordingId;
+        public SingAlongKind Kind;
+    }
+
     public sealed class GigResult
     {
         public GigRecord Record;
@@ -66,6 +81,10 @@ namespace BandCareer.Sim
         public List<LivePlayContacts> LivePlay = new List<LivePlayContacts>();
         /// <summary>S2: the song of the band's first sung-back gig, when it was this one.</summary>
         public string SungBackSong;
+        /// <summary>Every released song the crowd sang back tonight (logged on each song; most are only logged).</summary>
+        public List<string> SungBackSongs = new List<string>();
+        /// <summary>A rare sing-along story tonight (a song first sung back long after release, or an overlooked track), at most one.</summary>
+        public RemarkableSingAlong SingAlongStory;
         /// <summary>S2: released songs that had caught on and were played live tonight for the first time.</summary>
         public List<string> CaughtOnDebuts = new List<string>();
         public Breakdown Breakdown;
@@ -365,6 +384,7 @@ namespace BandCareer.Sim
             };
             next.Gigs.Add(record);
             result.Record = record;
+            LogReleasedSongs(next, state, heard, result, record.Id);
 
             // ---- 7b. repeated bad gigs damage the live reputation (one bad gig never does) ----
             bool repNewlyDamaged = false;
@@ -405,7 +425,13 @@ namespace BandCareer.Sim
             {
                 next.FirstSungBackDone = true;
                 var sung = LiveReleaseWords.SungBack(next, record.Id, result.SungBackSong, venue.Name);
-                Post(next, "milestone", sung.Title, sung.Body, record.Id);
+                Post(next, "milestone", sung.Title, sung.Body, record.Id, Reception.ReleasedRecording(state, result.SungBackSong)?.Id);
+            }
+
+            if (result.SingAlongStory != null)
+            {
+                var story = LiveReleaseWords.SingAlongStory(next, record.Id, result.SingAlongStory, venue.Name);
+                Post(next, "milestone", story.Title, story.Body, record.Id, result.SingAlongStory.RecordingId);
             }
 
             bd.Value = result.Reaction;
@@ -494,10 +520,19 @@ namespace BandCareer.Sim
                 double reaction = line.Reaction.Reaction;
                 part = part ?? bd.Add("Released songs", 0);
                 var p = part.Add(line.SongKey, share, "share of the crowd who know it; reaction " + Num(reaction) + ", popularity " + Num(rec.Popularity));
-                if (!sungBackDone && share >= t.SungBackKnownShare && reaction >= Tuning.Words.ReactionWarm && reaction > best)
+                if (share >= t.SungBackKnownShare && reaction >= Tuning.Words.ReactionWarm)
                 {
-                    best = reaction;
-                    result.SungBackSong = line.SongKey;
+                    result.SungBackSongs.Add(line.SongKey);
+                    if (!sungBackDone && reaction > best)
+                    {
+                        best = reaction;
+                        result.SungBackSong = line.SongKey;
+                    }
+                    else if (sungBackDone && result.SingAlongStory == null)
+                    {
+                        result.SingAlongStory = Remarkable(before, rec, line.SongKey);
+                        if (result.SingAlongStory != null) p.Add("sung back: " + result.SingAlongStory.Kind, reaction);
+                    }
                 }
 
                 bool firstLive = !before.Reputation.TryGetValue(line.SongKey, out var rep) || rep.TimesPlayedLive + rep.TimesSimulated == 0;
@@ -509,6 +544,52 @@ namespace BandCareer.Sim
             }
 
             if (result.SungBackSong != null) part.Add("sung back", best, result.SungBackSong);
+        }
+
+        /// <summary>
+        /// A first sing-along worth its own message (DECISIONS "Recording screens answers"): the song is sung back for the
+        /// first time long after its release, or it is an overlooked track (never an A-side, never caught on). Null otherwise.
+        /// </summary>
+        private RemarkableSingAlong Remarkable(CareerState before, Recording rec, string songKey)
+        {
+            if (before.Reputation.TryGetValue(songKey, out var rep) && rep.TimesSungBack > 0) return null;
+            var t = Tuning.LiveRelease;
+            SingAlongKind? kind = null;
+            if (rec.ReleasedOn.HasValue && before.Today.DaysSince(rec.ReleasedOn.Value) >= t.SungBackLateDays) kind = SingAlongKind.Late;
+            else if (!before.Releases.Any(r => r.Kind == ReleaseKind.Single && r.ASide == rec.Id) && rec.PeakPopularity < t.CaughtOnPopularity)
+                kind = SingAlongKind.Overlooked;
+            return kind.HasValue ? new RemarkableSingAlong { SongKey = songKey, RecordingId = rec.Id, Kind = kind.Value } : null;
+        }
+
+        /// <summary>
+        /// After the gig: each song's sung-back history (first date and gig, how often) and the chart moments of released
+        /// songs (the first live play since release, the first sing-along).
+        /// </summary>
+        private static void LogReleasedSongs(CareerState next, CareerState before, List<GigSlotResult> heard, GigResult result, int gigId)
+        {
+            foreach (var key in result.SungBackSongs)
+            {
+                var rep = next.ReputationOf(key);
+                if (!rep.SungBackOn.HasValue)
+                {
+                    rep.SungBackOn = next.Today;
+                    rep.SungBackGig = gigId;
+                }
+
+                rep.TimesSungBack++;
+            }
+
+            foreach (var line in heard)
+            {
+                if (line.Performance.Outcome == SlotOutcome.Skipped) continue;
+                var released = Reception.ReleasedRecording(before, line.SongKey);
+                if (released == null) continue;
+                var rec = next.Recordings.First(r => r.Id == released.Id);
+                if (rec.Moments.All(m => m.Kind != RecordingMomentKind.FirstLivePlay))
+                    Listening.AddMoment(rec, next.Today, RecordingMomentKind.FirstLivePlay, null, gigId);
+                if (result.SungBackSongs.Contains(line.SongKey) && rec.Moments.All(m => m.Kind != RecordingMomentKind.SungBack))
+                    Listening.AddMoment(rec, next.Today, RecordingMomentKind.SungBack, null, gigId);
+            }
         }
 
         /// <summary>Song length in minutes; 4 when the library doesn't know it.</summary>

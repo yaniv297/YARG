@@ -59,8 +59,8 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T49](tickets/T49-s3-tuning-report.md) | S3: tuning report | todo | Mac, then Yaniv + ChatGPT | T48 |
 | [T50](tickets/T50-album-screens.md) | S3: album screens | todo | Windows | T36, T47 |
 | [T51](tickets/T51-rated-songs-playlist.md) | Rated-songs playlist in YARG song select | code written, untested | Windows check | T14 |
-| [T52](tickets/T52-records-sim-additions.md) | Records Sim additions: studio days, Fridays, move/cancel, usual take, sung-back history, popularity words | todo | Mac | T31 |
-| [T53](tickets/T53-artist-variety.md) | Artist variety where the game picks songs for you | todo | Mac | T41 |
+| [T52](tickets/T52-records-sim-additions.md) | Records Sim additions: studio days, Fridays, move/cancel, usual take, sung-back history, popularity words | done | Mac | T31 |
+| [T53](tickets/T53-artist-variety.md) | Artist variety where the game picks songs for you | done | Mac | T41 |
 | [T54](tickets/T54-events-data-and-state.md) | S4: events data files, state and tuning | todo | Mac | T38 |
 | [T55](tickets/T55-event-conditions-and-subjects.md) | S4: named conditions, subjects and boosters (never a real artist with their own song) | todo | Mac | T54 |
 | [T56](tickets/T56-event-consequences.md) | S4: named consequences through existing mechanics | todo | Mac | T54 |

@@ -72,5 +72,48 @@ namespace BandCareer.Sim
             "People knew {song} before you'd ever played it live.",
             "The live debut of {song} got a big cheer from the off.",
         };
+
+        // ---- rare sing-along stories (inbox): a song first sung back long after release, or an overlooked track ----
+        // Ordinary sing-alongs after the career's first are only logged on the song. These are about time and surprise,
+        // never about the crowd changing its mind. Titles carry no placeholders.
+        public static readonly string[] SungBackLateTitle =
+        {
+            "An old one, sung back",
+            "They still know it",
+            "Years on, a singalong",
+            "Not forgotten",
+            "Still singing it",
+            "It took its time",
+        };
+
+        public static readonly string[] SungBackLateBody =
+        {
+            "{song} has been out for years, and at {venue} the crowd sang it back for the first time.",
+            "At {venue} people sang {song} back to you. It's been out a long while, but it's found its people.",
+            "Nobody sang {song} back when it was new. At {venue}, years later, the whole crowd did.",
+            "{song} at {venue}: an old record, and the first time anyone has sung it back to you.",
+            "It took a few years, but {song} got its singalong. The crowd at {venue} knew every word.",
+            "The crowd at {venue} sang {song}, a song you put out years ago. It's still finding people.",
+        };
+
+        public static readonly string[] SungBackOverlookedTitle =
+        {
+            "They know the deep cut",
+            "Not just the singles",
+            "The one nobody pushed",
+            "A singalong out of nowhere",
+            "Somebody's been listening closely",
+            "They found that one",
+        };
+
+        public static readonly string[] SungBackOverlookedBody =
+        {
+            "{song} was never a single, but the crowd at {venue} sang it back to you.",
+            "At {venue} people sang {song}. You never pushed it, and they found it anyway.",
+            "Nobody expected {song} to be the one, but the crowd at {venue} knew every word.",
+            "{song} at {venue}: a song hardly anyone talked about, and the crowd sang the lot.",
+            "People at {venue} sang {song} back to you. Your fans have been digging through the records.",
+            "{song} has never had much attention, but at {venue} it turned into a singalong.",
+        };
     }
 }

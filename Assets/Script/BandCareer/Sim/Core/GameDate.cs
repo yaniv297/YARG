@@ -24,6 +24,9 @@ namespace BandCareer.Sim
         public GameDate AddDays(int days) => new GameDate(Day + days);
         public int DaysSince(GameDate earlier) => Day - earlier.Day;
 
+        /// <summary>This day if it is a <paramref name="weekday"/>, else the next one.</summary>
+        public GameDate OnOrAfter(DayOfWeek weekday) => AddDays(((int) weekday - (int) Weekday + 7) % 7);
+
         /// <summary>"Year 1 · Tue 13 June"</summary>
         public override string ToString()
         {

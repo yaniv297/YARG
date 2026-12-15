@@ -33,6 +33,51 @@ namespace BandCareer.Save.Tests
         }
 
         [Test]
+        public void TheRecordsAdditionsSaveAndLoad()
+        {
+            // T52: studio days, usual takes, message links, moments, peak popularity and sung-back history live in the state JSON.
+            var c = Career;
+            var s = RichState();
+            s = c.DrawUsualTakes(s, new[] { "twisty" }).State;
+            var rec = s.Recordings.First();
+            rec.Moments.Add(new RecordingMoment { Week = 2, Date = new GameDate(30), Kind = RecordingMomentKind.SungBack, GigId = 5 });
+            var rep = s.ReputationOf("loud");
+            rep.SungBackOn = new GameDate(40);
+            rep.SungBackGig = 9;
+            rep.TimesSungBack = 3;
+            Assert.That(s.StudioSessions, Is.Not.Empty);
+            Assert.That(s.UsualTakes.ContainsKey("twisty"), Is.True);
+            Assert.That(s.Inbox.Any(m => m.RecordingId.HasValue), Is.True);
+            Assert.That(rec.PeakPopularity, Is.GreaterThan(0));
+
+            string path;
+            using (var save = Library().Create(s)) path = save.Path;
+            using (var again = Reopen(path))
+            {
+                Assert.That(Json(again.State), Is.EqualTo(Json(s)));
+                var back = again.State;
+                Assert.That(back.StudioSessions.Select(x => (x.First, x.Last)), Is.EqualTo(s.StudioSessions.Select(x => (x.First, x.Last))));
+                Assert.That(back.UsualTakes["twisty"].Percent, Is.EqualTo(s.UsualTakes["twisty"].Percent));
+                Assert.That(back.Recordings.First().Moments.Last().Kind, Is.EqualTo(RecordingMomentKind.SungBack));
+                Assert.That(back.Recordings.First().Moments.Count, Is.EqualTo(rec.Moments.Count));
+                Assert.That(back.Reputation["loud"].TimesSungBack, Is.EqualTo(3));
+                Assert.That(back.Reputation["loud"].SungBackGig, Is.EqualTo(9));
+            }
+        }
+
+        [Test]
+        public void AnOldSaveWithoutTheRecordsAdditionsLoads()
+        {
+            var json = Band().ToJson().Replace(",\"StudioSessions\":[]", "").Replace(",\"UsualTakes\":{}", "");
+            Assert.That(json, Does.Not.Contain("StudioSessions"));
+            var s = StateJson.Read(json);
+            Assert.That(s.StudioSessions, Is.Empty);
+            Assert.That(s.UsualTakes, Is.Empty);
+            var nulls = StateJson.Read(Band().ToJson().Replace("\"StudioSessions\":[]", "\"StudioSessions\":null"));
+            Assert.That(nulls.StudioSessions, Is.Not.Null);
+        }
+
+        [Test]
         public void EveryCommandIsSavedAsItHappens()
         {
             var lib = Library();

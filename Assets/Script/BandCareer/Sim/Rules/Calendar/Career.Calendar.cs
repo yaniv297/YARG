@@ -51,7 +51,7 @@ namespace BandCareer.Sim
                     {
                         result.Events.Add(ev);
                         var words = ReleaseWords.For(World, next, ev);
-                        if (words.HasValue) Post(next, "release", words.Value.title, words.Value.body);
+                        if (words.HasValue) Post(next, "release", words.Value.title, words.Value.body, recordingId: ev.RecordingId);
                     }
                 }
                 var gig = GigToday(next);

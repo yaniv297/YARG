@@ -39,6 +39,10 @@ namespace BandCareer.Sim
         public int PeakWeek;
         /// <summary>0..100, from the people who currently care about the song.</summary>
         public double Popularity;
+        /// <summary>The highest popularity it has had, so a faded hit reads differently from a song that was always obscure.</summary>
+        public double PeakPopularity;
+        /// <summary>What happened to it, for the numbered markers on its chart (sparks, radio, a new peak, gigs), oldest first.</summary>
+        public List<RecordingMoment> Moments = new List<RecordingMoment>();
 
         [JsonIgnore] public int LastListens => WeeklyListens.Count == 0 ? 0 : WeeklyListens[WeeklyListens.Count - 1];
 
@@ -61,8 +65,35 @@ namespace BandCareer.Sim
             TakeSimulated = TakeSimulated, Quality = Quality, FirstReleaseId = FirstReleaseId, ReleasedOn = ReleasedOn,
             BSide = BSide, AppearsOn = StateCopy.List(AppearsOn, x => x), ProjectId = ProjectId, Scenes = StateCopy.Dict(Scenes, a => a?.Copy()), WeeklyListens = StateCopy.List(WeeklyListens, x => x),
             TotalListens = TotalListens, FansWon = FansWon, Sparks = Sparks, PeakListens = PeakListens, PeakWeek = PeakWeek,
-            Popularity = Popularity,
+            Popularity = Popularity, PeakPopularity = PeakPopularity, Moments = StateCopy.List(Moments, m => m?.Copy()),
         };
+    }
+
+    public enum RecordingMomentKind
+    {
+        Spark,
+        RadioAdded,
+        RadioDropped,
+        NewPeak,
+        /// <summary>Played live for the first time since it came out.</summary>
+        FirstLivePlay,
+        /// <summary>The first gig where a crowd sang it back.</summary>
+        SungBack,
+    }
+
+    /// <summary>One marker on a recording's chart (specs/S2-records-screens.md section 7 item 2).</summary>
+    public sealed class RecordingMoment
+    {
+        /// <summary>The week of <see cref="Recording.WeeklyListens"/> it shows up in, from 1 (gigs: next Monday's figure).</summary>
+        public int Week;
+        public GameDate Date;
+        public RecordingMomentKind Kind;
+        /// <summary>The scene for sparks and radio; null otherwise.</summary>
+        public string SceneId;
+        /// <summary>The gig for live moments; null otherwise.</summary>
+        public int? GigId;
+
+        internal RecordingMoment Copy() => new RecordingMoment { Week = Week, Date = Date, Kind = Kind, SceneId = SceneId, GigId = GigId };
     }
 
     /// <summary>One scene's people and one recording. People, not listens: only new people count as exposure.</summary>

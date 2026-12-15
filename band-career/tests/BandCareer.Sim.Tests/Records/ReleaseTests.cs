@@ -37,7 +37,7 @@ namespace BandCareer.Sim.Tests
             s = rec.State;
             var a = rec.Value.Recordings[0];
             var b = bSide != null ? rec.Value.Recordings[1] : null;
-            s = c.ScheduleSingle(s, a.Id, b?.Id, s.Today.AddDays(c.Tuning.Release.MinDaysToRelease)).State;
+            s = c.ScheduleSingle(s, a.Id, b?.Id, c.EarliestRelease(s, a.Id, b?.Id)).State;
             return (s, a, b);
         }
 

@@ -343,6 +343,7 @@ namespace BandCareer.Sim
                 case BookingRefusal.CancelledOnUs: return WordTemplates.RefusedCancelledOnUs;
                 case BookingRefusal.BadLastShow: return WordTemplates.RefusedBadLastShow;
                 case BookingRefusal.BadReputation: return WordTemplates.RefusedBadReputation;
+                case BookingRefusal.InTheStudio: return WordTemplates.RefusedInTheStudio;
                 default: return WordTemplates.RefusedNone;
             }
         }
@@ -423,6 +424,24 @@ namespace BandCareer.Sim
 
             return Pick(SongWordTemplates.Neutral, ref rng);
         }
+
+        // ---- records: popularity and standing among fans ----
+
+        /// <summary>Popularity (0..100) in words (specs/S2-records-screens.md 6.2); null below words.popularityBarely (shown as "-").</summary>
+        public static string PopularityWords(World world, double popularity) => PopularityWords(world.Tuning.Words, popularity);
+
+        public static string PopularityWords(WordsTuning t, double popularity)
+        {
+            double[] from = { t.PopularityBarely, t.PopularityFew, t.PopularitySmall, t.PopularityAround, t.PopularityCaughtOn, t.PopularityPopular, t.PopularityHuge };
+            string words = null;
+            for (int i = 0; i < from.Length; i++)
+                if (popularity >= from[i]) words = RecordWordTemplates.Popularity[i];
+            return words;
+        }
+
+        /// <summary>Standing among fans in words ("a fan favourite"); null for none.</summary>
+        public static string StandingWords(SongStanding standing) =>
+            standing == SongStanding.None ? null : RecordWordTemplates.Standing[(int) standing - 1];
 
         /// <summary>Known fans over all fans, per scene summed (capped at 1 per scene).</summary>
         private static double Recognition(CareerState state, SongReputation rep)

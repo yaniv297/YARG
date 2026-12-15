@@ -46,6 +46,13 @@ The words the code, specs and tickets use. When a term changes, change it here f
 | **Tuning** | Every balancing number, in `tuning.json`. All provisional. |
 | **Breakdown** | The numbers behind a result, for the designer view and GigSim. |
 | **GigSim** | Command-line tool that resolves a gig without the game, for tuning. |
+| **Studio days** | The days a studio session takes: today and tomorrow for a single, about a day per track for an album session. Kept in the state (`StudioSessions`); no gig can be booked on them, and a session never overwrites a booked gig. |
+| **Usual take** | The band's simulated take of a mastered song, drawn once before a studio session and fixed until the song is recorded. The player can record from it or from their own best take. |
+| **Release day** | Singles come out on Fridays, from the first Friday at least 14 days after recording. A scheduled single can be moved or cancelled for free until 7 days before. |
+| **Popularity words** | Popularity (0-100, current interest) in words: barely known, a few people care, a small following, getting around, caught on (60), popular, huge. |
+| **Standing among fans** | How much the people who know a song love it, against the band's own following whatever its size: well liked, an emerging favourite, a fan favourite, a beloved classic, divisive. Separate from caught on and from a breakthrough. |
+| **Moment** | A marker on a recording's chart: spark, radio add or drop, new peak (a second wave), first live play since release, first sing-along. Code only; never a word in game text. |
+| **Artist variety** | Where the game picks songs for the player (starting songs, songs to learn, track suggestions, CareerSim), a list takes only a few songs per original artist. The player can still pick anything. |
 
 **Branch** — one musical direction inside a scene (indie: shoegaze, post-punk, slacker rock…), defined by a few reference songs. A song fits a scene by sounding like one of its branches.
 **Reference song** — a rated song a scene's branch loves; the anchor for compatibility. Draft lists live in scenes.json.

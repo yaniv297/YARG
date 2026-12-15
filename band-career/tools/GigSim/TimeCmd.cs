@@ -348,7 +348,7 @@ namespace GigSim
             t.Minutes += o.StudioOverhead + takes.Sum(x => Len(p.S.Repertoire[x.SongKey]) + o.PerSong);
             if (session.Value.Recordings.Count < 2) { nextRelease = p.S.Today.Day + 14; return; }
 
-            var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, p.S.Today.AddDays(rt.MinDaysToRelease));
+            var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, c.EarliestRelease(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id));
             p.S = release.State;
             if (o.Promo.Contains("small") && p.S.Funds >= rt.CampaignSmallCost) p.S = c.Promote(p.S, release.Value.ASide, PromotionKind.CampaignSmall).State;
             if (o.Promo.Contains("pitch") && p.S.Funds >= rt.RadioPitchCost) p.S = c.Promote(p.S, release.Value.ASide, PromotionKind.RadioPitch).State;

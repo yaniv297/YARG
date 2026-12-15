@@ -47,6 +47,13 @@ namespace BandCareer.Sim
         public List<Airplay> Airplay = new List<Airplay>();
         /// <summary>EP and album projects, in progress or done (S3).</summary>
         public List<AlbumProject> Projects = new List<AlbumProject>();
+        /// <summary>Studio sessions that recorded something, singles and album sessions: their days (the header strip's STUDIO).</summary>
+        public List<StudioSession> StudioSessions = new List<StudioSession>();
+        /// <summary>
+        /// song key -> the band's usual take, drawn before a studio session and fixed (no reroll on reload or on a later
+        /// session). Dropped once the song is recorded.
+        /// </summary>
+        public Dictionary<string, UsualTake> UsualTakes = new Dictionary<string, UsualTake>();
 
         public int TakeId() => NextId++;
 
@@ -190,11 +197,16 @@ namespace BandCareer.Sim
         public int PeakCrowd;
         /// <summary>scene id -> memory. Only scenes whose people have actually heard the song.</summary>
         public Dictionary<string, SceneSongMemory> Scenes = new Dictionary<string, SceneSongMemory>();
+        /// <summary>The first gig where a crowd sang the released song back (date and gig id), and how many gigs so far.</summary>
+        public GameDate? SungBackOn;
+        public int? SungBackGig;
+        public int TimesSungBack;
 
         internal SongReputation Copy() => new SongReputation
         {
             TimesPlayedLive = TimesPlayedLive, TimesSimulated = TimesSimulated, BestReaction = BestReaction,
             LastReaction = LastReaction, PeakCrowd = PeakCrowd, Scenes = StateCopy.Dict(Scenes, m => m?.Copy()),
+            SungBackOn = SungBackOn, SungBackGig = SungBackGig, TimesSungBack = TimesSungBack,
         };
     }
 
@@ -219,8 +231,37 @@ namespace BandCareer.Sim
         public string Body;
         public bool Read;
         public int? GigId;
+        /// <summary>The recording a message is about (release messages, sung-back stories), so the inbox can open its song page.</summary>
+        public int? RecordingId;
 
-        internal Message Copy() => new Message { Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId };
+        internal Message Copy() => new Message
+        {
+            Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId, RecordingId = RecordingId,
+        };
+    }
+
+    /// <summary>The days of one studio session (S2 singles: today and tomorrow; S3: about a day per track).</summary>
+    public sealed class StudioSession
+    {
+        public GameDate First;
+        public GameDate Last;
+        /// <summary>The album project it was for; null for a single.</summary>
+        public int? ProjectId;
+
+        public bool Covers(GameDate d) => d >= First && d <= Last;
+
+        internal StudioSession Copy() => new StudioSession { First = First, Last = Last, ProjectId = ProjectId };
+    }
+
+    /// <summary>The band's usual (simulated) take of a mastered song, drawn once before a studio session.</summary>
+    public sealed class UsualTake
+    {
+        /// <summary>0..1, never above the band's best.</summary>
+        public double Percent;
+        public bool FullCombo;
+        public GameDate DrawnOn;
+
+        internal UsualTake Copy() => new UsualTake { Percent = Percent, FullCombo = FullCombo, DrawnOn = DrawnOn };
     }
 
     /// <summary>The permanent record of a gig, for history and reports.</summary>

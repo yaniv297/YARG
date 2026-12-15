@@ -19,5 +19,12 @@ namespace BandCareer.Sim
 
         /// <summary>A released song played live for the first time gets its own report line when its popularity is at least this (0..100).</summary>
         public double CaughtOnPopularity = 60;
+
+        /// <summary>
+        /// A song sung back for the first time at least this many days after its release is a rare story in the inbox (the
+        /// first sing-along of the career is the milestone instead). So is an overlooked track: a B-side or album track that
+        /// never caught on (peak popularity below CaughtOnPopularity). Every other sing-along is only logged on the song.
+        /// </summary>
+        public int SungBackLateDays = 730;
     }
 }

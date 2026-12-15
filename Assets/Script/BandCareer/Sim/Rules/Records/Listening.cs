@@ -21,6 +21,14 @@ namespace BandCareer.Sim
         Championed,
         /// <summary>A publication that championed the band went off it.</summary>
         Soured,
+        /// <summary>A new era was recognised (T45). ReleaseId = its first release.</summary>
+        EraRecognised,
+        /// <summary>A retrospective checkpoint found a story (T44): ReleaseId, PublicationId (who writes it).</summary>
+        Reassessed,
+        /// <summary>Fans in a scene drifted away over a new sound this week (T46). SceneId, Listens = how many.</summary>
+        FansLapsed,
+        /// <summary>Lapsed fans in a scene came back with a later release (T46). SceneId, Listens = how many.</summary>
+        FansReturned,
     }
 
     /// <summary>Something that happened to a recording this week (words and inbox read these).</summary>
@@ -80,10 +88,18 @@ namespace BandCareer.Sim
             // Radio first: this week's playlists decide airplay contacts.
             var radio = Radio(world, s, outNow, events);
 
+            // S3 fans and change: a release far from what the band is known for is felt as change by its fans.
+            var ct = world.Tuning.Album.Change;
+            bool known = s.Identity != null && s.Identity.Public.Count > 0;
+            bool sustained = known && IdentityModel.SustainedChange(world, s);
+            var lapsedNow = new Dictionary<string, int>();
+            var returnedNow = new Dictionary<string, int>();
+
             foreach (var rec in outNow)
             {
                 var promo = PromotionContacts(world, s, rec, fans, totalFans);
                 Spark(world, s, rec, fans, events, outNow.Count);
+                double felt = known ? ChangeModel.Felt(world, s, ChangeModel.SongSound(world, s, rec.SongKey)) : 0;
 
                 int listens = 0;
                 double newEngagedAll = 0;
@@ -113,7 +129,8 @@ namespace BandCareer.Sim
                     double unheard = Math.Max(0, Wp - aud.PublicAware);
                     double publicNew = unheard * (1 - Math.Exp(-contacts / Wp));
 
-                    double likeFans = Like(t, appeal + t.FanWarmth);
+                    var groups = felt > 0 ? ChangeModel.SplitOf(ct, world.Scene(sc)) : default;
+                    double likeFans = felt > 0 ? ChangeModel.FanLike(x => Like(t, x), appeal + t.FanWarmth, ct, groups, felt, 0) : Like(t, appeal + t.FanWarmth);
                     double likePublic = Like(t, appeal);
                     double engagedFans = fanNew * likeFans;
                     double engagedPublic = publicNew * likePublic;
@@ -133,13 +150,39 @@ namespace BandCareer.Sim
                     double fanned = Math.Min(engagedPublic, engagedPublic * t.FanConv * att * (newToBand + (1 - newToBand) * t.RepeatConversion));
                     int newFans = (int) Math.Floor(fanned + Frac(s, rec, sc, "fans"));
                     // Fans are people of the scene, counted once across the whole catalogue: never more than the scene holds.
-                    newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc])));
+                    // Lapsed fans (S3) are people of the scene too: they come back as returning fans, never convert again.
+                    newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc] - ChangeModel.LapsedIn(s, sc))));
                     if (newFans > 0)
                     {
                         AddFans(t, s, sc, newFans);
                         fans[sc] += newFans; // later recordings this week see them as fans, not as people to convert
                     }
                     rec.FansWon += newFans;
+
+                    // Low-tolerance fans who didn't take to a change can lapse; lapsed fans can come back with a fresh
+                    // release (as returning fans, never as new ones).
+                    if (felt > 0 && fanNew > 0)
+                    {
+                        double share = ChangeModel.LapseShare(x => Like(t, x), appeal + t.FanWarmth, ct, groups, felt, 0);
+                        int lapsed = ChangeModel.Lapse(world, s, sc, (int) Math.Floor(fanNew * share + Frac(s, rec, sc, "lapse")), sustained);
+                        if (lapsed > 0)
+                        {
+                            fans[sc] -= lapsed;
+                            lapsedNow[sc] = (lapsedNow.TryGetValue(sc, out var l) ? l : 0) + lapsed;
+                        }
+                    }
+
+                    int lapsedHere = ChangeModel.LapsedIn(s, sc);
+                    if (lapsedHere > 0 && rate > catalogue)
+                    {
+                        double back = lapsedHere * Math.Min(1, (rate - catalogue) * ct.LapsedFollow) * likePublic * ct.ReturnShare;
+                        int returned = ChangeModel.Return(s, sc, (int) Math.Floor(back + Frac(s, rec, sc, "return")));
+                        if (returned > 0)
+                        {
+                            fans[sc] += returned;
+                            returnedNow[sc] = (returnedNow.TryGetValue(sc, out var r) ? r : 0) + returned;
+                        }
+                    }
 
                     aud.FansHeard += fanNew + newFans;
                     aud.PublicAware += publicNew - newFans;
@@ -182,6 +225,12 @@ namespace BandCareer.Sim
                 rec.PeakPopularity = Math.Max(rec.PeakPopularity, rec.Popularity);
             }
 
+            foreach (var sc in scenes)
+            {
+                if (lapsedNow.TryGetValue(sc, out var l)) events.Add(new ListeningEvent { Kind = ListeningEventKind.FansLapsed, SceneId = sc, Listens = l });
+                if (returnedNow.TryGetValue(sc, out var r)) events.Add(new ListeningEvent { Kind = ListeningEventKind.FansReturned, SceneId = sc, Listens = r });
+            }
+
             return events;
         }
 
@@ -208,6 +257,10 @@ namespace BandCareer.Sim
             return first != null && first.Kind != ReleaseKind.Single;
         }
 
+        /// <summary>A later single (S3) of a recording that first came out on an EP or album: the single out by today, or null.</summary>
+        internal static Release LaterSingle(CareerState s, Recording r) =>
+            s.Releases.Where(x => x.Kind == ReleaseKind.Single && x.Date <= s.Today && (x.ASide == r.Id || x.BSide == r.Id)).OrderBy(x => x.Date.Day).LastOrDefault();
+
         /// <summary>
         /// The soft attention share: fans hear a new A-side quickly while it is fresh (its pull fades with age), and
         /// releases close together split that attention, so a fan skips some of them. Older releases keep a small
@@ -221,8 +274,12 @@ namespace BandCareer.Sim
             var today = s.Today;
             var res = new Attention();
             var followRate = res.Recordings;
-            var aSides = outNow.Where(r => !r.BSide && !FirstOnARecord(s, r)).ToList();
-            var fresh = aSides.ToDictionary(r => r.Id, r => Math.Exp(-(today.Day - r.ReleasedOn.Value.Day) / 7.0 / Math.Max(0.1, t.AttentionWeeks)));
+            // A track first out on a record that later went out as a single (S3) is a fresh release again from the single's date.
+            var later = outNow.Where(r => FirstOnARecord(s, r)).Select(r => (r, single: LaterSingle(s, r))).Where(x => x.single != null)
+                .ToDictionary(x => x.r.Id, x => x.single);
+            var aSides = outNow.Where(r => !r.BSide && (!FirstOnARecord(s, r) || (later.TryGetValue(r.Id, out var ls) && ls.ASide == r.Id))).ToList();
+            var fresh = aSides.ToDictionary(r => r.Id, r => Math.Exp(-(today.Day - (later.TryGetValue(r.Id, out var ls) ? ls.Date : r.ReleasedOn.Value).Day) / 7.0
+                                                                     / Math.Max(0.1, t.AttentionWeeks)));
             var albumFresh = albums.ToDictionary(r => r.Id, r => Math.Exp(-(today.Day - r.Date.Day) / 7.0 / Math.Max(0.1, t.AttentionWeeks)));
             double freshSum = fresh.Values.Sum() + albumFresh.Values.Sum();
             // A fan's time for the back catalogue is shared too: past CatalogueSplit releases, each older one gets less of it.
@@ -236,7 +293,12 @@ namespace BandCareer.Sim
                 followRate[b.Id] = Math.Max(catalogue * t.BSideCatalogue, aRate * t.BSideFollow);
             }
 
-            foreach (var r in outNow.Where(r => !r.BSide && FirstOnARecord(s, r))) followRate[r.Id] = 0;
+            foreach (var r in outNow.Where(r => !r.BSide && FirstOnARecord(s, r)))
+            {
+                if (!later.TryGetValue(r.Id, out var single)) followRate[r.Id] = 0;
+                else if (single.BSide == r.Id)
+                    followRate[r.Id] = (followRate.TryGetValue(single.ASide, out var ar) ? ar : catalogue) * t.BSideFollow;
+            }
             foreach (var a in albums)
             {
                 double f = albumFresh[a.Id];

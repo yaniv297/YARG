@@ -366,16 +366,25 @@ namespace BandCareer.Sim
             return first != null && first.Kind != ReleaseKind.Single && first.Date > date;
         }
 
-        /// <summary>Records where a new single appears, and links it to the project it comes from as an advance single.</summary>
+        /// <summary>
+        /// Records where a new single appears, and links it to the project it comes from: as an advance single while the record
+        /// isn't out by the single's date, or as a later single of a record on its tracklist that came out before it.
+        /// </summary>
         internal static void LinkSingle(CareerState s, Release single, Recording a, Recording b)
         {
             AddAppearance(s, a, single);
             if (b != null) AddAppearance(s, b, single);
             var project = s.Projects.FirstOrDefault(p => (p.Tracks.Contains(a.Id) || p.Recordings.Contains(a.Id))
                                                          && (p.Status == ProjectStatus.InDevelopment || (p.ReleaseDate.HasValue && p.ReleaseDate.Value > single.Date)));
-            if (project == null) return;
-            single.ProjectId = project.Id;
-            project.AdvanceSingles.Add(single.Id);
+            if (project != null)
+            {
+                single.ProjectId = project.Id;
+                project.AdvanceSingles.Add(single.Id);
+                return;
+            }
+
+            var record = s.Projects.FirstOrDefault(p => p.Tracks.Contains(a.Id) && p.ReleaseDate.HasValue && p.ReleaseDate.Value <= single.Date);
+            if (record != null) single.ProjectId = record.Id;
         }
 
         private static void AddAppearance(CareerState s, Recording r, Release release)

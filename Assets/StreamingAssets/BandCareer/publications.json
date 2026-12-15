@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "note": "Publications (specs/S3-albums.md 'Publications and reviews'). Made-up names. reach: scene -> share of that scene's people who read it. taste.scenes: whose ears it listens with (normalised; empty = its reach); taste.leanings: attribute -> -1..+1, small tendencies on top; taste.shape: album shape leanings like scenes.json albumShape. temperament: generosity -1 harsh..+1 kind, contrarianism / loyalty / fashion 0..1. attentionThreshold: how well known a band must be before it notices (band relevance 0..1). style: plain, fan or critic (review wording only). All placeholders for CareerSim.",
+  "note": "Publications (specs/S3-albums.md 'Publications and reviews'). Made-up names. reach: scene -> share of that scene's people who read it. taste.scenes: whose ears it listens with (normalised; empty = its reach); taste.leanings: attribute -> -1..+1, small tendencies on top; taste.shape: album shape leanings like scenes.json albumShape. temperament: generosity -1 harsh..+1 kind, contrarianism / loyalty / fashion 0..1. attentionThreshold: how well known a band must be before it notices (band relevance 0..1). standing: how much its opinion counts among writers, 0..1 (artistic reputation, T44). retrospective: how much it looks back at old records, 0..1 (reassessment, T44). style: plain, fan or critic (review wording only). All placeholders for CareerSim.",
   "publications": [
     {
       "id": "amplifier",
@@ -36,6 +36,8 @@
         "fashion": 0.6
       },
       "attentionThreshold": 0.6,
+      "standing": 0.8,
+      "retrospective": 0.2,
       "style": "plain"
     },
     {
@@ -68,6 +70,8 @@
         "fashion": 0.3
       },
       "attentionThreshold": 0.55,
+      "standing": 0.85,
+      "retrospective": 0.3,
       "style": "critic"
     },
     {
@@ -98,6 +102,8 @@
         "fashion": 0.5
       },
       "attentionThreshold": 0.3,
+      "standing": 0.65,
+      "retrospective": 0.1,
       "style": "critic"
     },
     {
@@ -129,6 +135,8 @@
         "fashion": 0.4
       },
       "attentionThreshold": 0.12,
+      "standing": 0.3,
+      "retrospective": 0.0,
       "style": "fan"
     },
     {
@@ -157,6 +165,8 @@
         "fashion": 0.2
       },
       "attentionThreshold": 0.35,
+      "standing": 0.6,
+      "retrospective": 0.2,
       "style": "plain"
     },
     {
@@ -189,6 +199,8 @@
         "fashion": 0.1
       },
       "attentionThreshold": 0.08,
+      "standing": 0.35,
+      "retrospective": 0.0,
       "style": "fan"
     },
     {
@@ -216,6 +228,8 @@
         "fashion": 0.1
       },
       "attentionThreshold": 0.25,
+      "standing": 0.6,
+      "retrospective": 0.3,
       "style": "critic"
     },
     {
@@ -250,6 +264,8 @@
         "fashion": 0.1
       },
       "attentionThreshold": 0.3,
+      "standing": 0.6,
+      "retrospective": 0.4,
       "style": "critic"
     },
     {
@@ -277,6 +293,8 @@
         "fashion": 0.8
       },
       "attentionThreshold": 0.35,
+      "standing": 0.35,
+      "retrospective": 0.0,
       "style": "fan"
     },
     {
@@ -308,6 +326,8 @@
         "fashion": 0.0
       },
       "attentionThreshold": 0.65,
+      "standing": 0.8,
+      "retrospective": 1.0,
       "style": "critic"
     },
     {
@@ -336,6 +356,8 @@
         "fashion": 0.1
       },
       "attentionThreshold": 0.05,
+      "standing": 0.3,
+      "retrospective": 0.0,
       "style": "fan"
     },
     {
@@ -367,6 +389,8 @@
         "fashion": 0.4
       },
       "attentionThreshold": 0.2,
+      "standing": 0.5,
+      "retrospective": 0.1,
       "style": "plain"
     },
     {
@@ -396,6 +420,8 @@
         "fashion": 0.0
       },
       "attentionThreshold": 0.05,
+      "standing": 0.3,
+      "retrospective": 0.0,
       "style": "fan"
     },
     {
@@ -425,6 +451,8 @@
         "fashion": 0.4
       },
       "attentionThreshold": 0.4,
+      "standing": 0.6,
+      "retrospective": 0.2,
       "style": "plain"
     },
     {
@@ -453,6 +481,8 @@
         "fashion": 0.1
       },
       "attentionThreshold": 0.1,
+      "standing": 0.35,
+      "retrospective": 0.1,
       "style": "fan"
     },
     {
@@ -483,6 +513,8 @@
         "fashion": 0.9
       },
       "attentionThreshold": 0.5,
+      "standing": 0.45,
+      "retrospective": 0.0,
       "style": "plain"
     },
     {
@@ -517,6 +549,8 @@
         "fashion": 0.2
       },
       "attentionThreshold": 0.1,
+      "standing": 0.45,
+      "retrospective": 0.1,
       "style": "critic"
     },
     {
@@ -545,6 +579,8 @@
         "fashion": 0.1
       },
       "attentionThreshold": 0.06,
+      "standing": 0.35,
+      "retrospective": 0.1,
       "style": "critic"
     }
   ]

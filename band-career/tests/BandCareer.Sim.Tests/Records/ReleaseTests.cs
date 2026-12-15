@@ -239,12 +239,13 @@ namespace BandCareer.Sim.Tests
             s = Weeks(c, s, 20);
             foreach (var sc in c.World.Scenes.Select(x => x.Id))
             {
-                int fans = s.Fans.TryGetValue(sc, out var f) ? f.Everywhere : 0;
+                // Fans who lapsed over a change of sound (S3) are still people won once.
+                int fans = s.Fans.TryGetValue(sc, out var f) ? f.Everywhere + f.Lapsed + f.ElsewhereLapsed : 0;
                 Assert.That(fans, Is.LessThanOrEqualTo(world), "a scene never has more fans than people: " + sc);
             }
 
             int won = s.Recordings.Sum(r => r.FansWon);
-            int gained = s.Fans.Values.Sum(f => f.Everywhere) - 200;
+            int gained = s.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed) - 200;
             Assert.That(won, Is.GreaterThan(0));
             Assert.That(won, Is.LessThanOrEqualTo(c.World.Scenes.Count * world - 200), "nobody converts twice");
             Assert.That(gained, Is.EqualTo(won).Within(2), "every release fan was counted once");
@@ -267,7 +268,7 @@ namespace BandCareer.Sim.Tests
             var rec = Rec(s2, second.Id);
             Assert.That(rec.Scenes.Values.Sum(x => x.FansHeard), Is.GreaterThan(fansAfterFirst * 0.5), "the fans heard the new single, as new listeners");
             Assert.That(rec.FansWon, Is.Zero, "people who are already fans can't become fans again");
-            Assert.That(s2.Fans.Values.Sum(f => f.Everywhere), Is.EqualTo(fansAfterFirst));
+            Assert.That(s2.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed), Is.EqualTo(fansAfterFirst), "some may lapse over the change of sound (S3), none are new");
         }
 
         [Test]

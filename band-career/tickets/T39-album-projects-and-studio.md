@@ -11,4 +11,4 @@ Start a project (EP or album, title); studio sessions at about one day per track
 - [x] An advance single can go out while the project is still editable
 - [x] A studio session never overwrites a booked gig and says when the band is next free
 
-Code: `Rules/Albums/Career.Albums.cs`, `Rules/Records/Studio.cs`; tests `Albums/AlbumProjectTests.cs`. Later singles from a released album are not in yet (T42).
+Code: `Rules/Albums/Career.Albums.cs`, `Rules/Records/Studio.cs`; tests `Albums/AlbumProjectTests.cs`. Later singles from a released album: built 12-15 with T44-T46 (see T42 "Later singles").

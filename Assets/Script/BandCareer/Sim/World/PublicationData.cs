@@ -25,6 +25,13 @@ namespace BandCareer.Sim
         public double AttentionThreshold;
         /// <summary>How its review lines read: "plain" (measured), "fan" (casual, excited), "critic" (considered). Words only.</summary>
         public string Style = "plain";
+        /// <summary>
+        /// How much its opinion counts among writers, 0..1 (T44: a rave here builds more artistic reputation than one in a
+        /// tiny blog). Its readers count separately (reach).
+        /// </summary>
+        public double Standing = 0.5;
+        /// <summary>How much it looks back at old records, 0..1 (a "classic albums" magazine is near 1). Retrospective reassessment listens to these more.</summary>
+        public double Retrospective;
 
         /// <summary>Its taste's scene weights, normalised to sum 1 (its reach when it lists none).</summary>
         public Dictionary<string, double> TasteScenes()

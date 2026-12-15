@@ -342,7 +342,7 @@
     "sungBackLateDays": 730
   },
   "album": {
-    "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number, and every whole-album appeal, weekly album model (T42) and press (T43) number.",
+    "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number, and every whole-album appeal, weekly album model (T42), press (T43), reputation and reassessment (T44), identity and era (T45) and fans-and-change (T46) number.",
     "formats": {
       "single": { "minTracks": 1, "maxTracks": 2, "minMinutes": 3.0, "maxMinutes": 12.0 },
       "ep": { "minTracks": 3, "maxTracks": 6, "minMinutes": 12.0, "maxMinutes": 30.0 },
@@ -460,8 +460,65 @@
       "championRelevance": 0.5,
       "sourBelow": 0.45,
       "readShare": 0.05,
-      "warmthMin": 0.2
-    }
+      "warmthMin": 0.2,
+      "relevanceReputation": 1.0,
+      "respectPatience": 0.03,
+      "stakesWeight": 0.1
+    },
+    "reputation": {
+      "mid": 0.5,
+      "scale": 2.0,
+      "readerHalf": 5000.0,
+      "retrospectiveWeight": 0.6,
+      "retrospectiveAttention": 0.3
+    },
+    "reassessYears": [ 3, 5, 10 ],
+    "reassessStory": 0.12,
+    "reassess": {
+      "reconsiderWeight": 0.4,
+      "retrospectiveBoost": 2.0,
+      "caringWeight": 0.08,
+      "caringMid": 0.05,
+      "attachmentWeight": 0.1,
+      "attachmentMid": 0.2,
+      "rediscoveryWeight": 0.15,
+      "rediscoveryFull": 0.25,
+      "developmentWeight": 0.08,
+      "peakMargin": 0.05,
+      "noise": 0.02,
+      "noReception": 0.4,
+      "definingMargin": 0.05
+    },
+    "identityDrift": 0.05,
+    "eraDistance": 2.0,
+    "eraSustain": 2.0,
+    "identity": {
+      "albumWeight": 1.0,
+      "epWeight": 0.5,
+      "singleWeight": 0.25,
+      "variationWeight": 0.5,
+      "liveGigs": 8,
+      "liveWeight": 0.5,
+      "albumListenerWeight": 1.0
+    },
+    "change": {
+      "lowShare": 0.25,
+      "highShare": 0.2,
+      "free": 2.0,
+      "scale": 1.5,
+      "lowPenalty": 0.12,
+      "midPenalty": 0.03,
+      "highBonus": 0.05,
+      "lapseRate": 0.3,
+      "devotedLapse": 0.3,
+      "sustainedWeeks": 52,
+      "lapsedFollow": 0.3,
+      "returnShare": 0.5,
+      "anticipationMax": 0.5,
+      "stakesWeight": 0.1
+    },
+    "recentLiveMonths": 6,
+    "recentLiveBonus": 0.03
   },
   "standing": {
     "note": "Standing among fans (T52): people who love a song against the band's own following. Placeholders.",

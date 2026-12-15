@@ -325,7 +325,6 @@ namespace BandCareer.Sim.Tests
             var fin = c.FinalizeProject(s, id, albumDay);
             s = fin.State;
             int m2 = RecId(s, "m2");
-            Assert.Throws<ArgumentException>(() => c.ScheduleSingle(s, m2, null, albumDay.AddDays(7).OnOrAfter(System.DayOfWeek.Friday)), "after the album it's no longer unreleased");
             var singleDay = albumDay.AddDays(-14).OnOrAfter(System.DayOfWeek.Friday);
             var single = c.ScheduleSingle(s, m2, null, singleDay);
             var rec = single.State.Recordings.Single(r => r.Id == m2);
@@ -333,6 +332,38 @@ namespace BandCareer.Sim.Tests
             Assert.That(rec.ReleasedOn, Is.EqualTo(singleDay));
             Assert.That(rec.AppearsOn, Is.EqualTo(new[] { single.Value.Id, fin.Value.Id }), "in release-date order");
             Assert.That(Project(single.State, id).AdvanceSingles, Is.EqualTo(new[] { single.Value.Id }));
+        }
+
+        [Test]
+        public void ALaterSingleFromAReleasedAlbumUsesTheSingleFlowOnItsRecordings()
+        {
+            var c = AlbumWorld.Career();
+            var (s, id) = AlbumWorld.Album(c, Band(c, Keys("m", 8)), ReleaseKind.Album, Keys("m", 8));
+            var albumDay = ReleaseDay(c, s, id).AddDays(28);
+            var fin = c.FinalizeProject(s, id, albumDay);
+            s = Weeks(c, fin.State, 8);
+            int m2 = RecId(s, "m2"), m3 = RecId(s, "m3");
+            var laterDay = s.Today.AddDays(7).OnOrAfter(System.DayOfWeek.Friday);
+
+            var later = c.ScheduleSingle(s, m2, m3, laterDay);
+            var a = later.State.Recordings.Single(r => r.Id == m2);
+            var b = later.State.Recordings.Single(r => r.Id == m3);
+            Assert.That(a.FirstReleaseId, Is.EqualTo(fin.Value.Id), "the same recording: its history starts with the album");
+            Assert.That(a.ReleasedOn, Is.EqualTo(albumDay));
+            Assert.That(a.AppearsOn, Is.EqualTo(new[] { fin.Value.Id, later.Value.Id }));
+            Assert.That(b.AppearsOn, Is.EqualTo(new[] { fin.Value.Id, later.Value.Id }), "a B-side from the album too");
+            Assert.That(b.BSide, Is.False, "it first came out on the album, not as a B-side");
+            Assert.That(later.Value.ProjectId, Is.EqualTo(id), "listed with the album it comes from");
+            Assert.That(Project(later.State, id).AdvanceSingles, Is.Empty, "a later single, not an advance one");
+
+            // Once out as a single, never again; moving keeps it after the album; cancelling puts it back to the album only.
+            Assert.Throws<ArgumentException>(() => c.ScheduleSingle(later.State, m2, null, laterDay.AddDays(14)), "already out as a single");
+            Assert.Throws<ArgumentException>(() => c.MoveRelease(later.State, later.Value.Id, albumDay.AddDays(-7).OnOrAfter(System.DayOfWeek.Friday)));
+            var moved = c.MoveRelease(later.State, later.Value.Id, laterDay.AddDays(7));
+            Assert.That(moved.State.Recordings.Single(r => r.Id == m2).ReleasedOn, Is.EqualTo(albumDay));
+            var cancelled = c.CancelRelease(later.State, later.Value.Id).State;
+            Assert.That(cancelled.Recordings.Single(r => r.Id == m2).AppearsOn, Is.EqualTo(new[] { fin.Value.Id }));
+            Assert.That(cancelled.Recordings.Single(r => r.Id == m2).FirstReleaseId, Is.EqualTo(fin.Value.Id));
         }
 
         // ---- the artist cap ----

@@ -41,7 +41,13 @@ namespace BandCareer.Sim.Tests
                 foreach (var v in new[] { p.Temperament.Contrarianism, p.Temperament.Loyalty, p.Temperament.Fashion })
                     Assert.That(v, Is.InRange(0.0, 1.0), p.Id);
                 Assert.That(new[] { "plain", "fan", "critic" }, Does.Contain(p.Style), p.Id);
+                Assert.That(p.Standing, Is.InRange(0.0, 1.0), p.Id);
+                Assert.That(p.Retrospective, Is.InRange(0.0, 1.0), p.Id);
             }
+
+            // T44: some opinions count for more among writers, and someone looks back at old records.
+            Assert.That(pubs.Max(p => p.Standing) - pubs.Min(p => p.Standing), Is.GreaterThan(0.3));
+            Assert.That(pubs.Max(p => p.Retrospective), Is.GreaterThanOrEqualTo(0.8), "a classic albums magazine");
 
             foreach (var sc in scenes)
             {
@@ -104,7 +110,7 @@ namespace BandCareer.Sim.Tests
             var s = TestWorld.NewBand(c, 42);
             var json = s.ToJson();
             Assert.That(json, Does.Contain("\"Press\":{}"), "publication memory only once a publication has looked at a record");
-            Assert.That(json, Does.Contain("\"Identity\":{\"Public\":{},\"Eras\":[]}"));
+            Assert.That(json, Does.Contain("\"Identity\":{\"Public\":{},\"Eras\":[],\"Pending\":[]}"));
 
             s.Fans["punk"] = new SceneFans { Casual = 10, Lapsed = 4, ElsewhereLapsed = 2 };
             Assert.That(s.Fans["punk"].Everywhere, Is.EqualTo(10), "lapsed fans aren't fans");

@@ -4,7 +4,7 @@ namespace BandCareer.Sim
 {
     /// <summary>
     /// The band's identities (specs/S3-albums.md "Identities and eras"). The current direction is derived from what the band
-    /// makes now and never stored; the public identity and the eras are kept here. Filled by the identity rules (T45).
+    /// makes now and never stored; the public identity and the eras are kept here. Kept by the identity rules (IdentityWeek, T45).
     /// </summary>
     public sealed class BandIdentity
     {
@@ -12,10 +12,15 @@ namespace BandCareer.Sim
         public Dictionary<string, double> Public = new Dictionary<string, double>();
         /// <summary>The band's history, oldest first. Recognised in hindsight after sustained change.</summary>
         public List<Era> Eras = new List<Era>();
+        /// <summary>
+        /// Releases away from the current era's sound, waiting to see whether the change holds (release ids, in order). They
+        /// start a new era once there's enough of them; a return to the era's sound makes them temporary departures.
+        /// </summary>
+        public List<int> Pending = new List<int>();
 
         internal BandIdentity Copy() => new BandIdentity
         {
-            Public = StateCopy.Dict(Public, x => x), Eras = StateCopy.List(Eras, e => e?.Copy()),
+            Public = StateCopy.Dict(Public, x => x), Eras = StateCopy.List(Eras, e => e?.Copy()), Pending = StateCopy.List(Pending, x => x),
         };
     }
 
@@ -28,13 +33,16 @@ namespace BandCareer.Sim
         public GameDate? End;
         /// <summary>The releases that define it, release ids in order.</summary>
         public List<int> Releases = new List<int>();
+        /// <summary>One-offs inside it (an acoustic EP, a Christmas single): temporary departures that never defined it.</summary>
+        public List<int> Departures = new List<int>();
         public string Name;
         /// <summary>The player renamed it; an automatic name never replaces theirs.</summary>
         public bool Renamed;
 
         internal Era Copy() => new Era
         {
-            Id = Id, Start = Start, End = End, Releases = StateCopy.List(Releases, x => x), Name = Name, Renamed = Renamed,
+            Id = Id, Start = Start, End = End, Releases = StateCopy.List(Releases, x => x), Departures = StateCopy.List(Departures, x => x),
+            Name = Name, Renamed = Renamed,
         };
     }
 }

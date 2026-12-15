@@ -139,8 +139,8 @@ namespace BandCareer.Sim
 
         /// <summary>
         /// How much the band matters to a publication, 0..1: fans in the scenes it reaches (weighted by its reach), recent
-        /// buzz and how far the record's advance singles caught on. Never sales or listens as such. (Artistic reputation joins
-        /// with T44.)
+        /// buzz, how far the record's advance singles caught on and the band's artistic reputation (from its other records:
+        /// a record's own reviews never count toward its own attention). Never sales or listens as such.
         /// </summary>
         internal static double Relevance(World world, CareerState s, Release rel, PublicationDef pub)
         {
@@ -159,7 +159,8 @@ namespace BandCareer.Sim
                 if (single) singles = Math.Max(singles, rec.PeakPopularity / 100.0);
             }
 
-            double x = fans / Math.Max(1, t.RelevanceFans) + s.Buzz * t.RelevanceBuzz + singles * t.RelevanceSingles;
+            double reputation = t.RelevanceReputation > 0 ? ArtisticReputationModel.Of(world, s, rel.Id).Value : 0;
+            double x = fans / Math.Max(1, t.RelevanceFans) + s.Buzz * t.RelevanceBuzz + singles * t.RelevanceSingles + reputation * t.RelevanceReputation;
             return 1 - Math.Exp(-Math.Max(0, x));
         }
 
@@ -211,6 +212,11 @@ namespace BandCareer.Sim
                            + temp.Fashion * t.FashionWeight * (2 * hype - 1)
                            + (mem.LastImpression.HasValue ? t.HistoryWeight * 2 * (mem.LastImpression.Value - 0.5) : 0)
                            + Rng.For(s.Seed, "review-verdict", pub.Id, rel.Id).Signed(t.Noise);
+            // A publication that liked the band's last record gives a respected band a little patience (T44). One that loved
+            // it judges this one partly against it: the difficult follow-up (T46).
+            if (mem.LastImpression.HasValue && t.Bands != null && t.Bands.Length > 1 && mem.LastImpression.Value >= t.Bands[1])
+                score += t.RespectPatience * ArtisticReputationModel.Of(world, s, rel.Id).Value;
+            if (mem.LastImpression.HasValue) score -= t.StakesWeight * Math.Max(0, mem.LastImpression.Value - Verdict(t, score));
             double verdict = Verdict(t, score + loyalty);
             bool first = mem.Reviews.Count == 0;
             var review = new PressReview

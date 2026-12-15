@@ -21,4 +21,4 @@ Per release, each publication decides whether to review it (relevance in its sce
 - Artistic reputation isn't in relevance yet (T44).
 - Placeholders: all `album.press` numbers. Live-data check 12-15 moved `verdictMid` 0.3 to 0.22, `verdictWidth` 0.06 to 0.08 and `interestWeight` 0.5 to 1.0, so a record of strong punk songs gets raves from punk zines and cooler words from broad outlets, and off-genre zines rarely pick up obscure records.
 
-**Left:** reviews in the inbox and the story (T47); artistic reputation and retrospective reassessment (T44); regional press (T103).
+**Left:** reviews in the inbox and the story (T47); regional press (T103). Artistic reputation now feeds relevance (T44); the difficult follow-up docks verdicts (T46, `press.stakesWeight`).

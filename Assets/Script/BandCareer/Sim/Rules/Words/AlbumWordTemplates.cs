@@ -503,6 +503,14 @@ namespace BandCareer.Sim
             },
         };
 
+        /// <summary>Automatic era names (T45), from the era's defining record. The player can rename any era.</summary>
+        public static readonly string[] EraNames =
+        {
+            "the {record} years",
+            "the {record} days",
+            "the {record} period",
+        };
+
         /// <summary>The review lines for a publication style: plain, fan or critic.</summary>
         public static string[][] ReviewLines(string style) => style == "fan" ? ReviewFan : style == "critic" ? ReviewCritic : ReviewPlain;
     }

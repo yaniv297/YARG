@@ -95,6 +95,124 @@ namespace BandCareer.Sim
 
         // ---- Publications and reviews (T43). Placeholders. ----
         public PressTuning Press = new PressTuning();
+
+        // ---- Artistic reputation and retrospective reassessment (T44). Placeholders. ----
+        public ReputationTuning Reputation = new ReputationTuning();
+        /// <summary>Reassessment checkpoints, in years after release.</summary>
+        public int[] ReassessYears = { 3, 5, 10 };
+        /// <summary>
+        /// A retrospective article only when the standing moved at least this far from where it stood (the original reception,
+        /// or the last article), or the record has become the band's defining work. Never on a mechanical anniversary.
+        /// </summary>
+        public double ReassessStory = 0.12;
+        public ReassessTuning Reassess = new ReassessTuning();
+
+        // ---- Identities and eras (T45). Placeholders. ----
+        /// <summary>Public identity moves this share of the way to what people currently care about, each week.</summary>
+        public double IdentityDrift = 0.05;
+        /// <summary>A release this far from the current era's sound (root-mean-square attribute distance, 0..10 scale, plus variation) is a change.</summary>
+        public double EraDistance = 2.0;
+        /// <summary>A new era once the changed releases add up to this weight (an album 1, an EP and a single less: IdentityTuning).</summary>
+        public double EraSustain = 2.0;
+        public IdentityTuning Identity = new IdentityTuning();
+
+        // ---- Fans and change (T46). Placeholders. ----
+        public ChangeTuning Change = new ChangeTuning();
+        /// <summary>For this many months after an album, fans who heard it take its songs live a little warmer (RecentLiveBonus, fading to nothing).</summary>
+        public int RecentLiveMonths = 6;
+        public double RecentLiveBonus = 0.03;
+    }
+
+    /// <summary>
+    /// Artistic reputation (specs/S3-albums.md "Artistic reputation"): from reviews, weighted by each publication's standing
+    /// and readers, and from records' retrospective standing. Never from fans, listens or popularity.
+    /// </summary>
+    public sealed class ReputationTuning
+    {
+        /// <summary>A review adds reputation above this verdict and takes it away below.</summary>
+        public double Mid = 0.5;
+        /// <summary>Reputation = 1 - e^-(evidence / Scale), where each review adds standing x readers/(readers + ReaderHalf) x 2 x (verdict - Mid).</summary>
+        public double Scale = 2.0;
+        public double ReaderHalf = 5000;
+        /// <summary>Once a record has a retrospective standing, it counts this much against its original reception.</summary>
+        public double RetrospectiveWeight = 0.6;
+        /// <summary>A record nobody reviewed but that was reassessed counts as this much attention.</summary>
+        public double RetrospectiveAttention = 0.3;
+    }
+
+    /// <summary>
+    /// Retrospective reassessment (specs/S3-albums.md): standing after = before + ReconsiderWeight x (the press now - before) +
+    /// caring, attachment, rediscovery and development terms + noise, kept 0..1. Inputs are shares, never sales.
+    /// </summary>
+    public sealed class ReassessTuning
+    {
+        public double ReconsiderWeight = 0.4;
+        /// <summary>Retrospective publications count 1 + RetrospectiveBoost x their retrospective value in the reconsideration.</summary>
+        public double RetrospectiveBoost = 2.0;
+        /// <summary>CaringWeight x clamp((share still with it - CaringMid) / CaringMid, -1, 1). Both directions.</summary>
+        public double CaringWeight = 0.08;
+        public double CaringMid = 0.05;
+        /// <summary>AttachmentWeight x (fans' attachment to its tracks - AttachmentMid). Both directions.</summary>
+        public double AttachmentWeight = 0.1;
+        public double AttachmentMid = 0.2;
+        /// <summary>RediscoveryWeight x min(1, share of its committed listeners who came since the last look / RediscoveryFull).</summary>
+        public double RediscoveryWeight = 0.15;
+        public double RediscoveryFull = 0.25;
+        /// <summary>DevelopmentWeight x how it relates to later work (0..1).</summary>
+        public double DevelopmentWeight = 0.08;
+        /// <summary>A record peaks over later ones when its standing beats all of theirs by this.</summary>
+        public double PeakMargin = 0.05;
+        public double Noise = 0.02;
+        /// <summary>A record nobody reviewed is taken as standing here, for the story test only.</summary>
+        public double NoReception = 0.4;
+        /// <summary>The band's defining work: the highest standing of its records by at least this.</summary>
+        public double DefiningMargin = 0.05;
+    }
+
+    /// <summary>Identities and eras (specs/S3-albums.md "Identities and eras"). Placeholders.</summary>
+    public sealed class IdentityTuning
+    {
+        /// <summary>How much each kind of release weighs toward an era (and EraSustain): albums most, singles least.</summary>
+        public double AlbumWeight = 1.0;
+        public double EpWeight = 0.5;
+        public double SingleWeight = 0.25;
+        /// <summary>Distance between two records adds VariationWeight x the difference in their variation (EPs and albums only).</summary>
+        public double VariationWeight = 0.5;
+        /// <summary>Recent live material: the last LiveGigs gigs. In public identity each play counts LiveWeight x London fans / plays.</summary>
+        public int LiveGigs = 8;
+        public double LiveWeight = 0.5;
+        /// <summary>An album's committed listeners and core count this much toward its sound (its tracks' listeners count already).</summary>
+        public double AlbumListenerWeight = 1.0;
+    }
+
+    /// <summary>
+    /// Fans and change (specs/S3-albums.md "Fans, change and the next album"). A release's distance from the public identity
+    /// past Free is felt as change (0..1 at Free + Scale; a new song in a band's own style sits about 1.7 from its identity, live data 12-15). Within a scene fans split into low, middle and high tolerance of
+    /// change (scene changeTolerance shifts the split); each group's appeal moves by its response x felt change.
+    /// </summary>
+    public sealed class ChangeTuning
+    {
+        /// <summary>Shares of low- and high-tolerance fans at changeTolerance 1 (low / tolerance, high x tolerance; the rest are in the middle).</summary>
+        public double LowShare = 0.25;
+        public double HighShare = 0.2;
+        public double Free = 2.0;
+        public double Scale = 1.5;
+        /// <summary>Appeal points at full change: low-tolerance fans like it less, the middle a little less, high-tolerance fans more.</summary>
+        public double LowPenalty = 0.12;
+        public double MidPenalty = 0.03;
+        public double HighBonus = 0.05;
+        /// <summary>Low-tolerance fans who heard it and didn't take to it lapse at LapseRate x felt change; devoted ones only after sustained change, at DevotedLapse of that.</summary>
+        public double LapseRate = 0.3;
+        public double DevotedLapse = 0.3;
+        /// <summary>Change counts as sustained within this many weeks of a new era, or while changed releases already weigh half of album.eraSustain.</summary>
+        public int SustainedWeeks = 52;
+        /// <summary>Lapsed fans hear a fresh release at LapsedFollow x its pull on the following; ReturnShare of those who like it come back.</summary>
+        public double LapsedFollow = 0.3;
+        public double ReturnShare = 0.5;
+        /// <summary>After a loved album more of the following tries the next one early: its fan rate x (1 + AnticipationMax x how loved).</summary>
+        public double AnticipationMax = 0.5;
+        /// <summary>Low-tolerance fans judge the next album against the last: StakesWeight x how far it falls short, in appeal points.</summary>
+        public double StakesWeight = 0.1;
     }
 
     public sealed class HoldRange
@@ -170,6 +288,14 @@ namespace BandCareer.Sim
         /// <summary>Contacts per review in each scene it reaches: reach x world size x ReadShare x (WarmthMin + (1 - WarmthMin) x verdict).</summary>
         public double ReadShare = 0.05;
         public double WarmthMin = 0.2;
+
+        // ---- Artistic reputation (T44) ----
+        /// <summary>Artistic reputation adds RelevanceReputation x reputation to a band's relevance (more attention for the next record).</summary>
+        public double RelevanceReputation = 1.0;
+        /// <summary>A publication that liked the band's last record (warm or better) gives RespectPatience x reputation, in appeal points.</summary>
+        public double RespectPatience = 0.03;
+        /// <summary>The difficult follow-up (T46): a publication that loved the last record docks StakesWeight x how far this one falls short of it.</summary>
+        public double StakesWeight = 0.1;
     }
 
     public sealed class AlbumFormats

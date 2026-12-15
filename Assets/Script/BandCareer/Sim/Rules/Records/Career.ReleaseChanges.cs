@@ -26,23 +26,26 @@ namespace BandCareer.Sim
             if (date < next.Today) throw new ArgumentException("the release date has passed", nameof(date));
             if (!IsReleaseDay(date)) throw new ArgumentException("singles come out on Fridays", nameof(date));
             var recs = SidesOf(next, rel);
+            var old = rel.Date;
             foreach (var r in recs)
             {
                 if (date.Day < r.RecordedOn.Day + Tuning.Release.MinDaysToRelease)
                     throw new ArgumentException("a release needs at least " + Tuning.Release.MinDaysToRelease + " days after recording", nameof(date));
-                // An advance single has to stay ahead of the record it comes from.
-                if (r.AppearsOn.Any(id => id != rel.Id && next.Releases.Any(x => x.Id == id && x.Kind != ReleaseKind.Single && x.Date <= date)))
-                    throw new ArgumentException("an advance single comes out before its record", nameof(date));
+                // A single stays on its side of the record it comes from: an advance single ahead of it, a later one after it.
+                foreach (var x in next.Releases.Where(x => x.Kind != ReleaseKind.Single && x.Id != rel.Id && r.AppearsOn.Contains(x.Id)))
+                {
+                    if (old < x.Date && x.Date <= date) throw new ArgumentException("an advance single comes out before its record", nameof(date));
+                    if (old >= x.Date && date < x.Date) throw new ArgumentException("a later single comes out after its record", nameof(date));
+                }
             }
 
-            var old = rel.Date;
             rel.Date = date;
             foreach (var r in recs)
             {
                 r.AppearsOn.Remove(rel.Id);
                 AddAppearance(next, r, rel);
                 RefreshFirstRelease(next, r);
-                foreach (var p in next.Promotions.Where(p => p.RecordingId == r.Id && p.Start >= old)) p.Start = r.ReleasedOn ?? date;
+                foreach (var p in next.Promotions.Where(p => p.RecordingId == r.Id && p.Start >= old)) p.Start = date;
             }
 
             return new Outcome<Release>(next, rel);
@@ -64,8 +67,10 @@ namespace BandCareer.Sim
                 var old = r.ReleasedOn;
                 r.AppearsOn.Remove(rel.Id);
                 RefreshFirstRelease(next, r);
+                // Back to a record still to come: its campaign waits for it. Back to one that's out (a later single): it runs from today.
                 if (r.ReleasedOn.HasValue && old.HasValue)
-                    foreach (var p in next.Promotions.Where(p => p.RecordingId == r.Id && p.Start >= old.Value)) p.Start = r.ReleasedOn.Value;
+                    foreach (var p in next.Promotions.Where(p => p.RecordingId == r.Id && p.Start >= rel.Date))
+                        p.Start = r.ReleasedOn.Value > next.Today ? r.ReleasedOn.Value : next.Today;
             }
 
             return new Outcome<Release>(next, rel);

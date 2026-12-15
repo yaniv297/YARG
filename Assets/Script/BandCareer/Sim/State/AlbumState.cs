@@ -99,6 +99,8 @@ namespace BandCareer.Sim
         public double Committed;
         /// <summary>A lasting devoted core; drifts very slowly.</summary>
         public double Core;
+        /// <summary>Everyone who ever committed to it (T44: the share still with it is how much its listeners kept caring).</summary>
+        public double CommittedEver;
         /// <summary>Contacts waiting for next Monday.</summary>
         public double Pending;
         public int LastListens;
@@ -108,7 +110,7 @@ namespace BandCareer.Sim
 
         internal AlbumAudience Copy() => new AlbumAudience
         {
-            FansHeard = FansHeard, PublicHeard = PublicHeard, Samplers = Samplers, Committed = Committed, Core = Core, Pending = Pending,
+            FansHeard = FansHeard, PublicHeard = PublicHeard, Samplers = Samplers, Committed = Committed, Core = Core, CommittedEver = CommittedEver, Pending = Pending,
             LastListens = LastListens, LastNewCommitted = LastNewCommitted, LastNewSamplers = LastNewSamplers,
         };
     }
@@ -126,10 +128,57 @@ namespace BandCareer.Sim
         public double? Retrospective;
         /// <summary>Reassessment checkpoints already run, in years after release (3, 5, 10).</summary>
         public List<int> Checkpoints = new List<int>();
+        /// <summary>Everyone who had committed to it at the last look (a year after release, then each checkpoint): rediscovery is who came after.</summary>
+        public double? Baseline;
+        /// <summary>What each checkpoint found (the designer breakdown and the album story). Internal; an article only when Story is set.</summary>
+        public List<Reassessment> Reassessments = new List<Reassessment>();
 
         internal AlbumStanding Copy() => new AlbumStanding
         {
-            Reception = Reception, Retrospective = Retrospective, Checkpoints = StateCopy.List(Checkpoints, x => x),
+            Reception = Reception, Retrospective = Retrospective, Checkpoints = StateCopy.List(Checkpoints, x => x), Baseline = Baseline,
+            Reassessments = StateCopy.List(Reassessments, x => x?.Copy()),
+        };
+    }
+
+    /// <summary>Why a reassessment was worth an article.</summary>
+    public enum ReassessmentStory
+    {
+        None,
+        /// <summary>Its standing rose clearly from where it was.</summary>
+        Rose,
+        /// <summary>Its standing fell clearly.</summary>
+        Fell,
+        /// <summary>It has become the band's defining work.</summary>
+        Defining,
+    }
+
+    /// <summary>One reassessment checkpoint and its inputs (specs/S3-albums.md "Retrospective reassessment"). Shares, never sales.</summary>
+    public sealed class Reassessment
+    {
+        /// <summary>Years after release (3, 5 or 10).</summary>
+        public int Years;
+        public GameDate Date;
+        /// <summary>Its standing before (retrospective, else reception) and after, 0..1.</summary>
+        public double? Before;
+        public double After;
+        /// <summary>Share of the people who ever committed to it still with it (committed + core), 0..1.</summary>
+        public double Caring;
+        /// <summary>Share of its tracks' listeners in their lasting core, 0..1.</summary>
+        public double Attachment;
+        /// <summary>Share of its committed listeners who arrived since the last look, 0..1.</summary>
+        public double Rediscovery;
+        /// <summary>The press judging it again now, without the buzz of the time: interest-weighted mean verdict, 0..1.</summary>
+        public double Reconsideration;
+        /// <summary>How it relates to what came after, 0..1: a record later work grew from, or the peak nothing matched.</summary>
+        public double Development;
+        public ReassessmentStory Story;
+        /// <summary>The publication that would write the article (null without a story).</summary>
+        public string PublicationId;
+
+        internal Reassessment Copy() => new Reassessment
+        {
+            Years = Years, Date = Date, Before = Before, After = After, Caring = Caring, Attachment = Attachment, Rediscovery = Rediscovery,
+            Reconsideration = Reconsideration, Development = Development, Story = Story, PublicationId = PublicationId,
         };
     }
 }

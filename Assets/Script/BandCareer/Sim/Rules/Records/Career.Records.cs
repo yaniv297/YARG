@@ -223,7 +223,9 @@ namespace BandCareer.Sim
         /// <summary>
         /// Puts a recording out as a single (with an optional B-side recording) on a Friday at least MinDaysToRelease after
         /// recording (<see cref="EarliestRelease"/>). From an album project still in development (or finalised but not out
-        /// yet) it is an advance single (S3). Promotion still waiting from a cancelled release starts on the new date.
+        /// yet) it is an advance single (S3); a track of an EP or album that is already out can be a later single, the same
+        /// recording carrying on (its history still starts with the record). A recording goes out as a single only once.
+        /// Promotion still waiting from a cancelled release starts on the new date.
         /// </summary>
         public Outcome<Release> ScheduleSingle(CareerState state, int aSide, int? bSide, GameDate date)
         {
@@ -239,14 +241,17 @@ namespace BandCareer.Sim
 
             foreach (var r in new[] { a, b }.Where(r => r != null))
             {
-                // S3: a track of an EP or album that isn't out yet can still go out first as a single.
-                if (r.FirstReleaseId.HasValue && !OutLaterOnARecord(next, r, date)) throw new ArgumentException("already released: " + r.SongKey);
+                // S3: a track of an EP or album can go out as a single before the record (advance) or after it (later single).
+                if (r.AppearsOn.Any(id => next.Releases.Any(x => x.Id == id && x.Kind == ReleaseKind.Single))) throw new ArgumentException("already released: " + r.SongKey);
                 if (date.Day < r.RecordedOn.Day + t.MinDaysToRelease) throw new ArgumentException("a release needs at least " + t.MinDaysToRelease + " days after recording");
             }
 
             if (date < next.Today) throw new ArgumentException("the release date has passed", nameof(date));
             if (!IsReleaseDay(date)) throw new ArgumentException("singles come out on Fridays", nameof(date));
             var waiting = new[] { a, b }.Where(r => r != null && !r.ReleasedOn.HasValue).Select(r => r.Id).ToList();
+            // Its first release? (A later single from a record that's already out keeps the record as its first.)
+            bool aFirst = !a.FirstReleaseId.HasValue || OutLaterOnARecord(next, a, date);
+            bool bFirst = b != null && (!b.FirstReleaseId.HasValue || OutLaterOnARecord(next, b, date));
 
             var release = new Release
             {
@@ -258,10 +263,14 @@ namespace BandCareer.Sim
                 BSide = b?.Id,
             };
             next.Releases.Add(release);
-            a.FirstReleaseId = release.Id;
-            a.ReleasedOn = date;
-            a.BSide = false;
-            if (b != null)
+            if (aFirst)
+            {
+                a.FirstReleaseId = release.Id;
+                a.ReleasedOn = date;
+                a.BSide = false;
+            }
+
+            if (bFirst)
             {
                 b.FirstReleaseId = release.Id;
                 b.ReleasedOn = date;
@@ -286,7 +295,10 @@ namespace BandCareer.Sim
             int cost = PromotionCost(t, kind);
             if (next.Funds < cost) throw new InvalidOperationException("not enough money for that");
             next.Funds -= cost;
-            var start = rec.ReleasedOn.Value > next.Today ? rec.ReleasedOn.Value : next.Today;
+            // A campaign for a single still to come starts with it (a later single from a record that's out, S3, too).
+            var upcoming = next.Releases.Where(r => r.Kind == ReleaseKind.Single && (r.ASide == rec.Id || r.BSide == rec.Id) && r.Date > next.Today)
+                .OrderBy(r => r.Date.Day).FirstOrDefault();
+            var start = upcoming != null ? upcoming.Date : rec.ReleasedOn.Value > next.Today ? rec.ReleasedOn.Value : next.Today;
             var p = new Promotion { Id = next.TakeId(), RecordingId = rec.Id, Kind = kind, Start = start, Cost = cost };
             next.Promotions.Add(p);
             return new Outcome<Promotion>(next, p);

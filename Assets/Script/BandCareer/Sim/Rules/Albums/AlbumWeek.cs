@@ -35,6 +35,13 @@ namespace BandCareer.Sim
                 return outNow.Sum(r => r.Scenes.TryGetValue(x, out var au) ? Math.Log(Math.Max(1e-9, 1 - Math.Min(1, au.PublicAware / wp))) : 0.0);
             });
 
+            // S3 fans and change (T46).
+            var ct = t.Change;
+            bool known = s.Identity != null && s.Identity.Public.Count > 0;
+            bool sustained = known && IdentityModel.SustainedChange(world, s);
+            var lapsedNow = new Dictionary<string, int>();
+            var returnedNow = new Dictionary<string, int>();
+
             foreach (var rel in albums)
             {
                 var al = rel.Album;
@@ -46,7 +53,14 @@ namespace BandCareer.Sim
                 var appeal = scenes.ToDictionary(x => x, x => AlbumAppealModel.Of(world, s, rel, x, profile));
                 var promo = Campaigns(world, s, rel, appeal, fans, totalFans);
                 var spill = SingleSpill(world, s, tracks, scenes, firstWeek);
-                double rate = attention.Albums.TryGetValue(rel.Id, out var ar) ? ar : attention.Catalogue * t.CatalogueWeight;
+                double catalogueRate = attention.Catalogue * t.CatalogueWeight;
+                double rate = attention.Albums.TryGetValue(rel.Id, out var ar) ? ar : catalogueRate;
+
+                // Change from what the band is known for; the last record as the bar (stakes); anticipation after a loved one.
+                double felt = known ? ChangeModel.Felt(world, s, IdentityModel.SoundOf(world, s, rel).Average) : 0;
+                var prev = ChangeModel.Previous(s, rel);
+                var prevAppeal = prev == null ? null : scenes.ToDictionary(x => x, x => AlbumAppealModel.Of(world, s, prev, x).Total);
+                if (prev != null && rate > catalogueRate) rate = Math.Min(1, rate + (rate - catalogueRate) * ct.AnticipationMax * ChangeModel.Loved(prev));
 
                 int listens = 0;
                 var wom = new Dictionary<string, double>();
@@ -79,8 +93,13 @@ namespace BandCareer.Sim
                     double unheard = Math.Max(0, Wp - aud.PublicHeard);
                     double publicNew = unheard * (1 - Math.Exp(-contacts / Wp));
 
-                    // 3. Committed (the album liking curve) or sampler.
-                    double committedFans = fanNew * AlbumAppealModel.Like(t, a + rt.FanWarmth);
+                    // 3. Committed (the album liking curve) or sampler. Fans feel a change of sound by their tolerance, and the
+                    // low-tolerance ones hold the last record against it.
+                    double stakes = prevAppeal == null ? 0 : ct.StakesWeight * Math.Max(0, prevAppeal[sc] - a);
+                    var groups = felt > 0 || stakes > 0 ? ChangeModel.SplitOf(ct, world.Scene(sc)) : default;
+                    double committedFans = fanNew * (felt > 0 || stakes > 0
+                        ? ChangeModel.FanLike(x => AlbumAppealModel.Like(t, x), a + rt.FanWarmth, ct, groups, felt, stakes)
+                        : AlbumAppealModel.Like(t, a + rt.FanWarmth));
                     double committedPublic = publicNew * AlbumAppealModel.Like(t, a);
                     double samplerFans = fanNew - committedFans, samplerPublic = publicNew - committedPublic;
                     double newCommitted = committedFans + committedPublic;
@@ -104,6 +123,7 @@ namespace BandCareer.Sim
                     double plays = newCommitted + newSamplers + aud.Committed * t.PlaysBase * (1 + t.PlaysAttach * att) + aud.Core * t.CorePlays;
                     aud.Committed += newCommitted - newCore;
                     aud.Core += newCore;
+                    aud.CommittedEver += newCommitted;
                     aud.Samplers += newSamplers;
 
                     // 9. Fans: only the newly committed who aren't fans, once each across the catalogue.
@@ -111,7 +131,7 @@ namespace BandCareer.Sim
                     double newToBand = Math.Exp(logRecs[sc] + Listening.AlbumsMet(rt, albums, sc, F) - logOwn);
                     double fanned = Math.Min(committedPublic, committedPublic * t.FanConv * att * (newToBand + (1 - newToBand) * rt.RepeatConversion));
                     int newFans = (int) Math.Floor(fanned + Rng.For(s.Seed, "album-fans", rel.Id, sc, today.Day).NextDouble());
-                    newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc])));
+                    newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc] - ChangeModel.LapsedIn(s, sc))));
                     if (newFans > 0)
                     {
                         AddFans(world.Tuning, s, sc, newFans);
@@ -119,6 +139,32 @@ namespace BandCareer.Sim
                     }
 
                     al.FansWon += newFans;
+
+                    // Lapses over a change of sound, and lapsed fans coming back with a fresh record (not as new fans).
+                    if (felt > 0 && fanNew > 0)
+                    {
+                        double share = ChangeModel.LapseShare(x => Listening.Like(rt, x), a + rt.FanWarmth, ct, groups, felt, stakes);
+                        int n = (int) Math.Floor(fanNew * share + Rng.For(s.Seed, "album-lapse", rel.Id, sc, today.Day).NextDouble());
+                        n = ChangeModel.Lapse(world, s, sc, n, sustained);
+                        if (n > 0)
+                        {
+                            fans[sc] -= n;
+                            lapsedNow[sc] = (lapsedNow.TryGetValue(sc, out var l) ? l : 0) + n;
+                        }
+                    }
+
+                    int lapsedHere = ChangeModel.LapsedIn(s, sc);
+                    if (lapsedHere > 0 && rate > catalogueRate)
+                    {
+                        double back = lapsedHere * Math.Min(1, (rate - catalogueRate) * ct.LapsedFollow) * AlbumAppealModel.Like(t, a) * ct.ReturnShare;
+                        int n = ChangeModel.Return(s, sc, (int) Math.Floor(back + Rng.For(s.Seed, "album-return", rel.Id, sc, today.Day).NextDouble()));
+                        if (n > 0)
+                        {
+                            fans[sc] += n;
+                            returnedNow[sc] = (returnedNow.TryGetValue(sc, out var r) ? r : 0) + n;
+                        }
+                    }
+
                     aud.FansHeard += fanNew + newFans;
                     aud.PublicHeard += publicNew - newFans;
 
@@ -149,6 +195,12 @@ namespace BandCareer.Sim
                 }
 
                 SurpriseFavourite(world, s, rel, tracks, events);
+            }
+
+            foreach (var sc in scenes)
+            {
+                if (lapsedNow.TryGetValue(sc, out var l)) events.Add(new ListeningEvent { Kind = ListeningEventKind.FansLapsed, SceneId = sc, Listens = l });
+                if (returnedNow.TryGetValue(sc, out var r)) events.Add(new ListeningEvent { Kind = ListeningEventKind.FansReturned, SceneId = sc, Listens = r });
             }
 
             return events;

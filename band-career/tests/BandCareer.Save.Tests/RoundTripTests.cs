@@ -78,11 +78,22 @@ namespace BandCareer.Save.Tests
                 AdvanceSingles = { rec.Id }, Status = ProjectStatus.Released, ReleaseDate = new GameDate(60), ReleaseId = albumId,
             });
             var listening = new AlbumListening { WeeklyListens = { 120, 340 }, TotalListens = 460, PeakListens = 340, PeakWeek = 2, FansWon = 7, SurpriseFavourite = rec.Id, SurpriseOn = new GameDate(74) };
-            listening.Scenes["punk"] = new AlbumAudience { FansHeard = 40.5, PublicHeard = 200, Samplers = 90, Committed = 30, Core = 5, Pending = 12.25, LastListens = 340, LastNewCommitted = 3, LastNewSamplers = 8 };
+            listening.Scenes["punk"] = new AlbumAudience { FansHeard = 40.5, PublicHeard = 200, Samplers = 90, Committed = 30, Core = 5, Pending = 12.25, LastListens = 340, LastNewCommitted = 3, LastNewSamplers = 8, CommittedEver = 41.5 };
             s.Releases.Add(new Release
             {
                 Id = albumId, Kind = ReleaseKind.Album, Title = "First Record", Date = new GameDate(60), Tracks = { rec.Id }, Album = listening,
-                Standing = new AlbumStanding { Reception = 0.62, Checkpoints = { 4, 12 } },
+                Standing = new AlbumStanding
+                {
+                    Reception = 0.62, Retrospective = 0.7, Checkpoints = { 3 }, Baseline = 20.5,
+                    Reassessments =
+                    {
+                        new Reassessment
+                        {
+                            Years = 3, Date = new GameDate(1200), Before = 0.62, After = 0.7, Caring = 0.1, Attachment = 0.3, Rediscovery = 0.2,
+                            Reconsideration = 0.66, Development = 0.5, Story = ReassessmentStory.Rose, PublicationId = "the-crate",
+                        },
+                    },
+                },
             });
             rec.In("punk").PendingFans = 6.5;
             s.Promotions.Add(new Promotion { Id = 99, RecordingId = 0, ReleaseId = albumId, Kind = PromotionKind.CampaignSmall, Start = new GameDate(60), Cost = 300 });
@@ -93,7 +104,9 @@ namespace BandCareer.Save.Tests
             };
             s.Press["sunday-ledger"] = new PublicationMemory { Passed = { albumId }, SouredOn = new GameDate(70) };
             s.Identity.Public["energy"] = 0.7;
-            s.Identity.Eras.Add(new Era { Id = 1, Start = new GameDate(60), Releases = { albumId }, Name = "the loud years", Renamed = true });
+            s.Identity.Eras.Add(new Era { Id = 99, Start = new GameDate(60), Releases = { albumId }, Departures = { rec.Id + 1000 }, Name = "the loud years", Renamed = true });
+            s.Identity.Pending.Clear();
+            s.Identity.Pending.Add(albumId + 1000);
             s.FansIn("punk").Lapsed = 14;
             s.FansIn("punk").ElsewhereLapsed = 3;
 
@@ -107,23 +120,33 @@ namespace BandCareer.Save.Tests
                 Assert.That(album.Album.Scenes["punk"].Pending, Is.EqualTo(12.25));
                 Assert.That(album.Album.SurpriseFavourite, Is.EqualTo(rec.Id));
                 Assert.That(album.Standing.Reception, Is.EqualTo(0.62));
+                Assert.That(album.Standing.Baseline, Is.EqualTo(20.5));
+                Assert.That(album.Standing.Reassessments.Single().Story, Is.EqualTo(ReassessmentStory.Rose));
+                Assert.That(album.Standing.Reassessments.Single().PublicationId, Is.EqualTo("the-crate"));
+                Assert.That(album.Album.Scenes["punk"].CommittedEver, Is.EqualTo(41.5));
                 Assert.That(back.Projects.Single().ReleaseId, Is.EqualTo(albumId));
                 Assert.That(back.Recordings.First().In("punk").PendingFans, Is.EqualTo(6.5));
                 Assert.That(back.Promotions.Single(p => p.Id == 99).ReleaseId, Is.EqualTo(albumId));
                 Assert.That(back.Press["spit-and-sawdust"].Champion, Is.True);
                 Assert.That(back.Press["spit-and-sawdust"].Reviews.Single().Line, Is.EqualTo("Good fun from start to finish."));
                 Assert.That(back.Press["sunday-ledger"].Passed, Is.EqualTo(new[] { albumId }));
-                Assert.That(back.Identity.Eras.Single().Name, Is.EqualTo("the loud years"));
+                Assert.That(back.Identity.Eras.Single(e => e.Id == 99).Name, Is.EqualTo("the loud years"));
+                Assert.That(back.Identity.Eras.Single(e => e.Id == 99).Departures, Is.EqualTo(new[] { rec.Id + 1000 }));
+                Assert.That(back.Identity.Pending, Is.EqualTo(new[] { albumId + 1000 }));
                 Assert.That(back.Identity.Public["energy"], Is.EqualTo(0.7));
                 Assert.That(back.Fans["punk"].Lapsed, Is.EqualTo(14));
                 Assert.That(back.Fans["punk"].ElsewhereLapsed, Is.EqualTo(3));
             }
 
             // A save from before S3 (no press, no identity) loads with empty ones.
-            var old = StateJson.Read(Band().ToJson().Replace("\"Press\":{}", "\"Press\":null").Replace("\"Identity\":{\"Public\":{},\"Eras\":[]}", "\"Identity\":null"));
+            var old = StateJson.Read(Band().ToJson().Replace("\"Press\":{}", "\"Press\":null").Replace("\"Identity\":{\"Public\":{},\"Eras\":[],\"Pending\":[]}", "\"Identity\":null"));
             Assert.That(old.Press, Is.Not.Null);
             Assert.That(old.Identity, Is.Not.Null);
             Assert.That(old.Identity.Eras, Is.Not.Null);
+            Assert.That(old.Identity.Pending, Is.Not.Null);
+            var nullEra = StateJson.Read(Band().ToJson().Replace("\"Eras\":[],\"Pending\":[]", "\"Eras\":[{\"Id\":1,\"Releases\":null,\"Departures\":null}],\"Pending\":null"));
+            Assert.That(nullEra.Identity.Pending, Is.Not.Null);
+            Assert.That(nullEra.Identity.Eras[0].Departures, Is.Not.Null);
         }
 
         [Test]

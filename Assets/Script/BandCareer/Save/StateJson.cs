@@ -117,6 +117,20 @@ namespace BandCareer.Save
             s.Identity ??= new BandIdentity();
             s.Identity.Public ??= new Dictionary<string, double>();
             s.Identity.Eras ??= new List<Era>();
+            s.Identity.Pending ??= new List<int>();
+            foreach (var e in s.Identity.Eras)
+                if (e != null)
+                {
+                    e.Releases ??= new List<int>();
+                    e.Departures ??= new List<int>();
+                }
+
+            foreach (var r in s.Releases)
+                if (r?.Standing != null)
+                {
+                    r.Standing.Checkpoints ??= new List<int>();
+                    r.Standing.Reassessments ??= new List<Reassessment>();
+                }
 
             foreach (var key in new List<string>(s.Fans.Keys))
             {

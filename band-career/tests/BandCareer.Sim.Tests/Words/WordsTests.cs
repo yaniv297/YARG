@@ -481,6 +481,7 @@ namespace BandCareer.Sim.Tests
                 ["AlbumWordTemplates.ReviewPlain"] = new[] { "record", "song", "band" },
                 ["AlbumWordTemplates.ReviewFan"] = new[] { "record", "song", "band" },
                 ["AlbumWordTemplates.ReviewCritic"] = new[] { "record", "song", "band" },
+                ["AlbumWordTemplates.EraNames"] = new[] { "record" },
                 ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
                 ["WordTemplates.RefusedInTheStudio"] = venueDate,
                 ["LiveReleaseWordTemplates.SungBackLateTitle"] = none, ["LiveReleaseWordTemplates.SungBackLateBody"] = new[] { "song", "venue" },

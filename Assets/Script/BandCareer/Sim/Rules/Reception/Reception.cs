@@ -50,7 +50,7 @@ namespace BandCareer.Sim
             for (int i = 0; i < crowd.Segments.Count; i++)
             {
                 var seg = crowd.Segments[i];
-                double fit, newMaterial, familiar = 0, warmth = 0, devotedWarmth = 0, recognition = 0, attachment = 0, liking = 0;
+                double fit, newMaterial, familiar = 0, warmth = 0, devotedWarmth = 0, recognition = 0, attachment = 0, liking = 0, recentAlbum = 0;
                 string scene = seg.SceneId;
 
                 if (seg.Group == CrowdGroup.Friends || scene == null)
@@ -87,12 +87,14 @@ namespace BandCareer.Sim
 
                     newMaterial = -t.WNew * (1 - sceneDef.NewMaterialAppetite) * (1 - recognition);
                     if (seg.Group == CrowdGroup.Devoted) devotedWarmth = t.DevotedWarmth;
+                    // S3: fans who heard a recent album take its songs a little warmer for a few months. Never a cost.
+                    if (seg.IsFan) recentAlbum = ChangeModel.RecentLive(world, state, perf.SongKey, scene);
                 }
 
                 double noise = Rng.For(state.Seed, "reaction", crowd.VenueId, state.Today.Day, perf.SongKey, i).Signed(t.ReactionNoise);
                 double fitTerm = t.WFit * Saturate(fit, t.FitKnee);
                 double baseReaction = fitTerm + resonance + execution + newMaterial + noise + warmth;
-                double total = Clamp(baseReaction + familiar + devotedWarmth);
+                double total = Clamp(baseReaction + familiar + devotedWarmth + recentAlbum);
 
                 result.Segments.Add(new SegmentReaction { Segment = seg, Base = baseReaction, Familiar = familiar, Total = total });
                 sum += total * seg.Count;
@@ -104,6 +106,7 @@ namespace BandCareer.Sim
                 part.Add("newMaterial", newMaterial);
                 part.Add("noise", noise);
                 part.Add("warmth", warmth + devotedWarmth);
+                if (recentAlbum != 0) part.Add("recent album", recentAlbum, "fans who heard the new record");
                 if (released != null && seg.Group == CrowdGroup.Local && scene != null)
                     part.Add("recognition", recognition, "from the record: " + Aware(released, scene).ToString("0", System.Globalization.CultureInfo.InvariantCulture)
                                                          + " aware worldwide, London audience " + world.SceneAudience(scene));

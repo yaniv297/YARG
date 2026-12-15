@@ -208,16 +208,40 @@ namespace BandCareer.Sim.Tests
 
             foreach (var sc in c.World.Scenes.Select(x => x.Id))
             {
-                int fans = t2.Fans.TryGetValue(sc, out var f) ? f.Everywhere : 0;
+                // Fans who lapsed over a change of sound (T46) are still people won once.
+                int fans = t2.Fans.TryGetValue(sc, out var f) ? f.Everywhere + f.Lapsed + f.ElsewhereLapsed : 0;
                 Assert.That(fans, Is.LessThanOrEqualTo(world), "a scene never has more fans than people: " + sc);
                 if (Rel(t2, album.Id).Album.Scenes.TryGetValue(sc, out var a))
                     Assert.That(a.FansHeard + a.PublicHeard, Is.LessThanOrEqualTo(world + 1e-6), "aware never exceeds the world: " + sc);
             }
 
             int won = t2.Recordings.Sum(r => r.FansWon) + t2.Releases.Where(r => r.Album != null).Sum(r => r.Album.FansWon);
-            int gained = t2.Fans.Values.Sum(f => f.Everywhere) - 200;
+            int gained = t2.Fans.Values.Sum(f => f.Everywhere + f.Lapsed + f.ElsewhereLapsed) - 200;
             Assert.That(Rel(t2, album.Id).Album.FansWon, Is.GreaterThan(0), "the album won fans of its own");
             Assert.That(gained, Is.EqualTo(won).Within(3), "every fan was counted once, by singles or by the album");
+        }
+
+        [Test]
+        public void ALaterSingleBringsItsAlbumNewListeners()
+        {
+            // The same album twelve weeks on; one band puts a track out as a single with a campaign behind it.
+            var c = NewCareer(NoLuck);
+            var keys = Keys("k", 8);
+            var (s, album) = Album(c, Band(c, keys), keys, keys);
+            s = Weeks(c, s, 12);
+            int k3 = RecId(s, "k3");
+            var single = c.ScheduleSingle(s, k3, null, s.Today.AddDays(7).OnOrAfter(DayOfWeek.Friday)).State;
+            single = c.Promote(single, k3, PromotionKind.CampaignBig).State;
+            Assert.That(single.Promotions.Last().Start, Is.EqualTo(single.Releases.Last().Date), "its campaign starts with the single");
+            s = Weeks(c, s, 10);
+            single = Weeks(c, single, 10);
+
+            double Heard(CareerState x) => Rel(x, album.Id).Album.Scenes.Values.Sum(a => a.FansHeard + a.PublicHeard);
+            double TrackHeard(CareerState x) => x.Recordings.Single(r => r.Id == k3).Scenes.Values.Sum(a => a.FansHeard + a.PublicAware);
+            TestContext.Out.WriteLine($"album heard by {Heard(s):0} without, {Heard(single):0} with a later single; the track by {TrackHeard(s):0} / {TrackHeard(single):0}");
+            Assert.That(TrackHeard(single), Is.GreaterThan(TrackHeard(s)), "the single reaches people on its own");
+            Assert.That(Heard(single), Is.GreaterThan(Heard(s)), "some of them look the album up");
+            Assert.That(Rel(single, album.Id).Album.TotalListens, Is.GreaterThan(Rel(s, album.Id).Album.TotalListens));
         }
 
         [Test]

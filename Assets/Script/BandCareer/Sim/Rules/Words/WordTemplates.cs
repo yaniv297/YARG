@@ -11,6 +11,8 @@ namespace BandCareer.Sim
     /// Variety is the point: mix long and short lines, statements and fragments.
     /// Tone (Yaniv, 2026-12-16): never too formal. Lighthearted, a bit amusing, rock and roll: the band's mate or a
     /// cheeky music paper, not a press release. Not every line is a joke; bad nights can be funny, good nights can swagger.
+    /// Famous song titles make good names and nods (events, achievements, headlines); lyrics only as a wink of a few
+    /// words, never a quoted passage. Occasional, so they stay a treat.
     /// </summary>
     public static class WordTemplates
     {

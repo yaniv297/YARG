@@ -16,7 +16,12 @@ namespace BandCareer.Sim
 
         public static CityDef City(string cityJson) => JsonConvert.DeserializeObject<CityDef>(cityJson);
 
-        public static Tuning Tuning(string tuningJson) => JsonConvert.DeserializeObject<Tuning>(tuningJson);
+        /// <summary>
+        /// tuning.json over the code defaults. Missing sections and fields keep the defaults; what the file gives replaces
+        /// them whole (Replace), so a dictionary such as release.worldSize or a curve is the file's, never merged with the code's.
+        /// </summary>
+        public static Tuning Tuning(string tuningJson) =>
+            JsonConvert.DeserializeObject<Tuning>(tuningJson, new JsonSerializerSettings { ObjectCreationHandling = ObjectCreationHandling.Replace });
 
         /// <summary>
         /// song_attributes.json: <c>{ "attributes": [...], "songs": [ { "key", "artist", "title", "genre", "values": {..} } ] }</c>

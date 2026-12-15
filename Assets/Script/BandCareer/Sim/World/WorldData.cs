@@ -32,6 +32,21 @@ namespace BandCareer.Sim
         /// <summary>How broad the scene's taste is: positive accepts more of the library, negative is choosier.</summary>
         public double Openness;
 
+        // ---- Audience tendencies (12-16). Tendencies to test, not truths about fans; 1 = no change. Kept apart on purpose:
+        //  conversion (how easily listeners become fans): resolution.conversionCurve x convLocal at gigs, release.fanConv for
+        //    records. Global; no per-scene field.
+        //  devotion (how attached fans get): Devotion below.
+        //  retention (how long they stay): release.retainLow / retainHigh / coreRetain for listeners, and
+        //    resolution.badGigCasualLoss for fans. Global; no per-scene field yet.
+        //  live commitment (how likely fans come to gigs): LiveCommitment below.
+        //  stylistic tolerance (how they take a change of sound): StylisticTolerance below, data only until S3.
+        /// <summary>Multiplies the casual-to-devoted step at gigs for this scene's fans.</summary>
+        public double Devotion = 1;
+        /// <summary>Multiplies attendance.pDevoted and pCasual for this scene's fans (capped at 1).</summary>
+        public double LiveCommitment = 1;
+        /// <summary>How this scene's fans take a change in the band's sound (S3 eras). No behaviour yet.</summary>
+        public double StylisticTolerance = 1;
+
         [Newtonsoft.Json.JsonIgnore] internal SceneTaste Taste;
     }
 
@@ -104,6 +119,7 @@ namespace BandCareer.Sim
         public TasteTuning Taste = new TasteTuning();
         public ReleaseTuning Release = new ReleaseTuning();
         public LiveReleaseTuning LiveRelease = new LiveReleaseTuning();
+        public AlbumTuning Album = new AlbumTuning();
     }
 
     /// <summary>How scene taste combines (World/Taste.cs).</summary>
@@ -205,20 +221,52 @@ namespace BandCareer.Sim
         /// Compatibility opens the door, it doesn't guarantee enthusiasm: positive fit saturates as
         /// knee × tanh(fit / knee), so conforming harder adds less and less. Negative fit counts in full.
         /// </summary>
-        public double FitKnee = 0.45;
+        public double FitKnee = 0.65;
         public ExecutionTuning Execution = new ExecutionTuning();
         public ResonanceTuning Resonance = new ResonanceTuning();
         public SimulatedTuning Simulated = new SimulatedTuning();
     }
 
+    /// <summary>
+    /// How playing well or badly moves a song's reaction (reports/execution-vs-choice-2026-12-15.md, approved 12-15).
+    /// A smooth curve, never steps: 94.9% and 95.0% get almost the same reception.
+    /// </summary>
     public sealed class ExecutionTuning
     {
-        public double Fc = 0.2;
-        public double P95 = 0.12;
-        public double P90 = 0.03;
-        public double P80 = -0.05;
-        public double Below = -0.12;
+        /// <summary>
+        /// [percent, execution] points, straight lines between them, flat beyond the ends (held at the first value below
+        /// 70%). Respectable 90-94% sits near zero, excellent 95-99% is clearly positive, rough playing costs.
+        /// </summary>
+        public double[][] Curve =
+        {
+            new[] { 0.70, -0.15 }, new[] { 0.80, -0.07 }, new[] { 0.90, 0.01 }, new[] { 0.95, 0.05 }, new[] { 1.00, 0.09 },
+        };
+        /// <summary>A full combo: this value instead of the curve's. The one deliberate step, because an FC is an achievement.</summary>
+        public double Fc = 0.12;
         public double RoughOrSlowed = -0.25;
+
+        /// <summary>The curve's execution value at a percent.</summary>
+        public double At(double percent) => Piecewise.At(Curve, percent);
+    }
+
+    /// <summary>Piecewise-linear lookup over [x, y] points sorted by x; flat beyond the ends.</summary>
+    public static class Piecewise
+    {
+        public static double At(double[][] c, double x)
+        {
+            if (c == null || c.Length == 0) return 0;
+            if (x <= c[0][0]) return c[0][1];
+            for (int i = 1; i < c.Length; i++)
+            {
+                if (x <= c[i][0])
+                {
+                    double f = (x - c[i - 1][0]) / (c[i][0] - c[i - 1][0]);
+                    return c[i - 1][1] + f * (c[i][1] - c[i - 1][1]);
+                }
+            }
+
+            return c[c.Length - 1][1];
+        }
     }
 
     public sealed class ResonanceTuning
@@ -254,22 +302,7 @@ namespace BandCareer.Sim
         public double ConvCasual = 1.0;
 
         /// <summary>The conversion share for a reaction, from <see cref="ConversionCurve"/>.</summary>
-        public double Conversion(double r)
-        {
-            var c = ConversionCurve;
-            if (c == null || c.Length == 0) return 0;
-            if (r <= c[0][0]) return c[0][1];
-            for (int i = 1; i < c.Length; i++)
-            {
-                if (r <= c[i][0])
-                {
-                    double f = (r - c[i - 1][0]) / (c[i][0] - c[i - 1][0]);
-                    return c[i - 1][1] + f * (c[i][1] - c[i - 1][1]);
-                }
-            }
-
-            return c[c.Length - 1][1];
-        }
+        public double Conversion(double r) => Piecewise.At(ConversionCurve, r);
         public double AttachRate = 0.25;
         public double BadGig = -0.15;
         public double BadGigCasualLoss = 0.3;

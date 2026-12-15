@@ -19,6 +19,10 @@ namespace GigSim
             One band per scene from day 1: per-gig table, then first sell-out and first gig at each tier.
   career    [--scenes ...] [--strategies live,quarterly,onebig,frequent,livefav,untested,niche,crossover] [--years 5] [--seeds 6] [--percent 0.93]
             [--detail --seed 1]  CareerSim (S2): years of weekly gigs plus a release strategy; fans, biggest songs, single shapes.
+            --set Name=value,... overrides tuning (bare = ReleaseTuning field, dotted = Tuning path, Scene.punk.Devotion=1.3).
+  time      Real playing time to each milestone (see TimeCmd.cs for flags).
+  choice    [--scenes ...] [--seeds 100] [--gigs 16] [--weeks 104] [--percent 0.93] [--promo small+pitch] [--set ...] [--no-promo-bench]
+            The single-choice experiment: ten mastered songs, each released from the same saved state; picks compared. Plus the promotion benchmark.
 
 All commands take --root <repo> (default: found from the binary) and are deterministic.";
 
@@ -36,6 +40,8 @@ All commands take --root <repo> (default: found from the binary) and are determi
                     case "scenarios": return ScenariosCmd.Run(rig, a);
                     case "pacing": return PacingCmd.Run(rig, a);
                     case "career": return CareerCmd.Run_(rig, a);
+                    case "time": return TimeCmd.Run_(rig, a);
+                    case "choice": return ChoiceCmd.Run_(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

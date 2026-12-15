@@ -64,9 +64,11 @@ namespace BandCareer.Sim
             {
                 if (!state.Fans.TryGetValue(scene.Id, out var fans) || fans.Total <= 0) continue;
                 double aff = venue.Affinity(scene.Id);
-                double dev = fans.Devoted * a.PDevoted * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
-                double cas = fans.Casual * a.PCasual * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
+                double pDev = Math.Min(1, a.PDevoted * scene.LiveCommitment), pCas = Math.Min(1, a.PCasual * scene.LiveCommitment);
+                double dev = fans.Devoted * pDev * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
+                double cas = fans.Casual * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
                 var p = fanPart.Add(scene.Id, dev + cas, "affinity " + aff.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
+                if (scene.LiveCommitment != 1) p.Add("live commitment", scene.LiveCommitment);
                 p.Add("devoted", dev);
                 p.Add("casual", cas);
                 demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Devoted });

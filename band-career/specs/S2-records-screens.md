@@ -70,7 +70,7 @@ A scheduled B-side gets its own indented row under its A-side (`  Rid of Me (B-s
 | Primary | Title (the A-side) | `Release.Title` |
 | Right | **This week's listens and a trend arrow**: `3,210 /wk ↑` | `Recording.LastListens`, `WeeklyListens` |
 | Pill | **Status word**, at most one (table below) | `Airplay`, `Promotions`, `ReleasedOn` |
-| Secondary | `Single, 7 Nov Y2. Popularity 47, caught on. 312 fans won.` | `Release.Date`, `Career.Popularity`, `Recording.FansWon` |
+| Secondary | `Single, 7 Nov Y2. Popularity 63, caught on. 312 fans won.` | `Release.Date`, `Career.Popularity`, `Recording.FansWon` |
 
 Its B-side follows as an indented row of its own: `  Dreaming (B-side)` with the same right column, pill and secondary line (`B-side of Grounded. Popularity 31, a small following. 40 fans won.`).
 
@@ -102,7 +102,7 @@ For a **release or B-side row**:
 - title, kind and date: `Single, out 7 Nov, Year 2`;
 - a **sparkline**: the last 12 weeks of listens as small bars (the chart builder of section 4.3, at 400 × 80, no labels);
 - `This week 3,210 ↑`, `Total 41,800`, `Fans won 312 (about 47 in London)`;
-- `Popularity 47, caught on`;
+- `Popularity 63, caught on`;
 - what's going on now, one line each: `On the indie station, week 3`, `Big campaign, week 2`, `Video since 7 Nov`, `Radio pitch open until 2 Jan`.
 
 For a **project row**: the take (`Your own take, 97%` or `Simulated take, 95%`), the release date and days to go, booked promotion, and `Never played live` when the song hasn't had its live debut.
@@ -128,10 +128,10 @@ For the **`+ RECORD A SINGLE` row**: `Two days in the studio for an A-side and a
 |    Recorded 1 Dec. Can come out from 15 Dec.            |   last 12 weeks                   |
 |  DISCOGRAPHY                                            |                                   |
 |> Grounded                    3,210 /wk ↑ [ON THE RADIO] |  This week     3,210 ↑            |
-|    Single, 7 Nov Y2. Popularity 47, caught on. 312 fans |  Total        41,800              |
+|    Single, 7 Nov Y2. Popularity 63, caught on. 312 fans |  Total        41,800              |
 |    Dreaming (B-side)            640 /wk ↓               |  Fans won        312 (about 47    |
 |    B-side of Grounded. Popularity 31. 40 fans won.      |                  in London)       |
-|  Marquee Moon                    85 /wk →     [QUIET]   |  Popularity 47, caught on         |
+|  Marquee Moon                    85 /wk →     [QUIET]   |  Popularity 63, caught on         |
 |    Single, 3 Mar Y2. Popularity 22. 12 fans won.        |  On the indie station, week 3     |
 |                                                         |  Video since 7 Nov                |
 +---------------------------------------------------------+-----------------------------------+
@@ -547,7 +547,7 @@ The pill shows the record status: `SINGLE`, `B-SIDE`, `OUT 2 JAN` (scheduled) or
 Sections stay Mastered, Learning and New, in T19's order. Popularity isn't a sort key: the list doesn't turn into a league table.
 
 **Detail panel** additions for a recorded song:
-- `Popularity 47, caught on`;
+- `Popularity 63, caught on`;
 - `Single, out 7 Nov Y2. 3,210 listens this week ↑`, or `Out Fri 2 Jan`.
 
 T19's scheme gets one action, `Record page`, on its first free contextual fret (Blue if free), shown only for recorded songs. It opens the song page.
@@ -561,11 +561,18 @@ The spec shows popularity as a number and in words; the Sim has the number only,
 | 0 | (shown as `-`) | nobody yet |
 | 1 to 9 | barely known | a handful |
 | 10 to 24 | a few people care | up to 15 |
-| 25 to 39 | a small following | up to 90 |
-| 40 to 54 | caught on | up to 500 (`liveRelease.caughtOnPopularity` is 40) |
-| 55 to 69 | popular | up to 3,000 |
-| 70 to 84 | very popular | up to 16,000 |
-| 85 and up | huge | more |
+| 25 to 44 | a small following | up to 180 |
+| 45 to 59 | getting around | up to 1,000 |
+| 60 to 74 | caught on | up to 5,500 (`liveRelease.caughtOnPopularity` is 60, about 1,000 people) |
+| 75 to 89 | popular | up to 30,000 |
+| 90 and up | huge | more |
+
+Popularity is current interest: it falls as people move on, so a forgotten single drops back down the list.
+
+**Three kinds of song recognition (ChatGPT/Yaniv, 12-15), kept separate:**
+- **Fan favourite:** strong attachment relative to the band's own following, whatever the size. 300 devoted listeners can make a song an underground favourite for a small punk or metal band. This needs a small Sim function: the engaged listeners' attachment against the band's fan count, with a placeholder threshold.
+- **Caught on:** popularity 60, about 1,000 people engaged right now.
+- **Breakthrough:** a big expansion beyond the band's established audience (the CareerSim "breakthrough" shape: a peak well above the band's usual one).
 
 ### 6.3 Home, header and Inbox
 

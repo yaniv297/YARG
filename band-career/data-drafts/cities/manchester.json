@@ -307,6 +307,33 @@
         "indie": 0.4,
         "rock": 0.2
       }
+    },
+    {
+      "id": "the-hacienda",
+      "name": "The Haçienda",
+      "area": "Whitworth Street West",
+      "capacity": 1500,
+      "status": "closed, historic",
+      "closed": "1997",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "free-trade-hall",
+      "name": "Free Trade Hall",
+      "area": "Peter Street",
+      "capacity": 2500,
+      "status": "closed, historic",
+      "closed": "1996",
+      "scenes": {
+        "rock": 0.5,
+        "folk": 0.2,
+        "punk": 0.2,
+        "prog": 0.1
+      }
     }
   ]
 }

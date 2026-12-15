@@ -2,7 +2,9 @@
 
 Checks: JSON parses, required fields, venue ids unique (per city and across all
 cities including the live london.json), scene weights sum to 1 (+-0.01), only
-the 7 scene ids from scenes.json, capacities 30..5000, and a ladder report:
+the 7 scene ids from scenes.json, capacities 30..5000, venue status values
+(if present: "open", "closed, historic" with a "closed" year, "unconfirmed"),
+and a ladder report:
 for each scene, the best booking weight it gets in each size tier.
 
 Run: python3 band-career/data-drafts/validate_cities.py
@@ -28,6 +30,7 @@ def tier_of(cap):
 
 
 REQUIRED = ["format", "id", "name", "country", "region", "lat", "lon", "currency", "sceneAudience", "venues"]
+STATUSES = {"open", "closed, historic", "unconfirmed"}
 errors, warnings = [], []
 seen_global = {}
 london = json.load(open(os.path.join(LIVE, "cities", "london.json"), encoding="utf-8"))
@@ -71,9 +74,14 @@ for path in files:
         for s, w in sc.items():
             ladder.setdefault(s, {})
             ladder[s][t] = max(ladder[s].get(t, 0), w)
+        status = v.get("status")
+        if status is not None and status not in STATUSES:
+            errors.append(f"{name}: {vid} unknown status {status!r}")
+        if status == "closed, historic" and not v.get("closed"):
+            errors.append(f"{name}: {vid} is 'closed, historic' but has no 'closed' year")
     n = len(city.get("venues", []))
-    if not (15 <= n <= 30):
-        warnings.append(f"{name}: {n} venues (target 15-30)")
+    if not (8 <= n <= 30):
+        warnings.append(f"{name}: {n} venues (target 15-30, small cities 8-12)")
     top = max((tier_of(v["capacity"]) for v in city.get("venues", [])), default=0)
     gaps = []
     for s in scenes:

@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "id": "athens-ga",
+  "name": "Athens GA",
+  "country": "US",
+  "region": "US South",
+  "lat": 33.9519,
+  "lon": -83.3576,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 2500,
+    "rock": 2500,
+    "pop": 2000,
+    "punk": 500,
+    "metal": 500,
+    "folk": 500,
+    "prog": 500
+  },
+  "venues": [
+    {
+      "id": "flicker-theatre",
+      "name": "Flicker Theatre & Bar",
+      "area": "Downtown (Washington Street)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "hendershots",
+      "name": "Hendershot's",
+      "area": "Prince Avenue",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "prog": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "nowhere-bar",
+      "name": "Nowhere Bar",
+      "area": "Downtown (Clayton Street)",
+      "capacity": 200,
+      "status": "unconfirmed",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "caledonia-lounge",
+      "name": "Caledonia Lounge",
+      "area": "Downtown (College Avenue)",
+      "capacity": 250,
+      "status": "unconfirmed",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "forty-watt-club",
+      "name": "40 Watt Club",
+      "area": "Downtown (Washington Street)",
+      "capacity": 460,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "morton-theatre",
+      "name": "Morton Theatre",
+      "area": "Downtown (Hot Corner)",
+      "capacity": 550,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "prog": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "georgia-theatre",
+      "name": "Georgia Theatre",
+      "area": "Downtown (Lumpkin Street)",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "hodgson-concert-hall",
+      "name": "Hodgson Concert Hall (UGA Performing Arts Center)",
+      "area": "UGA East Campus",
+      "capacity": 1100,
+      "status": "open",
+      "scenes": {
+        "prog": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "classic-center-theatre",
+      "name": "The Classic Center Theatre",
+      "area": "Downtown (Thomas Street)",
+      "capacity": 2000,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.3
+      }
+    }
+  ]
+}

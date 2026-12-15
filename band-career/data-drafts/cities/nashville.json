@@ -1,0 +1,259 @@
+{
+  "format": 1,
+  "id": "nashville",
+  "name": "Nashville",
+  "country": "US",
+  "region": "US South",
+  "lat": 36.1627,
+  "lon": -86.7816,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 8000,
+    "rock": 15500,
+    "pop": 20000,
+    "punk": 2000,
+    "metal": 3500,
+    "folk": 7500,
+    "prog": 1500
+  },
+  "venues": [
+    {
+      "id": "bluebird-cafe",
+      "name": "The Bluebird Cafe",
+      "area": "Green Hills",
+      "capacity": 90,
+      "status": "open",
+      "scenes": {
+        "folk": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "rudys-jazz-room",
+      "name": "Rudy's Jazz Room",
+      "area": "Midtown",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "springwater-supper-club",
+      "name": "Springwater Supper Club & Lounge",
+      "area": "West End (by Centennial Park)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "the-end-nashville",
+      "name": "The End",
+      "area": "Elliston Place",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "drkmttr",
+      "name": "DRKMTTR",
+      "area": "East Nashville (Dickerson Pike)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "roberts-western-world",
+      "name": "Robert's Western World",
+      "area": "Lower Broadway",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.8,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-basement-nashville",
+      "name": "The Basement",
+      "area": "8th Avenue South",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "station-inn",
+      "name": "The Station Inn",
+      "area": "The Gulch",
+      "capacity": 175,
+      "status": "open",
+      "scenes": {
+        "folk": 0.9,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "the-5-spot",
+      "name": "The 5 Spot",
+      "area": "East Nashville (Five Points)",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "third-man-blue-room",
+      "name": "The Blue Room at Third Man Records",
+      "area": "SoBro (7th Avenue South)",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "indie": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "basement-east",
+      "name": "The Basement East",
+      "area": "East Nashville",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "exit-in",
+      "name": "Exit/In",
+      "area": "Elliston Place",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "3rd-and-lindsley",
+      "name": "3rd & Lindsley",
+      "area": "SoBro",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.4,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "the-mil-nashville",
+      "name": "The Mil (formerly Mercy Lounge)",
+      "area": "Cannery Hall (8th Avenue South)",
+      "capacity": 625,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "brooklyn-bowl-nashville",
+      "name": "Brooklyn Bowl Nashville",
+      "area": "Germantown",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "cannery-hall-mainstage",
+      "name": "Cannery Hall Mainstage (formerly Cannery Ballroom)",
+      "area": "Cannery Hall (8th Avenue South)",
+      "capacity": 1275,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "marathon-music-works",
+      "name": "Marathon Music Works",
+      "area": "Marathon Village",
+      "capacity": 1500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "war-memorial-auditorium",
+      "name": "War Memorial Auditorium",
+      "area": "Downtown (Capitol Hill)",
+      "capacity": 2000,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "ryman-auditorium",
+      "name": "Ryman Auditorium",
+      "area": "Downtown (5th Avenue North)",
+      "capacity": 2362,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "grand-ole-opry-house",
+      "name": "Grand Ole Opry House",
+      "area": "Music Valley (Opryland)",
+      "capacity": 4400,
+      "status": "open",
+      "scenes": {
+        "folk": 0.6,
+        "pop": 0.4
+      }
+    }
+  ]
+}

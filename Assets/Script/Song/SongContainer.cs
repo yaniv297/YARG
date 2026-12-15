@@ -236,6 +236,8 @@ namespace YARG.Song
             ScoreContainer.ClassifyFreeHarmonyScores();
             // After FillContainers, so Setlist.Changed subscribers resolve songs against the new library
             Setlist.ReplaceUpdatedSongHashes(updatedSongHashes);
+            // Band Career: keep the "rated songs" playlist in step with the library and the ratings file
+            BandCareer.Game.RatedSongsPlaylist.Refresh();
             stopwatch.Stop();
 
             YargLogger.LogFormatInfo("Scan time: {0}s", stopwatch.Elapsed.TotalSeconds);

@@ -261,9 +261,11 @@ namespace BandCareer.Sim
 
                     if (rCasual.HasValue && casualThere > 0)
                     {
-                        double want = casualThere * t.Resolution.ConvCasual * t.Resolution.Conversion(rCasual.Value) * room * coverage;
+                        double devotion = World.Scenes.FirstOrDefault(x => x.Id == sceneId)?.Devotion ?? 1;
+                        double want = casualThere * t.Resolution.ConvCasual * t.Resolution.Conversion(rCasual.Value) * devotion * room * coverage;
                         change.Promoted = Math.Min(fans.Casual, Whole(want, ref rng));
-                        part.Add("casual -> devoted", change.Promoted, Num(want) + " expected from " + casualThere + " casual at r " + Num(rCasual.Value));
+                        part.Add("casual -> devoted", change.Promoted, Num(want) + " expected from " + casualThere + " casual at r " + Num(rCasual.Value)
+                                                                       + (devotion != 1 ? ", scene devotion " + Num(devotion) : ""));
                     }
                 }
 

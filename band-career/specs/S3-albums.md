@@ -26,7 +26,7 @@ Money stays fixed placeholder prices. Labels are S4.
 
 ## Solution
 
-The player starts an **album project** (an EP or an album), gives it a name, and fills it over several studio sessions, about one studio day per track, around the band's gigs. Every track must be mastered, as in S2. Released singles can go on the album without being recorded again. Until the project is **finalised**, the player can add, drop and reorder tracks, replace a take, record more songs than end up on the record (unused recordings are kept for later singles, B-sides or albums), and put out **advance singles**, even rethinking the album after one. Track picking is the player's free choice. A **suggestion helper** can offer library songs that would fit the album so far, and an album may hold at most three songs by the same original artist.
+The player starts an **album project** (an EP or an album), gives it a name, and fills it over several studio sessions, about one studio day per track, around the band's gigs. Every track must be mastered, as in S2. Released singles can go on the album without being recorded again. Until the project is **finalised**, the player can add, drop and reorder tracks, replace a take, record more songs than end up on the record (unused recordings are kept for later singles, B-sides or albums), and put out **advance singles**, even rethinking the album after one. Track picking is the player's free choice. A **suggestion helper** can offer library songs that would fit the album so far; it never suggests a fourth song by the same original artist, but the player can put as many songs by one artist on a record as they like.
 
 The format is a guideline, checked on track count and duration together: a single is 1-2 tracks or 3-12 minutes, an EP 3-6 tracks or 12-30 minutes, an album 8-14 tracks or 30-65 minutes. Five long prog pieces make an album; so do sixteen two-minute punk songs.
 
@@ -72,8 +72,8 @@ CareerSim gains album strategies and checks the story shapes and the seven album
 21. As a player, I want suggestions to include songs I haven't mastered yet, so that I can plan new material for the record.
 22. As a player, I want the suggestion list to be optional and easy to ignore, so that it never feels like the game is making the album for me.
 23. As a player, I want the helper never to rank or judge the songs I've already chosen, so that there's no right answer hidden in the game.
-24. As a player, I want at most three songs by the same original artist on one album, so that a record can't just be someone else's album played again.
-25. As a player, I want a plain message when I try to add a fourth song by one artist, so that I know why it was refused.
+24. As a player, I want the suggestion helper never to offer a fourth song by the same original artist, so that its suggestions don't turn my record into someone else's album.
+25. As a player, I want to put as many songs by one artist on my record as I like (recreating a Beatles record track by track is fine), with a plain note when it passes three, so that the album is still my choice.
 
 **The album's sound**
 26. As a player, I want an album described by its sound as a whole, so that I recognise it as a record and not a list.
@@ -172,12 +172,12 @@ Starting values below are placeholders for CareerSim to tune. Every number lives
   - single: 1-2 tracks or 3-12 minutes (the S2 flow);
   - EP: 3-6 tracks or 12-30 minutes;
   - album: 8-14 tracks or 30-65 minutes.
-- A format is valid when the record is inside its track-count range **or** its duration range, and not inside a smaller format on both. Where two formats are valid (7 tracks and 28 minutes), the player chooses.
-- An album over 65 minutes or 15 tracks is valid and described as a long or double album. Five 10-minute pieces is an album; sixteen 2-minute songs is an album; three 3-minute songs is an EP.
+- A format is valid when the record is inside its track-count range **or** its duration range, and not inside a smaller format on both. A gap between two formats' ranges (7 tracks) belongs to both. Where two formats are valid (7 tracks and 28 minutes), the player chooses.
+- An album has no upper limit. Over 65 minutes it is described as a long or double album; a high track count alone isn't (sixteen 2-minute songs are 32 minutes, not a double album). Five 10-minute pieces is an album; sixteen 2-minute songs is an album; three 3-minute songs is an EP.
 
 ### Album projects
 - A project stays editable until **finalised**: add, drop and reorder tracks, change the format, record more songs, replace a take.
-- **Studio sessions:** the player books studio days for the project; each track takes about **1 studio day** (`album.studioDaysPerTrack`). Gigs, bookings and rehearsals carry on around them, as in S2.
+- **Studio sessions:** the player books studio days for the project; each track takes about **1 studio day** (`album.studioDaysPerTrack`). Gigs, bookings and rehearsals carry on around them, as in S2. A session follows the singles studio rule (Yaniv, 12-15): it starts today and runs on consecutive days, it never overwrites a booked gig, and if a gig falls on its days it is refused with a plain message saying when the band is next free (`Studio.Check`, shared with singles).
 - **Mastery:** as in S2. A mastered song records without playing (the simulated take, capped at the band's best); an unmastered song needs real takes, which earn mastery, and is recorded once mastered. Performance quality uses the S2 take tiers (small on purpose).
 - **Replacing a take:** a new session for a song that already has an *unreleased* recording replaces that recording's take and quality. A released recording can't be replaced (re-recording a released song stays out of scope).
 - **Released singles** go on the album as the same recording: their listening history carries on.
@@ -196,7 +196,7 @@ Starting values below are placeholders for CareerSim to tune. Every number lives
   - Each suggestion carries its readiness (mastered, in the repertoire, or not adopted yet) and a short reason in words ("in the same mood", "suits the indie crowd"), never a score.
   - It only lists suggestions. It never ranks, scores or comments on the tracks already chosen, which keeps the "no ranking feature" ruling.
   - Untagged songs use their genre average and are suggested only when nothing else fits, so suggestions rest on rated songs.
-- **Artist cap:** at most `album.maxTracksPerArtist` (3) tracks by the same original artist on one album. Every song is a cover, so this counts the original artist of each track (`RatedSong.Artist` / the song entry's artist, normalised like song keys). Adding a fourth is refused with a plain message: "That would be a fourth song by {artist} on this album. {max} is the most one artist can have." Recording more songs by that artist for the project is fine; the cap applies to the tracklist. The check is a Sim function (`Career.CheckArtistCap`) used by the tracklist commands and by the suggestion helper.
+- **Artist cap (Yaniv, 12-15): it shapes suggestions, not the album.** `album.maxTracksPerArtist` (3) counts the original artist of each track (every song is a cover; the song entry's artist, normalised like song keys). The suggestion helper never offers a song that would take an artist past it. The tracklist itself is not limited: someone can recreate a Beatles record track by track. Adding a fourth goes on with a plain note ("That's a fourth song by {artist} on this album."). A switch, `album.enforceArtistCap` (default **false**), turns the cap into a refusal on the tracklist ("That would be a fourth song by {artist} on this album. {max} is the most one artist can have.") if that's ever wanted. The check is a Sim function (`Career.CheckArtistCap`) used by the tracklist commands and by the suggestion helper.
 
 ### Album profile
 - For each of the 22 attributes, the album keeps three things (`album.profile`):
@@ -337,7 +337,7 @@ Runs every Monday after the S2 recording tick, per album release, per scene. Peo
   - replacing a take changes an unreleased recording; a released recording can't be replaced;
   - unused recordings stay after the album is out and can be released later;
   - an advance single can go out while the project is still editable;
-  - the artist cap refuses a fourth track by one original artist with the plain message, allows three, and reads its limit from tuning;
+  - the artist cap: by default a fourth track by one original artist goes on with a note; with `album.enforceArtistCap` on it is refused with the plain message and three are fine; the limit comes from tuning;
   - suggestions: none before the minimum number of tracks; they include unmastered library songs; they never include tracks already chosen or songs that would break the artist cap; they never return anything about the chosen tracks; a sad, quiet tracklist gets sad, quiet suggestions;
   - the profile tells ten medium songs from five quiet plus five explosive and from a quiet-to-loud build;
   - a stronger opener keeps more samplers; committed listeners hear every track;

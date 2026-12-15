@@ -1,125 +1,942 @@
 {
   "format": 1,
-  "note": "DRAFT for T37 (2026-12-15). Picks a YARG venue for a gig, most specific first: byVenue (a look-alike for that real venue), then byTierScene (tier + the venue's main scene), then byTier, then the player's normal rotation. Each list is tried in order; entries that are not installed are skipped; if a list has none installed, go to the next level. Among installed entries of the chosen list, pick by a stable hash of our venue id, so a given venue always gets the same stage. Tiers follow tuning.json maxCapacity [150, 400, 1000, 2500, 5000]. 'match' strings are tried against the Addressable key, the .yarground file name (no extension) and the venue's display name, case-insensitive.",
-
+  "note": "DRAFT for T37, round 2 (2026-12-15). Picks a look for a gig, most specific first: londonVenues[id].prefer says whether the venue's backdrop file or a 3D venue fits better. 3D: byVenue (look-alike), then byTierScene (tier + main scene), then byTier. Backdrop: <persistentDataPath>/<build>/bandcareer/backdrops/<venue-id>.<ext>, then <kind>.<ext> for its backdrop kind (ext: mp4, webm, mov, jpg, jpeg, png). If the preferred route has nothing installed, try the other; if neither, YARG's normal rotation. Entries not installed are skipped. Among installed entries of a list, pick by a stable hash of our venue id. Tiers follow tuning.json maxCapacity [150, 400, 1000, 2500, 5000]. 'match' strings are tried against the Addressable key, the .yarground file name (no extension) and the display name, case-insensitive. Backdrops must NOT live under YARG's venue folder: it is scanned recursively, so they would join the random rotation.",
   "yargVenues": {
+    "rat-cellar": {
+      "name": "GH2 - Rat Cellar",
+      "author": "Axel (Mekkabit), from Punapple's Guitar Hero II rip",
+      "match": ["AXL_GH2_RatCellar", "GH2 - Rat Cellar", "Rat Cellar", "RatCellar"],
+      "source": "community port, not on the launcher (game assets): mediafire.com/folder/sqwxgkbnad4rn/Venues (AXL_GH2_RatCellar.yarground, 16 MB, 2026-12-12). Showcase: youtube.com/watch?v=3Vbo8jAc3to",
+      "hasBand": true,
+      "tiers": [1, 2, 3],
+      "look": "dingy basement rock club: chain-link fence, speaker-cab wall, string lights, low ceiling; bottles fly and lamps swing when the crowd meter is green",
+      "resembles": ["hope-and-anchor", "100-club", "the-underworld"],
+      "privateOnly": "game-asset port: fine for Yaniv's own install, don't ship it in the fork"
+    },
     "outdoor-concert": {
-      "name": "Outdoor Concert", "author": "Axel",
+      "name": "Outdoor Concert",
+      "author": "Axel",
       "match": ["Venue/OutdoorConcert", "Outdoor Concert", "Outdoor_Concert"],
       "source": "official (YARC Launcher marketplace; also YARG remote catalog on nightly/dev)",
-      "hasBand": true, "tiers": [1, 2, 3], "look": "small open-air stage: truss, patterned backdrop, PA stacks, crowd on grass at night"
+      "hasBand": true,
+      "tiers": [1, 2, 3],
+      "look": "small open-air stage: truss, patterned backdrop, PA stacks, crowd on grass at night"
     },
     "church-rave": {
-      "name": "Church Rave", "author": "Axel",
+      "name": "Church Rave",
+      "author": "Axel",
       "match": ["Venue/Church", "Church Rave", "Church_Rave"],
       "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
-      "hasBand": true, "tiers": [2, 3], "look": "church nave with balconies, stained glass, neon wings behind the band, chequered floor",
+      "hasBand": true,
+      "tiers": [2, 3],
+      "look": "church nave with balconies, stained glass, neon wings behind the band, chequered floor",
       "resembles": ["union-chapel", "cadogan-hall"]
     },
     "magia-alliance-hq": {
-      "name": "Magia Alliance HQ", "author": "Agentevil",
+      "name": "Magia Alliance HQ",
+      "author": "Agentevil",
       "match": ["Venue/MagiaAlliance", "Magia Alliance HQ", "Magia_Alliance_HQ"],
       "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
-      "hasBand": true, "tiers": [2, 3, 4, 5], "look": "fantasy hell: red sky, fire and stone, glowing round stage, crystal spikes"
+      "hasBand": true,
+      "tiers": [2, 3, 4, 5],
+      "look": "fantasy hell: red sky, fire and stone, glowing round stage, crystal spikes"
     },
     "tunnel-trip": {
-      "name": "Tunnel Trip", "author": "Axel",
+      "name": "Tunnel Trip",
+      "author": "Axel",
       "match": ["Venue/TunnelTrip", "Tunnel Trip", "Tunnel_Trip"],
       "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
-      "hasBand": true, "tiers": [1, 2, 3, 4, 5], "look": "psychedelic swirl tunnel, no room and no crowd"
+      "hasBand": true,
+      "tiers": [1, 2, 3, 4, 5],
+      "look": "psychedelic swirl tunnel, no room and no crowd"
     },
     "outdoor-festival": {
-      "name": "Outdoor Festival", "author": "Axel",
+      "name": "Outdoor Festival",
+      "author": "Axel",
       "match": ["Venue/Festival", "Outdoor Festival", "Outdoor_Festival"],
       "source": "official (YARC Launcher marketplace; also YARG remote catalog)",
-      "hasBand": true, "tiers": [4, 5], "look": "giant festival main stage, lighting rig, big crowd"
+      "hasBand": true,
+      "tiers": [4, 5],
+      "look": "giant festival main stage, lighting rig, big crowd"
     },
     "gh2-arena": {
-      "name": "GH2 Arena", "author": "gonakillya (port of Guitar Hero II's arena)",
+      "name": "GH2 Arena",
+      "author": "gonakillya (port of Guitar Hero II's arena)",
       "match": ["GH2 Arena", "GH2_Arena", "The Arena"],
       "source": "community (Nexus Mods, nexusmods.com/yarg/mods/1)",
-      "hasBand": "unknown", "tiers": [5], "look": "arena (Guitar Hero II)"
+      "hasBand": "unlikely",
+      "tiers": [5],
+      "look": "arena (Guitar Hero II)",
+      "note": "Nexus preview is only a logo; uploaded 2023-06, before YARG venues had band characters. Check in game before tagging."
     },
     "electrodrome": {
-      "name": "Mario Kart 8 - Electrodrome", "author": "JeremyDoesSS",
+      "name": "Mario Kart 8 - Electrodrome",
+      "author": "JeremyDoesSS",
       "match": ["Electrodrome", "Mario Kart 8 - Electrodrome"],
       "source": "community (Nexus Mods, nexusmods.com/yarg/mods/4)",
-      "hasBand": "unknown", "tiers": [4, 5], "look": "neon nightclub / dance hall, lots of non-reactive lights"
+      "hasBand": false,
+      "tiers": [],
+      "look": "Mario Kart race track with a neon road; the camera loops round the course. NOT a club.",
+      "note": "Not for gigs (round-1 'neon club' label was wrong)."
     },
     "moes-tavern": {
-      "name": "The Simpsons Hit and Run - Moe's Tavern", "author": "unknown (Nexus)",
+      "name": "The Simpsons Hit and Run - Moe's Tavern",
+      "author": "JeremyDoesSS",
       "match": ["Moe's Tavern", "Moes Tavern", "The Simpsons Hit and Run - Moe's Tavern"],
       "source": "community (Nexus Mods, nexusmods.com/yarg/mods/3)",
-      "hasBand": "unknown", "tiers": [1], "look": "cartoon bar (Simpsons); a pub, but a jokey one"
+      "hasBand": false,
+      "tiers": [1],
+      "look": "cartoon bar (Simpsons Hit and Run); no band in the preview",
+      "note": "Jokey last-resort fallback for the smallest pubs only (fit poor/stand-in). Yaniv's call whether to use it at all.",
+      "optional": true
     }
   },
-
-  "notForGigs": {
-    "note": "Installed venues that should never be picked for a gig: no band or stage. Keep them out of gig picks; the normal rotation may still use them.",
-    "venues": ["Vibe House Xmas", "Chill Vibe Desk", "Spooky Vibe Desk", "Vibe House Thanksgiving",
-               "Basic Audio Visualizer", "Starfield Visualizer", "Synthwave Sunset", "Soundshader Lines", "Radial Glow",
-               "Sonic Adventure 2 Chao Lobby", "Guitar Hero World Tour - Recording Studio", "default"],
-    "studio": ["Guitar Hero World Tour - Recording Studio"]
+  "studio": {
+    "note": "Look for studio sessions (recording singles and album tracks), never for gigs.",
+    "ghwt-recording-studio": {
+      "name": "Guitar Hero World Tour - Recording Studio",
+      "author": "JeremyDoesSS",
+      "match": ["Guitar Hero World Tour - Recording Studio", "GHWT Recording Studio", "Recording Studio"],
+      "source": "community (Nexus Mods, nexusmods.com/yarg/mods/2)",
+      "hasBand": "unknown",
+      "look": "GHWT's studio, camera does a 2-minute loop round the whole room"
+    }
   },
-
+  "notForGigs": {
+    "note": "Installed venues that should never be picked for a gig: no band or stage. The normal rotation may still use them. The studio look lives in 'studio'.",
+    "venues": ["Vibe House Xmas", "Chill Vibe Desk", "Spooky Vibe Desk", "Vibe House Thanksgiving", "Basic Audio Visualizer", "Starfield Visualizer", "Synthwave Sunset", "Soundshader Lines", "Radial Glow", "Sonic Adventure 2 Chao Lobby", "default", "Mario Kart 8 - Electrodrome", "cyber_fuji_2020", "DeskVenueVibe", "Half-Life 1 Anomalous Materials", "Mario Kart 8 - Electrodrome", "cyber_fuji_2020", "DeskVenueVibe", "Half-Life 1 Anomalous Materials", "Mario Kart 8 - Electrodrome", "cyber_fuji_2020", "DeskVenueVibe", "Half-Life 1 Anomalous Materials", "Mario Kart 8 - Electrodrome", "cyber_fuji_2020", "DeskVenueVibe", "Half-Life 1 Anomalous Materials", "Mario Kart 8 - Electrodrome", "cyber_fuji_2020", "DeskVenueVibe", "Half-Life 1 Anomalous Materials"]
+  },
   "byVenue": {
     "union-chapel": ["church-rave"],
-    "cadogan-hall": ["church-rave"]
+    "cadogan-hall": ["church-rave"],
+    "hope-and-anchor": ["rat-cellar"],
+    "100-club": ["rat-cellar"],
+    "the-underworld": ["rat-cellar"]
   },
-
   "byTierScene": {
     "1": {
-      "indie": ["outdoor-concert"],
-      "rock":  ["moes-tavern", "outdoor-concert"],
-      "pop":   ["outdoor-concert"],
-      "punk":  ["moes-tavern", "outdoor-concert"],
-      "metal": ["magia-alliance-hq"],
-      "folk":  ["church-rave"],
-      "prog":  ["tunnel-trip"]
+      "indie": ["rat-cellar", "outdoor-concert"],
+      "rock": ["rat-cellar", "outdoor-concert", "moes-tavern"],
+      "pop": ["rat-cellar", "outdoor-concert"],
+      "punk": ["rat-cellar", "outdoor-concert", "moes-tavern"],
+      "metal": ["rat-cellar", "magia-alliance-hq"],
+      "folk": ["church-rave", "rat-cellar"],
+      "prog": ["rat-cellar", "tunnel-trip"]
     },
     "2": {
-      "indie": ["outdoor-concert"],
-      "rock":  ["outdoor-concert"],
-      "pop":   ["outdoor-concert"],
-      "punk":  ["outdoor-concert"],
-      "metal": ["magia-alliance-hq"],
-      "folk":  ["church-rave"],
-      "prog":  ["tunnel-trip"]
+      "indie": ["rat-cellar", "outdoor-concert"],
+      "rock": ["rat-cellar", "outdoor-concert"],
+      "pop": ["rat-cellar", "outdoor-concert"],
+      "punk": ["rat-cellar", "outdoor-concert"],
+      "metal": ["rat-cellar", "magia-alliance-hq"],
+      "folk": ["church-rave", "rat-cellar"],
+      "prog": ["rat-cellar", "tunnel-trip"]
     },
     "3": {
-      "indie": ["church-rave", "outdoor-concert"],
-      "rock":  ["outdoor-concert"],
-      "pop":   ["outdoor-concert"],
-      "punk":  ["outdoor-concert"],
-      "metal": ["magia-alliance-hq"],
-      "folk":  ["church-rave"],
-      "prog":  ["tunnel-trip", "church-rave"]
+      "indie": ["church-rave", "rat-cellar"],
+      "rock": ["rat-cellar", "outdoor-concert"],
+      "pop": ["rat-cellar", "outdoor-concert"],
+      "punk": ["rat-cellar", "outdoor-concert"],
+      "metal": ["rat-cellar", "magia-alliance-hq"],
+      "folk": ["church-rave"],
+      "prog": ["rat-cellar", "tunnel-trip", "church-rave"]
     },
     "4": {
-      "indie": ["outdoor-festival"],
-      "rock":  ["outdoor-festival", "gh2-arena"],
-      "pop":   ["electrodrome", "outdoor-festival"],
-      "punk":  ["outdoor-festival"],
-      "metal": ["magia-alliance-hq"],
-      "folk":  ["church-rave"],
-      "prog":  ["tunnel-trip"]
+      "indie": ["church-rave", "outdoor-festival"],
+      "rock": ["outdoor-festival"],
+      "pop": ["church-rave", "outdoor-festival"],
+      "punk": ["outdoor-festival"],
+      "metal": ["magia-alliance-hq", "outdoor-festival"],
+      "folk": ["church-rave"],
+      "prog": ["church-rave", "tunnel-trip"]
     },
     "5": {
       "indie": ["outdoor-festival"],
-      "rock":  ["gh2-arena", "outdoor-festival"],
-      "pop":   ["electrodrome", "outdoor-festival"],
-      "punk":  ["outdoor-festival"],
-      "metal": ["magia-alliance-hq", "gh2-arena"],
-      "folk":  ["outdoor-festival"],
-      "prog":  ["tunnel-trip", "outdoor-festival"]
+      "rock": ["outdoor-festival", "gh2-arena"],
+      "pop": ["outdoor-festival"],
+      "punk": ["outdoor-festival"],
+      "metal": ["outdoor-festival", "magia-alliance-hq", "gh2-arena"],
+      "folk": ["church-rave", "outdoor-festival"],
+      "prog": ["outdoor-festival", "tunnel-trip"]
     }
   },
-
   "byTier": {
-    "1": ["outdoor-concert", "moes-tavern"],
-    "2": ["outdoor-concert"],
-    "3": ["outdoor-concert", "church-rave"],
-    "4": ["outdoor-festival", "gh2-arena"],
-    "5": ["outdoor-festival", "gh2-arena"]
+    "1": ["rat-cellar", "outdoor-concert"],
+    "2": ["rat-cellar", "outdoor-concert"],
+    "3": ["rat-cellar", "church-rave", "outdoor-concert"],
+    "4": ["outdoor-festival", "church-rave"],
+    "5": ["outdoor-festival"]
+  },
+  "backdrops": {
+    "note": "Backdrop kinds: a looping video (best) or a still behind the highway, for gigs where no 3D venue fits. Avoid clips with a band in close-up (it will not play the song); best is the crowd seen from the stage, an empty lit stage, or the hall seen from the back with the stage far off. 1080p, 30-90 s, loops cleanly; H.264 .mp4 or VP8/VP9 .webm. Licences: Pexels and Mixkit: free, no credit needed, no reselling as-is; Pixabay: free, no credit, no standalone redistribution; Wikimedia Commons: per file, mostly CC BY-SA 4.0 or CC BY 4.0, so credit author + licence (keep a CREDITS list) and share edits alike. Keep all media out of the public fork's git; it stays on Yaniv's machines.",
+    "pub-backroom": {
+      "look": "low-ceilinged pub back room from the stage: 50-150 people close, a few PAR cans, brick or black walls",
+      "sources": ["Yaniv's own gig clips/photos (Bones Garage), best by far", "the venue's Wikimedia Commons category (see londonVenues)", "Pexels search 'pub live music' (e.g. pexels.com/video/34478295, /6174520); use stretches without the performer in shot"]
+    },
+    "dark-club": {
+      "look": "black-box or basement rock/metal club: red and blue light, haze, packed moshing crowd",
+      "sources": ["Mixkit 'slow motion moshing crowd at live music show' (mixkit.co/free-stock-video/...-48507)", "Pexels 'energetic concert crowd under vibrant red lights' (pexels.com/video/34059094)", "Pixabay 'heavy metal live concert' (pixabay.com/videos/...-13785)"]
+    },
+    "folk-cafe": {
+      "look": "warm seated cafe-bar, lamps, wood, 40-80 people at tables",
+      "sources": ["Pexels 'live acoustic session in cozy pub setting' (pexels.com/video/34478295)", "Yaniv's own photos"]
+    },
+    "jazz-club": {
+      "look": "seated basement supper club, candles on tables, dark walls",
+      "sources": ["Pexels 'person drinking liquor while watching a live band' (pexels.com/video/9419425)", "Pexels 'live jazz piano performance in club atmosphere' (pexels.com/video/31472903)", "Commons: PizzaExpress Jazz Club"]
+    },
+    "nightclub": {
+      "look": "pop club: moving heads, purple and pink wash, dancing crowd",
+      "sources": ["Pexels 'energetic nightclub crowd under purple lights' (pexels.com/video/34059053)", "Pexels 'vibrant nightclub scene with dynamic lighting' (pexels.com/video/37530587)", "Commons: Heaven (nightclub)"]
+    },
+    "ballroom": {
+      "look": "period dance hall: chandeliers, wooden floor, small balcony, 300-800 standing",
+      "sources": ["Commons photos of the real hall (Bush Hall, Islington Assembly Hall, Cecil Sharp House)", "Pexels 'elegant black and white pre-concert scene' (pexels.com/video/28833161)"]
+    },
+    "theatre": {
+      "look": "Victorian/Edwardian theatre: tiers of balconies, proscenium arch, standing stalls",
+      "sources": ["Commons photos of the real theatre (Camden Palace = KOKO, Shepherd's Bush Empire, Scala, Hammersmith Apollo)", "Pexels 'vibrant theater concert with engaged audience' (pexels.com/video/28833086)", "Pexels 'a tracking shot of an empty theater' (pexels.com/video/7984191)"]
+    },
+    "academy": {
+      "look": "big standing hall, 2000-5000: big rig, haze, sea of hands",
+      "sources": ["Commons photos of the real hall (Brixton Academy, The Roundhouse, The Forum)", "Pexels 'crowd gathering at indoor music concert venue' (pexels.com/video/34059087)", "Pexels 'energetic live concert with dynamic lighting' (pexels.com/video/31540265)"]
+    },
+    "concert-hall": {
+      "look": "seated modern concert hall: wood panels, raked seats, organ pipes",
+      "sources": ["Commons: Royal Festival Hall, Barbican Hall (interior shots)", "Pexels 'elegant empty concert hall interior view' (pexels.com/video/35122004)", "Pexels 'lively concert hall audience applauding performance' (pexels.com/video/28833344)"]
+    },
+    "church": {
+      "look": "chapel or church nave: pews, stained glass, galleries",
+      "sources": ["Commons: Interior of Union Chapel, Islington; Interior of Cadogan Hall", "Pexels 'gothic church interior with stained glass' (pexels.com/video/34405189)"]
+    }
+  },
+  "londonVenues": {
+    "green-note": {
+      "name": "Green Note",
+      "capacity": 70,
+      "look": "pub",
+      "best3d": "church-rave",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "folk-cafe",
+        "file": "green-note"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "70-seat folk cafe; no 3D room is that small or that quiet, a warm seated-pub clip fits far better"
+    },
+    "dublin-castle": {
+      "name": "The Dublin Castle",
+      "capacity": 120,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "dublin-castle",
+        "commons": "commons.wikimedia.org/wiki/Category:Dublin_Castle,_Camden (16 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "scruffy back room with a low stage; Rat Cellar's basement club is the same idea"
+    },
+    "hope-and-anchor": {
+      "name": "Hope & Anchor",
+      "capacity": 120,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "hope-and-anchor",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Hope_&_Anchor,_Islington (8 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "famous punk basement under a pub; Rat Cellar is a punk basement"
+    },
+    "sebright-arms": {
+      "name": "Sebright Arms",
+      "capacity": 150,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "sebright-arms",
+        "commons": "commons.wikimedia.org/wiki/Category:Sebright_Arms,_Bethnal_Green (5 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "tidy indie-pop basement; Rat Cellar is grimier than this crowd; a real photo or Yaniv's own shot would beat both"
+    },
+    "the-windmill": {
+      "name": "The Windmill",
+      "capacity": 150,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "the-windmill",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Windmill,_Brixton (46 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Brixton's scruffy punk/indie pub stage; Rat Cellar fits the mess"
+    },
+    "the-black-heart": {
+      "name": "The Black Heart",
+      "capacity": 150,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-black-heart"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "metal room above a Camden pub, black walls, red light"
+    },
+    "the-water-rats": {
+      "name": "The Water Rats",
+      "capacity": 200,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "the-water-rats",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Water_Rats,_Gray's_Inn_Road (6 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "back room of a King's Cross pub, rock and indie"
+    },
+    "the-lexington": {
+      "name": "The Lexington",
+      "capacity": 200,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "the-lexington",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Lexington,_Islington (7 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "upstairs room of an American-style bar; indie/folk crowd, softer than Rat Cellar"
+    },
+    "half-moon-putney": {
+      "name": "The Half Moon",
+      "capacity": 200,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "half-moon-putney",
+        "commons": "commons.wikimedia.org/wiki/Category:Half_Moon,_Putney (16 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "classic blues/folk pub back room; Rat Cellar too punk"
+    },
+    "moth-club": {
+      "name": "MOTH Club",
+      "capacity": 300,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "moth-club",
+        "commons": "commons.wikimedia.org/wiki/Category:Moth_Club (406 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "old servicemen's hall with a gold tinsel ceiling; nothing matches the tinsel, best is Yaniv's own photo"
+    },
+    "the-borderline": {
+      "name": "The Borderline",
+      "capacity": 300,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-borderline",
+        "commons": "commons.wikimedia.org/wiki/Category:Borderline,_London (3 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Soho basement club, Americana and rock"
+    },
+    "100-club": {
+      "name": "The 100 Club",
+      "capacity": 350,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "100-club",
+        "commons": "commons.wikimedia.org/wiki/Category:100_Club (82 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "red-walled basement, low ceiling, punk history; Rat Cellar is close"
+    },
+    "bush-hall": {
+      "name": "Bush Hall",
+      "capacity": 350,
+      "look": "ballroom",
+      "best3d": "church-rave",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "ballroom",
+        "file": "bush-hall",
+        "commons": "commons.wikimedia.org/wiki/Category:Bush_Hall (62 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "Edwardian dance hall with chandeliers; real-photo route fits better"
+    },
+    "the-underworld": {
+      "name": "The Underworld",
+      "capacity": 500,
+      "look": "mid-club",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-underworld",
+        "commons": "commons.wikimedia.org/wiki/Category:Camden_Underworld (20 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Camden's metal basement; Rat Cellar is smaller but the same kind of place"
+    },
+    "the-garage": {
+      "name": "The Garage",
+      "capacity": 600,
+      "look": "mid-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-garage",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Garage,_London (4 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "600-cap black-box rock club"
+    },
+    "islington-assembly": {
+      "name": "Islington Assembly Hall",
+      "capacity": 800,
+      "look": "ballroom",
+      "best3d": "church-rave",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "ballroom",
+        "file": "islington-assembly",
+        "commons": "commons.wikimedia.org/wiki/Category:Islington_Assembly_Hall (7 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "Victorian town-hall ballroom with a balcony"
+    },
+    "union-chapel": {
+      "name": "Union Chapel",
+      "capacity": 900,
+      "look": "church",
+      "best3d": "church-rave",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "church",
+        "file": "union-chapel",
+        "commons": "commons.wikimedia.org/wiki/Category:Interior_of_Union_Chapel,_Islington (14 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "3d",
+      "why": "a working chapel with balconies and stained glass; Church Rave is a near match"
+    },
+    "koko": {
+      "name": "KOKO",
+      "capacity": 1500,
+      "look": "ballroom",
+      "best3d": "church-rave",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "theatre",
+        "file": "koko",
+        "commons": "commons.wikimedia.org/wiki/Category:Camden_Palace (33 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "Victorian theatre with stacked red-and-gold tiers; Church Rave has balconies and neon"
+    },
+    "electric-ballroom": {
+      "name": "Electric Ballroom",
+      "capacity": 1500,
+      "look": "ballroom",
+      "best3d": "rat-cellar",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "academy",
+        "file": "electric-ballroom",
+        "commons": "commons.wikimedia.org/wiki/Category:Events_at_Electric_Ballroom (23 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "big dark single-floor hall; Rat Cellar is far too small"
+    },
+    "shepherds-bush": {
+      "name": "O2 Shepherd's Bush Empire",
+      "capacity": 2000,
+      "look": "ballroom",
+      "best3d": "church-rave",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "theatre",
+        "file": "shepherds-bush",
+        "commons": "commons.wikimedia.org/wiki/Category:Events_at_Shepherd's_Bush_Empire (147 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "Edwardian theatre with tiers"
+    },
+    "forum": {
+      "name": "O2 Forum Kentish Town",
+      "capacity": 2300,
+      "look": "academy",
+      "best3d": "outdoor-festival",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "academy",
+        "file": "forum",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Forum,_London (18 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "art deco ex-cinema with a balcony"
+    },
+    "roundhouse": {
+      "name": "Roundhouse",
+      "capacity": 3300,
+      "look": "academy",
+      "best3d": "outdoor-festival",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "academy",
+        "file": "roundhouse",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Roundhouse (44 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "round Victorian engine shed; a photo of the real roof ring is unmistakable"
+    },
+    "brixton-academy": {
+      "name": "O2 Academy Brixton",
+      "capacity": 4900,
+      "look": "academy",
+      "best3d": "outdoor-festival",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "academy",
+        "file": "brixton-academy",
+        "commons": "commons.wikimedia.org/wiki/Category:Brixton_Academy (24 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "sloped floor, proscenium, 4900 standing"
+    },
+    "eventim-apollo": {
+      "name": "Eventim Apollo",
+      "capacity": 5000,
+      "look": "academy",
+      "best3d": "outdoor-festival",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "theatre",
+        "file": "eventim-apollo",
+        "commons": "commons.wikimedia.org/wiki/Category:Hammersmith_Apollo (39 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "art deco theatre, 5000"
+    },
+    "the-old-blue-last": {
+      "name": "The Old Blue Last",
+      "capacity": 150,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "pub-backroom",
+        "file": "the-old-blue-last",
+        "commons": "commons.wikimedia.org/wiki/Category:Old_Blue_Last_Pub (35 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "sweaty Shoreditch upstairs pub room"
+    },
+    "the-social": {
+      "name": "The Social",
+      "capacity": 150,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "nightclub",
+        "file": "the-social"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "DJ bar with a basement stage; pop/indie, a small club-lights clip fits"
+    },
+    "the-fiddlers-elbow": {
+      "name": "The Fiddler's Elbow",
+      "capacity": 120,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-fiddlers-elbow",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Fiddler's_Elbow (5 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "small Camden metal pub"
+    },
+    "pizza-express-soho": {
+      "name": "Pizza Express Jazz Club",
+      "capacity": 120,
+      "look": "small-club",
+      "best3d": "tunnel-trip",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "jazz-club",
+        "file": "pizza-express-soho",
+        "commons": "commons.wikimedia.org/wiki/Category:PizzaExpress_Jazz_Club (4 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "seated basement jazz club; prog bands only get Tunnel Trip in 3D"
+    },
+    "servant-jazz-quarters": {
+      "name": "Servant Jazz Quarters",
+      "capacity": 90,
+      "look": "pub",
+      "best3d": "church-rave",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "jazz-club",
+        "file": "servant-jazz-quarters"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "90-cap basement cocktail bar, folk and indie; nothing 3D is that intimate"
+    },
+    "omeara": {
+      "name": "Omeara",
+      "capacity": 320,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "nightclub",
+        "file": "omeara",
+        "commons": "commons.wikimedia.org/wiki/Category:Omeara_London (1 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "railway arch club, pop/indie; dressier than Rat Cellar"
+    },
+    "camden-assembly": {
+      "name": "Camden Assembly",
+      "capacity": 250,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "camden-assembly"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "upstairs Camden club, indie and rock"
+    },
+    "boston-music-room": {
+      "name": "Boston Music Room",
+      "capacity": 200,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "boston-music-room",
+        "commons": "commons.wikimedia.org/wiki/Category:Boston_Music_Room (1 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Tufnell Park metal club"
+    },
+    "nambucca": {
+      "name": "Nambucca",
+      "capacity": 200,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "nambucca",
+        "commons": "commons.wikimedia.org/wiki/Category:Nambucca,_London (8 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Holloway Road punk/rock pub venue"
+    },
+    "pizza-express-holborn": {
+      "name": "Pizza Express Live",
+      "capacity": 300,
+      "look": "small-club",
+      "best3d": "tunnel-trip",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "jazz-club",
+        "file": "pizza-express-holborn"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "seated supper club"
+    },
+    "the-dome": {
+      "name": "The Dome",
+      "capacity": 500,
+      "look": "mid-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-dome",
+        "commons": "commons.wikimedia.org/wiki/Category:Tufnell_Park_Dome (124 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Tufnell Park hall above a pub, metal/rock"
+    },
+    "scala": {
+      "name": "Scala",
+      "capacity": 800,
+      "look": "ballroom",
+      "best3d": "church-rave",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "theatre",
+        "file": "scala",
+        "commons": "commons.wikimedia.org/wiki/Category:Scala,_Pentonville_Road (36 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "former cinema on several levels"
+    },
+    "jazz-cafe": {
+      "name": "Jazz Cafe",
+      "capacity": 440,
+      "look": "small-club",
+      "best3d": "rat-cellar",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "jazz-club",
+        "file": "jazz-cafe",
+        "commons": "commons.wikimedia.org/wiki/Category:Jazz_Cafe_(London) (16 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "backdrop",
+      "why": "club floor with a balcony restaurant, soul/funk/pop; neither 3D venue is close"
+    },
+    "cadogan-hall": {
+      "name": "Cadogan Hall",
+      "capacity": 900,
+      "look": "concert-hall",
+      "best3d": "church-rave",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "church",
+        "file": "cadogan-hall",
+        "commons": "commons.wikimedia.org/wiki/Category:Interior_of_Cadogan_Hall (15 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "3d",
+      "why": "concert hall inside a former church"
+    },
+    "o2-academy-islington": {
+      "name": "O2 Academy Islington",
+      "capacity": 800,
+      "look": "mid-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "academy",
+        "file": "o2-academy-islington",
+        "commons": "commons.wikimedia.org/wiki/Category:O2_Academy_Islington (1 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "800-cap black box in a shopping centre"
+    },
+    "the-229": {
+      "name": "The 229",
+      "capacity": 620,
+      "look": "mid-club",
+      "best3d": "rat-cellar",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-229",
+        "commons": "commons.wikimedia.org/wiki/Category:IQ_at_229_Great_Portland_Street,_December_2021 (58 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "620-cap black box"
+    },
+    "cecil-sharp-house": {
+      "name": "Cecil Sharp House",
+      "capacity": 450,
+      "look": "ballroom",
+      "best3d": "church-rave",
+      "fit3d": "stand-in",
+      "backdrop": {
+        "kind": "ballroom",
+        "file": "cecil-sharp-house",
+        "commons": "commons.wikimedia.org/wiki/Category:Cecil_Sharp_House (39 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "folk society's wooden-floored hall"
+    },
+    "heaven": {
+      "name": "Heaven",
+      "capacity": 1600,
+      "look": "mid-club",
+      "best3d": "outdoor-festival",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "nightclub",
+        "file": "heaven",
+        "commons": "commons.wikimedia.org/wiki/Category:Heaven_(nightclub) (23 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "big pop nightclub under railway arches; a nightclub-lights clip is the right look"
+    },
+    "barbican-hall": {
+      "name": "Barbican Hall",
+      "capacity": 1900,
+      "look": "concert-hall",
+      "best3d": "church-rave",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "concert-hall",
+        "file": "barbican-hall",
+        "commons": "commons.wikimedia.org/wiki/Category:Barbican_Hall (21 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "modern wood-panelled concert hall, seated"
+    },
+    "royal-festival-hall": {
+      "name": "Royal Festival Hall",
+      "capacity": 2700,
+      "look": "concert-hall",
+      "best3d": "church-rave",
+      "fit3d": "poor",
+      "backdrop": {
+        "kind": "concert-hall",
+        "file": "royal-festival-hall",
+        "commons": "commons.wikimedia.org/wiki/Category:Royal_Festival_Hall (209 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "good",
+      "prefer": "backdrop",
+      "why": "1950s concert hall, seated, organ pipes"
+    },
+    "the-unicorn": {
+      "name": "The Unicorn",
+      "capacity": 200,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-unicorn"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Camden metal pub"
+    },
+    "new-cross-inn": {
+      "name": "New Cross Inn",
+      "capacity": 180,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "new-cross-inn",
+        "commons": "commons.wikimedia.org/wiki/Category:New_Cross_Inn,_London (12 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "south London punk/metal pub"
+    },
+    "the-grosvenor": {
+      "name": "The Grosvenor",
+      "capacity": 150,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-grosvenor"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Stockwell punk pub back room"
+    },
+    "the-fighting-cocks": {
+      "name": "The Fighting Cocks",
+      "capacity": 150,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-fighting-cocks",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Fighting_Cocks (8 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "Kingston metal/punk pub"
+    },
+    "the-sound-lounge": {
+      "name": "The Sound Lounge",
+      "capacity": 120,
+      "look": "pub",
+      "best3d": "rat-cellar",
+      "fit3d": "good",
+      "backdrop": {
+        "kind": "dark-club",
+        "file": "the-sound-lounge",
+        "commons": "commons.wikimedia.org/wiki/Category:The_Sound_Lounge,_London (12 files; look for an interior shot without a band)"
+      },
+      "fitBackdrop": "stand-in",
+      "prefer": "3d",
+      "why": "small Sutton venue, metal and rock nights"
+    }
   }
 }

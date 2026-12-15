@@ -87,15 +87,21 @@ namespace BandCareer.Game
                 {
                     _picked.Add(song);
                 }
-
-                ReopenWhenClear().Forget();
             });
+
+            // Back to the spike menu however the search closes: a pick (it clears itself right after calling us)
+            // or Cancel (which never calls us).
+            ReopenWhenClear().Forget();
         }
 
         private static async UniTaskVoid ReopenWhenClear()
         {
-            // The search dialog closes itself right after calling us.
-            await UniTask.WaitUntil(() => !DialogManager.Instance.IsDialogShowing);
+            await UniTask.WaitUntil(() => DialogManager.Instance == null || !DialogManager.Instance.IsDialogShowing);
+            if (DialogManager.Instance == null)
+            {
+                return;
+            }
+
             Open();
         }
 

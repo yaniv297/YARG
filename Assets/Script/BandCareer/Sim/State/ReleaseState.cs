@@ -23,6 +23,10 @@ namespace BandCareer.Sim
         public GameDate? ReleasedOn;
         /// <summary>Was it the B-side of its first release.</summary>
         public bool BSide;
+        /// <summary>Every release it is on (single, EP, album), in release-date order. The first is <see cref="FirstReleaseId"/>.</summary>
+        public List<int> AppearsOn = new List<int>();
+        /// <summary>The album project it was made for, if any. It stays set when the recording isn't used.</summary>
+        public int? ProjectId;
 
         /// <summary>scene id -> who has heard it there. Sparse: no entry = nobody in that scene has.</summary>
         public Dictionary<string, RecordingAudience> Scenes = new Dictionary<string, RecordingAudience>();
@@ -55,7 +59,7 @@ namespace BandCareer.Sim
         {
             Id = Id, SongKey = SongKey, RecordedOn = RecordedOn, TakePercent = TakePercent, TakeFullCombo = TakeFullCombo,
             TakeSimulated = TakeSimulated, Quality = Quality, FirstReleaseId = FirstReleaseId, ReleasedOn = ReleasedOn,
-            BSide = BSide, Scenes = StateCopy.Dict(Scenes, a => a?.Copy()), WeeklyListens = StateCopy.List(WeeklyListens, x => x),
+            BSide = BSide, AppearsOn = StateCopy.List(AppearsOn, x => x), ProjectId = ProjectId, Scenes = StateCopy.Dict(Scenes, a => a?.Copy()), WeeklyListens = StateCopy.List(WeeklyListens, x => x),
             TotalListens = TotalListens, FansWon = FansWon, Sparks = Sparks, PeakListens = PeakListens, PeakWeek = PeakWeek,
             Popularity = Popularity,
         };
@@ -87,6 +91,8 @@ namespace BandCareer.Sim
     public enum ReleaseKind
     {
         Single,
+        EP,
+        Album,
     }
 
     public sealed class Release
@@ -95,11 +101,24 @@ namespace BandCareer.Sim
         public ReleaseKind Kind;
         public string Title;
         public GameDate Date;
+        /// <summary>Singles only (0 on an EP or album).</summary>
         public int ASide;
         public int? BSide;
         public bool Reported;
+        /// <summary>EP and album: the running order, recording ids.</summary>
+        public List<int> Tracks = new List<int>();
+        /// <summary>The album project it came from (an EP or album, or an advance single).</summary>
+        public int? ProjectId;
+        /// <summary>An image reference; the Sim never reads it.</summary>
+        public string Artwork;
+        /// <summary>EP and album: the record's own listeners (null on a single).</summary>
+        public AlbumListening Album;
 
-        internal Release Copy() => new Release { Id = Id, Kind = Kind, Title = Title, Date = Date, ASide = ASide, BSide = BSide, Reported = Reported };
+        internal Release Copy() => new Release
+        {
+            Id = Id, Kind = Kind, Title = Title, Date = Date, ASide = ASide, BSide = BSide, Reported = Reported,
+            Tracks = StateCopy.List(Tracks, x => x), ProjectId = ProjectId, Artwork = Artwork, Album = Album?.Copy(),
+        };
     }
 
     public enum PromotionKind

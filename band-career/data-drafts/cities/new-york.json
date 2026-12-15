@@ -3,7 +3,7 @@
   "id": "new-york",
   "name": "New York",
   "country": "US",
-  "region": "North America",
+  "region": "US Northeast",
   "lat": 40.7128,
   "lon": -74.006,
   "currency": "$",
@@ -320,6 +320,58 @@
       "scenes": {
         "rock": 0.4,
         "metal": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "cbgb",
+      "name": "CBGB",
+      "area": "Bowery",
+      "capacity": 350,
+      "status": "closed, historic",
+      "closed": "2006",
+      "scenes": {
+        "punk": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "maxs-kansas-city",
+      "name": "Max's Kansas City",
+      "area": "Park Avenue South",
+      "capacity": 200,
+      "status": "closed, historic",
+      "closed": "1981",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "fillmore-east",
+      "name": "Fillmore East",
+      "area": "East Village (Second Avenue)",
+      "capacity": 2650,
+      "status": "closed, historic",
+      "closed": "1971",
+      "scenes": {
+        "rock": 0.6,
+        "prog": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "the-bottom-line",
+      "name": "The Bottom Line",
+      "area": "Greenwich Village",
+      "capacity": 400,
+      "status": "closed, historic",
+      "closed": "2004",
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.4,
         "pop": 0.2
       }
     }

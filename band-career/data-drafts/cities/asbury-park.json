@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "id": "asbury-park",
+  "name": "Asbury Park",
+  "country": "US",
+  "region": "US Northeast",
+  "lat": 40.2204,
+  "lon": -74.0121,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 3000,
+    "rock": 9000,
+    "pop": 5500,
+    "punk": 2000,
+    "metal": 1500,
+    "folk": 1000,
+    "prog": 500
+  },
+  "venues": [
+    {
+      "id": "upstage-club",
+      "name": "The Upstage Club",
+      "area": "Cookman Avenue",
+      "capacity": 150,
+      "status": "closed, historic",
+      "closed": "1971",
+      "scenes": {
+        "rock": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "the-saint-asbury",
+      "name": "The Saint",
+      "area": "Main Street",
+      "capacity": 175,
+      "status": "unconfirmed",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "wonder-bar",
+      "name": "Wonder Bar",
+      "area": "Ocean Avenue",
+      "capacity": 325,
+      "status": "open",
+      "scenes": {
+        "rock": 0.6,
+        "punk": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "house-of-independents",
+      "name": "House of Independents",
+      "area": "Cookman Avenue",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "asbury-lanes",
+      "name": "Asbury Lanes",
+      "area": "4th Avenue",
+      "capacity": 726,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "stone-pony",
+      "name": "The Stone Pony",
+      "area": "Ocean Avenue",
+      "capacity": 850,
+      "status": "open",
+      "scenes": {
+        "rock": 0.7,
+        "punk": 0.2,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "paramount-theatre-asbury",
+      "name": "Paramount Theatre",
+      "area": "Boardwalk",
+      "capacity": 1600,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "convention-hall-asbury",
+      "name": "Asbury Park Convention Hall",
+      "area": "Boardwalk",
+      "capacity": 3600,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "stone-pony-summer-stage",
+      "name": "Stone Pony Summer Stage",
+      "area": "Ocean Avenue (outdoor lot)",
+      "capacity": 4500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.6,
+        "punk": 0.2,
+        "pop": 0.2
+      }
+    }
+  ]
+}

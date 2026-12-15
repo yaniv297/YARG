@@ -128,6 +128,24 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void SceneDevotionMakesMoreCasualFansDevotedButConvertsNoMoreNewcomers()
+        {
+            (int newCasual, int promoted) Night(double devotion)
+            {
+                _career = TestWorld.Career();
+                _career.World.Scene("punk").Devotion = devotion;
+                var s = WithFans(ToGigDay(TestWorld.NewBand(_career), "punk-pub"), "punk", 10, 200);
+                var punk = Play(s, new[] { Played("loud", 1.0, true) }).Value.Fans.Single(f => f.SceneId == "punk");
+                return (punk.NewCasual, punk.Promoted);
+            }
+
+            var plain = Night(1.0);
+            var devoted = Night(1.5);
+            Assert.That(devoted.promoted, Is.GreaterThan(plain.promoted));
+            Assert.That(devoted.newCasual, Is.EqualTo(plain.newCasual), "conversion of newcomers is not devotion");
+        }
+
+        [Test]
         public void GrowthStopsAsASceneFillsUp()
         {
             var empty = ToGigDay(TestWorld.NewBand(_career), "punk-pub");

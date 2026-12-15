@@ -35,6 +35,18 @@ namespace BandCareer.Sim
         public double LondonShare = 0.15;
 
         // ---- Appeal and liking ----
+        /// <summary>
+        /// Fit saturation for records (appeal = wFit x knee x tanh(fit / knee) + recorded resonance + take quality). Kept
+        /// apart from reception.fitKnee (0.65 since the 12-16 accuracy fix) so the live accuracy-vs-choice balance moved
+        /// without retuning records. 0.65 here as well roughly doubles record success across the board
+        /// (reports/careersim-2026-12-16-accuracy.md); a raise belongs with a recentred LikeMid, Yaniv's call.
+        /// </summary>
+        public double FitKnee = 0.45;
+        /// <summary>
+        /// Multiplier on each song's hidden recorded resonance (1 = as drawn). Below 1 the record's fit matters more and
+        /// luck less. Live resonance is not affected.
+        /// </summary>
+        public double ResonanceSpread = 1.0;
         /// <summary>Appeal at which half of new listeners like the recording.</summary>
         public double LikeMid = 0.25;
         /// <summary>Width of the liking S-curve (smaller = sharper).</summary>
@@ -85,7 +97,12 @@ namespace BandCareer.Sim
         /// <summary>How hard fresh releases compete: the pull is divided by (sum of fresh pulls)^AttentionSplit.</summary>
         public double AttentionSplit = 2;
         /// <summary>A B-side's fan rate as a share of its A-side's (most fans play the A-side).</summary>
-        public double BSideFollow = 0.4;
+        public double BSideFollow = 0.25;
+        /// <summary>
+        /// A B-side's share of the catalogue rate (fans exploring the back catalogue find the B-sides less often). Only its
+        /// exposure changes: appeal, resonance and word of mouth from the people who do find it are the same as any record's.
+        /// </summary>
+        public double BSideCatalogue = 0.5;
         /// <summary>The weekly rate for older releases (the catalogue): new fans exploring, old ones coming back.</summary>
         public double FollowCatalogue = 0.04;
         /// <summary>With more A-sides out than this, the catalogue rate is shared: ×CatalogueSplit/(A-sides out).</summary>

@@ -470,6 +470,15 @@ namespace BandCareer.Sim.Tests
 
                 ["LiveReleaseWordTemplates.SungBackTitle"] = none, ["LiveReleaseWordTemplates.SungBackBody"] = new[] { "song", "venue" },
                 ["LiveReleaseWordTemplates.SungBackLine"] = song, ["LiveReleaseWordTemplates.FirstPlayCaughtOnLine"] = song,
+
+                ["AlbumWordTemplates.Lead"] = none, ["AlbumWordTemplates.Also"] = none, ["AlbumWordTemplates.Neutral"] = none,
+                ["AlbumWordTemplates.Shape"] = none, ["AlbumWordTemplates.Length"] = none, ["AlbumWordTemplates.SuggestMood"] = none,
+                ["AlbumWordTemplates.SuggestScene"] = new[] { "scene" }, ["AlbumWordTemplates.SuggestRange"] = none,
+                ["AlbumWordTemplates.SuggestSound"] = none,
+                ["AlbumWordTemplates.ArtistCapRefusal"] = new[] { "nth", "artist", "record", "max" },
+                ["AlbumWordTemplates.ArtistCapNote"] = new[] { "nth", "artist", "record" },
+                ["AlbumWordTemplates.AlreadyOn"] = new[] { "song", "record" },
+                ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
             };
 
             foreach (var kv in AllTemplates())

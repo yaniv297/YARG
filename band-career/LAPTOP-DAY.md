@@ -61,7 +61,12 @@ Ticket T14 (then the Windows half of T15). Written 2026-12-15 on the Mac, which 
 | Paths over 260 characters, files that won't write under `Library/` | `core.longpaths true` (step 1.1) and a short clone path; enable Windows long paths if needed. |
 | One `.blend` import error | Install Blender (step 1.5). |
 | "Couldn't rebuild the native audio library" | You switched on Auto Rebuild Native Audio. Switch it off; the committed dll is used. |
-| Errors in `Assets/Script/BandCareer/*` or in `GameModesMenu.cs` / `GameManager.cs` | Expected. The Band Career code was written blind and has **never been compiled**. See 3.2. |
+| Errors in `Assets/Script/BandCareer/*` or in `GameModesMenu.cs` / `GameManager.cs` | Possible. The Band Career code was written blind and has **never been compiled**. See 3.2. |
+
+**Likely first-open errors from the Band Career code** (12-15 read-through against YARG's source, `reports/precompile-check-2026-12-15.md`). No compile errors were found; every YARG/YARG.Core API, `using` and C# 9 feature checked out. What's left to watch:
+- `BandCareer.Sim.asmdef` not seeing Newtonsoft (`The type or namespace name 'Newtonsoft' could not be found` in `Sim/`). Unlikely: YARG.Core's asmdef uses Newtonsoft with the same settings. Fix in 3.2.
+- `SQLite` types missing in `CareerDb.cs` / `Save/` only if NuGet restore hasn't run yet (row 4 above).
+- A Console *warning* (not an error) `No translation found for key 'Band Career'` from the Game Modes Yellow hint: cosmetic, expected.
 
 ## 3. Build and run in the editor
 
@@ -127,11 +132,15 @@ Later, once it's wired in (T17 / T21), and not before:
 6. Two bands list on Your bands and open separately; playing with one doesn't change the other's file.
 7. Creating a band works: the `<slug>-<id>.band.db.creating` file is renamed to `.band.db` (Windows refuses the rename if sqlite-net still holds the handle), and no `.creating` or `-journal` file is left in `...\dev\bandcareer\bands\`.
 
+### 5b. Rated-songs playlist (T51)
+
+Needs nothing but a song scan. After YARG starts, the log should say `Band Career: rated-songs playlist has N songs`, with N close to the number of rated songs you own. In song select, switch to the Playlists view: "Band Career: rated songs" should be there, and its songs should play in Quickplay and Karaoke. Restart once and check there's still only one copy. Full list in `tickets/T51-rated-songs-playlist.md`.
+
 ## 6. Sim tests and GigSim on the laptop
 
 From `C:\dev\YARG`:
 
-1. `dotnet test band-career/tests/BandCareer.Sim.Tests`. Expect **227 passing** (Mac, 2026-12-15, with step 0 pushed). The project copies `Assets/StreamingAssets/BandCareer/**/*.json` in as live data, so this also proves the data files came through the clone.
+1. `dotnet test band-career/tests/BandCareer.Sim.Tests`. Expect the same count as the last Mac run (272 on 2026-12-15; it grows as tickets land; the last commit message or BOARD says the current number). The project copies `Assets/StreamingAssets/BandCareer/**/*.json` in as live data, so this also proves the data files came through the clone.
 2. GigSim, Release build:
    ```
    dotnet run --project band-career/tools/GigSim -c Release -- scenarios --seeds 5 > gigsim-scenarios.txt

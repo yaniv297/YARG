@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "portland",
+  "name": "Portland",
+  "country": "US",
+  "region": "US West Coast",
+  "lat": 45.5152,
+  "lon": -122.6784,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 16000,
+    "rock": 15500,
+    "pop": 17000,
+    "punk": 6000,
+    "metal": 7000,
+    "folk": 4500,
+    "prog": 1500
+  },
+  "venues": [
+    {
+      "id": "laurelthirst",
+      "name": "Laurelthirst Public House",
+      "area": "Kerns (NE Glisan)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "folk": 0.7,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "kenton-club",
+      "name": "Kenton Club",
+      "area": "Kenton",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "rock": 0.3,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "jack-london-revue",
+      "name": "The Jack London Revue",
+      "area": "Downtown",
+      "capacity": 120,
+      "status": "unconfirmed",
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "high-water-mark",
+      "name": "High Water Mark Lounge",
+      "area": "Woodlawn (NE MLK)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "metal": 0.6,
+        "punk": 0.4
+      }
+    },
+    {
+      "id": "mississippi-studios",
+      "name": "Mississippi Studios",
+      "area": "North Mississippi Avenue",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "doug-fir-lounge",
+      "name": "Doug Fir Lounge",
+      "area": "Lower Burnside",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.6,
+        "rock": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "holocene",
+      "name": "Holocene",
+      "area": "Inner Southeast",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "alberta-rose-theatre",
+      "name": "Alberta Rose Theatre",
+      "area": "Alberta Arts District",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "folk": 0.7,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "satyricon",
+      "name": "Satyricon",
+      "area": "Old Town",
+      "capacity": 300,
+      "status": "closed, historic",
+      "closed": "2010",
+      "scenes": {
+        "punk": 0.7,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "dantes",
+      "name": "Dante's",
+      "area": "Old Town (West Burnside)",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "hawthorne-theatre",
+      "name": "Hawthorne Theatre",
+      "area": "Hawthorne",
+      "capacity": 550,
+      "status": "open",
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "aladdin-theater",
+      "name": "Aladdin Theater",
+      "area": "Brooklyn (SE Milwaukie Avenue)",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "wonder-ballroom",
+      "name": "Wonder Ballroom",
+      "area": "Eliot (N Russell Street)",
+      "capacity": 800,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "revolution-hall",
+      "name": "Revolution Hall",
+      "area": "Buckman",
+      "capacity": 850,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "roseland-theater",
+      "name": "Roseland Theater",
+      "area": "Old Town",
+      "capacity": 1400,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "crystal-ballroom",
+      "name": "Crystal Ballroom",
+      "area": "West Burnside",
+      "capacity": 1500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "arlene-schnitzer",
+      "name": "Arlene Schnitzer Concert Hall",
+      "area": "Downtown",
+      "capacity": 2776,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "prog": 0.3,
+        "pop": 0.3
+      }
+    }
+  ]
+}

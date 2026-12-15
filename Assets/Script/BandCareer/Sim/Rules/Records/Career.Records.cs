@@ -94,7 +94,10 @@ namespace BandCareer.Sim
             return t.TakeBelow;
         }
 
-        /// <summary>Puts a recording out as a single (with an optional B-side recording) on a date at least MinDaysToRelease after recording.</summary>
+        /// <summary>
+        /// Puts a recording out as a single (with an optional B-side recording) on a date at least MinDaysToRelease after recording.
+        /// From an album project still in development (or finalised but not out yet) it is an advance single (S3).
+        /// </summary>
         public Outcome<Release> ScheduleSingle(CareerState state, int aSide, int? bSide, GameDate date)
         {
             var t = Tuning.Release;
@@ -109,7 +112,8 @@ namespace BandCareer.Sim
 
             foreach (var r in new[] { a, b }.Where(r => r != null))
             {
-                if (r.FirstReleaseId.HasValue) throw new ArgumentException("already released: " + r.SongKey);
+                // S3: a track of an EP or album that isn't out yet can still go out first as a single.
+                if (r.FirstReleaseId.HasValue && !OutLaterOnARecord(next, r, date)) throw new ArgumentException("already released: " + r.SongKey);
                 if (date.Day < r.RecordedOn.Day + t.MinDaysToRelease) throw new ArgumentException("a release needs at least " + t.MinDaysToRelease + " days after recording");
             }
 
@@ -135,6 +139,7 @@ namespace BandCareer.Sim
                 b.BSide = true;
             }
 
+            LinkSingle(next, release, a, b);
             return new Outcome<Release>(next, release);
         }
 

@@ -45,6 +45,8 @@ namespace BandCareer.Sim
         public List<Release> Releases = new List<Release>();
         public List<Promotion> Promotions = new List<Promotion>();
         public List<Airplay> Airplay = new List<Airplay>();
+        /// <summary>EP and album projects, in progress or done (S3).</summary>
+        public List<AlbumProject> Projects = new List<AlbumProject>();
 
         public int TakeId() => NextId++;
 

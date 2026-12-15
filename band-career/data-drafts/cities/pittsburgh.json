@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "id": "pittsburgh",
+  "name": "Pittsburgh",
+  "country": "US",
+  "region": "US Northeast",
+  "lat": 40.4406,
+  "lon": -79.9959,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 8500,
+    "rock": 14000,
+    "pop": 15500,
+    "punk": 4000,
+    "metal": 5500,
+    "folk": 2500,
+    "prog": 1500
+  },
+  "venues": [
+    {
+      "id": "mr-roboto-project",
+      "name": "The Mr. Roboto Project",
+      "area": "Bloomfield",
+      "capacity": 100,
+      "status": "unconfirmed",
+      "scenes": {
+        "punk": 0.7,
+        "indie": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "club-cafe-pgh",
+      "name": "Club Cafe",
+      "area": "South Side",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "brillobox",
+      "name": "Brillobox",
+      "area": "Bloomfield (Penn Avenue)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "electric-banana",
+      "name": "The Electric Banana",
+      "area": "Bloomfield",
+      "capacity": 150,
+      "status": "closed, historic",
+      "closed": "2000",
+      "scenes": {
+        "punk": 0.8,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "spirit-pgh",
+      "name": "Spirit",
+      "area": "Lawrenceville",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "thunderbird-cafe",
+      "name": "Thunderbird Café & Music Hall",
+      "area": "Lawrenceville",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "folk": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "rex-theater",
+      "name": "Rex Theater",
+      "area": "South Side",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "mr-smalls-theatre",
+      "name": "Mr. Smalls Theatre",
+      "area": "Millvale",
+      "capacity": 650,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "roxian-theatre",
+      "name": "Roxian Theatre",
+      "area": "McKees Rocks",
+      "capacity": 1400,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "stage-ae",
+      "name": "Stage AE (indoor)",
+      "area": "North Shore",
+      "capacity": 2400,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "benedum-center",
+      "name": "Benedum Center",
+      "area": "Cultural District",
+      "capacity": 2800,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    }
+  ]
+}

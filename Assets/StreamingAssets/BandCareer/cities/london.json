@@ -535,6 +535,33 @@
         "rock": 0.3,
         "punk": 0.2
       }
+    },
+    {
+      "id": "london-astoria",
+      "name": "London Astoria",
+      "area": "Charing Cross Road",
+      "capacity": 2000,
+      "status": "closed, historic",
+      "closed": "2009",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.15,
+        "metal": 0.15
+      }
+    },
+    {
+      "id": "the-marquee",
+      "name": "The Marquee",
+      "area": "Wardour Street, Soho",
+      "capacity": 700,
+      "status": "closed, historic",
+      "closed": "1988",
+      "scenes": {
+        "rock": 0.4,
+        "prog": 0.3,
+        "punk": 0.3
+      }
     }
   ]
 }

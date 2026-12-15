@@ -45,6 +45,20 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void SceneLiveCommitmentBringsMoreOfItsFansAndNoMoreLocals()
+        {
+            var s = Band();
+            Fans(s, "punk", 10, 40); // small enough that nobody is turned away
+            var plain = Forecast(s, "punk-pub");
+            _world.Scene("punk").LiveCommitment = 1.3;
+            var keen = Forecast(s, "punk-pub");
+            Assert.That(keen.Count(CrowdGroup.Devoted), Is.GreaterThan(plain.Count(CrowdGroup.Devoted)));
+            Assert.That(keen.Count(CrowdGroup.Casual), Is.GreaterThan(plain.Count(CrowdGroup.Casual)));
+            Assert.That(keen.Count(CrowdGroup.Local), Is.EqualTo(plain.Count(CrowdGroup.Local)));
+            Assert.That(_world.Scene("pop").LiveCommitment, Is.EqualTo(1), "the default changes nothing");
+        }
+
+        [Test]
         public void LocalsComeOnlyFromTheVenuesScenes()
         {
             var crowd = Forecast(Band(), "punk-pub");

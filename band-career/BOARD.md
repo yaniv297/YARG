@@ -45,10 +45,10 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T35](tickets/T35-s2-tuning-report.md) | S2: tuning report | todo | Mac, then Yaniv + ChatGPT | T34 |
 | [T36](tickets/T36-records-screens.md) | S2: Records screens | todo | Windows | T16, T19, T33 |
 | [T37](tickets/T37-venue-looks.md) | Venue looks: each gig loads a fitting YARG venue | todo | Windows (Yaniv + Claude) | T14, T21 |
-| [T38](tickets/T38-albums-data.md) | S3: albums data, state and tuning | todo | Mac | T26 |
-| [T39](tickets/T39-album-projects-and-studio.md) | S3: album projects, studio, formats, artist cap | todo | Mac | T38, T27 |
-| [T40](tickets/T40-album-profile.md) | S3: album profile and its sound in words | todo | Mac | T38 |
-| [T41](tickets/T41-track-suggestions.md) | S3: track suggestions | todo | Mac | T39, T40 |
+| [T38](tickets/T38-albums-data.md) | S3: albums data, state and tuning (album part built 12-15; publications, identity, lapsed fans, standing and scenes.json fields left, see ticket) | doing | Mac | T26 |
+| [T39](tickets/T39-album-projects-and-studio.md) | S3: album projects, studio, formats, artist cap (cap shapes suggestions only; `album.enforceArtistCap` false) | done | Mac | T38, T27 |
+| [T40](tickets/T40-album-profile.md) | S3: album profile and its sound in words | done | Mac | T38 |
+| [T41](tickets/T41-track-suggestions.md) | S3: track suggestions | done | Mac | T39, T40 |
 | [T42](tickets/T42-weekly-album-model.md) | S3: weekly album model | todo | Mac | T39, T40, T28 |
 | [T43](tickets/T43-publications-and-reviews.md) | S3: publications and reviews | todo | Mac | T42 |
 | [T44](tickets/T44-reputation-and-reassessment.md) | S3: artistic reputation and retrospective reassessment | todo | Mac | T43 |
@@ -58,5 +58,59 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T48](tickets/T48-careersim-albums.md) | S3: CareerSim albums | todo | Mac (needs dotnet) | T47, T34 |
 | [T49](tickets/T49-s3-tuning-report.md) | S3: tuning report | todo | Mac, then Yaniv + ChatGPT | T48 |
 | [T50](tickets/T50-album-screens.md) | S3: album screens | todo | Windows | T36, T47 |
+| [T51](tickets/T51-rated-songs-playlist.md) | Rated-songs playlist in YARG song select | code written, untested | Windows check | T14 |
+| [T52](tickets/T52-records-sim-additions.md) | Records Sim additions: studio days, Fridays, move/cancel, usual take, sung-back history, popularity words | todo | Mac | T31 |
+| [T53](tickets/T53-artist-variety.md) | Artist variety where the game picks songs for you | todo | Mac | T41 |
+| [T54](tickets/T54-events-data-and-state.md) | S4: events data files, state and tuning | todo | Mac | T38 |
+| [T55](tickets/T55-event-conditions-and-subjects.md) | S4: named conditions, subjects and boosters (never a real artist with their own song) | todo | Mac | T54 |
+| [T56](tickets/T56-event-consequences.md) | S4: named consequences through existing mechanics | todo | Mac | T54 |
+| [T57](tickets/T57-event-engine.md) | S4: event engine: hooks, frequency bands, activity, cooldowns, scarcity | todo | Mac | T55, T56 |
+| [T58](tickets/T58-spark-stories.md) | S4: spark stories (deliver, hold, drop; same sparks on and off) | todo | Mac | T57, T30 |
+| [T59](tickets/T59-the-cast.md) | S4: the cast: recurring people, personalities, careers | todo | Mac | T54 |
+| [T60](tickets/T60-threads-and-families.md) | S4: threads and the ten families | todo | Mac | T57, T59 |
+| [T61](tickets/T61-real-artist-pipeline.md) | S4: real-artist list, guide and import pipeline | todo | Mac | none |
+| [T62](tickets/T62-rate-the-artists.md) | S4: rate the real artists | todo | Yaniv + ChatGPT, then Mac | T61 |
+| [T63](tickets/T63-musical-universe-roster.md) | S4: musical universe: per-save roster and artist career states | todo | Mac | T54, T61 |
+| [T64](tickets/T64-offers-windows-conflicts.md) | S4: offers, windows and conflicts | todo | Mac | T56, T57 |
+| [T65](tickets/T65-special-gigs.md) | S4: special gigs on the normal gig rules | todo | Mac | T64, T11 |
+| [T66](tickets/T66-event-words-and-digest.md) | S4: event words, importance and the digest | todo | Mac | T57, T12 |
+| [T67](tickets/T67-event-histories.md) | S4: event histories and read models (song, album, venue, people, Home) | todo | Mac | T57, T52, T47 |
+| [T68](tickets/T68-content-live-industry-setbacks.md) | S4: content 1: live, industry, setbacks (28) | todo | Mac | T59, T60, T63, T65, T66 |
+| [T69](tickets/T69-content-media-fans-strange.md) | S4: content 2: media, fans, strange (32) | todo | Mac | T58, T66, T52 |
+| [T70](tickets/T70-content-recording-legacy.md) | S4: content 3: recording and artistic, legacy (20) and families | todo | Mac | T68, T69, T43, T44, T45, T46 |
+| [T71](tickets/T71-cross-save-memory.md) | S4: optional cross-save memory | todo | Mac (Sim), Windows (file) | T57 |
+| [T72](tickets/T72-eventsim.md) | S4: EventSim (six career types, 5 and 15 years) | todo | Mac (needs dotnet) | T70, T48 |
+| [T73](tickets/T73-events-dont-dominate.md) | S4: events don't dominate: CareerSim balance check | todo | Mac (needs dotnet) | T72 |
+| [T74](tickets/T74-s4-tuning-report.md) | S4: tuning report | todo | Mac, then Yaniv + ChatGPT | T73 |
+| [T75](tickets/T75-event-screens-offers.md) | S4: event screens: offers, decisions, special gigs | todo | Windows | T20, T21, T23, T68 |
+| [T76](tickets/T76-event-screens-histories.md) | S4: event screens: histories, people, digest | todo | Windows | T36, T50, T67 |
+| [T100](tickets/T100-world-data-regions-cities.md) | S5: world data: regions, cities, multi-city world | todo | Mac | T03, T04 |
+| [T101](tickets/T101-home-city-and-migration.md) | S5: home city and the save migration ("home fans") | todo | Mac | T100, T15 |
+| [T102](tickets/T102-fans-by-place-and-attendance.md) | S5: fans by place, attendance anywhere, fatigue from overlapping audiences | todo | Mac | T101 |
+| [T103](tickets/T103-where-listeners-live.md) | S5: where listeners live (regional listening, affinity, regional radio and press) | todo | Mac | T102, T42, T43 |
+| [T104](tickets/T104-live-reputation-three-levels.md) | S5: live reputation at three levels | todo | Mac | T102 |
+| [T105](tickets/T105-travel-costs-permits.md) | S5: travel, whereabouts, costs and permits | todo | Mac | T100 |
+| [T106](tickets/T106-away-gigs.md) | S5: away gigs (booking abroad, one-off trips) | todo | Mac | T102, T104, T105 |
+| [T107](tickets/T107-tours-route-planner-sim.md) | S5: tours and the route planner (Sim) | todo | Mac | T106 |
+| [T108](tickets/T108-tour-setlists-sim.md) | S5: tour setlists (Sim) | todo | Mac | T107, T103 |
+| [T109](tickets/T109-tour-summary.md) | S5: tour summary | todo | Mac | T107 |
+| [T110](tickets/T110-festival-data.md) | S5: festival data | todo | Mac | T100 |
+| [T111](tickets/T111-festival-gigs.md) | S5: festival gigs (audience from stage and slot) | todo | Mac | T110, T103, T104 |
+| [T112](tickets/T112-festival-entry-and-history.md) | S5: festival entry, applications and history | todo | Mac | T111, S4 event engine |
+| [T113](tickets/T113-lineup-poster.md) | S5: festival lineup poster | todo | Mac | T110, S4 artist roster |
+| [T114](tickets/T114-support-tours.md) | S5: support tours | todo | Mac | T107, T111, S4 event engine |
+| [T115](tickets/T115-touring-event-hooks.md) | S5: touring event hooks for S4 | todo | Mac | T109, T112, T114, S4 event engine |
+| [T116](tickets/T116-road-words-and-inbox.md) | S5: road words and inbox | todo | Mac | T109, T112, T114 |
+| [T117](tickets/T117-careersim-road.md) | S5: CareerSim the road | todo | Mac (needs dotnet) | T115, T116, T48 |
+| [T118](tickets/T118-s5-tuning-report.md) | S5: tuning report | todo | Mac, then Yaniv + ChatGPT | T117 |
+| [T119](tickets/T119-home-city-choice-screen.md) | S5: home city choice on Create band | todo | Windows | T17, T101 |
+| [T120](tickets/T120-tour-planner-screen.md) | S5: tour planner screen | todo | Windows | T20, T107 |
+| [T121](tickets/T121-tour-setlists-screen.md) | S5: tour setlists screen | todo | Windows | T21, T108 |
+| [T122](tickets/T122-tour-summary-screen.md) | S5: tour summary screen | todo | Windows | T120, T109 |
+| [T123](tickets/T123-festival-poster-and-history-screens.md) | S5: festival lineup poster and history screens | todo | Windows | T16, T112, T113 |
+| [T124](tickets/T124-where-your-audience-lives.md) | S5: where your audience lives (map and list) | todo | Windows | T16, T103, T104 |
+| [T125](tickets/T125-venue-looks-away-and-festivals.md) | S5: venue looks abroad and on festival stages | todo | Windows (Yaniv + Claude) | T37, T110 |
 
 **S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.
+**S4 random events:** spec `specs/S4-events.md` (draft 2026-12-15, questions answered 2026-12-15), tickets T54-T76. Then S5 the road (cities, tours, festivals).
+**S5 the road:** spec `specs/S5-the-road.md` (draft 2026-12-15; questions answered 2026-12-15, a few items still open at its end; city drafts in `data-drafts/cities/` (39), festival drafts in `data-drafts/festivals/`), tickets T100-T125 (numbered from T100 to stay clear of S4). Build order: T100, T101, T102, then T103/T104/T105 side by side, T106, T107, T108/T109, festivals T110, T111, T113, T112, then T114, T115, T116, T117, T118. Windows screens T119-T125 after their Sim tickets. T112-T115 need the S4 event engine and artist roster.

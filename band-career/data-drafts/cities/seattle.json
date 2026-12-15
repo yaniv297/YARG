@@ -1,0 +1,274 @@
+{
+  "format": 1,
+  "id": "seattle",
+  "name": "Seattle",
+  "country": "US",
+  "region": "US West Coast",
+  "lat": 47.6062,
+  "lon": -122.3321,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 23000,
+    "rock": 29000,
+    "pop": 27000,
+    "punk": 8500,
+    "metal": 13500,
+    "folk": 5500,
+    "prog": 3000
+  },
+  "venues": [
+    {
+      "id": "kraken-bar",
+      "name": "The Kraken Bar & Lounge",
+      "area": "Roosevelt",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "royal-room",
+      "name": "The Royal Room",
+      "area": "Columbia City",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "conor-byrne-pub",
+      "name": "Conor Byrne Pub",
+      "area": "Ballard",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "clock-out-lounge",
+      "name": "Clock-Out Lounge",
+      "area": "Beacon Hill",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "sunset-tavern",
+      "name": "Sunset Tavern",
+      "area": "Ballard",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "substation-seattle",
+      "name": "Substation",
+      "area": "Fremont (NW 45th Street)",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "barboza",
+      "name": "Barboza",
+      "area": "Capitol Hill",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "central-saloon",
+      "name": "Central Saloon",
+      "area": "Pioneer Square",
+      "capacity": 200,
+      "status": "unconfirmed",
+      "scenes": {
+        "rock": 0.5,
+        "metal": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "chop-suey",
+      "name": "Chop Suey",
+      "area": "Capitol Hill",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "ok-hotel",
+      "name": "OK Hotel",
+      "area": "Pioneer Square",
+      "capacity": 300,
+      "status": "closed, historic",
+      "closed": "2001",
+      "scenes": {
+        "rock": 0.5,
+        "punk": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "vera-project",
+      "name": "The Vera Project",
+      "area": "Seattle Center",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "indie": 0.4,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "jazz-alley",
+      "name": "Dimitriou's Jazz Alley",
+      "area": "Belltown",
+      "capacity": 350,
+      "status": "open",
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "tractor-tavern",
+      "name": "Tractor Tavern",
+      "area": "Ballard",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "folk": 0.6,
+        "rock": 0.3,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "neumos",
+      "name": "Neumos",
+      "area": "Capitol Hill",
+      "capacity": 650,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-crocodile",
+      "name": "The Crocodile",
+      "area": "Belltown",
+      "capacity": 750,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "el-corazon",
+      "name": "El Corazón (the old Off Ramp Café)",
+      "area": "Eastlake",
+      "capacity": 800,
+      "status": "open",
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "neptune-theatre",
+      "name": "Neptune Theatre",
+      "area": "University District",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "showbox-seattle",
+      "name": "The Showbox",
+      "area": "Pike Place",
+      "capacity": 1100,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "showbox-sodo",
+      "name": "Showbox SoDo",
+      "area": "SoDo",
+      "capacity": 1800,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "moore-theatre",
+      "name": "The Moore Theatre",
+      "area": "Belltown",
+      "capacity": 1800,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "paramount-theatre-seattle",
+      "name": "Paramount Theatre",
+      "area": "Downtown",
+      "capacity": 2800,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.3
+      }
+    }
+  ]
+}

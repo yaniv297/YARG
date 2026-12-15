@@ -220,7 +220,31 @@ namespace BandCareer.Sim.Tests
             }
 
             Assert.That(world.Tuning.Tiers.Fee[0], Is.EqualTo(60));
-            Assert.That(world.Tuning.Reception.Execution.Fc, Is.EqualTo(0.2));
+            Assert.That(world.Tuning.Reception.Execution.Fc, Is.EqualTo(0.12));
+            Assert.That(world.Tuning.Reception.Execution.Curve.Length, Is.EqualTo(5));
+            Assert.That(world.Tuning.Reception.FitKnee, Is.EqualTo(0.65));
+        }
+
+        [Test]
+        public void TuningJsonMirrorsTheCodeDefaults()
+        {
+            // Every tuning change goes into both the code defaults and tuning.json; the release section included.
+            var root = Newtonsoft.Json.Linq.JObject.Parse(Live("tuning.json"));
+            Assert.That(root["release"], Is.Not.Null, "tuning.json has a release section");
+            string fromFile = Newtonsoft.Json.JsonConvert.SerializeObject(WorldLoader.Tuning(Live("tuning.json")));
+            string fromCode = Newtonsoft.Json.JsonConvert.SerializeObject(new Tuning());
+            Assert.That(fromFile, Is.EqualTo(fromCode));
+        }
+
+        [Test]
+        public void TheLoaderReplacesDictionariesAndCurvesInsteadOfMerging()
+        {
+            var t = WorldLoader.Tuning("{ \"release\": { \"worldSize\": { \"pop\": 5 }, \"wom\": 1.4 }, \"reception\": { \"execution\": { \"curve\": [[0.5, 0], [1, 0.1]] } } }");
+            Assert.That(t.Release.WorldSize.Keys, Is.EquivalentTo(new[] { "pop" }));
+            Assert.That(t.Release.Wom, Is.EqualTo(1.4));
+            Assert.That(t.Release.LikeMid, Is.EqualTo(new ReleaseTuning().LikeMid), "missing fields keep the defaults");
+            Assert.That(t.Reception.Execution.Curve.Length, Is.EqualTo(2));
+            Assert.That(t.Reception.Execution.Fc, Is.EqualTo(new ExecutionTuning().Fc));
         }
     }
 }

@@ -109,11 +109,29 @@
     "shortSetShare": 0.75,
     "shortSetPenalty": 0.1,
     "execution": {
-      "fc": 0.2,
-      "p95": 0.12,
-      "p90": 0.03,
-      "p80": -0.05,
-      "below": -0.12,
+      "curve": [
+        [
+          0.7,
+          -0.15
+        ],
+        [
+          0.8,
+          -0.07
+        ],
+        [
+          0.9,
+          0.01
+        ],
+        [
+          0.95,
+          0.05
+        ],
+        [
+          1.0,
+          0.09
+        ]
+      ],
+      "fc": 0.12,
       "roughOrSlowed": -0.25
     },
     "resonance": {
@@ -129,7 +147,7 @@
       "jitterPoints": 1.5,
       "fcNeedsOfWindow": 2
     },
-    "fitKnee": 0.45
+    "fitKnee": 0.65
   },
   "resolution": {
     "convLocal": 1.0,
@@ -224,10 +242,130 @@
     "refScale": 1.5,
     "traitFalloff": 3
   },
+  "release": {
+    "recordingCost": 400,
+    "studioDays": 2,
+    "minDaysToRelease": 14,
+    "takeFc": 0.04,
+    "take95": 0.02,
+    "take90": 0.0,
+    "take80": -0.02,
+    "takeBelow": -0.04,
+    "studioLevel": 0.0,
+    "resonanceCorrelation": 0.5,
+    "worldSize": {
+      "pop": 1000000,
+      "rock": 600000,
+      "indie": 500000,
+      "folk": 300000,
+      "punk": 200000,
+      "metal": 200000,
+      "prog": 100000
+    },
+    "defaultWorldSize": 300000,
+    "londonShare": 0.15,
+    "fitKnee": 0.45,
+    "resonanceSpread": 1.0,
+    "likeMid": 0.25,
+    "likeWidth": 0.08,
+    "fanWarmth": 0.08,
+    "appealNoise": 0.03,
+    "attachBase": 0.3,
+    "attachSlope": 2.0,
+    "playsBase": 1.2,
+    "playsAttach": 2.0,
+    "retainLow": 0.72,
+    "retainHigh": 0.95,
+    "coreShare": 0.25,
+    "coreRetain": 0.995,
+    "corePlays": 0.8,
+    "wom": 1.55,
+    "womSpill": 0.12,
+    "fanConv": 0.08,
+    "repeatConversion": 0.3,
+    "followNewest": 0.5,
+    "attentionWeeks": 4.0,
+    "attentionSplit": 2.0,
+    "bSideFollow": 0.25,
+    "bSideCatalogue": 0.5,
+    "followCatalogue": 0.04,
+    "catalogueSplit": 6.0,
+    "campaignSmallCost": 150,
+    "campaignBigCost": 600,
+    "videoCost": 500,
+    "radioPitchCost": 100,
+    "campaignSmallReach": 1500.0,
+    "campaignBigReach": 6000.0,
+    "campaignDecay": 0.55,
+    "videoReach": 1200.0,
+    "videoDecay": 0.93,
+    "campaignFollowing": 0.2,
+    "campaignCompatible": 0.5,
+    "videoCompatible": 0.3,
+    "promotionWeeks": 26,
+    "radioReach": 0.002,
+    "radioDecay": 0.85,
+    "radioAddPitched": 0.08,
+    "radioUnpitchedFactor": 0.04,
+    "radioAppealScale": 0.15,
+    "radioPitchWeeks": 8,
+    "radioDropBase": 0.08,
+    "radioDropPerWeek": 0.03,
+    "radioUnpitchedMinListens": 200,
+    "radioUnknownFloor": 0.15,
+    "radioKnownHalf": 1500.0,
+    "sparkBase": 0.0015,
+    "sparkAppealScale": 0.15,
+    "sparkCatalogue": 8.0,
+    "sparkRepeatFactor": 0.25,
+    "sparkSize": 0.012,
+    "sparkSizeSpread": 0.8,
+    "sparkElsewhere": 0.3,
+    "popularityPerDecade": 20.0
+  },
   "liveRelease": {
     "lookUpShare": 0.5,
     "lookUpFullReaction": 0.6,
     "sungBackKnownShare": 0.5,
-    "caughtOnPopularity": 40
+    "caughtOnPopularity": 60
+  },
+  "album": {
+    "note": "S3 (specs/S3-albums.md). Placeholders for CareerSim: defaultTrackMinutes, studioDaysPerTrack, every profile and suggest number.",
+    "formats": {
+      "single": { "minTracks": 1, "maxTracks": 2, "minMinutes": 3.0, "maxMinutes": 12.0 },
+      "ep": { "minTracks": 3, "maxTracks": 6, "minMinutes": 12.0, "maxMinutes": 30.0 },
+      "album": { "minTracks": 8, "maxTracks": 14, "minMinutes": 30.0, "maxMinutes": 65.0 }
+    },
+    "defaultTrackMinutes": 4.0,
+    "studioDaysPerTrack": 1.0,
+    "trackCost": 200,
+    "maxTracksPerArtist": 3,
+    "enforceArtistCap": false,
+    "suggestAfterTracks": 3,
+    "suggestCount": 10,
+    "suggest": {
+      "minSpread": 1.5,
+      "spreadAllowance": 1.0,
+      "distinctWeight": 2.0,
+      "maxDistance": 1.6,
+      "scenes": 2,
+      "sceneWeight": 0.5,
+      "sceneReasonFit": 0.3
+    },
+    "faceWeight": 1.5,
+    "profile": {
+      "highAverage": 6.5,
+      "lowAverage": 3.5,
+      "highVariation": 2.5,
+      "lowVariation": 1.0,
+      "buildSlope": 4.0,
+      "eclecticShare": 0.35,
+      "arcFrom": 0.25,
+      "arcTo": 0.75,
+      "arcDrop": 3.0,
+      "shortTrackMinutes": 3.0,
+      "shortSongsMinTracks": 6,
+      "longTrackMinutes": 7.0
+    }
   }
 }

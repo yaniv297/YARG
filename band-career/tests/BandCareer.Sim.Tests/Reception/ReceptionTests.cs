@@ -70,6 +70,62 @@ namespace BandCareer.Sim.Tests
             Assert.That(fc - p80, Is.InRange(0.15, 0.25));
         }
 
+        private double Exec(double pct, bool fc = false) =>
+            Reception.ExecutionOf(_world.Tuning.Reception.Execution, Perf(TestWorld.Middle, pct: pct, fc: fc));
+
+        [Test]
+        public void ExecutionFollowsTheApprovedCurve()
+        {
+            Assert.That(Exec(0.5), Is.EqualTo(-0.15).Within(1e-9), "held below 70%");
+            Assert.That(Exec(0.70), Is.EqualTo(-0.15).Within(1e-9));
+            Assert.That(Exec(0.85), Is.EqualTo(-0.03).Within(1e-9));
+            Assert.That(Exec(0.90), Is.EqualTo(0.01).Within(1e-9));
+            Assert.That(Exec(0.93), Is.EqualTo(0.034).Within(1e-9));
+            Assert.That(Exec(0.97), Is.EqualTo(0.066).Within(1e-9));
+            Assert.That(Exec(1.00), Is.EqualTo(0.09).Within(1e-9));
+        }
+
+        [Test]
+        public void ExecutionCurveIsMonotonic()
+        {
+            double last = double.NegativeInfinity;
+            for (int i = 0; i <= 1000; i++)
+            {
+                double e = Exec(i / 1000.0);
+                Assert.That(e, Is.GreaterThanOrEqualTo(last), "at " + i / 10.0 + "%");
+                last = e;
+            }
+        }
+
+        [Test]
+        public void ExecutionHasNoJumps()
+        {
+            // 94.9% and 95.0% get about the same reception; no step anywhere on the curve.
+            Assert.That(Math.Abs(Exec(0.950) - Exec(0.949)), Is.LessThan(0.001));
+            Assert.That(Math.Abs(React(Punk(), Perf(TestWorld.Middle, pct: 0.950)) - React(Punk(), Perf(TestWorld.Middle, pct: 0.949))), Is.LessThan(0.002));
+            for (int i = 0; i < 1000; i++) Assert.That(Exec((i + 1) / 1000.0) - Exec(i / 1000.0), Is.LessThan(0.0011), "at " + i / 10.0 + "%");
+        }
+
+        [Test]
+        public void FullComboBonusAppliesOnTopOfTheCurve()
+        {
+            var t = _world.Tuning.Reception.Execution;
+            Assert.That(Exec(1.0, fc: true), Is.EqualTo(t.Fc));
+            Assert.That(Exec(1.0, fc: true), Is.GreaterThan(Exec(1.0)), "an FC beats a perfect percent without one");
+            Assert.That(React(Punk(), Perf(TestWorld.Middle, pct: 1.0, fc: true)), Is.GreaterThan(React(Punk(), Perf(TestWorld.Middle, pct: 1.0))));
+            // Still modest: an FC is noticeable, never a different league from 97%.
+            Assert.That(Exec(1.0, fc: true) - Exec(0.97), Is.LessThan(0.07));
+            // Rough or slowed costs the same whatever the percent or combo.
+            Assert.That(Reception.ExecutionOf(t, Perf(TestWorld.Middle, SlotOutcome.Rough, 1.0, true)), Is.EqualTo(t.RoughOrSlowed));
+        }
+
+        [Test]
+        public void NinetyThreeVersusNinetySevenIsNoticeableNotDecisive()
+        {
+            double gap = React(Punk(), Perf(TestWorld.Middle, pct: 0.97)) - React(Punk(), Perf(TestWorld.Middle, pct: 0.93));
+            Assert.That(gap, Is.InRange(0.02, 0.05));
+        }
+
         [Test]
         public void SlowedCountsAsRough()
         {

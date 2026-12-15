@@ -18,6 +18,6 @@ namespace BandCareer.Sim
         public double SungBackKnownShare = 0.5;
 
         /// <summary>A released song played live for the first time gets its own report line when its popularity is at least this (0..100).</summary>
-        public double CaughtOnPopularity = 40;
+        public double CaughtOnPopularity = 60;
     }
 }

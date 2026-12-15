@@ -70,7 +70,7 @@ namespace BandCareer.Sim
             {
                 var rel = s.Releases.FirstOrDefault(x => x.BSide == b.Id);
                 double aRate = rel != null && followRate.TryGetValue(rel.ASide, out var ar) ? ar : catalogue;
-                followRate[b.Id] = Math.Max(catalogue, aRate * t.BSideFollow);
+                followRate[b.Id] = Math.Max(catalogue * t.BSideCatalogue, aRate * t.BSideFollow);
             }
 
             // Radio first: this week's playlists decide airplay contacts.
@@ -179,8 +179,8 @@ namespace BandCareer.Sim
             var scene = world.Scenes.First(x => x.Id == sceneId);
             var profile = s.Repertoire.TryGetValue(rec.SongKey, out var e) ? world.Songs.Profile(e.Song) : world.Songs.Profile(rec.SongKey);
             double fit = Fit.Of(profile, scene);
-            double fitTerm = t.Reception.WFit * Reception.Saturate(fit, t.Reception.FitKnee);
-            double res = Resonance.Recorded(s.Seed, rec.SongKey, t.Reception.Resonance, t.Release.ResonanceCorrelation);
+            double fitTerm = t.Reception.WFit * Reception.Saturate(fit, t.Release.FitKnee);
+            double res = t.Release.ResonanceSpread * Resonance.Recorded(s.Seed, rec.SongKey, t.Reception.Resonance, t.Release.ResonanceCorrelation);
             double noise = Rng.For(s.Seed, "appeal", rec.Id, sceneId).Signed(t.Release.AppealNoise);
             return fitTerm + res + rec.Quality + noise;
         }

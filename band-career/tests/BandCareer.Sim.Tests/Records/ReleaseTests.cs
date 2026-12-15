@@ -359,6 +359,24 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void ABSideGetsLessEarlyExposureButTheSameAppeal()
+        {
+            // The same song as an A-side in one save and a B-side in another: fewer fans hear it early as a B-side, but
+            // how people take it (appeal, so liking, attachment and word of mouth per listener) is identical. The small
+            // per-recording appeal noise is switched off so the two recordings compare exactly.
+            var c = NewCareer(t => t.AppealNoise = 0);
+            var (sa, a, _) = Release(c, Band(c), "hook", "loud");
+            var (sb, _, b) = Release(c, Band(c), "loud", "hook");
+            sa = Weeks(c, sa, 4);
+            sb = Weeks(c, sb, 4);
+            var asA = Rec(sa, a.Id);
+            var asB = Rec(sb, b.Id);
+            Assert.That(asB.Scenes["punk"].FansHeard, Is.LessThan(asA.Scenes["punk"].FansHeard * 0.5));
+            foreach (var scene in new[] { "punk", "folk", "pop" })
+                Assert.That(Listening.Appeal(c.World, sb, asB, scene), Is.EqualTo(Listening.Appeal(c.World, sa, asA, scene)).Within(1e-9));
+        }
+
+        [Test]
         public void ABSideCanBePromotedOnItsOwnLater()
         {
             var c = NewCareer();

@@ -212,14 +212,15 @@ namespace BandCareer.Sim
             return total;
         }
 
-        private static double ExecutionOf(ExecutionTuning e, SongPerformance perf)
+        /// <summary>
+        /// Execution's part of a song's reaction: rough or slowed is a fixed cost, a full combo a fixed bonus, and anything
+        /// else is read off the smooth curve (interpolated, no thresholds).
+        /// </summary>
+        public static double ExecutionOf(ExecutionTuning e, SongPerformance perf)
         {
             if (perf.Outcome == SlotOutcome.Rough || perf.Outcome == SlotOutcome.Slowed) return e.RoughOrSlowed;
-            if (perf.FullCombo) return e.Fc;
-            if (perf.Percent >= 0.95) return e.P95;
-            if (perf.Percent >= 0.90) return e.P90;
-            if (perf.Percent >= 0.80) return e.P80;
-            return e.Below;
+            if (perf.FullCombo) return Math.Max(e.Fc, e.At(perf.Percent));
+            return e.At(perf.Percent);
         }
 
         /// <summary>Positive fit flattens past the knee; negative fit counts in full.</summary>

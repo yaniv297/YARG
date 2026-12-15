@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "detroit",
+  "name": "Detroit",
+  "country": "US",
+  "region": "US Midwest",
+  "lat": 42.3314,
+  "lon": -83.0458,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 15500,
+    "rock": 29000,
+    "pop": 28000,
+    "punk": 8500,
+    "metal": 9000,
+    "folk": 3500,
+    "prog": 3000
+  },
+  "venues": [
+    {
+      "id": "bakers-keyboard-lounge",
+      "name": "Baker's Keyboard Lounge",
+      "area": "Livernois (Avenue of Fashion)",
+      "capacity": 99,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "gold-dollar",
+      "name": "The Gold Dollar",
+      "area": "Cass Corridor",
+      "capacity": 100,
+      "status": "closed, historic",
+      "closed": "2001",
+      "scenes": {
+        "rock": 0.5,
+        "punk": 0.4,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "pjs-lager-house",
+      "name": "PJ's Lager House",
+      "area": "Corktown",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "rock": 0.4,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "the-sanctuary-detroit",
+      "name": "The Sanctuary",
+      "area": "Hamtramck",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "metal": 0.6,
+        "punk": 0.4
+      }
+    },
+    {
+      "id": "cliff-bells",
+      "name": "Cliff Bell's",
+      "area": "Downtown (Park Avenue)",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "smalls-hamtramck",
+      "name": "Small's",
+      "area": "Hamtramck",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-shelter-detroit",
+      "name": "The Shelter (under Saint Andrew's Hall)",
+      "area": "Downtown",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "el-club",
+      "name": "El Club",
+      "area": "Mexicantown (Southwest Detroit)",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "magic-stick",
+      "name": "Magic Stick",
+      "area": "Midtown (Woodward Avenue)",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "saint-andrews-hall",
+      "name": "Saint Andrew's Hall",
+      "area": "Downtown",
+      "capacity": 800,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "majestic-theatre-detroit",
+      "name": "Majestic Theatre",
+      "area": "Midtown (Woodward Avenue)",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "grande-ballroom",
+      "name": "Grande Ballroom",
+      "area": "Grand River Avenue",
+      "capacity": 1500,
+      "status": "closed, historic",
+      "closed": "1972",
+      "scenes": {
+        "rock": 0.6,
+        "punk": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "royal-oak-music-theatre",
+      "name": "Royal Oak Music Theatre",
+      "area": "Royal Oak",
+      "capacity": 1700,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "harpos",
+      "name": "Harpos Concert Theatre",
+      "area": "East Side (Harper Avenue)",
+      "capacity": 2500,
+      "status": "open",
+      "scenes": {
+        "metal": 0.7,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "the-fillmore-detroit",
+      "name": "The Fillmore Detroit",
+      "area": "Downtown (Woodward Avenue)",
+      "capacity": 2900,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "masonic-temple-detroit",
+      "name": "Masonic Temple (Jack White Theatre)",
+      "area": "Cass Corridor",
+      "capacity": 4400,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "indie": 0.3,
+        "folk": 0.2
+      }
+    }
+  ]
+}

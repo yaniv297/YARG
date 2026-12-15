@@ -1,0 +1,343 @@
+{
+  "format": 1,
+  "id": "chicago",
+  "name": "Chicago",
+  "country": "US",
+  "region": "US Midwest",
+  "lat": 41.8781,
+  "lon": -87.6298,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 46000,
+    "rock": 56000,
+    "pop": 77000,
+    "punk": 22000,
+    "metal": 22000,
+    "folk": 13000,
+    "prog": 10000
+  },
+  "venues": [
+    {
+      "id": "green-mill",
+      "name": "Green Mill Cocktail Lounge",
+      "area": "Uptown",
+      "capacity": 140,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "rosas-lounge",
+      "name": "Rosa's Lounge",
+      "area": "Logan Square",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.4,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "the-hideout",
+      "name": "The Hideout",
+      "area": "Goose Island",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "schubas",
+      "name": "Schubas Tavern",
+      "area": "Lakeview",
+      "capacity": 165,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "jazz-showcase",
+      "name": "Jazz Showcase",
+      "area": "Printer's Row",
+      "capacity": 170,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "checkerboard-lounge",
+      "name": "Checkerboard Lounge (43rd Street)",
+      "area": "Bronzeville",
+      "capacity": 200,
+      "status": "closed, historic",
+      "closed": "2003",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.5
+      }
+    },
+    {
+      "id": "beat-kitchen",
+      "name": "Beat Kitchen",
+      "area": "Roscoe Village",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "fireside-bowl",
+      "name": "Fireside Bowl",
+      "area": "Logan Square",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.8,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "lounge-ax",
+      "name": "Lounge Ax",
+      "area": "Lincoln Park",
+      "capacity": 300,
+      "status": "closed, historic",
+      "closed": "2000",
+      "scenes": {
+        "indie": 0.6,
+        "punk": 0.3,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "cobra-lounge",
+      "name": "Cobra Lounge",
+      "area": "West Town (Ashland Avenue)",
+      "capacity": 350,
+      "status": "open",
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "empty-bottle",
+      "name": "Empty Bottle",
+      "area": "Ukrainian Village",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "kingston-mines",
+      "name": "Kingston Mines",
+      "area": "Lincoln Park",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.5
+      }
+    },
+    {
+      "id": "reggies-rock-club",
+      "name": "Reggies Rock Club",
+      "area": "South Loop",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "subterranean-chicago",
+      "name": "Subterranean",
+      "area": "Wicker Park",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "old-town-school",
+      "name": "Old Town School of Folk Music (Maurer Hall)",
+      "area": "Lincoln Square",
+      "capacity": 425,
+      "status": "open",
+      "scenes": {
+        "folk": 0.8,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "buddy-guys-legends",
+      "name": "Buddy Guy's Legends",
+      "area": "South Loop",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "lincoln-hall",
+      "name": "Lincoln Hall",
+      "area": "Lincoln Park",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "indie": 0.6,
+        "pop": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "double-door",
+      "name": "Double Door",
+      "area": "Wicker Park",
+      "capacity": 500,
+      "status": "closed, historic",
+      "closed": "2017",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "bottom-lounge",
+      "name": "Bottom Lounge",
+      "area": "West Loop",
+      "capacity": 700,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "thalia-hall",
+      "name": "Thalia Hall",
+      "area": "Pilsen",
+      "capacity": 800,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "metro-chicago",
+      "name": "Metro",
+      "area": "Wrigleyville",
+      "capacity": 1100,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "house-of-blues-chicago",
+      "name": "House of Blues Chicago",
+      "area": "River North",
+      "capacity": 1300,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "vic-theatre",
+      "name": "The Vic Theatre",
+      "area": "Lakeview",
+      "capacity": 1400,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "riviera-theatre",
+      "name": "Riviera Theatre",
+      "area": "Uptown",
+      "capacity": 2500,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "salt-shed",
+      "name": "The Salt Shed (indoor)",
+      "area": "Goose Island",
+      "capacity": 3600,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "chicago-theatre",
+      "name": "The Chicago Theatre",
+      "area": "The Loop",
+      "capacity": 3600,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "aragon-ballroom",
+      "name": "Aragon Ballroom",
+      "area": "Uptown",
+      "capacity": 4500,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    }
+  ]
+}

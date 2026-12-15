@@ -8,6 +8,9 @@ namespace BandCareer.Sim
     public static class LiveReleaseWordTemplates
     {
         // ---- the first sung-back gig: an inbox milestone (titles carry no placeholders) ----
+        // A plain milestone, common on purpose: none of these lines frames it as the crowd changing its mind. A redemption
+        // line ("they doubted it, now they sing it back") would need an actively bad live debut for that song: a reaction
+        // below words.reactionFlat (the "Poor" words or worse), never a quiet first hearing of an unfamiliar song.
         public static readonly string[] SungBackTitle =
         {
             "They sang it back",

@@ -79,6 +79,12 @@ namespace BandCareer.Game
             }));
             _showReportOnMenu = true;
 
+            // A gig is always a normal play. These outlive the menu they were set in: Practice mode in the music
+            // library leaves IsPractice on, which would start the gig as practice and record nothing. Same reset as
+            // MusicLibraryMenu does for Quickplay.
+            GlobalVariables.State.IsPractice = false;
+            GlobalVariables.State.CurrentReplay = null;
+            GlobalVariables.State.PlayingWithReplay = false;
             GlobalVariables.State.SetPlaybackSong(first);
             MenuManager.Instance.PushMenu(MenuManager.Menu.DifficultySelect);
             return true;

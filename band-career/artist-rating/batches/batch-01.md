@@ -1,3 +1,4 @@
+
 # Rating real artists for a band-career game
 
 You are rating real musicians for the career mode of a rhythm game. The player runs a made-up band in a

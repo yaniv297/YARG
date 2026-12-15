@@ -40,7 +40,9 @@ def fake_row(key, rnd, bump=0):
     row["known_in"] = rnd.choice(["worldwide", "gb;ie", "us", "il"])
     row["cross_scene"] = ";".join(s["id"] for s in SCENES if s["id"] != own and row[f"aff_{s['id']}"])
     row["roles"] = "recommend;headline;cite"
-    row["active_from"], row["active_to"], row["breaks"] = "1990", "active", ""
+    # the draft's years where it has them, so a long-gone artist (Gram Parsons) doesn't fail the year check
+    row["active_from"] = d["active_from"] or ("1960" if d["active_to"] not in ("", "active") else "1990")
+    row["active_to"], row["breaks"] = d["active_to"] or "active", ""
     row["confidence"] = rnd.choice(["high", "medium", "low"])
     row["note"] = "fake, with a comma"
     return row

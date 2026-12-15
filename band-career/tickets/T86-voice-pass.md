@@ -1,6 +1,6 @@
 # T86 Voice pass: lighter, funnier, more rock and roll
 
-**Status:** todo · **Where:** Mac (text + tests) · **Depends on:** none · **Spec:** DECISIONS "The game's voice (2026-12-16)"
+**Status:** done 2026-12-16 (four batches: gig reports, records, albums and magazines, events) · **Where:** Mac (text + tests) · **Depends on:** none · **Spec:** DECISIONS "The game's voice (2026-12-16)"
 
 The ~1,400 template lines (Rules/Words/*Templates.cs, events.json variants) read plain and friendly but a bit flat and earnest in places ("Too soon to say how it will be remembered."). Yaniv wants them lighthearted, a bit amusing and rock and roll, never formal.
 

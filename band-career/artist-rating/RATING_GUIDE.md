@@ -35,12 +35,11 @@ A scene is an audience with its own taste. Each has branches, the musical direct
 | `branches` | Up to three branch names from the table above, the ones the artist's music sits closest to, copied exactly and separated by `;`. | names |
 | `sound_leaning` | How experimental or conventional their music is, across the career. 0 very experimental, 10 very conventional. Captain Beefheart and His Magic Band about 1, Bon Jovi about 9. | 0-10 |
 | `stature` | **Reach**: their real commercial size at their peak. See the scale below. | 1-5 |
-| `acclaim` | **Artistic reputation**: their standing among critics and other musicians, across all scenes and apart from sales. 0 little regard, 1 respected, 2 highly regarded, 3 among the most admired of their time. Silver Jews and Michael Jackson can both be 3; a big-selling act can be 0 or 1. | 0-3 |
+| `acclaim` | **Artistic reputation**: broad standing among critics and other musicians, across all scenes and apart from sales. A measurement, not a compliment: 0 doesn't mean bad music, only that their reputation carries no special artistic authority. **0** limited broader critical or artistic recognition (Dirty Honey, Vaudeville Smash). **1** respected but not especially celebrated artistically (Royal Blood, The Sheepdogs, Joe Bonamassa). **2** substantial critical recognition or artistic influence (Suede, The National, The Breeders). **3** exceptional artistic standing or historically significant influence (David Bowie, Bob Dylan, Television, Kate Bush, Fugazi). Keep 3 genuinely prestigious, even though this list is full of acclaimed artists. Not scene credibility: a specialist trusted inside one community without broad critical recognition stays 0 or 1 here. Size doesn't matter either way: Silver Jews can be 3. | 0-3 |
 | `cred_indie` ... `cred_prog` | **Credibility**, one column per scene: how much that scene's listeners trust the artist's taste, apart from fame. 0 their word means nothing there, 1 some respect, 2 well respected, 3 a trusted figure whose nod makes fans go and listen. A small artist can be 3 (Stephen Malkmus in indie); a huge star can be 1. Credibility can be high where affinity is low (prog fans can respect a metal guitarist). | 0-3 |
 | `cross_scene` | Scene ids outside their own where a link would still be believable, separated by `;`. Surprising but believable matches are welcome (a metal guitarist praising a folk record). Can be empty. | scene ids |
 | `openness` | How readily they reach outside their own music: championing, touring with or collaborating with artists unlike them. A game tendency, so base it on their real record and guess where you have to. 0 stays in their lane, 1 now and then, 2 often, 3 famously open (David Bowie, Dave Grohl). | 0-3 |
-| `known_in` | Where they are especially well known, as lowercase two-letter country codes separated by `;` (`gb;ie`, `il`, `us;ca`), or `worldwide` for artists big everywhere. At least one value. | codes |
-| `roles` | The events the artist could believably take, separated by `;`. See the list below. Most artists can `recommend`; leave a role out only when it really wouldn't fit. | role ids |
+| `known_in` | **Distinctive geographic strength**: where they are *disproportionately* popular compared with elsewhere, usually their home market or a country that took to them unusually strongly. Not every country where they tour or have a following. Pulp `gb`, The Tragically Hip `ca`, Rammstein `de`, The Chills `nz`, Manic Street Preachers `gb`, Aviv Guedj `il`. Lowercase two-letter country codes separated by `;`, usually one, at most three. `worldwide` only for artists equally huge everywhere (The Beatles), and then alone. | codes |
 | `active_from` | First year the artist was active. | year |
 | `active_to` | Last year active, or `active` if still going. | year or `active` |
 | `breaks` | Splits and returns as `split-return` year pairs separated by `;`, e.g. `1996-2014`. Empty if none. | year pairs |
@@ -58,7 +57,9 @@ you know, and say so in the note if the draft looks wrong.
 - **4 major**: arena level, big hits, known well beyond their scene.
 - **5 legend**: a household name across generations.
 
-## Roles
+## The events (for context; not a column)
+
+The game works out how likely each artist is to do each of these from your other numbers.
 
 - `recommend`: praises the band's record in an interview, a post or on the radio.
 - `headline`: headlines a show or tour the band opens for.
@@ -76,5 +77,5 @@ Reply with **one CSV code block and nothing else**:
 - no blank numbers, no extra columns; quote any field that contains a comma.
 
 ```
-artist_key,name,aff_indie,aff_rock,aff_pop,aff_punk,aff_metal,aff_folk,aff_prog,branches,sound_leaning,stature,acclaim,cred_indie,cred_rock,cred_pop,cred_punk,cred_metal,cred_folk,cred_prog,cross_scene,openness,known_in,roles,active_from,active_to,breaks,confidence,note
+artist_key,name,aff_indie,aff_rock,aff_pop,aff_punk,aff_metal,aff_folk,aff_prog,branches,sound_leaning,stature,acclaim,cred_indie,cred_rock,cred_pop,cred_punk,cred_metal,cred_folk,cred_prog,cross_scene,openness,known_in,active_from,active_to,breaks,confidence,note
 ```

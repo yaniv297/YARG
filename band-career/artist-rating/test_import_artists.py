@@ -48,7 +48,7 @@ def fake_row(key, rnd, bump=0):
     row["openness"] = rnd.randint(0, 3)
     row["known_in"] = rnd.choice(["worldwide", "gb;ie", "us", "il"])
     row["cross_scene"] = ";".join(s["id"] for s in SCENES if s["id"] != own and row[f"aff_{s['id']}"])
-    row["roles"] = "recommend;headline;cite"
+    row["roles"] = "recommend;headline;cite"  # only written for a legacy-header reply
     # the draft's years where it has them, so a long-gone artist (Gram Parsons) doesn't fail the year check
     row["active_from"] = d["active_from"] or ("1960" if d["active_to"] not in ("", "active") else "1990")
     row["active_to"], row["breaks"] = d["active_to"] or "active", ""
@@ -99,23 +99,36 @@ def good_run():
         k1, k2 = two_replies()
         b1 = [fake_row(k, rnd) for k in k1]
         b2 = [fake_row(k, rnd, bump=2) for k in k2]  # calibration rows drift here
-        write_reply(tmp / "replies" / "fake-01.csv", b1)
+        write_reply(tmp / "replies" / "fake-01.csv", b1, COLS + ["roles"])  # an old reply with the legacy roles column
         write_reply(tmp / "replies" / "fake-02.csv", b2)
-        code, text, out = run(tmp, "pavement,stature,3\npavement,roles,recommend;curate\n")
+        # a correction pass for some artists: it replaces acclaim and known_in; overrides.csv still wins after it
+        fixed = [k for k in k1 if k not in CALIBRATION][:5]
+        with (tmp / "replies" / "fix-acclaim.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["artist_key", "name", "acclaim", "known_in"])
+            for k in fixed + ["pavement"]:
+                w.writerow([k, DRAFT_ROWS[k]["name"], 0, "nz"])
+        code, text, out = run(tmp, "pavement,stature,3\npavement,acclaim,2\n")
         assert code == 0, text
         data = json.loads(out.read_text())
         keys = {a["key"] for a in data["artists"]}
         expected = set(k1) | set(k2)
         assert keys == expected, f"{len(keys)} artists, expected {len(expected)}"
         pav = next(a for a in data["artists"] if a["key"] == "pavement")
-        assert pav["stature"] == 3 and pav["events"] == ["recommend", "curate"], pav
-        assert pav["overridden"] == ["roles", "stature"], pav
+        assert pav["stature"] == 3 and pav["acclaim"] == 2 and pav["knownIn"] == ["nz"], pav
+        assert "events" not in pav, "roles are derived in the game, not imported"
+        assert pav["overridden"] == ["acclaim", "stature"], pav
+        for a in data["artists"]:
+            if a["key"] in fixed:
+                assert a["acclaim"] == 0 and a["knownIn"] == ["nz"], a
+        assert "not in this fix" in text, "expected the fix's missing-artists warning"
         # the draft's years win over the reply's fake 1990-active
         assert pav["era"]["activeFrom"] == 1989 and pav["era"]["reunions"] == [2010, 2022], pav["era"]
         assert set(data["roles"]) == {r for r, _ in ROLES}
         assert "calibration drift" in text, "expected calibration drift warnings"
         assert not any(a.get("songs") or a.get("albums") for a in data["artists"])
-        print(f"ok  imports {len(keys)} fake artists, applies overrides, keeps draft years, reports drift")
+        print(f"ok  imports {len(keys)} fake artists, ignores legacy roles, applies a fix pass and overrides,"
+              " keeps draft years, reports drift")
         with_alias = [a for a in data["artists"] if a["aliases"]]
         if with_alias:
             print(f"    e.g. {with_alias[0]['name']}: aliases {with_alias[0]['aliases']}")
@@ -138,9 +151,9 @@ def main():
         rows[7]["stature"] = 0
     case("out-of-range values", out_of_range, "out of range")
 
-    def unknown_role(rows, cols):
-        rows[8]["roles"] = "recommend;feud"
-    case("an unknown role", unknown_role, "unknown role ['feud']")
+    def bad_known_in(rows, cols):
+        rows[8]["known_in"] = "Germany"
+    case("a bad known_in", bad_known_in, "isn't two-letter country codes")
 
     def unknown_branch(rows, cols):
         rows[9]["branches"] = "yacht rock"

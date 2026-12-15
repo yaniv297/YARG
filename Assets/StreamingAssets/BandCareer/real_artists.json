@@ -68,14 +68,6 @@
     "fr",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1964,
     "activeTo": 1973,
@@ -129,14 +121,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1985,
     "activeTo": null,
@@ -185,14 +169,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1980,
     "activeTo": 2011,
@@ -240,13 +216,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1982,
@@ -298,13 +267,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1978,
     "activeTo": null,
@@ -354,13 +316,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 2002,
@@ -412,13 +367,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1998,
     "activeTo": null,
@@ -469,13 +417,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -525,14 +466,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2001,
@@ -588,13 +521,6 @@
     "ca",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1999,
     "activeTo": null,
@@ -647,14 +573,6 @@
     "us",
     "au",
     "ie"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1988,
@@ -712,13 +630,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1986,
@@ -778,13 +689,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1988,
@@ -846,14 +750,6 @@
     "gb",
     "ca",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1989,
@@ -920,14 +816,6 @@
     "ca",
     "es"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1994,
     "activeTo": null,
@@ -980,14 +868,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1992,
     "activeTo": null,
@@ -1039,14 +919,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": null,
@@ -1096,14 +968,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1991,
@@ -1157,14 +1021,6 @@
     "us",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -1217,14 +1073,6 @@
     "gb",
     "de",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2002,
@@ -1286,14 +1134,6 @@
     "de",
     "fr"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1981,
     "activeTo": 2011,
@@ -1345,14 +1185,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1984,
@@ -1411,14 +1243,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1985,
     "activeTo": null,
@@ -1471,14 +1295,6 @@
     "us",
     "de",
     "jp"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1989,
@@ -1541,13 +1357,6 @@
     "au",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2012,
     "activeTo": null,
@@ -1598,14 +1407,6 @@
     "us",
     "gb",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2008,
@@ -1659,14 +1460,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1994,
     "activeTo": null,
@@ -1719,13 +1512,6 @@
     "se",
     "de",
     "es"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1989,
@@ -1784,14 +1570,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1975,
     "activeTo": 1991,
@@ -1844,14 +1622,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1976,
     "activeTo": 1980,
@@ -1903,13 +1673,6 @@
     "gb",
     "ie",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1983,
@@ -1970,14 +1733,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1991,
     "activeTo": null,
@@ -2029,13 +1784,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": 2009,
@@ -2086,14 +1834,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1971,
@@ -2153,13 +1893,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1987,
     "activeTo": 1997,
@@ -2213,13 +1946,6 @@
     "es",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": null,
@@ -2270,14 +1996,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1993,
@@ -2337,14 +2055,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": null,
@@ -2396,13 +2106,6 @@
     "gb",
     "us",
     "es"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1996,
@@ -2463,14 +2166,6 @@
     "us",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1988,
     "activeTo": null,
@@ -2530,14 +2225,6 @@
     "us",
     "ie",
     "jp"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1983,
@@ -2601,14 +2288,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2000,
     "activeTo": null,
@@ -2660,14 +2339,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -2718,14 +2389,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2000,
@@ -2783,14 +2446,6 @@
     "us",
     "gb",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1986,
@@ -2850,14 +2505,6 @@
     "gb",
     "us",
     "ie"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1978,
@@ -2919,14 +2566,6 @@
     "de",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1995,
     "activeTo": null,
@@ -2980,14 +2619,6 @@
     "de",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1999,
     "activeTo": null,
@@ -3037,14 +2668,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1993,
@@ -3096,14 +2719,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1996,
@@ -3163,13 +2778,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2015,
     "activeTo": null,
@@ -3220,13 +2828,6 @@
    "knownIn": [
     "us",
     "ca"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2014,
@@ -3279,13 +2880,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2017,
     "activeTo": null,
@@ -3336,14 +2930,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2017,
@@ -3397,13 +2983,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2015,
     "activeTo": null,
@@ -3454,13 +3033,6 @@
    "knownIn": [
     "au",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2020,
@@ -3513,13 +3085,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2021,
     "activeTo": null,
@@ -3571,14 +3136,6 @@
     "be",
     "nl"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2024,
     "activeTo": null,
@@ -3626,13 +3183,6 @@
    "openness": 1,
    "knownIn": [
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2012,
@@ -3684,13 +3234,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2018,
     "activeTo": null,
@@ -3739,13 +3282,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2012,
@@ -3796,13 +3332,6 @@
    "openness": 1,
    "knownIn": [
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2024,
@@ -3856,13 +3385,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2009,
     "activeTo": null,
@@ -3914,13 +3436,6 @@
     "us",
     "gb",
     "mx"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2008,
@@ -3975,13 +3490,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2014,
     "activeTo": null,
@@ -4034,14 +3542,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1960,
     "activeTo": 1970,
@@ -4091,14 +3591,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1968,
@@ -4150,13 +3642,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1962,
     "activeTo": null,
@@ -4206,14 +3691,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1964,
@@ -4274,14 +3751,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1966,
     "activeTo": 1970,
@@ -4331,14 +3800,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1970,
@@ -4392,14 +3853,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1972,
@@ -4455,14 +3908,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1960,
     "activeTo": null,
@@ -4515,14 +3960,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1964,
     "activeTo": 2016,
@@ -4570,13 +4007,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1963,
@@ -4627,13 +4057,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1968,
@@ -4692,13 +4115,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1973,
     "activeTo": null,
@@ -4750,13 +4166,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1954,
@@ -4810,14 +4219,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1969,
@@ -4876,13 +4277,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1968,
     "activeTo": 2001,
@@ -4933,13 +4327,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1987,
     "activeTo": 1994,
@@ -4987,14 +4374,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1990,
@@ -5046,14 +4425,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1983,
     "activeTo": null,
@@ -5103,14 +4474,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1976,
@@ -5162,14 +4525,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -5219,13 +4574,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1997,
@@ -5280,13 +4628,6 @@
     "ca",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2001,
     "activeTo": null,
@@ -5336,13 +4677,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1985,
@@ -5394,13 +4728,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2001,
     "activeTo": null,
@@ -5451,13 +4778,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": 1972,
@@ -5507,13 +4827,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1977,
@@ -5571,13 +4884,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1991,
@@ -5638,13 +4944,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1971,
     "activeTo": null,
@@ -5701,14 +5000,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1966,
@@ -5769,13 +5060,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": 1999,
@@ -5834,13 +5118,6 @@
     "us",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": 1977,
@@ -5894,13 +5171,6 @@
     "de",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": null,
@@ -5952,13 +5222,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2005,
@@ -6019,13 +5282,6 @@
     "ie",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1986,
     "activeTo": null,
@@ -6076,14 +5332,6 @@
     "gb",
     "ca",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2011,
@@ -6136,14 +5384,6 @@
     "us",
     "gb",
     "ca"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2005,
@@ -6202,14 +5442,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1970,
     "activeTo": 2013,
@@ -6261,14 +5493,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1985,
     "activeTo": 2000,
@@ -6319,14 +5543,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1969,
@@ -6380,13 +5596,6 @@
     "gb",
     "us",
     "jp"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1968,
@@ -6445,13 +5654,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1969,
@@ -6517,14 +5719,6 @@
     "gb",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2009,
     "activeTo": 2010,
@@ -6577,13 +5771,6 @@
     "de",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1968,
     "activeTo": null,
@@ -6635,14 +5822,6 @@
     "ie",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1963,
@@ -6698,13 +5877,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1965,
     "activeTo": 1990,
@@ -6757,14 +5929,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1958,
@@ -6819,13 +5983,6 @@
     "de",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1968,
     "activeTo": 2011,
@@ -6873,14 +6030,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1964,
@@ -6934,13 +6083,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": null,
@@ -6992,13 +6134,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1941,
     "activeTo": 1983,
@@ -7046,14 +6181,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1953,
@@ -7104,14 +6231,6 @@
     "us",
     "gb",
     "ca"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2014,
@@ -7164,14 +6283,6 @@
     "gb",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1999,
     "activeTo": null,
@@ -7222,13 +6333,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2015,
@@ -7281,13 +6385,6 @@
     "us",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": null,
@@ -7338,13 +6435,6 @@
    "knownIn": [
     "ca",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2004,
@@ -7398,14 +6488,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -7458,13 +6540,6 @@
     "de",
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2006,
@@ -7524,13 +6599,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2017,
     "activeTo": null,
@@ -7582,14 +6650,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2010,
@@ -7643,13 +6703,6 @@
     "de",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": null,
@@ -7699,13 +6752,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1972,
@@ -7764,14 +6810,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1962,
     "activeTo": null,
@@ -7821,14 +6859,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1975,
@@ -7881,14 +6911,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1961,
     "activeTo": null,
@@ -7938,14 +6960,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1961,
@@ -8001,14 +7015,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1970,
     "activeTo": null,
@@ -8058,13 +7064,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1956,
@@ -8116,13 +7115,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1953,
     "activeTo": 1988,
@@ -8172,13 +7164,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1961,
@@ -8230,13 +7215,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": 2022,
@@ -8286,13 +7264,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1965,
@@ -8347,13 +7318,6 @@
     "au",
     "ie"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -8404,13 +7368,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1978,
     "activeTo": null,
@@ -8460,13 +7417,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1980,
@@ -8519,14 +7469,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1977,
@@ -8584,13 +7526,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1981,
@@ -8650,14 +7585,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1998,
     "activeTo": null,
@@ -8707,14 +7634,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1974,
@@ -8773,13 +7692,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2013,
     "activeTo": null,
@@ -8833,13 +7745,6 @@
     "gb",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1992,
     "activeTo": null,
@@ -8890,13 +7795,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2009,
     "activeTo": null,
@@ -8946,13 +7844,6 @@
     "us",
     "ca",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1976,
@@ -9012,13 +7903,6 @@
     "gb",
     "ie",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1978,
@@ -9087,14 +7971,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1977,
     "activeTo": null,
@@ -9144,14 +8020,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1980,
@@ -9218,13 +8086,6 @@
     "ie",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2005,
     "activeTo": null,
@@ -9275,13 +8136,6 @@
     "nz",
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1985,
@@ -9339,13 +8193,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1993,
@@ -9405,13 +8252,6 @@
     "fr",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2002,
     "activeTo": null,
@@ -9459,14 +8299,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1973,
@@ -9525,13 +8357,6 @@
    "knownIn": [
     "gb",
     "ie"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1976,
@@ -9592,14 +8417,6 @@
     "us",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1972,
     "activeTo": 2006,
@@ -9653,14 +8470,6 @@
     "ie",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1978,
     "activeTo": null,
@@ -9712,14 +8521,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1995,
     "activeTo": 2013,
@@ -9768,14 +8569,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1961,
@@ -9836,14 +8629,6 @@
     "gb",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1966,
     "activeTo": null,
@@ -9896,13 +8681,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1958,
@@ -9958,14 +8736,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1958,
     "activeTo": 2019,
@@ -10018,14 +8788,6 @@
    "knownIn": [
     "gb",
     "ie"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1978,
@@ -10083,14 +8845,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1998,
     "activeTo": 2010,
@@ -10143,14 +8897,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1968,
     "activeTo": 1980,
@@ -10200,14 +8946,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1972,
@@ -10266,14 +9004,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1970,
     "activeTo": null,
@@ -10323,13 +9053,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1955,
@@ -10381,14 +9104,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1954,
     "activeTo": null,
@@ -10438,13 +9153,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1970,
@@ -10497,14 +9205,6 @@
     "ca",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2007,
     "activeTo": null,
@@ -10555,13 +9255,6 @@
    "knownIn": [
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2009,
     "activeTo": null,
@@ -10611,14 +9304,6 @@
    "openness": 2,
    "knownIn": [
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2021,
@@ -10672,13 +9357,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2014,
     "activeTo": null,
@@ -10729,14 +9407,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2016,
     "activeTo": null,
@@ -10785,13 +9455,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2011,
@@ -10845,13 +9508,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2017,
     "activeTo": null,
@@ -10904,14 +9560,6 @@
     "us",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2017,
     "activeTo": null,
@@ -10963,13 +9611,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -11019,13 +9660,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1974,
@@ -11079,14 +9713,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1976,
     "activeTo": 1986,
@@ -11136,13 +9762,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1975,
@@ -11206,14 +9825,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1977,
     "activeTo": null,
@@ -11269,14 +9880,6 @@
     "fr",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1974,
     "activeTo": null,
@@ -11327,13 +9930,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1987,
     "activeTo": null,
@@ -11383,13 +9979,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1992,
@@ -11448,13 +10037,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2001,
     "activeTo": null,
@@ -11511,13 +10093,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 2001,
@@ -11576,12 +10151,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover"
-   ],
    "era": {
     "activeFrom": 2002,
     "activeTo": null,
@@ -11631,13 +10200,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 2004,
@@ -11690,13 +10252,6 @@
     "gb",
     "ie"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1972,
     "activeTo": 1982,
@@ -11747,13 +10302,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1976,
@@ -11815,14 +10363,6 @@
     "de",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2009,
     "activeTo": null,
@@ -11873,14 +10413,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1976,
@@ -11934,14 +10466,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1976,
     "activeTo": 1996,
@@ -11994,14 +10518,6 @@
     "gb",
     "ca",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1994,
@@ -12063,14 +10579,6 @@
     "de",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -12125,14 +10633,6 @@
     "us",
     "gb",
     "fr"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1967,
@@ -12193,14 +10693,6 @@
     "gb",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1980,
     "activeTo": null,
@@ -12260,13 +10752,6 @@
     "ca",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1988,
     "activeTo": 1996,
@@ -12319,13 +10804,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": null,
@@ -12377,14 +10855,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1973,
@@ -12445,14 +10915,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1979,
     "activeTo": 2015,
@@ -12511,14 +10973,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1980,
     "activeTo": 1985,
@@ -12568,14 +11022,6 @@
     "gb",
     "us",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1976,
@@ -12641,14 +11087,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1977,
     "activeTo": null,
@@ -12712,14 +11150,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1977,
     "activeTo": null,
@@ -12772,13 +11202,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1977,
     "activeTo": 1999,
@@ -12829,13 +11252,6 @@
    "knownIn": [
     "gb",
     "ie"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1975,
@@ -12894,14 +11310,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1977,
@@ -12962,14 +11370,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1987,
     "activeTo": 2003,
@@ -13021,14 +11421,6 @@
     "gb",
     "us",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1978,
@@ -13094,14 +11486,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2004,
     "activeTo": null,
@@ -13154,14 +11538,6 @@
     "us",
     "ie"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2019,
     "activeTo": null,
@@ -13213,14 +11589,6 @@
     "ca",
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2001,
@@ -13281,14 +11649,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1977,
     "activeTo": null,
@@ -13338,13 +11698,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1980,
@@ -13397,13 +11750,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1977,
@@ -13479,14 +11825,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1978,
     "activeTo": null,
@@ -13544,14 +11882,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1990,
     "activeTo": null,
@@ -13602,14 +11932,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1991,
@@ -13670,14 +11992,6 @@
     "gb",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1997,
     "activeTo": null,
@@ -13735,14 +12049,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1992,
@@ -13813,14 +12119,6 @@
     "us",
     "ie"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1977,
     "activeTo": 2022,
@@ -13886,13 +12184,6 @@
     "gb",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1983,
     "activeTo": 2024,
@@ -13945,13 +12236,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2016,
     "activeTo": null,
@@ -14002,14 +12286,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2005,
@@ -14063,14 +12339,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2016,
     "activeTo": null,
@@ -14122,14 +12390,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2017,
     "activeTo": null,
@@ -14180,14 +12440,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2010,
@@ -14241,14 +12493,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -14300,14 +12544,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2014,
     "activeTo": null,
@@ -14356,13 +12592,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2001,
@@ -14414,13 +12643,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2009,
@@ -14480,13 +12702,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": 2017,
@@ -14537,13 +12752,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2018,
@@ -14598,14 +12806,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2015,
     "activeTo": null,
@@ -14655,13 +12855,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1968,
@@ -14725,13 +12918,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1975,
     "activeTo": null,
@@ -14782,13 +12968,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1981,
     "activeTo": null,
@@ -14837,13 +13016,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1969,
@@ -14895,13 +13067,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1975,
     "activeTo": 2015,
@@ -14951,13 +13116,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1981,
@@ -15016,13 +13174,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1983,
     "activeTo": null,
@@ -15080,13 +13231,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1981,
     "activeTo": null,
@@ -15141,14 +13285,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1994,
@@ -15207,13 +13343,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -15271,13 +13400,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1999,
     "activeTo": null,
@@ -15328,13 +13450,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1979,
     "activeTo": 2025,
@@ -15384,14 +13499,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1991,
@@ -15451,12 +13558,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1995,
     "activeTo": null,
@@ -15510,13 +13611,6 @@
     "de",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -15567,13 +13661,6 @@
     "gb",
     "de",
     "ca"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1987,
@@ -15634,14 +13721,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2000,
     "activeTo": null,
@@ -15689,14 +13768,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1988,
@@ -15748,14 +13819,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1990,
@@ -15810,13 +13873,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1994,
     "activeTo": null,
@@ -15869,14 +13925,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -15926,14 +13974,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1979,
@@ -15995,14 +14035,6 @@
     "au",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1985,
     "activeTo": null,
@@ -16062,14 +14094,6 @@
     "de",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": 2010,
@@ -16122,14 +14146,6 @@
     "de",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1987,
     "activeTo": 1995,
@@ -16179,14 +14195,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1983,
@@ -16240,14 +14248,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1982,
     "activeTo": null,
@@ -16300,14 +14300,6 @@
     "de",
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1984,
@@ -16368,14 +14360,6 @@
     "de",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1995,
     "activeTo": null,
@@ -16435,13 +14419,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": 2013,
@@ -16493,14 +14470,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1989,
@@ -16562,14 +14531,6 @@
     "de",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1987,
     "activeTo": null,
@@ -16622,13 +14583,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1993,
     "activeTo": null,
@@ -16680,13 +14634,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1990,
@@ -16747,13 +14694,6 @@
     "gb",
     "br"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1988,
     "activeTo": null,
@@ -16807,14 +14747,6 @@
     "br",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1983,
     "activeTo": 2001,
@@ -16867,14 +14799,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1981,
     "activeTo": null,
@@ -16925,14 +14849,6 @@
     "gb",
     "de",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1985,
@@ -16992,13 +14908,6 @@
     "de",
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1990,
@@ -17060,14 +14969,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1991,
     "activeTo": null,
@@ -17120,13 +15021,6 @@
     "de",
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1984,
@@ -17194,14 +15088,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1992,
     "activeTo": null,
@@ -17254,13 +15140,6 @@
     "jp",
     "br",
     "fi"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1984,
@@ -17316,13 +15195,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -17375,13 +15247,6 @@
     "de",
     "jp",
     "br"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1994,
@@ -17436,13 +15301,6 @@
     "jp",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1999,
     "activeTo": null,
@@ -17496,13 +15354,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1978,
     "activeTo": null,
@@ -17554,14 +15405,6 @@
     "us",
     "de",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2006,
@@ -17615,13 +15458,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2017,
     "activeTo": null,
@@ -17674,13 +15510,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": null,
@@ -17731,13 +15560,6 @@
    "knownIn": [
     "us",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2012,
@@ -17791,14 +15613,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": 2026,
@@ -17850,14 +15664,6 @@
     "gb",
     "de",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2014,
@@ -17911,13 +15717,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2014,
     "activeTo": null,
@@ -17967,13 +15766,6 @@
    "knownIn": [
     "us",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2015,
@@ -18026,13 +15818,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2015,
     "activeTo": null,
@@ -18082,13 +15867,6 @@
    "knownIn": [
     "us",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2018,
@@ -18141,14 +15919,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1959,
     "activeTo": null,
@@ -18199,13 +15969,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": 2016,
@@ -18255,14 +16018,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1964,
@@ -18317,14 +16072,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1954,
     "activeTo": 2003,
@@ -18374,13 +16121,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1956,
@@ -18454,14 +16194,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1956,
     "activeTo": null,
@@ -18512,14 +16244,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1957,
@@ -18572,13 +16296,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1968,
@@ -18651,14 +16368,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1965,
     "activeTo": 1995,
@@ -18709,13 +16418,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1958,
     "activeTo": null,
@@ -18765,13 +16467,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1958,
@@ -18829,14 +16524,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1983,
     "activeTo": null,
@@ -18890,14 +16577,6 @@
     "de",
     "fr"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1971,
     "activeTo": null,
@@ -18948,14 +16627,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1965,
@@ -19010,14 +16681,6 @@
     "ie",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1971,
     "activeTo": 2020,
@@ -19070,14 +16733,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1991,
     "activeTo": 2003,
@@ -19129,14 +16784,6 @@
     "ca",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1999,
     "activeTo": null,
@@ -19187,14 +16834,6 @@
     "gb",
     "ca",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2012,
@@ -19249,14 +16888,6 @@
     "ca",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2015,
     "activeTo": null,
@@ -19309,14 +16940,6 @@
     "gb",
     "ca",
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2014,
@@ -19372,14 +16995,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -19433,13 +17048,6 @@
     "au",
     "fr"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1991,
     "activeTo": 1997,
@@ -19491,14 +17099,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1964,
     "activeTo": 1973,
@@ -19549,14 +17149,6 @@
    "knownIn": [
     "us",
     "ca"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1966,
@@ -19613,13 +17205,6 @@
     "us",
     "fr"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1968,
     "activeTo": 1974,
@@ -19671,14 +17256,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1963,
     "activeTo": 1973,
@@ -19729,14 +17306,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1964,
@@ -19790,14 +17359,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": null,
@@ -19848,14 +17409,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1969,
@@ -19910,13 +17463,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": 2003,
@@ -19967,14 +17513,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1989,
@@ -20035,14 +17573,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1991,
     "activeTo": null,
@@ -20094,13 +17624,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1965,
     "activeTo": 1997,
@@ -20150,14 +17673,6 @@
     "us",
     "ca",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1965,
@@ -20210,13 +17725,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1993,
     "activeTo": null,
@@ -20268,13 +17776,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2018,
     "activeTo": 2019,
@@ -20325,14 +17826,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1967,
@@ -20392,14 +17885,6 @@
     "gb",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": 2011,
@@ -20457,14 +17942,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1968,
@@ -20528,14 +18005,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1984,
     "activeTo": null,
@@ -20584,13 +18053,6 @@
    "openness": 1,
    "knownIn": [
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1953,
@@ -20644,14 +18106,6 @@
     "us",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1962,
     "activeTo": 2021,
@@ -20702,13 +18156,6 @@
     "ie",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1962,
@@ -20761,13 +18208,6 @@
     "gb",
     "ie"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1969,
     "activeTo": null,
@@ -20816,13 +18256,6 @@
    "openness": 1,
    "knownIn": [
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1955,
@@ -20883,13 +18316,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2003,
     "activeTo": null,
@@ -20942,14 +18368,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2006,
     "activeTo": null,
@@ -21001,13 +18419,6 @@
     "us",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2008,
     "activeTo": null,
@@ -21058,14 +18469,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2000,
@@ -21121,14 +18524,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2008,
     "activeTo": null,
@@ -21181,14 +18576,6 @@
     "ca",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -21240,13 +18627,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2015,
     "activeTo": null,
@@ -21295,14 +18675,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2018,
@@ -21355,14 +18727,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2007,
     "activeTo": null,
@@ -21414,14 +18778,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": null,
@@ -21472,14 +18828,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2013,
     "activeTo": null,
@@ -21528,14 +18876,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2005,
@@ -21586,13 +18926,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1965,
@@ -21646,13 +18979,6 @@
     "us",
     "gb",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1968,
@@ -21711,14 +19037,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1975,
     "activeTo": null,
@@ -21768,13 +19086,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1967,
@@ -21838,13 +19149,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1994,
     "activeTo": null,
@@ -21895,13 +19199,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1990,
     "activeTo": null,
@@ -21951,14 +19248,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1975,
@@ -22012,13 +19301,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1970,
@@ -22079,13 +19361,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1972,
     "activeTo": null,
@@ -22143,13 +19418,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1985,
     "activeTo": null,
@@ -22197,14 +19465,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1968,
@@ -22279,14 +19539,6 @@
     "us",
     "nl"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1987,
     "activeTo": null,
@@ -22347,14 +19599,6 @@
     "mx",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2001,
     "activeTo": null,
@@ -22414,13 +19658,6 @@
     "nl",
     "jp",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1971,
@@ -22486,13 +19723,6 @@
     "de",
     "es"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1967,
     "activeTo": null,
@@ -22542,13 +19772,6 @@
     "gb",
     "us",
     "ca"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1964,
@@ -22604,14 +19827,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2010,
     "activeTo": null,
@@ -22665,13 +19880,6 @@
     "de",
     "es"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1975,
     "activeTo": 1990,
@@ -22719,13 +19927,6 @@
    "openness": 2,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1964,
@@ -22778,14 +19979,6 @@
     "gb",
     "it",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1967,
@@ -22851,14 +20044,6 @@
     "us",
     "it"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1970,
     "activeTo": 1980,
@@ -22910,14 +20095,6 @@
     "de",
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1968,
@@ -22973,14 +20150,6 @@
     "de",
     "nl"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1981,
     "activeTo": 1991,
@@ -23032,14 +20201,6 @@
     "gb",
     "de",
     "jp"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1968,
@@ -23093,14 +20254,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1969,
     "activeTo": null,
@@ -23153,14 +20306,6 @@
     "us",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2015,
     "activeTo": null,
@@ -23210,14 +20355,6 @@
     "gb",
     "us",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1967,
@@ -23278,13 +20415,6 @@
     "gb",
     "de",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1969,
@@ -23352,14 +20482,6 @@
     "de",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1969,
     "activeTo": null,
@@ -23420,14 +20542,6 @@
     "fr",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2004,
     "activeTo": null,
@@ -23480,14 +20594,6 @@
     "gb",
     "de",
     "in"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1971,
@@ -23549,14 +20655,6 @@
     "gb",
     "nl"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2001,
     "activeTo": null,
@@ -23609,14 +20707,6 @@
     "de",
     "us",
     "nl"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2007,
@@ -23671,14 +20761,6 @@
     "gb",
     "nl"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2001,
     "activeTo": null,
@@ -23730,13 +20812,6 @@
     "gb",
     "nl",
     "de"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1990,
@@ -23791,14 +20866,6 @@
     "de",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2007,
     "activeTo": null,
@@ -23849,14 +20916,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2009,
@@ -23909,14 +20968,6 @@
     "us",
     "ca",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2009,
@@ -23971,14 +21022,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2011,
     "activeTo": null,
@@ -24030,14 +21073,6 @@
     "us",
     "ca",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2008,
@@ -24091,14 +21126,6 @@
     "gb",
     "jp"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2014,
     "activeTo": null,
@@ -24150,14 +21177,6 @@
     "us",
     "de",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2006,
@@ -24212,14 +21231,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2012,
     "activeTo": 2022,
@@ -24273,13 +21284,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2003,
     "activeTo": null,
@@ -24329,14 +21333,6 @@
     "gb",
     "de",
     "nl"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2003,
@@ -24397,14 +21393,6 @@
     "de",
     "nl"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2002,
     "activeTo": null,
@@ -24456,14 +21444,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2002,
     "activeTo": 2019,
@@ -24513,14 +21493,6 @@
    "openness": 3,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1964,
@@ -24575,13 +21547,6 @@
     "de",
     "au"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
-   ],
    "era": {
     "activeFrom": 1989,
     "activeTo": null,
@@ -24631,13 +21596,6 @@
    "openness": 1,
    "knownIn": [
     "worldwide"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover"
    ],
    "era": {
     "activeFrom": 1994,
@@ -24689,14 +21647,6 @@
    "knownIn": [
     "worldwide"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1996,
     "activeTo": null,
@@ -24747,13 +21697,6 @@
    "knownIn": [
     "us",
     "gb"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2000,
@@ -24814,14 +21757,6 @@
     "gb",
     "de"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1985,
     "activeTo": 2019,
@@ -24870,13 +21805,6 @@
    "knownIn": [
     "gb",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1997,
@@ -24928,13 +21856,6 @@
     "no",
     "de",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1991,
@@ -24994,13 +21915,6 @@
     "de",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1984,
     "activeTo": null,
@@ -25059,13 +21973,6 @@
     "no",
     "de",
     "us"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1991,
@@ -25131,14 +22038,6 @@
     "gb",
     "ca"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1994,
     "activeTo": null,
@@ -25188,14 +22087,6 @@
    "openness": 2,
    "knownIn": [
     "il"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2014,
@@ -25248,13 +22139,6 @@
    "knownIn": [
     "il"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2009,
     "activeTo": null,
@@ -25304,13 +22188,6 @@
    "openness": 1,
    "knownIn": [
     "il"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2017,
@@ -25362,14 +22239,6 @@
    "knownIn": [
     "il"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2006,
     "activeTo": null,
@@ -25419,14 +22288,6 @@
    "openness": 2,
    "knownIn": [
     "il"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2007,
@@ -25478,14 +22339,6 @@
    "knownIn": [
     "il"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 1992,
     "activeTo": null,
@@ -25535,14 +22388,6 @@
    "openness": 2,
    "knownIn": [
     "il"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 1992,
@@ -25594,14 +22439,6 @@
    "knownIn": [
     "il"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2005,
     "activeTo": 2010,
@@ -25651,13 +22488,6 @@
    "openness": 1,
    "knownIn": [
     "il"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2018,
@@ -25711,13 +22541,6 @@
     "us",
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2021,
     "activeTo": null,
@@ -25770,14 +22593,6 @@
     "fr",
     "us"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "curate",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2019,
     "activeTo": null,
@@ -25828,13 +22643,6 @@
    "knownIn": [
     "gb"
    ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
-   ],
    "era": {
     "activeFrom": 2023,
     "activeTo": null,
@@ -25884,13 +22692,6 @@
    "openness": 1,
    "knownIn": [
     "au"
-   ],
-   "events": [
-    "recommend",
-    "headline",
-    "cite",
-    "cover",
-    "support"
    ],
    "era": {
     "activeFrom": 2024,

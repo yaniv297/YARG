@@ -8,6 +8,8 @@ The real musicians who can turn up in a career's events (S4 "Real artists"): rec
 4. **Save the answer:** put ChatGPT's reply in `replies/batch-01.csv` (and so on). The ``` fences can stay. Or paste it to Claude.
 5. **Import:** `python3 band-career/artist-rating/import_artists.py`. It checks every reply and writes `Assets/StreamingAssets/BandCareer/real_artists.json`. It prints errors, calibration drift, years that disagree with the draft and low-confidence artists. `--check` validates without writing.
 
+**Correction pass** (re-rate a few columns for everyone): `python3 band-career/artist-rating/make_batches.py --fix acclaim,known_in` writes `batches/fix-acclaim-known-in.md`. Put ChatGPT's reply in `replies/fix-<anything>.csv` (header `artist_key,name,<columns>`). The import applies it after the full replies and before `overrides.csv`, and warns about any artist it left out. `roles` stopped being a column on 2026-12-16 (the game derives event chances, T80); old replies keep it and it's ignored.
+
 To fix a value by hand, add a row to `overrides.csv` (`artist_key,field,value`, where field is any reply column, e.g. `pavement,stature,3` or `pavement,roles,recommend;curate`) and import again.
 
 Test: `python3 band-career/artist-rating/test_import_artists.py` imports fake replies into a temp folder and checks that bad headers, unknown names, out-of-range values, unknown roles and branches, bad years and bad overrides are rejected. It never touches `real_artists.json`.

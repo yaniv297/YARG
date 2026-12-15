@@ -92,7 +92,11 @@ namespace BandCareer.Sim
         public int Openness;
         /// <summary>Where they are especially well known: two-letter country codes, or "worldwide".</summary>
         public List<string> KnownIn = new List<string>();
-        /// <summary>Roles they can take: recommend, headline, cite, curate, cover, support.</summary>
+        /// <summary>
+        /// Optional artist-specific limit on roles (recommend, headline, cite, curate, cover, support). Empty = any
+        /// role: since 2026-12-16 roles aren't rated, and how likely an artist is to take each event comes from their
+        /// other numbers (T80).
+        /// </summary>
         public List<string> Events = new List<string>();
         public RealArtistEra Era = new RealArtistEra();
         /// <summary>high, medium or low.</summary>
@@ -106,7 +110,7 @@ namespace BandCareer.Sim
         public int Affinity(string sceneId) => sceneId != null && Affinities.TryGetValue(sceneId, out var v) ? v : 0;
         public int CredibilityIn(string sceneId) => sceneId != null && Credibility.TryGetValue(sceneId, out var v) ? v : 0;
         public bool KnownInCountry(string country) => KnownIn.Contains("worldwide") || (country != null && KnownIn.Contains(country.ToLowerInvariant()));
-        public bool Takes(string role) => role == null || Events.Contains(role);
+        public bool Takes(string role) => role == null || Events.Count == 0 || Events.Contains(role);
     }
 
     /// <summary>The years the artist was really active. All-time fantasy doesn't read it; later world options will.</summary>

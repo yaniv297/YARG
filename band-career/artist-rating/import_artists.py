@@ -26,6 +26,7 @@ REPLIES = HERE / "replies"
 OVERRIDES = HERE / "overrides.csv"  # artist_key,field,value
 CONFIDENCE = {"high", "medium", "low"}
 ROLE_IDS = [r for r, _ in ROLES]
+LEGACY_COLUMNS = {"roles"}
 FIRST_YEAR, LAST_YEAR = 1900, 2030
 DRIFT_WARN = {"small": 2, "sound_leaning": 3, "stature": 2}  # calibration drift worth a look
 
@@ -193,9 +194,12 @@ def main():
     errors, warnings, rated = [], [], {}
 
     for path in sorted(args.replies.glob("*.csv")):
+        if path.name.startswith("fix-"):
+            continue  # correction passes, applied below
         table = read_reply(path)
         head = [h.strip().lower() for h in table[0]] if table else []
-        unknown = [h for h in head if h not in cols]
+        # `roles` was a column until 2026-12-16; old replies keep it and it's ignored (the game derives event chances)
+        unknown = [h for h in head if h not in cols and h not in LEGACY_COLUMNS]
         lacking = [c for c in cols if c not in head]
         if unknown or lacking or len(set(head)) != len(head):
             errors.append(f"{path.name}: header doesn't match the guide (unknown: {unknown}, missing: {lacking})")
@@ -227,6 +231,40 @@ def main():
                     warnings.append(f"{where}: calibration drift on {draft[key]['name']}: {d}")
                 continue
             rated[key] = {"values": values, "source": path.stem, "overridden": []}
+
+    # Correction passes (replies/fix-*.csv): artist_key, optional name, and some rated columns. They replace
+    # those columns after the full replies and before overrides.csv.
+    for path in sorted(args.replies.glob("fix-*.csv")):
+        table = read_reply(path)
+        head = [h.strip().lower() for h in table[0]] if table else []
+        fixed = [h for h in head if h not in ("artist_key", "name")]
+        unknown = [h for h in fixed if h not in cols]
+        if "artist_key" not in head or not fixed or unknown or len(set(head)) != len(head):
+            errors.append(f"{path.name}: a fix header needs artist_key and rated columns (unknown: {unknown})")
+            continue
+        seen = set()
+        for n, raw in enumerate(table[1:], 2):
+            where = f"{path.name} line {n}"
+            if len(raw) != len(head):
+                errors.append(f"{where}: {len(raw)} columns, expected {len(head)}")
+                continue
+            row = dict(zip(head, raw))
+            key = row["artist_key"].strip()
+            if key not in rated:
+                errors.append(f"{where}: {key!r} isn't rated (or isn't in the draft)")
+                continue
+            if key in seen:
+                continue
+            seen.add(key)
+            for c in fixed:
+                try:
+                    rated[key]["values"][c] = fields.parse(c, row[c])
+                except ValueError as e:
+                    errors.append(f"{where} ({key}): {e}")
+        missed = [draft[k]["name"] for k in rated if k in wanted and k not in seen]
+        if missed:
+            warnings.append(f"{path.name}: {len(missed)} rated artists not in this fix, they keep their old "
+                            f"{', '.join(fixed)}: {', '.join(missed[:20])}{' ...' if len(missed) > 20 else ''}")
 
     if args.overrides.exists():
         with args.overrides.open(newline="", encoding="utf-8") as f:
@@ -288,7 +326,6 @@ def main():
             "crossScene": v["cross_scene"],
             "openness": v["openness"],
             "knownIn": v["known_in"],
-            "events": v["roles"],
             "era": {
                 "activeFrom": era["active_from"],
                 "activeTo": None if era["active_to"] == "active" else era["active_to"],

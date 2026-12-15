@@ -35,6 +35,27 @@ ROLES = [
     ("cover", "plays one of the band's songs live or records it"),
     ("support", "opens a show the band headlines (mostly small acts, or a big one doing a favour)"),
 ]
+# Shared by the full guide and the fix batches (2026-12-16: stricter anchors after the first pass came back generous).
+COLUMN_TEXT = {
+    "acclaim": (
+        "| `acclaim` | **Artistic reputation**: broad standing among critics and other musicians, across all scenes and"
+        " apart from sales. A measurement, not a compliment: 0 doesn't mean bad music, only that their reputation"
+        " carries no special artistic authority. **0** limited broader critical or artistic recognition (Dirty Honey,"
+        " Vaudeville Smash). **1** respected but not especially celebrated artistically (Royal Blood, The Sheepdogs,"
+        " Joe Bonamassa). **2** substantial critical recognition or artistic influence (Suede, The National, The"
+        " Breeders). **3** exceptional artistic standing or historically significant influence (David Bowie, Bob Dylan,"
+        " Television, Kate Bush, Fugazi). Keep 3 genuinely prestigious, even though this list is full of acclaimed"
+        " artists. Not scene credibility: a specialist trusted inside one community without broad critical"
+        " recognition stays 0 or 1 here. Size doesn't matter either way: Silver Jews can be 3. | 0-3 |"),
+    "known_in": (
+        "| `known_in` | **Distinctive geographic strength**: where they are *disproportionately* popular compared with"
+        " elsewhere, usually their home market or a country that took to them unusually strongly. Not every country"
+        " where they tour or have a following. Pulp `gb`, The Tragically Hip `ca`, Rammstein `de`, The Chills `nz`,"
+        " Manic Street Preachers `gb`, Aviv Guedj `il`. Lowercase two-letter country codes separated by `;`, usually"
+        " one, at most three. `worldwide` only for artists equally huge everywhere (The Beatles), and then alone."
+        " | codes |"),
+}
+
 STATURE = [
     (1, "cult", "a small, devoted following; mostly known to people who dig deep"),
     (2, "underground", "known across their scene, club and small-festival level"),
@@ -66,7 +87,7 @@ def header(scenes):
     return ",".join(
         ["artist_key", "name"] + [f"aff_{i}" for i in ids] + ["branches", "sound_leaning", "stature", "acclaim"]
         + [f"cred_{i}" for i in ids]
-        + ["cross_scene", "openness", "known_in", "roles", "active_from", "active_to", "breaks", "confidence", "note"])
+        + ["cross_scene", "openness", "known_in", "active_from", "active_to", "breaks", "confidence", "note"])
 
 
 def guide(scenes):
@@ -110,9 +131,7 @@ def guide(scenes):
         "| `sound_leaning` | How experimental or conventional their music is, across the career. 0 very experimental,"
         " 10 very conventional. Captain Beefheart and His Magic Band about 1, Bon Jovi about 9. | 0-10 |",
         "| `stature` | **Reach**: their real commercial size at their peak. See the scale below. | 1-5 |",
-        "| `acclaim` | **Artistic reputation**: their standing among critics and other musicians, across all scenes and"
-        " apart from sales. 0 little regard, 1 respected, 2 highly regarded, 3 among the most admired of their time."
-        " Silver Jews and Michael Jackson can both be 3; a big-selling act can be 0 or 1. | 0-3 |",
+        COLUMN_TEXT["acclaim"],
         f"| `cred_{ids[0]}` ... `cred_{ids[-1]}` | **Credibility**, one column per scene: how much that scene's"
         " listeners trust the artist's taste, apart from fame. 0 their word means nothing there, 1 some respect,"
         " 2 well respected, 3 a trusted figure whose nod makes fans go and listen. A small artist can be 3 (Stephen"
@@ -123,10 +142,7 @@ def guide(scenes):
         "| `openness` | How readily they reach outside their own music: championing, touring with or collaborating with"
         " artists unlike them. A game tendency, so base it on their real record and guess where you have to. 0 stays"
         " in their lane, 1 now and then, 2 often, 3 famously open (David Bowie, Dave Grohl). | 0-3 |",
-        "| `known_in` | Where they are especially well known, as lowercase two-letter country codes separated by `;`"
-        " (`gb;ie`, `il`, `us;ca`), or `worldwide` for artists big everywhere. At least one value. | codes |",
-        "| `roles` | The events the artist could believably take, separated by `;`. See the list below. Most artists"
-        " can `recommend`; leave a role out only when it really wouldn't fit. | role ids |",
+        COLUMN_TEXT["known_in"],
         "| `active_from` | First year the artist was active. | year |",
         "| `active_to` | Last year active, or `active` if still going. | year or `active` |",
         "| `breaks` | Splits and returns as `split-return` year pairs separated by `;`, e.g. `1996-2014`. Empty if none."
@@ -145,7 +161,9 @@ def guide(scenes):
         lines.append(f"- **{n} {word}**: {what}.")
     lines += [
         "",
-        "## Roles",
+        "## The events (for context; not a column)",
+        "",
+        "The game works out how likely each artist is to do each of these from your other numbers.",
         "",
     ]
     for rid, what in ROLES:
@@ -183,12 +201,60 @@ def artist_line(row, scene_names):
     return "- " + " ".join(bits)
 
 
+def fix_batch(columns):
+    """One prompt that re-rates only some columns for every kept artist (a correction pass)."""
+    unknown = [c for c in columns if c not in COLUMN_TEXT]
+    if unknown:
+        raise SystemExit(f"no guide text for {unknown}; columns with one: {sorted(COLUMN_TEXT)}")
+    scenes = load_scenes()
+    scene_names = {s["id"]: s["name"] for s in scenes}
+    with DRAFT.open(newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["keep"].strip().lower() in ("yes", "y", "1")]
+    head = ",".join(["artist_key", "name"] + columns)
+    lines = [
+        f"# Correction pass: {', '.join(columns)}",
+        "",
+        "You are re-rating a few columns for real musicians in the career mode of a rhythm game. Real artists can",
+        "turn up in the player's story: recommending the band, inviting it as support, covering one of its songs.",
+        "A first pass rated these columns too generously, so the definitions below are stricter. Rate only these",
+        "columns, for every artist in the list. The player never sees the numbers.",
+        "",
+        "| Column | What it means | Values |",
+        "|---|---|---|",
+        "| `artist_key` | Copy it exactly from the list. | text |",
+        "| `name` | Copy it from the list. Put it in double quotes if it has a comma. | text |",
+    ] + [COLUMN_TEXT[c] for c in columns] + [
+        "",
+        "If the list gives a scene, tier or years for an artist, that's a draft to help you tell who is meant.",
+        "",
+        "## Answer format",
+        "",
+        "Reply with **one CSV code block and nothing else**: the header line exactly as below, then one row per",
+        "artist in the order given, `artist_key` copied exactly. If you have to stop partway, stop at the end of a",
+        "row; you'll be asked to continue.",
+        "",
+        "```",
+        head,
+        "```",
+        "",
+        f"## Artists ({len(rows)})",
+        "",
+    ] + [artist_line(r, scene_names) for r in rows]
+    out = HERE / "batches" / f"fix-{'-'.join(c.replace('_', '-') for c in columns)}.md"
+    out.write_text("\n".join(lines) + "\n")
+    print(f"{len(rows)} artists, columns {columns} -> {out}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--new-only", action="store_true",
                     help="only artists not yet rated or batched; keep old files, number from the last batch + 1")
     ap.add_argument("--size", type=int, default=BATCH_SIZE)
+    ap.add_argument("--fix", help="comma-separated columns to re-rate for every kept artist, e.g. acclaim,known_in:"
+                                  " writes batches/fix-<columns>.md; the reply goes in replies/fix-<anything>.csv")
     args = ap.parse_args()
+    if args.fix:
+        return fix_batch([c.strip() for c in args.fix.split(",") if c.strip()])
     scenes = load_scenes()
     scene_names = {s["id"]: s["name"] for s in scenes}
     with DRAFT.open(newline="", encoding="utf-8") as f:

@@ -277,6 +277,8 @@
     "likeMid": 0.29,
     "likeWidth": 0.08,
     "fanWarmth": 0.08,
+    "liveFamiliarFollow": 0.6,
+    "liveFamiliarWom": 0.5,
     "appealNoise": 0.03,
     "attachBase": 0.3,
     "attachSlope": 2.0,

@@ -55,6 +55,14 @@ namespace BandCareer.Sim
         public double LikeWidth = 0.08;
         /// <summary>Band fans start a little warmer toward a new song.</summary>
         public double FanWarmth = 0.08;
+        /// <summary>
+        /// T78, live familiarity helps reach, not appeal: extra chance each week that a fan who already knows and likes the
+        /// song from gigs hears the record (on top of the follow rate and promotion). Front-loads naturally: each fan hears
+        /// it once.
+        /// </summary>
+        public double LiveFamiliarFollow = 0.6;
+        /// <summary>T78: extra word of mouth from those live fans in the week they hear it, as a share of normal word of mouth.</summary>
+        public double LiveFamiliarWom = 0.5;
         public double AppealNoise = 0.03;
 
         // ---- Listening and drift ----

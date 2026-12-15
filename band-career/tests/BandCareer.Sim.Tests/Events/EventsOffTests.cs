@@ -16,7 +16,7 @@ namespace BandCareer.Sim.Tests
     public class EventsOffTests
     {
         /// <summary>SHA-256 of the run's final state JSON without the S4 fields, from the code before T54 (2026-12-15).</summary>
-        private const string PreS4Fingerprint = "68c78cf92a2b8e68701052016dad616a9a1e4708fb5f57e83045b26ae5c4bddd"; // 12-16: wording left out (same hash with old and new text)
+        private const string PreS4Fingerprint = "c230960acc0eaceaaab36348328c0ce503cb7e85123069b8a4e26e6fef7a4130"; // 12-16: T78 live familiarity (wording left out)
 
         /// <summary>
         /// The fields S4 adds to the state (and Message.VenueId, below): empty or null with events off. Everything else must be

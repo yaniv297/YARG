@@ -1,6 +1,6 @@
 # T78 Live familiarity helps a record's reach
 
-**Status:** todo · **Where:** Mac (needs dotnet) · **Depends on:** T52 · **Spec:** S2 records; DECISIONS "Overnight review: rulings (2026-12-16)"
+**Status:** done 2026-12-16 (tests; numbers in the next choice run) · **Where:** Mac (needs dotnet) · **Depends on:** T52 · **Spec:** S2 records; DECISIONS "Overnight review: rulings (2026-12-16)"
 
 Today a song's live history reaches the record only through the hidden live/recorded resonance correlation. Crowds who already know the song change nothing (reports/single-choice-2026-12-16.md, section 2). The ruling: live familiarity helps **reach**, not appeal.
 

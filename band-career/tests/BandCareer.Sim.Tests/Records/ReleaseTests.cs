@@ -155,6 +155,55 @@ namespace BandCareer.Sim.Tests
             Assert.That(p.FansWon, Is.LessThan(Rec(s1, plain.Id).FansWon), "but a song people don't connect with still wins fewer fans");
         }
 
+        // ---- T78: live familiarity helps reach, not appeal ----
+
+        /// <summary>The band's punk fans know a song from gigs: how many, and how they feel about it.</summary>
+        private static CareerState KnownLive(CareerState s, string key, double known, double attachment)
+        {
+            s.ReputationOf(key).Scenes["punk"] = new SceneSongMemory { Known = known, Attachment = attachment, Evidence = 12 };
+            return s;
+        }
+
+        [Test]
+        public void FansWhoLoveASongLiveHearTheRecordSooner()
+        {
+            var c = NewCareer(t => { t.SparkBase = 0; t.RadioAddPitched = 0; });
+            var (plain, a, _) = Release(c, Band(c), "loud");
+            var (live, b, _) = Release(c, KnownLive(Band(c), "loud", 800, 0.8), "loud");
+            plain = Weeks(c, plain, 3);
+            live = Weeks(c, live, 3);
+            double heardPlain = Rec(plain, a.Id).Scenes["punk"].FansHeard, heardLive = Rec(live, b.Id).Scenes["punk"].FansHeard;
+            Assert.That(heardLive, Is.GreaterThan(heardPlain * 1.2), "fans who already love it live listen early");
+        }
+
+        [Test]
+        public void LiveFamiliarityChangesReachOnlyNeverLiking()
+        {
+            // With the head start switched off, a song the crowd loves live does exactly what an unheard song does on record:
+            // nothing in the record's liking reads its live history.
+            var c = NewCareer(t => { t.SparkBase = 0; t.RadioAddPitched = 0; t.LiveFamiliarFollow = 0; t.LiveFamiliarWom = 0; });
+            var (plain, a, _) = Release(c, Band(c), "loud");
+            var (live, b, _) = Release(c, KnownLive(Band(c), "loud", 800, 0.8), "loud");
+            plain = Weeks(c, plain, 12);
+            live = Weeks(c, live, 12);
+            var p = Rec(plain, a.Id).Scenes["punk"];
+            var l = Rec(live, b.Id).Scenes["punk"];
+            Assert.That(l.FansHeard, Is.EqualTo(p.FansHeard).Within(1e-9));
+            Assert.That(l.Engaged + l.Core, Is.EqualTo(p.Engaged + p.Core).Within(1e-9));
+            Assert.That(Rec(live, b.Id).FansWon, Is.EqualTo(Rec(plain, a.Id).FansWon));
+        }
+
+        [Test]
+        public void ASongTheCrowdDidntLikeGetsNoHeadStart()
+        {
+            var c = NewCareer(t => { t.SparkBase = 0; t.RadioAddPitched = 0; });
+            var (plain, a, _) = Release(c, Band(c), "loud");
+            var (cold, b, _) = Release(c, KnownLive(Band(c), "loud", 800, -0.4), "loud");
+            plain = Weeks(c, plain, 3);
+            cold = Weeks(c, cold, 3);
+            Assert.That(Rec(cold, b.Id).Scenes["punk"].FansHeard, Is.EqualTo(Rec(plain, a.Id).Scenes["punk"].FansHeard).Within(1e-9));
+        }
+
         // ---- radio and sparks ----
 
         [Test]

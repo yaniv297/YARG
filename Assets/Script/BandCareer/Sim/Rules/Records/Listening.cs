@@ -137,7 +137,13 @@ namespace BandCareer.Sim
                     double rate = followRate.TryGetValue(rec.Id, out var fr) ? fr : catalogue;
                     double fromRecord = aud.PendingFans > 0 && F > 0 ? Math.Exp(-aud.PendingFans / F) : 1;
                     aud.PendingFans = 0;
-                    double fanNew = unheardFans * (1 - (1 - rate) * (1 - extraFollow) * fromRecord);
+                    double notFollowing = (1 - rate) * (1 - extraFollow) * fromRecord;
+                    // T78: fans who already know and like it from gigs are likelier to hear it early (reach, not liking).
+                    aud.LiveFans ??= LiveFamiliar(s, rec, sc);
+                    double liveUnheard = Math.Min(unheardFans, Math.Max(0, aud.LiveFans.Value));
+                    double liveNew = liveUnheard * (1 - notFollowing * (1 - t.LiveFamiliarFollow));
+                    double fanNew = liveNew + (unheardFans - liveUnheard) * (1 - notFollowing);
+                    aud.LiveFans = liveUnheard - liveNew;
 
                     // Everyone else: contacts reach unique new people, saturating on the scene's size.
                     double Wp = Math.Max(1, W - F);
@@ -212,7 +218,7 @@ namespace BandCareer.Sim
                     aud.Core *= t.CoreRetain;
 
                     // Word of mouth for next week comes only from this week's newly engaged.
-                    double w = newEngaged * t.Wom * att;
+                    double w = newEngaged * t.Wom * att + liveNew * likeFans * t.Wom * t.LiveFamiliarWom;
                     if (w > 0) wom[sc] = w;
                     newEngagedAll += newEngaged;
 
@@ -564,6 +570,15 @@ namespace BandCareer.Sim
         }
 
         /// <summary>London fans who hear the record now know the song, and their attachment moves with how much they like it (S1-rules 4.7).</summary>
+        /// <summary>
+        /// T78: the band's fans in a scene who know the song from gigs and like it (known x positive attachment), before the
+        /// record is out. Known counts London fans, the only ones who come to gigs.
+        /// </summary>
+        private static double LiveFamiliar(CareerState s, Recording rec, string sceneId) =>
+            s.Reputation != null && s.Reputation.TryGetValue(rec.SongKey, out var rep) && rep.Scenes.TryGetValue(sceneId, out var mem)
+                ? Math.Max(0, mem.Known) * Math.Max(0, Math.Min(1, mem.Attachment))
+                : 0;
+
         private static void ReputationFromListening(World world, CareerState s, Recording rec, string sceneId, double fanNew, double fanAppeal, double fansEverywhere)
         {
             if (fanNew <= 0 || fansEverywhere <= 0 || !s.Fans.TryGetValue(sceneId, out var f) || f.Total <= 0) return;

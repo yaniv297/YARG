@@ -85,7 +85,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T75](tickets/T75-event-screens-offers.md) | S4: event screens: offers, decisions, special gigs | todo | Windows | T20, T21, T23, T68 |
 | [T76](tickets/T76-event-screens-histories.md) | S4: event screens: histories, people, digest | todo | Windows | T36, T50, T67 |
 | [T77](tickets/T77-artist-exclusions-support.md) | Real artists: player exclusion list, support role, Bones Garage | todo | Mac, Windows | T55, T61 |
-| [T78](tickets/T78-live-familiarity-reach.md) | S2: live familiarity helps a record's reach | todo | Mac (needs dotnet) | T52 |
+| [T78](tickets/T78-live-familiarity-reach.md) | S2: live familiarity helps a record's reach | done (choice-run numbers pending) | Mac (needs dotnet) | T52 |
 | [T79](tickets/T79-agent-built-career-venue.md) | Agent-built career venue (Unity batch mode, CC0 art, per-gig dressing) | todo | Windows laptop | T14, T37 |
 | [T80](tickets/T80-derived-artist-event-chances.md) | Real artists: event chances derived from their numbers | todo | Mac (needs dotnet) | T55, T56 |
 | [T81](tickets/T81-publications-atmosphere-and-gaps.md) | S3: an atmospheric magazine and an editorial gaps audit | todo | Mac (needs dotnet) | T43, T49 |

@@ -9,3 +9,5 @@ The world holds every city, not one. `regions.json` (new): regions follow tourin
 - [ ] A city is home-eligible exactly when it has a venue in every tier; the report lists each city's scene gaps as character, not as a block
 - [ ] "Closed, historic" venues load as bookable; the eight iconic venues are marked; no physical space appears twice
 - [ ] All 180+ existing Sim tests pass unchanged with the multi-city world
+
+**Added 2026-12-16 (Yaniv: "is 1 million the top limit? sounds pretty low"):** today's `release.worldSize` (worldwide people who could ever hear a song in each scene: pop 1,000,000, rock 600,000, indie 500,000, folk 300,000, punk and metal 200,000; about 3.4 million in all) was a London-era placeholder and is far too small for a world where the biggest bands have tens of millions of fans. With regions, world sizes become per region and much larger in total, keeping the genre proportions (broad genres reach superstardom more often). A CareerSim run at x10 checks where today's small world caps careers.

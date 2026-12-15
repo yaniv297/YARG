@@ -6,6 +6,8 @@ namespace BandCareer.Sim
     /// "testament", "palpable", "unforgettable", no em dashes, no digits. A record's sound is never a fault: a sad record is
     /// a sad record, sameness and range are both sounds.
     /// Placeholders: {scene} (suggestions), {artist} {nth} {max} {record} (the artist cap), {song} {record} (already on it).
+    /// Tone (Yaniv, 2026-12-16): the band's mate or a cheeky music paper, not a press release. Song-title nods welcome, as
+    /// long as the line reads fine without the reference. Sad records still get straight lines.
     /// </summary>
     public static class AlbumWordTemplates
     {
@@ -20,6 +22,15 @@ namespace BandCareer.Sim
                 "Sad songs, one after another, and that's the point of it.",
                 "This is a sad record. The kind you put on when you need one.",
                 "A properly sad record. Lights off, headphones on.",
+                "A sad record for sitting on the stairs at three in the morning.",
+                "Sad all the way through. Keep the tissues handy.",
+                "It's a sad record, and it means every word.",
+                "Here comes the rain again: a sad, grey, beautiful record.",
+                "A sad record. Nobody's dancing to this, and nobody's meant to.",
+                "Sad, slow and honest. A record for when it all goes wrong.",
+                "A sad record, the sort that makes a wet Sunday feel right.",
+                "Sad songs, sung like they still hurt.",
+                "A sad record with a lump in its throat from start to finish.",
             },
             /* Joyful */ new[]
             {
@@ -28,6 +39,16 @@ namespace BandCareer.Sim
                 "A big, bright, arms-in-the-air record.",
                 "It's an uplifting record, full of release.",
                 "Pure joy, most of the way through.",
+                "A happy record. Walking on sunshine, more or less the whole way.",
+                "Sunny, bright and grinning from ear to ear.",
+                "A record that sounds like the first warm day of the year.",
+                "It's a feel-good record, and it makes no apologies for it.",
+                "Good vibrations all over it.",
+                "Happy songs, big smiles, windows down.",
+                "A here-comes-the-sun sort of record. Bright from the first note.",
+                "It's glad to be alive, and it shows.",
+                "A joyful noise, start to finish.",
+                "Big, daft, happy songs. You'll be grinning by track two.",
             },
             /* Loud */ new[]
             {
@@ -36,6 +57,16 @@ namespace BandCareer.Sim
                 "It's a record with its foot down.",
                 "Loud, driving, full of go.",
                 "A high-energy record from the off.",
+                "A loud record. Turn it down? Not a chance.",
+                "Loud enough to rattle the windows.",
+                "Flat out from the first count-in.",
+                "Fast, loud and in a hurry to get somewhere.",
+                "Loud. The neighbours will know all about it.",
+                "It hits the ground running and keeps going.",
+                "Full throttle, start to finish.",
+                "A loud record that sounds like it was made in a hurry, in the best way.",
+                "Breakneck pace, barely a breath between songs.",
+                "A loud, fast record. Motorway speeds all the way.",
             },
             /* Quiet */ new[]
             {
@@ -44,6 +75,16 @@ namespace BandCareer.Sim
                 "It's a soft, quiet record.",
                 "Quiet songs, given lots of space.",
                 "A record that stays low and slow.",
+                "A quiet record, made for late nights and low lamps.",
+                "Soft songs at walking pace.",
+                "The sound of silence, give or take a guitar.",
+                "It barely gets above a whisper, and it doesn't need to.",
+                "A quiet record. Put it on and the house goes still.",
+                "Gentle and unhurried from start to finish.",
+                "Slow songs, soft edges, lots of air.",
+                "A quiet record for a quiet night in.",
+                "It tiptoes. You end up leaning in to hear it.",
+                "Calm, slow and very still.",
             },
             /* Heavy */ new[]
             {
@@ -52,6 +93,16 @@ namespace BandCareer.Sim
                 "Riffs like slabs of concrete.",
                 "A dense, heavy wall of a record.",
                 "Heavy all the way down.",
+                "Heavy as a ton of bricks, and twice as loud.",
+                "A heavy record. Iron man riffs, steel-toed drums.",
+                "Riffs you could build a house on.",
+                "Down-tuned, thick and enormous.",
+                "A heavy record that shakes the fillings loose.",
+                "Massive, crushing riffs, one after another.",
+                "It's a heavy record. A whole lotta weight.",
+                "Thick, huge and heavy as lead.",
+                "Every riff hits like a dropped piano.",
+                "A heavy record. Mind your back lifting it.",
             },
             /* Angry */ new[]
             {
@@ -60,6 +111,16 @@ namespace BandCareer.Sim
                 "It snarls, start to finish.",
                 "A record with its fists up.",
                 "Furious, and proud of it.",
+                "Spitting mad from start to finish.",
+                "An angry record. Somebody is in big trouble.",
+                "It's got a bad attitude and a lot to say.",
+                "A furious record. Anarchy in the stereo.",
+                "It's angry, and it's not calming down any time soon.",
+                "Teeth bared, start to finish.",
+                "A record with a chip on its shoulder and the volume to match.",
+                "Rage, set to a backbeat.",
+                "Clenched fists and gritted teeth, all the way.",
+                "An angry record that slams every door on the way out.",
             },
             /* Intimate */ new[]
             {
@@ -68,6 +129,16 @@ namespace BandCareer.Sim
                 "An intimate record. Small, close and honest.",
                 "Confessional, close up, very personal.",
                 "It sits right next to you and talks.",
+                "Close enough to hear the breath before every line.",
+                "A record that feels like a letter written just to you.",
+                "Small, warm and very personal.",
+                "Just a voice and a few close friends, by the sound of it.",
+                "It's like being let into somebody's kitchen in the small hours.",
+                "An intimate record. You can hear the chair creak.",
+                "Quiet confessions, sung up close.",
+                "Personal enough that you feel you shouldn't be listening.",
+                "A record that pulls up a chair next to you.",
+                "Honest and close, with its heart left out on the table.",
             },
             /* Atmospheric */ new[]
             {
@@ -76,6 +147,16 @@ namespace BandCareer.Sim
                 "It's a record about the sound itself: layers, echo and space.",
                 "A big, hazy, atmospheric record.",
                 "It makes whole worlds out of reverb.",
+                "An atmospheric record. Headphones, dark, eyes closed.",
+                "All fog and echo, in a good way.",
+                "Big, drifting soundscapes. Wish you were here? You will be.",
+                "Reverb for days. You could get lost in it.",
+                "It sounds like it was recorded in a cathedral at midnight.",
+                "Hazy, dreamy and miles wide.",
+                "A slow fog of sound that rolls right over you.",
+                "Space and shimmer, everywhere you turn.",
+                "An atmospheric record that paints pictures rather than telling stories.",
+                "It drifts in like weather.",
             },
             /* Playful */ new[]
             {
@@ -84,6 +165,16 @@ namespace BandCareer.Sim
                 "Cheeky, silly and a lot of fun.",
                 "It's a record with a grin on its face.",
                 "Light on its feet and full of jokes.",
+                "A playful record. Silly hats optional.",
+                "It's having a laugh, and so will you.",
+                "A daft, lovable record.",
+                "It winks at you every few bars.",
+                "Mischief from start to finish.",
+                "Bouncy, cheeky and very hard not to like.",
+                "A record that refuses to grow up, and good on it.",
+                "A record with a rubber chicken in its back pocket.",
+                "Fun, fizzy and a little bit ridiculous.",
+                "Jokes, kazoos and big grins, more or less.",
             },
             /* Intricate */ new[]
             {
@@ -92,6 +183,16 @@ namespace BandCareer.Sim
                 "There's a lot going on in every song.",
                 "A record of odd turns, sudden changes and long roads.",
                 "Ambitious, detailed writing all the way through.",
+                "An intricate record. You'll need a map and a spare afternoon.",
+                "Time signatures that would make a maths teacher blush.",
+                "Songs with more turns than a mountain road.",
+                "Clever arrangements, tucked away in every corner.",
+                "It's a puzzle box of a record, and it opens slowly.",
+                "Odd timings, sudden left turns and a lot of thought.",
+                "Every play turns up something you missed last time.",
+                "An intricate record, built like clockwork.",
+                "Detailed and dense. Close to the edge, in the good sense.",
+                "Layer on layer of careful writing.",
             },
             /* Direct */ new[]
             {
@@ -100,6 +201,16 @@ namespace BandCareer.Sim
                 "It gets straight to the point.",
                 "Straightforward songs that say what they mean.",
                 "Nothing fancy, and it doesn't want to be.",
+                "Three chords and the truth, more or less.",
+                "No fuss. Count it in, play it, finish.",
+                "Simple, honest songs that know exactly what they are.",
+                "A direct record. What you hear is what you get.",
+                "Plain-speaking songs, no padding.",
+                "It doesn't beat around the bush.",
+                "Verse, chorus, verse. And why not?",
+                "Straight down the middle, and proud of it.",
+                "Short on frills, big on heart.",
+                "A record that says it to your face.",
             },
             /* Adventurous */ new[]
             {
@@ -108,6 +219,16 @@ namespace BandCareer.Sim
                 "It goes off the map and enjoys it.",
                 "A record that tries things.",
                 "Odd sounds and odd shapes, on purpose.",
+                "An adventurous record. Pack a bag, it goes a long way.",
+                "It wanders off the beaten track on purpose.",
+                "Strange noises, odd turns and a lot of nerve.",
+                "Every song tries something new.",
+                "A record that went looking for trouble and found some great sounds.",
+                "Weird in all the right places.",
+                "A space oddity of a record, in the best way.",
+                "It takes the long way round and finds new places.",
+                "Curious, restless and brave.",
+                "Nothing here sounds like anything else on the shelf.",
             },
             /* Raw */ new[]
             {
@@ -116,6 +237,16 @@ namespace BandCareer.Sim
                 "Scrappy, unpolished and alive.",
                 "A rough and ready record.",
                 "No polish, all nerve.",
+                "A raw record. You can hear the amp hum.",
+                "Recorded fast, played hard, left as it was.",
+                "Rough, loud and live in the best way.",
+                "All the corners left on. Mind your fingers.",
+                "It sounds like a garage on a hot night.",
+                "Spit, sweat and one take.",
+                "Unvarnished, scuffed and very much alive.",
+                "Raw power, with the mistakes left in.",
+                "Nobody tidied this up, and thank goodness.",
+                "Ragged, honest and loud.",
             },
             /* Hooky */ new[]
             {
@@ -124,6 +255,16 @@ namespace BandCareer.Sim
                 "Catchy, all the way through.",
                 "Chorus after chorus you'll be humming for days.",
                 "It's stuffed with tunes.",
+                "A record full of hooks. Good luck getting them out of your head.",
+                "Earworm after earworm.",
+                "You'll be whistling it by the second chorus.",
+                "Can't get it out of your head? That's the idea.",
+                "Every song has a chorus that sticks like glue.",
+                "Big tunes, sharp hooks, no wasted bars.",
+                "Hooks you'll still be humming next week.",
+                "A singalong record, chorus after chorus.",
+                "Catchier than a cold.",
+                "Tune after tune after tune.",
             },
             /* Danceable */ new[]
             {
@@ -132,6 +273,16 @@ namespace BandCareer.Sim
                 "Made for the dance floor.",
                 "Grooves all the way through.",
                 "Your feet will get there before you do.",
+                "A record to dance to. Clear the furniture.",
+                "Groove from the first beat to the last.",
+                "Dancing in the dark or in the kitchen, it doesn't mind which.",
+                "Hips first, brain later.",
+                "It's got a beat you can't argue with.",
+                "Made for sweaty clubs and kitchen discos.",
+                "Let's dance, it says, and it means it.",
+                "Bass up, lights down, everybody moving.",
+                "A record that gets the whole party up.",
+                "Funky and bouncy. Your feet have already decided.",
             },
             /* Wordy */ new[]
             {
@@ -140,6 +291,16 @@ namespace BandCareer.Sim
                 "It's a songwriter's record: words first.",
                 "Lots to read into, song after song.",
                 "A record you end up reading along to.",
+                "A wordy record, in the best sense. Pens out.",
+                "Lines worth underlining.",
+                "It's a record for people who read the sleeve notes.",
+                "Stories, characters and the odd killer line.",
+                "Every song has something to say, and says it well.",
+                "A record where the words do the heavy lifting.",
+                "Poetry with a backbeat.",
+                "Tangled up in words, and happily so.",
+                "Dense, clever lyrics that reward a second listen.",
+                "Songs like short stories.",
             },
             /* Intense */ new[]
             {
@@ -148,6 +309,16 @@ namespace BandCareer.Sim
                 "It pushes every feeling as far as it goes.",
                 "Big emotions, no holding back.",
                 "A record that means every second of it.",
+                "An intense record. Not one for background music.",
+                "It grabs you by the collar and doesn't let go.",
+                "Every feeling turned up to the top.",
+                "Raw nerves and big hearts, the whole way.",
+                "It feels everything, and loudly.",
+                "A record that leaves you a bit wrung out, in the best way.",
+                "Under pressure from start to finish, and it shows.",
+                "Not a casual listen. It wants all of you.",
+                "Every song sounds like it might be the last one.",
+                "White-knuckle stuff, start to finish.",
             },
             /* Showy */ new[]
             {
@@ -156,30 +327,40 @@ namespace BandCareer.Sim
                 "A players' record: solos, runs and fireworks.",
                 "Show-off playing, in the best way.",
                 "Serious musicianship on display.",
+                "Solos longer than some bands' whole songs.",
+                "Fingers flying, start to finish.",
+                "Somebody's been practising. A lot.",
+                "Fretboard fireworks, drum fills, the lot.",
+                "It shows off, and it's earned the right.",
+                "A record full of chops, flash and fancy footwork.",
+                "Big solos, bigger fills.",
+                "Eruption after eruption.",
+                "Virtuoso playing, front and centre.",
+                "Every instrument gets its turn in the spotlight.",
             },
         };
 
         // ---- a second mood, shorter (index = AlbumMood) ----
         public static readonly string[][] Also =
         {
-            /* Sad */ new[] { "And it's sad underneath.", "There's a lot of sadness in it.", "A sad streak runs through it.", "Melancholy, mostly." },
-            /* Joyful */ new[] { "And it's joyful with it.", "There's joy all over it.", "Uplifting, mostly.", "It leaves you feeling good." },
-            /* Loud */ new[] { "Loud, mind.", "And it's fast and loud.", "Plenty of energy in it.", "It rarely slows down." },
-            /* Quiet */ new[] { "Mostly quiet and slow.", "It keeps its voice down.", "Hushed, mostly.", "Slow and soft." },
-            /* Heavy */ new[] { "Heavy, mind.", "It's heavy with it.", "Thick, heavy sound.", "Weighty riffs underneath." },
-            /* Angry */ new[] { "And there's anger in it.", "A real snarl to it.", "It's angry underneath.", "Plenty of bite." },
-            /* Intimate */ new[] { "Close and personal.", "It feels very personal.", "Intimate, mostly.", "Like it's just for you." },
-            /* Atmospheric */ new[] { "Lots of atmosphere.", "Hazy and spacious.", "Lots of space and echo.", "It's thick with atmosphere." },
-            /* Playful */ new[] { "And it's fun with it.", "A playful streak runs through it.", "It has a sense of humour.", "Cheeky in places." },
-            /* Intricate */ new[] { "Clever writing, mind.", "Lots of twists in the songs.", "Intricate, mostly.", "Plenty going on under the bonnet." },
-            /* Direct */ new[] { "Simple and direct.", "No frills.", "Straight to the point.", "Plain, honest songs." },
-            /* Adventurous */ new[] { "And it goes looking for new sounds.", "A bit strange, in a good way.", "Adventurous in places.", "Curious sounds everywhere." },
-            /* Raw */ new[] { "Rough round the edges.", "Raw, with the edges left in.", "Unpolished and live-sounding.", "Scrappy in a good way." },
-            /* Hooky */ new[] { "Hooks everywhere.", "Catchy, mind.", "Plenty of tunes that stick.", "Big choruses." },
-            /* Danceable */ new[] { "And you can dance to it.", "Lots of groove.", "It moves.", "Made for dancing." },
-            /* Wordy */ new[] { "The words matter here.", "Lyrics worth reading.", "Lots to read into.", "Words first." },
-            /* Intense */ new[] { "Heart on its sleeve.", "Intense with it.", "Big feelings.", "It means it." },
-            /* Showy */ new[] { "Lots of fancy playing.", "Some serious chops on show.", "Plenty of solos.", "The playing is a big part of it." },
+            /* Sad */ new[] { "And it's sad underneath.", "There's a lot of sadness in it.", "A sad streak runs through it.", "Melancholy, mostly.", "Sad at heart.", "With an ache to it.", "Tears never far away.", "A bit blue, too." },
+            /* Joyful */ new[] { "And it's joyful with it.", "There's joy all over it.", "Uplifting, mostly.", "It leaves you feeling good.", "Sunny with it.", "With a grin on its face.", "Happy, deep down.", "Bright, too." },
+            /* Loud */ new[] { "Loud, mind.", "And it's fast and loud.", "Plenty of energy in it.", "It rarely slows down.", "Loud with it.", "And it doesn't hang about.", "Turned up, too.", "Fast, too." },
+            /* Quiet */ new[] { "Mostly quiet and slow.", "It keeps its voice down.", "Hushed, mostly.", "Slow and soft.", "Soft-spoken, too.", "Gentle with it.", "Quiet underneath.", "Low and unhurried." },
+            /* Heavy */ new[] { "Heavy, mind.", "It's heavy with it.", "Thick, heavy sound.", "Weighty riffs underneath.", "Weighty, too.", "Riffs like bricks.", "Big, thick riffs.", "With real weight behind it." },
+            /* Angry */ new[] { "And there's anger in it.", "A real snarl to it.", "It's angry underneath.", "Plenty of bite.", "Cross, too.", "A furious streak.", "Teeth bared.", "Spitting, in places." },
+            /* Intimate */ new[] { "Close and personal.", "It feels very personal.", "Intimate, mostly.", "Like it's just for you.", "Up close, too.", "Personal, deep down.", "Like a whispered secret.", "Small and close." },
+            /* Atmospheric */ new[] { "Lots of atmosphere.", "Hazy and spacious.", "Lots of space and echo.", "It's thick with atmosphere.", "Misty with it.", "Reverb everywhere.", "Dreamy, too.", "Wide and hazy." },
+            /* Playful */ new[] { "And it's fun with it.", "A playful streak runs through it.", "It has a sense of humour.", "Cheeky in places.", "With a wink.", "Silly in places, nicely.", "A bit daft, too.", "Tongue in cheek." },
+            /* Intricate */ new[] { "Clever writing, mind.", "Lots of twists in the songs.", "Intricate, mostly.", "Plenty going on under the bonnet.", "Clever with it.", "Full of odd turns.", "Detailed, too.", "Tricky in places." },
+            /* Direct */ new[] { "Simple and direct.", "No frills.", "Straight to the point.", "Plain, honest songs.", "Plain-speaking, too.", "No messing about.", "Simple with it.", "Says what it means." },
+            /* Adventurous */ new[] { "And it goes looking for new sounds.", "A bit strange, in a good way.", "Adventurous in places.", "Curious sounds everywhere.", "Odd in places, nicely.", "A curious streak.", "Willing to try things.", "Off the beaten track." },
+            /* Raw */ new[] { "Rough round the edges.", "Raw, with the edges left in.", "Unpolished and live-sounding.", "Scrappy in a good way.", "Rough with it.", "Scuffed, too.", "Ragged in places.", "A bit of grit in it." },
+            /* Hooky */ new[] { "Hooks everywhere.", "Catchy, mind.", "Plenty of tunes that stick.", "Big choruses.", "Earworms included.", "Singalong choruses.", "Tuneful with it.", "Hooky, too." },
+            /* Danceable */ new[] { "And you can dance to it.", "Lots of groove.", "It moves.", "Made for dancing.", "Groovy, too.", "Hips will move.", "Funky in places.", "A good beat under it." },
+            /* Wordy */ new[] { "The words matter here.", "Lyrics worth reading.", "Lots to read into.", "Words first.", "Wordy, too.", "Lines worth quoting.", "Clever words.", "Pens out for the lyrics." },
+            /* Intense */ new[] { "Heart on its sleeve.", "Intense with it.", "Big feelings.", "It means it.", "Fierce with it.", "All feeling.", "Full of nerve.", "Every feeling turned up." },
+            /* Showy */ new[] { "Lots of fancy playing.", "Some serious chops on show.", "Plenty of solos.", "The playing is a big part of it.", "Flashy, too.", "Plenty of showing off.", "Fingers flying.", "Fireworks on the fretboard." },
         };
 
         /// <summary>When no mood stands out. Balance is a sound too.</summary>
@@ -191,6 +372,15 @@ namespace BandCareer.Sim
             "Mid-paced, even-tempered songs.",
             "A record of steady, well-rounded songs.",
             "Not extreme in any direction. It just plays.",
+            "Middle of the road in the nicest sense: easy, warm and even.",
+            "A bit of everything, in moderation.",
+            "Easy-going songs, nothing too much.",
+            "No extremes. Just good, even songs.",
+            "A steady, well-mannered record.",
+            "It doesn't shout and it doesn't whisper.",
+            "Comfortable, even and easy to live with.",
+            "Not too loud, not too quiet. Just right.",
+            "A record that keeps a level head.",
         };
 
         // ---- its shape (index = AlbumShape; None says nothing) ----
@@ -205,6 +395,13 @@ namespace BandCareer.Sim
                 "One long, steady mood you can live inside.",
                 "It never breaks the spell.",
                 "Consistent all the way through.",
+                "Same mood, start to finish, and it works.",
+                "It sets the mood and holds it.",
+                "No sudden turns. It knows where it's going.",
+                "One colour, lots of shades.",
+                "A single, unbroken mood.",
+                "It picks a groove and lives in it.",
+                "Song after song, it stays the course.",
             },
             /* Restless */ new[]
             {
@@ -213,6 +410,13 @@ namespace BandCareer.Sim
                 "Quiet one minute, flat out the next.",
                 "It keeps you guessing, loud then soft then loud.",
                 "All highs and lows, and it moves between them fast.",
+                "Calm one second, chaos the next.",
+                "It never stays in one place for long.",
+                "Whiplash changes all the way.",
+                "Peaks and troughs, back to back.",
+                "A rollercoaster, and it knows it.",
+                "Soft verses, huge choruses, over and over.",
+                "Just when you settle, it kicks off again.",
             },
             /* Eclectic: range as its sound */ new[]
             {
@@ -222,6 +426,14 @@ namespace BandCareer.Sim
                 "A wide-ranging record. The variety is its identity.",
                 "Every song is a different place, and it's all one trip.",
                 "It roams far and wide, and it's richer for it.",
+                "A mixtape of a record, all from one band.",
+                "Every song a different colour.",
+                "Folk one minute, funk the next, and somehow it hangs together.",
+                "Variety is the whole point.",
+                "A record with a passport full of stamps.",
+                "It tries on every hat, and they all fit.",
+                "Genre-hopping, and proud of it.",
+                "Wide open, all over the map.",
             },
             /* Build */ new[]
             {
@@ -230,6 +442,13 @@ namespace BandCareer.Sim
                 "A slow climb from a whisper to a roar.",
                 "Every song pushes a bit harder than the last, right up to the end.",
                 "Quiet at the start, enormous by the finish.",
+                "It starts with a whisper and ends with the house shaking.",
+                "Slow burn, big finish.",
+                "Each song turns it up a notch.",
+                "It saves the fireworks for the end.",
+                "A long fuse with a big bang at the end.",
+                "A stairway to heaven shape: quiet start, huge finish.",
+                "It climbs and climbs, all the way to the last song.",
             },
             /* WindDown */ new[]
             {
@@ -238,6 +457,13 @@ namespace BandCareer.Sim
                 "From a roar at the start to a whisper at the end.",
                 "It burns bright early and ends somewhere very quiet.",
                 "Loud up front, gentle by the close.",
+                "All the fireworks up front, then a long, gentle fade.",
+                "It opens at full tilt and closes on a hush.",
+                "Hot start, cool finish.",
+                "Starts at a gallop, ends at a stroll.",
+                "It runs out of shouting and finds something softer.",
+                "The noise comes first, the quiet comes last.",
+                "From the riot at the start to the lullaby at the end.",
             },
             /* Arc */ new[]
             {
@@ -246,6 +472,13 @@ namespace BandCareer.Sim
                 "It rises, peaks halfway and eases off again.",
                 "The middle is where it all goes off.",
                 "A big swell in the middle, calm either side.",
+                "Quiet in, quiet out, chaos in the middle.",
+                "It peaks bang in the middle.",
+                "A hill of a record: up, over and down.",
+                "The big songs sit in the middle, where things get wild.",
+                "Gentle bookends around a riot.",
+                "It builds to a crest halfway, then floats back down.",
+                "Slow start, wild middle, soft finish.",
             },
         };
 
@@ -260,6 +493,14 @@ namespace BandCareer.Sim
                 "Most songs are over before you know it.",
                 "Short and to the point.",
                 "Nothing outstays its welcome.",
+                "Blink and you'll miss a song.",
+                "Two-minute wonders, one after another.",
+                "In, out, next song.",
+                "Short, sharp shocks.",
+                "No song here wastes a second.",
+                "Quick songs, quick thrills.",
+                "Blitzkrieg pace: short songs, no breaks.",
+                "Songs that get in, do the job and leave.",
             },
             /* LongPieces */ new[]
             {
@@ -268,6 +509,14 @@ namespace BandCareer.Sim
                 "Long tracks, and it uses every minute.",
                 "Songs that stretch out and wander.",
                 "Epic lengths, in no hurry.",
+                "Long songs. Put the kettle on.",
+                "Songs that take the scenic route.",
+                "Pieces long enough to have chapters.",
+                "Some of these songs could do with an interval.",
+                "Long and winding pieces, in no rush at all.",
+                "Each song is a proper journey.",
+                "Sprawling tracks that take their sweet time.",
+                "It stretches out and lets the songs breathe.",
             },
             /* Double */ new[]
             {
@@ -276,6 +525,14 @@ namespace BandCareer.Sim
                 "There's loads of it: a real double album.",
                 "Big and long, a double album to get lost in.",
                 "It's a long one. Settle in.",
+                "A double album. Clear your weekend.",
+                "Four sides' worth of music.",
+                "A whole lot of record: a double album.",
+                "Big enough to need two sleeves: a double album.",
+                "A double album, and it fills every side.",
+                "A sprawling double. Pack a lunch.",
+                "Double album, double the trouble.",
+                "A proper double album, the kind that used to come in a gatefold.",
             },
         };
 
@@ -283,24 +540,24 @@ namespace BandCareer.Sim
         /// <summary>The song shares the record's mood (index = AlbumMood).</summary>
         public static readonly string[][] SuggestMood =
         {
-            /* Sad */ new[] { "Just as sad as the record so far.", "Fits the record's sad streak.", "Another sad one." },
-            /* Joyful */ new[] { "Just as joyful as the record so far.", "Same bright, happy feel.", "Keeps the joy going." },
-            /* Loud */ new[] { "Loud and fast like the record.", "Keeps the energy up.", "Same drive." },
-            /* Quiet */ new[] { "Quiet like the record.", "Keeps things hushed.", "Same slow, soft feel." },
-            /* Heavy */ new[] { "Just as heavy.", "Same weight to it.", "Heavy like the record so far." },
-            /* Angry */ new[] { "Same anger in it.", "Just as furious.", "Keeps the snarl going." },
-            /* Intimate */ new[] { "Same close, personal feel.", "Just as intimate.", "Fits the record's honesty." },
-            /* Atmospheric */ new[] { "Same washes of sound.", "Just as atmospheric.", "Fits the record's space and texture." },
-            /* Playful */ new[] { "Same sense of fun.", "Just as playful.", "Keeps the jokes going." },
-            /* Intricate */ new[] { "Just as intricate.", "Same clever, twisting writing.", "Fits the record's ambition." },
-            /* Direct */ new[] { "Simple and direct like the record.", "Same no-frills feel.", "Straight to the point, like the record so far." },
-            /* Adventurous */ new[] { "Just as adventurous.", "Same curious streak.", "Fits the record's odd edges." },
-            /* Raw */ new[] { "Just as raw.", "Same rough edges.", "Fits the record's scrappy sound." },
-            /* Hooky */ new[] { "Another one with hooks.", "Just as catchy.", "Same big tunes." },
-            /* Danceable */ new[] { "Another one to dance to.", "Same groove.", "Keeps people moving." },
-            /* Wordy */ new[] { "Words first, like the record.", "Same lyrical weight.", "Another one to read into." },
-            /* Intense */ new[] { "Same big feelings.", "Just as intense.", "Heart on its sleeve like the record." },
-            /* Showy */ new[] { "Same serious playing.", "Just as much to show off.", "Fits the record's chops." },
+            /* Sad */ new[] { "Just as sad as the record so far.", "Fits the record's sad streak.", "Another sad one.", "Same ache as the rest.", "Fits the sadness here.", "Another heartbreaker." },
+            /* Joyful */ new[] { "Just as joyful as the record so far.", "Same bright, happy feel.", "Keeps the joy going.", "Another one with a grin.", "Same sunny feel.", "Keeps the smiles coming." },
+            /* Loud */ new[] { "Loud and fast like the record.", "Keeps the energy up.", "Same drive.", "Another loud one.", "Keeps the volume where it is.", "Same speed, same noise." },
+            /* Quiet */ new[] { "Quiet like the record.", "Keeps things hushed.", "Same slow, soft feel.", "Another soft one.", "Keeps the volume low.", "Same hush." },
+            /* Heavy */ new[] { "Just as heavy.", "Same weight to it.", "Heavy like the record so far.", "Another big riff.", "Keeps the weight on.", "Same crushing sound." },
+            /* Angry */ new[] { "Same anger in it.", "Just as furious.", "Keeps the snarl going.", "Same fire.", "Another one with its fists up.", "Keeps the anger burning." },
+            /* Intimate */ new[] { "Same close, personal feel.", "Just as intimate.", "Fits the record's honesty.", "Another one sung up close.", "Same small, warm feel.", "Keeps it personal." },
+            /* Atmospheric */ new[] { "Same washes of sound.", "Just as atmospheric.", "Fits the record's space and texture.", "Same haze.", "Another drift of reverb.", "Keeps the atmosphere going." },
+            /* Playful */ new[] { "Same sense of fun.", "Just as playful.", "Keeps the jokes going.", "Another cheeky one.", "Same daft streak.", "Keeps the grin going." },
+            /* Intricate */ new[] { "Just as intricate.", "Same clever, twisting writing.", "Fits the record's ambition.", "Another twisty one.", "Same clever turns.", "Keeps the puzzles coming." },
+            /* Direct */ new[] { "Simple and direct like the record.", "Same no-frills feel.", "Straight to the point, like the record so far.", "Another plain-speaking one.", "Same straight talk.", "Keeps it simple." },
+            /* Adventurous */ new[] { "Just as adventurous.", "Same curious streak.", "Fits the record's odd edges.", "Another odd turn.", "Same appetite for the strange.", "Keeps the record wandering." },
+            /* Raw */ new[] { "Just as raw.", "Same rough edges.", "Fits the record's scrappy sound.", "Another rough one.", "Same scuffed sound.", "Keeps the grit in." },
+            /* Hooky */ new[] { "Another one with hooks.", "Just as catchy.", "Same big tunes.", "Another earworm.", "Same singalong pull.", "Keeps the tunes coming." },
+            /* Danceable */ new[] { "Another one to dance to.", "Same groove.", "Keeps people moving.", "Same beat underneath.", "Another floor-filler.", "Keeps the hips going." },
+            /* Wordy */ new[] { "Words first, like the record.", "Same lyrical weight.", "Another one to read into.", "Another one with lines to quote.", "Same way with words.", "Keeps the stories coming." },
+            /* Intense */ new[] { "Same big feelings.", "Just as intense.", "Heart on its sleeve like the record.", "Same white-hot feel.", "Another one that means it.", "Keeps the heart racing." },
+            /* Showy */ new[] { "Same serious playing.", "Just as much to show off.", "Fits the record's chops.", "Another chance to show off.", "Same fireworks.", "Keeps the solos coming." },
         };
 
         /// <summary>The song suits one of the scenes the record fits best.</summary>
@@ -310,6 +567,14 @@ namespace BandCareer.Sim
             "The {scene} lot would like it.",
             "Right up the {scene} crowd's street.",
             "Would suit {scene} fans.",
+            "The {scene} crowd would eat this up.",
+            "One for the {scene} fans.",
+            "Made for {scene} ears.",
+            "Should go down well with {scene} fans.",
+            "Plenty here for the {scene} crowd.",
+            "The {scene} faithful would love this.",
+            "Just the thing for the {scene} lot.",
+            "Play this to the {scene} crowd and watch them grin.",
         };
 
         /// <summary>For a wide-ranging record: the song widens or matches its range.</summary>
@@ -318,6 +583,11 @@ namespace BandCareer.Sim
             "Fits the record's range.",
             "Another side of the record's wide sound.",
             "Adds to the record's range.",
+            "Another colour for the record.",
+            "Widens the record's reach a little more.",
+            "One more side of a many-sided record.",
+            "Takes the record somewhere new.",
+            "Keeps the record's variety going.",
         };
 
         public static readonly string[] SuggestSound =
@@ -326,9 +596,15 @@ namespace BandCareer.Sim
             "In the same mood.",
             "Sounds like it belongs.",
             "Fits the record's sound.",
+            "Would sit nicely with the rest.",
+            "Same sort of sound.",
+            "Wouldn't sound out of place.",
+            "Feels at home here.",
+            "A natural fit.",
+            "Shares the record's feel.",
         };
 
-        // ---- tracklist messages (one plain line each) ----
+        // ---- tracklist messages (one plain line each: callers read [0] only) ----
         /// <summary>The artist cap, enforced (album.enforceArtistCap).</summary>
         public static readonly string[] ArtistCapRefusal =
         {
@@ -349,6 +625,7 @@ namespace BandCareer.Sim
         // ---- review lines (T43): quote-style, one per review, by the publication's style and the verdict band ----
         // Placeholders: {record} (the record's title), {song} (the track its ears like best), {band}. A review can say a
         // record didn't work for it; it never calls a track filler or a record wrong for being sad, quiet, long or short.
+        // A publication's own lines (publications.json "lines") come first; these shared pools are the fallback.
 
         /// <summary>Measured: mainstream magazines, broadsheets, radio. Index = VerdictBand (rave, warm, mixed, cool, pan).</summary>
         public static readonly string[][] ReviewPlain =
@@ -358,10 +635,21 @@ namespace BandCareer.Sim
                 "{record} is the best thing {band} have done, and it isn't close.",
                 "A complete record. {song} alone would be worth the money.",
                 "Confident, generous and full of songs. {record} is one to live with.",
-                "Every track earns its place. This is {band} at full strength.",
+                "{band} plugged in, turned up and never looked back. {song} is a monster.",
                 "{band} have made a record people will still be playing in years to come.",
                 "Start with {song}, then play the whole thing again.",
                 "As good a record as you'll hear this year, and {song} is the reason to start.",
+                "Simply the best thing in the shops right now. {song} is a belter.",
+                "{record} doesn't have a weak song on it. Not one.",
+                "Clear the shelf. {record} is going straight in next to your favourites.",
+                "{band} at the top of their game. {song} could stop traffic.",
+                "Big songs, big heart, no dead weight. {record} is a cracker.",
+                "Every chorus on {record} is bigger than the last, and {song} is the biggest.",
+                "Buy it, play it loud, play it again. {record} is that good.",
+                "Hard to imagine a better record from {band}. {song} is pure gold.",
+                "{record} sounds like a band who know exactly how good they are, and they're right.",
+                "The one you'll still be reaching for at the end of the year.",
+                "Glory days for {band}. {record} is the real deal.",
             },
             new[]
             {
@@ -372,6 +660,16 @@ namespace BandCareer.Sim
                 "{song} is the one you'll come back to, and the rest is good company.",
                 "A record that grows on you. Give it a few plays.",
                 "Warm, well made and easy to like.",
+                "Good songs, played well, with {song} leading the charge.",
+                "{band} sound happy in their skin on {record}, and it rubs off.",
+                "Nothing earth-shattering, just a very good record. {song} is the keeper.",
+                "{record} is the sort of record that quietly takes over your week.",
+                "A few plays in and {song} is lodged firmly in the head.",
+                "Sturdy, tuneful and generous. {band} are in good shape.",
+                "Plenty of reasons to keep {record} on the turntable. {song} is the first.",
+                "{record} won't change your life, but it'll brighten your week.",
+                "Well worth anybody's time, {song} especially.",
+                "Tidy, tuneful stuff from {band}, with {song} the standout.",
             },
             new[]
             {
@@ -381,6 +679,17 @@ namespace BandCareer.Sim
                 "Pleasant enough, though it rarely surprises.",
                 "There's a better record hiding in here somewhere.",
                 "{band} play it safe on {record}, and it shows in places.",
+                "{record} blows hot and cold. When it's hot, it's {song}.",
+                "Good in patches. Skip ahead to {song}.",
+                "Some keepers, some that won't stay with you past the kettle boiling.",
+                "A record of two halves. {song} is in the good one.",
+                "Fine, honestly. Just fine. {song} lifts it.",
+                "{band} have done better and worse. {record} sits somewhere in between.",
+                "One step forward, one step sideways. {song} is the step forward.",
+                "A bit middle of the road, with {song} as a welcome detour.",
+                "Some of it sticks, some of it slides right off.",
+                "Neither here nor there, apart from {song}, which is very much here.",
+                "Decent, but you get the feeling {band} had more in the tank.",
             },
             new[]
             {
@@ -390,15 +699,36 @@ namespace BandCareer.Sim
                 "It sounds fine and leaves little behind.",
                 "{band} seem unsure what this record is for.",
                 "Competent and forgettable, sadly.",
+                "{record} goes in one ear and out the other. {song} hangs around a bit longer.",
+                "Plenty of polish, not much spark.",
+                "It's all perfectly nice, and that's the trouble.",
+                "Wake us up when {band} get going. {song} nearly does it.",
+                "You'll have forgotten {record} before you've put the kettle on.",
+                "Not bad, exactly. Just beige.",
+                "A record that never gets out of second gear.",
+                "There's a decent single in {song}. The rest is just there.",
+                "{band} are going through the motions here.",
+                "Hard to get excited about. Even {song} only half delivers.",
+                "Not much to see here, sadly. Move along.",
             },
             new[]
             {
                 "A long way short of what {band} can do.",
-                "{record} is a slog, and {song} can't rescue it.",
+                "{record} is a slog. Not even {song} can light our fire.",
                 "Hard to recommend to anyone but the faithful.",
                 "Flat and tired from start to finish.",
                 "Nothing here sticks.",
                 "We kept waiting for it to start.",
+                "{record} is a damp squib, and {song} is the least damp bit.",
+                "The kindest thing we can say is that it ends.",
+                "A real misfire from {band}.",
+                "We gave it three goes. That was two too many.",
+                "{band} have lost the plot on {record}.",
+                "Dull, dull, dull. {song} is merely dull.",
+                "Wrong turn, {band}. Back to the drawing board.",
+                "If {record} were any flatter you could use it as a tray.",
+                "Sorry, {band}. This one's a dud.",
+                "Not so much a record as a shrug.",
             },
         };
 
@@ -410,10 +740,23 @@ namespace BandCareer.Sim
                 "Played {record} five times in a row and we're not stopping.",
                 "Honestly? Record of the year. {song} is ridiculous.",
                 "{band} have done it. Buy this, then buy it for a friend.",
-                "Absolutely loved this. {song} on repeat all week.",
+                "Absolutely loved this. {song} hasn't left the stereo.",
                 "This is why we started writing about music.",
                 "Turn it up and leave it there. {record} is a beast.",
                 "We can't shut up about this one. Go and hear {song} now.",
+                "Played {record} on repeat all week. {song} is pure TNT.",
+                "{song}. That's it, that's the review.",
+                "We're in love. {record} is the real thing.",
+                "Stop what you're doing and put {record} on.",
+                "Screaming, crying, playing {song} again.",
+                "Whole lotta love for this one. {song} is huge.",
+                "Best thing we've heard in ages. Yes, ages.",
+                "{band} just made our year. {song} is everything.",
+                "Cancel your plans. {record} is out.",
+                "Rinsed it all weekend. No regrets.",
+                "Ten out of ten, would scream along again.",
+                "Our neighbours now know every word of {song}. Sorry, neighbours.",
+                "It's a kind of magic, this one. {song} especially.",
             },
             new[]
             {
@@ -423,6 +766,17 @@ namespace BandCareer.Sim
                 "Big fan of this. Not perfect, but who cares.",
                 "{record} is a grower. Stick with it.",
                 "Good fun from start to finish.",
+                "Yeah, we like this a lot. {song} is a banger.",
+                "Thumbs up. {song} has been stuck in our heads for days.",
+                "We'll be playing {record} for a while yet.",
+                "A good one. Not life-changing, but very good.",
+                "{band} keep getting better. {song} is proof.",
+                "Happy ears. {record} is a treat.",
+                "A few skips, lots of keepers. {song} is the keeper of keepers.",
+                "Feeling good about this one. Go on, give it a spin.",
+                "Grinning through most of it, {song} especially.",
+                "Properly decent. Add {song} to your playlist right now.",
+                "We'd happily see this lot live. Twice.",
             },
             new[]
             {
@@ -432,24 +786,55 @@ namespace BandCareer.Sim
                 "Fine on a lazy afternoon, but it didn't grab us.",
                 "A few songs stuck. Most didn't.",
                 "Not bad, not their best.",
+                "Bit of a mixed bag. Grab {song} and see how you go.",
+                "Half of it slaps, half of it naps.",
+                "We kept skipping to {song}. Make of that what you will.",
+                "Do we wanna know? About half of it.",
+                "It's alright. {song} is better than alright.",
+                "Hit and miss, but the hits are worth it.",
+                "One for the fans, mostly. {song} might win over the rest.",
+                "Love {song}. The others, we're still deciding.",
+                "Middling. We'll probably come back to it. Probably.",
+                "We're on the fence. {song} is pulling us off it.",
             },
             new[]
             {
                 "Didn't do much for us, sorry {band}.",
-                "We tried. {song} was alright.",
+                "Gave it a go. {song} was alright.",
                 "Bit of a let-down, if we're honest.",
                 "It's fine. Just fine.",
                 "Couldn't get into it.",
                 "Not for us, this one.",
+                "We tried. {record} just didn't give us any satisfaction.",
+                "Meh. That's the review.",
+                "We put it on twice and remember none of it.",
+                "Kind of dull, sorry. {song} has a nice bit.",
+                "Not feeling it. Maybe it's us. It's probably not us.",
+                "It just sort of happens and then stops.",
+                "Wanted fireworks, got a damp sparkler.",
+                "Zoned out in the middle. {song} brought us back, briefly.",
+                "Our attention wandered off by the third song and never came back.",
+                "If you love {band}, sure. Otherwise, skip.",
+                "It's not bad. It's just not anything.",
             },
             new[]
             {
                 "Nope. Not having it.",
                 "Skip this one.",
-                "Honestly a chore to get through.",
+                "Honestly? Like doing homework with headphones on.",
                 "We wanted to like it. We really did.",
                 "Turned it off halfway.",
                 "Not even {song} could save it for us.",
+                "Big fat no from us.",
+                "Who asked for this?",
+                "Oof. Just oof.",
+                "Somebody stop {band} before they do it again.",
+                "Turned it off and sat in silence. Much better.",
+                "Hard pass. Even {song} couldn't drag us back.",
+                "Dear {band}: what happened? Love, us.",
+                "We played it once for you. Never again.",
+                "This is not the one. Not even close.",
+                "Straight in the bin. Sorry, {band}.",
             },
         };
 
@@ -464,6 +849,18 @@ namespace BandCareer.Sim
                 "A record that rewards close listening and never demands it.",
                 "Bold, coherent and deeply felt. {record} stays with you.",
                 "The kind of record that changes how you hear a band.",
+                "{record} is the sound of {band} breaking on through to the other side.",
+                "Every choice on {record} feels considered, and {song} feels inevitable.",
+                "A record with real weight to it. {song} is the one people will be talking about.",
+                "Ambitious, generous and very nearly flawless.",
+                "{band} have made something that feels both new and lived in.",
+                "It's rare for a record to sound this sure of itself. {song} is a marvel.",
+                "The sort of record you finish and immediately start again, just to check.",
+                "Beautifully made from first note to last. {song} is the high point.",
+                "Here, at last, is the record {band} were always going to make.",
+                "Daring, warm and wholly its own thing.",
+                "{record} doesn't just raise the bar for {band}. It moves it somewhere else.",
+                "A record of rare, unshowy confidence.",
             },
             new[]
             {
@@ -471,8 +868,19 @@ namespace BandCareer.Sim
                 "{record} takes its time and mostly earns it.",
                 "A clear step forward, with {song} pointing the way.",
                 "Quietly impressive, if a little cautious in places.",
-                "There's real craft here, and real feeling.",
+                "A grown-up record that hasn't forgotten to have tunes. {song} is the pick.",
                 "Not a perfect record, but a very honest one.",
+                "{band} sound more sure of themselves than ever, and {song} shows why.",
+                "Handsome, careful work. {song} lingers longest.",
+                "A record that rewards patience, and gives back more than it asks.",
+                "{record} isn't flawless, but its best songs are very fine indeed.",
+                "A satisfying, well-judged record. {song} is the one to start with.",
+                "Plenty to admire, and more to enjoy than you'd expect.",
+                "{band} have grown up without growing dull. Good news all round.",
+                "There's real care in every corner of {record}.",
+                "Modest in scale, rich in detail.",
+                "A few songs drift, but the whole is warm and sure-footed.",
+                "Fine songwriting, delivered without fuss. {song} is the gem.",
             },
             new[]
             {
@@ -482,6 +890,16 @@ namespace BandCareer.Sim
                 "{song} hints at a better record than this one.",
                 "Well played and oddly distant.",
                 "It never quite decides what kind of record it wants to be.",
+                "{record} is a bit of a magical mystery tour: lots of turns, not many arrivals.",
+                "Good intentions, uneven results. {song} is where they meet.",
+                "Interesting rather than involving, {song} aside.",
+                "{band} reach for something here and catch about half of it.",
+                "There's a fine record in {record}, struggling to get out.",
+                "Some of it soars, some of it stalls.",
+                "Strong in its parts, less convincing as a whole.",
+                "The ideas are there. The songs aren't always.",
+                "Patchy, but never careless. {song} is the best of it.",
+                "Clever, occasionally beautiful, often a little cold.",
             },
             new[]
             {
@@ -491,6 +909,17 @@ namespace BandCareer.Sim
                 "A record that seems to be waiting for something to happen.",
                 "Hard to say who this is for.",
                 "There's little here that {band} seem to believe in.",
+                "{record} is perfectly assembled and curiously lifeless.",
+                "Polite to a fault. {song} at least shows some nerve.",
+                "A record of good manners and few surprises.",
+                "It drifts past without leaving a mark.",
+                "{band} sound comfortable here, perhaps too comfortable.",
+                "Craft without conviction.",
+                "There's skill on {record}, but little sense of why it was made.",
+                "Respectable, and about as exciting as that word suggests.",
+                "{song} briefly shows what's missing elsewhere.",
+                "A record that hedges every bet.",
+                "Neat, tidy and somehow beside the point.",
             },
             new[]
             {
@@ -500,10 +929,24 @@ namespace BandCareer.Sim
                 "Laboured and joyless, despite {song}.",
                 "It's hard to find much to say about it, which says enough.",
                 "An honest effort, but a dull one.",
+                "{record} is a wrong turn, taken with great confidence.",
+                "Muddled, overworked and short on songs.",
+                "Whatever {band} were reaching for, it isn't on {record}.",
+                "A record that confuses busyness with depth.",
+                "Even {song} sounds tired of being here.",
+                "A long way down from where {band} were.",
+                "Rarely has so much effort produced so little.",
+                "Dead on arrival, and not in the good, gothic sense.",
+                "{record} is the sound of a band out of ideas.",
+                "We'd struggle to recommend it to anyone, including {band}.",
+                "Joyless where it means to be serious, and serious where it means to be fun.",
             },
         };
 
-        /// <summary>Automatic era names (T45), from the era's defining record. The player can rename any era.</summary>
+        /// <summary>
+        /// Automatic era names (T45), from the era's defining record. The player can rename any era. Keep it at three: the
+        /// name is saved state picked by rng.Int over the pool, so a longer pool changes the EventsOff fingerprint.
+        /// </summary>
         public static readonly string[] EraNames =
         {
             "the {record} years",

@@ -38,7 +38,60 @@
       "attentionThreshold": 0.6,
       "standing": 0.8,
       "retrospective": 0.2,
-      "style": "plain"
+      "style": "plain",
+      "lines": {
+        "rave": [
+          "Album of the month, no contest. {song} is the chorus of the year.",
+          "{band} have gone big and pulled it off. {record} is stuffed with singalongs.",
+          "Glossy, huge and impossible to dislike. {song} will be on every radio by summer.",
+          "{record} is the record everyone will be humming this year. Start with {song}.",
+          "Big tunes, bigger choruses. {band} have made their crossover record.",
+          "Front cover material. {record} is {band} at their most irresistible.",
+          "Every song a potential single, and {song} is the one to beat.",
+          "Pure gold from start to finish. Expect to hear {song} everywhere.",
+          "{band} have joined the big league with {record}. Believe the hype."
+        ],
+        "warm": [
+          "A very likeable record, with {song} its biggest, brightest chorus.",
+          "{band} keep the tunes coming. {song} is the pick of a good bunch.",
+          "Polished, tuneful and easy to love. A solid step up for {band}.",
+          "Not quite album of the month, but close. {song} is a cracker.",
+          "{record} goes down a treat. Expect {song} on a playlist near you.",
+          "Hooks in all the right places. {band} are getting good at this.",
+          "A warm, catchy record that should win {band} plenty of new fans.",
+          "Well crafted pop-rock with a big heart. {song} is the standout."
+        ],
+        "mixed": [
+          "A couple of big tunes, a lot of nearly. {song} is the keeper.",
+          "{record} has its hits and its misses. Head for {song}.",
+          "Pleasant enough, though it's short on the big chorus we wanted.",
+          "{band} seem caught between two records here. {song} is from the better one.",
+          "Some strong singles, not quite a strong record.",
+          "Worth a listen for {song}. The rest is middling.",
+          "It sounds expensive, but the tunes don't always match the shine.",
+          "Not their best, not their worst. {record} sits in the middle of the pack."
+        ],
+        "cool": [
+          "Short on the tunes we know {band} can write.",
+          "{record} never quite finds its chorus. {song} comes closest.",
+          "Glossy production, not much to hum on the way home.",
+          "A slight disappointment from a band we expected more of.",
+          "Nothing here will trouble the radio, {song} aside.",
+          "Well made, but you'll struggle to remember a chorus afterwards.",
+          "{band} play it too safe for their own good.",
+          "Not one for the playlist, sadly. {song} is the nearest miss."
+        ],
+        "pan": [
+          "A big miss from {band}. Not one tune worth whistling.",
+          "{record} is all polish and no songs.",
+          "Hard to find a reason to recommend this one, even {song}.",
+          "A real misstep. We'd skip it and wait for the next one.",
+          "{band} have lost the knack for a chorus, and {record} shows it.",
+          "Expensive-sounding and utterly forgettable.",
+          "Not even {song} gets this one off the ground.",
+          "Our least favourite record of the month, by a distance."
+        ]
+      }
     },
     {
       "id": "sunday-ledger",
@@ -72,7 +125,60 @@
       "attentionThreshold": 0.55,
       "standing": 0.85,
       "retrospective": 0.3,
-      "style": "critic"
+      "style": "critic",
+      "lines": {
+        "rave": [
+          "{record} is a record of rare intelligence and warmth. {song} alone repays the price of admission.",
+          "{band} write about ordinary lives with uncommon grace. {record} is their finest hour.",
+          "A literate, humane record that grows richer with each hearing.",
+          "One of the year's essential records. {song} is a small masterpiece.",
+          "Here is a band with something to say and the songs to say it. {record} is superb.",
+          "{record} has the depth of a good novel and the tunes of a great single.",
+          "Thoughtful, moving and beautifully judged. {song} will stay with you for weeks.",
+          "Rarely does a record reward close attention quite like {record}.",
+          "{band} have made something lasting. Buy it, and read the lyric sheet."
+        ],
+        "warm": [
+          "A grown-up record that hasn't forgotten to have tunes. {song} is the pick.",
+          "Quietly accomplished work from {band}, with {song} its emotional centre.",
+          "{record} is a considered, rewarding listen, if not quite a revelation.",
+          "Fine songwriting, handsomely delivered. {song} lingers.",
+          "A record for Sunday mornings and second cups of coffee. We mean that kindly.",
+          "{band} have the wit and the words. {record} is a pleasure.",
+          "Not every song convinces, but the best of {record} is very fine indeed.",
+          "Intelligent, tender and well made. A welcome return for {band}."
+        ],
+        "mixed": [
+          "{record} is a record of admirable intentions and uneven results.",
+          "There are lovely things here, {song} chief among them, but the whole never quite coheres.",
+          "Clever lyrics in search of better tunes.",
+          "{band} have plenty to say. On {record}, they don't always find the way to say it.",
+          "Accomplished, earnest and a little hard to warm to.",
+          "A record of fine lines and middling songs.",
+          "Half of {record} is excellent. The other half is merely competent.",
+          "{song} suggests what this record might have been."
+        ],
+        "cool": [
+          "Tasteful and literate, yet curiously unmoving.",
+          "{record} has the furniture of a fine record but little of the life.",
+          "Earnest to a fault. One admires {band} more than one enjoys them here.",
+          "The words are careful, the songs less so. {song} is the exception.",
+          "A pleasant enough companion that leaves the reader, sorry, the listener, unmoved.",
+          "{band} seem to have mistaken seriousness for depth.",
+          "Polished, polite and rather forgettable.",
+          "Little of {record} lingers once the needle lifts."
+        ],
+        "pan": [
+          "A disappointing record from a band capable of far more.",
+          "{record} is earnest, airless and very hard to love.",
+          "Pretension without the payoff.",
+          "It is difficult to recommend {record} to anyone, {song} notwithstanding.",
+          "{band} have lost their way, and {record} offers no map.",
+          "Laboured, overwritten and oddly hollow.",
+          "The lyric sheet is the best thing about {record}, which is not a compliment.",
+          "We wanted to like {record}. It made that very difficult."
+        ]
+      }
     },
     {
       "id": "loose-leaf",
@@ -104,7 +210,60 @@
       "attentionThreshold": 0.3,
       "standing": 0.65,
       "retrospective": 0.1,
-      "style": "critic"
+      "style": "critic",
+      "lines": {
+        "rave": [
+          "The best indie record of the year, and it's not close. {song} is the sound of now.",
+          "{band} have made something genuinely new. Everyone else can go home.",
+          "{record} is scrappy, strange and brilliant. Tell your cool friends first.",
+          "This is the one people will be wearing on their T-shirts. {song} is a classic in waiting.",
+          "Weird, wiry and wonderful. {record} makes most guitar bands sound like wallpaper.",
+          "{band} are the band to beat now. {record} proves it.",
+          "Every indie disco needs {song}. Every record collection needs {record}.",
+          "Brave, odd and totally alive. We haven't stopped talking about {record}.",
+          "{song} is a mission statement. The rest of {record} backs it up."
+        ],
+        "warm": [
+          "Spiky, smart and mostly brilliant. {song} is the one.",
+          "{band} are onto something here. {record} is a strong, strange step forward.",
+          "Not quite a classic, but {record} has more ideas than most of the competition.",
+          "Wiry guitars, good ideas and a couple of stone-cold gems. {song} is one.",
+          "{record} takes a few listens, then it won't let go.",
+          "Thankfully free of the obvious. {band} are making their own way.",
+          "A cool little record with a big heart, {song} especially.",
+          "Proper art-school indie with tunes. We approve."
+        ],
+        "mixed": [
+          "Some great ideas, some very safe ones. {song} is where the good stuff lives.",
+          "{band} can't decide whether they want to be weird or on the radio. {record} shows the strain.",
+          "Interesting in places, a bit indie by numbers in others.",
+          "{record} flirts with greatness, then plays it safe.",
+          "Half art-school brilliance, half pub-band plod.",
+          "{song} is thrilling. Too much of the rest is just nice.",
+          "Good, not great. We expected more risks.",
+          "We liked it, then we liked it less. {song} survived."
+        ],
+        "cool": [
+          "Indie by numbers. {band} used to be braver than this.",
+          "{record} sounds like everyone else queueing for the same playlist.",
+          "Tame. Even {song} feels like it's asking permission.",
+          "Too clean, too careful, too keen to please.",
+          "{band} have smoothed off every interesting edge.",
+          "It's the sound of a band chasing the radio. The radio can keep it.",
+          "A few nice textures, nothing to get excited about.",
+          "{record} has the haircut but not the songs."
+        ],
+        "pan": [
+          "Dull, safe and late to the party. Sorry, {band}.",
+          "{record} is the musical equivalent of beige wallpaper.",
+          "We'd hoped {band} were better than this. Apparently not.",
+          "Every cliche in the indie handbook, in order.",
+          "Not even {song} can save {record} from itself.",
+          "This is what happens when a band stops taking risks.",
+          "Lazy, toothless and instantly forgettable.",
+          "{band} have made the record they think we want. We don't."
+        ]
+      }
     },
     {
       "id": "static-hum",
@@ -142,7 +301,60 @@
       "attentionThreshold": 0.12,
       "standing": 0.3,
       "retrospective": 0.0,
-      "style": "fan"
+      "style": "fan",
+      "lines": {
+        "rave": [
+          "Headphones on, lights off, {record} on repeat. We're not okay and we love it.",
+          "{song} has been the soundtrack to every night walk we've taken this month.",
+          "Soft, glowing, perfect. {record} feels like a secret we can't keep.",
+          "We fell hard for this one. {song} gives us goosebumps every single time.",
+          "{band} made a record you live inside. We're moving in and never leaving.",
+          "This is the record for rainy windows and long bus rides. {record}, we love you.",
+          "Every song melts into the next. Pure bliss.",
+          "Honestly the prettiest thing we've heard all year, {song} especially.",
+          "{record} sounds like falling asleep somewhere warm. That's the highest praise we have."
+        ],
+        "warm": [
+          "A lovely, hazy little record. {song} is the one we keep going back to.",
+          "{band} do mood like nobody else. {record} is a gentle treat.",
+          "Cosy, dreamy, a bit sad in the right ways. We like it a lot.",
+          "Perfect late-night listening. {song} is a quiet gem.",
+          "Not every song sticks, but the ones that do really stay with us.",
+          "{record} feels like a warm jumper. A good thing, in our book.",
+          "Soft edges and big feelings. {song} got us right in the heart.",
+          "A sweet, sleepy record we'll keep for autumn."
+        ],
+        "mixed": [
+          "Some gorgeous bits, some that drifted past us. {song} is the keeper.",
+          "We wanted more of the haze and less of the noise.",
+          "{record} jumps about a bit too much for us. We love {song}, though.",
+          "Pretty in places, but it never quite casts the spell.",
+          "A few dreamy songs, a few that left us cold.",
+          "{band} lose the thread halfway through. Shame, the start is lovely.",
+          "Nice for a rainy afternoon. Not one we'll fall in love with.",
+          "We liked {song} so much we wanted a whole record of it. This isn't quite that."
+        ],
+        "cool": [
+          "It didn't really reach us, sadly. {song} came closest.",
+          "Too busy for us. We kept waiting for it to breathe.",
+          "{record} is nice enough, but it never pulled us under.",
+          "Sorry {band}, this one just floated past.",
+          "We wanted fog and candlelight. We got strip lighting.",
+          "A bit cold to the touch, this one.",
+          "{song} has a lovely glow. The rest feels very ordinary.",
+          "Couldn't connect with it, try as we might."
+        ],
+        "pan": [
+          "This one wasn't for us at all. Too busy, too cluttered, too much.",
+          "We tried it with headphones, without headphones. Nothing.",
+          "{record} has no mood to get lost in. We missed that.",
+          "Sorry {band}. We kept skipping, looking for the magic.",
+          "Flat, harsh and somehow empty.",
+          "Not a single song made us feel anything. Not even {song}.",
+          "It's like someone switched the big light on at a candlelit dinner.",
+          "Honestly? We switched it off and put the rain sounds on instead."
+        ]
+      }
     },
     {
       "id": "iron-almanac",
@@ -172,7 +384,60 @@
       "attentionThreshold": 0.35,
       "standing": 0.6,
       "retrospective": 0.2,
-      "style": "plain"
+      "style": "plain",
+      "lines": {
+        "rave": [
+          "Horns up. {record} is the heaviest thing to hit our desk this year.",
+          "{song} is a riff the size of a cathedral. Neck braces at the ready.",
+          "{band} have made a monster. Every riff is the ace of spades.",
+          "Crushing, precise and absolutely furious. {record} is a modern metal classic.",
+          "Play it loud enough to upset the neighbours, then louder. {record} demands it.",
+          "The riffs are huge, the drumming inhuman, the solos ridiculous. Full marks.",
+          "{band} just raised the bar for heavy music. {song} will flatten every pit in the country.",
+          "Master of riffs. {band} are untouchable on {record}.",
+          "We've worn out two copies already. Heavy metal heaven."
+        ],
+        "warm": [
+          "Solid, heavy and properly played. {song} is a neck-wrecker.",
+          "{band} deliver the goods. Big riffs, big drums, no nonsense.",
+          "{record} is a strong slab of metal with {song} at the sharp end.",
+          "Not a game-changer, but heavy as you like and tight as a drum.",
+          "Plenty here to bang your head to, {song} especially.",
+          "{band} are in fine form. The pit will love {song}.",
+          "Riffs you can lean on and solos worth air-guitaring.",
+          "Good, heavy, honest metal. Turn it up."
+        ],
+        "mixed": [
+          "Some killer riffs, some that go nowhere. {song} is the one.",
+          "{record} pulls its punches more than we'd like.",
+          "Heavy in patches, but the middle sags.",
+          "{band} lose the plot halfway. {song} is worth the trip, though.",
+          "Good playing, not enough venom.",
+          "It's metal, sure. We just wanted it heavier.",
+          "Fine for a spin, but it won't trouble your best-of list.",
+          "{song} shreds. The rest is merely loud."
+        ],
+        "cool": [
+          "Not heavy enough to matter, not catchy enough to cross over.",
+          "{record} sounds like {band} left the good riffs at home.",
+          "Tame stuff. Even {song} only half delivers.",
+          "The production has sanded off all the teeth.",
+          "Competent metal with nothing to make you throw the horns.",
+          "{band} are going through the motions here. We've heard it all before.",
+          "A few decent riffs buried in a lot of plodding.",
+          "Where's the fire, {band}?"
+        ],
+        "pan": [
+          "Toothless. We've heard heavier washing machines.",
+          "{record} is a wet firework of a metal record.",
+          "Not one riff here worth remembering. Not even on {song}.",
+          "Limp, plodding and overproduced. A real letdown from {band}.",
+          "This isn't heavy. This is barely medium.",
+          "{band} have lost their edge, and their riffs with it.",
+          "Back to the drawing board, {band}.",
+          "We'd rather listen to the fridge."
+        ]
+      }
     },
     {
       "id": "spit-and-sawdust",
@@ -206,7 +471,60 @@
       "attentionThreshold": 0.08,
       "standing": 0.35,
       "retrospective": 0.0,
-      "style": "fan"
+      "style": "fan",
+      "lines": {
+        "rave": [
+          "Hey ho, let's go. {record} is loud, fast and rude. Buy it.",
+          "Three chords, no apologies. {song} is the best thing we've heard since the photocopier broke.",
+          "{band} play like the building's on fire. {record} is a riot.",
+          "Fast, snotty and dead right. Put {record} on and break something cheap.",
+          "{song} is over before you've caught your breath. Then you play it again.",
+          "No polish, no fuss, all heart. {record} is what punk's meant to sound like.",
+          "Pogo-ready from start to finish. {band}, you beauties.",
+          "Spit, sweat and a message. {record} has all three.",
+          "Anarchy in the stereo. This one goes straight in the zine's hall of fame."
+        ],
+        "warm": [
+          "Good, loud, fast. {song} is a proper stomper.",
+          "{band} mean it, and you can hear it. Nice one.",
+          "Rough edges, big gob, decent tunes. We like {record}.",
+          "Not quite a riot, but a good scrap. {song} wins it.",
+          "{record} gets a thumbs up and a gobful of cheap lager from us.",
+          "Fast and scrappy. Turn it up and sod the neighbours.",
+          "{band} still have the fire. {song} proves it.",
+          "Short, sharp and pretty great."
+        ],
+        "mixed": [
+          "Some of it rips, some of it plods. {song} rips.",
+          "{band} have gone a bit tidy on us. {song} still has teeth.",
+          "Half a riot. The other half needs a kick up the backside.",
+          "Bit too polished for this zine, but {song} is a cracker.",
+          "Good words, shame about the noise. Not enough of it.",
+          "{record} starts a fight it can't finish.",
+          "Decent, but it sounds like they've been taking advice.",
+          "We pogoed to {song}. We sat down for most of the rest."
+        ],
+        "cool": [
+          "Too clean. Punk's meant to have dirt under its nails.",
+          "{band} sound like they've had a haircut and a sensible talk.",
+          "Where's the anger gone? {song} remembers, just about.",
+          "Sounds like it was made for a bank advert.",
+          "Polished to death. Bring back the four-track.",
+          "We wanted a riot. We got a cup of tea.",
+          "{record} is punk with the safety pins taken out.",
+          "Not angry, not fast, not much."
+        ],
+        "pan": [
+          "Sell-out stuff. Into the bin, {band}.",
+          "This isn't punk. It's a tribute act to punk.",
+          "We used {record} as a coaster. Best use we found.",
+          "{band} have gone soft, and {record} is the proof.",
+          "Boring. The worst thing a punk record can be.",
+          "Not even {song} gets the pogo going.",
+          "Put it back on the shelf and walk away slowly.",
+          "Dead boring. Even the cover is boring."
+        ]
+      }
     },
     {
       "id": "long-field",
@@ -236,7 +554,60 @@
       "attentionThreshold": 0.25,
       "standing": 0.6,
       "retrospective": 0.3,
-      "style": "critic"
+      "style": "critic",
+      "lines": {
+        "rave": [
+          "{record} is a record of rare tenderness. {song} sounds a hundred years old already, in the best way.",
+          "{band} write songs that feel like they've always existed. {record} is a treasure.",
+          "Honest voices, close harmonies and words that cut deep. {song} has a heart of gold.",
+          "A record to pass down. {record} is folk at its truest.",
+          "Every line on {record} has been weighed and found worthy.",
+          "{song} is the sort of song people will be singing round fires for years.",
+          "Quiet, wise and devastating. {record} is the year's finest folk record.",
+          "Rarely has a record felt this lived in. {band} have made something that will outlast us all.",
+          "Plain, beautiful and true. We've played {record} every evening since it arrived."
+        ],
+        "warm": [
+          "A gentle, honest record, with {song} as its quiet heart.",
+          "{band} have a fine ear for a story. {record} is full of them.",
+          "Warm voices, well-worn tunes in the best sense, and {song} to cap it all.",
+          "Not every song stays with you, but the ones that do stay for good.",
+          "{record} feels like an evening with old friends.",
+          "Lovely playing and thoughtful words. {song} is the pick.",
+          "A modest, sincere record that earns its place on the shelf.",
+          "Well written and lovingly sung. A good record from {band}."
+        ],
+        "mixed": [
+          "Some beautiful songs here, and some that don't quite find their voice.",
+          "{record} is heartfelt but uneven. {song} shows the way.",
+          "The words are fine. The tunes sometimes struggle to carry them.",
+          "{band} reach for the old ways and only sometimes catch hold.",
+          "Sincere, and that counts for a lot, but the songs are patchy.",
+          "{song} is lovely. Too much of the rest feels sketched rather than finished.",
+          "Pleasant company, not much more.",
+          "We've heard both sides now, and we're still in two minds."
+        ],
+        "cool": [
+          "Pleasant, careful and a little too polite.",
+          "{record} has the shape of folk without much of the feeling.",
+          "The playing is lovely. The songs rarely match it.",
+          "{band} seem to be singing at us rather than to us.",
+          "{song} has warmth. The rest feels borrowed.",
+          "Hard to hear the person behind these songs.",
+          "Too tidy by half. Folk needs a bit of dust on it.",
+          "Nothing wrong with {record}, and not enough right."
+        ],
+        "pan": [
+          "A hollow record that mistakes sentiment for feeling.",
+          "{record} is folk in fancy dress.",
+          "We struggled to believe a word of it, {song} included.",
+          "Cold, contrived and oddly careless.",
+          "{band} have lost the thread entirely.",
+          "Songs without roots, sung without conviction.",
+          "A disappointment from first verse to last.",
+          "Not a song here we'd want to sing ourselves."
+        ]
+      }
     },
     {
       "id": "tangents",
@@ -272,7 +643,60 @@
       "attentionThreshold": 0.3,
       "standing": 0.6,
       "retrospective": 0.4,
-      "style": "critic"
+      "style": "critic",
+      "lines": {
+        "rave": [
+          "{record} is a towering achievement. {song} alone has more ideas than most whole careers.",
+          "Odd time signatures, mellotron swells and real heart. {band} have made a prog classic.",
+          "Gatefold-worthy from start to finish. {song} is an epic in the truest sense.",
+          "{band} take us close to the edge and back again. Magnificent.",
+          "We tried counting the time changes in {song} and lost track. Glorious.",
+          "A record of breathtaking ambition, played with frightening precision.",
+          "{record} is the kind of record you sit down for, with the lyric booklet open.",
+          "Every twist on {record} is earned. Every climax is huge. Essential.",
+          "Sublime musicianship, real structure, and {song}, which simply must be heard."
+        ],
+        "warm": [
+          "Ambitious, intricate and mostly marvellous. {song} is the centrepiece.",
+          "{band} stretch out with real confidence on {record}.",
+          "Lovely interplay and clever writing. Fans of the long form will be happy.",
+          "{song} takes its time and repays every minute.",
+          "Not quite a masterpiece, but {record} has the ambition of one.",
+          "A rich, rewarding listen with plenty to pore over.",
+          "Great playing and a sure sense of structure. {band} are going places, possibly in seven-eight.",
+          "Thoughtful, dynamic and very well played."
+        ],
+        "mixed": [
+          "Fine musicianship, but the ideas don't always join up.",
+          "{record} noodles a little more than it needs to. {song} justifies the journey.",
+          "Plenty of chops, not quite enough direction.",
+          "Ambitious on paper, a little flat in the playing.",
+          "{band} have the technique. The songs aren't always there to use it.",
+          "Some passages soar, others go round and round.",
+          "A concept in search of a story.",
+          "{song} is excellent. The rest of {record} wanders."
+        ],
+        "cool": [
+          "Clever without being compelling.",
+          "{record} is all scaffolding, no building.",
+          "Complex for the sake of it, and rarely moving.",
+          "{band} play brilliantly and say very little.",
+          "The solos impress. The songs don't.",
+          "{song} has a lovely passage. Most of {record} doesn't.",
+          "Too timid to be prog, too fussy to be anything else.",
+          "A lot of ideas that never quite connect."
+        ],
+        "pan": [
+          "A muddle of half-finished ideas. Disappointing.",
+          "{record} is technically impressive and emotionally empty.",
+          "Pomp without purpose.",
+          "{band} have mistaken complication for depth.",
+          "Even the musicianship can't rescue {record}.",
+          "A road to nowhere, paved with drum fills.",
+          "We kept waiting for the payoff. It never came.",
+          "Not even {song} can lift this one."
+        ]
+      }
     },
     {
       "id": "sugar-rush",
@@ -301,7 +725,60 @@
       "attentionThreshold": 0.35,
       "standing": 0.35,
       "retrospective": 0.0,
-      "style": "fan"
+      "style": "fan",
+      "lines": {
+        "rave": [
+          "OBSESSED. {song} is the bop of the year and we will not be taking questions.",
+          "{record} is pure sugar from start to finish. Dancing queens, assemble.",
+          "Every single song could be a single. {band}, you absolute icons.",
+          "We can't get {song} out of our heads, and honestly? We don't want to.",
+          "Put {record} on, turn it up, and dance on your own if you have to.",
+          "Main character energy all the way through. {song} is iconic.",
+          "Chorus after chorus after chorus. {record} is a sugar rush in the best way.",
+          "{band} just made the soundtrack to our whole summer.",
+          "Ten bops out of ten. {song} is already on every playlist we own."
+        ],
+        "warm": [
+          "Total bop alert: {song}. The rest is pretty sweet too.",
+          "{record} is fun, shiny and very danceable. We're into it.",
+          "Not every track is a smash, but {song} absolutely is.",
+          "Big hooks and good vibes. {band} are on a roll.",
+          "We've been dancing round the kitchen to {song} all week.",
+          "{band} know their way round a chorus. Sweet stuff.",
+          "Shiny, upbeat and very easy to love.",
+          "Add {song} to your party playlist immediately."
+        ],
+        "mixed": [
+          "{song} is a bop. The rest? Bit of a snooze.",
+          "Some sparkle, some not so much.",
+          "We wanted bangers. We got about half.",
+          "{record} is cute, but where's the big chorus?",
+          "Fine for the background, not for the dance floor.",
+          "{band} have a couple of hits here and a lot of maybes.",
+          "Love {song}. The others haven't made the playlist yet.",
+          "A few sugar highs, a few sugar crashes."
+        ],
+        "cool": [
+          "Not much here to dance to, sadly. {song} tries its best.",
+          "{record} is a bit beige for us, babe.",
+          "Where are the hooks, {band}? We looked everywhere.",
+          "No chorus, no fun, no thanks. Well, almost no thanks.",
+          "Sorry, not feeling this era.",
+          "{song} is cute. Everything else is a shrug.",
+          "Just not giving us anything to sing along to.",
+          "We kept waiting for the drop. It never came."
+        ],
+        "pan": [
+          "Not toxic, just dull. Not one chorus we could sing in the shower, {band}.",
+          "Hard pass, babe. Not even {song} could get us off the sofa.",
+          "Who is this for? Genuinely asking.",
+          "Zero bops. Zero. We checked twice.",
+          "{record} is the opposite of a sugar rush.",
+          "It's giving nothing.",
+          "Skip, skip, skip, skip, skip.",
+          "Sorry {band}, this one's a flop."
+        ]
+      }
     },
     {
       "id": "the-crate",
@@ -334,7 +811,60 @@
       "attentionThreshold": 0.65,
       "standing": 0.8,
       "retrospective": 1.0,
-      "style": "critic"
+      "style": "critic",
+      "lines": {
+        "rave": [
+          "File {record} next to the all-time greats. It holds its own.",
+          "A proper album, the kind they supposedly don't make any more. {song} could have been a hit in any decade.",
+          "Side one is perfect. Side two might be better.",
+          "{band} have made the record people will dig out in thirty years and play to their kids.",
+          "Timeless songwriting, warm sound, not a wasted groove. {record} is a classic.",
+          "{song} sounds like something your uncle swore by. We mean that as the highest praise.",
+          "We've heard a lot of records. {record} goes straight into the crate we'd save from a fire.",
+          "Built to last. {record} will age like a fine wine.",
+          "The real deal: great songs, great playing, great sleeve."
+        ],
+        "warm": [
+          "A fine album in the old tradition. {song} is the pick of the crop.",
+          "{band} clearly know their record collection, and it shows in the best way.",
+          "{record} would sit nicely on any shelf of classics, a notch below the very top.",
+          "Warm, well crafted and built to last, {song} especially.",
+          "A record that will reward you for years to come.",
+          "Proper songs, properly played. We approve.",
+          "{record} sounds like it's been around for years, in a good way.",
+          "A sturdy record with a couple of real gems. {song} first."
+        ],
+        "mixed": [
+          "Some fine songs, some that will be forgotten by the reissue.",
+          "{record} borrows from the greats without always matching them.",
+          "Good in parts, but it won't be troubling any all-time lists.",
+          "{band} can clearly play. The songs don't always keep up.",
+          "Worth hearing for {song}. The rest sounds like a decent band on an off night.",
+          "Well made, if a bit too reverent.",
+          "One for completists, and for anyone who falls for {song}.",
+          "Not a classic, not a write-off. Somewhere in the middle of the crate."
+        ],
+        "cool": [
+          "Heard it all before, and done better.",
+          "{record} sounds like a tribute to records we'd rather be playing.",
+          "Competent, careful and destined for the back of the shelf.",
+          "{song} is decent. Time will be less kind to the rest.",
+          "A pale copy of the sounds it clearly loves.",
+          "We can't see anyone reaching for {record} in ten years.",
+          "Pleasant, but nothing your record collection is missing.",
+          "{band} play it by the book, and the book was written better elsewhere."
+        ],
+        "pan": [
+          "This won't age well. It hasn't aged well already.",
+          "{record} is bargain-bin material, and we say that with sorrow.",
+          "No songs, no spark, no reason to own it.",
+          "{band} have made the kind of record you find in a box at a car boot sale.",
+          "We'll be generous and say {song} is passable. That's all we've got.",
+          "Not one track here would make a decent compilation.",
+          "A record nobody will be reissuing.",
+          "Time is a harsh critic. So are we."
+        ]
+      }
     },
     {
       "id": "kerbside",
@@ -364,7 +894,60 @@
       "attentionThreshold": 0.05,
       "standing": 0.3,
       "retrospective": 0.0,
-      "style": "fan"
+      "style": "fan",
+      "lines": {
+        "rave": [
+          "Recorded in what sounds like a cupboard, and all the better for it. {record} rules.",
+          "Tape hiss, blown speakers, perfect songs. {song} is a garage classic.",
+          "{band} sound like they're having the time of their lives in someone's garage. We're jealous.",
+          "Fuzz up to the eyeballs. {record} is the best thing to come through our letterbox all year.",
+          "Scrappy, joyful and gloriously messy. {song} is a ripper.",
+          "This is what happens when a band ignores everyone and just plays. Bliss.",
+          "We'd dub {record} onto a cassette for every friend we've got, if we had enough tapes.",
+          "Raw as a grazed knee and twice as memorable. {band} are the real thing.",
+          "No producer, no problem. {record} sounds alive."
+        ],
+        "warm": [
+          "Nicely scuzzy. {song} is a fuzzed-up treat.",
+          "{band} keep it rough, and we love them for it.",
+          "Good, grubby fun. {record} is going on the zine's mixtape.",
+          "Lo-fi and proud. {song} is the pick.",
+          "A bit cleaner than we'd like, but the songs are there.",
+          "{record} has just the right amount of mess. Turn it up.",
+          "Wobbly, loud and lovable.",
+          "Garage rock with a heart. {song} sounds like a party in a shed."
+        ],
+        "mixed": [
+          "Some of it crackles, some of it fizzles. {song} crackles.",
+          "{band} cleaned up a bit too much. {song} still has dirt on it.",
+          "Half garage brilliance, half tidy nothing.",
+          "{record} is good when it's messy and dull when it's tidy.",
+          "We like the fuzz. We wanted more of it.",
+          "Promising, but somebody let a proper producer near it.",
+          "{song} is grubby and great. The rest needs scuffing up.",
+          "Decent, but it sounds like it's been ironed."
+        ],
+        "cool": [
+          "Too polished for this zine. Sorry, {band}.",
+          "{record} sounds like the garage got a kitchen extension.",
+          "Where's the hiss? Where's the fun?",
+          "{band} have gone hi-fi and lost the plot along the way.",
+          "Clean, tidy and missing its spark.",
+          "{song} nearly gets there. The rest is far too neat.",
+          "A garage band in a posh studio. It shows.",
+          "We wanted a scuffed tape. We got a shiny compact disc."
+        ],
+        "pan": [
+          "Sounds like a car advert. Which car, we don't care.",
+          "{band} have sanded off everything we liked about them.",
+          "Slick, lifeless and miles away from the garage.",
+          "{record} is going straight to the charity shop.",
+          "Not even {song} has a speck of dirt on it.",
+          "Overproduced to within an inch of its life.",
+          "We'd rather listen to a broken radio.",
+          "No mess, no nerve, no thanks."
+        ]
+      }
     },
     {
       "id": "night-shift",
@@ -397,7 +980,60 @@
       "attentionThreshold": 0.2,
       "standing": 0.5,
       "retrospective": 0.1,
-      "style": "plain"
+      "style": "plain",
+      "lines": {
+        "rave": [
+          "We've played {song} four nights running and the phones haven't stopped.",
+          "Record of the week on the show, easily. {record} sounds massive after midnight.",
+          "{band} have made our new favourite thing to play at two in the morning.",
+          "The request line's on fire for {song}. Can't say we blame them.",
+          "{record} goes straight to the top of the show's playlist. Turn it up, insomniacs.",
+          "If you're driving home late tonight, put {record} on. Thank us later.",
+          "Every song on {record} sounds great on the radio, and we'd know.",
+          "{song} is the one we'll be ending the show with for months.",
+          "The spirit of radio, right here. {band} have made a stunner."
+        ],
+        "warm": [
+          "{song} is going on the late show playlist. Nice work, {band}.",
+          "A strong record for night owls. {song} is the one to request.",
+          "{record} sounds great at low volume and better at high.",
+          "Good tunes, good groove. Listeners have been asking about {song}.",
+          "We'll be spinning a few from {record} this month.",
+          "{band} keep getting better. The phones agree.",
+          "Solid stuff. {song} got a big reaction on air.",
+          "A tidy, tuneful record that suits the small hours nicely."
+        ],
+        "mixed": [
+          "We'll play {song}. Not sure about the rest just yet.",
+          "{record} has one or two for the show and a few we'll skip.",
+          "Decent, but it didn't light up the phones.",
+          "Good in places. {song} is the pick for the playlist.",
+          "Bit uneven for a full play. We'll stick to the highlights.",
+          "{band} have done better. This one's a maybe.",
+          "Listeners were split. Some loved {song}, some reached for the dial.",
+          "Fine for the late shift, but it won't make the top of the pile."
+        ],
+        "cool": [
+          "Hard to find one for the show, though {song} came close.",
+          "{record} didn't get much of a reaction from the listeners.",
+          "Pleasant, but it disappears on the radio.",
+          "Not much here we'd play twice.",
+          "{band} sound like they're running on empty.",
+          "The phones stayed silent for {record}. That tells you something.",
+          "We tried {song} on air. Nobody rang in.",
+          "One for the bottom of the pile."
+        ],
+        "pan": [
+          "Didn't make the playlist. Didn't come close.",
+          "We played {song} once. We got complaints.",
+          "{record} is dead air with a drum beat.",
+          "Not one song we'd risk on the show.",
+          "{band}, we love you, but no.",
+          "Listeners switched over. We don't blame them.",
+          "Back in the pile it goes.",
+          "Even at three in the morning, nobody wants this."
+        ]
+      }
     },
     {
       "id": "grindstone",
@@ -428,7 +1064,60 @@
       "attentionThreshold": 0.05,
       "standing": 0.3,
       "retrospective": 0.0,
-      "style": "fan"
+      "style": "fan",
+      "lines": {
+        "rave": [
+          "Filthy, furious and heavy as sin. {record} is a basement classic.",
+          "{song} sounds like a lorry crash in a cave. We mean that lovingly.",
+          "{band} have made the nastiest record of the year. Hail.",
+          "Ugly, loud and perfect. Our ears are still ringing from {song}.",
+          "{record} is a punch in the teeth, and we said thank you.",
+          "No hooks, no mercy, no notes. Masterpiece.",
+          "Riffs dragged straight out of the sewer. {record} rules.",
+          "{band} play like they hate you. We love them for it.",
+          "Played {record} in the van at full volume and the windows cracked."
+        ],
+        "warm": [
+          "Grimy, heavy and pleasingly nasty. {song} is the pick.",
+          "{band} keep it ugly. Good.",
+          "Plenty of filth here. {song} will start a pit in any basement.",
+          "Not quite rotten enough for the hall of fame, but heavy as you like.",
+          "{record} crushes. Mostly.",
+          "Solid sludge with a punk sneer. We approve.",
+          "Raw, mean and fun. {song} goes off.",
+          "A proper headbanger with teeth. Nice one, {band}."
+        ],
+        "mixed": [
+          "Heavy in places, a bit clean in others. {song} is the filthy one.",
+          "{band} flirt with being nice on {record}. Don't.",
+          "Some crushers, some plodders.",
+          "The riffs are there. The menace comes and goes.",
+          "Half grim, half tame. {song} is the grim half.",
+          "Decent, but it sounds like they had a bath before recording.",
+          "{record} could do with more mud on it.",
+          "We nodded. We didn't headbang. {song} excepted."
+        ],
+        "cool": [
+          "Too clean. Too safe. Too nice.",
+          "{record} sounds like metal for people who don't like metal.",
+          "Where's the rot, {band}?",
+          "{song} has a bit of bite. The rest is toothless.",
+          "Polished till it shines. We prefer things rusty.",
+          "Heavy-ish. That's not enough.",
+          "{band} have one eye on the radio. Gross.",
+          "A few decent riffs in a lot of tidy noise."
+        ],
+        "pan": [
+          "This is not heavy. This is a scented candle.",
+          "{band} have gone soft, and {record} is the evidence.",
+          "Not one riff we'd nick.",
+          "Sanitised, toothless, pointless.",
+          "{record} belongs in a shopping centre.",
+          "Even {song} sounds like it's apologising.",
+          "We'd rather listen to a cement mixer. At least it's heavy.",
+          "Nope. Not even fit for the basement."
+        ]
+      }
     },
     {
       "id": "the-backbeat",
@@ -459,7 +1148,60 @@
       "attentionThreshold": 0.4,
       "standing": 0.6,
       "retrospective": 0.2,
-      "style": "plain"
+      "style": "plain",
+      "lines": {
+        "rave": [
+          "{band} plugged in, turned up and never looked back. {song} is a monster.",
+          "Rock and roll the way it should be: loud, sweaty and full of swagger. {record} is a belter.",
+          "{song} has a riff that'll be bellowed in pubs for years.",
+          "Stadium-sized choruses, gutter-sized attitude. {record} has it all.",
+          "Back in black? Back on top. {band} have never sounded better.",
+          "Air guitars at the ready. {record} is wall-to-wall riffs.",
+          "{band} have made the rock record of the year, and {song} is the proof.",
+          "A whole lotta swagger on this one. Turn {record} up and leave it there.",
+          "Pints up for {band}. {record} is a proper rock record."
+        ],
+        "warm": [
+          "Good, honest rock and roll. {song} is a fist-pumper.",
+          "{band} bring the riffs and the swagger. A strong record.",
+          "{record} rocks, and {song} rocks hardest.",
+          "Not reinventing the wheel, just spinning it very fast. Good stuff.",
+          "A solid slab of rock with a big singalong in {song}.",
+          "{band} sound tight and up for it. Turn it up.",
+          "Plenty of groove, plenty of guitar. We like it a lot.",
+          "{song} will go down a storm live. The rest won't let it down."
+        ],
+        "mixed": [
+          "Some big riffs, some plodding. {song} is the one to crank.",
+          "{record} starts with a bang and runs out of puff.",
+          "{band} rock out in places and play it safe in others.",
+          "Decent, but it needs more swagger.",
+          "A couple of belters and a lot of mid-tempo shuffling.",
+          "{song} is a riot. The rest is a half of shandy.",
+          "Good playing, shame about the tunes.",
+          "One for the fans, mostly."
+        ],
+        "cool": [
+          "Not much rock, not much roll.",
+          "{record} never gets out of first gear.",
+          "{band} sound tired. Even {song} only flickers.",
+          "The riffs have gone missing. Has anyone seen them?",
+          "Polished pub rock with the pub taken out.",
+          "A few decent licks, not enough fire.",
+          "{song} is fine. Fine isn't rock and roll.",
+          "Lacks the swagger we've come to expect from {band}."
+        ],
+        "pan": [
+          "No riffs, no swagger, no fun. A real letdown.",
+          "{record} has all the rock and roll of a library.",
+          "Even {song} can't get the fists pumping.",
+          "Rock and roll isn't dead, but on this evidence it's having a lie down.",
+          "{band} have forgotten how to rock.",
+          "Plodding, flat and dull. Pass the earplugs. Actually, don't bother.",
+          "Not one song you'd want to hear live.",
+          "A rock record with no rock in it."
+        ]
+      }
     },
     {
       "id": "porch-light",
@@ -489,7 +1231,60 @@
       "attentionThreshold": 0.1,
       "standing": 0.35,
       "retrospective": 0.1,
-      "style": "fan"
+      "style": "fan",
+      "lines": {
+        "rave": [
+          "Pull up a chair, pour something strong and put {record} on. It's a beauty.",
+          "{song} sounds like it was written on a porch at sundown. We've had it on all week.",
+          "Dusty, honest and full of heart. {band} have made a roots record to treasure.",
+          "Every song on {record} tells a story worth hearing twice.",
+          "{record} smells of woodsmoke and old guitars. Highest praise.",
+          "Take this one home on the back roads. {song} will break your heart in the best way.",
+          "Real songs, sung by real people. {record} is the genuine article.",
+          "Harvest moon, open window, {record} on. That's the evening sorted.",
+          "{band} have the dirt and the soul. This one's a keeper."
+        ],
+        "warm": [
+          "A warm, rootsy record with {song} as its beating heart.",
+          "{band} tell good stories and play them straight. We like it.",
+          "{record} is a fine companion for a long drive.",
+          "Honest, a bit dusty and very easy to love.",
+          "{song} has a lovely lived-in feel.",
+          "A few songs pass by, but the good ones really stick.",
+          "Front-porch music with a bit of grit. Thumbs up.",
+          "A sweet, sincere record from {band}."
+        ],
+        "mixed": [
+          "A few beauties, a few that don't ring true. {song} rings truest.",
+          "{record} has its heart in the right place, if not always its songs.",
+          "Too tidy in places for a roots record.",
+          "{band} tell some good stories and some we've heard before.",
+          "{song} is lovely. The rest feels a little dressed up.",
+          "Good for a lazy Sunday, not one for the long drive.",
+          "We wanted more dust on it.",
+          "Half campfire classic, half coffee-shop background."
+        ],
+        "cool": [
+          "Pretty, but we didn't believe it.",
+          "{record} has the hat and the boots, but not much heart.",
+          "Too polished for its own good. Roots need dirt.",
+          "{band} sound a long way from home here.",
+          "{song} has some soul. The rest is wallpaper.",
+          "Nice playing, not much feeling.",
+          "We kept waiting for a story to grab us.",
+          "A roots record that's been cut off at the roots."
+        ],
+        "pan": [
+          "Not a drop of soul on it, sadly.",
+          "{record} is americana from a theme park.",
+          "Hollow songs in borrowed boots.",
+          "Even {song} couldn't get our feet tapping.",
+          "{band} have lost their way down a very dull road.",
+          "We sat on the porch with it and couldn't wait to go in.",
+          "Plastic roots. No thanks.",
+          "Sorry, {band}. This one's all hat."
+        ]
+      }
     },
     {
       "id": "glitter-and-grit",
@@ -521,7 +1316,60 @@
       "attentionThreshold": 0.5,
       "standing": 0.45,
       "retrospective": 0.0,
-      "style": "plain"
+      "style": "plain",
+      "lines": {
+        "rave": [
+          "Everyone's talking about {record}, and for once everyone's right.",
+          "{band} are the hottest ticket in town, and {song} is the reason.",
+          "The record of the season. Expect to hear {song} at every party you go to.",
+          "{band} have gone from cult favourites to cover stars. {record} shows why.",
+          "Fun, flashy and impossible to ignore. {record} is the it record.",
+          "{song} is the song your mates will be quoting all year.",
+          "Glamour, grit and great tunes. {band} have nailed it.",
+          "Hot: {record}. Not: anything else this month.",
+          "{band} are having a very good year, and {record} is the cherry on top."
+        ],
+        "warm": [
+          "A shiny, fun record. {song} is the one everyone's humming.",
+          "{band} are on the up, and {record} will help.",
+          "Catchy, cheeky and ready for the dance floor.",
+          "{song} is going to be everywhere by the weekend.",
+          "Plenty of sparkle here. A good look for {band}.",
+          "Not a game-changer, but great fun.",
+          "{record} is the soundtrack to a very decent night out.",
+          "Worth the hype, mostly. {song} definitely."
+        ],
+        "mixed": [
+          "{song} is a hit. The rest is last season.",
+          "Plenty of shine, not much substance.",
+          "{band} look the part. The songs are still catching up.",
+          "Hot and cold, this one. {song} is the hot bit.",
+          "Not quite the smash we were promised.",
+          "A couple of hits, a couple of shrugs.",
+          "Fun for a spin, forgotten by Friday.",
+          "Is the buzz deserved? About half of it."
+        ],
+        "cool": [
+          "So last season, darling.",
+          "{record} isn't the hit anyone was hoping for.",
+          "The buzz is fading, and {record} won't bring it back.",
+          "{band} need a new look and a better chorus.",
+          "Not hot. Not even warm. {song} is lukewarm.",
+          "Nobody at the party asked for {record}.",
+          "Style over substance, and not much style.",
+          "{song} is fine. Fine doesn't trend."
+        ],
+        "pan": [
+          "Flop of the month. Sorry, {band}.",
+          "{record} is officially not happening.",
+          "From cover stars to bargain bin in one record.",
+          "Not even {song} can spare {band}'s blushes.",
+          "Hot or not? Very much not.",
+          "The party's over, {band}.",
+          "We've seen better ideas on a fancy-dress rail.",
+          "{record} is a total misfire."
+        ]
+      }
     },
     {
       "id": "outer-orbit",
@@ -557,7 +1405,60 @@
       "attentionThreshold": 0.1,
       "standing": 0.45,
       "retrospective": 0.1,
-      "style": "critic"
+      "style": "critic",
+      "lines": {
+        "rave": [
+          "{record} goes further out than anything we've heard this year, and brings back treasure.",
+          "Strange, beautiful and completely its own. {song} sounds like nothing on Earth.",
+          "{band} have left the atmosphere. We're happy to follow.",
+          "A record of daring textures and real nerve. {song} is a small universe.",
+          "Ground control can stop worrying. {band} know exactly where they're going.",
+          "{record} is a wonderful noise, from first drone to final echo.",
+          "Uncompromising and wildly inventive. This is why we started the site.",
+          "{band} have made the oddest, boldest record of the year. Essential.",
+          "Nobody else is making sounds like {song}. Nobody else would dare."
+        ],
+        "warm": [
+          "Curious, brave and often beautiful. {song} drifts somewhere wonderful.",
+          "{band} push at the edges, and mostly the edges give.",
+          "{record} is a rewarding trip with a few detours worth taking.",
+          "Not quite out of this world, but well into orbit.",
+          "Textures you can get lost in, {song} especially.",
+          "An adventurous record with plenty to discover on every play.",
+          "{band} are braver than most. {record} pays off.",
+          "Odd, absorbing and a little bit magical."
+        ],
+        "mixed": [
+          "{record} sets off for the stars and stops at the moon.",
+          "Some bold ideas, some very familiar ones.",
+          "{song} is genuinely strange. The rest is merely interesting.",
+          "{band} flirt with the outer edges, then hurry back to safety.",
+          "Ambitious, but too eager to please.",
+          "Half experiment, half compromise.",
+          "Intriguing in places, a little earthbound in others.",
+          "A record that hints at the weird without quite committing."
+        ],
+        "cool": [
+          "Too tame for us. {band} keep both feet on the ground.",
+          "{record} is experimental only by the standards of the radio.",
+          "Safe sounds dressed up as adventure.",
+          "{song} pokes at something interesting. Then it stops.",
+          "We've heard these tricks before.",
+          "Earthbound and a bit predictable.",
+          "{band} seem afraid to go anywhere strange.",
+          "Pleasant drift, little discovery."
+        ],
+        "pan": [
+          "Grounded. Nothing here leaves the launch pad.",
+          "{record} is conventional pretending to be bold.",
+          "A failed mission from start to finish.",
+          "{band} have made the least adventurous record imaginable.",
+          "Even {song} never reaches escape velocity.",
+          "All the risk of a weather report.",
+          "Houston, we have a dull record.",
+          "Plenty of noise, nothing discovered."
+        ]
+      }
     },
     {
       "id": "dead-letter",
@@ -587,7 +1488,60 @@
       "attentionThreshold": 0.06,
       "standing": 0.35,
       "retrospective": 0.1,
-      "style": "critic"
+      "style": "critic",
+      "lines": {
+        "rave": [
+          "Deliciously bleak. {record} is the best thing to happen to black eyeliner all year.",
+          "{song} is so beautifully miserable we've played it until dawn every night.",
+          "Cold, dark and gorgeous. {band} have made a record for long nights and longer coats.",
+          "{record} is a candlelit cathedral of a record.",
+          "There is a light that never goes out, and it's {song}.",
+          "Atmosphere for days. {band} have made the gloom glamorous.",
+          "Wiry bass, icy guitars and a broken heart. {record} is perfect.",
+          "We wore black to review {record}. We always do, but this time it felt right.",
+          "{band} make sadness sound like a party we'd actually go to."
+        ],
+        "warm": [
+          "Bleak in all the right ways. {song} is the pick.",
+          "{band} know their way around a minor chord.",
+          "{record} is moody, wiry and very easy to wallow in.",
+          "Not quite a gothic masterpiece, but lovely and gloomy.",
+          "{song} could soundtrack a walk through a foggy graveyard. Compliment.",
+          "Dark, tense and well made. A good night in for the black-clad.",
+          "Plenty of shadow and a little light. Just right.",
+          "Good rain-on-the-window music from {band}."
+        ],
+        "mixed": [
+          "Some of it haunts, some of it just hangs about. {song} haunts.",
+          "{record} wants to be darker than it is.",
+          "{band} dip a toe in the gloom, then step back out.",
+          "A few chills, not enough shadows.",
+          "{song} is wonderfully cold. The rest is merely cool.",
+          "Atmospheric in places, oddly chirpy in others.",
+          "Half midnight, half daylight.",
+          "We lit a candle for {record}. It flickered."
+        ],
+        "cool": [
+          "Too bright for us. Draw the curtains, {band}.",
+          "{record} has the black clothes but not the heart.",
+          "Gloomy by numbers.",
+          "{song} has a chill to it. The rest is lukewarm.",
+          "Where's the menace? Where's the rain?",
+          "Moody posing, very little mood.",
+          "{band} sound like they've borrowed the eyeliner.",
+          "Not dark enough to be gothic, not sharp enough to be post-punk."
+        ],
+        "pan": [
+          "This isn't darkness. It's a power cut.",
+          "{record} is about as spooky as a bus shelter.",
+          "Even {song} can't summon a shiver.",
+          "{band} have made gloom boring, which takes some doing.",
+          "Bela Lugosi's dead, and so is this record.",
+          "Fancy-dress goth, from start to finish.",
+          "Not a single chill. Not one.",
+          "Funereal, and not in the way we like."
+        ]
+      }
     }
   ]
 }

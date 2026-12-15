@@ -16,7 +16,7 @@ namespace BandCareer.Sim.Tests
     public class EventsOffTests
     {
         /// <summary>SHA-256 of the run's final state JSON without the S4 fields, from the code before T54 (2026-12-15).</summary>
-        private const string PreS4Fingerprint = "e721911dd5e58b415731df46ec4d6a227f1125abcc7c4292757f5bc607b12a40"; // re-pinned 12-16 for the record fit baseline (release.fitKnee 0.65, likeMid 0.29)
+        private const string PreS4Fingerprint = "68c78cf92a2b8e68701052016dad616a9a1e4708fb5f57e83045b26ae5c4bddd"; // 12-16: wording left out (same hash with old and new text)
 
         /// <summary>
         /// The fields S4 adds to the state (and Message.VenueId, below): empty or null with events off. Everything else must be
@@ -92,7 +92,10 @@ namespace BandCareer.Sim.Tests
             {
                 foreach (var p in o.Properties().ToList())
                 {
-                    if (S4Fields.Contains(p.Name) || (p.Name == "VenueId" && parent == "Inbox")) p.Remove();
+                    // Wording is left out (2026-12-16): text batches rewrite templates all the time, and this test is about
+                    // the game, not the words. Which messages arrive, when and about what still counts.
+                    bool wording = (parent == "Inbox" && (p.Name == "Title" || p.Name == "Body")) || (parent == "Reviews" && p.Name == "Line");
+                    if (S4Fields.Contains(p.Name) || (p.Name == "VenueId" && parent == "Inbox") || wording) p.Remove();
                     else Strip(p.Value, p.Name);
                 }
             }

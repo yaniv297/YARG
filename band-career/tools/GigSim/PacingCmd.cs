@@ -103,14 +103,19 @@ namespace GigSim
 
         static void Table(Player p, Rig rig)
         {
-            Console.WriteLine("{0,3} {1,-10} {2,-16} {3,2} {4,9} {5,6} {6,6} {7,7} {8,5} {9,6}  fans per scene (devoted)", "#", "date", "venue", "T", "att/cap", "react", "net", "funds", "buzz", "demand");
+            Console.WriteLine("{0,3} {1,-10} {2,-16} {3,9} {4,6} {5,6} {6,6} {7,6} {8,6} {9,6} {10,6} {11,6} {12,6}",
+                "#", "date", "venue", "att/cap", "demand", "react", "locals", "new", "+cas", "+est", "+dev", "fans", "next");
             int n = 0;
             foreach (var g in p.Log.Where(l => !l.Cancelled))
             {
                 n++;
-                string fans = string.Join(" ", g.Fans.OrderByDescending(f => f.Value.dev + f.Value.cas).Select(f => f.Key + " " + (f.Value.dev + f.Value.cas) + "(" + f.Value.dev + ")"));
-                Console.WriteLine("{0,3} {1,-10} {2,-16} {3,2} {4,9} {5,6} {6,6} {7,7} {8,5} {11,6}  {9}{10}", n, "Y" + g.Date.Year + " " + g.Date.Calendar.ToString("dd-MMM", System.Globalization.CultureInfo.InvariantCulture),
-                    g.VenueId.Length > 16 ? g.VenueId.Substring(0, 16) : g.VenueId, g.Tier, g.Attendance + "/" + g.Capacity, F.N(g.Reaction), g.Net, g.Funds, F.N(g.Buzz), fans, g.SoldOut ? "  SOLD OUT" : "", g.Result?.Crowd?.Demand ?? 0);
+                var fx = g.Result?.Fans ?? new List<SceneFanChange>();
+                int fansNow = g.FansTotal;
+                Console.WriteLine("{0,3} {1,-10} {2,-16} {3,9} {4,6} {5,6} {6,6} {7,6:0} {8,6} {9,6} {10,6} {11,6} {12,6}{13}", n,
+                    "Y" + g.Date.Year + " " + g.Date.Calendar.ToString("dd-MMM", System.Globalization.CultureInfo.InvariantCulture),
+                    g.VenueId.Length > 16 ? g.VenueId.Substring(0, 16) : g.VenueId, g.Attendance + "/" + g.Capacity, g.Result?.Crowd?.Demand ?? 0,
+                    F.N(g.Reaction), fx.Sum(f => f.Locals), fx.Sum(f => f.Newcomers), fx.Sum(f => f.NewCasual), fx.Sum(f => f.Promoted), fx.Sum(f => f.Deepened),
+                    fansNow, g.NextForecast, g.SoldOut ? "  SOLD OUT" : "");
             }
         }
     }

@@ -24,6 +24,9 @@ namespace BandCareer.Sim
         public string SceneId;
         public int DevotedBefore, CasualBefore, EstablishedBefore;
         public int NewCasual;
+        /// <summary>Diagnostics (12-16): locals of this scene in the crowd, and how many of them hadn't seen the band before.</summary>
+        public int Locals;
+        public double Newcomers;
         /// <summary>Casual fans who became established tonight (FANS T88; before T88 this was casual → devoted).</summary>
         public int Promoted;
         /// <summary>FANS T88: established fans who became devoted tonight.</summary>
@@ -276,6 +279,8 @@ namespace BandCareer.Sim
                 here.Reached.TryGetValue(sceneId, out var seen);
                 double newFraction = pool <= 0 ? 1 : Math.Max(0, 1 - seen / pool);
                 double newcomers = locals * newFraction;
+                change.Locals = locals;
+                change.Newcomers = newcomers;
                 newShare[sceneId] = newFraction;
                 part.Add("new faces", newcomers, Num(seen) + " of " + Num(pool) + " of this venue's crowd already saw you");
                 if (pool > 0 && locals > 0) here.Reached[sceneId] = Math.Min(pool, seen + newcomers);

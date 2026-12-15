@@ -33,6 +33,8 @@ namespace GigSim
         public bool SoldOut, Cancelled, Bad;
         public double Reaction, Buzz;
         public int FansTotal;
+        /// <summary>Diagnostics (12-16): expected demand at the same venue a week later.</summary>
+        public int NextForecast;
         public Dictionary<string, (int dev, int cas)> Fans;
         public double NewFans;
         public GigResult Result;
@@ -184,6 +186,7 @@ namespace GigSim
                 Date = r.Record.Date, VenueId = venue.Id, Tier = venue.Tier, Attendance = r.Record.Attendance, Capacity = venue.Capacity,
                 SoldOut = r.Record.SoldOut, Fee = r.Fee, Costs = r.Costs, Funds = S.Funds, Reaction = r.Reaction, Buzz = S.Buzz, Bad = r.BadGig,
                 FansTotal = Fans, NewFans = Fans - before, Result = r,
+                NextForecast = Attendance.Compute(R.World, S, venue, S.Today.AddDays(7), true).Demand,
                 Fans = S.Fans.Where(f => f.Value.Total > 0).ToDictionary(f => f.Key, f => (f.Value.Devoted, f.Value.Casual)),
             };
             Log.Add(line);

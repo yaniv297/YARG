@@ -2,7 +2,7 @@ namespace BandCareer.Sim
 {
     /// <summary>
     /// Album lines (S3): a record's sound in words, track-suggestion reasons and tracklist messages. Same style rules as
-    /// WordTemplates: plain spoken English, British spelling, no "landed"/"land", "the room", "moment", "vibe", "electric",
+    /// WordTemplates: plain spoken English, British spelling, no "landed"/"land", "the room", "moment", "electric",
     /// "testament", "palpable", "unforgettable", no em dashes, no digits. A record's sound is never a fault: a sad record is
     /// a sad record, sameness and range are both sounds.
     /// Placeholders: {scene} (suggestions), {artist} {nth} {max} {record} (the artist cap), {song} {record} (already on it).

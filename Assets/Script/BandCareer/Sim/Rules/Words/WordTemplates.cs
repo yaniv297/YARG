@@ -6,7 +6,7 @@ namespace BandCareer.Sim
     /// Placeholders: {venue} {song} {scene} {n} {date} {fee} {costs} {net} {cost}; each list only uses the ones its caller
     /// fills (WordsTests.EveryPlaceholderIsOneItsCallerFills).
     /// Style: plain spoken English, like a mate telling you how the gig went. British spelling. Never "landed"/"land",
-    /// "the room" or "room", "moment", "electric", "vibe", "testament", "palpable", "unforgettable", no em dashes, no
+    /// "the room" or "room", "moment", "electric", "testament", "palpable", "unforgettable", no em dashes, no
     /// polished AI-ish phrasing, never quote lyrics, no digits (numbers only come in through placeholders).
     /// Variety is the point: mix long and short lines, statements and fragments.
     /// Tone (Yaniv, 2026-12-16): never too formal. Lighthearted, a bit amusing, rock and roll: the band's mate or a

@@ -3,7 +3,7 @@ namespace BandCareer.Sim
     /// <summary>
     /// Album news for the inbox and the album story (S3 T47, specs/S3-albums.md "Words and inbox", "The album story and page
     /// data"). Same style rules as WordTemplates: plain spoken English, British spelling, no "landed"/"land", "the room",
-    /// "moment", "vibe", "electric", "testament", "palpable", "unforgettable", no em dashes, no digits (numbers come in through
+    /// "moment", "electric", "testament", "palpable", "unforgettable", no em dashes, no digits (numbers come in through
     /// placeholders). Situations first: each list is one thing that happened to this band's record. Never a ranking.
     /// Placeholders: {record} {kind} ("album", "EP") {song} {single} {nth} ("ninth") {n} {peak} {pub} {scene} {era} {oldera}
     /// {prev} (the record before) {years} ("three"); each list only uses the ones its caller fills.

@@ -174,7 +174,7 @@ namespace BandCareer.Sim.Tests
         [Test]
         public void EventTextAvoidsTheBannedPhrasesAndNumbers()
         {
-            var banned = new[] { "landed", " land", "room", "moment", "electric", "vibe", "testament", "palpable", "unforgettable", "—", "–" };
+            var banned = new[] { "landed", " land", "room", "moment", "electric", "testament", "palpable", "unforgettable", "—", "–" };
             var world = LiveWorld(null);
             var lines = world.Events.Archetypes.SelectMany(a => a.Variants.SelectMany(v => v.Lines)
                     .Concat(a.Options.Select(o => o.Label)).Concat(new[] { a.Name }))

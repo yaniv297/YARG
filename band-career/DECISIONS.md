@@ -645,3 +645,4 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 
 ### The game's voice (Yaniv, 2026-12-16)
 - **Not too formal: lighthearted, a bit amusing and rock and roll.** The band's mate down the pub or a cheeky music paper, never a press release. Not every line is a joke: bad nights can be funny ("more people were on their phones than watching you"), good nights can swagger, sad records still get a straight line. The existing rules stay (plain spoken British English, the banned words, no em dashes, no digits in templates). Applies to all game text: gig reports, inbox, reviews, album news, events. T86.
+- **"vibe" is fine** in game text (Yaniv, 2026-12-16): off the banned list.

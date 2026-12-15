@@ -66,6 +66,28 @@ namespace BandCareer.Save.Tests
         }
 
         [Test]
+        public void TheFanTiersSaveAndLoad()
+        {
+            // FANS-devotion T87: three tiers, engaged and dormant, alienated, lost and overlapping era attachment.
+            var s = RichState();
+            s.Fans["folk"] = new SceneFans
+            {
+                Casual = 12, Established = 7, Devoted = 3, CasualDormant = 4, EstablishedDormant = 2, DevotedDormant = 1,
+                ElsewhereCasual = 40, ElsewhereEstablished = 9, ElsewhereDevoted = 5, ElsewhereCasualDormant = 6,
+                ElsewhereEstablishedDormant = 3, ElsewhereDevotedDormant = 2, Lapsed = 8, ElsewhereLapsed = 11, Lost = 20, ElsewhereLost = 33,
+                EraAttachment = new System.Collections.Generic.Dictionary<int, int> { [1] = 30, [2] = 25 },
+            };
+            string path;
+            using (var save = Library().Create(s)) path = save.Path;
+            using (var again = Reopen(path))
+            {
+                Assert.That(Json(again.State), Is.EqualTo(Json(s)));
+                Assert.That(again.State.Fans["folk"].EraAttachment[2], Is.EqualTo(25));
+                Assert.That(again.State.Fans["folk"].Everywhere, Is.EqualTo(s.Fans["folk"].Everywhere));
+            }
+        }
+
+        [Test]
         public void TheAlbumAdditionsSaveAndLoad()
         {
             // S3 (T38/T42/T43/T47): album projects and listening, standing, press memory, identity (eras with when they were recognised),

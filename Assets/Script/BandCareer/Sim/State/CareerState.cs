@@ -132,27 +132,64 @@ namespace BandCareer.Sim
         }
     }
 
+    /// <summary>
+    /// One scene's fans (FANS-devotion, T87). Three tiers, casual, established and devoted, each engaged or dormant, in London
+    /// (the ones who can come to gigs) and elsewhere. Outside the tiers: alienated (Lapsed: heard a new direction and didn't
+    /// connect; music closer to what they loved brings them back) and lost (moved on; only rediscovering the band brings them
+    /// back). The original fields keep their names: Casual and Devoted are London's engaged casual and devoted fans.
+    /// </summary>
     public sealed class SceneFans
     {
+        /// <summary>London, engaged.</summary>
         public int Devoted;
         public int Casual;
-        /// <summary>Fans won by releases who don't live in London. They don't come to London gigs (touring later).</summary>
+        public int Established;
+        /// <summary>London, dormant: still fans, not engaging lately.</summary>
+        public int DevotedDormant;
+        public int EstablishedDormant;
+        public int CasualDormant;
+        /// <summary>Fans who don't live in London, engaged. They don't come to London gigs (touring later).</summary>
         public int ElsewhereDevoted;
         public int ElsewhereCasual;
+        public int ElsewhereEstablished;
+        /// <summary>Elsewhere, dormant.</summary>
+        public int ElsewhereDevotedDormant;
+        public int ElsewhereEstablishedDormant;
+        public int ElsewhereCasualDormant;
         /// <summary>
-        /// Lapsed fans (S3): fans who drifted away over a change of sound, London and elsewhere. Not fans any more (they're in
-        /// no total), but kept so a later record can win them back.
+        /// Alienated fans (S3 "lapsed", FANS "alienated"): drifted away over a change of sound, London and elsewhere. Not fans
+        /// any more (in no total), but kept so music closer to what they loved can win them back.
         /// </summary>
         public int Lapsed;
         public int ElsewhereLapsed;
-        /// <summary>London fans: the ones who can come to gigs.</summary>
-        [JsonIgnore] public int Total => Devoted + Casual;
-        [JsonIgnore] public int Everywhere => Devoted + Casual + ElsewhereDevoted + ElsewhereCasual;
+        /// <summary>Lost fans: moved on (in no total). Only discovering the band again brings them back.</summary>
+        public int Lost;
+        public int ElsewhereLost;
+        /// <summary>
+        /// Era id -> fans (London and elsewhere) attached to that era. Overlapping: one fan can love several eras, so these are
+        /// never added together as people.
+        /// </summary>
+        public Dictionary<int, int> EraAttachment = new Dictionary<int, int>();
+
+        /// <summary>London fans, engaged and dormant: the ones who can come to gigs.</summary>
+        [JsonIgnore] public int Total => Devoted + Established + Casual + DevotedDormant + EstablishedDormant + CasualDormant;
+        [JsonIgnore] public int ElsewhereTotal =>
+            ElsewhereDevoted + ElsewhereEstablished + ElsewhereCasual + ElsewhereDevotedDormant + ElsewhereEstablishedDormant + ElsewhereCasualDormant;
+        /// <summary>Every fan, unique people (era attachment never counts here).</summary>
+        [JsonIgnore] public int Everywhere => Total + ElsewhereTotal;
+        [JsonIgnore] public int AllDevoted => Devoted + DevotedDormant + ElsewhereDevoted + ElsewhereDevotedDormant;
+        [JsonIgnore] public int AllEstablished => Established + EstablishedDormant + ElsewhereEstablished + ElsewhereEstablishedDormant;
+        [JsonIgnore] public int AllDormant => DevotedDormant + EstablishedDormant + CasualDormant + ElsewhereDevotedDormant + ElsewhereEstablishedDormant + ElsewhereCasualDormant;
 
         internal SceneFans Copy() => new SceneFans
         {
-            Devoted = Devoted, Casual = Casual, ElsewhereDevoted = ElsewhereDevoted, ElsewhereCasual = ElsewhereCasual,
-            Lapsed = Lapsed, ElsewhereLapsed = ElsewhereLapsed,
+            Devoted = Devoted, Casual = Casual, Established = Established,
+            DevotedDormant = DevotedDormant, EstablishedDormant = EstablishedDormant, CasualDormant = CasualDormant,
+            ElsewhereDevoted = ElsewhereDevoted, ElsewhereCasual = ElsewhereCasual, ElsewhereEstablished = ElsewhereEstablished,
+            ElsewhereDevotedDormant = ElsewhereDevotedDormant, ElsewhereEstablishedDormant = ElsewhereEstablishedDormant,
+            ElsewhereCasualDormant = ElsewhereCasualDormant,
+            Lapsed = Lapsed, ElsewhereLapsed = ElsewhereLapsed, Lost = Lost, ElsewhereLost = ElsewhereLost,
+            EraAttachment = EraAttachment == null ? new Dictionary<int, int>() : new Dictionary<int, int>(EraAttachment),
         };
     }
 

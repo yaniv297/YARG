@@ -32,6 +32,10 @@ namespace BandCareer.Save.Tests
                 // S3 fields came later still.
                 fans.Remove("Lapsed");
                 fans.Remove("ElsewhereLapsed");
+                // FANS-devotion (T87) fields came later again.
+                foreach (var f in new[] { "Established", "DevotedDormant", "EstablishedDormant", "CasualDormant", "ElsewhereEstablished",
+                             "ElsewhereDevotedDormant", "ElsewhereEstablishedDormant", "ElsewhereCasualDormant", "Lost", "ElsewhereLost", "EraAttachment" })
+                    fans.Remove(f);
             }
 
             doc.Remove("Press");

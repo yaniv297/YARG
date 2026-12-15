@@ -180,6 +180,7 @@ namespace BandCareer.Save
             foreach (var key in new List<string>(s.Fans.Keys))
             {
                 if (s.Fans[key] == null) s.Fans[key] = new SceneFans();
+                s.Fans[key].EraAttachment ??= new Dictionary<int, int>();
             }
 
             foreach (var e in s.Repertoire.Values)

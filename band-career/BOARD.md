@@ -94,7 +94,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T84](tickets/T84-album-shapes-concentration.md) | S3: album shapes (singles vehicle, beloved, album listener's) | todo | Mac (needs dotnet) | T42, T48 |
 | [T85](tickets/T85-devotion.md) | Devotion: depth of a following (design first) | done: spec FANS-devotion | Mac, then Yaniv + ChatGPT | T46 |
 | [T86](tickets/T86-voice-pass.md) | Voice pass: lighter, funnier, more rock and roll | todo | Mac | |
-| [T87](tickets/T87-fans-six-counts.md) | Fans: six counts, alienated and lost, era attachment | todo | Mac (needs dotnet) | T46 |
+| [T87](tickets/T87-fans-six-counts.md) | Fans: six counts, alienated and lost, era attachment | done | Mac (needs dotnet) | T46 |
 | [T88](tickets/T88-fans-climbing.md) | Fans: climbing through meaningful encounters | todo | Mac (needs dotnet) | T87 |
 | [T89](tickets/T89-fans-dormancy.md) | Fans: engagement, dormancy and reach | todo | Mac (needs dotnet) | T87 |
 | [T90](tickets/T90-fans-tier-behaviour.md) | Fans: what each tier does | todo | Mac (needs dotnet) | T87 |

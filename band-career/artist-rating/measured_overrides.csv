@@ -81,17 +81,17 @@ joy division,aff_punk,2
 joy division,branches,post-punk;goth & post-punk;synth pop
 the stone roses,branches,britpop;alternative rock;disco & dance
 cake,aff_pop,1
-cake,branches,alternative rock;funk pop
+cake,branches,alternative rock
 silver jews,branches,country & americana;slacker & lo-fi;alternative rock
-big star,aff_indie,1
+big star,aff_rock,3
 big star,aff_folk,1
-big star,branches,power pop;classic rock songwriting;modern pop
+big star,branches,jangle & indie pop;power pop;classic rock songwriting
 the sundays,aff_pop,1
 the sundays,aff_folk,1
 the sundays,branches,shoegaze & dream pop;alternative rock;jangle & indie pop
 teenage fanclub,aff_rock,1
 teenage fanclub,aff_folk,1
-teenage fanclub,branches,power pop;alternative rock;jangle & indie pop
+teenage fanclub,branches,jangle & indie pop;alternative rock;power pop
 the dismemberment plan,aff_rock,1
 the dismemberment plan,aff_prog,1
 the dismemberment plan,branches,alternative rock;post-punk;goth & post-punk
@@ -115,7 +115,7 @@ the walkmen,branches,alternative rock;post-punk;goth & post-punk
 the lemonheads,aff_pop,1
 the lemonheads,aff_punk,1
 the lemonheads,aff_folk,1
-the lemonheads,branches,alternative rock;power pop;77 punk
+the lemonheads,branches,alternative rock;jangle & indie pop;power pop
 echo the bunnymen,aff_rock,1
 echo the bunnymen,aff_pop,1
 echo the bunnymen,branches,post-punk;synth pop;goth & post-punk
@@ -136,8 +136,7 @@ sir chloe,aff_rock,1
 sir chloe,branches,alternative rock;proto-punk & garage;garage revival
 sorry,aff_pop,1
 sorry,branches,alternative rock;post-punk;goth & post-punk
-kiwi jr,aff_pop,1
-kiwi jr,branches,alternative rock;jangle & indie pop;power pop
+kiwi jr,branches,alternative rock;jangle & indie pop;proto-punk & garage
 radio free alice,aff_punk,1
 radio free alice,branches,alternative rock;garage revival;proto-punk & garage
 etta marcus,branches,jangle & indie pop;troubadours;alternative rock
@@ -156,7 +155,8 @@ beach fossils,aff_pop,1
 beach fossils,branches,slacker & lo-fi;classic rock songwriting;garage revival
 the drums,aff_pop,1
 the drums,branches,alternative rock;classic rock songwriting;jangle & indie pop
-the beths,branches,alternative rock;power pop;jangle & indie pop
+the beths,aff_pop,1
+the beths,branches,alternative rock;jangle & indie pop;power pop
 the beatles,aff_indie,1
 the beatles,aff_pop,1
 the beatles,branches,classic rock songwriting;modern pop;space rock
@@ -208,7 +208,7 @@ pearl jam,aff_punk,1
 pearl jam,aff_folk,1
 pearl jam,branches,grunge & 90s rock;alternative rock;classic hard rock
 red hot chili peppers,aff_punk,1
-red hot chili peppers,branches,alternative rock;funk pop;77 punk
+red hot chili peppers,branches,alternative rock;77 punk
 u2,aff_indie,1
 u2,aff_pop,1
 u2,branches,classic rock songwriting;troubadours;alternative rock
@@ -277,12 +277,11 @@ jeff beck,branches,classic rock songwriting;southern & boogie;avant & fusion
 joe bonamassa,branches,southern & boogie;classic hard rock;classic rock songwriting
 muddy waters,branches,southern & boogie;classic hard rock
 albert king,branches,southern & boogie;classic hard rock
-the lemon twigs,aff_indie,1
+the lemon twigs,aff_rock,3
 the lemon twigs,aff_folk,1
-the lemon twigs,branches,power pop;glam;big ballads
+the lemon twigs,branches,glam;jangle & indie pop;power pop
 little barrie,aff_indie,3
-little barrie,aff_pop,1
-little barrie,branches,alternative rock;funk pop;southern & boogie
+little barrie,branches,alternative rock;southern & boogie;classic hard rock
 starcrawler,branches,garage revival;proto-punk & garage;classic hard rock
 black pistol fire,branches,southern & boogie;classic hard rock;proto-punk & garage
 the sheepdogs,aff_folk,1
@@ -301,10 +300,10 @@ elton john,branches,modern pop;classic rock songwriting;troubadours
 prince,aff_indie,1
 prince,aff_folk,1
 prince,aff_prog,1
-prince,branches,funk pop;modern pop;soul & motown pop
+prince,branches,modern pop;soul & motown pop;synth pop
 stevie wonder,aff_folk,1
 stevie wonder,aff_prog,1
-stevie wonder,branches,soul & motown pop;funk pop;modern pop
+stevie wonder,branches,soul & motown pop;modern pop;troubadours
 the beach boys,aff_indie,1
 the beach boys,aff_rock,3
 the beach boys,aff_pop,2
@@ -322,7 +321,7 @@ roy orbison,aff_pop,2
 roy orbison,aff_folk,1
 roy orbison,branches,classic rock songwriting;country & americana;troubadours
 marvin gaye,aff_folk,1
-marvin gaye,branches,soul & motown pop;funk pop
+marvin gaye,branches,soul & motown pop
 fleetwood mac,aff_pop,1
 fleetwood mac,aff_folk,1
 fleetwood mac,branches,classic rock songwriting;southern & boogie;modern pop
@@ -347,7 +346,7 @@ blondie,branches,synth pop;post-punk;modern pop
 lorde,branches,modern pop;jangle & indie pop;synth pop
 weezer,aff_pop,1
 weezer,aff_punk,1
-weezer,branches,alternative rock;power pop;college & modern punk
+weezer,branches,alternative rock;jangle & indie pop;power pop
 twenty one pilots,aff_punk,1
 twenty one pilots,branches,synth pop;alternative rock;modern pop
 the cars,branches,synth pop;post-punk;classic rock songwriting
@@ -376,17 +375,19 @@ madness,branches,college & modern punk;synth pop;post-punk
 xtc,aff_prog,1
 xtc,branches,post-punk;synth pop;goth & post-punk
 prefab sprout,branches,modern pop;synth pop;post-punk
+fountains of wayne,aff_indie,3
+fountains of wayne,aff_pop,2
 fountains of wayne,aff_punk,1
-fountains of wayne,branches,power pop;alternative rock;modern pop
+fountains of wayne,branches,jangle & indie pop;alternative rock;power pop
 the zombies,aff_indie,1
 the zombies,aff_rock,3
 the zombies,aff_pop,2
 the zombies,aff_folk,1
 the zombies,branches,classic rock songwriting;space rock;modern pop
-todd rundgren,aff_indie,1
 todd rundgren,aff_rock,3
+todd rundgren,aff_pop,2
 todd rundgren,aff_folk,1
-todd rundgren,branches,classic rock songwriting;prog rock;power pop
+todd rundgren,branches,classic rock songwriting;prog rock;jangle & indie pop
 nilsson,aff_rock,3
 nilsson,aff_pop,2
 nilsson,branches,troubadours;classic rock songwriting;modern pop
@@ -397,21 +398,16 @@ dexys midnight runners,branches,post-punk;synth pop;modern pop
 black box recorder,aff_pop,2
 black box recorder,aff_folk,1
 black box recorder,branches,jangle & indie pop;britpop;modern pop
-parliament,aff_rock,1
-parliament,aff_prog,1
-parliament,branches,funk pop;soul & motown pop;space rock
-chic,branches,disco & dance;funk pop;soul & motown pop
+chic,branches,disco & dance;soul & motown pop;avant & fusion
 kraftwerk,aff_indie,2
 kraftwerk,aff_prog,1
 kraftwerk,branches,synth pop;avant & fusion;art rock
-al green,branches,soul & motown pop;funk pop
+al green,branches,soul & motown pop
 the isley brothers,aff_rock,1
 the isley brothers,aff_folk,1
-the isley brothers,branches,soul & motown pop;funk pop
+the isley brothers,branches,soul & motown pop
 bill withers,aff_folk,1
-bill withers,branches,soul & motown pop;funk pop;troubadours
-twrp,aff_prog,1
-twrp,branches,synth pop;funk pop;disco & dance
+bill withers,branches,soul & motown pop;troubadours;southern & boogie
 vaudeville smash,branches,modern pop;disco & dance;synth pop
 getdown services,aff_indie,3
 getdown services,aff_pop,2
@@ -421,7 +417,7 @@ magdalena bay,aff_prog,1
 magdalena bay,branches,synth pop;shoegaze & dream pop;jangle & indie pop
 charly bliss,aff_rock,1
 charly bliss,aff_punk,1
-charly bliss,branches,power pop;alternative rock;jangle & indie pop
+charly bliss,branches,jangle & indie pop;alternative rock;power pop
 hatchie,aff_pop,1
 hatchie,branches,shoegaze & dream pop;jangle & indie pop;modern pop
 superorganism,aff_indie,3
@@ -511,7 +507,6 @@ fugazi,branches,us underground;77 punk;modern heavy
 bauhaus,aff_pop,1
 bauhaus,aff_prog,1
 bauhaus,branches,goth & post-punk;post-punk;synth pop
-jeff rosenstock,aff_pop,1
 jeff rosenstock,branches,pop punk;77 punk;alternative rock
 yard act,branches,post-punk;alternative rock;goth & post-punk
 death from above 1979,aff_indie,3
@@ -549,12 +544,11 @@ mannequin pussy,aff_indie,3
 mannequin pussy,aff_rock,1
 mannequin pussy,branches,alternative rock;77 punk;us underground
 pup,branches,77 punk;alternative rock;pop punk
-chris farren,aff_pop,3
+chris farren,aff_indie,3
 chris farren,aff_punk,2
-chris farren,branches,power pop;alternative rock;troubadours
-the exploding hearts,aff_indie,1
+chris farren,branches,alternative rock;jangle & indie pop;power pop
 the exploding hearts,aff_rock,1
-the exploding hearts,branches,77 punk;power pop;pop punk
+the exploding hearts,branches,77 punk;jangle & indie pop;power pop
 basement,aff_indie,1
 basement,aff_rock,1
 basement,branches,us underground;college & modern punk;pop punk

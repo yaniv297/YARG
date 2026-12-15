@@ -1812,8 +1812,7 @@
     "prog": 0
    },
    "branches": [
-    "alternative rock",
-    "funk pop"
+    "alternative rock"
    ],
    "soundLeaning": 5,
    "stature": 3,
@@ -1910,8 +1909,8 @@
    "tier": "respected_cult",
    "affinities": {
     "indie": 3,
-    "rock": 2,
-    "pop": 3,
+    "rock": 3,
+    "pop": 2,
     "punk": 0,
     "metal": 0,
     "folk": 1,
@@ -1960,11 +1959,12 @@
    "source": "batch-01",
    "measured": [
     "aff_folk",
-    "aff_indie",
+    "aff_rock",
     "branches"
    ],
    "overridden": [
     "aff_indie",
+    "aff_pop",
     "branches"
    ]
   },
@@ -2040,9 +2040,9 @@
     "prog": 0
    },
    "branches": [
-    "power pop",
+    "jangle & indie pop",
     "alternative rock",
-    "jangle & indie pop"
+    "power pop"
    ],
    "soundLeaning": 6,
    "stature": 3,
@@ -2570,8 +2570,8 @@
    },
    "branches": [
     "alternative rock",
-    "power pop",
-    "77 punk"
+    "jangle & indie pop",
+    "power pop"
    ],
    "soundLeaning": 6,
    "stature": 3,
@@ -3123,7 +3123,7 @@
    "affinities": {
     "indie": 3,
     "rock": 1,
-    "pop": 1,
+    "pop": 0,
     "punk": 1,
     "metal": 0,
     "folk": 1,
@@ -3132,7 +3132,7 @@
    "branches": [
     "alternative rock",
     "jangle & indie pop",
-    "power pop"
+    "proto-punk & garage"
    ],
    "soundLeaning": 5,
    "stature": 1,
@@ -3164,7 +3164,6 @@
    "notes": "",
    "source": "batch-01",
    "measured": [
-    "aff_pop",
     "branches"
    ]
   },
@@ -3658,7 +3657,7 @@
    "affinities": {
     "indie": 3,
     "rock": 1,
-    "pop": 2,
+    "pop": 1,
     "punk": 1,
     "metal": 0,
     "folk": 0,
@@ -3666,8 +3665,8 @@
    },
    "branches": [
     "alternative rock",
-    "power pop",
-    "jangle & indie pop"
+    "jangle & indie pop",
+    "power pop"
    ],
    "soundLeaning": 7,
    "stature": 2,
@@ -3699,6 +3698,7 @@
    "notes": "",
    "source": "batch-01",
    "measured": [
+    "aff_pop",
     "branches"
    ]
   },
@@ -4692,7 +4692,6 @@
    },
    "branches": [
     "alternative rock",
-    "funk pop",
     "77 punk"
    ],
    "soundLeaning": 5,
@@ -6586,8 +6585,8 @@
    "scene": "rock",
    "tier": "smaller_independent",
    "affinities": {
-    "indie": 1,
-    "rock": 2,
+    "indie": 2,
+    "rock": 3,
     "pop": 3,
     "punk": 0,
     "metal": 0,
@@ -6595,9 +6594,9 @@
     "prog": 1
    },
    "branches": [
-    "power pop",
     "glam",
-    "big ballads"
+    "jangle & indie pop",
+    "power pop"
    ],
    "soundLeaning": 4,
    "stature": 2,
@@ -6628,7 +6627,7 @@
    "source": "batch-01",
    "measured": [
     "aff_folk",
-    "aff_indie",
+    "aff_rock",
     "branches"
    ]
   },
@@ -6641,7 +6640,7 @@
    "affinities": {
     "indie": 3,
     "rock": 3,
-    "pop": 1,
+    "pop": 0,
     "punk": 1,
     "metal": 0,
     "folk": 1,
@@ -6649,8 +6648,8 @@
    },
    "branches": [
     "alternative rock",
-    "funk pop",
-    "southern & boogie"
+    "southern & boogie",
+    "classic hard rock"
    ],
    "soundLeaning": 5,
    "stature": 1,
@@ -6684,7 +6683,6 @@
    "source": "batch-01",
    "measured": [
     "aff_indie",
-    "aff_pop",
     "branches"
    ]
   },
@@ -7255,9 +7253,9 @@
     "prog": 1
    },
    "branches": [
-    "funk pop",
     "modern pop",
-    "soul & motown pop"
+    "soul & motown pop",
+    "synth pop"
    ],
    "soundLeaning": 2,
    "stature": 5,
@@ -7310,8 +7308,8 @@
    },
    "branches": [
     "soul & motown pop",
-    "funk pop",
-    "modern pop"
+    "modern pop",
+    "troubadours"
    ],
    "soundLeaning": 3,
    "stature": 5,
@@ -7593,8 +7591,7 @@
     "prog": 0
    },
    "branches": [
-    "soul & motown pop",
-    "funk pop"
+    "soul & motown pop"
    ],
    "soundLeaning": 3,
    "stature": 5,
@@ -8206,11 +8203,11 @@
    "key": "weezer",
    "name": "Weezer",
    "aliases": [],
-   "scene": "indie",
+   "scene": "rock",
    "tier": "major_international",
    "affinities": {
     "indie": 3,
-    "rock": 2,
+    "rock": 3,
     "pop": 1,
     "punk": 1,
     "metal": 0,
@@ -8219,8 +8216,8 @@
    },
    "branches": [
     "alternative rock",
-    "power pop",
-    "college & modern punk"
+    "jangle & indie pop",
+    "power pop"
    ],
    "soundLeaning": 7,
    "stature": 4,
@@ -8255,6 +8252,9 @@
     "aff_pop",
     "aff_punk",
     "branches"
+   ],
+   "overridden": [
+    "aff_rock"
    ]
   },
   {
@@ -9023,21 +9023,21 @@
    "key": "fountains of wayne",
    "name": "Fountains of Wayne",
    "aliases": [],
-   "scene": "pop",
+   "scene": "indie",
    "tier": "respected_cult",
    "affinities": {
-    "indie": 2,
+    "indie": 3,
     "rock": 2,
-    "pop": 3,
+    "pop": 2,
     "punk": 1,
     "metal": 0,
     "folk": 1,
     "prog": 0
    },
    "branches": [
-    "power pop",
+    "jangle & indie pop",
     "alternative rock",
-    "modern pop"
+    "power pop"
    ],
    "soundLeaning": 7,
    "stature": 3,
@@ -9069,6 +9069,8 @@
    "notes": "",
    "source": "batch-01",
    "measured": [
+    "aff_indie",
+    "aff_pop",
     "aff_punk",
     "branches"
    ]
@@ -9143,9 +9145,9 @@
    "scene": "pop",
    "tier": "respected_cult",
    "affinities": {
-    "indie": 1,
+    "indie": 2,
     "rock": 3,
-    "pop": 3,
+    "pop": 2,
     "punk": 0,
     "metal": 0,
     "folk": 1,
@@ -9154,7 +9156,7 @@
    "branches": [
     "classic rock songwriting",
     "prog rock",
-    "power pop"
+    "jangle & indie pop"
    ],
    "soundLeaning": 2,
    "stature": 3,
@@ -9187,7 +9189,7 @@
    "source": "batch-01",
    "measured": [
     "aff_folk",
-    "aff_indie",
+    "aff_pop",
     "aff_rock",
     "branches"
    ]
@@ -9429,17 +9431,17 @@
    "tier": "specialist",
    "affinities": {
     "indie": 0,
-    "rock": 1,
+    "rock": 2,
     "pop": 3,
     "punk": 0,
     "metal": 0,
     "folk": 1,
-    "prog": 1
+    "prog": 2
    },
    "branches": [
     "funk pop",
-    "soul & motown pop",
-    "space rock"
+    "disco & dance",
+    "avant & fusion"
    ],
    "soundLeaning": 2,
    "stature": 4,
@@ -9469,12 +9471,7 @@
    },
    "confidence": "high",
    "notes": "",
-   "source": "batch-01",
-   "measured": [
-    "aff_prog",
-    "aff_rock",
-    "branches"
-   ]
+   "source": "batch-01"
   },
   {
    "key": "chic",
@@ -9493,8 +9490,8 @@
    },
    "branches": [
     "disco & dance",
-    "funk pop",
-    "soul & motown pop"
+    "soul & motown pop",
+    "avant & fusion"
    ],
    "soundLeaning": 4,
    "stature": 4,
@@ -9607,8 +9604,7 @@
     "prog": 0
    },
    "branches": [
-    "soul & motown pop",
-    "funk pop"
+    "soul & motown pop"
    ],
    "soundLeaning": 7,
    "stature": 4,
@@ -9659,8 +9655,7 @@
     "prog": 0
    },
    "branches": [
-    "soul & motown pop",
-    "funk pop"
+    "soul & motown pop"
    ],
    "soundLeaning": 6,
    "stature": 4,
@@ -9712,8 +9707,8 @@
    },
    "branches": [
     "soul & motown pop",
-    "funk pop",
-    "troubadours"
+    "troubadours",
+    "southern & boogie"
    ],
    "soundLeaning": 7,
    "stature": 4,
@@ -9762,12 +9757,12 @@
     "punk": 0,
     "metal": 0,
     "folk": 0,
-    "prog": 1
+    "prog": 2
    },
    "branches": [
-    "synth pop",
     "funk pop",
-    "disco & dance"
+    "synth pop",
+    "prog pop"
    ],
    "soundLeaning": 5,
    "stature": 2,
@@ -9798,11 +9793,7 @@
    },
    "confidence": "medium",
    "notes": "",
-   "source": "batch-01",
-   "measured": [
-    "aff_prog",
-    "branches"
-   ]
+   "source": "batch-01"
   },
   {
    "key": "vaudeville smash",
@@ -10033,9 +10024,9 @@
     "prog": 0
    },
    "branches": [
-    "power pop",
+    "jangle & indie pop",
     "alternative rock",
-    "jangle & indie pop"
+    "power pop"
    ],
    "soundLeaning": 6,
    "stature": 2,
@@ -12172,7 +12163,7 @@
    "affinities": {
     "indie": 2,
     "rock": 1,
-    "pop": 1,
+    "pop": 0,
     "punk": 3,
     "metal": 0,
     "folk": 1,
@@ -12213,7 +12204,6 @@
    "notes": "",
    "source": "batch-01",
    "measured": [
-    "aff_pop",
     "branches"
    ]
   },
@@ -13269,18 +13259,18 @@
    "scene": "punk",
    "tier": "smaller_independent",
    "affinities": {
-    "indie": 2,
+    "indie": 3,
     "rock": 1,
-    "pop": 3,
+    "pop": 2,
     "punk": 2,
     "metal": 0,
     "folk": 1,
     "prog": 0
    },
    "branches": [
-    "power pop",
     "alternative rock",
-    "troubadours"
+    "jangle & indie pop",
+    "power pop"
    ],
    "soundLeaning": 6,
    "stature": 1,
@@ -13312,7 +13302,7 @@
    "notes": "",
    "source": "batch-01",
    "measured": [
-    "aff_pop",
+    "aff_indie",
     "aff_punk",
     "branches"
    ]
@@ -13324,7 +13314,7 @@
    "scene": "punk",
    "tier": "smaller_independent",
    "affinities": {
-    "indie": 1,
+    "indie": 2,
     "rock": 1,
     "pop": 2,
     "punk": 3,
@@ -13334,8 +13324,8 @@
    },
    "branches": [
     "77 punk",
-    "power pop",
-    "pop punk"
+    "jangle & indie pop",
+    "power pop"
    ],
    "soundLeaning": 7,
    "stature": 1,
@@ -13365,7 +13355,6 @@
    "notes": "",
    "source": "batch-01",
    "measured": [
-    "aff_indie",
     "aff_rock",
     "branches"
    ]

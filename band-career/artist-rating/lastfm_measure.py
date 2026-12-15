@@ -101,7 +101,7 @@ TAG_MAP = {
     "electronic": [("pop", "synth pop", 1)], "electropop": [("pop", "synth pop", 1)],
     "soul": [("pop", "soul & motown pop", 1)], "motown": [("pop", "soul & motown pop", 1)],
     "rnb": [("pop", "soul & motown pop", 1)], "r&b": [("pop", "soul & motown pop", 1)],
-    "power pop": [("pop", "power pop", 1)], "funk": [("pop", "funk pop", 1)],
+    "power pop": [("indie", "jangle & indie pop", 0.6), ("pop", "power pop", 0.4)],  # Yaniv 12-16: more indie than pop "funk": [("pop", "funk pop", 1)],
     "pop rock": [("pop", "modern pop", 0.5), ("rock", None, 0.5)], "soft rock": [("pop", "big ballads", 0.5), ("rock", "classic rock songwriting", 0.5)],
     "ska": [("pop", None, 0.4), ("punk", "college & modern punk", 0.6)], "2 tone": [("pop", None, 0.4), ("punk", "77 punk", 0.6)],
     "hip-hop": [("pop", "modern pop", 1)], "hip hop": [("pop", "modern pop", 1)], "rap": [("pop", "modern pop", 1)],

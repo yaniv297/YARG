@@ -55,6 +55,8 @@ namespace BandCareer.Sim
         public List<Airplay> Airplay = new List<Airplay>();
         /// <summary>EP and album projects, in progress or done (S3).</summary>
         public List<AlbumProject> Projects = new List<AlbumProject>();
+        /// <summary>FANS T92: announced albums and tours, oldest first.</summary>
+        public List<Announcement> Announcements = new List<Announcement>();
         /// <summary>Studio sessions that recorded something, singles and album sessions: their days (the header strip's STUDIO).</summary>
         public List<StudioSession> StudioSessions = new List<StudioSession>();
         /// <summary>
@@ -190,6 +192,35 @@ namespace BandCareer.Sim
             ElsewhereCasualDormant = ElsewhereCasualDormant,
             Lapsed = Lapsed, ElsewhereLapsed = ElsewhereLapsed, Lost = Lost, ElsewhereLost = ElsewhereLost,
             EraAttachment = EraAttachment == null ? new Dictionary<int, int>() : new Dictionary<int, int>(EraAttachment),
+        };
+    }
+
+    public enum AnnouncementKind { Album, Tour }
+
+    /// <summary>
+    /// FANS-devotion T92: an announced album (tied to its project) or tour. Wakes dormant fans in proportion to ordinary and
+    /// pent-up anticipation when made; boosts the first weeks of the album, or ticket demand until the tour's first gigs.
+    /// Fulfilled when the album comes out or the band plays; expires if nothing comes.
+    /// </summary>
+    public sealed class Announcement
+    {
+        public int Id;
+        public AnnouncementKind Kind;
+        /// <summary>The album project it announces (Album only).</summary>
+        public int? ProjectId;
+        public GameDate Date;
+        public GameDate ExpiresOn;
+        public GameDate? FulfilledOn;
+        public bool Expired;
+        /// <summary>The pent-up anticipation it found (0..pentUpMax, the strongest scene), which drives its boost.</summary>
+        public double PentUp;
+        /// <summary>Dormant fans it woke.</summary>
+        public int Woken;
+
+        internal Announcement Copy() => new Announcement
+        {
+            Id = Id, Kind = Kind, ProjectId = ProjectId, Date = Date, ExpiresOn = ExpiresOn, FulfilledOn = FulfilledOn, Expired = Expired,
+            PentUp = PentUp, Woken = Woken,
         };
     }
 

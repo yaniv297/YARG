@@ -100,6 +100,7 @@ namespace BandCareer.Save
         public static void Normalize(CareerState s)
         {
             s.Fans ??= new Dictionary<string, SceneFans>();
+            s.Announcements ??= new List<Announcement>();
             s.Repertoire ??= new Dictionary<string, RepertoireEntry>();
             s.Bookings ??= new List<Booking>();
             s.Venues ??= new Dictionary<string, VenueRelation>();

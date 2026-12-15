@@ -666,6 +666,16 @@
     "talkEstablished": 1.5,
     "talkDevoted": 2.5,
     "spillCompatFloor": 0.05,
-    "eraJoinShare": 0.5
+    "eraJoinShare": 0.5,
+    "anticipationAfterDays": 365,
+    "anticipationYears": 3,
+    "pentUpMax": 1.0,
+    "ordinaryAnticipation": 0.15,
+    "announceWake": 0.6,
+    "announceBuzz": 0.3,
+    "announceFollow": 0.8,
+    "announceDemand": 0.6,
+    "announceExpireDays": 182,
+    "announceBoostDays": 56
   }
 }

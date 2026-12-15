@@ -111,7 +111,7 @@ namespace BandCareer.Sim
                     // 1-2. Exposure: the band's fans, then everyone else (saturating on the scene's people not yet reached).
                     double unheardFans = Math.Max(0, F - aud.FansHeard);
                     double extraFollow = promo.TryGetValue(("follow", sc), out var cf) && F > 0 ? 1 - Math.Exp(-cf / F) : 0;
-                    double tierRate = Math.Min(1, rate * FanTiers.Follow(world.Tuning, s, sc, deep: false)); // T90: by the fans' tiers
+                    double tierRate = Math.Min(1, rate * FanTiers.Follow(world.Tuning, s, sc, deep: false) * (1 + Announcements.AlbumFollow(world, s, rel))); // T90 tiers, T92 announcement
                     double fanNew = unheardFans * (1 - (1 - tierRate) * (1 - extraFollow));
                     double contacts = aud.Pending + (promo.TryGetValue(("public", sc), out var pc) ? pc : 0) + (spill.TryGetValue(sc, out var sp) ? sp : 0);
                     aud.Pending = 0;

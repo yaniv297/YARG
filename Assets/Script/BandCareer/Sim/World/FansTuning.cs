@@ -47,5 +47,24 @@ namespace BandCareer.Sim
         public double SpillCompatFloor = 0.05;
         /// <summary>FANS T91: share of the fans who took to a release from the current era who become attached to that era.</summary>
         public double EraJoinShare = 0.5;
+
+        // ---- T92: announcements, anticipation, comebacks ----
+        /// <summary>Pent-up anticipation only builds after this long without a release or gig.</summary>
+        public int AnticipationAfterDays = 365;
+        /// <summary>Years for pent-up anticipation to build most of the way to its ceiling (it never grows from absence alone: legacy scales it).</summary>
+        public double AnticipationYears = 3;
+        public double PentUpMax = 1.0;
+        /// <summary>Ordinary anticipation: attached fans looking forward to the next thing, as a share of their attachment.</summary>
+        public double OrdinaryAnticipation = 0.15;
+        /// <summary>Share of dormant fans an announcement wakes per point of (ordinary + pent-up) anticipation.</summary>
+        public double AnnounceWake = 0.6;
+        /// <summary>Buzz an announcement adds per point of pent-up anticipation.</summary>
+        public double AnnounceBuzz = 0.3;
+        /// <summary>An announced album's fans follow it harder in its first weeks: follow x (1 + this x pent-up).</summary>
+        public double AnnounceFollow = 0.8;
+        /// <summary>An announced tour lifts fans' ticket demand by this x pent-up until (and a little after) its first gig.</summary>
+        public double AnnounceDemand = 0.6;
+        public int AnnounceExpireDays = 182;
+        public int AnnounceBoostDays = 56;
     }
 }

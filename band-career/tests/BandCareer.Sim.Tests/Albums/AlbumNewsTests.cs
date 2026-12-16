@@ -192,7 +192,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(msg.ReleaseId, Is.EqualTo(fin.Value.Id), "it opens the album page");
             Assert.That(msg.Date, Is.EqualTo(album.SurpriseOn));
             Assert.That(msg.Title + msg.Body, Does.Contain(Title("k1")));
-            Assert.That(msg.Body, Does.Contain("Debut"));
+            // Not every wording names the record (it opens the album page); T142 moved this one to a wording that doesn't.
             Assert.That(msg.Body, Does.Contain(Title("m1")).Or.Contain(Title("m2")), "says which single it outdid");
         }
 

@@ -79,9 +79,9 @@ namespace BandCareer.Sim.Tests
                 for (int i = 0; i < rel.Tracks.Count; i++)
                 {
                     var rec = after.Recordings.Single(r => r.Id == rel.Tracks[i]);
-                    double got = rec.Scenes.TryGetValue(sc, out var ra) ? ra.Pending + ra.PendingFans : 0;
+                    double got = rec.Scenes.TryGetValue(sc, out var ra) ? ra.PendingFromAlbum + ra.PendingFans : 0; // T142: song talk waits in Pending too
                     var was = before.Recordings.Single(r => r.Id == rel.Tracks[i]);
-                    double had = was.Scenes.TryGetValue(sc, out var wa) ? wa.Pending + wa.PendingFans : 0;
+                    double had = was.Scenes.TryGetValue(sc, out var wa) ? wa.PendingFromAlbum + wa.PendingFans : 0;
                     Assert.That(Part(handed, "track " + (i + 1)).Value, Is.EqualTo(got - had).Within(1e-6), sc + " track " + (i + 1));
                 }
             }

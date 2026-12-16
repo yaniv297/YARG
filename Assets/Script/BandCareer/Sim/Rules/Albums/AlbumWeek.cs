@@ -8,8 +8,9 @@ namespace BandCareer.Sim
     /// The Monday tick for EPs and albums (specs/S3-albums.md "The weekly album model"), after the S2 recording tick. People,
     /// not listens, as in S2: exposure reaches people who haven't tried the record yet; each new listener commits to the
     /// whole record or samples it from the top and stops early; every track a new listener hears is one contact for its
-    /// recording next Monday (S2 then decides who likes the track). Only the newly committed spread the word or become fans,
-    /// and each person converts once across the whole catalogue. Its random draws are its own streams ("album-...").
+    /// recording next Monday (S2 then decides who likes the track). Only the newly committed become fans, and each person
+    /// converts once across the whole catalogue. T142: each new listener talks once, here (never again per track in S2).
+    /// Its random draws are its own streams ("album-...").
     /// </summary>
     public static class AlbumWeek
     {
@@ -76,6 +77,7 @@ namespace BandCareer.Sim
 
                 int listens = 0;
                 var wom = new Dictionary<string, double>();
+                var songWom = tracks.Select(_ => new Dictionary<string, double>()).ToList(); // T142: samplers' talk about a song
                 foreach (var sc in scenes)
                 {
                     var parts = appeal[sc];
@@ -235,11 +237,32 @@ namespace BandCareer.Sim
                     aud.Committed *= t.RetainLow + (t.RetainHigh - t.RetainLow) * att;
                     aud.Core *= t.CoreRetain;
 
-                    // 8. Word of mouth only from this week's newly committed.
-                    double w = (committedPublic + committedFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att; // T90: devoted fans talk most
+                    // 8. Word of mouth from this week's new listeners, once per person (T142). Those who took to the whole record
+                    // talk about the record, as strongly as the best thing on it moved them (the record itself or the song they
+                    // liked best); samplers talk about the song they liked best. People who came to it from one of its singles
+                    // already talked about that single. T90: devoted fans talk most.
+                    double tier = FanTiers.Talk(world.Tuning, s, sc);
+                    double talkShare = contacts > 0 ? Math.Max(0, 1 - sp / contacts) : 1;
+                    var songTalk = parts.TrackAppeal.Select(x => rt.Wom * Listening.Attach(rt, x)).ToArray();
+                    var likePublic = parts.TrackAppeal.Select(x => Listening.Like(rt, x)).ToArray();
+                    var likeFans = parts.TrackAppeal.Select(x => Listening.Like(rt, x + rt.FanWarmth)).ToArray();
+                    double w = (committedPublic * talkShare * WholeRecordTalk(t.Wom * att, songTalk, likePublic)
+                                + committedFans * tier * WholeRecordTalk(t.Wom * att, songTalk, likeFans));
                     double carry = Listening.Carry(rt, F, aud.PublicHeard); // 12-16: slower once it is out among strangers
                     w *= carry;
                     if (w > 0) wom[sc] = w;
+
+                    var fromPublic = SamplerTalk(reach, songTalk, likePublic);
+                    var fromFans = SamplerTalk(reach, songTalk, likeFans);
+                    double sampled = 0;
+                    for (int i = 0; i < tracks.Count; i++)
+                    {
+                        double sw = samplerPublic * talkShare * fromPublic[i] + samplerFans * tier * fromFans[i];
+                        if (sw <= 0) continue;
+                        sw *= Listening.Carry(rt, F, tracks[i].Scenes.TryGetValue(sc, out var ta) ? ta.PublicAware : 0);
+                        songWom[i][sc] = sw;
+                        sampled += sw;
+                    }
 
                     aud.LastListens = (int) Math.Round(plays);
                     aud.LastNewCommitted = newCommitted;
@@ -250,12 +273,15 @@ namespace BandCareer.Sim
                         var lb = sb.Add("listens", aud.LastListens, "first plays + whole-record plays");
                         lb.Add("committed now", aud.Committed);
                         lb.Add("core now", aud.Core);
-                        lb.Add("word of mouth out", w);
+                        lb.Add("word of mouth out", w, "whole-record listeners, once each (T142)");
+                        lb.Add("song talk out", sampled, "samplers about the song they liked best (T142)");
                         lb.Add("how far it carries", carry, "release.womBeyond: slower among strangers");
                     }
                 }
 
                 SpreadWordOfMouth(rt, al, wom, scenes);
+                for (int i = 0; i < tracks.Count; i++)
+                    if (songWom[i].Count > 0) Listening.SpreadWordOfMouth(world, s, tracks[i], songWom[i], scenes);
                 foreach (var k in al.Scenes.Where(kv => kv.Value.FansHeard < 0.5 && kv.Value.PublicHeard < 0.5 && kv.Value.Pending < 0.5).Select(kv => kv.Key).ToList())
                     al.Scenes.Remove(k);
 
@@ -305,6 +331,47 @@ namespace BandCareer.Sim
             }
 
             return reach;
+        }
+
+        /// <summary>
+        /// T142: how much one whole-record listener talks: as strongly as the best thing on it moved them, the record itself
+        /// (<paramref name="record"/>) or the song they liked best (each song's talk and chance of being liked), never once per song.
+        /// </summary>
+        internal static double WholeRecordTalk(double record, IReadOnlyList<double> songTalk, IReadOnlyList<double> like)
+        {
+            double sum = 0, noneYet = 1;
+            foreach (int i in Enumerable.Range(0, songTalk.Count).OrderByDescending(i => songTalk[i]).ThenBy(i => i))
+            {
+                sum += noneYet * like[i] * Math.Max(record, songTalk[i]);
+                noneYet *= 1 - like[i];
+            }
+
+            return sum + noneYet * record;
+        }
+
+        /// <summary>
+        /// T142: per sampler, the talk each song gets: a sampler stops after some track (<paramref name="reach"/>) and talks
+        /// once, about the song they liked best among those heard (nothing if they liked none).
+        /// </summary>
+        internal static double[] SamplerTalk(IReadOnlyList<double> reach, IReadOnlyList<double> songTalk, IReadOnlyList<double> like)
+        {
+            int n = songTalk.Count;
+            var res = new double[n];
+            var best = Enumerable.Range(0, n).OrderByDescending(i => songTalk[i]).ThenBy(i => i).ToList();
+            for (int m = 0; m < n; m++)
+            {
+                double stop = reach[m] - (m + 1 < n ? reach[m + 1] : 0); // share who heard tracks 0..m and no further
+                if (stop <= 0) continue;
+                double noneYet = 1;
+                foreach (int i in best)
+                {
+                    if (i > m) continue;
+                    res[i] += stop * noneYet * like[i] * songTalk[i];
+                    noneYet *= 1 - like[i];
+                }
+            }
+
+            return res;
         }
 
         /// <summary>

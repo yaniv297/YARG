@@ -63,8 +63,9 @@ namespace BandCareer.Sim.Tests
             return s;
         }
 
+        /// <summary>Contacts an EP or album handed a track (T142: samplers' talk about a song also waits in Pending, so not that).</summary>
         private static double Contacts(CareerState s, string key) =>
-            s.Recordings.Single(r => r.SongKey == key).Scenes.Values.Sum(a => a.Pending + a.PendingFans);
+            s.Recordings.Single(r => r.SongKey == key).Scenes.Values.Sum(a => a.PendingFromAlbum + a.PendingFans);
 
         private static double Engaged(CareerState s, string key) =>
             s.Recordings.Single(r => r.SongKey == key).Scenes.Values.Sum(a => a.Engaged + a.Core);

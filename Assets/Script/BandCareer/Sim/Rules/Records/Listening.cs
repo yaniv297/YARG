@@ -226,7 +226,10 @@ namespace BandCareer.Sim
 
                     // Word of mouth for next week comes only from this week's newly engaged.
                     // T90: fans who took to it talk by tier (devoted most); the public as before.
-                    double w = (engagedPublic + engagedFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att + liveNew * likeFans * t.Wom * t.LiveFamiliarWom;
+                    // T142: people who came to it through an EP or album talked once, about that record (AlbumWeek), not again here.
+                    double ownPublic = Math.Max(0, publicNew - publicFromAlbum) * likePublic;
+                    double ownFans = fanNew > 0 ? Math.Max(0, Math.Min(1, (fanNew - fansFromAlbum) / fanNew)) : 0;
+                    double w = (ownPublic + engagedFans * ownFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att + liveNew * ownFans * likeFans * t.Wom * t.LiveFamiliarWom;
                     w *= Carry(t, F, aud.PublicAware); // 12-16: slower once it is out among strangers
                     if (w > 0) wom[sc] = w;
                     newEngagedAll += newEngaged;
@@ -564,7 +567,7 @@ namespace BandCareer.Sim
         }
 
         /// <summary>T90: what spills into other scenes goes by their size times how compatible the record is there (a floor keeps crossovers possible).</summary>
-        private static void SpreadWordOfMouth(World world, CareerState s, Recording rec, Dictionary<string, double> wom, List<string> scenes)
+        internal static void SpreadWordOfMouth(World world, CareerState s, Recording rec, Dictionary<string, double> wom, List<string> scenes)
         {
             var t = world.Tuning.Release;
             var weight = scenes.ToDictionary(x => x, x => FanTiers.SpillWeight(world.Tuning, WorldSize(t, x), Appeal(world, s, rec, x)));

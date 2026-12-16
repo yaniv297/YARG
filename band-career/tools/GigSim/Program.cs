@@ -44,6 +44,9 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
                 var a = Args.Parse(argv);
                 var rig = Rig.Load(a.Get("root", null));
                 Player.PromoterMode = a.Get("promoter", "auto"); // T143: auto, never, always
+                Player.RecordPromo = double.Parse(a.Get("recpromo", "-1"), System.Globalization.CultureInfo.InvariantCulture); // T131
+                Player.Channel = a.Get("channel", "sensible");
+                Player.ProShare = double.Parse(a.Get("proshare", "0"), System.Globalization.CultureInfo.InvariantCulture);
                 Player.ShowPromo = double.Parse(a.Get("showpromo", "0"), System.Globalization.CultureInfo.InvariantCulture); // T145, any command that books gigs
                 switch (argv[0])
                 {
@@ -57,6 +60,7 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
                     case "hiatus": return CareerCmd.Hiatus(rig, a);
                     case "records": return RecordsCmd.Run(rig, a);
                     case "money": return CareerCmd.Money_(rig, a);
+                    case "life": return CareerCmd.Life(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

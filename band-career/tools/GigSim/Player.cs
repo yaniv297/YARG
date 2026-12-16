@@ -58,6 +58,32 @@ namespace GigSim
         public static string PromoterMode = "auto";
         /// <summary>T145: share of the money available spent on promoting each show above a pub (--showpromo 0.1).</summary>
         public static double ShowPromo = 0;
+        /// <summary>T133: the largest share of its money a band puts into a professional session (0 = never books one).</summary>
+        public static double ProShare = 0;
+        /// <summary>T131: the share of its money a band puts behind each record, through the channels. Negative = the old fixed campaigns.</summary>
+        public static double RecordPromo = -1;
+        /// <summary>sensible = spread by budget; or everything into local, press, radio or national.</summary>
+        public static string Channel = "sensible";
+        public int RecordPromoSpent;
+
+        /// <summary>T131: promotes a song or (album true) a whole record with RecordPromo of what the band has.</summary>
+        public void PromoteRecord(int id, bool album)
+        {
+            int budget = (int) (RecordPromo * Math.Max(0, Money.Available(S)));
+            if (budget < 20) return;
+            // A small budget goes on posters and the local radio; a big one mostly on people who've never been near the band.
+            var mix = Channel == "local" ? new[] { 1.0, 0, 0, 0 } : Channel == "press" ? new[] { 0, 1.0, 0, 0 } : Channel == "radio" ? new[] { 0, 0, 1.0, 0 } : Channel == "national" ? new[] { 0, 0, 0, 1.0 }
+                : budget < 300 ? new[] { 0.5, 0.2, 0.3, 0 } : budget < 3000 ? new[] { 0.25, 0.3, 0.2, 0.25 } : new[] { 0.1, 0.3, 0.15, 0.45 };
+            if (album && mix[2] > 0) mix = mix[2] >= 1 ? new[] { 0.0, 0, 0, 0 } : new[] { mix[0] / (1 - mix[2]), mix[1] / (1 - mix[2]), 0, mix[3] / (1 - mix[2]) };
+            var kinds = new[] { PromotionKind.Local, PromotionKind.Press, PromotionKind.Radio, PromotionKind.National };
+            for (int i = 0; i < 4; i++)
+            {
+                int pounds = (int) (budget * mix[i]);
+                if (pounds < 5) continue;
+                S = album ? C.PromoteAlbum(S, id, kinds[i], pounds).State : C.Promote(S, id, kinds[i], pounds).State;
+                RecordPromoSpent += pounds;
+            }
+        }
         public int PromoSpent;
         public int PromoterGigs, SelfGigs;
 
@@ -68,9 +94,10 @@ namespace GigSim
         public Dictionary<string, StudioLevel> StudioFor(IEnumerable<string> keys, int keep = 0)
         {
             var ks = keys.ToList();
-            foreach (var level in new[] { StudioLevel.Basic, StudioLevel.Home })
+            foreach (var level in new[] { StudioLevel.Professional, StudioLevel.Basic, StudioLevel.Home })
             {
                 var levels = Career.AllAt(ks, level);
+                if (level == StudioLevel.Professional && Money.Available(S) * ProShare < C.SessionCost(S, ks, levels)) continue;
                 if (Money.Available(S) >= C.SessionCost(S, ks, levels) + keep) return levels;
             }
 

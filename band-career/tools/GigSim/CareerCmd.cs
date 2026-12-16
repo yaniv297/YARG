@@ -479,7 +479,7 @@ namespace GigSim
         static Run Play(Rig rig, string scene, string strategy, int seed, int years, double pct)
         {
             var ranked = IsQ7(strategy) ? ApproachLibrary(rig, strategy, scene, out scene) : rig.TopFit(scene, rig.Library.Count);
-            var songs = rig.Career.StartingSongs(ranked, 40).ToList(); // T53: one song per artist
+            var songs = rig.Career.StartingSongs(ranked.Skip(SongSkip).ToList(), 40).ToList(); // T53: one song per artist
             var p = new Player(rig, (ulong) seed, songs);
             p.RehearseToMastery(songs.Select(x => x.Key), pct);
             var run = new Run { Scene = scene, Home = scene, Strategy = strategy, Seed = seed, P = p };
@@ -501,6 +501,7 @@ namespace GigSim
 
             while (p.S.Today.Day < end)
             {
+                EveryMonth?.Invoke(p);
                 int until = Math.Min(end, p.S.Today.Day + 28);
                 int before = p.S.Today.Day;
 
@@ -689,7 +690,7 @@ namespace GigSim
             }
 
             // 12-16 investment benchmark (--promo): the same promotion for every single, whatever the strategy.
-            if (Promo == "none") { promoteSmall = false; pitch = false; big = false; video = false; }
+            if (Promo == "none" || Player.RecordPromo >= 0) { promoteSmall = false; pitch = false; big = false; video = false; }
             else if (Promo == "small") { promoteSmall = true; pitch = true; big = false; video = false; }
             else if (Promo == "big") { promoteSmall = false; pitch = true; big = true; video = true; }
 
@@ -710,6 +711,7 @@ namespace GigSim
             var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, c.EarliestRelease(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id));
             p.S = release.State;
             int id = release.Value.ASide;
+            if (Player.RecordPromo >= 0) p.PromoteRecord(id, false);
             if (promoteSmall) p.S = c.Promote(p.S, id, PromotionKind.CampaignSmall).State;
             if (big) p.S = c.Promote(p.S, id, PromotionKind.CampaignBig).State;
             if (video) p.S = c.Promote(p.S, id, PromotionKind.Video).State;

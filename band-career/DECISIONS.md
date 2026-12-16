@@ -964,3 +964,4 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **Geography follows where a scene is strong, not population alone.** A punk band may be big in Manchester and Berlin; another band gets a completely different map. (Regions' listeners and cities' gig-goers are already per scene, and each band has its own pull per region; the numbers are estimates to improve.)
 - **Living in a city and coming to a show there are different numbers.** People from surrounding towns travel to a show without becoming that city's fans for good.
 - **The choice geography should give:** go abroad where a small following is promising, or build the cities near home.
+- Note for T103 (not decided): how many fans the home region's pool gets is still worked out from the whole region's listeners, home city included, so that pool may be too big. T103 places listeners properly and should settle it.

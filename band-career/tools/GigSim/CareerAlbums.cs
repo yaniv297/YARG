@@ -16,6 +16,7 @@ namespace GigSim
         /// <summary>Album strategies: debut album after singles, every 18 months with two advance singles, EP route, albums only, and the less optimised ones.</summary>
         public static readonly string[] AlbumStrategies =
         {
+            "c-1m", "c-6m", "c-12m", "c-24m", "c-12m-singles", "s-none", "s-two", "s-extra", // T133: pacing, and the same album with and without singles
             "debut", "every18", "eproute", "albumsonly", "a-underground", "a-inconsistent", "a-reinvention", "a-followup",
         };
 
@@ -199,6 +200,11 @@ namespace GigSim
                 case "eproute":
                     if (plan.Records < 3) { spec.Format = ReleaseKind.EP; spec.Tracks = 5; spec.Advance = 1; spec.Every = 182; }
                     break;
+                case "c-1m": spec.Advance = 0; spec.Every = 28; break;
+                case "c-6m": spec.Advance = 0; spec.Every = 182; break;
+                case "c-12m": spec.Advance = 0; spec.Every = 364; break;
+                case "c-24m": spec.Advance = 0; spec.Every = 728; break;
+                case "c-12m-singles": spec.Advance = 2; spec.Every = 364; break;
                 case "albumsonly":
                     spec.Advance = 0; spec.Pitch = false; spec.Every = 364; break;
                 case "a-underground":
@@ -240,6 +246,8 @@ namespace GigSim
             var x = run.A;
             var plan = x.Plan ??= new AlbumPlan();
             int today = p.S.Today.Day;
+            if (st.StartsWith("s-") && plan.Records > 0) return 100000; // one album, then only gigs
+            if (st.StartsWith("s-") && today < 252) return 252 - today;
             if (plan.Project == null)
             {
                 if (st == "debut" && plan.Records == 0 && p.S.Releases.Count(r => r.Kind == ReleaseKind.Single) < 3)
@@ -345,6 +353,31 @@ namespace GigSim
             var t = rig.World.Tuning.Release;
             GameDate Later(GameDate a, GameDate b) => a > b ? a : b;
             var albumDate = proj.Recordings.Select(id => c.EarliestRelease(p.S, id)).Aggregate(p.S.Today.OnOrAfter(DayOfWeek.Friday), Later);
+            if (st.StartsWith("s-"))
+            {
+                // The same album on the same day for all three: no singles; two singles on the same money (a quarter each, half on
+                // the album); two singles with as much again spent on them.
+                int money = (int) (0.25 * Money.Available(p.S));
+                var day = new GameDate(plan.StartDay + 112).OnOrAfter(DayOfWeek.Friday);
+                if (st != "s-none")
+                {
+                    int i = 0;
+                    foreach (var id in ranked.Take(2))
+                    {
+                        p.S = c.ScheduleSingle(p.S, id, null, Later(c.EarliestRelease(p.S, id), new GameDate(day.Day - 63 + 35 * i++))).State;
+                        p.SpendPounds(id, false, st == "s-two" ? money / 4 : money / 2);
+                    }
+                }
+
+                foreach (var id in order) p.S = c.AddTrack(p.S, proj.Id, id).State;
+                var album = c.FinalizeProject(p.S, proj.Id, day);
+                p.S = album.State;
+                p.SpendPounds(album.Value.Id, true, st == "s-two" ? money / 2 : money);
+                plan.Records++;
+                plan.Project = null;
+                return 100000;
+            }
+
             var singles = ranked.Where(id => !p.S.Recordings.First(r => r.Id == id).ReleasedOn.HasValue).Take(spec.Advance).ToList();
             GameDate? last = null;
             foreach (var id in singles)

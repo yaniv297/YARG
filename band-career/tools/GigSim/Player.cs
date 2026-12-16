@@ -146,7 +146,12 @@ namespace GigSim
         void Spend(int id, bool album, double share, IList<string> keys)
         {
             string channel = !Smart ? Channel : keys.Average(k => C.Profile(S, k)["catchiness"]) >= 7 ? "broad" : "specialist";
-            int budget = (int) (Math.Min(0.6, share) * Math.Max(0, Money.Available(S)));
+            SpendPounds(id, album, (int) (Math.Min(0.6, share) * Math.Max(0, Money.Available(S))), channel);
+        }
+
+        /// <summary>Puts this many pounds behind a record, spread over the channels.</summary>
+        public void SpendPounds(int id, bool album, int budget, string channel = "sensible")
+        {
             if (budget < 20) return;
             // A small budget goes on posters and the local radio; a big one mostly on people who've never been near the band.
             var mix = channel == "specialist" && budget >= 300 ? new[] { 0.15, 0.7, 0.15, 0 } : channel == "broad" && budget >= 300 ? new[] { 0.1, 0.15, 0.15, 0.6 } : channel == "local" ? new[] { 1.0, 0, 0, 0 } : channel == "press" ? new[] { 0, 1.0, 0, 0 } : channel == "radio" ? new[] { 0, 0, 1.0, 0 } : channel == "national" ? new[] { 0, 0, 0, 1.0 }

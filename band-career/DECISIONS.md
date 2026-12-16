@@ -838,3 +838,13 @@ Questions: specs/S6-industry-questions.md. **Spirit of S6:** this is where the p
 - **Q20 Booking agents:** better deals, larger venues, international support slots, introductions to regional promoters; **geographic and musical specialities** (great in European indie, less use breaking America). **Promoter-backed gigs stay available without an agent.** (Job 2: the band's share is one adjustable number so agents slot in later.)
 - **Q21 Syncs and licensing:** fees scaled to the production; an optional publisher pitches the catalogue for a cut; can revive obscure catalogue tracks. Adverts don't automatically cost credibility: audiences react differently and the kind of placement matters (a fitting film can lift a song's reputation; a lucrative advert can divide longtime fans; some won't care). The player always accepts or refuses.
 - **Count talk once (T142):** yes, before job 2, as long as it removes duplicate discovery and fan conversion and doesn't limit genuine word of mouth.
+
+## S6 spec approved in principle (Yaniv + ChatGPT, 2026-12-16)
+specs/S6-industry.md (T150-T167) goes on the roadmap with these answers to its open questions:
+1. **Project budgets are recouped too,** negotiable in the contract; one transparent outstanding balance; no expense counted twice.
+2. **The manager takes a cut of the advance,** only from money actually available to the band, never a restricted project budget; never commission twice on the same income.
+3. **Made-up labels:** placeholder made-up artists for now; eventually made-up labels can also sign real artists in the alternate universe.
+4. **Crowdfunding while signed:** yes, for independently financed projects only (side projects, experiments the label won't fund).
+5. **Separate cap for industry characters,** with active vs historical: a producer or manager not worked with for ten years stays in the history and may return.
+6. **Telling the producer your intention** (optional, sensible default "let the material speak"): preserve our sound, capture our live energy, more accessible, more atmospheric, explore a new direction, let the material speak for itself. An artistic decision, not attribute matching.
+- **Simultaneous label offers** are grouped into one decision to compare, with its own screen.

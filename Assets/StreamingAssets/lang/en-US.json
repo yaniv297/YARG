@@ -316,7 +316,8 @@
             "OlderNewer": "Older or newer",
             "AsItComes": "Back to how it was",
             "SortOrFilter": "Choose",
-            "UseThis": "Use this"
+            "UseThis": "Use this",
+            "SeeHighlight": "See what stood out"
         },
         "Calibrator": {
             "Detected": "Detected",

@@ -160,6 +160,8 @@ namespace BandCareer.Game.UI
         {
             GoTab(CareerTab.Home);
             Go(new GigReportScreen(gig.Result, true, recovered));
+            var news = CareerNights.Of(gig.Result);
+            if (news.Count > 0) Go(new BigNightScreen(gig.Result, news));
         }
 
         /// <summary>Live, at one venue.</summary>

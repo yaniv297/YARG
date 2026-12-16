@@ -14,8 +14,11 @@ namespace BandCareer.Game.UI
     /// </summary>
     public sealed class SetlistScreen : CareerScreen
     {
-        private const float TopHeight = 84f, BottomHeight = 64f;
-        private const string LibraryKey = "+library";
+        private const float TopHeight = 84f, BottomHeight = 92f;
+        private const string LibraryKey = "+library", ArrangeKey = "+arrange";
+        private const int Lately = 3;
+
+        private static readonly Arrangement<RepertoireEntry> _arrangement = RepertoireScreen.NewArrangement("Mastered and best known");
 
         private readonly int _bookingId;
         private readonly List<SlotPlan> _set;
@@ -60,14 +63,15 @@ namespace BandCareer.Game.UI
             _bottom.offsetMax = new Vector2(0f, BottomHeight);
 
             _setList.SetItems(SetItems(), _setKey);
-            _songList.SetItems(SongItems(), _songKey);
+            var songs = SongItems();
+            _songList.SetItems(songs, _songKey ?? songs.FirstOrDefault(i => i.Data != null)?.Key);
             if (_setList.Selected == null) _onSongs = true;
             _setList.SetFocused(!_onSongs);
             _songList.SetFocused(_onSongs);
 
             _setList.SelectionChanged += () => Clicked(false);
             _songList.SelectionChanged += () => Clicked(true);
-            _songList.Confirmed += Add;
+            _songList.Confirmed += Confirm;
             ShowSong();
         }
 
@@ -116,19 +120,54 @@ namespace BandCareer.Game.UI
             var tuning = CareerApp.World.Tuning;
             var state = CareerApp.State;
             double left = SlotSeconds - CareerSets.Seconds(_set);
-            var songs = state.Repertoire.Values.Where(e => _set.All(s => s.SongKey != e.Song.Key))
-                .OrderByDescending(e => RepertoireRules.IsMastered(e, tuning)).ThenByDescending(e => CareerApp.Career.Popularity(state, e.Song.Key))
+            var order = _arrangement.Order;
+            bool plain = order.Key == RepertoireScreen.AsItIs;
+            var songs = _arrangement.Apply(state.Repertoire.Values.Where(e => _set.All(s => s.SongKey != e.Song.Key)));
+            if (plain) songs = songs.OrderByDescending(e => RepertoireRules.IsMastered(e, tuning)).ThenByDescending(e => CareerApp.Career.Popularity(state, e.Song.Key))
                 .ThenByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title).ToList();
-            var items = new List<ListItem> { ListItem.Heading("The band's songs" + (songs.Count > 0 ? " · " + songs.Count : "")) };
-            items.AddRange(songs.Select(e => new ListItem
+            string name = _arrangement.Filter.Key == "all" ? "The band's songs" : _arrangement.Filter.Name;
+            var items = new List<ListItem> { ListItem.Heading(name + (songs.Count > 0 ? " · " + songs.Count : ""), order.Column) };
+            if (state.Repertoire.Count > 1) items.Add(_arrangement.Row(ArrangeKey));
+            var gigs = LastGigs();
+            items.AddRange(songs.Select(e =>
             {
-                Key = e.Song.Key, Title = e.Song.Title, Sub = e.Song.Artist + " · " + CareerApp.Length(e.Song.LengthSeconds), Data = e,
-                Right = RepertoireRules.IsMastered(e, tuning) ? "Mastered" : e.MasteryPoints + " / " + tuning.Mastery.MasteredAt,
-                Tag = e.Debuted ? null : "Not played live", TagColor = CareerTheme.Amber,
-                TitleColor = e.Song.LengthSeconds > left ? CareerTheme.Muted : (Color?) null,
+                var (tag, color) = Context(e, gigs);
+                return new ListItem
+                {
+                    Key = e.Song.Key, Title = e.Song.Title, Sub = e.Song.Artist + " · " + CareerApp.Length(e.Song.LengthSeconds), Data = e,
+                    Right = !plain ? order.Shows(e) : RepertoireRules.IsMastered(e, tuning) ? "Mastered" : e.MasteryPoints + " / " + tuning.Mastery.MasteredAt,
+                    Tag = tag, TagColor = color,
+                    TitleColor = e.Song.LengthSeconds > left ? CareerTheme.Muted : (Color?) null,
+                };
             }));
             items.Add(new ListItem { Key = LibraryKey, Title = "+ A new song from your library", TitleColor = CareerTheme.Green });
             return items;
+        }
+
+        /// <summary>The band's last few gigs, latest first.</summary>
+        private static List<GigRecord> LastGigs() => Enumerable.Reverse(CareerApp.State.Gigs).Take(Lately).ToList();
+
+        /// <summary>The one thing worth knowing about a song when it might go in the set. Never how well it would go.</summary>
+        private static (string text, Color color) Context(RepertoireEntry e, List<GigRecord> gigs)
+        {
+            if (!e.Debuted) return ("Not played live", CareerTheme.Amber);
+            var standing = CareerApp.Career.Standing(CareerApp.State, e.Song.Key);
+            if (standing == SongStanding.BelovedClassic) return ("Classic", CareerTheme.Pink);
+            if (standing == SongStanding.FanFavourite || standing == SongStanding.EmergingFavourite) return ("Fan favourite", CareerTheme.Pink);
+            if (gigs.Count == Lately && gigs.All(g => CareerRecords.WasPlayed(g, e.Song.Key))) return ("Played a lot lately", CareerTheme.Muted);
+            return (null, CareerTheme.Muted);
+        }
+
+        /// <summary>"Played live 7 times, the last on 6 July, Year 3. It was in the set here last time."</summary>
+        private string PlayedBefore(RepertoireEntry e)
+        {
+            var gigs = CareerApp.State.Gigs;
+            var played = gigs.Where(g => CareerRecords.WasPlayed(g, e.Song.Key)).ToList();
+            if (played.Count == 0) return null;
+            string text = "Played live " + CareerText.Times(played.Count).ToLowerInvariant() + ", " + (played.Count == 1 ? "on " : "the last on ") + CareerText.DateAndYear(played[played.Count - 1].Date) + ".";
+            var here = Booking.VenueId == null ? null : gigs.LastOrDefault(g => g.VenueId == Booking.VenueId);
+            if (here == null) return text;
+            return text + (played.Contains(here) ? " It was in the set here last time." : played.Any(g => g.VenueId == here.VenueId) ? " It's been played here before." : " Never played here.");
         }
 
         private void ShowSong()
@@ -139,7 +178,9 @@ namespace BandCareer.Game.UI
             var entry = Active.Selected?.Data as RepertoireEntry;
             if (entry == null) return;
             Ui.Text(_bottom, "Song", entry.Song.Title + ": " + Words.SongDescription(CareerApp.World, CareerApp.State, entry.Song.Key), CareerTheme.Quote, CareerTheme.Title)
-                .rectTransform.Place(24f, 18f, CareerTheme.Width - 2f * CareerTheme.Margin - 48f, 40f);
+                .rectTransform.Place(24f, 14f, CareerTheme.Width - 2f * CareerTheme.Margin - 48f, 40f);
+            if (PlayedBefore(entry) is string before)
+                Ui.Text(_bottom, "Before", before, CareerTheme.Small, CareerTheme.Text).rectTransform.Place(24f, 54f, CareerTheme.Width - 2f * CareerTheme.Margin - 48f, 34f);
         }
 
         // ---- Rules of a set ----
@@ -160,8 +201,9 @@ namespace BandCareer.Game.UI
             var song = Active?.Selected?.Data as RepertoireEntry;
             if (_onSongs)
             {
-                if (Active?.Selected != null) yield return new CareerButton(MenuAction.Green, "AddToSet", Add);
-                if (CareerApp.State.Gigs.Count > 0) yield return new CareerButton(MenuAction.Yellow, "LastSet", UseLastSet);
+                if (Active?.Selected != null) yield return new CareerButton(MenuAction.Green, Active.Selected.Key == ArrangeKey ? "SortOrFilter" : "AddToSet", Confirm);
+                if (CareerApp.State.Gigs.Count > 0) yield return new CareerButton(MenuAction.Yellow, "LastSet", () => Use(CareerSets.FromLastGig(SlotSeconds)));
+                if (CareerSets.Earlier().Skip(1).Any()) yield return new CareerButton(MenuAction.Blue, "EarlierSet", () => Host.Go(new EarlierSetScreen(SlotSeconds, Use)));
                 if (song != null) yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(song.Song.Key)));
             }
             else
@@ -199,6 +241,19 @@ namespace BandCareer.Game.UI
             _setList.SetFocused(!songs);
             _songList.SetFocused(songs);
             ShowSong();
+        }
+
+        private void Confirm()
+        {
+            if (_songList.Selected?.Key != ArrangeKey)
+            {
+                Add();
+                return;
+            }
+
+            // The list opens on its first song again, whatever is in it then.
+            _songKey = null;
+            _arrangement.Choose(Host, "Live · Setlist", CareerApp.State.Repertoire.Values.Where(e => _set.All(s => s.SongKey != e.Song.Key)).ToList(), "Songs");
         }
 
         private void Add()
@@ -241,12 +296,11 @@ namespace BandCareer.Game.UI
             return true;
         }
 
-        private void UseLastSet()
+        private void Use(List<SlotPlan> set)
         {
-            var last = CareerSets.FromLastGig(SlotSeconds);
-            if (last == null || last.Count == 0) return;
+            if (set == null || set.Count == 0) return;
             _set.Clear();
-            _set.AddRange(last);
+            _set.AddRange(set);
             _setKey = _set[0].SongKey;
             _onSongs = false;
             Redraw();

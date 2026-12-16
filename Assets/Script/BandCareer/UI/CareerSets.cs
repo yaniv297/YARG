@@ -22,9 +22,21 @@ namespace BandCareer.Game.UI
         /// <summary>The set from the band's last gig, as far as it fits, or null before the first one.</summary>
         public static List<SlotPlan> FromLastGig(double seconds)
         {
+            var gig = CareerApp.State.Gigs.LastOrDefault();
+            return gig == null ? null : From(gig, seconds);
+        }
+
+        /// <summary>The sets the band has played, latest first. One that was played again only counts the last time.</summary>
+        public static IEnumerable<GigRecord> Earlier()
+        {
+            var seen = new HashSet<string>();
+            return Enumerable.Reverse(CareerApp.State.Gigs).Where(g => g.SongKeys.Count > 0 && seen.Add(string.Join("|", g.SongKeys)));
+        }
+
+        /// <summary>The set from a gig, as far as it fits.</summary>
+        public static List<SlotPlan> From(GigRecord gig, double seconds)
+        {
             var state = CareerApp.State;
-            var gig = state.Gigs.LastOrDefault();
-            if (gig == null) return null;
             var set = new List<SlotPlan>();
             for (int i = 0; i < gig.SongKeys.Count; i++)
             {

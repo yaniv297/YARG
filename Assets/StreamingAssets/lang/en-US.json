@@ -317,7 +317,9 @@
             "AsItComes": "Back to how it was",
             "SortOrFilter": "Choose",
             "UseThis": "Use this",
-            "SeeHighlight": "See what stood out"
+            "SeeHighlight": "See what stood out",
+            "EarlierSet": "An earlier set",
+            "UseThisSet": "Use this set"
         },
         "Calibrator": {
             "Detected": "Detected",

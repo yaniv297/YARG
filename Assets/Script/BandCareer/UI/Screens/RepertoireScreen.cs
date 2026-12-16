@@ -15,7 +15,7 @@ namespace BandCareer.Game.UI
     {
         private const string ArrangeKey = "arrange";
 
-        private static readonly Arrangement<RepertoireEntry> _arrangement = new Arrangement<RepertoireEntry>(Orders, Filters);
+        private static readonly Arrangement<RepertoireEntry> _arrangement = NewArrangement("Mastered, learning, then new");
 
         private string _selected;
         private CareerList _list;
@@ -210,7 +210,7 @@ namespace BandCareer.Game.UI
 
         // ---- Sorting and filtering ----
 
-        private const string AsItIs = "stage";
+        internal const string AsItIs = "stage";
 
         private static int TimesLive(RepertoireEntry e) =>
             CareerApp.State.Reputation.TryGetValue(e.Song.Key, out var r) ? r.TimesPlayedLive + r.TimesSimulated : 0;
@@ -226,7 +226,10 @@ namespace BandCareer.Game.UI
             return band.IsActive() ? band.Intensity : -1;
         }
 
-        private static List<ListOrder<RepertoireEntry>> Orders()
+        /// <summary>Sorting and filtering for a list of the band's songs, with the name of the order that list starts in.</summary>
+        internal static Arrangement<RepertoireEntry> NewArrangement(string asItIs) => new Arrangement<RepertoireEntry>(() => Orders(asItIs), Filters);
+
+        private static List<ListOrder<RepertoireEntry>> Orders(string asItIs)
         {
             // The day each song was last played. Worked out once, however many songs there are.
             var last = new Dictionary<string, GameDate>();
@@ -245,7 +248,7 @@ namespace BandCareer.Game.UI
             int masteredAt = CareerApp.World.Tuning.Mastery.MasteredAt;
             return new List<ListOrder<RepertoireEntry>>
             {
-                new ListOrder<RepertoireEntry>(AsItIs, "Mastered, learning, then new", null, null, all => all),
+                new ListOrder<RepertoireEntry>(AsItIs, asItIs, null, null, all => all),
                 Order("popular", "Most popular", "Popularity", e => CareerRecords.Popularity(e.Song.Key), all => all.OrderByDescending(Popularity)),
                 Order("mastery", "Best mastered", "Mastery", e => Math.Min(e.MasteryPoints, masteredAt) + " / " + masteredAt, all => all.OrderByDescending(e => Math.Min(e.MasteryPoints, masteredAt))),
                 Order("recent", "Played most recently", "Last played", LastPlayed, all => all.OrderByDescending(LastDay)),

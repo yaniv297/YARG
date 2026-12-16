@@ -58,7 +58,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T48](tickets/T48-careersim-albums.md) | S3: CareerSim albums | done | Mac (needs dotnet) | T47, T34 |
 | [T49](tickets/T49-s3-tuning-report.md) | S3: tuning report | Mac done, waiting on Yaniv + ChatGPT | Mac, then Yaniv + ChatGPT | T48 |
 | [T50](tickets/T50-album-screens.md) | S3: album screens | done | Windows | T36, T47 |
-| [T51](tickets/T51-rated-songs-playlist.md) | Rated-songs playlist in YARG song select | code written, untested | Windows check | T14 |
+| [T51](tickets/T51-rated-songs-playlist.md) | Rated-songs playlist in YARG song select | done | Windows check | T14 |
 | [T52](tickets/T52-records-sim-additions.md) | Records Sim additions: studio days, Fridays, move/cancel, usual take, sung-back history, popularity words | done | Mac | T31 |
 | [T53](tickets/T53-artist-variety.md) | Artist variety where the game picks songs for you | done | Mac | T41 |
 | [T54](tickets/T54-events-data-and-state.md) | S4: events data files, state and tuning | done | Mac | T38 |

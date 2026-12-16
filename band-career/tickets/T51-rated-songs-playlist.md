@@ -1,6 +1,6 @@
 # T51 Rated-songs playlist (Windows check)
 
-**Status:** code written on the Mac 12-15, never compiled.
+**Status:** done · checked on the Windows laptop 12-17 with 16 test songs (all 16 found, opened from Quickplay, one played, no second copy after restarts). Still to see: the count with the full library, and Karaoke.
 
 A YARG playlist, "Band Career: rated songs", holding every library song that has Band Career ratings, whether or not a band adopted it. In song select (any mode, Karaoke included) switch to the Playlists view and pick it. The rest of the library is untouched.
 

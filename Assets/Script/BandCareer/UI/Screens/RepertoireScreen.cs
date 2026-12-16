@@ -1,15 +1,22 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using BandCareer.Sim;
 using UnityEngine;
+using YARG.Core;
 using YARG.Core.Input;
+using YARG.Helpers;
 
 namespace BandCareer.Game.UI
 {
     /// <summary>The band's songs: what's mastered, what's being learned and what's new, each with its place in the career so far.</summary>
     public sealed class RepertoireScreen : CareerScreen
     {
+        private const string ArrangeKey = "arrange";
+
+        private static readonly Arrangement<RepertoireEntry> _arrangement = new Arrangement<RepertoireEntry>(Orders, Filters);
+
         private string _selected;
         private CareerList _list;
         private RectTransform _detail;
@@ -29,8 +36,15 @@ namespace BandCareer.Game.UI
             var career = CareerApp.Career;
             var tuning = career.World.Tuning;
             var state = CareerApp.State;
-            var all = state.Repertoire.Values.ToList();
+            var all = _arrangement.Apply(state.Repertoire.Values);
             var items = new List<ListItem>();
+            if (state.Repertoire.Count > 1) items.Add(_arrangement.Row(ArrangeKey));
+            if (_arrangement.Order.Key != AsItIs)
+            {
+                var order = _arrangement.Order;
+                Section(items, _arrangement.Filter.Name, order.Column, all.Select(e => Row(e, order.Shows(e))));
+                all.Clear();
+            }
 
             var mastered = all.Where(e => RepertoireRules.IsMastered(e, tuning)).Select(e => (entry: e, popularity: career.Popularity(state, e.Song.Key)))
                 .OrderByDescending(x => x.popularity).ThenBy(x => x.entry.Song.Title).ToList();
@@ -43,9 +57,10 @@ namespace BandCareer.Game.UI
             var fresh = all.Where(e => e.MasteryPoints == 0 && !e.Debuted).OrderByDescending(e => e.AdoptedOn).ThenBy(e => e.Song.Title);
             Section(items, "New", null, fresh.Select(e => Row(e, null)));
 
-            _list.SetItems(items, _selected);
+            // The list opens on a song, not on the row over them.
+            _list.SetItems(items, _selected ?? items.FirstOrDefault(i => i.Data != null)?.Key);
             _list.SelectionChanged += ShowDetail;
-            _list.Confirmed += Rehearse;
+            _list.Confirmed += Confirm;
             ShowDetail();
         }
 
@@ -82,6 +97,7 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             if (Selected != null) yield return new CareerButton(MenuAction.Green, "Rehearse", Rehearse);
+            else if (_list?.Selected?.Key == ArrangeKey) yield return new CareerButton(MenuAction.Green, "SortOrFilter", Arrange);
             yield return new CareerButton(MenuAction.Yellow, "AddMaterial", Add);
             if (Selected != null && CareerRecords.RecordingOf(Selected.Song.Key) is Recording record)
                 yield return new CareerButton(MenuAction.Blue, "RecordPage", () => Host.Go(new SongPageScreen(record.Id)));
@@ -94,6 +110,18 @@ namespace BandCareer.Game.UI
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
         public override void Tick() => _list?.Tick();
         public override void Back() => Host.GoTab(CareerTab.Home);
+
+        private void Confirm()
+        {
+            if (Selected != null) Rehearse();
+            else if (_list.Selected?.Key == ArrangeKey) Arrange();
+        }
+
+        private void Arrange()
+        {
+            _selected = null;
+            _arrangement.Choose(Host, "Repertoire", CareerApp.State.Repertoire.Values, "Songs");
+        }
 
         private void Rehearse()
         {
@@ -120,7 +148,8 @@ namespace BandCareer.Game.UI
             var entry = Selected;
             if (entry == null)
             {
-                stack.Title("No songs yet");
+                if (_selected == ArrangeKey) ShowAll(stack);
+                else stack.Title("No songs yet");
                 return;
             }
 
@@ -158,6 +187,107 @@ namespace BandCareer.Game.UI
             if (last != null) stack.Fact("Last played", CareerText.DateAndYear(last.Date) + ", " + (world.City.Venue(last.VenueId)?.Name ?? "elsewhere"));
             if (entry.BestPercent > 0) stack.Fact("Best performance", CareerText.Percent(entry.BestPercent) + (entry.FcCount > 0 ? " · full combo" : ""));
             if (reputation?.TimesSungBack > 0) stack.Fact("Sung back", CareerText.Times(reputation.TimesSungBack));
+        }
+
+        /// <summary>The band's songs in numbers.</summary>
+        private static void ShowAll(CareerStack stack)
+        {
+            var songs = CareerApp.State.Repertoire.Values;
+            var tuning = CareerApp.World.Tuning;
+            void Fact(string label, int n) => stack.Fact(label, CareerText.Number(n));
+
+            stack.Title("The band's songs");
+            stack.Body(CareerApp.Count(songs.Count, "song") + ", " + CareerApp.Count((int) Math.Round(songs.Sum(e => e.Song.LengthSeconds) / 60.0), "minute") + " of music").Space(10f);
+            Fact("Mastered", songs.Count(e => RepertoireRules.IsMastered(e, tuning)));
+            Fact("Played live", songs.Count(e => TimesLive(e) > 0));
+            Fact("Recorded", songs.Count(e => CareerRecords.RecordingOf(e.Song.Key) != null));
+            Fact("Out on a record", songs.Count(IsOut));
+            if (!_arrangement.IsPlain)
+                stack.Space(10f).Eyebrow("Showing now").Body(_arrangement.Filter.Name + (_arrangement.Order.Key == AsItIs ? "" : ", " + Lower(_arrangement.Order.Name)), CareerTheme.Cyan);
+        }
+
+        private static string Lower(string text) => char.ToLowerInvariant(text[0]) + text.Substring(1);
+
+        // ---- Sorting and filtering ----
+
+        private const string AsItIs = "stage";
+
+        private static int TimesLive(RepertoireEntry e) =>
+            CareerApp.State.Reputation.TryGetValue(e.Song.Key, out var r) ? r.TimesPlayedLive + r.TimesSimulated : 0;
+
+        private static bool IsOut(RepertoireEntry e) => CareerRecords.RecordingOf(e.Song.Key) is Recording r && CareerRecords.IsOut(r);
+
+        /// <summary>YARG's own rating of the song for a whole band, 0 to 6, or -1 when nobody rated it.</summary>
+        private static int Difficulty(RepertoireEntry e)
+        {
+            var song = CareerApp.Song(e.Song.Key);
+            if (song == null) return -1;
+            var band = song[Instrument.Band];
+            return band.IsActive() ? band.Intensity : -1;
+        }
+
+        private static List<ListOrder<RepertoireEntry>> Orders()
+        {
+            // The day each song was last played. Worked out once, however many songs there are.
+            var last = new Dictionary<string, GameDate>();
+            var state = CareerApp.State;
+            foreach (var gig in state.Gigs)
+                foreach (string key in gig.SongKeys)
+                    if (CareerRecords.WasPlayed(gig, key)) last[key] = gig.Date;
+            int LastDay(RepertoireEntry e) => last.TryGetValue(e.Song.Key, out var day) ? day.Day : int.MinValue;
+            string LastPlayed(RepertoireEntry e) => last.TryGetValue(e.Song.Key, out var day) ? day.Calendar.ToString("d MMM", CultureInfo.InvariantCulture) + ", Year " + day.Year : "Never";
+            string Title(RepertoireEntry e) => e.Song.Title;
+            double Popularity(RepertoireEntry e) => CareerApp.Career.Popularity(state, e.Song.Key);
+
+            ListOrder<RepertoireEntry> Order(string key, string name, string column, Func<RepertoireEntry, string> shows, Func<IEnumerable<RepertoireEntry>, IOrderedEnumerable<RepertoireEntry>> sort) =>
+                new ListOrder<RepertoireEntry>(key, name, column, shows, all => sort(all).ThenBy(Title, StringComparer.OrdinalIgnoreCase));
+
+            int masteredAt = CareerApp.World.Tuning.Mastery.MasteredAt;
+            return new List<ListOrder<RepertoireEntry>>
+            {
+                new ListOrder<RepertoireEntry>(AsItIs, "Mastered, learning, then new", null, null, all => all),
+                Order("popular", "Most popular", "Popularity", e => CareerRecords.Popularity(e.Song.Key), all => all.OrderByDescending(Popularity)),
+                Order("mastery", "Best mastered", "Mastery", e => Math.Min(e.MasteryPoints, masteredAt) + " / " + masteredAt, all => all.OrderByDescending(e => Math.Min(e.MasteryPoints, masteredAt))),
+                Order("recent", "Played most recently", "Last played", LastPlayed, all => all.OrderByDescending(LastDay)),
+                Order("rested", "Not played for longest", "Last played", LastPlayed, all => all.OrderBy(LastDay)),
+                Order("live", "Most played live", "Played live", e => TimesLive(e) == 0 ? "Not yet" : CareerText.Times(TimesLive(e)), all => all.OrderByDescending(TimesLive)),
+                Order("short", "Shortest", "Length", e => CareerApp.Length(e.Song.LengthSeconds), all => all.OrderBy(e => e.Song.LengthSeconds)),
+                Order("long", "Longest", "Length", e => CareerApp.Length(e.Song.LengthSeconds), all => all.OrderByDescending(e => e.Song.LengthSeconds)),
+                Order("hard", "Hardest", "Difficulty", e => IntensityLabels.GetLabelByIndex(Difficulty(e)) ?? "Not rated", all => all.OrderByDescending(Difficulty)),
+                Order("title", "Title", "Length", e => CareerApp.Length(e.Song.LengthSeconds), all => all.OrderBy(e => SongPickerScreen.SortName(e.Song.Title), StringComparer.OrdinalIgnoreCase)),
+                Order("artist", "Artist", "Length", e => CareerApp.Length(e.Song.LengthSeconds), all => all.OrderBy(e => SongPickerScreen.SortName(e.Song.Artist), StringComparer.OrdinalIgnoreCase)),
+                Order("new", "Newest to the band", "Since", e => e.AdoptedOn.Calendar.ToString("d MMM", CultureInfo.InvariantCulture) + ", Year " + e.AdoptedOn.Year, all => all.OrderByDescending(e => e.AdoptedOn.Day)),
+            };
+        }
+
+        private static List<ListFilter<RepertoireEntry>> Filters()
+        {
+            var state = CareerApp.State;
+            var tuning = CareerApp.World.Tuning;
+            const string songs = "Show", records = "On a record", eras = "Era";
+            var filters = new List<ListFilter<RepertoireEntry>>
+            {
+                new ListFilter<RepertoireEntry>(songs, "all", "All the band's songs", e => true),
+                new ListFilter<RepertoireEntry>(songs, "mastered", "Mastered", e => RepertoireRules.IsMastered(e, tuning)),
+                new ListFilter<RepertoireEntry>(songs, "learning", "Not mastered yet", e => !RepertoireRules.IsMastered(e, tuning)),
+                new ListFilter<RepertoireEntry>(songs, "unplayed", "Never played live", e => TimesLive(e) == 0),
+                new ListFilter<RepertoireEntry>(songs, "unrecorded", "Not recorded", e => CareerRecords.RecordingOf(e.Song.Key) == null),
+                new ListFilter<RepertoireEntry>(songs, "waiting", "Recorded, not out yet", e => CareerRecords.RecordingOf(e.Song.Key) != null && !IsOut(e)),
+                new ListFilter<RepertoireEntry>(songs, "out", "Out on a record", IsOut),
+            };
+            foreach (var r in DiscographyScreen.Out().Where(CareerAlbums.IsAlbum).Reverse())
+            {
+                var keys = new HashSet<string>(r.Tracks.Select(CareerRecords.Recording).Where(t => t != null).Select(t => t.SongKey));
+                filters.Add(new ListFilter<RepertoireEntry>(records, "record" + r.Id, r.Title, e => keys.Contains(e.Song.Key)));
+            }
+
+            foreach (var era in Enumerable.Reverse(state.Identity.Eras))
+            {
+                var keys = new HashSet<string>(CareerAlbums.SongsOf(era));
+                filters.Add(new ListFilter<RepertoireEntry>(eras, "era" + era.Id, era.Name, e => keys.Contains(e.Song.Key)));
+            }
+
+            return filters;
         }
 
         /// <summary>The rehearsal that has just finished, in one line.</summary>

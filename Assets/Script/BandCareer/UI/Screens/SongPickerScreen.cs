@@ -81,7 +81,7 @@ namespace BandCareer.Game.UI
         }
 
         /// <summary>"The Beatles" is filed under B.</summary>
-        private static string SortName(string name)
+        public static string SortName(string name)
         {
             name = (name ?? "").Trim();
             return name.StartsWith("The ", StringComparison.OrdinalIgnoreCase) && name.Length > 4 ? name.Substring(4) : name;

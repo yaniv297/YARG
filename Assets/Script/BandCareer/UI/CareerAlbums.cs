@@ -33,6 +33,12 @@ namespace BandCareer.Game.UI
         /// <summary>The EPs and albums a recording is on, oldest first.</summary>
         public static IEnumerable<Release> RecordsWith(Recording r) => State.Releases.Where(x => IsAlbum(x) && x.Tracks.Contains(r.Id)).OrderBy(x => x.Date);
 
+        /// <summary>The songs on an era's records, singles and B-sides included.</summary>
+        public static IEnumerable<string> SongsOf(Era era) =>
+            era.Releases.Concat(era.Departures).Select(Release).Where(r => r != null)
+                .SelectMany(r => IsAlbum(r) ? r.Tracks : r.BSide == null ? new List<int> { r.ASide } : new List<int> { r.ASide, r.BSide.Value })
+                .Select(CareerRecords.Recording).Where(r => r != null).Select(r => r.SongKey);
+
         public static string Kind(ReleaseKind kind) => kind == ReleaseKind.EP ? "EP" : kind == ReleaseKind.Album ? "Album" : "Single";
 
         // ---- What's on it ----

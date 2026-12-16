@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -11,8 +12,10 @@ namespace BandCareer.Game.UI
     /// <summary>The band's records: what's being made, what's still to come, and everything that's out.</summary>
     public sealed class RecordsScreen : CareerScreen
     {
-        private const string RecordKey = "record", StartKey = "start", ErasKey = "eras", ShelfKey = "shelf";
+        private const string RecordKey = "record", StartKey = "start", ErasKey = "eras", ShelfKey = "shelf", ArrangeKey = "arrange";
         private const int SmallChartWeeks = 12;
+
+        private static readonly Arrangement<Release> _arrangement = new Arrangement<Release>(Orders, Filters);
 
         private string _selected;
         private CareerList _list;
@@ -73,21 +76,24 @@ namespace BandCareer.Game.UI
             if (coming.Count > 0) items.Add(ListItem.Heading("Still to come"));
             items.AddRange(coming);
 
-            items.Add(ListItem.Heading("Out now", "Listens"));
+            var order = _arrangement.Order;
+            items.Add(ListItem.Heading(_arrangement.IsPlain ? "Out now" : _arrangement.Filter.Name, order.Column));
             int before = items.Count;
-            foreach (var release in state.Releases.Where(r => r.Date <= state.Today).OrderByDescending(r => r.Date).ThenByDescending(r => r.Id))
+            if (shelf > 1) items.Add(_arrangement.Row(ArrangeKey));
+            foreach (var release in _arrangement.Apply(DiscographyScreen.Out()))
             {
                 if (CareerAlbums.IsAlbum(release))
                 {
                     var standing = CareerAlbums.Status(release);
-                    items.Add(AlbumRow(release, CareerRecords.Weekly(release.Album.WeeklyListens), standing?.text, standing?.color ?? CareerTheme.Muted));
+                    items.Add(AlbumRow(release, order.Shows?.Invoke(release) ?? CareerRecords.Weekly(release.Album.WeeklyListens), standing?.text, standing?.color ?? CareerTheme.Muted));
                     continue;
                 }
 
                 AddSingle(items, release, r =>
                 {
                     var status = CareerRecords.Status(r);
-                    return (CareerRecords.Weekly(r), status?.text, status?.color ?? CareerTheme.Muted);
+                    string shown = r.Id == release.ASide ? order.Shows?.Invoke(release) : null;
+                    return (order.Shows != null ? shown : CareerRecords.Weekly(r), status?.text, status?.color ?? CareerTheme.Muted);
                 });
             }
 
@@ -146,7 +152,7 @@ namespace BandCareer.Game.UI
             if (Selected == null)
             {
                 string key = _list?.Selected?.Key;
-                yield return new CareerButton(MenuAction.Green, Project != null ? "OpenProject" : Album != null ? "AlbumPage" : key == StartKey ? "StartRecord" : key == ErasKey ? "Open" : key == ShelfKey ? "Discography" : "RecordSingle", Open);
+                yield return new CareerButton(MenuAction.Green, Project != null ? "OpenProject" : Album != null ? "AlbumPage" : key == StartKey ? "StartRecord" : key == ErasKey ? "Open" : key == ShelfKey ? "Discography" : key == ArrangeKey ? "SortOrFilter" : "RecordSingle", Open);
                 if (key != RecordKey) yield return new CareerButton(MenuAction.Yellow, "RecordSingle", Record);
                 if (Album != null) yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(PromoteScreen.ForRecord(Album.Id)));
                 yield break;
@@ -169,6 +175,11 @@ namespace BandCareer.Game.UI
             else if (Album != null) Host.Go(new AlbumPageScreen(Album.Id));
             else if (_list.Selected?.Key == StartKey) Host.Go(new NewRecordScreen());
             else if (_list.Selected?.Key == ShelfKey) Host.Go(new DiscographyScreen());
+            else if (_list.Selected?.Key == ArrangeKey)
+            {
+                _selected = ArrangeKey;
+                _arrangement.Choose(Host, "Records", DiscographyScreen.Out().ToList(), "Records");
+            }
             else if (_list.Selected?.Key == ErasKey) Host.Go(new ErasScreen());
             else if (Selected == null) Record();
             else if (Selected.ReleasedOn == null) Host.Go(ReleaseDateScreen.ForRecording(Selected.Id));
@@ -187,6 +198,52 @@ namespace BandCareer.Game.UI
             }
 
             Host.Go(new RecordPickScreen(null));
+        }
+
+        // ---- Sorting and filtering ----
+
+        private static IEnumerable<Recording> Sides(Release r) =>
+            (r.BSide == null ? new[] { r.ASide } : new[] { r.ASide, r.BSide.Value }).Select(CareerRecords.Recording).Where(x => x != null);
+
+        /// <summary>What a record gets on its own: a single's two sides together, or the whole record's listens.</summary>
+        private static long AllListens(Release r) => CareerAlbums.IsAlbum(r) ? r.Album.TotalListens : Sides(r).Sum(x => x.TotalListens);
+        private static long LastListens(Release r) => CareerAlbums.IsAlbum(r) ? CareerAlbums.LastListens(r) : Sides(r).Sum(x => (long) x.LastListens);
+        private static int BestWeek(Release r) => (CareerAlbums.IsAlbum(r) ? r.Album.WeeklyListens : CareerRecords.Recording(r.ASide).WeeklyListens).DefaultIfEmpty(0).Max();
+        private static int FansWon(Release r) => CareerAlbums.IsAlbum(r) ? r.Album.FansWon : Sides(r).Sum(x => x.FansWon);
+
+        private static List<ListOrder<Release>> Orders()
+        {
+            ListOrder<Release> Most(string key, string name, string column, Func<Release, long> of) =>
+                new ListOrder<Release>(key, name, column, r => CareerRecords.AllTold(of(r)), all => all.OrderByDescending(of).ThenByDescending(r => r.Date));
+
+            return new List<ListOrder<Release>>
+            {
+                new ListOrder<Release>("newest", "Newest", "Listens", null, all => all.Reverse()),
+                new ListOrder<Release>("oldest", "Oldest", "Listens", null, all => all),
+                Most("week", "Most listened to this week", "This week", LastListens),
+                Most("ever", "Most listened to ever", "All told", AllListens),
+                Most("best", "Biggest week", "Best week", r => BestWeek(r)),
+                Most("fans", "Most fans won", "Fans won", r => FansWon(r)),
+                new ListOrder<Release>("title", "Title", "Listens", null, all => all.OrderBy(r => SongPickerScreen.SortName(r.Title), StringComparer.OrdinalIgnoreCase)),
+            };
+        }
+
+        private static List<ListFilter<Release>> Filters()
+        {
+            const string kinds = "Show", eras = "Era", years = "Year";
+            var filters = new List<ListFilter<Release>>
+            {
+                new ListFilter<Release>(kinds, "all", "Everything that's out", r => true),
+                new ListFilter<Release>(kinds, "albums", "Albums", r => r.Kind == ReleaseKind.Album),
+                new ListFilter<Release>(kinds, "eps", "EPs", r => r.Kind == ReleaseKind.EP),
+                new ListFilter<Release>(kinds, "singles", "Singles", r => r.Kind == ReleaseKind.Single),
+                new ListFilter<Release>(kinds, "radio", "On the radio now", r => !CareerAlbums.IsAlbum(r) && Sides(r).Any(x => CareerRecords.Airplay(x).Any(a => a.OnAir))),
+            };
+            foreach (var era in Enumerable.Reverse(CareerApp.State.Identity.Eras))
+                filters.Add(new ListFilter<Release>(eras, "era" + era.Id, era.Name, r => era.Releases.Contains(r.Id) || era.Departures.Contains(r.Id)));
+            foreach (int year in DiscographyScreen.Out().Select(r => r.Date.Year).Distinct().Reverse())
+                filters.Add(new ListFilter<Release>(years, "year" + year, "Year " + year, r => r.Date.Year == year));
+            return filters;
         }
 
         // ---- What recording takes ----
@@ -223,7 +280,7 @@ namespace BandCareer.Game.UI
                 else if (Album != null) ShowAlbum(stack, Album);
                 else if (_selected == StartKey) ShowStart(stack);
                 else if (_selected == ErasKey) ShowEras(stack);
-                else if (_selected == ShelfKey) ShowShelf(stack);
+                else if (_selected == ShelfKey || _selected == ArrangeKey) ShowShelf(stack);
                 else ShowRecord(stack);
                 return;
             }

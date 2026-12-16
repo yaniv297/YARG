@@ -965,3 +965,8 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **Living in a city and coming to a show there are different numbers.** People from surrounding towns travel to a show without becoming that city's fans for good.
 - **The choice geography should give:** go abroad where a small following is promising, or build the cities near home.
 - Note for T103 (not decided): how many fans the home region's pool gets is still worked out from the whole region's listeners, home city included, so that pool may be too big. T103 places listeners properly and should settle it.
+- **A band's own pull per region is a head start, never a ceiling.** A band may take off in Germany for no clear reason, and the player can still build America with steady touring and promotion. T103 must keep it that way (with a test: the same touring and promotion in a weak region overtakes an untouched strong one).
+
+## Real artists from the wider world (Yaniv + ChatGPT, 2026-12-16)
+- **About 1,500 well-chosen, believable artists**, not an exhaustive database; it can grow later and must not delay the playable game. Filter cheaply first, look up details only for the ones that may be picked.
+- **Who to pick:** recognizable major artists in every scene; established mid-sized acts; historically influential artists whose streaming numbers undersell them; different generations, subgenres and countries; smaller acts of today who could become the player's peers. Being in Yaniv's library doesn't matter.

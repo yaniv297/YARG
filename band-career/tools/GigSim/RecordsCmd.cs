@@ -12,7 +12,7 @@ namespace GigSim
     /// 12-16 records experiment: the same band, seed and gigs, only the release differs (none, single, four singles, EP, album,
     /// album with two advance singles) crossed with song quality (strong / typical / weak / one great + filler) and promotion
     /// (none / small / big). Money is unlimited. Writes one tab-separated line per run to --out; keeps no state after a run.
-    /// records --scenes indie,pop --seeds 10 --out out/records-indie.tsv [--plans all|smoke] [--par 4]
+    /// records --scenes indie,pop --seeds 10 --out out/records-indie.tsv [--plans all|smoke|weakbig|hits] [--par 4] [--set Name=value]
     /// </summary>
     static class RecordsCmd
     {
@@ -29,6 +29,18 @@ namespace GigSim
             if (which == "weakbig")
             {
                 foreach (var q in new[] { "weak", "typical" }) foreach (var pr in new[] { "none", "big" }) l.Add(new Plan { Name = "single1/" + q + "/" + pr, Format = "single1", Quality = q, Promo = pr });
+                return l;
+            }
+
+            if (which == "hits")
+            {
+                // 12-16 hit frequency: every kind of song, the cheap and the promoted single, and the strong unpromoted album.
+                foreach (var q in new[] { "strong", "typical", "weak" }) l.Add(new Plan { Name = "single1/" + q + "/none", Format = "single1", Quality = q, Promo = "none" });
+                l.Add(new Plan { Name = "single1/typical/small", Format = "single1", Quality = "typical", Promo = "small" });
+                l.Add(new Plan { Name = "single1/weak/big", Format = "single1", Quality = "weak", Promo = "big" });
+                foreach (var q in new[] { "strong", "typical" }) l.Add(new Plan { Name = "album/" + q + "/none", Format = "album", Quality = q, Promo = "none" });
+                l.Add(new Plan { Name = "albsing/strong/none", Format = "albsing", Quality = "strong", Promo = "none" });
+                l.Add(new Plan { Name = "albsing/typical/small", Format = "albsing", Quality = "typical", Promo = "small" });
                 return l;
             }
 
@@ -112,7 +124,7 @@ namespace GigSim
                 ["scene"] = scene, ["seed"] = seed.ToString(), ["plan"] = plan.Name, ["format"] = plan.Format, ["quality"] = plan.Quality, ["promo"] = plan.Promo,
             };
 
-            var rec = new Notes();
+            var rec = new Notes { Ranked = ranked };
             List<string> picks = plan.Format == "none" ? new List<string>() : Choose(rig, ranked, plan);
             rec.Picks = picks;
             rec.QualityMean = picks.Count == 0 ? 0 : picks.Average(k => ranked.First(r => r.Key == k).Q);
@@ -135,6 +147,7 @@ namespace GigSim
             public string Lead = "", Fail = "";
             public int StudioTries, ReleaseDay = -1, AlbumId = -1;
             public List<int> SingleIds = new List<int>();
+            public List<Ranked> Ranked = new List<Ranked>();
         }
 
         static void Gigs(Player p, VenueFn venues, SetFn set, int stopBooking, int until)
@@ -418,6 +431,8 @@ namespace GigSim
             m["fail"] = Tab(n.Fail);
             m["lead"] = Tab(n.Lead);
             m["tracks"] = Tab(string.Join(" | ", (n.Picks ?? new List<string>()).Take(3).Select(k => rig.Song(k).Title)));
+            // 12-16 hits: every released recording's best week and true home-scene quality (peak:quality, space-separated).
+            m["song_peaks"] = string.Join(" ", rel.Select(r => r.PeakListens + ":" + D(n.Ranked.FirstOrDefault(x => x.Key == r.SongKey)?.Q ?? 0, "0.000")));
         }
     }
 }

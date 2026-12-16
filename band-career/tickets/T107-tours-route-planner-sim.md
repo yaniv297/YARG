@@ -13,5 +13,6 @@
 - [ ] 12-16: up to half the nights of a tour of four or more dates can be simulated in full with mastered, live-tested songs and no penalty; opening, closing, live debuts, the first show in a new country and a real step up in venue size are always played, marked in the plan with the playing time
 - [ ] 12-16: dates can be added to a confirmed tour where venue, demand, travel and money allow; dropping one costs a fee and goodwill in that city, less with more notice
 - [ ] 12-16: a tour after years off the stage is a comeback; constant touring without records is not
+- [ ] 12-16: a summer tour mixes festival dates and the band's own shows: confirmed slots are fixed legs, festivals on the route are suggested by date, distance and fit, and cities are suggested for the days between; waiting applications are shown and don't block booking (needs T111, T112)
 
 Rulings: DECISIONS "Touring, second grilling" (both rounds); they win over the spec.

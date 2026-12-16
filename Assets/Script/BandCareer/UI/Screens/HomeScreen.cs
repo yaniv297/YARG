@@ -18,11 +18,12 @@ namespace BandCareer.Game.UI
             Live,
             Records,
             Fans,
+            Money,
             Inbox,
         }
 
         private const float CardHeight = 216f, TileHeight = 168f, Pad = 30f;
-        private const int InboxRows = 6, LedgerRows = 5;
+        private const int InboxRows = 6, MoneyRows = 4;
 
         private Stop _stop = Stop.NextGig;
 
@@ -42,7 +43,7 @@ namespace BandCareer.Game.UI
 
             y += TileHeight + CareerTheme.Gap;
             float half = (width - CareerTheme.Gap) / 2f;
-            BuildMoney(Ui.Panel(body, "Money").Column(0f, half, y), half);
+            BuildMoney(Card(body, "Money", Stop.Money).Column(0f, half, y), half, _stop == Stop.Money);
             BuildInbox(Card(body, "Inbox", Stop.Inbox).Column(half + CareerTheme.Gap, half, y), half, _stop == Stop.Inbox);
         }
 
@@ -135,25 +136,55 @@ namespace BandCareer.Game.UI
                     .rectTransform.Place(Pad, 94f, inner, 62f);
         }
 
-        private static void BuildMoney(RectTransform panel, float width)
+        /// <summary>This month: what came in, what went out, and how that leaves it.</summary>
+        private static void BuildMoney(RectTransform panel, float width, bool on)
         {
             var state = CareerApp.State;
+            var soft = on ? CareerTheme.OnSelected : CareerTheme.Text;
+            var bright = on ? CareerTheme.Bright : CareerTheme.Title;
             float inner = width - 2f * Pad, y = 22f;
-            Ui.Text(panel, "Eyebrow", "Money", CareerTheme.EyebrowStyle, CareerTheme.Pink).rectTransform.Place(Pad, y, inner, 30f);
-            int free = BandCareer.Sim.Money.Available(state), aside = state.Funds - free;
+            var month = CareerMoney.ThisMonth();
+            Ui.Text(panel, "Eyebrow", "Money · " + state.Today.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + " so far", CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
+                .rectTransform.Place(Pad, y, inner, 30f);
+            int aside = state.Funds - BandCareer.Sim.Money.Available(state);
             if (aside != 0)
             {
-                Ui.Text(panel, "Aside", CareerApp.Money(aside) + " set aside for booked gigs", CareerTheme.Small, CareerTheme.Text, TextAlignmentOptions.TopRight)
+                Ui.Text(panel, "Aside", CareerApp.Money(aside) + " set aside for booked gigs", CareerTheme.Small, soft, TextAlignmentOptions.TopRight)
                     .rectTransform.Place(Pad, y - 3f, inner, 32f);
             }
 
             y += 42f;
-            foreach (var entry in state.Ledger.OrderByDescending(e => e.Date).ThenByDescending(e => e.Id).Take(LedgerRows))
+            if (month == null)
             {
-                Row(panel, y, inner, entry.Date, CareerText.Ledger(entry), CareerTheme.Text,
-                    (entry.Amount > 0 ? "+" : "") + CareerApp.Money(entry.Amount), entry.Amount < 0 ? CareerTheme.Text : CareerTheme.Green);
-                y += 42f;
+                Ui.Text(panel, "Empty", "Nothing in or out yet this month.", CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Muted).rectTransform.Place(Pad, y, inner, 34f);
+                return;
             }
+
+            const float between = 60f;
+            float half = (inner - between) / 2f;
+            Side(panel, Pad, y, half, "In", month.In, soft, on ? CareerTheme.Bright : CareerTheme.Green, bright);
+            Side(panel, Pad + half + between, y, half, "Out", month.Out, soft, bright, bright);
+            Ui.Text(panel, "Net", CareerMoney.UpOrDown(month.Net) + " this month", CareerTheme.Body, bright).rectTransform.Place(Pad, y + 218f, inner, 38f);
+        }
+
+        private static void Side(RectTransform panel, float x, float y, float width, string title, List<KeyValuePair<string, int>> kinds, Color soft, Color total, Color bright)
+        {
+            void Line(string name, string amount, TextStyle style, Color left, Color right)
+            {
+                Ui.Text(panel, "Name", name, style, left).rectTransform.Place(x, y, width - 120f, 40f);
+                Ui.Text(panel, "Amount", amount, style, right, TextAlignmentOptions.TopRight).rectTransform.Place(x + width - 160f, y, 160f, 40f);
+            }
+
+            Line(title, CareerApp.Money(kinds.Sum(k => k.Value)), CareerTheme.Heading, bright, total);
+            y += 46f;
+            bool all = kinds.Count <= MoneyRows;
+            foreach (var k in all ? kinds : kinds.Take(MoneyRows - 1))
+            {
+                Line(CareerMoney.Kind(k.Key), CareerApp.Money(k.Value), CareerTheme.Small, soft, soft);
+                y += 40f;
+            }
+
+            if (!all) Line("The rest", CareerApp.Money(kinds.Skip(MoneyRows - 1).Sum(k => k.Value)), CareerTheme.Small, soft, soft);
         }
 
         private static void BuildInbox(RectTransform panel, float width, bool on)
@@ -198,7 +229,7 @@ namespace BandCareer.Game.UI
 
         public override void Move(int step, bool repeat)
         {
-            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 6 : 5;
+            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 7 : 6;
             if (next < 0 || next >= count)
             {
                 if (repeat) return;
@@ -214,6 +245,7 @@ namespace BandCareer.Game.UI
             if (_stop == Stop.NextGig && NextGig != null) Host.Go(new SetlistScreen(NextGig));
             else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
             else if (_stop == Stop.Fans) Host.Go(new AudienceScreen());
+            else if (_stop == Stop.Money) Host.Go(new MoneyScreen());
             else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : _stop == Stop.Records ? CareerTab.Records : CareerTab.Live);
         }
 

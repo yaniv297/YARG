@@ -1,0 +1,81 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using BandCareer.Sim;
+
+namespace BandCareer.Game.UI
+{
+    /// <summary>The band's money in plain words: months, kinds, and single payments with what they were for.</summary>
+    public static class CareerMoney
+    {
+        private static CareerState State => CareerApp.State;
+
+        /// <summary>This month so far, or null when nothing has come in or gone out.</summary>
+        public static MoneyMonth ThisMonth()
+        {
+            var last = CareerApp.Career.MoneyHistory(State).LastOrDefault();
+            return last != null && IsNow(last) ? last : null;
+        }
+
+        public static bool IsNow(MoneyMonth m) => m.Year == State.Today.Calendar.Year && m.Month == State.Today.Calendar.Month;
+
+        /// <summary>The first of the month, to write its name and year with.</summary>
+        public static DateTime First(MoneyMonth m) => new DateTime(m.Year, m.Month, 1);
+
+        public static string Name(MoneyMonth m) => First(m).ToString("MMMM", CultureInfo.InvariantCulture);
+
+        /// <summary>The career's year the month is in.</summary>
+        public static int Year(MoneyMonth m) => State.Today.Year - (State.Today.Calendar.Year - m.Year);
+
+        /// <summary>"+£40", "-£60"</summary>
+        public static string Signed(int amount) => (amount > 0 ? "+" : "") + CareerApp.Money(amount);
+
+        /// <summary>"Up £560", "Down £60", "Even"</summary>
+        public static string UpOrDown(int net) => net == 0 ? "Even" : (net > 0 ? "Up " : "Down ") + CareerApp.Money(Math.Abs(net));
+
+        /// <summary>A month's worth of one kind of money.</summary>
+        public static string Kind(string kind)
+        {
+            switch (kind)
+            {
+                case LedgerKinds.Start: return "Savings to start with";
+                case LedgerKinds.DayJobs: return "Day jobs";
+                case LedgerKinds.GigFee: return "Gigs";
+                case LedgerKinds.GigCosts: return "Gig costs";
+                case LedgerKinds.Merch: return "Merch";
+                case LedgerKinds.Cancellation: return "Cancelled gigs";
+                case LedgerKinds.Recording: return "Recording";
+                case LedgerKinds.Promotion: return "Promotion";
+                case LedgerKinds.Streaming: return "Streaming";
+                case LedgerKinds.DirectSales: return "Record sales";
+                case LedgerKinds.Event: return "One-offs";
+                default: return char.ToUpperInvariant(kind[0]) + kind.Substring(1);
+            }
+        }
+
+        // ---- One payment ----
+
+        public static GigRecord Gig(LedgerEntry e) => e.GigId == null ? null : State.Gigs.FirstOrDefault(g => g.Id == e.GigId);
+        public static Booking Booking(LedgerEntry e) => e.BookingId == null ? null : State.Bookings.FirstOrDefault(b => b.Id == e.BookingId);
+        public static Release Release(LedgerEntry e) => e.ReleaseId == null ? null : CareerAlbums.Release(e.ReleaseId.Value);
+        public static Recording Recording(LedgerEntry e) => e.RecordingId == null ? null : CareerRecords.Recording(e.RecordingId.Value);
+
+        /// <summary>What the payment was for: "Lilacs", "The Harrison". Null when it wasn't for one thing.</summary>
+        public static string For(LedgerEntry e)
+        {
+            if (Recording(e) is Recording r) return CareerRecords.Song(r).Title;
+            if (Release(e) is Release rel) return Title(rel);
+            if (Booking(e) is Booking b) return CareerText.WhereName(b);
+            return Gig(e) is GigRecord gig ? CareerApp.World.City.Venue(gig.VenueId)?.Name : null;
+        }
+
+        /// <summary>A single is called what its first side is called.</summary>
+        public static string Title(Release rel) =>
+            !string.IsNullOrEmpty(rel.Title) ? rel.Title : CareerRecords.Recording(rel.ASide) is Recording side ? CareerRecords.Song(side).Title : "The single";
+
+        /// <summary>What it was: "Gig costs", "Streaming".</summary>
+        public static string What(LedgerEntry e) =>
+            e.Kind == LedgerKinds.GigFee ? "Gig" : e.Kind == LedgerKinds.Cancellation ? "Cancelled gig" : e.Kind == LedgerKinds.Event ? "One-off"
+            : (e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales) && e.ReleaseId == null ? Kind(e.Kind) + ", older records" : Kind(e.Kind);
+    }
+}

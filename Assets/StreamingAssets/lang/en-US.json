@@ -307,7 +307,9 @@
             "Announce": "Announce something",
             "AnnounceIt": "Announce it",
             "SeeNews": "See the news",
-            "Eras": "The band's eras"
+            "Eras": "The band's eras",
+            "EveryPayment": "Every payment",
+            "PromoteGig": "Promote it"
         },
         "Calibrator": {
             "Detected": "Detected",

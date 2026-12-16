@@ -85,7 +85,7 @@ namespace BandCareer.Game.UI
             items.AddRange(list.Select(v => new ListItem
             {
                 Key = v.Venue.Id, Title = v.Venue.Name, Sub = CareerText.MainScene(v.Venue) + " · " + v.Venue.Area, Middle = CareerText.Number(v.Venue.Capacity),
-                Right = crowd ? CareerText.Roughly(v.Estimate.ExpectedAttendance) : null, Data = v,
+                Right = crowd ? CareerText.Crowd(v.Estimate.ExpectedAttendance, v.Venue.Capacity) : null, Data = v,
             }));
         }
 
@@ -95,6 +95,7 @@ namespace BandCareer.Game.UI
             if (Played != null) yield return new CareerButton(MenuAction.Green, "GigReport", Choose);
             if (Venue?.FirstDate != null) yield return new CareerButton(MenuAction.Green, "FreeDates", Choose);
             if (Gig != null && Gig.VenueId != null) yield return new CareerButton(MenuAction.Yellow, "CancelGig", () => Host.Go(new CancelGigScreen(Gig)));
+            if (Gig != null && Gig.VenueId != null && Gig.Special == null) yield return new CareerButton(MenuAction.Blue, "PromoteGig", () => Host.Go(new PromoteShowScreen(Gig)));
             yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
         }
 
@@ -158,6 +159,7 @@ namespace BandCareer.Game.UI
             var estimate = CareerApp.Career.EstimateGig(CareerApp.State, gig.VenueId, gig.Date);
             CareerText.Estimate(stack, estimate, venue);
             if (estimate.Reserved > 0) stack.Fact("Set aside for it", CareerApp.Money(estimate.Reserved));
+            if (gig.PromoSpend > 0) stack.Fact("Spent promoting it", CareerApp.Money(gig.PromoSpend));
             History(stack, venue);
         }
 

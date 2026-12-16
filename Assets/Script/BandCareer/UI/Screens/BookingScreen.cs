@@ -47,7 +47,7 @@ namespace BandCareer.Game.UI
             if (nights.Count > 0) items.Add(ListItem.Heading("Free dates · " + nights.Count, "Expected crowd"));
             items.AddRange(nights.Select(n => new ListItem
             {
-                Key = n.Date.Day.ToString(), Title = CareerApp.LongDate(n.Date), Right = CareerText.Roughly(n.Estimate.ExpectedAttendance), Data = n,
+                Key = n.Date.Day.ToString(), Title = CareerApp.LongDate(n.Date), Right = CareerText.Crowd(n.Estimate.ExpectedAttendance, _venue.Capacity), Data = n,
             }));
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;

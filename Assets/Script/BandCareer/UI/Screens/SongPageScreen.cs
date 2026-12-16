@@ -65,6 +65,7 @@ namespace BandCareer.Game.UI
             BuildEvents(left, half, events);
             BuildRadio(left, r);
             BuildPromotion(left, r);
+            BuildMoney(left, r);
             BuildLive(right, r);
             BuildInbox(right, r);
 
@@ -228,7 +229,13 @@ namespace BandCareer.Game.UI
                 stack.Fact(CareerRecords.Channel(p.Kind) + ", " + when, CareerApp.Money(p.Cost));
             }
 
-            if (promotions.Count > 1) stack.Fact("Spent on it", CareerApp.Money(promotions.Sum(p => p.Cost)), CareerTheme.Bright);
+            stack.Space(18f);
+        }
+
+        private static void BuildMoney(CareerStack stack, Recording r)
+        {
+            if (!(CareerRecords.Single(r) is Release single)) return;
+            PaymentsScreen.Record(stack, single, CareerRecords.OtherSide(r) == null ? "Money" : "Money, both sides");
             stack.Space(18f);
         }
 

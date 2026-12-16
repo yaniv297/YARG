@@ -141,7 +141,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T131](tickets/T131-money-promotion-channels.md) | Money: promotion channels, scalable campaigns | done | Mac (needs dotnet) | T127 |
 | [T132](tickets/T132-money-milestones-words.md) | Money: milestones, monthly summary, words | done | Mac (needs dotnet) | T127-T131 |
 | [T133](tickets/T133-careersim-economy.md) | CareerSim: the economy check | todo | Mac (heavy) | T127-T132 |
-| [T134](tickets/T134-money-screens.md) | Money screens | todo | Windows | T132, T16 |
+| [T134](tickets/T134-money-screens.md) | Money screens | done | Windows | T132, T16 |
 | [T135](tickets/T135-words-match-the-song.md) | Gig words match the song's character (quiet songs) | todo | Mac | T86 |
 | [T136](tickets/T136-word-of-mouth.md) | Word of mouth after gigs (friends of fans, curious newcomers) | done | Mac | T97 |
 | [T137](tickets/T137-keen-new-fans.md) | Newly won fans are keen | done | Mac | T136 |

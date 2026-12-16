@@ -66,7 +66,7 @@ namespace BandCareer.Game.UI
         public static void Estimate(CareerStack stack, GigEstimate estimate, VenueDef venue)
         {
             stack.Fact("Deal", Deal(estimate.Deal));
-            stack.Fact("Expected crowd", Roughly(estimate.ExpectedAttendance) + " of " + Number(venue.Capacity));
+            stack.Fact("Expected crowd", CrowdOf(estimate.ExpectedAttendance, venue.Capacity));
             stack.Fact("If it goes as expected", Profit(estimate.Expected));
             stack.Fact("If it sells out", Profit(estimate.SoldOut));
             stack.Fact("The most it can cost", estimate.MaxLoss > 0 ? CareerApp.Money(estimate.MaxLoss) : "Nothing");
@@ -93,26 +93,15 @@ namespace BandCareer.Game.UI
             return "about " + Number((int) Math.Round(n / (double) step) * step);
         }
 
-        public static string Ledger(LedgerEntry entry)
+        /// <summary>The same for a place that only holds so many: never a guess above what it holds.</summary>
+        public static string Crowd(int n, int holds) =>
+            n >= holds ? "full" : n * 20 >= holds * 19 ? "nearly full" : Roughly(n);
+
+        /// <summary>"about 70 of 120", "full, all 120"</summary>
+        public static string CrowdOf(int n, int holds)
         {
-            var state = CareerApp.State;
-            string gig = entry.GigId == null ? null : state.Gigs.FirstOrDefault(g => g.Id == entry.GigId)?.VenueId;
-            string venue = gig == null ? null : CareerApp.World.City.Venue(gig)?.Name;
-            string At(string what) => venue == null ? what : what + ", " + venue;
-            switch (entry.Kind)
-            {
-                case LedgerKinds.Start: return "Savings to start with";
-                case LedgerKinds.DayJobs: return "Day jobs";
-                case LedgerKinds.GigFee: return At("Gig");
-                case LedgerKinds.GigCosts: return At("Gig costs");
-                case LedgerKinds.Merch: return At("Merch");
-                case LedgerKinds.Cancellation: return "Cancelled gig";
-                case LedgerKinds.Recording: return "Recording";
-                case LedgerKinds.Promotion: return "Promotion";
-                case LedgerKinds.Streaming: return "Streaming";
-                case LedgerKinds.DirectSales: return "Record sales";
-                default: return char.ToUpperInvariant(entry.Kind[0]) + entry.Kind.Substring(1);
-            }
+            string crowd = Crowd(n, holds);
+            return crowd == "full" ? "full, all " + Number(holds) : crowd == "nearly full" ? "nearly all " + Number(holds) : crowd + " of " + Number(holds);
         }
 
         /// <summary>"a, b and c"</summary>

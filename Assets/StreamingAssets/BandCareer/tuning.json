@@ -47,9 +47,9 @@
     "regularsShare": [
       0.5,
       0.45,
-      0.4,
-      0.35,
-      0.3
+      0.2,
+      0.05,
+      0.01
     ],
     "acceptShare": [
       0.0,
@@ -93,7 +93,15 @@
       "established": 0.25,
       "devoted": 0.12,
       "launchDays": 21,
-      "launchLoad": 0.5
+      "launchLoad": 0.5,
+      "headlineDays": 120,
+      "headline": [
+        0,
+        0,
+        4,
+        8,
+        8
+      ]
     },
     "venueFatigue": {
       "under14": 0.5,

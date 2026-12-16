@@ -51,7 +51,7 @@ namespace BandCareer.Sim
             // ---- fans, by scene ----
             double casFatigue = 1, devFatigue = 1, estFatigue = 1;
             int? daysSinceGig = lastGig.HasValue ? date.DaysSince(lastGig.Value) : (int?) null;
-            double load = GigLoad(world, state, date, forecast, out bool launch); // T138: how much London has seen of them lately
+            double load = GigLoad(world, state, date, forecast, out bool launch, out double headline); // T138: how much London has seen of them lately
             if (load > 0)
             {
                 casFatigue = 1 / (1 + a.FanFatigue.Casual * load);
@@ -61,6 +61,7 @@ namespace BandCareer.Sim
 
             var fanPart = bd.Add("Fans", 0, daysSinceGig.HasValue ? daysSinceGig.Value + " days since last gig" : "no gig yet");
             fanPart.Add("gigs lately", load, launch ? "recent ones count most; halved: a new record is just out" : "recent ones count most");
+            if (headline > 0) fanPart.Add("big shows lately", headline, "part of the above: share of the fans each one reached");
             fanPart.Add("fan fatigue devoted", devFatigue);
             fanPart.Add("fan fatigue established", estFatigue);
             fanPart.Add("fan fatigue casual", casFatigue);
@@ -78,7 +79,7 @@ namespace BandCareer.Sim
                 double keen = WordOfMouth.Keen(world, state, scene.Id, date);
                 if (keen > 0)
                 {
-                    double pKeen = Math.Min(1, world.Tuning.Talk.PKeen * scene.LiveCommitment);
+                    double pKeen = Math.Min(1, world.Tuning.Talk.PKeen * scene.LiveCommitment) / (1 + a.FanFatigue.Casual * headline);
                     cas += keen * Math.Max(0, pKeen - pCas * casFatigue) * (a.CasFloor + (1 - a.CasFloor) * aff);
                 }
                 // PACKED T97: people turned away lately are keener to come (they're fans who wanted in; nobody is invented).
@@ -201,16 +202,32 @@ namespace BandCareer.Sim
             return crowd;
         }
 
-        /// <summary>T138: the band's gigs in the last fatigue window before <paramref name="date"/>, recent ones weighing most. Halved around a release.</summary>
-        private static double GigLoad(World world, CareerState state, GameDate date, bool forecast, out bool launch)
+        /// <summary>
+        /// T138: the band's gigs in the last fatigue window before <paramref name="date"/>, recent ones weighing most, plus T144:
+        /// the big shows (<paramref name="headline"/>, included). Halved around a release.
+        /// </summary>
+        private static double GigLoad(World world, CareerState state, GameDate date, bool forecast, out bool launch, out double headline)
         {
             var t = world.Tuning.Attendance.FanFatigue;
             var days = new HashSet<int>(state.Gigs.Select(g => g.Date.Day));
             if (state.LastGigDate.HasValue) days.Add(state.LastGigDate.Value.Day);
             if (forecast) days.UnionWith(state.Bookings.Where(b => b.Status == BookingStatus.Booked).Select(b => b.Date.Day));
             double load = days.Where(d => d < date.Day && d > date.Day - t.WindowDays).Sum(d => 1 - (date.Day - d) / t.WindowDays);
+
+            double fans = Math.Max(1, state.Fans.Values.Sum(f => f.Casual + f.Established + f.Devoted));
+            double Show(string venueId, int day, int crowd)
+            {
+                if (day >= date.Day || day <= date.Day - t.HeadlineDays) return 0;
+                var venue = world.City.Venues.FirstOrDefault(v => v.Id == venueId);
+                return venue == null ? 0 : t.Headline[venue.Tier - 1] * Math.Min(1, crowd / fans) * (1 - (date.Day - day) / t.HeadlineDays);
+            }
+
+            headline = state.Gigs.Sum(g => Show(g.VenueId, g.Date.Day, g.Attendance));
+            if (forecast) headline += state.Bookings.Where(b => b.Status == BookingStatus.Booked).Sum(b => Show(b.VenueId, b.Date.Day, world.City.Venues.FirstOrDefault(v => v.Id == b.VenueId)?.Capacity ?? 0));
+
             launch = state.Recordings.Any(r => r.ReleasedOn.HasValue && r.ReleasedOn.Value.Day <= date.Day && r.ReleasedOn.Value.Day > date.Day - t.LaunchDays);
-            return launch ? load * t.LaunchLoad : load;
+            if (launch) headline *= t.LaunchLoad;
+            return (launch ? load * t.LaunchLoad : load) + headline;
         }
 
         /// <summary>Buzz after the weekly fades between <paramref name="from"/> (exclusive) and <paramref name="to"/> (inclusive).</summary>

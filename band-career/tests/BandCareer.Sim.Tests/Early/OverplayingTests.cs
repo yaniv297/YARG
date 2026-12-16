@@ -91,5 +91,41 @@ namespace BandCareer.Sim.Tests
             Assert.That(NewMaterial("punk-pub", CrowdGroup.Local), Is.LessThan(0), "but still one");
             Assert.That(NewMaterial("punk-pub", CrowdGroup.Casual), Is.EqualTo(NewMaterial("big-hall", CrowdGroup.Casual)).Within(1e-9));
         }
+
+        // ---- T144: big shows wear a city out for longer ----
+
+        /// <summary>The fans coming tomorrow, after one earlier gig in front of that many people at a venue of that tier.</summary>
+        private static double After(int tier, int crowd, int daysAgo)
+        {
+            var c = TestWorld.Career();
+            var s = Band(c, 7, 0);
+            c.World.City.Venue("pop-bar").Tier = tier;
+            s.Gigs.Add(new GigRecord { VenueId = "pop-bar", Date = s.Today.AddDays(1 - daysAgo), Attendance = crowd });
+            s.LastGigDate = s.Gigs.Last().Date;
+            return Fans(c, s);
+        }
+
+        [Test]
+        public void ABigShowWearsTheCityOutMoreAndForLongerThanAPubNight()
+        {
+            Assert.That(After(4, 60, 7), Is.LessThan(After(1, 60, 7) * 0.7), "a week after a headline show few buy another ticket");
+            Assert.That(After(4, 60, 70), Is.LessThan(After(1, 60, 70) * 0.95), "still felt ten weeks on, when a pub night is forgotten");
+            Assert.That(After(4, 60, 130), Is.EqualTo(After(1, 60, 130)).Within(1e-9), "and then it's gone");
+        }
+
+        [Test]
+        public void AShowFewOfTheFansSawBarelyTiresThem()
+        {
+            Assert.That(After(4, 6, 7), Is.GreaterThan(After(4, 60, 7) * 1.3));
+        }
+
+        [Test]
+        public void BigHallsBringAlmostNoCrowdOfTheirOwn()
+        {
+            var share = TestWorld.Career().World.Tuning.Tiers.RegularsShare;
+            Assert.That(share, Is.Ordered.Descending);
+            Assert.That(share[0], Is.GreaterThanOrEqualTo(0.4), "pubs have their own people");
+            Assert.That(share[3], Is.LessThanOrEqualTo(0.05), "nobody goes to a theatre just to be there");
+        }
     }
 }

@@ -200,7 +200,11 @@ namespace BandCareer.Sim
         public int[] SlotMinutes = { 30, 40, 50, 60, 75 };
         public int[] LeadDaysMin = { 5, 7, 14, 21, 35 };
         public int[] LeadDaysMax = { 14, 21, 35, 56, 90 };
-        public double[] RegularsShare = { 0.5, 0.45, 0.4, 0.35, 0.3 };
+        /// <summary>
+        /// T144: people who come because it's their venue, whoever plays, by tier. Pubs and small clubs have a crowd of their own;
+        /// nobody buys a ticket to a theatre or an arena just to be there. (Was 0.5, 0.45, 0.4, 0.35, 0.3.)
+        /// </summary>
+        public double[] RegularsShare = { 0.5, 0.45, 0.2, 0.05, 0.01 };
         public double[] AcceptShare = { 0, 0.35, 0.45, 0.55, 0.65 };
         public double[] BusyNightChance = { 0.3, 0.35, 0.4, 0.5, 0.6 };
 
@@ -261,6 +265,14 @@ namespace BandCareer.Sim
         /// <summary>A gig this soon after a release is an event: the tiredness counts for LaunchLoad of itself.</summary>
         public int LaunchDays = 21;
         public double LaunchLoad = 0.5;
+        /// <summary>
+        /// T144: a ticketed headline show wears a city out for longer than a pub night. On top of the load above, every gig in the
+        /// last HeadlineDays adds Headline (by venue tier) x the share of the band's fans it reached, recent ones most. Pubs and
+        /// small clubs add nothing, so a new band can still play them every week; a small show by a big band barely counts.
+        /// Newly won fans tire of these too (they were there).
+        /// </summary>
+        public double HeadlineDays = 120;
+        public double[] Headline = { 0, 0, 4, 8, 8 };
     }
 
     public sealed class VenueFatigueTuning

@@ -151,6 +151,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T141](tickets/T141-single-album-lookup-loop.md) | Singles and their album count the same listeners twice: only single listeners who didn't come from the record look it up | done | Mac | T140 |
 | [T142](tickets/T142-talk-once.md) | Count one person's talk once: album listeners talk once (about the record, or a sampler about one song), not again per track | done | Mac | T141 |
 | [T143](tickets/T143-promoter-backed-gigs.md) | Money: promoter-backed gigs (the promoter carries the costs for a smaller share) | done | Mac (needs dotnet) | T128 |
+| [T144](tickets/T144-big-shows-tire-the-city.md) | Big shows tire the city for longer; big halls bring no crowd of their own | done | Mac | T138, T143 |
 
 **S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.
 **S4 random events:** spec `specs/S4-events.md` (draft 2026-12-15, questions answered 2026-12-15), tickets T54-T76. Then S5 the road (cities, tours, festivals).

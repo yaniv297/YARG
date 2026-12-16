@@ -171,12 +171,18 @@ namespace BandCareer.Game.UI
             stack.Fact("Money", CareerApp.Money(gig.Fee + gig.Merch - gig.Costs));
             if (gig.CutShort) stack.Fact("How it ended", "Cut short");
             stack.Space(10f).Heading("The set");
-            for (int i = 0; i < gig.SongKeys.Count; i++)
+            // As many as the panel has room for. The report has them all.
+            int most = gig.CutShort ? 9 : 10, played = Enumerable.Range(0, gig.SongKeys.Count).Count(i => i >= gig.Outcomes.Count || gig.Outcomes[i] != SlotOutcome.NotReached);
+            if (played > most) most--;
+            for (int i = 0, shown = 0; i < gig.SongKeys.Count && shown < most; i++)
             {
                 if (i < gig.Outcomes.Count && gig.Outcomes[i] == SlotOutcome.NotReached) continue;
                 string title = CareerApp.State.Repertoire.TryGetValue(gig.SongKeys[i], out var entry) ? entry.Song.Title : "A song";
                 stack.Small(i + 1 + ".  " + title, CareerTheme.Text);
+                shown++;
             }
+
+            if (played > most) stack.Small("and " + (played - most) + " more");
         }
 
         private static void ShowVenue(CareerStack stack, VenueOutlook outlook)
@@ -205,7 +211,7 @@ namespace BandCareer.Game.UI
             }
 
             int soldOut = gigs.Count(g => g.SoldOut);
-            stack.Fact("Played here", CareerText.Times(gigs.Count) + ", last on " + CareerApp.LongDate(gigs[gigs.Count - 1].Date));
+            stack.Fact("Played here", CareerText.Times(gigs.Count) + ", last on " + CareerText.DateAndYear(gigs[gigs.Count - 1].Date));
             stack.Fact("Biggest crowd", CareerText.Number(gigs.Max(g => g.Attendance)) + (soldOut > 0 ? " · sold out " + CareerText.Times(soldOut).ToLowerInvariant() : ""));
         }
     }

@@ -140,7 +140,7 @@ namespace BandCareer.Game.UI
 
             int booked = state.Bookings.Count(b => b.Status == BookingStatus.Booked);
             Tile(body, 1, y, width, Stop.Live, "Live", booked == 0 ? "No gigs booked" : CareerApp.Count(booked, "gig") + " booked",
-                state.Gigs.Count == 0 ? "None played yet" : state.Gigs.Count + " played");
+                state.Gigs.Count == 0 ? "None played yet" : CareerText.Number(state.Gigs.Count) + " played");
 
             var biggest = state.Recordings.Where(CareerRecords.IsOut).OrderByDescending(r => r.LastListens).FirstOrDefault();
             var coming = state.Releases.Where(r => r.Date > state.Today).OrderBy(r => r.Date).FirstOrDefault();
@@ -164,9 +164,13 @@ namespace BandCareer.Game.UI
             bool twoLines = Ui.WidthOf(heading) > inner;
             heading.rectTransform.Place(Pad, 52f, inner, twoLines ? 84f : 42f);
             if (twoLines) return;
-            if (!string.IsNullOrEmpty(sub))
-                Ui.Text(card, "Sub", sub, CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Text, TextAlignmentOptions.TopLeft, true)
-                    .rectTransform.Place(Pad, 94f, inner, 62f);
+            if (string.IsNullOrEmpty(sub)) return;
+            var small = Ui.Text(card, "Sub", sub, CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Text, TextAlignmentOptions.TopLeft, true);
+            // Whatever doesn't fit goes a sentence at a time.
+            const float room = 62f;
+            for (int end = sub.LastIndexOf(". ", System.StringComparison.Ordinal); end > 0 && Ui.HeightOf(small, inner) > room; end = sub.LastIndexOf(". ", end - 1, System.StringComparison.Ordinal))
+                small.text = sub.Substring(0, end + 1);
+            small.rectTransform.Place(Pad, 94f, inner, room);
         }
 
         /// <summary>This month: what came in, what went out, and how that leaves it.</summary>
@@ -225,7 +229,7 @@ namespace BandCareer.Game.UI
             var state = CareerApp.State;
             float inner = width - 2f * Pad, y = 22f;
             int unread = state.Inbox.Count(m => !m.Read);
-            Ui.Text(panel, "Eyebrow", "Inbox" + (unread > 0 ? " · " + unread + " new" : ""), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
+            Ui.Text(panel, "Eyebrow", "Inbox" + (unread > 0 ? " · " + CareerText.Number(unread) + " new" : ""), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
                 .rectTransform.Place(Pad, y, inner, 30f);
             y += 42f;
             if (state.Inbox.Count == 0)

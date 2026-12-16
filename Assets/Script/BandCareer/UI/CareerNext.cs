@@ -184,6 +184,12 @@ namespace BandCareer.Game.UI
             }
         }
 
+        private static string FirstSentence(string text)
+        {
+            int end = text?.IndexOf(". ", StringComparison.Ordinal) ?? -1;
+            return end < 0 ? text : text.Substring(0, end + 1);
+        }
+
         /// <summary>News that only comes once: a record paying for itself, a paper taking the band up.</summary>
         private static IEnumerable<Highlight> News()
         {
@@ -195,7 +201,7 @@ namespace BandCareer.Game.UI
                 yield return new Highlight
                 {
                     Date = message.Date, Weight = 4, Title = message.Title, Album = album, Song = album == null ? song : null,
-                    Line = album != null ? album.Title : song != null ? CareerRecords.Song(song).Title : null,
+                    Line = album != null ? album.Title : song != null ? CareerRecords.Song(song).Title : FirstSentence(message.Body),
                     ButtonLabel = album != null ? "AlbumPage" : song != null ? "SongPage" : "Open",
                     Open = host => host.Go(album != null ? new AlbumPageScreen(album.Id) : song != null ? (CareerScreen) new SongPageScreen(song.Id) : new InboxScreen()),
                 };

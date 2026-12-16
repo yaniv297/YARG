@@ -12,6 +12,10 @@ namespace BandCareer.Sim
         /// <summary>Funds minus everything reserved.</summary>
         public static int Available(CareerState s) => s.Funds - (s.Commitments?.Sum(c => c.Amount) ?? 0);
 
+        /// <summary>T129: record income (streaming and direct sales) paid in the last so many days.</summary>
+        public static int CatalogueIncome(CareerState s, int days = 365) =>
+            s.Ledger.Where(e => (e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales) && s.Today.DaysSince(e.Date) < days).Sum(e => e.Amount);
+
         internal static LedgerEntry Record(CareerState s, string kind, int amount, int? gig = null, int? booking = null, int? recording = null,
             int? release = null, int? project = null, int? promotion = null, int? eventId = null)
         {

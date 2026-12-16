@@ -740,9 +740,9 @@
     "doorCostPerPlaceByTier": [
       1,
       1.5,
-      2,
-      3,
-      4
+      2.6,
+      4,
+      5.4
     ],
     "ticketByTier": [
       6,
@@ -758,6 +758,21 @@
     "merchCasual": 0.5,
     "merchEstablished": 1.5,
     "merchDevoted": 3.5,
-    "merchPackedLift": 0.2
+    "merchPackedLift": 0.2,
+    "perListen": 0.004,
+    "singlePrice": 1,
+    "epPrice": 4,
+    "albumPrice": 7,
+    "buyDevoted": 0.8,
+    "buyEstablished": 0.4,
+    "buyUnloved": 0.3,
+    "lovedCoreShare": 0.2,
+    "buyKeepers": 0.08,
+    "singleBuyShare": 0.5,
+    "freshSalesWeeks": 6,
+    "freshSalesRate": 0.25,
+    "catalogueSalesRate": 0.03,
+    "ownersLostPerWeek": 0.002,
+    "ownLineWeeks": 52
   }
 }

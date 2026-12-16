@@ -156,12 +156,14 @@ namespace BandCareer.Sim
         public AlbumStanding Standing;
         /// <summary>S4: a factor on its first week's following (the band's fans who play it that week) from an event. Null = none.</summary>
         public double? FirstWeekReach;
+        /// <summary>MONEY T129: what it has earned. Null until its first Monday out.</summary>
+        public ReleaseIncome Income;
 
         internal Release Copy() => new Release
         {
             Id = Id, Kind = Kind, Title = Title, Date = Date, ASide = ASide, BSide = BSide, Reported = Reported,
             Tracks = StateCopy.List(Tracks, x => x), ProjectId = ProjectId, Artwork = Artwork, Album = Album?.Copy(),
-            Standing = Standing?.Copy(), FirstWeekReach = FirstWeekReach,
+            Standing = Standing?.Copy(), FirstWeekReach = FirstWeekReach, Income = Income?.Copy(),
         };
     }
 

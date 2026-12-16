@@ -16,7 +16,7 @@ namespace BandCareer.Sim.Tests
     public class EventsOffTests
     {
         /// <summary>SHA-256 of the run's final state JSON without the S4 fields, from the code before T54 (2026-12-15).</summary>
-        private const string PreS4Fingerprint = "c4f5f06634c79da692f820a59e4b3908482396545ce1b898bfc4b77406618c16"; // 12-16: MONEY T128 deals and merch (the same run without its money fields is identical to before); T138 overplaying, T139 strangers expect known songs by venue size (wording left out)
+        private const string PreS4Fingerprint = "184d7f7f3ad5642ed6d0731fec01f42a4f166ab127f2026c07454e3c9048a720"; // 12-16: MONEY T128 deals and merch, T129 record income (the same run without its money fields is identical to before); T138 overplaying, T139 strangers expect known songs by venue size (wording left out)
 
         /// <summary>
         /// The fields S4 adds to the state (and Message.VenueId, below): empty or null with events off. Everything else must be

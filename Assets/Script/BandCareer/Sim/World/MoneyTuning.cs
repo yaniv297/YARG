@@ -14,8 +14,8 @@ namespace BandCareer.Sim
         public double[] GuaranteeShareByTier = { 0.15, 0.15, 0.1, 0.1, 0.1 };
         /// <summary>Door split: what is left of each ticket for the band after tax, the promoter and the crew.</summary>
         public double[] DoorShareByTier = { 0.25, 0.25, 0.25, 0.25, 0.25 };
-        /// <summary>Door split: the band's share of the venue's costs, pounds per place, on top of tiers.gigCost. Half empty loses.</summary>
-        public double[] DoorCostPerPlaceByTier = { 1, 1.5, 2, 3, 4 };
+        /// <summary>Door split: the band's share of the venue's costs, pounds per place, on top of tiers.gigCost. Half empty loses, even at a known band's prices.</summary>
+        public double[] DoorCostPerPlaceByTier = { 1, 1.5, 2.6, 4, 5.4 };
         /// <summary>Ticket prices for a band nobody knows yet.</summary>
         public int[] TicketByTier = { 6, 10, 16, 25, 35 };
         /// <summary>A well-known band's tickets cost up to this much more: from StatureFromFans local fans up to StatureFullFans (log scale).</summary>
@@ -30,5 +30,32 @@ namespace BandCareer.Sim
         public double MerchDevoted = 3.5;
         /// <summary>Extra in a packed house (x the atmosphere, 0..1).</summary>
         public double MerchPackedLift = 0.2;
+
+        // ---- Records (T129) ----
+        /// <summary>Pounds per listen of any released recording, for good.</summary>
+        public double PerListen = 0.004;
+        /// <summary>What the band keeps of one copy.</summary>
+        public double SinglePrice = 1;
+        public double EpPrice = 4;
+        public double AlbumPrice = 7;
+        /// <summary>Share of the fans who have heard a beloved record who buy it.</summary>
+        public double BuyDevoted = 0.8;
+        public double BuyEstablished = 0.4;
+        /// <summary>A record nobody loves sells this much of that to the same fans.</summary>
+        public double BuyUnloved = 0.3;
+        /// <summary>A record is beloved when this share of everyone who heard it is in its lasting core.</summary>
+        public double LovedCoreShare = 0.2;
+        /// <summary>Share of the people who keep coming back to it who buy it, fans or not.</summary>
+        public double BuyKeepers = 0.08;
+        /// <summary>Singles sell to this share of the people an album would.</summary>
+        public double SingleBuyShare = 0.5;
+        /// <summary>Weekly share of the people who would own it but don't yet who buy: in the first weeks, then for good.</summary>
+        public int FreshSalesWeeks = 6;
+        public double FreshSalesRate = 0.25;
+        public double CatalogueSalesRate = 0.03;
+        /// <summary>Owners who drift off each week; somebody new takes their place.</summary>
+        public double OwnersLostPerWeek = 0.002;
+        /// <summary>A release has its own lines in the ledger this long; then it joins the back catalogue's.</summary>
+        public int OwnLineWeeks = 52;
     }
 }

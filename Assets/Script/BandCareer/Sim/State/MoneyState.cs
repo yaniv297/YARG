@@ -35,6 +35,26 @@ namespace BandCareer.Sim
         internal Commitment Copy() => new Commitment { Id = Id, Date = Date, Kind = Kind, Amount = Amount, BookingId = BookingId, ProjectId = ProjectId };
     }
 
+    /// <summary>MONEY T129: one release's lifetime record money. What it has earned so far stays here even when the ledger pays the back catalogue as one line.</summary>
+    public sealed class ReleaseIncome
+    {
+        /// <summary>Pounds paid into the band's funds so far.</summary>
+        public int Streaming, Sales;
+        /// <summary>Earned since the last payday.</summary>
+        public double StreamingOwed, SalesOwed;
+        /// <summary>Copies sold, ever and last week.</summary>
+        public double Copies, LastCopies;
+        /// <summary>People who own it and still follow the band's records (a few drift off every week, new ones take their place).</summary>
+        public double Owners;
+
+        [Newtonsoft.Json.JsonIgnore] public int Total => Streaming + Sales;
+
+        internal ReleaseIncome Copy() => new ReleaseIncome
+        {
+            Streaming = Streaming, Sales = Sales, StreamingOwed = StreamingOwed, SalesOwed = SalesOwed, Copies = Copies, LastCopies = LastCopies, Owners = Owners,
+        };
+    }
+
     /// <summary>MONEY T128: what a venue pays and what the night costs the band. Agreed at booking and kept on the booking.</summary>
     public sealed class VenueDeal
     {
@@ -63,6 +83,6 @@ namespace BandCareer.Sim
     public static class LedgerKinds
     {
         public const string Start = "start", DayJobs = "day jobs", GigFee = "gig fee", GigCosts = "gig costs", Cancellation = "cancellation",
-            Recording = "recording", Promotion = "promotion", Event = "event", Merch = "merch";
+            Recording = "recording", Promotion = "promotion", Event = "event", Merch = "merch", Streaming = "streaming", DirectSales = "direct sales";
     }
 }

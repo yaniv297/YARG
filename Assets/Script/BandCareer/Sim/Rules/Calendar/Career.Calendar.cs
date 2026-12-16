@@ -64,6 +64,7 @@ namespace BandCareer.Sim
                     var advance = AlbumNews.Snapshot(next);
                     var week = Listening.Week(World, next, sparks);
                     week.AddRange(AlbumWeek.Run(World, next, bd?.Add("albums", 0)));
+                    RecordIncome.Week(World, next); // MONEY T129: reads the week's listening, changes none of it
                     week.AddRange(PressWeek.Run(World, next, bd?.Add("press", 0)));
                     week.AddRange(ReassessWeek.Run(World, next, bd?.Add("reassessment", 0)));
                     week.AddRange(IdentityWeek.Run(World, next, bd?.Add("identity", 0)));

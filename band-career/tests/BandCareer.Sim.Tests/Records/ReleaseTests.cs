@@ -155,6 +155,38 @@ namespace BandCareer.Sim.Tests
             Assert.That(p.FansWon, Is.LessThan(Rec(s1, plain.Id).FansWon), "but a song people don't connect with still wins fewer fans");
         }
 
+        // ---- 12-16 hits: word of mouth slows as a record leaves the band's own circle ----
+
+        private static double Heard(Career c, CareerState s, string key, int weeks)
+        {
+            var (s1, a, _) = Release(c, s, key);
+            s1 = Weeks(c, s1, weeks);
+            return Rec(s1, a.Id).Scenes.Values.Sum(x => x.PublicAware);
+        }
+
+        [Test]
+        public void TalkAboutARecordSlowsOnceItIsOutAmongStrangers()
+        {
+            Action<ReleaseTuning> quiet = t => { t.SparkBase = 0; t.RadioAddPitched = 0; t.RadioUnpitchedFactor = 0; t.Wom = 3; };
+            var slowed = NewCareer(quiet);
+            var free = NewCareer(t => { quiet(t); t.WomBeyond = 1; });
+            double earlySlowed = Heard(slowed, Band(slowed), "loud", 6), earlyFree = Heard(free, Band(free), "loud", 6);
+            double lateSlowed = Heard(slowed, Band(slowed), "loud", 40), lateFree = Heard(free, Band(free), "loud", 40);
+            Assert.That(earlySlowed, Is.GreaterThan(earlyFree * 0.8), "among the band's own circle talk carries nearly as before");
+            Assert.That(lateSlowed, Is.LessThan(lateFree * 0.7), "out among strangers it slows");
+            Assert.That(lateSlowed, Is.GreaterThan(earlySlowed * 1.5), "slower, not stopped");
+        }
+
+        [Test]
+        public void ABiggerBandsCircleCarriesTheSameRecordFurther()
+        {
+            Action<ReleaseTuning> quiet = t => { t.SparkBase = 0; t.RadioAddPitched = 0; t.RadioUnpitchedFactor = 0; t.Wom = 3; };
+            var slowed = NewCareer(quiet);
+            var free = NewCareer(t => { quiet(t); t.WomBeyond = 1; });
+            double Kept(int fans) => Heard(slowed, Band(slowed, fans: fans), "loud", 40) / Heard(free, Band(free, fans: fans), "loud", 40);
+            Assert.That(Kept(5000), Is.GreaterThan(Kept(200) + 0.05));
+        }
+
         // ---- T78: live familiarity helps reach, not appeal ----
 
         /// <summary>The band's punk fans know a song from gigs: how many, and how they feel about it.</summary>

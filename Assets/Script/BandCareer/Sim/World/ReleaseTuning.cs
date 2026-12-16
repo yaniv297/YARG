@@ -86,6 +86,16 @@ namespace BandCareer.Sim
         public double Wom = 1.55;
         /// <summary>Share of word of mouth that reaches other scenes (spread by world size).</summary>
         public double WomSpill = 0.12;
+        /// <summary>
+        /// 12-16 hits: word of mouth slows as a record leaves the band's own circle. Talk carries at full among the first
+        /// WomCircleBase + WomCirclePerFan x (the band's fans in the scene) people who heard it, then fades toward WomBeyond of
+        /// full: x(WomBeyond + (1 - WomBeyond) x circle / (circle + public who heard it)). Far from the band's circle a record
+        /// people love still travels a long way, but it needs luck, radio, press, campaigns or sparks (none of them slowed) to
+        /// break out; a bigger band's circle is bigger. 1 = no slowing. Chosen 12-16 (reports/hits-2026-12-16.md).
+        /// </summary>
+        public double WomBeyond = 0.6;
+        public double WomCircleBase = 1000;
+        public double WomCirclePerFan = 3;
 
         // ---- Fans ----
         /// <summary>Share of newly engaged non-fans who become casual fans: FanConv × attachment.</summary>

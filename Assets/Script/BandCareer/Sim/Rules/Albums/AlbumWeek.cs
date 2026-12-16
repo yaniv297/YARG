@@ -236,6 +236,8 @@ namespace BandCareer.Sim
 
                     // 8. Word of mouth only from this week's newly committed.
                     double w = (committedPublic + committedFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att; // T90: devoted fans talk most
+                    double carry = Listening.Carry(rt, F, aud.PublicHeard); // 12-16: slower once it is out among strangers
+                    w *= carry;
                     if (w > 0) wom[sc] = w;
 
                     aud.LastListens = (int) Math.Round(plays);
@@ -248,6 +250,7 @@ namespace BandCareer.Sim
                         lb.Add("committed now", aud.Committed);
                         lb.Add("core now", aud.Core);
                         lb.Add("word of mouth out", w);
+                        lb.Add("how far it carries", carry, "release.womBeyond: slower among strangers");
                     }
                 }
 

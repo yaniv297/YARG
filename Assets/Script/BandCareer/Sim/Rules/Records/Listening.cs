@@ -223,6 +223,7 @@ namespace BandCareer.Sim
                     // Word of mouth for next week comes only from this week's newly engaged.
                     // T90: fans who took to it talk by tier (devoted most); the public as before.
                     double w = (engagedPublic + engagedFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att + liveNew * likeFans * t.Wom * t.LiveFamiliarWom;
+                    w *= Carry(t, F, aud.PublicAware); // 12-16: slower once it is out among strangers
                     if (w > 0) wom[sc] = w;
                     newEngagedAll += newEngaged;
 
@@ -543,6 +544,19 @@ namespace BandCareer.Sim
             rec.Moments.Add(new RecordingMoment { Week = rec.WeeklyListens.Count + 1, Date = date, Kind = kind, SceneId = sceneId, GigId = gigId });
 
         // ---- word of mouth ----
+
+        /// <summary>
+        /// 12-16 hits: how well word of mouth carries, 0..1. At full inside the band's own circle in the scene (a base plus so
+        /// many people per fan), fading toward WomBeyond as more strangers have heard the record. No ceiling: it fades smoothly,
+        /// and luck, radio, press and campaigns (never slowed) can still carry a loved record a long way past the circle.
+        /// </summary>
+        internal static double Carry(ReleaseTuning t, double fans, double publicHeard)
+        {
+            if (t.WomBeyond >= 1) return 1;
+            double circle = Math.Max(1, t.WomCircleBase + t.WomCirclePerFan * Math.Max(0, fans));
+            double inside = circle / (circle + Math.Max(0, publicHeard));
+            return Math.Max(0, t.WomBeyond) + (1 - Math.Max(0, t.WomBeyond)) * inside;
+        }
 
         /// <summary>T90: what spills into other scenes goes by their size times how compatible the record is there (a floor keeps crossovers possible).</summary>
         private static void SpreadWordOfMouth(World world, CareerState s, Recording rec, Dictionary<string, double> wom, List<string> scenes)

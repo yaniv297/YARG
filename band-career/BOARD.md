@@ -157,6 +157,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T147](tickets/T147-record-making-time.md) | Making a record takes time by what it needs | todo | Mac | T130 |
 | [T148](tickets/T148-setlist-variety.md) | Setlist variety for people who have already seen you | todo | Mac | T102 |
 | [T149](tickets/T149-extra-night.md) | A second night when a show sells out | todo | Mac | T144, T148 |
+| [T168](tickets/T168-co-headline-tours.md) | S5: co-headline tours, and taking a support act (T150-T167 are kept for S6) | todo | Mac | T107, T114 |
 
 **S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.
 **S4 random events:** spec `specs/S4-events.md` (draft 2026-12-15, questions answered 2026-12-15), tickets T54-T76. Then S5 the road (cities, tours, festivals).

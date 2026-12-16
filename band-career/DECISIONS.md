@@ -934,3 +934,11 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **Rewarded:** a song not played for years, a loved B-side, songs from an overlooked album, a different encore, an unexpected live debut, going back to a neglected era. A good reason to master more than the hits.
 - **Extra nights:** when a show sells out, the promoter may offer another date. Risky: selling out in hours isn't the same as selling the last ticket that afternoon. The second crowd is people who missed out, newly interested listeners, devoted fans coming twice, and whoever promotion brings. The offer shows the estimated crowd and the money at stake.
 - **"Two nights, two setlists"** can be announced, which gives devoted fans a reason to buy both.
+
+## Support and co-headline tours (Yaniv + ChatGPT, 2026-12-16; adds to S5 "Support tours")
+- **Three kinds of tour:** your own (your fans, 60-120 minutes, your risk, full control), support (mostly another band's fans, 20-45 minutes, little risk and little money, discovery), co-headline (both followings, 45-75 minutes each, shared costs and risk).
+- **Support offers range from one gig to a whole tour.** Offers come from musical fit, reputation, connections and personal relationships; the player can also ask an artist or a promoter. A short set is a real choice: the easy songs that win strangers, or the ones that say who you are.
+- **Co-headline tours** suit bands at a similar level: shared production and travel, and places neither would fill alone. Who closes can alternate, follow each band's strong cities, or be the same length all the way. **Overlap matters:** two bands with the same fans don't double the crowd; a fitting band with different fans introduces each to the other's.
+- **The player can take a support act too.** An unknown band you took on the road may become much bigger than you.
+- **Shared tours stay in both bands' histories** and are remembered: support someone early, invite them to share a bill ten years later.
+- Built in the second touring stage, with festivals (needs the artist roster; relationships deepen with the living world).

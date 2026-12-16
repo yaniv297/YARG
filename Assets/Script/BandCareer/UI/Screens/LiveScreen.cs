@@ -23,6 +23,8 @@ namespace BandCareer.Game.UI
 
         private Booking Gig => _list?.Selected?.Data as Booking;
         private GigRecord Played => _list?.Selected?.Data as GigRecord;
+        /// <summary>Where the selected gig was played, when there's a free date there.</summary>
+        private VenueOutlook Again => Played == null ? null : CareerVenues.All.FirstOrDefault(v => v.Venue.Id == Played.VenueId && v.FirstDate != null);
         private VenueOutlook Venue => _list?.Selected?.Data as VenueOutlook;
 
         protected override void Build(RectTransform body)
@@ -93,6 +95,7 @@ namespace BandCareer.Game.UI
         {
             if (Gig != null) yield return new CareerButton(MenuAction.Green, "Setlist", Choose);
             if (Played != null) yield return new CareerButton(MenuAction.Green, "GigReport", Choose);
+            if (Again != null) yield return new CareerButton(MenuAction.Yellow, "PlayAgain", () => AskFor(Again.Venue));
             if (Venue?.FirstDate != null) yield return new CareerButton(MenuAction.Green, "FreeDates", Choose);
             if (Gig != null && Gig.VenueId != null) yield return new CareerButton(MenuAction.Yellow, "CancelGig", () => Host.Go(new CancelGigScreen(Gig)));
             if (Gig != null && Gig.VenueId != null && Gig.Special == null) yield return new CareerButton(MenuAction.Blue, "PromoteGig", () => Host.Go(new PromoteShowScreen(Gig)));
@@ -109,13 +112,15 @@ namespace BandCareer.Game.UI
         {
             if (Gig != null) Host.Go(new SetlistScreen(Gig));
             if (Played != null) OpenReport(Host, Played);
-            if (Venue?.FirstDate == null) return;
-            Host.Go(new BookingScreen(Venue.Venue, (booking, words) =>
-            {
-                _selected = _answerKey = Key(booking);
-                _answer = words;
-            }));
+            if (Venue?.FirstDate != null) AskFor(Venue.Venue);
         }
+
+        /// <summary>The free dates at a venue, and back here with its answer.</summary>
+        private void AskFor(VenueDef venue) => Host.Go(new BookingScreen(venue, (booking, words) =>
+        {
+            _selected = _answerKey = Key(booking);
+            _answer = words;
+        }));
 
         /// <summary>An old gig's report, written again from the save.</summary>
         public static void OpenReport(CareerMenu host, GigRecord gig)

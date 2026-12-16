@@ -18,7 +18,9 @@ namespace GigSim
     static partial class CareerCmd
     {
         static int SongSkip;
-        static readonly int[] SongMarks = { 100, 250, 500, 1000, 2000, 4000 };
+        /// <summary>T133: the player learns 12 songs to start with and lets the band simulate every mastered song the rules allow (two a night played for real). False: 40 songs and every song played.</summary>
+        static bool FewHands;
+        static readonly int[] SongMarks = { 50, 100, 250, 500, 1000, 2000, 4000 };
         static Action<Player> EveryMonth;
 
         static readonly Dictionary<string, (double Pct, int Skip, string Booking)> PlayerKinds = new Dictionary<string, (double, int, string)>
@@ -33,29 +35,31 @@ namespace GigSim
             string path = a.Get("out", "life.tsv");
             Override(rig.World, a.Get("set", ""));
             var kinds = new[] { LedgerKinds.GigFee, LedgerKinds.GigCosts, LedgerKinds.Merch, LedgerKinds.Recording, LedgerKinds.Promotion, LedgerKinds.Streaming, LedgerKinds.DirectSales, LedgerKinds.DayJobs };
-            var head = new List<string> { "scene", "strategy", "player", "promo", "recpromo", "gigs", "seed" };
+            var head = new List<string> { "scene", "strategy", "player", "promo", "recpromo", "gigs", "hands", "seed" };
             for (int y = 1; y <= years; y++) head.AddRange(new[] { "fans" + y, "everywhere" + y, "funds" + y, "bigcrowd" + y, "ngigs" + y, "plays" + y });
             for (int y = 1; y <= years; y++) head.AddRange(kinds.Select(k => k.Replace(' ', '_') + y));
-            head.AddRange(new[] { "minavail", "brokemonths", "singles", "eps", "albums", "peakweek", "bestsong", "totalplays", "home", "basic", "pro", "showpromo", "recordpromo", "promogigs", "selfgigs", "biggestcap", "reaction", "m_single", "m_record", "m_basic", "m_pro", "m_jobs", "firstalbum", "alb1y1", "alb1y2", "alb1y3", "bestalbum", "oldplays", "fansdevoted", "awayfans", "cancelled", "songsplayed" });
-            foreach (int n in SongMarks) head.AddRange(new[] { "week@" + n, "fans@" + n, "everywhere@" + n, "funds@" + n });
+            head.AddRange(new[] { "minavail", "brokemonths", "singles", "eps", "albums", "peakweek", "bestsong", "totalplays", "home", "basic", "pro", "showpromo", "recordpromo", "promogigs", "selfgigs", "biggestcap", "reaction", "m_single", "m_record", "m_basic", "m_pro", "m_jobs", "firstalbum", "alb1y1", "alb1y2", "alb1y3", "bestalbum", "oldplays", "fansdevoted", "awayfans", "cancelled", "songsplayed", "gigplayed", "rehearsed", "takes" });
+            foreach (int n in SongMarks) head.AddRange(new[] { "week@" + n, "releases@" + n, "bestweek@" + n, "gigs@" + n, "fans@" + n, "everywhere@" + n, "funds@" + n });
             head.AddRange(new[] { "error", "secs" });
             var done = new HashSet<string>();
-            if (File.Exists(path)) foreach (var l in File.ReadLines(path).Skip(1)) done.Add(string.Join("|", l.Split('\t').Take(7)));
+            if (File.Exists(path)) foreach (var l in File.ReadLines(path).Skip(1)) done.Add(string.Join("|", l.Split('\t').Take(8)));
             else File.WriteAllText(path, string.Join("\t", head) + "\n");
 
             foreach (int seed in Enumerable.Range(from, seeds))
             foreach (var gigs in a.Get("gigs", "weekly").Split(','))
+            foreach (var hands in a.Get("hands", "all").Split(','))
             foreach (var who in a.Get("players", "excellent,average,careless").Split(','))
             foreach (var promo in a.Get("promos", "0.05").Split(','))
             foreach (var rp in a.Get("recpromos", "0.2").Split(','))
             foreach (var st in ExpandStrategies(a.Get("strategies", "every18")))
             foreach (var sc in a.Get("scenes", "indie").Split(','))
             {
-                var id = new[] { sc, st, who, promo, rp, gigs, seed.ToString(inv) };
+                var id = new[] { sc, st, who, promo, rp, gigs, hands, seed.ToString(inv) };
                 if (done.Contains(string.Join("|", id))) continue;
                 var clock = System.Diagnostics.Stopwatch.StartNew();
                 var k = PlayerKinds[who];
                 SongSkip = k.Skip;
+                FewHands = hands == "few";
                 BookingStyle = k.Booking;
                 GigPattern = gigs;
                 Player.ShowPromo = double.Parse(promo, inv);
@@ -77,7 +81,7 @@ namespace GigSim
                     fans[slot] = q.Fans;
                     all[slot] = (int) q.S.Fans.Values.Sum(f => (double) f.Everywhere);
                     funds[slot] = q.S.Funds;
-                    for (int i = 0; i < SongMarks.Length; i++) if (at[i] == null && q.SongsPlayed >= SongMarks[i]) at[i] = $"{q.S.Today.Day / 7}\t{q.Fans}\t{all[slot]}\t{q.S.Funds}";
+                    for (int i = 0; i < SongMarks.Length; i++) if (at[i] == null && q.SongsPlayed >= SongMarks[i]) at[i] = $"{q.S.Today.Day / 7}\t{q.S.Releases.Count(r => r.Date <= q.S.Today)}\t{q.S.Recordings.Select(r => r.PeakListens).DefaultIfEmpty(0).Max()}\t{q.S.Gigs.Count}\t{q.Fans}\t{all[slot]}\t{q.S.Funds}";
                     int av = Money.Available(q.S);
                     min = Math.Min(min, av);
                     if (av < 30) broke.Add(q.S.Today.Day / 30);
@@ -111,7 +115,7 @@ namespace GigSim
                     s.Recordings.Count(r => r.Studio == StudioLevel.Home).ToString(inv), s.Recordings.Count(r => r.Studio == StudioLevel.Basic).ToString(inv), s.Recordings.Count(r => r.Studio == StudioLevel.Professional).ToString(inv),
                     p.PromoSpent.ToString(inv), p.RecordPromoSpent.ToString(inv), p.PromoterGigs.ToString(inv), p.SelfGigs.ToString(inv), cap.ToString(inv), s.Gigs.Select(g => g.Reaction).DefaultIfEmpty(0).Average().ToString("0.000", inv), error, clock.Elapsed.TotalSeconds.ToString("0", inv),
                 });
-                row.InsertRange(row.Count - 2, Extra(s, years).Select(v => v.ToString("0", inv)).Append(p.SongsPlayed.ToString(inv)).Concat(at.SelectMany(x => (x ?? "-1\t-1\t-1\t-1").Split('\t'))));
+                row.InsertRange(row.Count - 2, Extra(s, years).Select(v => v.ToString("0", inv)).Concat(new[] { p.SongsPlayed, p.ByTag("gig"), p.ByTag("rehearse"), p.ByTag("studio") }.Select(v => v.ToString(inv))).Concat(at.SelectMany(x => (x ?? "-1\t-1\t-1\t-1\t-1\t-1\t-1").Split('\t'))));
                 File.AppendAllText(path, string.Join("\t", row) + "\n");
                 p = null;
                 EveryMonth = null;

@@ -67,17 +67,58 @@ namespace GigSim
         public int RecordPromoSpent;
         /// <summary>T133: songs the player has actually played: rehearsals, gig slots played for real, studio takes.</summary>
         public int SongsPlayed;
-        /// <summary>T133: a strategic spender. Puts a lot behind a record better than its others and little behind a weaker one, picks press or national by who'd like it, and pushes the shows that matter (its biggest place yet, or the weeks after a record).</summary>
+        readonly Dictionary<string, int> _byTag = new Dictionary<string, int>();
+        public int ByTag(string tag) => _byTag.TryGetValue(tag, out var n) ? n : 0;
+        /// <summary>
+        /// T133: a strategic spender, using only what a player can see: how the song went down at their own gigs against their other
+        /// songs, how their earlier records did and whether this one is like the ones that did well, and whether a record already out
+        /// is growing. Never the song's hidden appeal. Catchy songs go national, the rest to the specialist press; shows get the money
+        /// when it's the biggest place yet or a record is fresh.
+        /// </summary>
         public static bool Smart;
-        readonly List<double> _strengths = new List<double>();
+        readonly Dictionary<string, (double sum, int n)> _seen = new Dictionary<string, (double, int)>();
+        readonly HashSet<int> _pushed = new HashSet<int>();
 
-        /// <summary>The share of all listeners who'd like it (what the song's own forecast tells a player), and how much of that is one scene.</summary>
-        (double liked, double oneScene) Strength(int id, bool album)
+        /// <summary>How promising a record looks from the outside, about -2..2; 0 = like any other, or nothing to go on yet.</summary>
+        double Promise(IEnumerable<string> keys)
         {
-            var t = C.World.Tuning.Release;
-            var recs = album ? S.Releases.First(r => r.Id == id).Tracks.Select(x => S.Recordings.First(r => r.Id == x)).ToList() : new List<Recording> { S.Recordings.First(r => r.Id == id) };
-            var by = C.World.Scenes.Select(sc => recs.Average(r => Listening.Like(t, Listening.Appeal(C.World, S, r, sc.Id))) * Listening.WorldSize(t, sc.Id)).ToList();
-            return (by.Sum() / C.World.Scenes.Sum(sc => Listening.WorldSize(t, sc.Id)), by.Max() / Math.Max(1e-9, by.Sum()));
+            var known = _seen.Where(x => x.Value.n >= 2).ToDictionary(x => x.Key, x => x.Value.sum / x.Value.n);
+            double mean = known.Count == 0 ? 0 : known.Values.Average();
+            double sd = known.Count < 5 ? 1 : Math.Sqrt(known.Values.Average(v => (v - mean) * (v - mean))) + 1e-6;
+            // Earlier songs that came out on their own or got heard: their best week, against the band's usual best week.
+            var past = S.Recordings.Where(r => r.WeeklyListens.Count >= 4).Select(r => (r.SongKey, best: Math.Log(1 + r.WeeklyListens.Max()))).ToList();
+            double usual = past.Count == 0 ? 0 : past.Average(x => x.best);
+            var scores = new List<double>();
+            foreach (var key in keys)
+            {
+                double live = known.TryGetValue(key, out var v) ? Math.Max(-2, Math.Min(2, (v - mean) / sd)) : 0;
+                double like = 0, w = 0;
+                var me = C.Profile(S, key);
+                foreach (var (other, best) in past)
+                {
+                    var o = C.Profile(S, other);
+                    double near = Math.Exp(-me.Values.Keys.Sum(a => (me[a] - o[a]) * (me[a] - o[a])) / me.Values.Count / 4);
+                    like += near * (best - usual);
+                    w += near;
+                }
+
+                scores.Add(0.6 * live + 0.6 * Math.Max(-2, Math.Min(2, w > 0.3 ? like / w : 0)));
+            }
+
+            return scores.Average();
+        }
+
+        /// <summary>Recent momentum: a song out for two to nine weeks that's still growing gets one more push.</summary>
+        public void PushWhatGrows()
+        {
+            if (!Smart) return;
+            foreach (var r in S.Recordings.Where(r => r.ReleasedOn.HasValue && S.Today.Day - r.ReleasedOn.Value.Day is >= 14 and <= 63 && r.WeeklyListens.Count >= 2 && !_pushed.Contains(r.Id)).ToList())
+            {
+                int n = r.WeeklyListens.Count;
+                if (r.WeeklyListens[n - 1] < 500 || r.WeeklyListens[n - 1] < 1.15 * r.WeeklyListens[n - 2]) continue;
+                _pushed.Add(r.Id);
+                Spend(r.Id, false, RecordPromo * 1.5, new[] { r.SongKey });
+            }
         }
 
         double ShowShare(VenueDef v)
@@ -91,17 +132,20 @@ namespace GigSim
         /// <summary>T131: promotes a song or (album true) a whole record with RecordPromo of what the band has.</summary>
         public void PromoteRecord(int id, bool album)
         {
+            var keys = album ? S.Releases.First(r => r.Id == id).Tracks.Select(x => S.Recordings.First(r => r.Id == x).SongKey).ToList() : new List<string> { S.Recordings.First(r => r.Id == id).SongKey };
             double share = RecordPromo;
-            string channel = Channel;
             if (Smart)
             {
-                var (liked, oneScene) = Strength(id, album);
-                double usual = _strengths.Count == 0 ? liked : _strengths.Average();
-                _strengths.Add(liked);
-                share *= liked >= usual * 1.15 ? 3.5 : liked >= usual * 0.95 ? 1 : 0.2;
-                channel = oneScene > 0.5 ? "specialist" : "broad";
+                double promise = Promise(keys);
+                share *= promise > 0.4 ? 3 : promise > -0.3 ? 1 : 0.25;
             }
 
+            Spend(id, album, share, keys);
+        }
+
+        void Spend(int id, bool album, double share, IList<string> keys)
+        {
+            string channel = !Smart ? Channel : keys.Average(k => C.Profile(S, k)["catchiness"]) >= 7 ? "broad" : "specialist";
             int budget = (int) (Math.Min(0.6, share) * Math.Max(0, Money.Available(S)));
             if (budget < 20) return;
             // A small budget goes on posters and the local radio; a big one mostly on people who've never been near the band.
@@ -159,6 +203,8 @@ namespace GigSim
             var played = r.Slots.Where(x => x.Reaction != null).ToList();
             foreach (var s in played)
             {
+                _seen.TryGetValue(s.SongKey, out var y);
+                _seen[s.SongKey] = (y.sum + s.Reaction.Reaction, y.n + 1);
                 _learned.TryGetValue(s.SongKey, out var x);
                 _learned[s.SongKey] = (x.sum + s.Reaction.Reaction / 0.5 - R.VenueFit(s.SongKey, v), x.n + 1);
             }
@@ -169,6 +215,7 @@ namespace GigSim
         {
             if (skip) return new RawSlotResult { SongKey = key, Skipped = true };
             SongsPlayed++;
+            _byTag[tag] = ByTag(tag) + 1;
             var rng = Rng.For(Seed, "gigsim", tag, S.Today.Day, key, n);
             double p = Math.Min(1, Math.Max(0, pct + rng.Signed(0.02)));
             return new RawSlotResult { SongKey = key, BestHumanPercent = p, BestHumanFullCombo = pct >= 0.999 };

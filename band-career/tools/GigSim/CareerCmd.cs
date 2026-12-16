@@ -479,11 +479,11 @@ namespace GigSim
         static Run Play(Rig rig, string scene, string strategy, int seed, int years, double pct)
         {
             var ranked = IsQ7(strategy) ? ApproachLibrary(rig, strategy, scene, out scene) : rig.TopFit(scene, rig.Library.Count);
-            var songs = rig.Career.StartingSongs(ranked.Skip(SongSkip).ToList(), 40).ToList(); // T53: one song per artist
+            var songs = rig.Career.StartingSongs(ranked.Skip(SongSkip).ToList(), FewHands ? 12 : 40).ToList(); // T53: one song per artist
             var p = new Player(rig, (ulong) seed, songs);
             p.RehearseToMastery(songs.Select(x => x.Key), pct);
             var run = new Run { Scene = scene, Home = scene, Strategy = strategy, Seed = seed, P = p };
-            var opts = new SetOpts { Pct = pct };
+            var opts = new SetOpts { Pct = pct, Sim = FewHands };
             var set = Sets.Best(opts);
             var climb = Venues.Style(BookingStyle);
             // Underground: small rooms only (up to 400), never chasing bigger venues.
@@ -502,6 +502,7 @@ namespace GigSim
             while (p.S.Today.Day < end)
             {
                 EveryMonth?.Invoke(p);
+                p.PushWhatGrows();
                 int until = Math.Min(end, p.S.Today.Day + 28);
                 int before = p.S.Today.Day;
 

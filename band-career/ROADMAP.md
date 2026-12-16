@@ -22,7 +22,7 @@ The big picture, one page. Why: `SPIRIT.md`. What exactly (rulings): `DECISIONS.
 | Economy | Income, costs, recording, promotion | In progress (sessions 1-3 of 12-16) |
 | First playable | Unity screens + YARG integration | Waiting on the laptop |
 | S4 | Events, characters, musical universe | Engine foundations built, switched off; content to do |
-| S5 | Cities, touring, festivals | Specified (39 cities, 238 festivals drafted) |
+| S5 | Cities, touring, festivals | Specified (39 cities, 238 festivals drafted) ; the world gets much bigger here (size-of-success ladder) |
 | S6 | Labels, producers, the industry | Not designed: needs a grilling session |
 | Living world | Other artists, releases, charts | Roster in S4 (T63); charts, awards, news not designed |
 | Legacy | Anniversaries, reissues, comebacks | Hiatus, comeback, eras, reassessment built; the rest not designed |

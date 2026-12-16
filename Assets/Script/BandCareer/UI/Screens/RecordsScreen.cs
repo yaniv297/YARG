@@ -11,7 +11,7 @@ namespace BandCareer.Game.UI
     /// <summary>The band's records: what's being made, what's still to come, and everything that's out.</summary>
     public sealed class RecordsScreen : CareerScreen
     {
-        private const string RecordKey = "record", StartKey = "start", ErasKey = "eras";
+        private const string RecordKey = "record", StartKey = "start", ErasKey = "eras", ShelfKey = "shelf";
         private const int SmallChartWeeks = 12;
 
         private string _selected;
@@ -44,6 +44,8 @@ namespace BandCareer.Game.UI
                 new ListItem { Key = RecordKey, Title = "+ Record a single", TitleColor = CareerTheme.Green, Right = "from " + CareerApp.Money(Cheapest()) + " a song" },
                 new ListItem { Key = StartKey, Title = "+ Start an EP or album", TitleColor = CareerTheme.Green },
             };
+            int shelf = DiscographyScreen.Out().Count();
+            if (shelf > 0) items.Add(new ListItem { Key = ShelfKey, Title = "Everything that's out, cover by cover", Right = CareerApp.Count(shelf, "record") });
 
             var projects = state.Projects.Where(CareerAlbums.InTheWorks).OrderByDescending(p => p.StartedOn).ThenByDescending(p => p.Id).ToList();
             if (projects.Count > 0) items.Add(ListItem.Heading("In the works"));
@@ -144,7 +146,7 @@ namespace BandCareer.Game.UI
             if (Selected == null)
             {
                 string key = _list?.Selected?.Key;
-                yield return new CareerButton(MenuAction.Green, Project != null ? "OpenProject" : Album != null ? "AlbumPage" : key == StartKey ? "StartRecord" : key == ErasKey ? "Open" : "RecordSingle", Open);
+                yield return new CareerButton(MenuAction.Green, Project != null ? "OpenProject" : Album != null ? "AlbumPage" : key == StartKey ? "StartRecord" : key == ErasKey ? "Open" : key == ShelfKey ? "Discography" : "RecordSingle", Open);
                 if (key != RecordKey) yield return new CareerButton(MenuAction.Yellow, "RecordSingle", Record);
                 if (Album != null) yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(PromoteScreen.ForRecord(Album.Id)));
                 yield break;
@@ -166,6 +168,7 @@ namespace BandCareer.Game.UI
             if (Project != null) Host.Go(new ProjectScreen(Project.Id));
             else if (Album != null) Host.Go(new AlbumPageScreen(Album.Id));
             else if (_list.Selected?.Key == StartKey) Host.Go(new NewRecordScreen());
+            else if (_list.Selected?.Key == ShelfKey) Host.Go(new DiscographyScreen());
             else if (_list.Selected?.Key == ErasKey) Host.Go(new ErasScreen());
             else if (Selected == null) Record();
             else if (Selected.ReleasedOn == null) Host.Go(ReleaseDateScreen.ForRecording(Selected.Id));
@@ -220,6 +223,7 @@ namespace BandCareer.Game.UI
                 else if (Album != null) ShowAlbum(stack, Album);
                 else if (_selected == StartKey) ShowStart(stack);
                 else if (_selected == ErasKey) ShowEras(stack);
+                else if (_selected == ShelfKey) ShowShelf(stack);
                 else ShowRecord(stack);
                 return;
             }
@@ -310,6 +314,20 @@ namespace BandCareer.Game.UI
             stack.Fact("An EP", CareerAlbums.Guide(ReleaseKind.EP));
             stack.Fact("An album", CareerAlbums.Guide(ReleaseKind.Album));
             stack.Fact("Recorded, and not on either", CareerApp.Count(CareerAlbums.SpareRecordings(), "song"));
+        }
+
+        /// <summary>The latest covers, side by side, EPs and albums first.</summary>
+        private void ShowShelf(CareerStack stack)
+        {
+            const int across = 3;
+            const float gap = 18f, size = (CareerTheme.DetailTextWidth - (across - 1) * gap) / across;
+            var latest = DiscographyScreen.Out().Reverse().OrderByDescending(CareerAlbums.IsAlbum).Take(across * 2).ToList();
+            stack.Title("The band's records");
+            var counts = new[] { (ReleaseKind.Album, "album"), (ReleaseKind.EP, "EP"), (ReleaseKind.Single, "single") }
+                .Select(k => (n: DiscographyScreen.Out().Count(r => r.Kind == k.Item1), one: k.Item2)).Where(k => k.n > 0);
+            stack.Body(CareerText.List(counts.Select(k => CareerApp.Count(k.n, k.one)).ToList())).Space(8f);
+            for (int i = 0; i < latest.Count; i++)
+                CareerAlbums.Cover(_detail, CareerTheme.PanelPadding + i % across * (size + gap), stack.Y + i / across * (size + gap), size, latest[i]);
         }
 
         private static void ShowEras(CareerStack stack)

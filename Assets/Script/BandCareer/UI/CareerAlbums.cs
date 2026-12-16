@@ -165,7 +165,7 @@ namespace BandCareer.Game.UI
             CareerCover.Draw(parent, x, y, size, p.Artwork, p.Id, p.Title, State.BandName);
 
         public static void Cover(RectTransform parent, float x, float y, float size, Release r) =>
-            CareerCover.Draw(parent, x, y, size, r.Artwork, r.ProjectId ?? r.Id, r.Title, State.BandName);
+            CareerCover.Draw(parent, x, y, size, r.Artwork, IsAlbum(r) ? r.ProjectId ?? r.Id : r.Id + 5, r.Title, State.BandName);
 
         /// <summary>The top of a record's detail: its cover, a line over the title, the title and a line under it.</summary>
         public static void Card(RectTransform panel, CareerStack stack, AlbumProject p, Release r, string over, string under, Color? underColor = null)

@@ -62,13 +62,17 @@ namespace BandCareer.Game.UI
         public static string Design(int style, int palette, int number) => DesignPrefix + style + ":" + palette + ":" + number;
         public static string File(string name) => FilePrefix + name;
 
-        /// <summary>A cover for a record nobody has chosen one for. The same record always gets the same one.</summary>
+        /// <summary>
+        /// A cover for a record nobody has chosen one for. The same record always gets the same one, and records made one
+        /// after the other never share a design or its colours.
+        /// </summary>
         public static string Default(int id)
         {
             unchecked
             {
                 uint mixed = (uint) id * 2654435761u ^ (uint) CareerApp.State.Seed;
-                return Design((int) (mixed % (uint) (Styles.Length - 1)), (int) (mixed / 97u % (uint) Palettes.Length), (int) (mixed / 7919u % 1000u));
+                uint band = (uint) (CareerApp.State.Seed % 9973), record = (uint) id;
+                return Design((int) ((band + 4 * record) % (uint) (Styles.Length - 1)), (int) ((band / 9 + 3 * record) % (uint) Palettes.Length), (int) (mixed / 7919u % 1000u));
             }
         }
 

@@ -309,7 +309,11 @@
             "SeeNews": "See the news",
             "Eras": "The band's eras",
             "EveryPayment": "Every payment",
-            "PromoteGig": "Promote it"
+            "PromoteGig": "Promote it",
+            "AlbumsOnly": "EPs and albums only",
+            "SinglesToo": "Show the singles too",
+            "Discography": "See the covers",
+            "OlderNewer": "Older or newer"
         },
         "Calibrator": {
             "Detected": "Detected",

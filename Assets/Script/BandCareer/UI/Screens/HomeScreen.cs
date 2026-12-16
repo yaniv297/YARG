@@ -17,6 +17,7 @@ namespace BandCareer.Game.UI
             Repertoire,
             Live,
             Records,
+            Fans,
             Inbox,
         }
 
@@ -115,7 +116,7 @@ namespace BandCareer.Game.UI
             Tile(body, 2, y, width, Stop.Records, "Records", records, string.Join("\n", new[] { listens, next }.Where(s => s != null)));
 
             var audience = career.Audience(state);
-            Tile(body, 3, y, width, null, "The band", audience.Headline, audience.Lines.FirstOrDefault());
+            Tile(body, 3, y, width, Stop.Fans, "The fans", audience.Headline, audience.Lines.FirstOrDefault());
         }
 
         private void Tile(RectTransform body, int column, float y, float width, Stop? stop, string eyebrow, string title, string sub)
@@ -197,7 +198,7 @@ namespace BandCareer.Game.UI
 
         public override void Move(int step, bool repeat)
         {
-            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 5 : 4;
+            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 6 : 5;
             if (next < 0 || next >= count)
             {
                 if (repeat) return;
@@ -212,6 +213,7 @@ namespace BandCareer.Game.UI
         {
             if (_stop == Stop.NextGig && NextGig != null) Host.Go(new SetlistScreen(NextGig));
             else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
+            else if (_stop == Stop.Fans) Host.Go(new AudienceScreen());
             else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : _stop == Stop.Records ? CareerTab.Records : CareerTab.Live);
         }
 

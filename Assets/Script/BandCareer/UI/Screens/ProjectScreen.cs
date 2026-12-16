@@ -15,7 +15,7 @@ namespace BandCareer.Game.UI
     /// </summary>
     public sealed class ProjectScreen : CareerScreen
     {
-        private const string AddKey = "add", StudioKey = "studio", CoverKey = "cover", FormatKey = "format", FinishKey = "finish";
+        private const string AddKey = "add", StudioKey = "studio", CoverKey = "cover", FormatKey = "format", AnnounceKey = "announce", FinishKey = "finish";
 
         private readonly int _projectId;
         private string _selected;
@@ -117,6 +117,8 @@ namespace BandCareer.Game.UI
             items.Add(ListItem.Heading("The record"));
             items.Add(new ListItem { Key = CoverKey, Title = "The cover", Right = CareerCover.NameOf(p.Artwork) });
             items.Add(new ListItem { Key = FormatKey, Title = p.Format == ReleaseKind.EP ? "It's an EP" : "It's an album", Right = CareerAlbums.Guide(p.Format) });
+            var announced = CareerAnnouncements.Of(p);
+            items.Add(new ListItem { Key = AnnounceKey, Title = announced == null ? "Announce it" : "It's announced", Right = announced == null ? null : CareerText.DateAndYear(announced.Date) });
             bool finished = CareerAlbums.WhyNotFinished(p) == null;
             items.Add(new ListItem
             {
@@ -159,6 +161,9 @@ namespace BandCareer.Game.UI
                     break;
                 case FormatKey:
                     yield return new CareerButton(MenuAction.Green, Project.Format == ReleaseKind.EP ? "MakeAlbum" : "MakeEP", Confirm);
+                    break;
+                case AnnounceKey:
+                    yield return new CareerButton(MenuAction.Green, CareerAnnouncements.Of(Project) == null ? "Announce" : "SeeNews", Confirm);
                     break;
                 case FinishKey:
                     if (CareerAlbums.WhyNotFinished(Project) == null) yield return new CareerButton(MenuAction.Green, "ChooseDate", Confirm);
@@ -242,6 +247,9 @@ namespace BandCareer.Game.UI
                     var other = Project.Format == ReleaseKind.EP ? ReleaseKind.Album : ReleaseKind.EP;
                     CareerApp.Save.Run("format", s => CareerApp.Career.SetFormat(s, _projectId, other));
                     Redraw();
+                    break;
+                case AnnounceKey:
+                    Host.Go(new AnnounceScreen(_projectId));
                     break;
                 case FinishKey:
                     if (CareerAlbums.WhyNotFinished(Project) == null) Host.Go(new FinishRecordScreen(_projectId));

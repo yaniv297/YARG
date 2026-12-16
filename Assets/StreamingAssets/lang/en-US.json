@@ -303,7 +303,11 @@
             "AsSingle": "Put it out as a single",
             "RenameEra": "Name these years",
             "UsualTakes": "Use the band's usual takes",
-            "PlayThemYourself": "Play them yourself"
+            "PlayThemYourself": "Play them yourself",
+            "Announce": "Announce something",
+            "AnnounceIt": "Announce it",
+            "SeeNews": "See the news",
+            "Eras": "The band's eras"
         },
         "Calibrator": {
             "Detected": "Detected",

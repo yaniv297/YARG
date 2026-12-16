@@ -101,7 +101,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T91](tickets/T91-fans-change-resilience.md) | Fans: eras, alienation and devoted resilience | done | Mac (needs dotnet) | T87, T88 |
 | [T92](tickets/T92-announcements-anticipation.md) | Announcements, anticipation and comebacks | done | Mac (needs dotnet) | T89, T44 |
 | [T93](tickets/T93-audience-words.md) | Audience words and screen data | done | Mac (needs dotnet) | T87, T91 |
-| [T94](tickets/T94-audience-screen.md) | Audience screen | todo | Windows | T93, T16 |
+| [T94](tickets/T94-audience-screen.md) | Audience screen | done | Windows | T93, T16 |
 | [T95](tickets/T95-careersim-devotion.md) | CareerSim: devotion measures, strategies, hiatus and comeback tests | todo | Mac (heavy, overnight) | T88-T92 |
 | [T96](tickets/T96-streaming-page.md) | The band's Spotify page | idea | Mac, Windows | T36 |
 | [T97](tickets/T97-packed-rooms.md) | Packed rooms: atmosphere, conversion, turned-away demand, buzz | done (tuning in T98) | Mac (needs dotnet) | T88 |

@@ -130,6 +130,8 @@ namespace BandCareer.Game.UI
             if (_justPlayed) yield return new CareerButton(MenuAction.Yellow, "BookNext", () => Host.ShowVenue(_gig.Record.VenueId));
         }
 
+        public override Breakdown Numbers() => _gig.Breakdown;
+
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
         public override void Tick() => _list?.Tick();
     }

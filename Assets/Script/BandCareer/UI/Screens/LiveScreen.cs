@@ -98,6 +98,8 @@ namespace BandCareer.Game.UI
             yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
         }
 
+        public override Breakdown Numbers() => Venue?.FirstDate == null ? null : DesignerScreen.Booking(Venue.Venue, Venue.FirstDate.Value);
+
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
         public override void Tick() => _list?.Tick();
         public override void Back() => Host.GoTab(CareerTab.Home);

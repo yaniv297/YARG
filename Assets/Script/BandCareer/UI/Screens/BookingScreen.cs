@@ -62,6 +62,8 @@ namespace BandCareer.Game.UI
             if (Selected.Estimate.Promoter != null) yield return new CareerButton(MenuAction.Yellow, "AskPromoter", AskWithPromoter);
         }
 
+        public override Breakdown Numbers() => Selected == null ? null : DesignerScreen.Booking(_venue, Selected.Date);
+
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
         public override void Tick() => _list?.Tick();
 

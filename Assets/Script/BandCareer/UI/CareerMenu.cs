@@ -222,8 +222,18 @@ namespace BandCareer.Game.UI
 #if UNITY_EDITOR || YARG_DEV_BUILD
             // Dev key: draw the open screen again, for trying out layout numbers.
             if (UnityEngine.InputSystem.Keyboard.current?.f5Key.wasPressedThisFrame == true) Redraw();
+            if (UnityEngine.InputSystem.Keyboard.current?.f6Key.wasPressedThisFrame == true) ToggleNumbers();
 #endif
         }
+
+#if UNITY_EDITOR || YARG_DEV_BUILD
+        /// <summary>Dev key: the designer view of the open screen, or back out of it.</summary>
+        public void ToggleNumbers()
+        {
+            if (Current is DesignerScreen) Back();
+            else if (Current?.Numbers() is Breakdown numbers) Go(new DesignerScreen(numbers));
+        }
+#endif
 
         // ---- Buttons ----
 

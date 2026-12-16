@@ -78,6 +78,8 @@ namespace BandCareer.Game.UI
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(Selected.Song.Key)));
         }
 
+        public override Breakdown Numbers() => Selected == null ? null : DesignerScreen.Song(Selected.Song.Key);
+
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
         public override void Tick() => _list?.Tick();
         public override void Back() => Host.GoTab(CareerTab.Home);

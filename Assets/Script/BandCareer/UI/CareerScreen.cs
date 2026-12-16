@@ -73,6 +73,9 @@ namespace BandCareer.Game.UI
         {
         }
 
+        /// <summary>The numbers behind what's selected, for the designer view (development builds only), or null.</summary>
+        public virtual BandCareer.Sim.Breakdown Numbers() => null;
+
         /// <summary>Draws everything again after something changed.</summary>
         protected void Redraw() => Host.Redraw();
     }

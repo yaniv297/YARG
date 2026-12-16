@@ -968,5 +968,5 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **A band's own pull per region is a head start, never a ceiling.** A band may take off in Germany for no clear reason, and the player can still build America with steady touring and promotion. T103 must keep it that way (with a test: the same touring and promotion in a weak region overtakes an untouched strong one).
 
 ## Real artists from the wider world (Yaniv + ChatGPT, 2026-12-16)
-- **About 1,500 well-chosen, believable artists**, not an exhaustive database; it can grow later and must not delay the playable game. Filter cheaply first, look up details only for the ones that may be picked.
+- **2,500 well-chosen, believable artists** (Yaniv), not an exhaustive database; it can grow later and must not delay the playable game. Filter cheaply first, look up details only for the ones that may be picked.
 - **Who to pick:** recognizable major artists in every scene; established mid-sized acts; historically influential artists whose streaming numbers undersell them; different generations, subgenres and countries; smaller acts of today who could become the player's peers. Being in Yaniv's library doesn't matter.

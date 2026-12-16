@@ -958,3 +958,9 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **Two ways in:** the festival offers a slot, or the band tries for one itself. Any festival can be tried, not only small ones (replaces the spec's 15,000-a-day limit); the bigger it is next to the band, the lower the odds, and a "no" means not until next year's edition.
 - **Festivals are part of tours, above all summer tours (Yaniv).** A summer tour is built around its festival dates, with the band's own shows on the days between. The planner suggests festivals along the route (by date, distance and fit) and cities to play between two of them, and shows which slots are confirmed, waiting for an answer or only hoped for. A tour can be booked while answers are still out.
 - **Tour planning is the player's own, on a screen, free.** Later (S6) a good booking agent or manager can draft a whole tour to change or approve; optional, and planning by hand is never worse (Yaniv).
+
+## Where fans live (Yaniv + ChatGPT, 2026-12-16)
+- **The home city is left out when its region's fans are spread over cities.** Fans counted in a region's pool all live outside the band's home city, so a city's share of that pool is its gig-goers over the region's gig-goers without the home city. The rule is for whichever home city the band has, never a London exception. Home shows are untouched.
+- **Geography follows where a scene is strong, not population alone.** A punk band may be big in Manchester and Berlin; another band gets a completely different map. (Regions' listeners and cities' gig-goers are already per scene, and each band has its own pull per region; the numbers are estimates to improve.)
+- **Living in a city and coming to a show there are different numbers.** People from surrounding towns travel to a show without becoming that city's fans for good.
+- **The choice geography should give:** go abroad where a small following is promising, or build the cities near home.

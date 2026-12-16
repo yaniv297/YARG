@@ -25,6 +25,9 @@ Football Manager inspires the simulation; FIFA Career Mode is closer to the inte
 ## 7. Remember why we're playing
 The point is to make playing songs in YARG more meaningful. Playing a song for the first time in a tiny pub, recording it for the debut album, and returning to it years later as the biggest hit should feel like three different experiences on the same chart. Mastery, simulation and optional rehearsals exist so repetition never becomes a chore.
 
+## 8. Success comes from good play
+Success is achievable through good play; exceptional success is challenging, never prohibitively rare. Luck shapes the journey, but the player's decisions decide long-term outcomes: a well-played career should generally beat a poorly played one, whatever the seed. The player's levers: strong, suitable material; playing well; thoughtful releases; wise investment in recording and promotion; building audiences on the road; good industry relationships; seizing opportunities. A great album can disappoint, a costly single can flop, a tour can fail, but sustained good decisions outweigh setbacks. **Randomness creates different stories, never preselects winners.** A player chasing global stardom and one building a cult band both have achievable goals and satisfying progress.
+
 ## Three guards
 - **Realism serves enjoyment.** When an authentic industry mechanic makes the game tedious, simplify it.
 - **Failure creates stories, not dead ends.** A disappointing album, a failed tour or a change of direction opens possibilities instead of making the player want to abandon the save.

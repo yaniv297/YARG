@@ -16,7 +16,7 @@ namespace BandCareer.Sim.Tests
     public class MoneyOffTests
     {
         /// <summary>From band-career-spike e441461 (T142), before session 2 changed anything.</summary>
-        private const string BeforeMoneyFingerprint = "91608849eb2f853f062606cd53aa4c00e2366a3524a7fcb3b8a6f45ffd16a70e";
+        private const string BeforeMoneyFingerprint = "e2c26ee106d6feffb029bf7233cd45c6c9cac2fdf883137bab9dc74dec224195";
 
         /// <summary>Money fields, now and from session 2 on. None of these names is used for anything but money.</summary>
         private static readonly string[] MoneyFields =

@@ -65,11 +65,14 @@ namespace BandCareer.Sim
 
         /// <summary>
         /// Asks a venue for a date. Studio days are refused before anyone is asked ("You're in the studio."), with no inbox
-        /// message; every other answer comes from the venue and is posted.
+        /// message; every other answer comes from the venue and is posted. <paramref name="promoterBacked"/> (T143, any venue
+        /// but a flat-fee pub): a promoter carries the costs for a smaller share, so a band that has the crowd but not the
+        /// money can still play; the venue's answer is the same either way.
         /// </summary>
-        public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date)
+        public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date, bool promoterBacked = false)
         {
             var venue = Venue(venueId);
+            if (promoterBacked && World.DealKind(venue) == DealKinds.Flat) throw new ArgumentException("a pub pays a flat fee: no promoter needed", nameof(promoterBacked));
             var next = state.Clone();
             var answer = new BookingAnswer { Breakdown = new Breakdown("Booking request", 0, venueId + " on day " + date.Day) };
             if (InStudio(next, date))
@@ -101,7 +104,9 @@ namespace BandCareer.Sim
                 double penalty = (wary ? Tuning.Resolution.BadGigAcceptPenalty : 0) + repPenalty;
                 var forecast = Attendance.Compute(World, state, venue, date, true);
                 answer.Forecast = forecast;
-                answer.Estimate = Deals.Estimate(World, next, Deals.For(World, next, venue), forecast);
+                answer.Estimate = Deals.Estimate(World, next, promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), forecast);
+                // T143: the promoter-backed figures beside the band's own, so a refusal for money shows the way it can still happen.
+                if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, Deals.Promoted(World, next, venue), forecast);
                 double baseNeed = share * venue.Capacity;
                 double need = (share + penalty) * venue.Capacity;
                 answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);

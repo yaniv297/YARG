@@ -19,6 +19,11 @@ namespace BandCareer.Sim
         /// <summary>False when the costs are more than the band has available.</summary>
         public bool Affordable;
         public int ExpectedAttendance;
+        /// <summary>
+        /// T143: the same night promoter-backed (the promoter carries the costs, the band takes a smaller share; never a
+        /// loss). Null at a flat-fee pub, on a booking already made, and on the promoter estimate itself.
+        /// </summary>
+        public GigEstimate Promoter;
     }
 
     /// <summary>
@@ -45,6 +50,20 @@ namespace BandCareer.Sim
             if (kind == DealKinds.Guarantee) deal.Fee = venue.Fee ?? t.GuaranteeByTier[i];
             return deal;
         }
+
+        /// <summary>
+        /// T143: the promoter-backed deal for a venue that isn't a flat-fee pub, else null. Same tickets as the venue's own
+        /// deal; the promoter carries the costs; the band's share is one number (<see cref="PromoterShare"/>).
+        /// </summary>
+        public static VenueDeal Promoted(World world, CareerState s, VenueDef venue)
+        {
+            var own = For(world, s, venue);
+            if (own.Kind == DealKinds.Flat) return null;
+            return new VenueDeal { Kind = DealKinds.Promoter, Ticket = own.Ticket, Share = PromoterShare(world, s, venue), Costs = 0 };
+        }
+
+        /// <summary>T143: the band's share of the ticket money on a promoter-backed night. Today the tuning; a booking agent and a promoter's memory of the band improve it later (S6).</summary>
+        public static double PromoterShare(World world, CareerState s, VenueDef venue) => world.Tuning.Money.PromoterShare;
 
         /// <summary>The band's stature in the city, 0..1, from how many fans it has there (log scale).</summary>
         private static double Stature(MoneyTuning t, CareerState s)
@@ -103,13 +122,17 @@ namespace BandCareer.Sim
         {
             var venue = Venue(venueId);
             var booked = state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venueId && b.Date == date);
-            var estimate = Deals.Estimate(World, state, booked?.Deal ?? Deals.For(World, state, venue), Attendance.Compute(World, state, venue, date, true));
+            var forecast = Attendance.Compute(World, state, venue, date, true);
+            var estimate = Deals.Estimate(World, state, booked?.Deal ?? Deals.For(World, state, venue), forecast);
             if (booked != null)
             {
                 estimate.Reserved = state.Commitments.Where(c => c.BookingId == booked.Id).Sum(c => c.Amount);
                 estimate.Affordable = true;
+                return estimate;
             }
 
+            var promoted = Deals.Promoted(World, state, venue);
+            if (promoted != null) estimate.Promoter = Deals.Estimate(World, state, promoted, forecast);
             return estimate;
         }
     }

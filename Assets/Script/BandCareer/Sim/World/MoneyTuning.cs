@@ -23,6 +23,12 @@ namespace BandCareer.Sim
         public double StatureFromFans = 100;
         public double StatureFullFans = 10000;
 
+        /// <summary>
+        /// T143 promoter-backed gigs: the promoter carries every cost (nothing reserved, the band can't lose) and the band gets
+        /// this share of the ticket money. Self-promoted pays more when the room fills and loses when it doesn't.
+        /// </summary>
+        public double PromoterShare = 0.05;
+
         // ---- Merch (T128): pounds a head after merch costs ----
         public double MerchLocal = 0.25;
         public double MerchCasual = 0.5;

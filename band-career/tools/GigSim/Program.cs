@@ -30,7 +30,11 @@ namespace GigSim
   choice    [--scenes ...] [--seeds 100] [--gigs 16] [--weeks 104] [--percent 0.93] [--promo small+pitch] [--set ...] [--no-promo-bench]
             The single-choice experiment: ten mastered songs, each released from the same saved state; picks compared. Plus the promotion benchmark.
 
-All commands take --root <repo> (default: found from the binary) and are deterministic.";
+  money     [--scenes indie,punk] [--strategies frequent,debut] [--seeds 2] [--years 2] [--gigs weekly] [--promoter auto|never|always]
+            MONEY: cash each quarter, income and spending by kind per year, gigs by deal (self-promoted vs promoter-backed).
+
+All commands take --root <repo> (default: found from the binary) and are deterministic.
+Every band books halls with --promoter auto (default: promoter-backed when a night could cost more than half its money), never or always (T143).";
 
         static int Main(string[] argv)
         {
@@ -39,6 +43,7 @@ All commands take --root <repo> (default: found from the binary) and are determi
             {
                 var a = Args.Parse(argv);
                 var rig = Rig.Load(a.Get("root", null));
+                Player.PromoterMode = a.Get("promoter", "auto"); // T143: auto, never, always
                 switch (argv[0])
                 {
                     case "gig": return GigCmd.Run(rig, a);
@@ -50,6 +55,7 @@ All commands take --root <repo> (default: found from the binary) and are determi
                     case "choice": return ChoiceCmd.Run_(rig, a);
                     case "hiatus": return CareerCmd.Hiatus(rig, a);
                     case "records": return RecordsCmd.Run(rig, a);
+                    case "money": return CareerCmd.Money_(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

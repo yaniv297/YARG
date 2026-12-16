@@ -334,7 +334,7 @@ namespace GigSim
             var mastered = p.S.Repertoire.Values.Where(e => RepertoireRules.IsMastered(e, rig.World.Tuning)).ToList();
             var free = mastered.Where(e => !p.S.Recordings.Any(r => r.SongKey == e.Song.Key)).ToList();
             if (mastered.Count < o.FirstAfter || free.Count < 2) return;
-            if (p.S.Funds < rt.RecordingCost) { nextRelease = p.S.Today.Day + 14; return; }
+            if (Money.Available(p.S) < rt.RecordingCost) { nextRelease = p.S.Today.Day + 14; return; }
 
             double Score(RepertoireEntry e) => p.S.Reputation.TryGetValue(e.Song.Key, out var r) && r.TimesPlayedLive + r.TimesSimulated > 0 ? 10 + r.BestReaction : 0;
             var pick = free.OrderByDescending(Score).ThenBy(e => e.Song.Key, StringComparer.Ordinal).Take(2).ToList();
@@ -350,8 +350,8 @@ namespace GigSim
 
             var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, c.EarliestRelease(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id));
             p.S = release.State;
-            if (o.Promo.Contains("small") && p.S.Funds >= rt.CampaignSmallCost) p.S = c.Promote(p.S, release.Value.ASide, PromotionKind.CampaignSmall).State;
-            if (o.Promo.Contains("pitch") && p.S.Funds >= rt.RadioPitchCost) p.S = c.Promote(p.S, release.Value.ASide, PromotionKind.RadioPitch).State;
+            if (o.Promo.Contains("small") && Money.Available(p.S) >= rt.CampaignSmallCost) p.S = c.Promote(p.S, release.Value.ASide, PromotionKind.CampaignSmall).State;
+            if (o.Promo.Contains("pitch") && Money.Available(p.S) >= rt.RadioPitchCost) p.S = c.Promote(p.S, release.Value.ASide, PromotionKind.RadioPitch).State;
             nextRelease = p.S.Today.Day + o.Every;
         }
     }

@@ -266,7 +266,7 @@ namespace GigSim
                 int chunk = Math.Min(plan.ToRecord.Count, free);
                 if (chunk > 0)
                 {
-                    if (p.S.Funds < rig.World.Tuning.Album.TrackCost * chunk) return 14; // save up
+                    if (Money.Available(p.S) < rig.World.Tuning.Album.TrackCost * chunk) return 14; // save up
                     var keys = plan.ToRecord.Take(chunk).ToList();
                     var takes = keys.Select(k => p.Raw(k, pct, "studio")).ToList();
                     var o = c.RecordForProject(p.S, plan.Project.Value, keys, takes);
@@ -351,9 +351,9 @@ namespace GigSim
                 var date = c.EarliestRelease(p.S, id);
                 if (last.HasValue) date = Later(date, last.Value.AddDays(21));
                 p.S = c.ScheduleSingle(p.S, id, null, date).State;
-                if (spec.Promote && p.S.Funds >= t.CampaignSmallCost) p.S = c.Promote(p.S, id, PromotionKind.CampaignSmall).State;
-                if (spec.Pitch && p.S.Funds >= t.RadioPitchCost) p.S = c.Promote(p.S, id, PromotionKind.RadioPitch).State;
-                if (spec.Big && !last.HasValue && p.S.Funds >= t.CampaignBigCost + t.VideoCost)
+                if (spec.Promote && Money.Available(p.S) >= t.CampaignSmallCost) p.S = c.Promote(p.S, id, PromotionKind.CampaignSmall).State;
+                if (spec.Pitch && Money.Available(p.S) >= t.RadioPitchCost) p.S = c.Promote(p.S, id, PromotionKind.RadioPitch).State;
+                if (spec.Big && !last.HasValue && Money.Available(p.S) >= t.CampaignBigCost + t.VideoCost)
                 {
                     p.S = c.Promote(p.S, id, PromotionKind.CampaignBig).State;
                     p.S = c.Promote(p.S, id, PromotionKind.Video).State;
@@ -382,7 +382,7 @@ namespace GigSim
                 var rel = c.FinalizeProject(p.S, proj.Id, albumDate);
                 p.S = rel.State;
                 var at = rig.World.Tuning.Album;
-                if (spec.Promote && p.S.Funds >= at.CampaignSmallCost) p.S = c.PromoteAlbum(p.S, rel.Value.Id, spec.Big && p.S.Funds >= at.CampaignBigCost ? PromotionKind.CampaignBig : PromotionKind.CampaignSmall).State;
+                if (spec.Promote && Money.Available(p.S) >= at.CampaignSmallCost) p.S = c.PromoteAlbum(p.S, rel.Value.Id, spec.Big && Money.Available(p.S) >= at.CampaignBigCost ? PromotionKind.CampaignBig : PromotionKind.CampaignSmall).State;
             }
             catch (InvalidOperationException)
             {

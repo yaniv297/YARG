@@ -62,7 +62,7 @@ namespace BandCareer.Sim
         public string Kind;
         /// <summary>The flat fee, or the guarantee. 0 under a door split.</summary>
         public int Fee;
-        /// <summary>The band's share of ticket money (0 for a flat fee).</summary>
+        /// <summary>The band's share of ticket money (0 for a flat fee). On a promoter-backed night (T143) it is the one number a booking agent or a promoter who remembers the band can improve later.</summary>
         public double Share;
         /// <summary>The ticket price, pounds. 0 at a flat-fee pub.</summary>
         public int Ticket;
@@ -77,7 +77,14 @@ namespace BandCareer.Sim
 
     public static class DealKinds
     {
-        public const string Flat = "flat", Guarantee = "guarantee", Door = "door";
+        /// <summary>T143: Promoter = a promoter carries every cost of the night and pays the band a share of the ticket money.</summary>
+        public const string Flat = "flat", Guarantee = "guarantee", Door = "door", Promoter = "promoter";
+    }
+
+    /// <summary>12-16 S6 ruling: who paid a cost. Only the band pays today; a label deal, a crowdfunding campaign or a promoter later.</summary>
+    public static class Payers
+    {
+        public const string Band = "band", Label = "label", Crowdfunding = "crowdfunding", Promoter = "promoter";
     }
 
     public static class LedgerKinds

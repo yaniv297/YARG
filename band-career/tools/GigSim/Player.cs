@@ -50,6 +50,13 @@ namespace GigSim
         public readonly List<GigLine> Log = new List<GigLine>();
         public int GapDays = 7;
         public int Ahead = 3;
+        /// <summary>
+        /// T143: "auto" = self-promoted unless the night could cost more than half the money available (or more than there is),
+        /// then promoter-backed; "never" = the old way (a hall the band can't cover is refused); "always" = promoter-backed
+        /// wherever there is one. Set for every player by --promoter.
+        /// </summary>
+        public static string PromoterMode = "auto";
+        public int PromoterGigs, SelfGigs;
 
         Career C => R.Career;
 
@@ -133,8 +140,17 @@ namespace GigSim
             // The date nearest the target, never earlier (a player keeps a steady cadence); none in the window = ask later.
             var later = dates.Where(d => d.Day >= targetDay).ToList();
             if (later.Count == 0) return null;
-            var o = C.RequestBooking(S, venueId, later[0]);
-            if (o.Value.Accepted) S = o.State;
+            var est = C.EstimateGig(S, venueId, later[0]);
+            int available = Money.Available(S);
+            bool backed = est.Promoter != null && (PromoterMode == "always" || (PromoterMode == "auto" && est.MaxLoss > available / 2));
+            var o = C.RequestBooking(S, venueId, later[0], backed);
+            if (o.Value.Accepted)
+            {
+                S = o.State;
+                if (backed) PromoterGigs++;
+                else if (est.Promoter != null) SelfGigs++;
+            }
+
             return o.Value;
         }
 

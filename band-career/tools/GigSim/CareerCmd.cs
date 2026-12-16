@@ -700,7 +700,7 @@ namespace GigSim
             var bside = unreleased.Where(e => e.Song.Key != pick.Song.Key).OrderBy(e => Rng.For(p.Seed, "bside", p.S.Today.Day, e.Song.Key).NextDouble()).First();
 
             int need = t.RecordingCost + (promoteSmall ? t.CampaignSmallCost : 0) + (pitch ? t.RadioPitchCost : 0) + (big ? t.CampaignBigCost : 0) + (video ? t.VideoCost : 0);
-            if (p.S.Funds < need) return 14; // save up, try again in two weeks
+            if (Money.Available(p.S) < need) return 14; // save up, try again in two weeks
 
             var takes = new List<RawSlotResult> { p.Raw(pick.Song.Key, pct, "studio"), p.Raw(bside.Song.Key, pct, "studio") };
             var session = c.RecordSingle(p.S, pick.Song.Key, bside.Song.Key, takes);

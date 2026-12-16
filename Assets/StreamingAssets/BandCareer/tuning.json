@@ -757,6 +757,7 @@
     "statureTicketMax": 0.3,
     "statureFromFans": 100,
     "statureFullFans": 10000,
+    "promoterShare": 0.05,
     "merchLocal": 0.25,
     "merchCasual": 0.5,
     "merchEstablished": 1.5,

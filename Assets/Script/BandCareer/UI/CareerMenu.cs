@@ -326,8 +326,12 @@ namespace BandCareer.Game.UI
             }
         }
 
+        /// <summary>Whether the button being dealt with now is one that's held, after its first press.</summary>
+        public bool Repeating { get; private set; }
+
         private void Press(MenuAction action, bool repeat)
         {
+            Repeating = repeat;
             // One press is one section, however long it's held or the next one takes to draw.
             if (repeat && Current?.Tab != CareerTab.None) return;
             if (_needsDraw) return; // the screen is about to change; a second press belongs to the next one

@@ -27,6 +27,9 @@ namespace BandCareer.Game.UI
         private List<Release> _records = new List<Release>();
         private bool _albumsOnly;
         private int? _selected;
+        private const float HeldStep = 0.14f;
+
+        private float _movedAt;
         private int _index;
         private float _at;
         private RectTransform _shelf, _words, _rail;
@@ -74,12 +77,15 @@ namespace BandCareer.Game.UI
             bool mixed = Out().Any(CareerAlbums.IsAlbum) && Out().Any(r => !CareerAlbums.IsAlbum(r));
             if (mixed) yield return new CareerButton(MenuAction.Blue, _albumsOnly ? "SinglesToo" : "AlbumsOnly", Switch);
             yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(BestKnown(Selected)?.SongKey)));
-            yield return new CareerButton(MenuAction.Left, "OlderNewer", () => Move(-1, false));
-            yield return new CareerButton(MenuAction.Right, "OlderNewer", () => Move(1, false));
+            yield return new CareerButton(MenuAction.Left, "OlderNewer", () => Move(-1, Host.Repeating));
+            yield return new CareerButton(MenuAction.Right, "OlderNewer", () => Move(1, Host.Repeating));
         }
 
         public override void Move(int step, bool repeat)
         {
+            // Held down, it goes past slowly enough to see the covers.
+            if (repeat && Time.unscaledTime < _movedAt + HeldStep) return;
+            _movedAt = Time.unscaledTime;
             int next = _index + step;
             if (next < 0 || next >= _records.Count)
             {

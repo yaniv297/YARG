@@ -943,3 +943,11 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **The player can take a support act too.** An unknown band you took on the road may become much bigger than you.
 - **Shared tours stay in both bands' histories** and are remembered: support someone early, invite them to share a bill ten years later.
 - Built in the second touring stage, with festivals (needs the artist roster; relationships deepen with the living world).
+
+## Touring, second grilling, round 2 (Yaniv + ChatGPT, 2026-12-16)
+- **On a simulated night** ordinary things happen (sell-outs, new fans, money, a song going down well). The truly memorable nights, and a song's big breakthrough on stage, only happen when the player plays.
+- **Whole-show simulation is for tours of four or more dates.** Single gigs and home shows keep the two-song minimum. Real residencies could qualify later.
+- **Nights that must be played:** opening, closing, live debuts, the first show in a new country, and a real step up in venue size (200 to 220 is not one; placeholder: half as big again as the biggest so far, or the next venue tier). They're marked in the planner, with the playing time the tour asks for.
+- **Touring the catalogue** has no penalty, just less excitement, press and promoter interest than a new release. **A comeback is absence from the stage,** not from the studio: a band that tours constantly without new records isn't coming back, and one that hasn't played for years is, even if it released records meanwhile.
+- **Tour posters:** made from the album cover, name and dates, or the player's own image. Catalogue tours use band artwork. Support and co-headline tours show the other artists with the right billing.
+- **Changing a booked tour:** dates can be added (gaps, extra nights, more at the end), limited by free venues, demand, travel and money. Dropping a date costs a fee and goodwill in that city, less with more notice.

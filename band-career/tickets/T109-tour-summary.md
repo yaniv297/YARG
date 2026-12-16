@@ -8,3 +8,6 @@ A read model per trip: dates, crowds, sell-outs, money (estimate vs actual), the
 - [ ] A tour's summary names a surprising city, a standout song and where the audience grew
 - [ ] Money compares the estimate at confirmation with what was paid and earned
 - [ ] The summary never says whether the tour succeeded or failed
+- [ ] 12-16: the tour is kept for good with its name, record, artwork, dates, cities and countries, total attendance, setlists, earnings, notable nights and where it grew the audience
+
+Rulings: DECISIONS "Touring, second grilling" (both rounds); they win over the spec.

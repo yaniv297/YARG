@@ -9,6 +9,8 @@ tickets: BOARD.md (T100-T125)
 
 # S5: The road
 
+> **Read with it:** DECISIONS.md "Touring, second grilling" (both rounds), "Support and co-headline tours" and "Setlist variety and extra nights" (2026-12-16). They win where they differ. France is its own region.
+
 ## Problem Statement
 
 Today every band lives in London and only ever plays London. S2 already knows that most of a band's listeners live somewhere else: release fans are split 15% London and the rest "elsewhere", one pool per scene, with nowhere to go. A band whose third album became a cult record in Scandinavia can't go and find out what that means.

@@ -9,3 +9,6 @@ Any venue anywhere can be requested; same acceptance rule on the forecast there 
 - [ ] A band with a big region pool there is accepted at a bigger venue than at an unknown city of the same size
 - [ ] A Manchester gig from London is a day out; a Berlin gig adds travel days and costs
 - [ ] A "closed, historic" venue (CBGB, the Haçienda) can be requested and booked like any other
+- [ ] 12-16: a promoter abroad may carry the show's risk when there's a reason to believe in the band (listeners nearby, a good last show, press); travel stays the band's; all costs are shown before committing
+
+Rulings: DECISIONS "Touring, second grilling" (both rounds); they win over the spec.

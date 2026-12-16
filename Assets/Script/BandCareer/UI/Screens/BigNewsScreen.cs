@@ -8,8 +8,11 @@ using YARG.Core.Input;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>A gig to remember, on its own under the lights before the report: a first sell-out, a first singalong, a crowd like never before.</summary>
-    public sealed class BigNightScreen : CareerScreen
+    /// <summary>
+    /// Something to remember, on its own under the lights: a first sell-out or singalong, a crowd like never before, a record
+    /// the papers liked, the first time on the radio. What's underneath it, a gig's report or the week, comes after.
+    /// </summary>
+    public sealed class BigNewsScreen : CareerScreen
     {
         private const float Width = CareerTheme.Width - 2f * CareerTheme.Margin, CountSeconds = 1.6f, ArtSize = 250f;
 
@@ -20,21 +23,16 @@ namespace BandCareer.Game.UI
 
         private static Sprite _beam;
 
-        private readonly GigResult _gig;
-        private readonly List<BigNews> _news;
+        private readonly BigStory _story;
         private readonly List<RectTransform> _lights = new List<RectTransform>();
         private float? _start;
         private TextMeshProUGUI _count;
         private CareerMedia _media;
 
-        public override string Title => CareerApp.World.City.Venue(_gig.Record.VenueId)?.Name ?? "";
-        public override string Eyebrow => CareerApp.LongDate(_gig.Record.Date) + ", Year " + _gig.Record.Date.Year;
+        public override string Title => _story.Where;
+        public override string Eyebrow => _story.When;
 
-        public BigNightScreen(GigResult gig, List<BigNews> news)
-        {
-            _gig = gig;
-            _news = news;
-        }
+        public BigNewsScreen(BigStory story) => _story = story;
 
         protected override void Build(RectTransform body)
         {
@@ -56,20 +54,20 @@ namespace BandCareer.Game.UI
             }
 
             Sway();
-            var main = _news[0];
+            var main = _story.News[0];
             var title = Line(body, main.Title, new TextStyle("Barlow-Bold", 112f), CareerTheme.Pink, 40f, 140f);
             title.enableAutoSizing = true;
             title.fontSizeMin = 60f;
             title.fontSizeMax = 112f;
             Line(body, main.Body, new TextStyle(CareerTheme.Quote.Font, 34f), CareerTheme.Title, 196f, 130f, 1300f);
 
-            // The crowd, beside the song when it's about one.
-            string song = _news.Select(n => n.SongKey).FirstOrDefault(k => k != null);
-            float shift = 0f;
-            if (song != null && CareerApp.State.Repertoire.TryGetValue(song, out var entry))
+            // The number, beside the cover or the song when it's about one. A single picture of its own stands in the middle.
+            var about = _story.News.FirstOrDefault(n => n.Album != null || n.SongKey != null);
+            string song = about?.SongKey;
+            float shift = _story.Number != null && about != null ? 190f : 0f, x = shift > 0f ? Width / 2f - shift - ArtSize : (Width - ArtSize) / 2f;
+            if (about?.Album != null) CareerAlbums.Cover(body, x, 352f, ArtSize, about.Album);
+            else if (song != null && CareerApp.State.Repertoire.TryGetValue(song, out var entry))
             {
-                shift = 190f;
-                float x = Width / 2f - shift - ArtSize;
                 var art = Ui.Rect(body, "Art").gameObject.AddComponent<RawImage>();
                 art.raycastTarget = false;
                 art.rectTransform.Place(x, 352f, ArtSize, ArtSize);
@@ -77,13 +75,15 @@ namespace BandCareer.Game.UI
                 Ui.Text(body, "Song", entry.Song.Title, CareerTheme.Heading, CareerTheme.Bright, TextAlignmentOptions.Top).rectTransform.Place(x - 120f, 352f + ArtSize + 10f, ArtSize + 240f, 42f);
             }
 
-            _count = Line(body, "", new TextStyle("Barlow-Bold", 190f), CareerTheme.Bright, 336f, 230f, 800f, shift);
-            _count.overflowMode = TextOverflowModes.Overflow;
-            Line(body, (_gig.Record.SoldOut ? "people, and not a ticket left" : _gig.Record.Attendance == 1 ? "person came" : "people came"),
-                CareerTheme.Heading, CareerTheme.Text, 566f, 44f, 900f, shift);
+            if (_story.Number != null)
+            {
+                _count = Line(body, "", new TextStyle("Barlow-Bold", 190f), CareerTheme.Bright, 336f, 230f, 800f, shift);
+                _count.overflowMode = TextOverflowModes.Overflow;
+                Line(body, _story.Counted, CareerTheme.Heading, CareerTheme.Text, 566f, 44f, 900f, shift);
+            }
 
             float y = 690f;
-            foreach (var other in _news.Skip(1).Take(2))
+            foreach (var other in _story.News.Skip(1).Take(2))
             {
                 Line(body, other.Title + ". " + other.Body, CareerTheme.Body, CareerTheme.Cyan, y, 72f, 1500f);
                 y += 76f;
@@ -111,7 +111,8 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            yield return new CareerButton(MenuAction.Green, "GigReport", Back);
+            if (_story.Opens == null) yield return new CareerButton(MenuAction.Green, _story.ButtonLabel ?? "Done", Back);
+            else yield return new CareerButton(MenuAction.Green, _story.ButtonLabel, () => Host.Replace(_story.Opens()));
         }
 
         public override void Tick()
@@ -126,12 +127,12 @@ namespace BandCareer.Game.UI
                 _lights[i].localRotation = Quaternion.Euler(0f, 0f, Lights[i].lean + Lights[i].sway * Mathf.Sin(Time.unscaledTime * Lights[i].speed * 2f + i * 1.7f));
         }
 
-        /// <summary>The crowd comes in, quickly at first.</summary>
+        /// <summary>The number comes in, quickly at first.</summary>
         private void Count()
         {
             if (_count == null || _start == null) return;
             float left = 1f - Mathf.Clamp01((Time.unscaledTime - _start.Value) / CountSeconds);
-            string text = CareerText.Number(Mathf.RoundToInt(_gig.Record.Attendance * (1f - left * left * left)));
+            string text = CareerText.Number(Mathf.RoundToInt(_story.Number.Value * (1f - left * left * left)));
             if (_count.text != text) _count.text = text;
         }
 

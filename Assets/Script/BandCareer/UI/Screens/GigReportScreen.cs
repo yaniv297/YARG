@@ -16,7 +16,7 @@ namespace BandCareer.Game.UI
         private readonly GigResult _gig;
         private readonly GigReportText _text;
         private readonly bool _justPlayed, _recovered;
-        private readonly List<BigNews> _news;
+        private readonly BigStory _story;
         private CareerList _list;
 
         public override string Title => _text.Headline;
@@ -31,7 +31,7 @@ namespace BandCareer.Game.UI
             _gig = gig;
             _justPlayed = justPlayed;
             _recovered = recovered;
-            _news = CareerNights.Of(gig);
+            _story = CareerBigNews.Of(gig);
             _text = Words.GigReport(CareerApp.World, CareerApp.State, gig);
         }
 
@@ -130,7 +130,7 @@ namespace BandCareer.Game.UI
         {
             yield return new CareerButton(MenuAction.Green, "Done", Back);
             if (_justPlayed) yield return new CareerButton(MenuAction.Yellow, "BookNext", () => Host.ShowVenue(_gig.Record.VenueId));
-            if (_news.Count > 0) yield return new CareerButton(MenuAction.Blue, "SeeHighlight", () => Host.Go(new BigNightScreen(_gig, _news)));
+            if (_story != null) yield return new CareerButton(MenuAction.Blue, "SeeHighlight", () => Host.Go(new BigNewsScreen(_story)));
         }
 
         public override Breakdown Numbers() => _gig.Breakdown;

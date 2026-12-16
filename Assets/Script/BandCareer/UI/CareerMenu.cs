@@ -143,16 +143,17 @@ namespace BandCareer.Game.UI
         /// <summary>Start, and the header's button.</summary>
         public void ContinueTime()
         {
+            var before = CareerApp.State;
             var result = CareerApp.Save.Run("continue", state => CareerApp.Career.Continue(state)).Value;
-            if (result.Reason == StopReason.WeekPassed)
+            if (result.Reason == StopReason.WeekPassed) Redraw();
+            else
             {
-                Redraw();
-                return;
+                // Time has stopped for a gig, or was already standing at one: that's what Home shows first.
+                GoTab(CareerTab.Home);
+                ((HomeScreen) Current).ShowNextGig();
             }
 
-            // Time has stopped for a gig, or was already standing at one: that's what Home shows first.
-            GoTab(CareerTab.Home);
-            ((HomeScreen) Current).ShowNextGig();
+            if (CareerBigNews.Since(before) is BigStory story) Go(new BigNewsScreen(story));
         }
 
         /// <summary>A gig has just been worked out: its report, with Home under it.</summary>
@@ -160,8 +161,7 @@ namespace BandCareer.Game.UI
         {
             GoTab(CareerTab.Home);
             Go(new GigReportScreen(gig.Result, true, recovered));
-            var news = CareerNights.Of(gig.Result);
-            if (news.Count > 0) Go(new BigNightScreen(gig.Result, news));
+            if (CareerBigNews.Of(gig.Result) is BigStory story) Go(new BigNewsScreen(story));
         }
 
         /// <summary>Live, at one venue.</summary>

@@ -11,7 +11,7 @@ Create a band that feels like it could have existed. After ten years, look back 
 Never an exercise in finding the optimal song by hidden stats. Releasing a difficult seven-minute song instead of a catchy single, because that's the artist you want to be, is a real choice. Chasing mainstream success with accessible, well-produced records is equally legitimate. The simulation responds to artistic choices; it doesn't dictate them.
 
 ## 3. Progress is the norm, stardom is special
-An engaged player making reasonable decisions should feel the career moving forward. Don't romanticise six years stuck in 200-capacity venues. Genre, musical choices, investment, exposure, reputation and luck shape the pace and scale of success, and the player has real agency over them.
+An engaged player making reasonable decisions should feel the career moving forward. Don't romanticise six years stuck in 200-capacity venues. Genre, musical choices, investment, exposure, reputation and luck shape the pace and scale of success, and the player has real agency over them. **A player who does well (strong songs, the right singles, good playing, smart investment, real ambition) should be able to reach a genuinely successful career; luck shapes when and how, not whether.**
 
 ## 4. Every save tells a different story
 Not just different numbers. The same record can be a breakthrough in one career and an overlooked cult favourite in another. Different artists, promoters, critics, festivals and countries enter the band's history. The world makes memorable coincidences, setbacks, opportunities and connections.

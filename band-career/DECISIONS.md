@@ -927,3 +927,10 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **Making a record takes time by what it needs:** new recordings and their demands, not a fixed length. Songs already recorded (earlier singles) save time. EPs and home recordings stay quick. The band can tour while a finished record waits for its date.
 - **What touring does for a record:** people who hear a song live look it up, local radio and press notice the band in town, and the record keeps more of the public's attention. Never a flat multiplier.
 - **France is its own region.**
+
+## Setlist variety and extra nights (Yaniv + ChatGPT, 2026-12-16)
+- **Devoted fans care what you play; casual listeners don't.** Casual: the hits. Established: hits, album tracks, new material. Devoted: deep cuts, B-sides, forgotten favourites, unexpected returns.
+- **The same set only matters to people who have already seen it.** Playing one set all round a tour is fine (nearly everyone sees it for the first time). Playing it again in the same city or venue slowly lowers devoted fans' excitement and how often they come back. They never love the band less for it. Strongest on repeated nights at one venue.
+- **Rewarded:** a song not played for years, a loved B-side, songs from an overlooked album, a different encore, an unexpected live debut, going back to a neglected era. A good reason to master more than the hits.
+- **Extra nights:** when a show sells out, the promoter may offer another date. Risky: selling out in hours isn't the same as selling the last ticket that afternoon. The second crowd is people who missed out, newly interested listeners, devoted fans coming twice, and whoever promotion brings. The offer shows the estimated crowd and the money at stake.
+- **"Two nights, two setlists"** can be announced, which gives devoted fans a reason to buy both.

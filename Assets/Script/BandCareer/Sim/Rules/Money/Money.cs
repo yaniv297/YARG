@@ -31,10 +31,10 @@ namespace BandCareer.Sim
         }
 
         /// <summary>Pays for a purchase, or throws if it isn't affordable after commitments.</summary>
-        internal static void Spend(CareerState s, string kind, int cost, string what, int? recording = null, int? release = null, int? project = null, int? promotion = null)
+        internal static void Spend(CareerState s, string kind, int cost, string what, int? recording = null, int? release = null, int? project = null, int? promotion = null, int? booking = null)
         {
             if (Available(s) < cost) throw new InvalidOperationException("not enough money for " + what);
-            Record(s, kind, -cost, recording: recording, release: release, project: project, promotion: promotion);
+            Record(s, kind, -cost, recording: recording, release: release, project: project, promotion: promotion, booking: booking);
         }
 
         /// <summary>An unforeseen bill: as much as the band has available, so it never eats money set aside. Returns what was paid.</summary>

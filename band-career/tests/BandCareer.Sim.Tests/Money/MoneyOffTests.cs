@@ -21,7 +21,7 @@ namespace BandCareer.Sim.Tests
         /// <summary>Money fields, now and from session 2 on. None of these names is used for anything but money.</summary>
         private static readonly string[] MoneyFields =
         {
-            "Funds", "NextMoneyId", "Ledger", "Commitments", "Deal", "Income", "Fee", "Costs", "Merch", "Promotions",
+            "Funds", "NextMoneyId", "Ledger", "Commitments", "Deal", "PromoSpend", "Income", "Fee", "Costs", "Merch", "Promotions",
             "Studio", "PaidBy", "Producer", "Shortcoming", "RecordingCost", "Milestones",
         };
 

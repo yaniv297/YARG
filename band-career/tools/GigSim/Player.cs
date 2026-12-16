@@ -56,6 +56,9 @@ namespace GigSim
         /// wherever there is one. Set for every player by --promoter.
         /// </summary>
         public static string PromoterMode = "auto";
+        /// <summary>T145: share of the money available spent on promoting each show above a pub (--showpromo 0.1).</summary>
+        public static double ShowPromo = 0;
+        public int PromoSpent;
         public int PromoterGigs, SelfGigs;
 
         /// <summary>
@@ -165,6 +168,12 @@ namespace GigSim
                 S = o.State;
                 if (backed) PromoterGigs++;
                 else if (est.Promoter != null) SelfGigs++;
+                int promo = C.World.City.Venue(venueId).Tier < 2 ? 0 : (int) (ShowPromo * Math.Max(0, Money.Available(S)));
+                if (promo >= 10)
+                {
+                    S = C.PromoteShow(S, o.Value.Booking.Id, promo);
+                    PromoSpent += promo;
+                }
             }
 
             return o.Value;

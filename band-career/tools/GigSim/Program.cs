@@ -44,6 +44,7 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
                 var a = Args.Parse(argv);
                 var rig = Rig.Load(a.Get("root", null));
                 Player.PromoterMode = a.Get("promoter", "auto"); // T143: auto, never, always
+                Player.ShowPromo = double.Parse(a.Get("showpromo", "0"), System.Globalization.CultureInfo.InvariantCulture); // T145, any command that books gigs
                 switch (argv[0])
                 {
                     case "gig": return GigCmd.Run(rig, a);

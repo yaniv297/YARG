@@ -901,3 +901,4 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **Show promotion (Yaniv):** spending on a show brings more people, above all newcomers who aren't regulars or fans yet. Part of T131.
 - **Tours cost money (Yaniv):** transport, accommodation, crew, production, bundled into one tour cost with a stripped-down or elaborate choice; no managing individual staff (S5).
 - **Equipment and rehearsal rooms:** optional, lightly. Home rehearsal is always free; no durability or repairs. Nothing here touches YARG scoring.
+- **Gigging alone has a natural limit (Yaniv):** a band can gig forever, spend nothing and pile up money, but without records or spending its income and reach level off. Growth past that comes from recording and investing. (The gigs-only plateau after T144 is intended.)

@@ -29,6 +29,19 @@ namespace BandCareer.Sim
         /// </summary>
         public double PromoterShare = 0.05;
 
+        /// <summary>
+        /// T145: promoting a show. Newcomers who hear of it and want to come = ShowPromoReach x pounds ^ ShowPromoPower x how well
+        /// the band fits the people it reaches (1 at ShowPromoFit). No cap, but every pound does a little less, and money spent on
+        /// other shows here in the last ShowPromoDays counts as already spent (the same people saw those posters).
+        /// </summary>
+        public double ShowPromoReach = 2;
+        public double ShowPromoPower = 0.7;
+        public double ShowPromoFit = 0.35;
+        public double ShowPromoDays = 60;
+        /// <summary>T145: the casual fans who'd have missed it: up to this much more of them, half of it at ShowPromoFansHalf pounds.</summary>
+        public double ShowPromoFans = 0.25;
+        public double ShowPromoFansHalf = 400;
+
         // ---- Merch (T128): pounds a head after merch costs ----
         public double MerchLocal = 0.25;
         public double MerchCasual = 0.5;

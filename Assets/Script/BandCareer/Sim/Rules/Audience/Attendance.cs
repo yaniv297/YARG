@@ -35,6 +35,11 @@ namespace BandCareer.Sim
                 buzz = DecayedBuzz(t, state.Buzz, state.Today, date);
             }
 
+            // MONEY T145: what the band spent on promoting this show
+            var show = state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venue.Id && b.Date == date && b.PromoSpend > 0);
+            double promoFans = show == null ? 0 : ShowPromo.FansLift(t.Money, show.PromoSpend);
+            var promoted = show == null ? new Dictionary<string, double>() : ShowPromo.Newcomers(world, state, show.PromoSpend, ShowPromo.Recent(world, state, show));
+
             // ---- friends and family ----
             var demand = new List<CrowdSegment>();
             var friendsPart = bd.Add("Friends and family", 0);
@@ -88,7 +93,7 @@ namespace BandCareer.Sim
                 double est = (fans.Established + fans.EstablishedDormant * dormantShare) * pEst * (a.DevFloor + (1 - a.DevFloor) * aff) * estFatigue;
                 dev *= tour;
                 est *= tour;
-                cas *= tour;
+                cas *= tour * (1 + promoFans);
                 fansTotal += dev + est + cas;
                 var p = fanPart.Add(scene.Id, dev + est + cas, "affinity " + aff.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
                 if (scene.LiveCommitment != 1) p.Add("live commitment", scene.LiveCommitment);
@@ -143,10 +148,14 @@ namespace BandCareer.Sim
                 double come = WordOfMouth.ComeShare(world, venue, scene.Id);
                 double brought = come * WordOfMouth.Expected(world, state, state.TalkFriends, scene.Id, date, forecast);
                 double curious = come * repFactor * WordOfMouth.Expected(world, state, state.TalkCurious, scene.Id, date, forecast);
+                promoted.TryGetValue(scene.Id, out var heard);
+                heard *= repFactor * (a.CasFloor + (1 - a.CasFloor) * venue.Affinity(scene.Id));
+                curious += heard;
                 if (brought + curious <= 0) continue;
                 var p = talkPart.Add(scene.Id, brought + curious);
                 p.Add("friends of fans", brought);
-                p.Add("curious newcomers", curious);
+                p.Add("curious newcomers", curious - heard);
+                if (heard > 0) p.Add("show promotion", heard, show.PromoSpend + " pounds");
                 talkPart.Value += brought + curious;
                 demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Brought });
                 raw.Add(brought);

@@ -951,3 +951,8 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 - **Touring the catalogue** has no penalty, just less excitement, press and promoter interest than a new release. **A comeback is absence from the stage,** not from the studio: a band that tours constantly without new records isn't coming back, and one that hasn't played for years is, even if it released records meanwhile.
 - **Tour posters:** made from the album cover, name and dates, or the player's own image. Catalogue tours use band artwork. Support and co-headline tours show the other artists with the right billing.
 - **Changing a booked tour:** dates can be added (gaps, extra nights, more at the end), limited by free venues, demand, travel and money. Dropping a date costs a fee and goodwill in that city, less with more notice.
+
+## Festivals (Yaniv, 2026-12-16; adds to "Touring and festivals, round 1")
+- **Festivals are a major part of touring** and join the first touring version: trying for a slot, playing the set to a moving crowd, the lineup poster, the festival's history with the band. Big invitations, last-minute slots and backstage stories come with events (S4).
+- **They match the real ones:** roughly their real dates, so mostly summer, and each with its own identity.
+- **Two ways in:** the festival offers a slot, or the band tries for one itself. Any festival can be tried, not only small ones (replaces the spec's 15,000-a-day limit); the bigger it is next to the band, the lower the odds, and a "no" means not until next year's edition.

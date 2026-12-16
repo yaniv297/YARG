@@ -215,7 +215,7 @@ namespace BandCareer.Save
             foreach (var r in s.Recordings)
             {
                 if (r == null) continue;
-                r.Scenes ??= new Dictionary<string, RecordingAudience>();
+                r.Scenes ??= new Dictionary<string, RecordingAudience>(); // T141 PendingFromAlbum, LastNewFromAlbum: missing = 0, nothing to fix
                 r.WeeklyListens ??= new List<int>();
                 r.Moments ??= new List<RecordingMoment>();
             }

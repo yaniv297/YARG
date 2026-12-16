@@ -171,6 +171,7 @@ namespace BandCareer.Sim
                         var ra = tracks[i].In(sc);
                         ra.PendingFans += fanHeard;
                         ra.Pending += publicHeard;
+                        ra.PendingFromAlbum += Math.Max(0, publicHeard); // T141
                     }
 
                     // 7. Listens: first plays of the new, whole-record plays of the committed and the core.
@@ -306,7 +307,10 @@ namespace BandCareer.Sim
             return reach;
         }
 
-        /// <summary>A single's listeners look up the album it's on: a share of its newly engaged, and on release week of everyone engaged with it.</summary>
+        /// <summary>
+        /// A single's listeners look up the album it's on: a share of its newly engaged, and on release week of everyone engaged with it.
+        /// T141: only those who found the song some other way; people who came to it from an EP or album already know the record.
+        /// </summary>
         private static Dictionary<string, double> SingleSpill(World world, CareerState s, List<Recording> tracks, List<string> scenes, bool firstWeek)
         {
             var t = world.Tuning.Album;
@@ -319,7 +323,7 @@ namespace BandCareer.Sim
                 foreach (var kv in rec.Scenes)
                 {
                     if (!scenes.Contains(kv.Key)) continue;
-                    double newlyEngaged = kv.Value.LastNewListeners * Listening.Like(rt, Listening.Appeal(world, s, rec, kv.Key));
+                    double newlyEngaged = Math.Max(0, kv.Value.LastNewListeners - kv.Value.LastNewFromAlbum) * Listening.Like(rt, Listening.Appeal(world, s, rec, kv.Key));
                     double v = t.SingleSpill * (newlyEngaged + (firstWeek ? kv.Value.Engaged + kv.Value.Core : 0));
                     if (v > 0) res[kv.Key] = (res.TryGetValue(kv.Key, out var x) ? x : 0) + v;
                 }

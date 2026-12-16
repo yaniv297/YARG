@@ -433,6 +433,11 @@ namespace GigSim
             m["tracks"] = Tab(string.Join(" | ", (n.Picks ?? new List<string>()).Take(3).Select(k => rig.Song(k).Title)));
             // 12-16 hits: every released recording's best week and true home-scene quality (peak:quality, space-separated).
             m["song_peaks"] = string.Join(" ", rel.Select(r => r.PeakListens + ":" + D(n.Ranked.FirstOrDefault(x => x.Key == r.SongKey)?.Q ?? 0, "0.000")));
+            // 12-16 T141: unique people, not plays: who has heard the EP/album, who committed to it, and the released tracks' reach
+            // (fans + public who heard each, summed over tracks).
+            m["album_heard"] = D(albums.Sum(r => r.Album.Scenes.Values.Sum(x => x.FansHeard + x.PublicHeard)), "0");
+            m["album_committed_ever"] = D(albums.Sum(r => r.Album.Scenes.Values.Sum(x => x.CommittedEver)), "0");
+            m["tracks_heard"] = D(rel.Sum(r => r.Scenes.Values.Sum(x => x.FansHeard + x.PublicAware)), "0");
         }
     }
 }

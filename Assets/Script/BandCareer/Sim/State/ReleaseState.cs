@@ -111,6 +111,8 @@ namespace BandCareer.Sim
         public double Pending;
         /// <summary>The band's fans who heard it on an EP or album this week (S3): counted next Monday as fans hearing it.</summary>
         public double PendingFans;
+        /// <summary>T141: of <see cref="Pending"/>, the contacts an EP or album handed on (its listeners who aren't fans).</summary>
+        public double PendingFromAlbum;
         /// <summary>
         /// T78: the band's fans who already knew and liked the song from gigs when it came out (a snapshot taken in its
         /// first week: known x positive attachment), less those who have heard the record since. Null until the first week.
@@ -119,11 +121,17 @@ namespace BandCareer.Sim
         public double? LiveFans;
         public int LastListens;
         public int LastNewListeners;
+        /// <summary>
+        /// T141: of last Monday's new listeners, those who came to it from an EP or album (fans and public). They already
+        /// know the record, so they never look it up again as the single's listeners.
+        /// </summary>
+        public double LastNewFromAlbum;
 
         internal RecordingAudience Copy() => new RecordingAudience
         {
             FansHeard = FansHeard, PublicAware = PublicAware, Engaged = Engaged, Core = Core, Pending = Pending, PendingFans = PendingFans,
-            LiveFans = LiveFans, LastListens = LastListens, LastNewListeners = LastNewListeners,
+            PendingFromAlbum = PendingFromAlbum, LiveFans = LiveFans, LastListens = LastListens, LastNewListeners = LastNewListeners,
+            LastNewFromAlbum = LastNewFromAlbum,
         };
     }
 

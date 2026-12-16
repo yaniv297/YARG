@@ -16,7 +16,7 @@ namespace BandCareer.Sim.Tests
     public class EventsOffTests
     {
         /// <summary>SHA-256 of the run's final state JSON without the S4 fields, from the code before T54 (2026-12-15).</summary>
-        private const string PreS4Fingerprint = "ca98101c7459de5ea5eb807455dd4400cff09c7c0fd41078a87b626ca043f02d"; // 12-16 hits: release word of mouth slows beyond the band's circle (release.womBeyond; with it at 1 the run is the one before); gig word of mouth carries through people who LIKE the record (was: heard). Before that, 12-16: MONEY T128 deals and merch, T129 record income (the same run without its money fields is identical to before); T138 overplaying, T139 strangers expect known songs by venue size (wording left out)
+        private const string PreS4Fingerprint = "be18955b083b16cb2861fbccba23ee33c94a2f63378987c59bb4df54ffd2cf87"; // 12-16 T141: two new recording fields (PendingFromAlbum, LastNewFromAlbum); with them left out the run is identical (its single is not on its album). Before that, 12-16 hits: release word of mouth slows beyond the band's circle (release.womBeyond; with it at 1 the run is the one before); gig word of mouth carries through people who LIKE the record (was: heard). Before that, 12-16: MONEY T128 deals and merch, T129 record income (the same run without its money fields is identical to before); T138 overplaying, T139 strangers expect known songs by venue size (wording left out)
 
         /// <summary>
         /// The fields S4 adds to the state (and Message.VenueId, below): empty or null with events off. Everything else must be

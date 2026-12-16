@@ -139,6 +139,7 @@ namespace BandCareer.Sim
                     double rate = Math.Min(1, (current ? fr : catalogue) * FanTiers.Follow(world.Tuning, s, sc, deep: !current));
                     double fromRecord = aud.PendingFans > 0 && F > 0 ? Math.Exp(-aud.PendingFans / F) : 1;
                     aud.PendingFans = 0;
+                    double fansFromAlbum = unheardFans * (1 - fromRecord); // T141: unheard fans an EP or album reached
                     double notFollowing = (1 - rate) * (1 - extraFollow) * fromRecord;
                     // T78: fans who already know and like it from gigs are likelier to hear it early (reach, not liking).
                     aud.LiveFans ??= LiveFamiliar(s, rec, sc);
@@ -152,9 +153,12 @@ namespace BandCareer.Sim
                     double contacts = aud.Pending
                                       + (promo.TryGetValue(("public", sc), out var pc) ? pc : 0)
                                       + (radio.TryGetValue((rec.Id, sc), out var rc) ? rc : 0);
+                    double albumContacts = Math.Min(aud.PendingFromAlbum, contacts);
                     aud.Pending = 0;
+                    aud.PendingFromAlbum = 0;
                     double unheard = Math.Max(0, Wp - aud.PublicAware);
                     double publicNew = unheard * (1 - Math.Exp(-contacts / Wp));
+                    double publicFromAlbum = unheard * (1 - Math.Exp(-albumContacts / Wp)); // T141: reached by an EP or album (perhaps by other contacts too)
 
                     var groups = felt > 0 ? ChangeModel.SplitOf(ct, world.Scene(sc)) : default;
                     double likeFans = felt > 0 ? ChangeModel.FanLike(x => Like(t, x), appeal + t.FanWarmth, ct, groups, felt, 0) : Like(t, appeal + t.FanWarmth);
@@ -229,6 +233,7 @@ namespace BandCareer.Sim
 
                     aud.LastListens = (int) Math.Round(plays);
                     aud.LastNewListeners = (int) Math.Round(fanNew + publicNew);
+                    aud.LastNewFromAlbum = Math.Min(fanNew + publicNew, fansFromAlbum + publicFromAlbum);
                     listens += aud.LastListens;
                 }
 

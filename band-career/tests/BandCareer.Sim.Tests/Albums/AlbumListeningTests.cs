@@ -315,6 +315,54 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void OnlySingleListenersWhoFoundItElsewhereLookUpTheAlbum()
+        {
+            // T141: the album's listeners hear its single on the album; they must not come back to the album as "new single
+            // listeners looking it up". Someone who found the single another way (here word of mouth) still looks it up.
+            var c = NewCareer(NoLuck);
+            var keys = Keys("k", 8);
+            var s = Band(c, keys);
+            var start = c.StartProject(s, "Debut", ReleaseKind.Album);
+            s = Record(c, start.State, start.Value.Id, keys);
+            foreach (var k in keys) s = c.AddTrack(s, start.Value.Id, RecId(s, k)).State;
+            var friday = Project(s, start.Value.Id).LastSessionOn.Value.AddDays(14).OnOrAfter(DayOfWeek.Friday);
+            s = c.ScheduleSingle(s, RecId(s, "k3"), null, friday).State;
+            var fin = c.FinalizeProject(s, start.Value.Id, friday.AddDays(56));
+            s = FirstAlbumWeek(c, fin.State, fin.Value.Id);
+            s = Weeks(c, s, 3);
+
+            // Next Monday the single meets 20,000 contacts in every scene, all of its unheard fans already having heard it.
+            (double spill, double fresh, int plays) Monday(bool fromAlbum)
+            {
+                var x = s.Clone();
+                var rec = x.Recordings.Single(r => r.SongKey == "k3");
+                foreach (var sc in c.World.Scenes.Select(z => z.Id))
+                {
+                    var a = rec.In(sc);
+                    a.FansHeard = x.Fans.TryGetValue(sc, out var f) ? f.Everywhere : 0;
+                    a.LiveFans = 0;
+                    a.Pending = 20000;
+                    a.PendingFromAlbum = fromAlbum ? 20000 : 0;
+                }
+
+                var o = c.Continue(x, explain: true);
+                var album = o.Value.Breakdowns.Single().Parts.Single(p => p.Label == "albums").Parts.Single(p => p.Label == "album " + fin.Value.Id);
+                double spill = album.Parts.Where(p => p.Label.StartsWith("scene ")).SelectMany(p => p.Parts).Where(p => p.Label == "exposure")
+                    .SelectMany(p => p.Parts).Where(p => p.Label == "single spill").Sum(p => p.Value);
+                var after = o.State.Recordings.Single(r => r.SongKey == "k3");
+                return (spill, after.Scenes.Values.Sum(a => a.LastNewListeners), after.WeeklyListens.Last());
+            }
+
+            var looped = Monday(true);
+            var found = Monday(false);
+            TestContext.Out.WriteLine($"single spill: {looped.spill:0.0} from album listeners, {found.spill:0.0} from word of mouth; new single listeners {looped.fresh} / {found.fresh}");
+            Assert.That(looped.fresh, Is.GreaterThan(1000), "album listeners still hear and play the single");
+            Assert.That(looped.plays, Is.EqualTo(found.plays), "the single's plays don't depend on where its listeners came from");
+            Assert.That(found.spill, Is.GreaterThan(100), "people who found the single elsewhere look up its album");
+            Assert.That(looped.spill, Is.LessThan(found.spill * 0.01), "the album's own listeners are not sent back to it");
+        }
+
+        [Test]
         public void PromotionRaisesAlbumReachButNeverLiking()
         {
             var c = NewCareer(NoLuck);

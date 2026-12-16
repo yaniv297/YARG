@@ -2,14 +2,17 @@
 
 Ticket T14 (then the Windows half of T15). Written 2026-12-15 on the Mac, which has no Unity, so nothing below has been run on Windows yet. Paths are Windows paths unless they start with `band-career/` or `Assets/` (repo-relative).
 
-## 0. Before the laptop (on the Mac)
+## 0. Where things stand (2026-12-16)
 
-1. **Push the Mac's open work first.** On 2026-12-15 the Mac clone had uncommitted and untracked Band Career work that the laptop won't get from `fork/band-career-spike` (last pushed commit `10151b6`):
-   - untracked: `Assets/Script/BandCareer/Save/`, `Assets/Script/BandCareer/CareerSaves.cs`, `band-career/tests/BandCareer.Save.Tests/`, `band-career/specs/S2-records-screens.md`, `band-career/data-drafts/`, two reports;
-   - modified: the S2 Words/Listening/ReleaseTuning files, their tests, `DECISIONS.md`, T36.
+- **The rules of the game are built and tested. The screens aren't:** there is no career screen yet, only the spike's plain dialogs, and no Band Career code has ever been compiled in Unity. Today's goal is a working build and the 12 spike checks, not a playable career. The screens (section 7) make it playable.
+- Use branch `band-career-spike`. Touring is being built on the Mac on `band-career-road`; leave `Sim/` rules to the Mac and work on the Unity side here, so the two don't collide. Fix a compile error in `Sim/` or `Save/` if you must, as its own small commit, and say so.
+- The repo is a public personal fork. Commit as `yaniv297 <yanivb297@gmail.com>` (set it with `git config --local`). Push only when Yaniv asks, to `band-career-spike` on his fork only. No issues, no PRs.
 
-   Without that push there is no T15 code or Save tests on the laptop. Ask Claude on the Mac to commit and push it.
-2. **The private repo question** (T14). `github.com/yaniv297/YARG` is public and `band-career-spike` is already on it. Decide whether that stays before the first push from the laptop.
+### First message for Claude Code on the laptop
+
+Install Git and Claude Code first, then paste this:
+
+> This is my hobby project, Band Career, a career mode in my own YARG fork. I have a fresh Windows laptop. Clone https://github.com/yaniv297/YARG.git, branch band-career-spike, to C:\dev\YARG (section 2 of the runbook says how), then read band-career/LAPTOP-DAY.md, band-career/SPIRIT.md and band-career/SPIKE.md. Take me through LAPTOP-DAY.md from section 1. Do everything you can yourself and tell me in short plain words what I have to click. Goal for today: the game builds and the 12 spike checks pass. Don't start on screens before that. Commit locally, push only when I ask.
 
 ## 1. Install
 
@@ -33,13 +36,16 @@ Ticket T14 (then the Windows half of T15). Written 2026-12-15 on the Mac, which 
 
 1. Clone to a short path (Unity's `Library` paths get long):
    ```
+   set GIT_LFS_SKIP_SMUDGE=1
    git clone -b band-career-spike --recursive https://github.com/yaniv297/YARG.git C:\dev\YARG
+   set GIT_LFS_SKIP_SMUDGE=
    cd C:\dev\YARG
+   git config --local lfs.url https://github.com/YARC-Official/YARG.git/info/lfs
    git lfs pull
    git submodule update --init --recursive
    git config --local include.path ../.gitconfig
    ```
-   The last line applies the repo's own `.gitconfig` (LF in, native out, blame-ignore file).
+   (Command Prompt syntax; in PowerShell use `$env:GIT_LFS_SKIP_SMUDGE=1` and `Remove-Item Env:GIT_LFS_SKIP_SMUDGE`.) The art comes from the original YARG, so it doesn't use up the fork's storage. The last line applies the repo's own `.gitconfig` (LF in, native out, blame-ignore file).
 2. Check the clone:
    - `git submodule status` shows `0ddc66675b13b7abe514ab0e8c966407390d971f YARG.Core`. There's one submodule: `YARG.Core` at the repo root, from `https://github.com/YARC-Official/YARG.Core` (its `.gitmodules` name says `Assets/Plugins/YARG.Core`, ignore that). YARG.Core has no submodules of its own.
    - `YARG.Core\YARG.Core\package.json` exists. `Packages/manifest.json` loads it as `"in.yarg.core": "file:../YARG.Core/YARG.Core"`, so without the submodule the whole project fails to resolve.
@@ -124,7 +130,7 @@ Now, on laptop day:
    cd C:\dev\YARG
    dotnet test band-career/tests/BandCareer.Save.Tests
    ```
-   Expect 33 passing (Mac, 2026-12-15). They run on real SQLite files, so this also checks Windows file locking.
+   Expect 40 passing (Mac, 2026-12-16). They run on real SQLite files, so this also checks Windows file locking.
 
 Later, once it's wired in (T17 / T21), and not before:
 
@@ -140,15 +146,15 @@ Needs nothing but a song scan. After YARG starts, the log should say `Band Caree
 
 From `C:\dev\YARG`:
 
-1. `dotnet test band-career/tests/BandCareer.Sim.Tests`. Expect the same count as the last Mac run (272 on 2026-12-15; it grows as tickets land; the last commit message or BOARD says the current number). The project copies `Assets/StreamingAssets/BandCareer/**/*.json` in as live data, so this also proves the data files came through the clone.
+1. `dotnet test band-career/tests/BandCareer.Sim.Tests`. Expect the same count as the last Mac run (586 on 2026-12-16; it grows as tickets land; the last commit message or BOARD says the current number). The project copies `Assets/StreamingAssets/BandCareer/**/*.json` in as live data, so this also proves the data files came through the clone.
 2. GigSim, Release build:
    ```
    dotnet run --project band-career/tools/GigSim -c Release -- scenarios --seeds 5 > gigsim-scenarios.txt
    dotnet run --project band-career/tools/GigSim -c Release -- gig --venue windmill --top indie:8 --seed 7 --summary
    ```
-   GigSim is deterministic, so the laptop must match the Mac exactly. On the Mac (2026-12-15):
-   - `scenarios --seeds 5`: 9 PASS and `3 flag(s).`, the flags being [5] Booking above your level early, [7] Tiny venues forever, [12] Growth over 50 gigs.
-   - the `gig` line: `attendance 61/150  reaction 0.134  fee 60  costs 40  buzz 0.01  fans 4`.
+   GigSim is deterministic, so the laptop must match the Mac exactly. On the Mac (2026-12-16):
+   - `scenarios --seeds 5`: 9 PASS and `3 flag(s).`, the flags being [3] Quitting after the first song, [5] Booking above your level early, [7] Tiny venues forever.
+   - the `gig` line: `attendance 64/150  reaction 0.177  fee 60  costs 40  buzz 0.02  fans 8`.
    Any difference means a platform issue (culture, float or file order). Send back `gigsim-scenarios.txt` either way so it can be diffed in full.
 3. If a test fails only on number formatting, note the laptop's Windows region/format setting.
 

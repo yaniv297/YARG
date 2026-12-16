@@ -155,7 +155,9 @@ namespace BandCareer.Game.UI
                 " · " + career.World.City.Name);
             stack.Title(state.BandName);
             var audience = career.Audience(state);
-            stack.Quote(audience.Lines.FirstOrDefault());
+            // What they sound like, by their latest EP or album, and until there is one, who comes to see them.
+            var album = state.Releases.Where(r => CareerAlbums.IsAlbum(r) && r.Date <= state.Today).OrderByDescending(r => r.Date).ThenByDescending(r => r.Id).FirstOrDefault();
+            stack.Quote((album == null ? null : career.AlbumStory(state, album.Id).Sound?.Text) ?? audience.Lines.FirstOrDefault());
             stack.Space(10f);
             stack.Fact("Fans", audience.Headline);
             stack.Fact("Gigs", Gigs(state));
@@ -163,13 +165,28 @@ namespace BandCareer.Game.UI
             int mastered = state.Repertoire.Values.Count(e => RepertoireRules.IsMastered(e, career.World.Tuning));
             stack.Fact("Repertoire", CareerApp.Count(state.Repertoire.Count, "song") + (mastered > 0 ? " · " + mastered + " mastered" : ""));
             stack.Fact("Cash", CareerApp.Money(state.Funds), state.Funds < 0 ? CareerTheme.Red : (Color?) null);
+            var next = state.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= state.Today).OrderBy(b => b.Date).FirstOrDefault();
+            if (next != null) stack.Fact("Next gig", CareerText.WhereName(next) + ", " + CareerApp.ShortDate(next.Date));
+            ShowCovers(stack, state);
+        }
+
+        /// <summary>The band's latest covers along the bottom, EPs and albums first.</summary>
+        private void ShowCovers(CareerStack stack, CareerState state)
+        {
+            const int across = 4;
+            const float gap = 16f, size = (CareerTheme.DetailTextWidth - (across - 1) * gap) / across;
+            var latest = state.Releases.Where(r => r.Date <= state.Today).OrderByDescending(CareerAlbums.IsAlbum).ThenByDescending(r => r.Date).ThenByDescending(r => r.Id).Take(across).ToList();
+            if (latest.Count == 0) return;
+            stack.Space(16f);
+            for (int i = 0; i < latest.Count; i++)
+                CareerAlbums.Cover(_detail, CareerTheme.PanelPadding + i * (size + gap), stack.Y, size, latest[i], state);
         }
 
         private static string Gigs(CareerState state)
         {
             if (state.Gigs.Count == 0) return "None yet";
             var sellOut = state.Gigs.FirstOrDefault(g => g.SoldOut);
-            return state.Gigs.Count + (sellOut == null ? "" : " · first sell-out on " + sellOut.Date.Calendar.ToString("d MMMM", CultureInfo.InvariantCulture));
+            return state.Gigs.Count + (sellOut == null ? "" : " · first sell-out on " + CareerText.DateAndYear(sellOut.Date));
         }
 
         /// <summary>The whole career of a listed band, read without processing anything in it.</summary>

@@ -81,7 +81,7 @@ namespace BandCareer.Game.UI
             _artwork = _list.Selected?.Data is int style ? CareerCover.Design(style, _palette, _number) : _selected;
             Ui.Clear(_detail);
             const float size = 600f;
-            CareerCover.Draw(_detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, _artwork, _projectId, Project.Title, CareerApp.State.BandName);
+            CareerCover.Draw(_detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, _artwork, _projectId, Project.Title, CareerApp.State);
             new CareerStack(_detail, CareerTheme.PanelPadding, CareerTheme.PanelPadding + size + 24f, CareerTheme.DetailTextWidth)
                 .Small(OnDesign ? "Pictures of your own go in the covers folder, JPG or PNG. Square ones fit best." : "A picture of your own, cut square from the middle.");
         }

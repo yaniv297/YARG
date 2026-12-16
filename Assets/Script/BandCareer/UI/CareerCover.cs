@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using TMPro;
+using BandCareer.Sim;
 using UnityEngine;
 using UnityEngine.UI;
 using YARG.Core.Logging;
@@ -66,12 +67,13 @@ namespace BandCareer.Game.UI
         /// A cover for a record nobody has chosen one for. The same record always gets the same one, and records made one
         /// after the other never share a design or its colours.
         /// </summary>
-        public static string Default(int id)
+        public static string Default(int id, CareerState of = null)
         {
+            var seed = (of ?? CareerApp.State).Seed;
             unchecked
             {
-                uint mixed = (uint) id * 2654435761u ^ (uint) CareerApp.State.Seed;
-                uint band = (uint) (CareerApp.State.Seed % 9973), record = (uint) id;
+                uint mixed = (uint) id * 2654435761u ^ (uint) seed;
+                uint band = (uint) (seed % 9973), record = (uint) id;
                 return Design((int) ((band + 4 * record) % (uint) (Styles.Length - 1)), (int) ((band / 9 + 3 * record) % (uint) Palettes.Length), (int) (mixed / 7919u % 1000u));
             }
         }
@@ -119,11 +121,12 @@ namespace BandCareer.Game.UI
 
         // ---- Drawing ----
 
-        /// <summary>Draws a record's cover as a square. A design also carries the title and the band's name.</summary>
-        public static void Draw(RectTransform parent, float x, float y, float size, string artwork, int id, string title, string band)
+        /// <summary>Draws a record's cover as a square. A design also carries the title and the name of the band it's of.</summary>
+        public static void Draw(RectTransform parent, float x, float y, float size, string artwork, int id, string title, CareerState of)
         {
+            string band = of.BandName;
             var texture = IsFile(artwork) ? Texture(artwork) : null;
-            if (texture == null && !TryDesign(artwork, out _, out _, out _)) artwork = Default(id);
+            if (texture == null && !TryDesign(artwork, out _, out _, out _)) artwork = Default(id, of);
             TryDesign(artwork, out int style, out int colours, out int number);
             bool design = texture == null;
             if (design) texture = Texture(artwork);

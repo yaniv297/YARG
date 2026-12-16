@@ -113,14 +113,17 @@ namespace BandCareer.Sim
             }
         }
 
-        /// <summary>How far talk carries, 0..1: freely within the live circle plus the people in London who know the band's records, less beyond.</summary>
-        private static double Circle(World world, CareerState s, string sceneId)
+        /// <summary>
+        /// How far talk carries, 0..1: freely within the live circle plus the people in London who heard the band's records and
+        /// liked them, less beyond. Hearing a record nobody likes (a promoted weak single) carries no talk (12-16).
+        /// </summary>
+        internal static double Circle(World world, CareerState s, string sceneId)
         {
             double live = world.Tuning.Talk.LiveCircle;
             if (live <= 0) return 1;
             int audience = world.SceneAudience(sceneId);
-            double heard = s.Recordings.Where(r => r.IsOut(s.Today)).Select(r => Reception.LocalRecognition(world, r, sceneId) * audience).DefaultIfEmpty(0).Max();
-            double reach = live + heard;
+            double liked = s.Recordings.Where(r => r.IsOut(s.Today)).Select(r => Reception.LocalLiked(world, s, r, sceneId) * audience).DefaultIfEmpty(0).Max();
+            double reach = live + liked;
             return reach / (reach + s.FansIn(sceneId).Total);
         }
 

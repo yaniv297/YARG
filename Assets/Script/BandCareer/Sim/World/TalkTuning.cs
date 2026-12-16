@@ -25,7 +25,7 @@ namespace BandCareer.Sim
         public double ReturningTalk = 0.25;
         /// <summary>
         /// Word of mouth needs something to hear. Around this many people per scene get by without a record; beyond them it only
-        /// carries as far as the band's records are known in London. 0 = no such limit.
+        /// carries as far as the band's records are known and liked in London (12-16: liked, not just heard). 0 = no such limit.
         /// </summary>
         public double LiveCircle = 300;
 

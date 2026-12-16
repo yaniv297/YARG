@@ -176,6 +176,20 @@ namespace BandCareer.Sim
         }
 
         /// <summary>
+        /// Share of the scene's London audience who heard the record and liked it, 0..1 (12-16, word of mouth's circle): fans by
+        /// the liking curve with their warmth, everyone else by the plain curve. Like LocalRecognition, counted for London.
+        /// </summary>
+        public static double LocalLiked(World world, CareerState state, Recording rec, string sceneId)
+        {
+            int audience = world.SceneAudience(sceneId);
+            if (audience <= 0 || !rec.Scenes.TryGetValue(sceneId, out var a)) return 0;
+            var t = world.Tuning.Release;
+            double appeal = Listening.Appeal(world, state, rec, sceneId);
+            double liked = a.FansHeard * Listening.Like(t, appeal + t.FanWarmth) + a.PublicAware * Listening.Like(t, appeal);
+            return Math.Min(1, Math.Max(0, liked) * t.LondonShare / audience);
+        }
+
+        /// <summary>
         /// How much the locals who heard the record like it, 0..1, from the record's appeal only: the share who liked it ×
         /// how much those care (the weekly listening model's Like and Attach). The rest heard it once and shrugged, so they
         /// count as 0. Not the fans' attachment (SceneSongMemory) and not popularity. Never below 0: the record model has

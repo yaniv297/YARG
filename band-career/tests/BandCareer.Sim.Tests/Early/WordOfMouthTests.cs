@@ -125,5 +125,29 @@ namespace BandCareer.Sim.Tests
             }
             finally { c.World.Tuning.Talk.LiveCircle = before; }
         }
+
+        /// <summary>12-16: a record carries talk only through the people who liked it, not everyone who heard it.</summary>
+        [Test]
+        public void ARecordCarriesTalkOnlyThroughThePeopleWhoLikedIt()
+        {
+            var c = TestWorld.Career();
+            CareerState Band(double? quality)
+            {
+                var s = TestWorld.NewBand(c);
+                s.Fans["punk"] = new SceneFans { Established = 900, Casual = 900 };
+                if (quality.HasValue)
+                {
+                    var rec = new Recording { Id = 900, SongKey = "loud", Quality = quality.Value, ReleasedOn = new GameDate(1) };
+                    rec.Scenes["punk"] = new RecordingAudience { PublicAware = 150000 }; // heard by everyone in London
+                    s.Recordings.Add(rec);
+                }
+
+                return s;
+            }
+
+            double none = TalkAfter(c, Band(null)), disliked = TalkAfter(c, Band(-1)), liked = TalkAfter(c, Band(1));
+            Assert.That(disliked, Is.LessThan(none * 1.05), "heard by all and liked by nobody: no further than no record");
+            Assert.That(liked, Is.GreaterThan(none * 2), "heard by all and liked: talk carries much further");
+        }
     }
 }

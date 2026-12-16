@@ -699,11 +699,12 @@ namespace GigSim
             var pick = unreleased.OrderByDescending(e => Score(rig, p, strategy, run, e.Song.Key, true)).ThenBy(e => e.Song.Key, StringComparer.Ordinal).First();
             var bside = unreleased.Where(e => e.Song.Key != pick.Song.Key).OrderBy(e => Rng.For(p.Seed, "bside", p.S.Today.Day, e.Song.Key).NextDouble()).First();
 
-            int need = t.RecordingCost + (promoteSmall ? t.CampaignSmallCost : 0) + (pitch ? t.RadioPitchCost : 0) + (big ? t.CampaignBigCost : 0) + (video ? t.VideoCost : 0);
-            if (Money.Available(p.S) < need) return 14; // save up, try again in two weeks
+            int promo = (promoteSmall ? t.CampaignSmallCost : 0) + (pitch ? t.RadioPitchCost : 0) + (big ? t.CampaignBigCost : 0) + (video ? t.VideoCost : 0);
+            var levels = p.StudioFor(new[] { pick.Song.Key, bside.Song.Key }, promo);
+            if (levels == null) return 14; // save up, try again in two weeks
 
             var takes = new List<RawSlotResult> { p.Raw(pick.Song.Key, pct, "studio"), p.Raw(bside.Song.Key, pct, "studio") };
-            var session = c.RecordSingle(p.S, pick.Song.Key, bside.Song.Key, takes);
+            var session = c.RecordSingle(p.S, pick.Song.Key, bside.Song.Key, takes, levels: levels);
             p.S = session.State;
             if (session.Value.Recordings.Count == 0) return 14;
             var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, c.EarliestRelease(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id));

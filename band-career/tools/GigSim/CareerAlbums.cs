@@ -266,10 +266,11 @@ namespace GigSim
                 int chunk = Math.Min(plan.ToRecord.Count, free);
                 if (chunk > 0)
                 {
-                    if (Money.Available(p.S) < rig.World.Tuning.Album.TrackCost * chunk) return 14; // save up
                     var keys = plan.ToRecord.Take(chunk).ToList();
+                    var levels = p.StudioFor(keys);
+                    if (levels == null) return 14; // save up
                     var takes = keys.Select(k => p.Raw(k, pct, "studio")).ToList();
-                    var o = c.RecordForProject(p.S, plan.Project.Value, keys, takes);
+                    var o = c.RecordForProject(p.S, plan.Project.Value, keys, takes, levels: levels);
                     if (o.Value.Refusal != null) return 7;
                     p.S = o.State;
                     foreach (var k in keys) plan.ToRecord.Remove(k);

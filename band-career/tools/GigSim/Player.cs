@@ -58,6 +58,22 @@ namespace GigSim
         public static string PromoterMode = "auto";
         public int PromoterGigs, SelfGigs;
 
+        /// <summary>
+        /// T130: the best studio the band can pay for (basic, else home) with this much kept for promotion, as a level per song;
+        /// null = it can't even record at home yet, so it saves up.
+        /// </summary>
+        public Dictionary<string, StudioLevel> StudioFor(IEnumerable<string> keys, int keep = 0)
+        {
+            var ks = keys.ToList();
+            foreach (var level in new[] { StudioLevel.Basic, StudioLevel.Home })
+            {
+                var levels = Career.AllAt(ks, level);
+                if (Money.Available(S) >= C.SessionCost(S, ks, levels) + keep) return levels;
+            }
+
+            return null;
+        }
+
         Career C => R.Career;
 
         public Player(Rig rig, ulong seed, IEnumerable<LibrarySong> songs)

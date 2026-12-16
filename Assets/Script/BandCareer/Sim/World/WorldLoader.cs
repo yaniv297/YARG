@@ -30,7 +30,7 @@ namespace BandCareer.Sim
             JsonConvert.DeserializeObject<Tuning>(tuningJson, new JsonSerializerSettings { ObjectCreationHandling = ObjectCreationHandling.Replace });
 
         /// <summary>
-        /// song_attributes.json: <c>{ "attributes": [...], "songs": [ { "key", "artist", "title", "genre", "values": {..} } ] }</c>
+        /// song_attributes.json: <c>{ "attributes": [...], "songs": [ { "key", "artist", "title", "genre", "values": {..}, "recordingDemands": 1-5 (optional) } ] }</c>
         /// </summary>
         public static List<RatedSong> RatedSongs(string songAttributesJson)
         {
@@ -45,6 +45,7 @@ namespace BandCareer.Sim
                     Title = (string) s["title"],
                     Genre = (string) s["genre"],
                     Values = s["values"]?.ToObject<Dictionary<string, double>>() ?? new Dictionary<string, double>(),
+                    RecordingDemands = (int?) s["recordingDemands"], // MONEY T126: optional
                 });
             }
 

@@ -9,7 +9,6 @@ namespace BandCareer.Sim
     public sealed class ReleaseTuning
     {
         // ---- Recording ----
-        public int RecordingCost = 400;
         public int StudioDays = 2;
         public int MinDaysToRelease = 14;
         /// <summary>A scheduled single can be moved or cancelled, free, until this many days before it comes out; then it's locked.</summary>
@@ -20,8 +19,6 @@ namespace BandCareer.Sim
         public double Take90 = 0;
         public double Take80 = -0.02;
         public double TakeBelow = -0.04;
-        /// <summary>Fixed in S2; producers and studios come later.</summary>
-        public double StudioLevel = 0;
         /// <summary>Correlation between a song's live and recorded resonance.</summary>
         public double ResonanceCorrelation = 0.5;
 

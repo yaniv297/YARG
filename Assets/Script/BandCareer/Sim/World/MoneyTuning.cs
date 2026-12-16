@@ -37,6 +37,24 @@ namespace BandCareer.Sim
         /// <summary>Extra in a packed house (x the atmosphere, 0..1).</summary>
         public double MerchPackedLift = 0.2;
 
+        // ---- Recording (T126, T130). Arrays indexed by studio level: home, basic studio, professional. ----
+        /// <summary>Price of recording one song (a re-take too), for a standard band's song (recording demands 2).</summary>
+        public int[] StudioPricePerSong = { 30, 150, 500 };
+        /// <summary>The price x this, by the song's recording demands 1..5 (T126; unrated = 2).</summary>
+        public double[] DemandsCost = { 0.7, 1, 1.4, 1.9, 2.5 };
+        /// <summary>
+        /// Recorded appeal per studio step from basic (home -1, professional +1), x what the song needs (0..1): a better studio
+        /// helps a demanding song more and a simple one hardly at all; never the song's character (the same in every scene).
+        /// </summary>
+        public double StudioLift = 0.04;
+        /// <summary>What a song needs from the studio, 0..1: this share from its recording demands ((d-1)/4), the rest from its complexity or dynamics (the higher, /10).</summary>
+        public double NeedFromDemands = 0.75;
+        /// <summary>A song that needs more than this from the studio can fall short there (by level; 1 = never).</summary>
+        public double[] ShortcomingFromNeed = { 0.5, 0.75, 1 };
+        /// <summary>Chance of a shortcoming for a song that needs everything (scaled down to 0 at the level's threshold), and what it costs in appeal.</summary>
+        public double ShortcomingChance = 0.4;
+        public double ShortcomingCost = 0.03;
+
         // ---- Records (T129) ----
         /// <summary>Pounds per listen of any released recording, for good.</summary>
         public double PerListen = 0.004;

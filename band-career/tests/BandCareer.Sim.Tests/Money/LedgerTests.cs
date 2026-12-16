@@ -38,10 +38,10 @@ namespace BandCareer.Sim.Tests
             int reserved = c.World.GigCost(venue);
             Assert.That(Money.Available(s), Is.EqualTo(s.Funds - reserved));
             // Funds that would cover a recording, but not once the booking's costs are set aside: refused.
-            int target = reserved + c.Tuning.Release.RecordingCost - 1; // covers a recording alone, not after the reservation
+            int target = reserved + c.RecordingCost(s, "loud") - 1; // covers a recording alone, not after the reservation
             s.Ledger.Add(new LedgerEntry { Kind = "test", Amount = target - s.Funds, Date = s.Today });
             s.Funds = target;
-            Assert.That(s.Funds, Is.GreaterThanOrEqualTo(c.Tuning.Release.RecordingCost));
+            Assert.That(s.Funds, Is.GreaterThanOrEqualTo(c.RecordingCost(s, "loud")));
             Assert.Throws<InvalidOperationException>(() => c.RecordSingle(s, "loud"), "money set aside can't be spent");
         }
 

@@ -67,7 +67,7 @@ namespace BandCareer.Sim.Tests
             var second = c.RecordSingle(first.State, "loud", null, new[] { Take("loud", 1.0, true) });
             Assert.That(second.Value.Recordings, Has.Count.EqualTo(1));
             Assert.That(second.Value.Recordings[0].TakeSimulated, Is.False);
-            Assert.That(second.State.Funds, Is.EqualTo(1000 - c.Tuning.Release.RecordingCost));
+            Assert.That(second.State.Funds, Is.EqualTo(1000 - c.RecordingCost(s, "loud")));
         }
 
         [Test]

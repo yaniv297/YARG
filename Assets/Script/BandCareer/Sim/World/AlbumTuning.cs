@@ -14,8 +14,6 @@ namespace BandCareer.Sim
         // ---- Album projects and the studio ----
         /// <summary>Studio days per track recorded for a project. A session starts today and runs on consecutive days.</summary>
         public double StudioDaysPerTrack = 1;
-        /// <summary>Fixed price per track recorded (a re-take is a track too).</summary>
-        public int TrackCost = 200;
 
         // ---- Track picking ----
         /// <summary>At most this many tracks by one original artist: suggestions never go past it.</summary>

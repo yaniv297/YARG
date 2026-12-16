@@ -133,11 +133,11 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T123](tickets/T123-festival-poster-and-history-screens.md) | S5: festival lineup poster and history screens | todo | Windows | T16, T112, T113 |
 | [T124](tickets/T124-where-your-audience-lives.md) | S5: where your audience lives (map and list) | todo | Windows | T16, T103, T104 |
 | [T125](tickets/T125-venue-looks-away-and-festivals.md) | S5: venue looks abroad and on festival stages | todo | Windows (Yaniv + Claude) | T37, T110 |
-| [T126](tickets/T126-recording-demands.md) | Recording demands: songs that cost more to record | approved (money) | Mac | money spec |
+| [T126](tickets/T126-recording-demands.md) | Recording demands: songs that cost more to record | done (songs still to be rated) | Mac | money spec |
 | [T127](tickets/T127-money-ledger.md) | Money: ledger, commitments, day jobs | done | Mac (needs dotnet) | |
 | [T128](tickets/T128-money-gig-deals.md) | Money: venue deals, booking estimates, merch | done | Mac (needs dotnet) | T127, T97 |
 | [T129](tickets/T129-money-record-income.md) | Money: streaming, direct sales, catalogue | done | Mac (needs dotnet) | T127 |
-| [T130](tickets/T130-money-recording-levels.md) | Money: recording levels per song | todo | Mac (needs dotnet) | T127, T126 |
+| [T130](tickets/T130-money-recording-levels.md) | Money: recording levels per song | done | Mac (needs dotnet) | T127, T126 |
 | [T131](tickets/T131-money-promotion-channels.md) | Money: promotion channels, scalable campaigns | todo | Mac (needs dotnet) | T127 |
 | [T132](tickets/T132-money-milestones-words.md) | Money: milestones, monthly summary, words | todo | Mac (needs dotnet) | T127-T131 |
 | [T133](tickets/T133-careersim-economy.md) | CareerSim: the economy check | todo | Mac (heavy) | T127-T132 |

@@ -111,7 +111,7 @@ namespace BandCareer.Sim.Tests
             var o = c.RecordForProject(p.State, p.Value.Id, new[] { "m1", "m2" }, new[] { Take("m1", 0.93) });
             Assert.That(o.Value.NotMastered, Is.EqualTo(new[] { "m1" }));
             Assert.That(o.Value.Recordings.Select(r => r.SongKey), Is.EqualTo(new[] { "m2" }), "the mastered one is recorded");
-            Assert.That(o.State.Funds, Is.EqualTo(1000 - c.Tuning.Album.TrackCost), "one track paid for");
+            Assert.That(o.State.Funds, Is.EqualTo(1000 - c.RecordingCost(s, "m2")), "one track paid for (basic studio)");
             Assert.That(o.State.Repertoire["m1"].MasteryPoints, Is.GreaterThan(0), "the studio take counted as a rehearsal play");
             Assert.That(o.State.Recordings.Any(r => r.SongKey == "m1"), Is.False);
         }
@@ -127,8 +127,8 @@ namespace BandCareer.Sim.Tests
             Assert.That(o.Value.Recordings, Has.Count.EqualTo(3));
             Assert.That(o.Value.Recordings.All(r => r.TakeSimulated), Is.True);
             Assert.That(o.Value.Recordings.All(r => r.ProjectId == p.Value.Id), Is.True);
-            Assert.That(o.Value.Cost, Is.EqualTo(3 * 200));
-            Assert.That(o.State.Funds, Is.EqualTo(1000 - 600));
+            Assert.That(o.Value.Cost, Is.EqualTo(3 * 150), "three standard songs in a basic studio");
+            Assert.That(o.State.Funds, Is.EqualTo(1000 - 450));
             Assert.That(o.Value.FirstDay, Is.EqualTo(s.Today));
             Assert.That(o.Value.LastDay, Is.EqualTo(s.Today.AddDays(2)), "three tracks, three studio days");
             Assert.That(o.Value.Recordings.Select(r => r.RecordedOn.Day), Is.EqualTo(new[] { 0, 1, 2 }));
@@ -180,7 +180,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(replaced.TakeSimulated, Is.False);
             Assert.That(replaced.Quality, Is.EqualTo(c.Tuning.Release.TakeFc));
             Assert.That(again.State.Recordings.Count, Is.EqualTo(s.Recordings.Count));
-            Assert.That(again.Value.Cost, Is.EqualTo(c.Tuning.Album.TrackCost), "a re-take is a studio track like any other");
+            Assert.That(again.Value.Cost, Is.EqualTo(c.RecordingCost(s, "m1")), "a re-take is a studio track like any other");
 
             var single = c.ScheduleSingle(again.State, first.Id, null, again.State.Today.AddDays(30).OnOrAfter(System.DayOfWeek.Friday));
             Assert.Throws<ArgumentException>(() => c.RecordForProject(single.State, p.Value.Id, new[] { "m1" }), "a released recording can't be replaced");

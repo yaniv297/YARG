@@ -40,6 +40,13 @@ the game uses them to decide how different audiences react to a song. Rate what 
 | `melodicism` | Melodicism | How much the song is built on strong, shapely melodic lines, sung or played. Not the same as catchiness: a melody can be beautiful without being a hook. | "Fight the Power" (Public Enemy) = 1 | "Yesterday" (The Beatles) = 10 |
 | `dynamics` | Dynamics | How much the song moves between quiet and loud: builds, drops, contrasts. A song that stays at one level all the way through is low. | "Highway to Hell" (AC/DC) = 1 | "Stairway to Heaven" (Led Zeppelin) = 10 |
 
+## Recording demands
+
+- `recording_demands`: 1-5, what it takes to record the song as released, separate from how hard it is to play:
+  1 minimal ("Pink Moon", "Nebraska"), 2 a standard band ("Blitzkrieg Bop"), 3 extra instruments and overdubs,
+  4 extensive layering or specialist instruments ("Paranoid Android"), 5 large ensembles or orchestration ("Bohemian Rhapsody").
+  A hard guitar instrumental can be a 2; a simple ballad with strings a 4. Leave it blank if unsure.
+
 ## Confidence and note
 
 - `confidence`: `high` if you know the song well, `medium` if somewhat, `low` if you don't really know it. For `low`,
@@ -52,8 +59,8 @@ Reply with **one CSV code block and nothing else**:
 
 - the header line exactly as below;
 - one row per song, in the order given, with `song_key` copied exactly;
-- no blank values, no extra columns; quote the note if it contains a comma.
+- no blank values (except `recording_demands` when unsure), no extra columns; quote the note if it contains a comma.
 
 ```
-song_key,catchiness,accessibility,sing_along,danceability,heaviness,energy,aggression,groove,rawness,atmosphere,melancholy,emotional_intensity,intimacy,playfulness,complexity,experimentalism,technical_musicianship,lyrical_emphasis,lyrical_depth,euphoria,melodicism,dynamics,confidence,note
+song_key,catchiness,accessibility,sing_along,danceability,heaviness,energy,aggression,groove,rawness,atmosphere,melancholy,emotional_intensity,intimacy,playfulness,complexity,experimentalism,technical_musicianship,lyrical_emphasis,lyrical_depth,euphoria,melodicism,dynamics,recording_demands,confidence,note
 ```

@@ -19,6 +19,7 @@ OUT = REPO / "Assets/StreamingAssets/BandCareer/song_attributes.json"
 SONGS = HERE / "sample_songs.csv"
 REPLIES = HERE / "replies"
 OVERRIDES = HERE / "overrides.csv"  # song_key,attribute,value
+DEMANDS = "recording_demands"  # MONEY T126: optional 1-5 column (blank = unrated = a standard band, 2 in the game)
 CONFIDENCE = {"high", "medium", "low"}
 DRIFT_WARN = 3  # calibration song rated this far from its first rating
 
@@ -37,7 +38,7 @@ def main():
     rated = {}
 
     aliases = {"sing_along_potential": "sing_along", "recording_note": "note"}
-    extras = {"artist", "title", "confidence", "note"}
+    extras = {"artist", "title", "confidence", "note", DEMANDS}
     for path in sorted(REPLIES.glob("*.csv")):
         table = read_reply(path)
         head = [aliases.get(h.strip(), h.strip()) for h in table[0]] if table else []
@@ -72,6 +73,11 @@ def main():
             bad = [c for c, v in values.items() if not 0 <= v <= 10]
             if bad:
                 errors.append(f"{where}: out of range: {bad}")
+            demands = row.get(DEMANDS, "")
+            if demands:
+                if not demands.isdigit() or not 1 <= int(demands) <= 5:
+                    errors.append(f"{where}: {DEMANDS} {demands!r} (1-5 or blank)")
+                    continue
             conf = row.get("confidence", "unspecified").lower() or "unspecified"
             if conf not in CONFIDENCE | {"unspecified"}:
                 errors.append(f"{where}: confidence {conf!r}")
@@ -82,12 +88,19 @@ def main():
                     warnings.append(f"{where}: calibration drift on {songs[key]['title']}: {drift}")
                 for c in values:
                     first.setdefault(c, values[c])
+                if demands:
+                    rated[key].setdefault("recordingDemands", int(demands))
                 continue
             rated[key] = {"values": values, "confidence": conf, "note": row.get("note", ""), "source": path.stem}
+            if demands:
+                rated[key]["recordingDemands"] = int(demands)
 
     if OVERRIDES.exists():
         for r in csv.DictReader(OVERRIDES.open()):
             key, attr = r["song_key"].strip(), r["attribute"].strip()
+            if key in rated and attr == DEMANDS and r["value"].strip() in ("1", "2", "3", "4", "5"):
+                rated[key]["recordingDemands"] = int(r["value"])
+                continue
             if key not in rated or attr not in attr_ids:
                 errors.append(f"overrides.csv: can't apply {key} {attr}")
                 continue

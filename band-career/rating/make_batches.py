@@ -38,7 +38,7 @@ def load_attributes():
 
 
 def header(attrs):
-    return ",".join(["song_key"] + [a["id"] for a in attrs] + ["confidence", "note"])
+    return ",".join(["song_key"] + [a["id"] for a in attrs] + ["recording_demands", "confidence", "note"])
 
 
 def guide(attrs):
@@ -67,6 +67,13 @@ def guide(attrs):
         lines.append(f"| `{a['id']}` | {a['name']} | {a['definition']} | {a['low']} | {a['high']} |")
     lines += [
         "",
+        "## Recording demands",
+        "",
+        "- `recording_demands`: 1-5, what it takes to record the song as released, separate from how hard it is to play:",
+        "  1 minimal (\"Pink Moon\", \"Nebraska\"), 2 a standard band (\"Blitzkrieg Bop\"), 3 extra instruments and overdubs,",
+        "  4 extensive layering or specialist instruments (\"Paranoid Android\"), 5 large ensembles or orchestration (\"Bohemian Rhapsody\").",
+        "  A hard guitar instrumental can be a 2; a simple ballad with strings a 4. Leave it blank if unsure.",
+        "",
         "## Confidence and note",
         "",
         "- `confidence`: `high` if you know the song well, `medium` if somewhat, `low` if you don't really know it. For `low`,",
@@ -79,7 +86,7 @@ def guide(attrs):
         "",
         "- the header line exactly as below;",
         "- one row per song, in the order given, with `song_key` copied exactly;",
-        "- no blank values, no extra columns; quote the note if it contains a comma.",
+        "- no blank values (except `recording_demands` when unsure), no extra columns; quote the note if it contains a comma.",
         "",
         "```",
         header(attrs),

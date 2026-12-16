@@ -46,8 +46,9 @@ namespace BandCareer.Sim
         /// session (<see cref="DrawUsualTakes"/>), else drawn now from the state before the takes. If either song is still
         /// unmastered after the takes, the session records nothing and costs nothing.
         /// </summary>
+        /// <param name="levels">MONEY T130: each song's studio level (basic when not given). The session costs every song's price.</param>
         public Outcome<SessionResult> RecordSingle(CareerState state, string aSide, string bSide = null, IEnumerable<RawSlotResult> takes = null,
-            IEnumerable<string> useUsualTake = null)
+            IEnumerable<string> useUsualTake = null, IDictionary<string, StudioLevel> levels = null)
         {
             var keys = new List<string> { aSide };
             if (!string.IsNullOrEmpty(bSide))
@@ -90,8 +91,9 @@ namespace BandCareer.Sim
 
             if (result.NotMastered.Count > 0) return new Outcome<SessionResult>(next, result);
 
-            Money.Spend(next, LedgerKinds.Recording, t.RecordingCost, "a studio session"); // MONEY T127
-            result.Cost = t.RecordingCost;
+            // MONEY T130: every song at its level; the whole session must be affordable before anything is recorded.
+            result.Cost = SessionCost(next, keys, levels);
+            if (Money.Available(next) < result.Cost) throw new InvalidOperationException("not enough money for a studio session");
 
             foreach (var k in keys)
             {
@@ -106,9 +108,9 @@ namespace BandCareer.Sim
                     TakePercent = take.Percent,
                     TakeFullCombo = take.FullCombo,
                     TakeSimulated = option.UsedUsual,
-                    Quality = TakeQuality(t, take) + t.StudioLevel,
                     BSide = k == bSide,
                 };
+                PutInStudio(next, rec, StudioMoney.LevelOf(levels, k), TakeQuality(t, take), null);
                 next.Recordings.Add(rec);
                 result.Recordings.Add(rec);
                 next.UsualTakes.Remove(k);

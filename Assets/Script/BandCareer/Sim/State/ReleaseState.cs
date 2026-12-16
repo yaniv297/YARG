@@ -27,6 +27,15 @@ namespace BandCareer.Sim
         public List<int> AppearsOn = new List<int>();
         /// <summary>The album project it was made for, if any. It stays set when the recording isn't used.</summary>
         public int? ProjectId;
+        /// <summary>MONEY T130: where it was recorded (older saves: basic).</summary>
+        public StudioLevel Studio;
+        /// <summary>MONEY T130: what it cost (the last take, for a re-take) and who paid (Payers).</summary>
+        public int RecordingCost;
+        public string PaidBy;
+        /// <summary>S6: the producer beside the studio level. Null = the band produced it; nothing reads it yet.</summary>
+        public string Producer;
+        /// <summary>MONEY T130: a demanding song on thin resources fell a little short (MoneyTuning.ShortcomingCost of appeal, in Quality).</summary>
+        public bool Shortcoming;
 
         /// <summary>scene id -> who has heard it there. Sparse: no entry = nobody in that scene has.</summary>
         public Dictionary<string, RecordingAudience> Scenes = new Dictionary<string, RecordingAudience>();
@@ -63,10 +72,19 @@ namespace BandCareer.Sim
         {
             Id = Id, SongKey = SongKey, RecordedOn = RecordedOn, TakePercent = TakePercent, TakeFullCombo = TakeFullCombo,
             TakeSimulated = TakeSimulated, Quality = Quality, FirstReleaseId = FirstReleaseId, ReleasedOn = ReleasedOn,
-            BSide = BSide, AppearsOn = StateCopy.List(AppearsOn, x => x), ProjectId = ProjectId, Scenes = StateCopy.Dict(Scenes, a => a?.Copy()), WeeklyListens = StateCopy.List(WeeklyListens, x => x),
+            BSide = BSide, AppearsOn = StateCopy.List(AppearsOn, x => x), ProjectId = ProjectId, Studio = Studio, RecordingCost = RecordingCost,
+            PaidBy = PaidBy, Producer = Producer, Shortcoming = Shortcoming, Scenes = StateCopy.Dict(Scenes, a => a?.Copy()), WeeklyListens = StateCopy.List(WeeklyListens, x => x),
             TotalListens = TotalListens, FansWon = FansWon, Sparks = Sparks, PeakListens = PeakListens, PeakWeek = PeakWeek,
             Popularity = Popularity, PeakPopularity = PeakPopularity, Moments = StateCopy.List(Moments, m => m?.Copy()),
         };
+    }
+
+    /// <summary>MONEY T130: the three studio levels (S6: no fourth level; a producer sits beside them). Basic is 0 so older recordings read as basic.</summary>
+    public enum StudioLevel
+    {
+        Home = -1,
+        Basic = 0,
+        Professional = 1,
     }
 
     public enum RecordingMomentKind

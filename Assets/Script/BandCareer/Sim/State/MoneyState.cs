@@ -15,11 +15,13 @@ namespace BandCareer.Sim
         /// <summary>Pounds, + in, - out.</summary>
         public int Amount;
         public int? GigId, BookingId, RecordingId, ReleaseId, ProjectId, PromotionId, EventId;
+        /// <summary>12-16 (S6 job 2): who paid a cost (Payers); null on income. Only the band's own money is in the ledger today.</summary>
+        public string PaidBy;
 
         internal LedgerEntry Copy() => new LedgerEntry
         {
             Id = Id, Date = Date, Kind = Kind, Amount = Amount, GigId = GigId, BookingId = BookingId, RecordingId = RecordingId,
-            ReleaseId = ReleaseId, ProjectId = ProjectId, PromotionId = PromotionId, EventId = EventId,
+            ReleaseId = ReleaseId, ProjectId = ProjectId, PromotionId = PromotionId, EventId = EventId, PaidBy = PaidBy,
         };
     }
 

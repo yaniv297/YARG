@@ -27,6 +27,8 @@ namespace BandCareer.Sim
         public string Title;
         public string Genre;
         public Dictionary<string, double> Values = new Dictionary<string, double>();
+        /// <summary>MONEY T126: how much the recording needs (1 minimal ... 5 orchestral), null = not rated.</summary>
+        public int? RecordingDemands;
     }
 
     /// <summary>The hidden musical profile the simulation uses for a song.</summary>
@@ -40,6 +42,13 @@ namespace BandCareer.Sim
         /// <summary>The library or rating genre (lowercase), or null. A modest hint for scene taste.</summary>
         public string Genre;
 
+        /// <summary>
+        /// MONEY T126: what recording it takes, 1-5 (1 minimal, like Pink Moon; 2 a standard band; 3 extra instruments and
+        /// overdubs; 4 extensive layering or specialist instruments; 5 large ensembles or orchestration). Rated separately,
+        /// never derived from complexity or musicianship and never a genre average: an unrated song is a standard band (2).
+        /// </summary>
+        public int RecordingDemands = SongCatalog.DefaultRecordingDemands;
+
         public double this[string attribute] => Values.TryGetValue(attribute, out var v) ? v : SongCatalog.Neutral;
     }
 
@@ -50,6 +59,10 @@ namespace BandCareer.Sim
     public sealed class SongCatalog
     {
         public const double Neutral = 5.0;
+        /// <summary>MONEY T126: an unrated song records like a standard band.</summary>
+        public const int DefaultRecordingDemands = 2;
+
+        private static int Demands(RatedSong r) => r?.RecordingDemands is int d ? Math.Max(1, Math.Min(5, d)) : DefaultRecordingDemands;
 
         private readonly IReadOnlyList<string> _attributeIds;
         private readonly Dictionary<string, RatedSong> _byKey = new Dictionary<string, RatedSong>();
@@ -102,7 +115,7 @@ namespace BandCareer.Sim
             }
 
             var genre = song.Genre ?? rated?.Genre;
-            return new SongProfile { Key = song.Key, Values = values, Untagged = rated == null, Genre = genre?.ToLowerInvariant() };
+            return new SongProfile { Key = song.Key, Values = values, Untagged = rated == null, Genre = genre?.ToLowerInvariant(), RecordingDemands = Demands(rated) };
         }
 
         public IReadOnlyList<string> AttributeIds => _attributeIds;
@@ -123,7 +136,7 @@ namespace BandCareer.Sim
                 else values[id] = fallback.TryGetValue(id, out var g) ? g : Neutral;
             }
 
-            return new SongProfile { Key = rated.Key, Values = values, Untagged = false, Genre = rated.Genre?.ToLowerInvariant() };
+            return new SongProfile { Key = rated.Key, Values = values, Untagged = false, Genre = rated.Genre?.ToLowerInvariant(), RecordingDemands = Demands(rated) };
         }
 
         public SongProfile Profile(string key)

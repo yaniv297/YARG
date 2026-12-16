@@ -262,7 +262,6 @@
     "traitFalloff": 3
   },
   "release": {
-    "recordingCost": 400,
     "studioDays": 2,
     "minDaysToRelease": 14,
     "changeLockDays": 7,
@@ -271,7 +270,6 @@
     "take90": 0.0,
     "take80": -0.02,
     "takeBelow": -0.04,
-    "studioLevel": 0.0,
     "resonanceCorrelation": 0.5,
     "worldSize": {
       "pop": 1000000,
@@ -367,7 +365,6 @@
     },
     "defaultTrackMinutes": 4.0,
     "studioDaysPerTrack": 1.0,
-    "trackCost": 200,
     "maxTracksPerArtist": 3,
     "enforceArtistCap": false,
     "suggestAfterTracks": 3,
@@ -763,6 +760,13 @@
     "merchEstablished": 1.5,
     "merchDevoted": 3.5,
     "merchPackedLift": 0.2,
+    "studioPricePerSong": [30, 150, 500],
+    "demandsCost": [0.7, 1, 1.4, 1.9, 2.5],
+    "studioLift": 0.04,
+    "needFromDemands": 0.75,
+    "shortcomingFromNeed": [0.5, 0.75, 1],
+    "shortcomingChance": 0.4,
+    "shortcomingCost": 0.03,
     "perListen": 0.004,
     "singlePrice": 1,
     "epPrice": 4,

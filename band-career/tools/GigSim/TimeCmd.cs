@@ -334,14 +334,15 @@ namespace GigSim
             var mastered = p.S.Repertoire.Values.Where(e => RepertoireRules.IsMastered(e, rig.World.Tuning)).ToList();
             var free = mastered.Where(e => !p.S.Recordings.Any(r => r.SongKey == e.Song.Key)).ToList();
             if (mastered.Count < o.FirstAfter || free.Count < 2) return;
-            if (Money.Available(p.S) < rt.RecordingCost) { nextRelease = p.S.Today.Day + 14; return; }
 
             double Score(RepertoireEntry e) => p.S.Reputation.TryGetValue(e.Song.Key, out var r) && r.TimesPlayedLive + r.TimesSimulated > 0 ? 10 + r.BestReaction : 0;
             var pick = free.OrderByDescending(Score).ThenBy(e => e.Song.Key, StringComparer.Ordinal).Take(2).ToList();
+            var levels = p.StudioFor(pick.Select(e => e.Song.Key));
+            if (levels == null) { nextRelease = p.S.Today.Day + 14; return; }
             var takes = new List<RawSlotResult>();
             foreach (var e in pick)
                 for (int i = 0; i < o.Takes; i++) takes.Add(p.Raw(e.Song.Key, pct, "time-studio", n++));
-            var session = c.RecordSingle(p.S, pick[0].Song.Key, pick[1].Song.Key, takes);
+            var session = c.RecordSingle(p.S, pick[0].Song.Key, pick[1].Song.Key, takes, levels: levels);
             p.S = session.State;
             t.StudioSessions++;
             t.Studio += takes.Count;

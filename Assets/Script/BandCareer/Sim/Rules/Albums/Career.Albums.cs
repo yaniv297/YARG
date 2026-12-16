@@ -108,8 +108,9 @@ namespace BandCareer.Sim
         /// a released recording can't be replaced. Refused, with nothing done, when a booked gig falls on the studio days.
         /// The usual take works as for singles (<see cref="RecordSingle"/>): drawn before the session, and the player can pick it.
         /// </summary>
+        /// <param name="levels">MONEY T130: each song's studio level (basic when not given); one album can mix them freely.</param>
         public Outcome<ProjectSessionResult> RecordForProject(CareerState state, int projectId, IEnumerable<string> songKeys,
-            IEnumerable<RawSlotResult> takes = null, IEnumerable<string> useUsualTake = null)
+            IEnumerable<RawSlotResult> takes = null, IEnumerable<string> useUsualTake = null, IDictionary<string, StudioLevel> levels = null)
         {
             var t = Tuning.Album;
             var keys = (songKeys ?? Enumerable.Empty<string>()).ToList();
@@ -153,9 +154,9 @@ namespace BandCareer.Sim
 
             if (toRecord.Count == 0) return new Outcome<ProjectSessionResult>(next, result);
 
-            int cost = t.TrackCost * toRecord.Count;
-            Money.Spend(next, LedgerKinds.Recording, cost, "the studio", project: projectId); // MONEY T127
-            result.Cost = cost;
+            // MONEY T130: every song at its level; the whole session must be affordable before anything is recorded.
+            result.Cost = SessionCost(next, toRecord, levels);
+            if (Money.Available(next) < result.Cost) throw new InvalidOperationException("not enough money for the studio");
 
             var first = next.Today;
             for (int i = 0; i < toRecord.Count; i++)
@@ -184,7 +185,7 @@ namespace BandCareer.Sim
                 rec.TakePercent = take.Percent;
                 rec.TakeFullCombo = take.FullCombo;
                 rec.TakeSimulated = simulated;
-                rec.Quality = TakeQuality(Tuning.Release, take) + Tuning.Release.StudioLevel;
+                PutInStudio(next, rec, StudioMoney.LevelOf(levels, k), TakeQuality(Tuning.Release, take), project.Id);
                 if (!project.Recordings.Contains(rec.Id)) project.Recordings.Add(rec.Id);
             }
 

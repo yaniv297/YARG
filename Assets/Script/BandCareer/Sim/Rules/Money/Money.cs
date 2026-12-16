@@ -23,6 +23,7 @@ namespace BandCareer.Sim
             {
                 Id = s.TakeMoneyId(), Date = s.Today, Kind = kind, Amount = amount, GigId = gig, BookingId = booking, RecordingId = recording,
                 ReleaseId = release, ProjectId = project, PromotionId = promotion, EventId = eventId,
+                PaidBy = amount < 0 ? Payers.Band : null, // every cost in the ledger is the band's own money
             };
             s.Ledger.Add(e);
             s.Funds += amount;

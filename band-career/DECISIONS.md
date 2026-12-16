@@ -781,3 +781,11 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - **Five-year simulations wait for the economy.** Short matched-band tests first.
 - **Flops (Yaniv, 2026-12-16):** the rule stays: a song can flop because of the crowd, a hidden per-career draw, or being unknown, however well it is played.
 - Measured in reports/seven-scenes-2026-12-16.md.
+
+### Records and money reviewed (ChatGPT via Yaniv, 2026-12-16)
+- **Hits: fix how often, not how big.** An exceptional song may become enormous; those are the game's best stories. Not wanted: huge hits as routine, more releases as a guaranteed lottery win, promotion giving lasting popularity to songs nobody likes, one hit making every later money decision irrelevant. Don't flatten extraordinary careers to fix average ones.
+- **Money never blocks an audience already earned.** A band that can fill a 3,000 hall but can't front GBP 18,400 gets a promoter: promoter-backed gig (low risk, smaller share) or self-promoted (real risk, more to earn). A simple version now, the full promoter system later.
+- **Catalogue income is a main reward of a big discography.** An album earning more in year two is fine in a growing career, suspicious during total inactivity, a bug if it happens almost always. Check all three.
+- **Merch stays fairly generous:** it rewards niche bands with devoted fans.
+- **Six money careers to simulate:** DIY punk band (do cheap recordings and gigs sustain it?); ambitious prog band (can it gradually afford elaborate productions?); indie cult favourite (does catalogue income fund the next albums?); studio-first artist (can it establish itself without constant gigs?); breakthrough pop artist (can it reinvest into something much bigger?); established band with a failed album (does the catalogue carry it through?).
+- **Principle:** keep exceptional success, meaningful money decisions and several routes up; don't balance every career to the same middle.

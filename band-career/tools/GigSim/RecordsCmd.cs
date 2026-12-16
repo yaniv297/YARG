@@ -26,6 +26,12 @@ namespace GigSim
         static List<Plan> Plans(string which)
         {
             var l = new List<Plan> { new Plan { Name = "none", Format = "none", Quality = "-", Promo = "-" } };
+            if (which == "weakbig")
+            {
+                foreach (var q in new[] { "weak", "typical" }) foreach (var pr in new[] { "none", "big" }) l.Add(new Plan { Name = "single1/" + q + "/" + pr, Format = "single1", Quality = q, Promo = pr });
+                return l;
+            }
+
             if (which == "smoke")
             {
                 foreach (var f in new[] { "single1", "ep", "album" })
@@ -51,6 +57,7 @@ namespace GigSim
             var scenes = a.Get("scenes", "indie").Split(',');
             int seeds = a.Int("seeds", 10), par = a.Int("par", 4);
             var plans = Plans(a.Get("plans", "all"));
+            CareerCmd.Override(rig.World, a.Get("set", ""));
             string outPath = a.Get("out", "records.tsv");
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath)));
             var lockObj = new object();

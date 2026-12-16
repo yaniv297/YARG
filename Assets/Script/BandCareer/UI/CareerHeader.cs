@@ -21,10 +21,11 @@ namespace BandCareer.Game.UI
             Ui.Box(root, "Top", CareerTheme.HeaderTop).rectTransform.Fill();
             string eyebrow = screen.ShowsBand ? "Band Career · " + screen.Eyebrow : screen.Eyebrow;
             string title = screen.ShowsBand ? CareerApp.State.BandName : screen.Title;
+            float width = screen.ShowsBand ? 1000f : CareerTheme.Width - 2f * CareerTheme.Margin;
             Ui.Text(root, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, CareerTheme.Eyebrow)
-                .rectTransform.Place(CareerTheme.Margin, 14f, 1000f, 28f);
+                .rectTransform.Place(CareerTheme.Margin, 14f, width, 28f);
             Ui.Text(root, "Title", title, CareerTheme.ScreenTitle, CareerTheme.Title)
-                .rectTransform.Place(CareerTheme.Margin, 38f, 1000f, 58f);
+                .rectTransform.Place(CareerTheme.Margin, 38f, width, 58f);
 
             if (screen.ShowsBand)
             {

@@ -247,7 +247,9 @@
             "Column": "Change column",
             "Done": "Done",
             "BookNext": "Book the next one",
-            "GigReport": "Read the report"
+            "GigReport": "Read the report",
+            "SeeVenue": "See the venue",
+            "Month": "Month"
         },
         "Calibrator": {
             "Detected": "Detected",

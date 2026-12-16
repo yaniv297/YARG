@@ -16,6 +16,7 @@ namespace BandCareer.Game.UI
             NextGig,
             Repertoire,
             Live,
+            Inbox,
         }
 
         private const float CardHeight = 216f, TileHeight = 168f, Pad = 30f;
@@ -40,7 +41,7 @@ namespace BandCareer.Game.UI
             y += TileHeight + CareerTheme.Gap;
             float half = (width - CareerTheme.Gap) / 2f;
             BuildMoney(Ui.Panel(body, "Money").Column(0f, half, y), half);
-            BuildInbox(Ui.Panel(body, "Inbox").Column(half + CareerTheme.Gap, half, y), half);
+            BuildInbox(Card(body, "Inbox", Stop.Inbox).Column(half + CareerTheme.Gap, half, y), half, _stop == Stop.Inbox);
         }
 
         private RectTransform Card(RectTransform body, string name, Stop? stop)
@@ -119,7 +120,10 @@ namespace BandCareer.Game.UI
             card.Place(column * (width + CareerTheme.Gap), y, width, TileHeight);
             float inner = width - 2f * Pad;
             Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink).rectTransform.Place(Pad, 22f, inner, 30f);
-            Ui.Text(card, "Title", title, CareerTheme.Heading, on ? CareerTheme.Bright : CareerTheme.Title).rectTransform.Place(Pad, 52f, inner, 42f);
+            var heading = Ui.Text(card, "Title", title, CareerTheme.Heading, on ? CareerTheme.Bright : CareerTheme.Title, TextAlignmentOptions.TopLeft, true);
+            bool twoLines = Ui.WidthOf(heading) > inner;
+            heading.rectTransform.Place(Pad, 52f, inner, twoLines ? 84f : 42f);
+            if (twoLines) return;
             if (!string.IsNullOrEmpty(sub))
                 Ui.Text(card, "Sub", sub, CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Text, TextAlignmentOptions.TopLeft, true)
                     .rectTransform.Place(Pad, 94f, inner, 62f);
@@ -146,12 +150,12 @@ namespace BandCareer.Game.UI
             }
         }
 
-        private static void BuildInbox(RectTransform panel, float width)
+        private static void BuildInbox(RectTransform panel, float width, bool on)
         {
             var state = CareerApp.State;
             float inner = width - 2f * Pad, y = 22f;
             int unread = state.Inbox.Count(m => !m.Read);
-            Ui.Text(panel, "Eyebrow", "Inbox" + (unread > 0 ? " · " + unread + " new" : ""), CareerTheme.EyebrowStyle, CareerTheme.Pink)
+            Ui.Text(panel, "Eyebrow", "Inbox" + (unread > 0 ? " · " + unread + " new" : ""), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
                 .rectTransform.Place(Pad, y, inner, 30f);
             y += 42f;
             if (state.Inbox.Count == 0)
@@ -162,15 +166,16 @@ namespace BandCareer.Game.UI
 
             foreach (var message in state.Inbox.OrderByDescending(m => m.Date).ThenByDescending(m => m.Id).Take(InboxRows))
             {
-                Row(panel, y, inner, message.Date, message.Title, message.Read ? CareerTheme.Text : CareerTheme.Bright, null, default);
+                Row(panel, y, inner, message.Date, message.Title, on ? CareerTheme.Bright : message.Read ? CareerTheme.Text : CareerTheme.Bright, null, default,
+                    on ? CareerTheme.OnSelected : CareerTheme.Muted);
                 y += 42f;
             }
         }
 
-        private static void Row(RectTransform panel, float y, float width, GameDate date, string text, Color color, string right, Color rightColor)
+        private static void Row(RectTransform panel, float y, float width, GameDate date, string text, Color color, string right, Color rightColor, Color? dateColor = null)
         {
             const float dateWidth = 100f, rightWidth = 150f;
-            Ui.Text(panel, "Date", date.Calendar.ToString("d MMM", CultureInfo.InvariantCulture), CareerTheme.Small, CareerTheme.Muted)
+            Ui.Text(panel, "Date", date.Calendar.ToString("d MMM", CultureInfo.InvariantCulture), CareerTheme.Small, dateColor ?? CareerTheme.Muted)
                 .rectTransform.Place(Pad, y, dateWidth, 34f);
             Ui.Text(panel, "Text", text, CareerTheme.Small, color)
                 .rectTransform.Place(Pad + dateWidth, y, width - dateWidth - (right == null ? 0f : rightWidth), 34f);
@@ -187,7 +192,7 @@ namespace BandCareer.Game.UI
 
         public override void Move(int step, bool repeat)
         {
-            int next = (int) _stop + step, count = 3;
+            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 4 : 3;
             if (next < 0 || next >= count)
             {
                 if (repeat) return;
@@ -201,6 +206,7 @@ namespace BandCareer.Game.UI
         private void Open()
         {
             if (_stop == Stop.NextGig && NextGig != null) Host.Go(new SetlistScreen(NextGig));
+            else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
             else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : CareerTab.Live);
         }
 

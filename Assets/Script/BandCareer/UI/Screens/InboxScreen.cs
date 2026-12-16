@@ -1,0 +1,85 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using BandCareer.Sim;
+using UnityEngine;
+using YARG.Core.Input;
+
+namespace BandCareer.Game.UI
+{
+    /// <summary>Every message the band has had, newest first. A message about a gig opens its report.</summary>
+    public sealed class InboxScreen : CareerScreen
+    {
+        private string _selected;
+        private CareerList _list;
+        private RectTransform _detail;
+
+        public override string Title => "Inbox";
+        public override string Eyebrow => CareerApp.State.BandName;
+
+        private Message Selected => _list?.Selected?.Data as Message;
+
+        protected override void Build(RectTransform body)
+        {
+            _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
+            _detail = Ui.DetailPanel(body);
+            var items = new List<ListItem>();
+            string month = null;
+            foreach (var message in CareerApp.State.Inbox.OrderByDescending(m => m.Date).ThenByDescending(m => m.Id))
+            {
+                string next = message.Date.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + ", Year " + message.Date.Year;
+                if (next != month) items.Add(ListItem.Heading(next));
+                month = next;
+                items.Add(new ListItem
+                {
+                    Key = message.Id.ToString(CultureInfo.InvariantCulture), Title = message.Title, Data = message,
+                    Right = message.Date.Calendar.ToString("ddd d", CultureInfo.InvariantCulture),
+                    TitleColor = message.Read ? CareerTheme.Text : CareerTheme.Bright,
+                });
+            }
+
+            _list.SetItems(items, _selected);
+            _list.SelectionChanged += ShowDetail;
+            _list.Confirmed += Open;
+            ShowDetail();
+        }
+
+        private static GigRecord Gig(Message message) =>
+            message?.GigId == null ? null : CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId);
+
+        private static VenueDef Venue(Message message) => message?.VenueId == null ? null : CareerApp.World.City.Venue(message.VenueId);
+
+        public override IEnumerable<CareerButton> Buttons()
+        {
+            if (Gig(Selected) != null) yield return new CareerButton(MenuAction.Green, "GigReport", Open);
+            else if (Venue(Selected) != null) yield return new CareerButton(MenuAction.Green, "SeeVenue", Open);
+            yield return new CareerButton(MenuAction.Left, "Month", () => _list.JumpSection(-1));
+            yield return new CareerButton(MenuAction.Right, "Month", () => _list.JumpSection(1));
+        }
+
+        public override void Move(int step, bool repeat) => _list.Move(step, repeat);
+        public override void Tick() => _list?.Tick();
+
+        private void Open()
+        {
+            if (Gig(Selected) is GigRecord gig) LiveScreen.OpenReport(Host, gig);
+            else if (Venue(Selected) is VenueDef venue) Host.ShowVenue(venue.Id);
+        }
+
+        private void ShowDetail()
+        {
+            _selected = _list.Selected?.Key;
+            Ui.Clear(_detail);
+            var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
+            var message = Selected;
+            if (message == null)
+            {
+                stack.Title("Nobody's written yet");
+                return;
+            }
+
+            stack.Eyebrow(CareerApp.LongDate(message.Date) + ", Year " + message.Date.Year).Title(message.Title).Space(6f);
+            stack.Body(message.Body, CareerTheme.Title);
+        }
+    }
+}

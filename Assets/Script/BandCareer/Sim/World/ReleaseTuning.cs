@@ -91,9 +91,10 @@ namespace BandCareer.Sim
         /// WomCircleBase + WomCirclePerFan x (the band's fans in the scene) people who heard it, then fades toward WomBeyond of
         /// full: x(WomBeyond + (1 - WomBeyond) x circle / (circle + public who heard it)). Far from the band's circle a record
         /// people love still travels a long way, but it needs luck, radio, press, campaigns or sparks (none of them slowed) to
-        /// break out; a bigger band's circle is bigger. 1 = no slowing. Chosen 12-16 (reports/hits-2026-12-16.md).
+        /// break out; a bigger band's circle is bigger. 1 = no slowing, the ruling since T142 fixed
+        /// the double counting it was covering for (was 0.6; reports/hits-2026-12-16.md).
         /// </summary>
-        public double WomBeyond = 0.6;
+        public double WomBeyond = 1.0;
         public double WomCircleBase = 1000;
         public double WomCirclePerFan = 3;
 

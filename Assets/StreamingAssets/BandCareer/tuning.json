@@ -303,7 +303,7 @@
     "corePlays": 0.8,
     "wom": 1.55,
     "womSpill": 0.12,
-    "womBeyond": 0.6,
+    "womBeyond": 1.0,
     "womCircleBase": 1000.0,
     "womCirclePerFan": 3.0,
     "fanConv": 0.08,

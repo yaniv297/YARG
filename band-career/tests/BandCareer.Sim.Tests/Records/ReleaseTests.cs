@@ -168,7 +168,7 @@ namespace BandCareer.Sim.Tests
         public void TalkAboutARecordSlowsOnceItIsOutAmongStrangers()
         {
             Action<ReleaseTuning> quiet = t => { t.SparkBase = 0; t.RadioAddPitched = 0; t.RadioUnpitchedFactor = 0; t.Wom = 3; };
-            var slowed = NewCareer(quiet);
+            var slowed = NewCareer(t => { quiet(t); t.WomBeyond = 0.6; });
             var free = NewCareer(t => { quiet(t); t.WomBeyond = 1; });
             double earlySlowed = Heard(slowed, Band(slowed), "loud", 6), earlyFree = Heard(free, Band(free), "loud", 6);
             double lateSlowed = Heard(slowed, Band(slowed), "loud", 40), lateFree = Heard(free, Band(free), "loud", 40);
@@ -181,7 +181,7 @@ namespace BandCareer.Sim.Tests
         public void ABiggerBandsCircleCarriesTheSameRecordFurther()
         {
             Action<ReleaseTuning> quiet = t => { t.SparkBase = 0; t.RadioAddPitched = 0; t.RadioUnpitchedFactor = 0; t.Wom = 3; };
-            var slowed = NewCareer(quiet);
+            var slowed = NewCareer(t => { quiet(t); t.WomBeyond = 0.6; });
             var free = NewCareer(t => { quiet(t); t.WomBeyond = 1; });
             double Kept(int fans) => Heard(slowed, Band(slowed, fans: fans), "loud", 40) / Heard(free, Band(free, fans: fans), "loud", 40);
             Assert.That(Kept(5000), Is.GreaterThan(Kept(200) + 0.05));

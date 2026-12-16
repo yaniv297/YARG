@@ -367,7 +367,8 @@ namespace BandCareer.Sim.Tests
         [Test]
         public void TheDifficultFollowUpIsInTheReport()
         {
-            var c = NewCareer(NoLuck, press: false);
+            // No word of mouth: the first record stops finding new listeners, so the share set below stays what the test set.
+            var c = NewCareer(t => { NoLuck(t); t.Release.Wom = 0; }, press: false);
             var s = Band(c, Keys("k", 1, 8).Concat(Keys("s", 1, 8)).ToArray());
             s.Fans.Clear();
             s.Fans["punk"] = new SceneFans { Casual = 3000 };

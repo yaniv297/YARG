@@ -8,12 +8,13 @@ using YARG.Core.Input;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>Where the band stands: the next gig, the sections at a glance, money and the latest messages.</summary>
+    /// <summary>Where the band stands: what's next, what went well lately, the sections at a glance, money and the latest messages.</summary>
     public sealed class HomeScreen : CareerScreen
     {
         private enum Stop
         {
-            NextGig,
+            Next,
+            Latest,
             Repertoire,
             Live,
             Records,
@@ -22,21 +23,31 @@ namespace BandCareer.Game.UI
             Inbox,
         }
 
-        private const float CardHeight = 216f, TileHeight = 168f, Pad = 30f;
+        private const float CardHeight = 216f, TileHeight = 168f, Pad = 30f, LatestWidth = 664f;
         private const int InboxRows = 6, MoneyRows = 4;
 
-        private Stop _stop = Stop.NextGig;
+        private Stop _stop = Stop.Next;
+        private List<Upcoming> _diary;
+        private Highlight _latest;
+        private CareerMedia _media;
+        /// <summary>Moving about draws the screen again. The picture stays, so it doesn't blink.</summary>
+        private bool _moving;
 
         public override CareerTab Tab => CareerTab.Home;
         public override string Eyebrow => "Home";
 
-        private static Booking NextGig =>
-            CareerApp.State.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= CareerApp.State.Today).OrderBy(b => b.Date).FirstOrDefault();
+        private Upcoming Next => _diary.Count > 0 ? _diary[0] : null;
 
         protected override void Build(RectTransform body)
         {
             float width = CareerTheme.Width - 2f * CareerTheme.Margin;
-            BuildNextGig(body, width);
+            _media ??= new CareerMedia();
+            _diary = CareerNext.Diary();
+            _latest = CareerNext.Latest();
+            if (_latest == null && _stop == Stop.Latest) _stop = Stop.Next;
+            float latest = _latest == null ? 0f : LatestWidth;
+            BuildNext(body, width - (latest > 0f ? latest + CareerTheme.Gap : 0f));
+            if (_latest != null) BuildLatest(body, width - latest, latest);
 
             float y = CardHeight + CareerTheme.Gap, tile = (width - 3f * CareerTheme.Gap) / 4f;
             BuildTiles(body, y, tile);
@@ -63,35 +74,57 @@ namespace BandCareer.Game.UI
             return card;
         }
 
-        private void BuildNextGig(RectTransform body, float width)
+        /// <summary>The first thing in the diary, and a word about the one after it.</summary>
+        private void BuildNext(RectTransform body, float width)
         {
-            bool on = _stop == Stop.NextGig;
-            var card = Card(body, "NextGig", Stop.NextGig);
+            bool on = _stop == Stop.Next;
+            var card = Card(body, "Next", Stop.Next);
             card.Place(0f, 0f, width, CardHeight);
             var soft = on ? CareerTheme.OnSelected : CareerTheme.Text;
-            var gig = NextGig;
-            var state = CareerApp.State;
-            string eyebrow, title, line, more = null;
-            if (gig == null)
+            var gigs = CareerApp.State.Gigs;
+            string eyebrow = Next?.Eyebrow ?? "Next up", title = Next?.Title ?? "Nothing booked";
+            string line = Next != null ? Next.Line : gigs.Count == 0 ? "The band hasn't played a gig yet." : "The last gig was " + CareerApp.LongDate(gigs[gigs.Count - 1].Date) + ".";
+            string more = _diary.Count > 1 ? "After that, " + Within(_diary[1].Short) + "." : Next?.More;
+            float inner = width - 2f * (Pad + 6f);
+            Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(Pad + 6f, 32f, inner, 30f);
+            Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(Pad + 6f, 60f, inner, 64f);
+            Ui.Text(card, "Line", line, CareerTheme.Body, soft).rectTransform.Place(Pad + 6f, 128f, inner, 36f);
+            if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(Pad + 6f, 164f, inner, 34f);
+        }
+
+        /// <summary>"The studio's booked..." starts small in the middle of a sentence. Names keep their capitals.</summary>
+        private static string Within(string text) => text.StartsWith("The studio") ? "t" + text.Substring(1) : text;
+
+        /// <summary>The last thing worth remembering, with its picture when it's about a record.</summary>
+        private void BuildLatest(RectTransform body, float x, float width)
+        {
+            bool on = _stop == Stop.Latest;
+            var card = Card(body, "Latest", Stop.Latest);
+            card.Place(x, 0f, width, CardHeight);
+            var soft = on ? CareerTheme.OnSelected : CareerTheme.Text;
+            float left = Pad;
+            if (_latest.Album != null || _latest.Song != null)
             {
-                eyebrow = "Next up";
-                title = "Nothing booked";
-                line = state.Gigs.Count == 0 ? "The band hasn't played a gig yet." : "The last gig was " + CareerApp.LongDate(state.Gigs[state.Gigs.Count - 1].Date) + ".";
-            }
-            else
-            {
-                var venue = CareerText.Where(gig);
-                int days = gig.Date.DaysSince(state.Today);
-                eyebrow = CareerText.DaysAway(days) + " · " + CareerApp.LongDate(gig.Date);
-                title = CareerText.WhereName(gig);
-                line = CareerText.Room(venue) + " · " + CareerText.SetMinutes(gig) + "-minute set · " + CareerText.Deal(gig.Deal);
-                more = CareerText.Audience(venue);
+                const float size = CardHeight - 2f * Pad;
+                if (_latest.Album != null) CareerAlbums.Cover(card, Pad, Pad, size, _latest.Album);
+                else
+                {
+                    var art = Ui.Rect(card, "Art").gameObject.AddComponent<UnityEngine.UI.RawImage>();
+                    art.raycastTarget = false;
+                    art.rectTransform.Place(Pad, Pad, size, size);
+                    _media.ShowArt(CareerApp.Song(_latest.Song.SongKey), art);
+                }
+
+                left += size + 26f;
             }
 
-            Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(Pad + 6f, 32f, width - 80f, 30f);
-            Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(Pad + 6f, 60f, width - 80f, 64f);
-            Ui.Text(card, "Line", line, CareerTheme.Body, soft).rectTransform.Place(Pad + 6f, 128f, width - 80f, 36f);
-            if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(Pad + 6f, 164f, width - 80f, 34f);
+            float inner = width - left - Pad;
+            Ui.Text(card, "Eyebrow", CareerText.DateAndYear(_latest.Date), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink).rectTransform.Place(left, 32f, inner, 30f);
+            var title = Ui.Text(card, "Title", _latest.Title, new TextStyle("Barlow-Bold", 36f), CareerTheme.Bright, TextAlignmentOptions.TopLeft, true);
+            float height = Mathf.Min(Ui.HeightOf(title, inner), 88f) + 2f;
+            title.rectTransform.Place(left, 66f, inner, height);
+            if (_latest.Line != null)
+                Ui.Text(card, "Line", _latest.Line, CareerTheme.Small, soft, TextAlignmentOptions.TopLeft, true).rectTransform.Place(left, 72f + height, inner, CardHeight - 72f - height - 12f);
         }
 
         private void BuildTiles(RectTransform body, float y, float width)
@@ -223,26 +256,46 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            string label = _stop == Stop.NextGig ? NextGig == null ? "FindGig" : "Setlist" : "Open";
+            string label = _stop == Stop.Next ? Next?.ButtonLabel ?? "FindGig" : _stop == Stop.Latest ? _latest.ButtonLabel : "Open";
             yield return new CareerButton(MenuAction.Green, label, Open);
+        }
+
+        public override void Detach()
+        {
+            if (!_moving)
+            {
+                _media?.Dispose();
+                _media = null;
+            }
+
+            _moving = false;
+            base.Detach();
         }
 
         public override void Move(int step, bool repeat)
         {
-            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 7 : 6;
-            if (next < 0 || next >= count)
+            // The inbox is last, and there's nothing to open in an empty one.
+            int count = CareerApp.State.Inbox.Count > 0 ? (int) Stop.Inbox + 1 : (int) Stop.Inbox, next = (int) _stop;
+            do
             {
-                if (repeat) return;
-                next = (next + count) % count;
+                next += step;
+                if (next < 0 || next >= count)
+                {
+                    if (repeat) return;
+                    next = (next + count) % count;
+                }
             }
+            while (next == (int) Stop.Latest && _latest == null);
 
             _stop = (Stop) next;
+            _moving = true;
             Redraw();
         }
 
         private void Open()
         {
-            if (_stop == Stop.NextGig && NextGig != null) Host.Go(new SetlistScreen(NextGig));
+            if (_stop == Stop.Next && Next != null) Next.Open(Host);
+            else if (_stop == Stop.Latest && _latest != null) _latest.Open(Host);
             else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
             else if (_stop == Stop.Fans) Host.Go(new AudienceScreen());
             else if (_stop == Stop.Money) Host.Go(new MoneyScreen());
@@ -250,6 +303,6 @@ namespace BandCareer.Game.UI
         }
 
         /// <summary>The next gig is what Home should be pointing at when time has just stopped for it.</summary>
-        public void ShowNextGig() => _stop = Stop.NextGig;
+        public void ShowNextGig() => _stop = Stop.Next;
     }
 }

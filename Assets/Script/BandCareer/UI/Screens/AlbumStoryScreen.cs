@@ -33,7 +33,7 @@ namespace BandCareer.Game.UI
 
         protected override void Build(RectTransform body)
         {
-            _page = new CareerPage(body, _page?.At ?? 0f);
+            _page = new CareerPage(body, _page);
             const float width = CareerPage.Width;
             var content = _page.Content;
             var story = CareerApp.Career.AlbumStory(CareerApp.State, _releaseId);
@@ -87,7 +87,7 @@ namespace BandCareer.Game.UI
             return y + ChartHeight + CareerTheme.Gap;
         }
 
-        private static void BuildEvents(RectTransform content, CareerStack stack, float width, AlbumStory story, Dictionary<AlbumStoryEvent, int> numbers)
+        private void BuildEvents(RectTransform content, CareerStack stack, float width, AlbumStory story, Dictionary<AlbumStoryEvent, int> numbers)
         {
             const float x = 4f, numberWidth = 40f, date = 170f;
             stack.Eyebrow("What happened", CareerTheme.Pink);
@@ -98,19 +98,19 @@ namespace BandCareer.Game.UI
                 {
                     // The whole press at once: one line here, every review on the record's page.
                     if (!summed.Add(e.Date)) continue;
-                    Row(e.Date, Reviews(story.Reviews.Where(r => r.Date == e.Date).ToList()), 0);
+                    Row(e.Date, Reviews(story.Reviews.Where(r => r.Date == e.Date).ToList()), 0, e);
                     continue;
                 }
 
                 var review = e.Kind == AlbumStoryEventKind.Review ? story.Reviews.FirstOrDefault(r => r.PublicationId == e.PublicationId) : null;
                 string text = review == null ? e.Text : review.Name + ": “" + review.Line + "”";
                 numbers.TryGetValue(e, out int number);
-                Row(e.Date, text, number);
+                Row(e.Date, text, number, e);
             }
 
             stack.Space(18f);
 
-            void Row(GameDate when, string text, int n)
+            void Row(GameDate when, string text, int n, AlbumStoryEvent about)
             {
                 if (n > 0)
                     Ui.Text(content, "Number", n.ToString(), new TextStyle("Barlow-Bold", 25f), CareerTheme.Amber).rectTransform.Place(x, stack.Y + 1f, numberWidth, 34f);
@@ -118,8 +118,20 @@ namespace BandCareer.Game.UI
                 var line = Ui.Text(content, "Event", text, CareerTheme.Body, CareerTheme.Text, TextAlignmentOptions.TopLeft, true);
                 float textWidth = width - numberWidth - date, height = Ui.HeightOf(line, textWidth) + 2f;
                 line.rectTransform.Place(x + numberWidth + date, stack.Y, textWidth, height);
+                var (label, open) = LinkOf(about);
+                if (label != null) _page.AddLink(x, stack.Y, width, height, label, open);
                 stack.Space(height + 9f);
             }
+        }
+
+        /// <summary>Where a line of the story leads: the song, the review or the eras it's about.</summary>
+        private (string label, System.Action open) LinkOf(AlbumStoryEvent e)
+        {
+            if (e.PublicationId != null && (e.Kind == AlbumStoryEventKind.Review || e.Kind == AlbumStoryEventKind.Championed || e.Kind == AlbumStoryEventKind.Soured))
+                return ("SeeReview", () => Host.Go(new AlbumPageScreen(_releaseId).OnReview(e.PublicationId)));
+            if (e.Kind == AlbumStoryEventKind.EraRecognised) return ("SeeEras", () => Host.Go(new ErasScreen()));
+            int? song = e.RecordingId ?? (e.SingleId == null ? null : CareerAlbums.Release(e.SingleId.Value)?.ASide);
+            return song == null ? ((string, System.Action)) (null, null) : ("SongPage", () => Host.Go(new SongPageScreen(song.Value)));
         }
 
         /// <summary>"15 reviews: 2 loved it, 8 liked it and 5 were mixed."</summary>
@@ -154,8 +166,9 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
+            if (_page?.LinkLabel != null) yield return new CareerButton(MenuAction.Green, _page.LinkLabel, _page.OpenLink);
             if (Release.Album != null && Release.Album.WeeklyListens.Count > RecentWeeks)
-                yield return new CareerButton(MenuAction.Green, _recent ? "WholeLife" : "LastWeeks", ChangeRange);
+                yield return new CareerButton(MenuAction.Orange, _recent ? "WholeLife" : "LastWeeks", ChangeRange);
             if (Era != null) yield return new CareerButton(MenuAction.Yellow, "RenameEra", () => ErasScreen.Rename(Host, Era));
             yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(PromoteScreen.ForRecord(_releaseId)));
         }
@@ -166,7 +179,7 @@ namespace BandCareer.Game.UI
             Redraw();
         }
 
-        public override void Move(int step, bool repeat) => _page.Scroll(step * CareerPage.Step);
+        public override void Move(int step, bool repeat) => _page.Move(step);
         public override void Tick() => _page?.Tick();
     }
 }

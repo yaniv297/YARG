@@ -223,8 +223,7 @@ namespace BandCareer.Game.UI
 
             var reviews = CareerApp.Career.AlbumStory(CareerApp.State, r.Id).Reviews;
             if (reviews.Count == 0) yield break;
-            int liked = reviews.Count(v => v.Band == VerdictBand.Rave || v.Band == VerdictBand.Warm);
-            yield return ("of the papers liked it", liked + " of " + reviews.Count);
+            yield return ("of the papers liked it", CareerAlbums.Liked(reviews) + " of " + reviews.Count);
         }
 
         private static IEnumerable<Recording> Songs(Release r)

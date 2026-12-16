@@ -319,7 +319,9 @@
             "UseThis": "Use this",
             "SeeHighlight": "See what stood out",
             "EarlierSet": "An earlier set",
-            "UseThisSet": "Use this set"
+            "UseThisSet": "Use this set",
+            "SeeReview": "See the review",
+            "SeeEras": "See the band's eras"
         },
         "Calibrator": {
             "Detected": "Detected",

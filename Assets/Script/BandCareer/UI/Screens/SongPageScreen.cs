@@ -23,6 +23,8 @@ namespace BandCareer.Game.UI
             public bool Marked;
             public int Number;
             public string Text;
+            /// <summary>The gig it happened at, or null.</summary>
+            public GigRecord Gig;
         }
 
         private readonly int _recordingId;
@@ -48,7 +50,7 @@ namespace BandCareer.Game.UI
         protected override void Build(RectTransform body)
         {
             _media = new CareerMedia();
-            _page = new CareerPage(body, _page?.At ?? 0f);
+            _page = new CareerPage(body, _page);
             _content = _page.Content;
 
             var r = Recording;
@@ -66,7 +68,7 @@ namespace BandCareer.Game.UI
             BuildRadio(left, r);
             BuildPromotion(left, r);
             BuildMoney(left, r);
-            BuildLive(right, r);
+            BuildLive(right, half + 2f * CareerTheme.Gap, half, r);
             BuildInbox(right, r);
 
             _page.Finish(Mathf.Max(left.Y, right.Y));
@@ -144,7 +146,7 @@ namespace BandCareer.Game.UI
         private static List<Event> Events(Recording r)
         {
             var events = new List<Event>();
-            void Add(int week, bool marked, string text) => events.Add(new Event { Week = week, Marked = marked, Text = text });
+            void Add(int week, bool marked, string text, GigRecord at = null) => events.Add(new Event { Week = week, Marked = marked, Text = text, Gig = at });
             foreach (var m in r.Moments)
             {
                 var gig = m.GigId == null ? null : CareerApp.State.Gigs.FirstOrDefault(g => g.Id == m.GigId);
@@ -163,10 +165,10 @@ namespace BandCareer.Game.UI
                         Add(m.Week, false, "Off the " + CareerRecords.Scene(m.SceneId) + " station");
                         break;
                     case RecordingMomentKind.FirstLivePlay:
-                        Add(m.Week, true, "First played live since it came out" + at);
+                        Add(m.Week, true, "First played live since it came out" + at, gig);
                         break;
                     case RecordingMomentKind.SungBack:
-                        Add(m.Week, true, "The first crowd to sing it back" + at);
+                        Add(m.Week, true, "The first crowd to sing it back" + at, gig);
                         break;
                     case RecordingMomentKind.NewPeak when m.Week != r.PeakWeek:
                         Add(m.Week, false, "Its best week up to then");
@@ -195,6 +197,7 @@ namespace BandCareer.Game.UI
                 var line = Ui.Text(_content, "Event", e.Text, CareerTheme.Body, CareerTheme.Text, TextAlignmentOptions.TopLeft, true);
                 float textWidth = width - numbers - weeks, height = Ui.HeightOf(line, textWidth) + 2f;
                 line.rectTransform.Place(x + numbers + weeks, stack.Y, textWidth, height);
+                if (e.Gig is GigRecord gig) _page.AddLink(x, stack.Y, width, height, "GigReport", () => LiveScreen.OpenReport(Host, gig));
                 stack.Space(height + 9f);
             }
 
@@ -239,7 +242,7 @@ namespace BandCareer.Game.UI
             stack.Space(18f);
         }
 
-        private static void BuildLive(CareerStack stack, Recording r)
+        private void BuildLive(CareerStack stack, float x, float width, Recording r)
         {
             var state = CareerApp.State;
             stack.Eyebrow("Live", CareerTheme.Pink);
@@ -256,7 +259,12 @@ namespace BandCareer.Game.UI
             if (reputation.PeakCrowd > 0) stack.Fact("Biggest crowd", CareerText.Number(reputation.PeakCrowd));
             if (reputation.TimesSungBack > 0) stack.Fact("Sung back", CareerText.Times(reputation.TimesSungBack));
             foreach (var gig in state.Gigs.Where(g => CareerRecords.WasPlayed(g, r.SongKey)).Reverse().Take(LastGigs))
+            {
+                float y = stack.Y;
                 stack.Fact(CareerApp.World.City.Venue(gig.VenueId)?.Name ?? "A gig", Short(gig.Date));
+                _page.AddLink(x, y, width, stack.Y - y - 9f, "GigReport", () => LiveScreen.OpenReport(Host, gig));
+            }
+
             stack.Space(18f);
         }
 
@@ -279,7 +287,8 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             var r = Recording;
-            if (CareerRecords.OtherSide(r) is Recording other) yield return new CareerButton(MenuAction.Green, "OtherSide", () => Host.Replace(new SongPageScreen(other.Id)));
+            if (_page?.LinkLabel != null) yield return new CareerButton(MenuAction.Green, _page.LinkLabel, _page.OpenLink);
+            else if (CareerRecords.OtherSide(r) is Recording other) yield return new CareerButton(MenuAction.Green, "OtherSide", () => Host.Replace(new SongPageScreen(other.Id)));
             else if (CareerAlbums.RecordsWith(r).FirstOrDefault() is Release record) yield return new CareerButton(MenuAction.Green, "AlbumPage", () => Host.Visit(new AlbumPageScreen(record.Id), s => s.ReleaseId == record.Id));
             if (r.ReleasedOn == null) yield return new CareerButton(MenuAction.Yellow, "ChooseDate", () => Host.Go(ReleaseDateScreen.ForRecording(r.Id)));
             else if (CanChangeDate(r)) yield return new CareerButton(MenuAction.Yellow, "ChangeDate", () => Host.Go(ReleaseDateScreen.ToMove(CareerRecords.Single(r))));
@@ -295,7 +304,7 @@ namespace BandCareer.Game.UI
             Redraw();
         }
 
-        public override void Move(int step, bool repeat) => _page.Scroll(step * CareerPage.Step);
+        public override void Move(int step, bool repeat) => _page.Move(step);
         public override void Tick() => _page?.Tick();
     }
 }

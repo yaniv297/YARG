@@ -27,6 +27,15 @@ namespace BandCareer.Game.UI
         public AlbumPageScreen(int releaseId) => _releaseId = releaseId;
         public int ReleaseId => _releaseId;
 
+        /// <summary>Opens on one paper's review.</summary>
+        public AlbumPageScreen OnReview(string publicationId)
+        {
+            _selected = ReviewKey(publicationId);
+            return this;
+        }
+
+        private static string ReviewKey(string publicationId) => "review:" + publicationId;
+
         private Release Release => CareerAlbums.Release(_releaseId);
         private bool IsOut => Release.Date <= CareerApp.State.Today;
         private AlbumStoryTrack Track => _list?.Selected?.Data as AlbumStoryTrack;
@@ -56,11 +65,11 @@ namespace BandCareer.Game.UI
                 });
             }
 
-            if (_story.Reviews.Count > 0) items.Add(ListItem.Heading("Reviews · " + _story.Reviews.Count));
+            if (_story.Reviews.Count > 0) items.Add(ListItem.Heading("Reviews · " + _story.Reviews.Count, CareerAlbums.Liked(_story.Reviews) + " liked it"));
             foreach (var r in _story.Reviews)
             {
                 var (text, color) = CareerAlbums.Verdict(r.Band);
-                items.Add(new ListItem { Key = "review:" + r.PublicationId, Data = r, Title = r.Name, Sub = r.Line, Tag = text, TagColor = color });
+                items.Add(new ListItem { Key = ReviewKey(r.PublicationId), Data = r, Title = r.Name, Sub = r.Line, Tag = text, TagColor = color });
             }
 
             _list.SetItems(items, _selected);

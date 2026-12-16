@@ -153,6 +153,9 @@ namespace BandCareer.Game.UI
             }
         }
 
+        /// <summary>How many of these papers liked it, or loved it.</summary>
+        public static int Liked(IEnumerable<ReviewView> reviews) => reviews.Count(r => r.Band == VerdictBand.Rave || r.Band == VerdictBand.Warm);
+
         /// <summary>The verdict as part of a sentence: "8 liked it", "2 were mixed".</summary>
         public static string VerdictOf(VerdictBand band, int papers)
         {

@@ -109,6 +109,7 @@ namespace BandCareer.Game.UI
             if (Save != null && Save.Path == path) return;
             CloseBand();
             Save = CareerSaves.Library.Open(path, Career);
+            CareerStudio.Recover();
         }
 
         public static void CloseBand()

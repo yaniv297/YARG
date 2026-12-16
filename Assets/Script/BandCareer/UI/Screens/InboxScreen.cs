@@ -47,11 +47,15 @@ namespace BandCareer.Game.UI
         private static GigRecord Gig(Message message) =>
             message?.GigId == null ? null : CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId);
 
+        private static Recording Record(Message message) =>
+            message?.RecordingId == null ? null : CareerRecords.Recording(message.RecordingId.Value);
+
         private static VenueDef Venue(Message message) => message?.VenueId == null ? null : CareerApp.World.City.Venue(message.VenueId);
 
         public override IEnumerable<CareerButton> Buttons()
         {
             if (Gig(Selected) != null) yield return new CareerButton(MenuAction.Green, "GigReport", Open);
+            else if (Record(Selected) != null) yield return new CareerButton(MenuAction.Green, "SongPage", Open);
             else if (Venue(Selected) != null) yield return new CareerButton(MenuAction.Green, "SeeVenue", Open);
             yield return new CareerButton(MenuAction.Left, "Month", () => _list.JumpSection(-1));
             yield return new CareerButton(MenuAction.Right, "Month", () => _list.JumpSection(1));
@@ -63,6 +67,7 @@ namespace BandCareer.Game.UI
         private void Open()
         {
             if (Gig(Selected) is GigRecord gig) LiveScreen.OpenReport(Host, gig);
+            else if (Record(Selected) is Recording record) Host.Go(new SongPageScreen(record.Id));
             else if (Venue(Selected) is VenueDef venue) Host.ShowVenue(venue.Id);
         }
 

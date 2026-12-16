@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using BandCareer.Game.UI;
 using BandCareer.Sim;
 using UnityEngine;
@@ -88,12 +87,7 @@ namespace BandCareer.Game
         {
             try
             {
-                var best = results.Where(r => !r.IsBot).OrderByDescending(r => r.FullCombo).ThenByDescending(r => r.Percent).FirstOrDefault();
-                var raw = new RawSlotResult
-                {
-                    SongKey = key, RealFail = failed, Speed = speed, AnyHuman = best != null,
-                    BestHumanPercent = best?.Percent ?? 0, BestHumanFullCombo = best?.FullCombo ?? false,
-                };
+                var raw = CareerPlayback.ToTake(key, speed, failed, results);
                 var summary = CareerApp.Save.Run("rehearse", s => CareerApp.Career.RecordRehearsal(s, new[] { raw })).Value;
                 Last = new Take { SongKey = key, Finished = true, Percent = raw.BestHumanPercent, FullCombo = raw.BestHumanFullCombo, Line = summary.Songs[0] };
             }

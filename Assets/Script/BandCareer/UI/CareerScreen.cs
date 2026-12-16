@@ -11,6 +11,7 @@ namespace BandCareer.Game.UI
         Home,
         Repertoire,
         Live,
+        Records,
     }
 
     /// <summary>What a button does on a screen, and its label's key in the language files (Menu.BandCareer.*).</summary>

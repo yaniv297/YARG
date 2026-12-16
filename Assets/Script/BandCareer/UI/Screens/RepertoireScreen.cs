@@ -34,7 +34,7 @@ namespace BandCareer.Game.UI
 
             var mastered = all.Where(e => RepertoireRules.IsMastered(e, tuning)).Select(e => (entry: e, popularity: career.Popularity(state, e.Song.Key)))
                 .OrderByDescending(x => x.popularity).ThenBy(x => x.entry.Song.Title).ToList();
-            Section(items, "Mastered", "Popularity", mastered.Select(x => Row(x.entry, Words.PopularityWords(career.World, x.popularity))));
+            Section(items, "Mastered", "Popularity", mastered.Select(x => Row(x.entry, CareerRecords.Popularity(x.entry.Song.Key))));
 
             var learning = all.Where(e => !RepertoireRules.IsMastered(e, tuning) && (e.MasteryPoints > 0 || e.Debuted))
                 .OrderByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title);
@@ -64,16 +64,27 @@ namespace BandCareer.Game.UI
             items.AddRange(list);
         }
 
-        private static ListItem Row(RepertoireEntry entry, string right) => new ListItem
+        private static ListItem Row(RepertoireEntry entry, string right)
         {
-            Key = entry.Song.Key, Title = entry.Song.Title, Sub = entry.Song.Artist, Data = entry, Right = right,
-            Tag = entry.Debuted ? null : "Not played live", TagColor = CareerTheme.Amber,
-        };
+            var record = CareerRecords.RecordingOf(entry.Song.Key);
+            return new ListItem
+            {
+                Key = entry.Song.Key, Title = entry.Song.Title, Sub = entry.Song.Artist, Data = entry, Right = right,
+                Tag = record != null ? RecordTag(record) : entry.Debuted ? null : "Not played live",
+                TagColor = record != null && CareerRecords.IsOut(record) ? CareerTheme.Cyan : CareerTheme.Amber,
+            };
+        }
+
+        private static string RecordTag(Recording r) =>
+            r.ReleasedOn == null ? "Recorded" : !CareerRecords.IsOut(r) ? "Out " + r.ReleasedOn.Value.Calendar.ToString("d MMM", CultureInfo.InvariantCulture)
+            : CareerRecords.IsBSide(r) ? "B-side" : CareerRecords.Single(r) != null ? "Single" : "On a record";
 
         public override IEnumerable<CareerButton> Buttons()
         {
             if (Selected != null) yield return new CareerButton(MenuAction.Green, "Rehearse", Rehearse);
             yield return new CareerButton(MenuAction.Yellow, "AddMaterial", Add);
+            if (Selected != null && CareerRecords.RecordingOf(Selected.Song.Key) is Recording record)
+                yield return new CareerButton(MenuAction.Blue, "RecordPage", () => Host.Go(new SongPageScreen(record.Id)));
             if (Selected != null)
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(Selected.Song.Key)));
         }
@@ -130,15 +141,20 @@ namespace BandCareer.Game.UI
 
             state.Reputation.TryGetValue(key, out var reputation);
             int live = reputation == null ? 0 : reputation.TimesPlayedLive + reputation.TimesSimulated;
-            if (live > 0)
+            var record = CareerRecords.RecordingOf(key);
+            bool isOut = record != null && CareerRecords.IsOut(record);
+            if (record != null)
+                stack.Fact("Record", record.ReleasedOn == null ? "Recorded, no date yet" : (isOut ? "Out " : "Comes out ") + CareerText.DateAndYear(record.ReleasedOn.Value));
+            if (isOut) stack.Fact("This week", CareerRecords.ThisWeek(record), CareerRecords.TrendColor(record));
+            if (live > 0 || isOut)
             {
-                stack.Fact("Popularity", Words.PopularityWords(world, career.Popularity(state, key)));
+                stack.Fact("Popularity", CareerRecords.Popularity(key));
                 stack.Fact("Among the fans", Words.StandingWords(career.Standing(state, key)));
             }
 
             stack.Fact("Played live", live == 0 ? "Not yet" : CareerText.Times(live));
             if (entry.DebutOn != null) stack.Fact("First played", CareerText.DateAndYear(entry.DebutOn.Value));
-            var last = state.Gigs.LastOrDefault(g => g.SongKeys.Contains(key));
+            var last = state.Gigs.LastOrDefault(g => CareerRecords.WasPlayed(g, key));
             if (last != null) stack.Fact("Last played", CareerText.DateAndYear(last.Date) + ", " + (world.City.Venue(last.VenueId)?.Name ?? "elsewhere"));
             if (entry.BestPercent > 0) stack.Fact("Best performance", CareerText.Percent(entry.BestPercent) + (entry.FcCount > 0 ? " · full combo" : ""));
             if (reputation?.TimesSungBack > 0) stack.Fact("Sung back", CareerText.Times(reputation.TimesSungBack));

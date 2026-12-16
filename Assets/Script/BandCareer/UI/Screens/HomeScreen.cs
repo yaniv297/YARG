@@ -16,6 +16,7 @@ namespace BandCareer.Game.UI
             NextGig,
             Repertoire,
             Live,
+            Records,
             Inbox,
         }
 
@@ -106,8 +107,12 @@ namespace BandCareer.Game.UI
             Tile(body, 1, y, width, Stop.Live, "Live", booked == 0 ? "No gigs booked" : CareerApp.Count(booked, "gig") + " booked",
                 state.Gigs.Count == 0 ? "None played yet" : state.Gigs.Count + " played");
 
-            int releases = state.Releases.Count(r => r.Date <= state.Today);
-            Tile(body, 2, y, width, null, "Records", releases == 0 ? "No records yet" : CareerApp.Count(releases, "record") + " out", null);
+            var biggest = state.Recordings.Where(CareerRecords.IsOut).OrderByDescending(r => r.LastListens).FirstOrDefault();
+            var coming = state.Releases.Where(r => r.Date > state.Today).OrderBy(r => r.Date).FirstOrDefault();
+            string records = biggest != null ? CareerRecords.Song(biggest).Title : coming != null ? coming.Title : state.Recordings.Count > 0 ? "Recorded, no date yet" : "No records yet";
+            string listens = biggest == null ? null : (biggest.WeeklyListens.Count == 0 ? "Just out" : CareerText.Number(biggest.LastListens) + " listens this week");
+            string next = coming == null ? null : (biggest == null ? "Comes out " : coming.Title + " is out ") + CareerApp.ShortDate(coming.Date);
+            Tile(body, 2, y, width, Stop.Records, "Records", records, string.Join("\n", new[] { listens, next }.Where(s => s != null)));
 
             var audience = career.Audience(state);
             Tile(body, 3, y, width, null, "The band", audience.Headline, audience.Lines.FirstOrDefault());
@@ -192,7 +197,7 @@ namespace BandCareer.Game.UI
 
         public override void Move(int step, bool repeat)
         {
-            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 4 : 3;
+            int next = (int) _stop + step, count = CareerApp.State.Inbox.Count > 0 ? 5 : 4;
             if (next < 0 || next >= count)
             {
                 if (repeat) return;
@@ -207,7 +212,7 @@ namespace BandCareer.Game.UI
         {
             if (_stop == Stop.NextGig && NextGig != null) Host.Go(new SetlistScreen(NextGig));
             else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
-            else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : CareerTab.Live);
+            else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : _stop == Stop.Records ? CareerTab.Records : CareerTab.Live);
         }
 
         /// <summary>The next gig is what Home should be pointing at when time has just stopped for it.</summary>

@@ -43,7 +43,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T33](tickets/T33-release-words-and-inbox.md) | S2: release words and inbox | todo | Mac | T29, T30, T31 |
 | [T34](tickets/T34-careersim.md) | S2: CareerSim | todo | Mac (needs dotnet) | T29, T30, T31 |
 | [T35](tickets/T35-s2-tuning-report.md) | S2: tuning report | todo | Mac, then Yaniv + ChatGPT | T34 |
-| [T36](tickets/T36-records-screens.md) | S2: Records screens | todo | Windows | T16, T19, T33 |
+| [T36](tickets/T36-records-screens.md) | S2: Records screens | done | Windows | T16, T19, T33 |
 | [T37](tickets/T37-venue-looks.md) | Venue looks: each gig loads a fitting YARG venue | todo | Windows (Yaniv + Claude) | T14, T21 |
 | [T38](tickets/T38-albums-data.md) | S3: albums data, state and tuning (publications.json, press memory, identity, lapsed fans, standing; `changeTolerance` replaces `stylisticTolerance`) | done | Mac | T26 |
 | [T39](tickets/T39-album-projects-and-studio.md) | S3: album projects, studio, formats, artist cap (cap shapes suggestions only; `album.enforceArtistCap` false) | done | Mac | T38, T27 |

@@ -133,9 +133,10 @@ namespace BandCareer.Game.UI
                 string day = date.Calendar.ToString("ddd d", System.Globalization.CultureInfo.InvariantCulture);
                 Ui.Text(box, "Date", day, CareerTheme.Day, today ? CareerTheme.Bright : CareerTheme.Text, TextAlignmentOptions.Center)
                     .rectTransform.Place(0f, 9f, DayWidth, 26f);
-                string mark = gig ? "GIG" : today ? "TODAY" : null;
+                bool release = state.Releases.Any(r => r.Date == date), studio = CareerApp.Career.InStudio(state, date);
+                string mark = gig ? "GIG" : release ? "OUT" : studio ? "STUDIO" : today ? "TODAY" : null;
                 if (mark != null)
-                    Ui.Text(box, "Mark", mark, CareerTheme.Day, gig ? CareerTheme.Pink : CareerTheme.Cyan, TextAlignmentOptions.Center)
+                    Ui.Text(box, "Mark", mark, CareerTheme.Day, gig ? CareerTheme.Pink : release ? CareerTheme.Amber : studio ? CareerTheme.Text : CareerTheme.Cyan, TextAlignmentOptions.Center)
                         .rectTransform.Place(0f, 32f, DayWidth, 26f);
             }
         }

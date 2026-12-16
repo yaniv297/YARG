@@ -106,6 +106,7 @@ namespace BandCareer.Game.UI
             {
                 case CareerTab.Repertoire: return new RepertoireScreen();
                 case CareerTab.Live: return new LiveScreen();
+                case CareerTab.Records: return new RecordsScreen();
                 default: return new HomeScreen();
             }
         }
@@ -154,6 +155,13 @@ namespace BandCareer.Game.UI
             ((LiveScreen) Current).Select(venueId);
         }
 
+        /// <summary>Records, at one recording, closing whatever led there.</summary>
+        public void ShowRecords(int recordingId)
+        {
+            GoTab(CareerTab.Records);
+            ((RecordsScreen) Current).Select(recordingId);
+        }
+
         // ---- Drawing ----
 
         private void Awake()
@@ -165,6 +173,7 @@ namespace BandCareer.Game.UI
         {
             Instance = this;
             CareerRehearsal.End();
+            CareerStudio.End();
             CareerGig.Finish();
             if (CareerGig.Take() is GigResolution gig) ShowGig(gig);
             if (_route.Count == 0) _route.Add(new BandsScreen());

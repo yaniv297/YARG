@@ -1,6 +1,6 @@
 # T36 Records screens
 
-**Status:** todo · **Where:** Windows · **Depends on:** T16, T19, T33 · **Spec:** [specs/S2-records-screens.md](../specs/S2-records-screens.md) (screen design), S2-singles (rules)
+**Status:** done · **Where:** Windows · **Depends on:** T16, T19, T33 · **Spec:** [specs/S2-records-screens.md](../specs/S2-records-screens.md) (screen design), S2-singles (rules)
 
 Records tab (Projects, Discography), record-a-single flow (song, B-side, takes or simulate, release date), promotion actions, song page with weekly listens history and popularity, popularity on Repertoire. Mockups, fret schemes and the Sim call behind each action are in the spec.
 

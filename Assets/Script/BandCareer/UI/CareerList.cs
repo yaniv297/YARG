@@ -22,6 +22,8 @@ namespace BandCareer.Game.UI
         public Color? RightColor;
         public Color? TagColor;
         public bool IsHeading;
+        /// <summary>Moves the text in, for a row that belongs to the one above it.</summary>
+        public float Indent;
         /// <summary>Finds the same row again after the list is rebuilt.</summary>
         public string Key;
         public object Data;
@@ -288,13 +290,13 @@ namespace BandCareer.Game.UI
             row.Title.text = item.Title ?? "";
             row.Title.color = item.IsHeading ? CareerTheme.Pink : bright ? CareerTheme.Bright : item.TitleColor ?? CareerTheme.Text;
             float titleTop = item.IsHeading ? item.Height - 38f : hasSub ? 12f : (item.Height - 38f) / 2f;
-            row.Title.rectTransform.Place(Inset, titleTop, Mathf.Max(10f, titleEnd - Inset), 40f);
+            row.Title.rectTransform.Place(Inset + item.Indent, titleTop, Mathf.Max(10f, titleEnd - Inset - item.Indent), 40f);
             row.Sub.gameObject.SetActive(hasSub);
             if (hasSub)
             {
                 row.Sub.text = item.Sub;
                 row.Sub.color = bright ? CareerTheme.OnSelected : CareerTheme.Muted;
-                row.Sub.rectTransform.Place(Inset, 50f, Mathf.Max(10f, titleEnd - Inset), 34f);
+                row.Sub.rectTransform.Place(Inset + item.Indent, 50f, Mathf.Max(10f, titleEnd - Inset - item.Indent), 34f);
             }
         }
 

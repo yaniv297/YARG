@@ -49,6 +49,7 @@ All commands take --root <repo> (default: found from the binary) and are determi
                     case "time": return TimeCmd.Run_(rig, a);
                     case "choice": return ChoiceCmd.Run_(rig, a);
                     case "hiatus": return CareerCmd.Hiatus(rig, a);
+                    case "records": return RecordsCmd.Run(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

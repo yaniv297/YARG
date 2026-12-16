@@ -72,6 +72,12 @@ namespace BandCareer.Game.UI
             stack.Fact("The most it can cost", estimate.MaxLoss > 0 ? CareerApp.Money(estimate.MaxLoss) : "Nothing");
         }
 
+        /// <summary>"98.2%"</summary>
+        public static string Percent(double share) => (share * 100).ToString(share >= 0.9995 ? "0" : "0.#", CultureInfo.InvariantCulture) + "%";
+
+        /// <summary>"9 January, Year 1"</summary>
+        public static string DateAndYear(GameDate date) => date.Calendar.ToString("d MMMM", CultureInfo.InvariantCulture) + ", Year " + date.Year;
+
         public static string DaysAway(int days) => days == 0 ? "Tonight" : days == 1 ? "Tomorrow" : "In " + days + " days";
 
         /// <summary>"Once", "Twice", "3 times"</summary>

@@ -113,6 +113,11 @@ namespace BandCareer.Game.UI
             }
 
             Host.EnterBand();
+
+            // The game closed in the middle of a gig last time: opening the band has just worked it out.
+            var recovered = CareerApp.Save.Recovered.LastOrDefault(r => r.Status == GigStatus.Resolved);
+            CareerApp.Save.Recovered.Clear();
+            if (recovered != null) Host.ShowGig(recovered, true);
         }
 
         private void ShowDetail()

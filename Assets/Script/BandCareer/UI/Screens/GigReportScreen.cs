@@ -1,0 +1,136 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using BandCareer.Sim;
+using TMPro;
+using UnityEngine;
+using YARG.Core.Input;
+
+namespace BandCareer.Game.UI
+{
+    /// <summary>How a gig went: who came, what it made, and how each song went down.</summary>
+    public sealed class GigReportScreen : CareerScreen
+    {
+        private const float TopHeight = 100f;
+
+        private readonly GigResult _gig;
+        private readonly GigReportText _text;
+        private readonly bool _justPlayed, _recovered;
+        private CareerList _list;
+
+        public override string Title => _text.Headline;
+        public override string Eyebrow => "Gig report · " + CareerApp.LongDate(_gig.Record.Date) + " · " + Venue.Name + ", " + Venue.Area;
+
+        private VenueDef Venue => CareerApp.World.City.Venue(_gig.Record.VenueId);
+
+        /// <param name="justPlayed">True straight after the gig; false for reading an old report again.</param>
+        /// <param name="recovered">The game closed in the middle of it, and it was worked out when the band was opened.</param>
+        public GigReportScreen(GigResult gig, bool justPlayed, bool recovered = false)
+        {
+            _gig = gig;
+            _justPlayed = justPlayed;
+            _recovered = recovered;
+            _text = Words.GigReport(CareerApp.World, CareerApp.State, gig);
+        }
+
+        protected override void Build(RectTransform body)
+        {
+            BuildFigures(body);
+
+            _list = new CareerList(Ui.Rect(body, "Songs").Column(0f, CareerTheme.ListWidth, TopHeight));
+            var items = new List<ListItem> { ListItem.Heading("The set", "How it went down") };
+            for (int i = 0; i < _gig.Slots.Count; i++)
+            {
+                var slot = _gig.Slots[i];
+                items.Add(new ListItem
+                {
+                    Key = slot.SongKey, Title = slot.Position + ".  " + _text.Songs[i].Title, Sub = Performance(slot), Right = Sentence(_text.Songs[i].Words),
+                    RightColor = slot.Reaction == null ? CareerTheme.Muted : CareerTheme.Text,
+                });
+            }
+
+            _list.SetItems(items);
+
+            var panel = Ui.Panel(body, "Night");
+            panel.Column(CareerTheme.DetailX, CareerTheme.DetailWidth, TopHeight);
+            var stack = new CareerStack(panel, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
+            if (_recovered) stack.Body("The game closed in the middle of this gig, so it ended there.", CareerTheme.Amber).Space(6f);
+            if (_gig.FirstSellOut)
+            {
+                var first = Words.FirstSellOut(CareerApp.World, CareerApp.State, _gig);
+                stack.Heading(first.Title, CareerTheme.Pink).Body(first.Body, CareerTheme.Title).Space(10f);
+            }
+
+            stack.Body(_text.Body, CareerTheme.Title).Space(14f);
+            stack.Fact(_gig.DealKind == DealKinds.Door || _gig.DealKind == DealKinds.Promoter ? "Share of the tickets" : "Fee", CareerApp.Money(_gig.Fee));
+            if (_gig.Merch != 0) stack.Fact("Merch", CareerApp.Money(_gig.Merch));
+            if (_gig.Costs != 0) stack.Fact("Costs", CareerApp.Money(-_gig.Costs));
+            stack.Fact(_gig.Earned < 0 ? "The night lost" : "The night made", CareerApp.Money(System.Math.Abs(_gig.Earned)), _gig.Earned < 0 ? CareerTheme.Amber : CareerTheme.Green);
+        }
+
+        private void BuildFigures(RectTransform body)
+        {
+            float x = 24f;
+            void Figure(string label, string value, Color color)
+            {
+                Ui.Text(body, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(x, 0f, 400f, 28f);
+                var text = Ui.Text(body, "Value", value, CareerTheme.PanelTitle, color);
+                float width = Ui.WidthOf(text) + 8f;
+                text.rectTransform.Place(x, 24f, width, 68f);
+                x += Mathf.Max(width, 190f) + 60f;
+            }
+
+            Figure("Attendance", CareerText.Number(_gig.Crowd.Attendance) + " / " + CareerText.Number(_gig.Record.Capacity), CareerTheme.Title);
+            Figure("Money", (_gig.Earned > 0 ? "+" : "") + CareerApp.Money(_gig.Earned), _gig.Earned < 0 ? CareerTheme.Amber : CareerTheme.Green);
+            int fans = _gig.Fans.Sum(f => f.NewCasual);
+            Figure("New fans", fans > 0 ? "+" + CareerText.Number(fans) : "None", CareerTheme.Title);
+
+            if (!_gig.Crowd.SoldOut) return;
+            float right = CareerTheme.Width - 2f * CareerTheme.Margin;
+            var badge = Ui.Box(body, "SoldOut", CareerTheme.Pink, 8f).rectTransform;
+            badge.Place(right - 210f, 2f, 210f, 46f);
+            Ui.Text(badge, "Text", "Sold out", CareerTheme.EyebrowStyle, Color.black, TextAlignmentOptions.Center).rectTransform.Fill();
+            if (_gig.Crowd.TurnedAway > 0)
+                Ui.Text(body, "TurnedAway", CareerText.Number(_gig.Crowd.TurnedAway) + " turned away at the door", CareerTheme.Small, CareerTheme.Text, TextAlignmentOptions.TopRight)
+                    .rectTransform.Place(right - 500f, 54f, 500f, 34f);
+        }
+
+        private string Performance(GigSlotResult slot)
+        {
+            string text;
+            switch (slot.Performance.Outcome)
+            {
+                case SlotOutcome.Performed:
+                    text = slot.Performance.FullCombo ? "Full combo" : CareerText.Percent(slot.Performance.Percent);
+                    break;
+                case SlotOutcome.Rough: text = "Fell apart on the way"; break;
+                case SlotOutcome.Slowed: text = "Slowed down"; break;
+                case SlotOutcome.Simulated: return "Simulated";
+                case SlotOutcome.Skipped: return "Skipped";
+                default: return "Not played";
+            }
+
+            if (slot.Debuted) text += " · live debut";
+            if (slot.MasteryGained > 0)
+            {
+                // Only tonight can the points before this gig be told from the song's points now.
+                int now = _justPlayed && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var entry) ? entry.MasteryPoints : 0;
+                int full = CareerApp.World.Tuning.Mastery.MasteredAt;
+                text += now >= full && now - slot.MasteryGained < full ? " · now mastered" : " · +" + slot.MasteryGained + " mastery";
+            }
+
+            return text;
+        }
+
+        private static string Sentence(string words) => string.IsNullOrEmpty(words) ? "" : char.ToUpper(words[0], CultureInfo.InvariantCulture) + words.Substring(1);
+
+        public override IEnumerable<CareerButton> Buttons()
+        {
+            yield return new CareerButton(MenuAction.Green, "Done", Back);
+            if (_justPlayed) yield return new CareerButton(MenuAction.Yellow, "BookNext", () => Host.ShowVenue(_gig.Record.VenueId));
+        }
+
+        public override void Move(int step, bool repeat) => _list.Move(step, repeat);
+        public override void Tick() => _list?.Tick();
+    }
+}

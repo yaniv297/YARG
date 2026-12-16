@@ -140,11 +140,18 @@ namespace BandCareer.Game.UI
             ((HomeScreen) Current).ShowNextGig();
         }
 
-        /// <summary>A gig has just been worked out: Home, with what happened.</summary>
-        private void ShowGig(GigResolution gig)
+        /// <summary>A gig has just been worked out: its report, with Home under it.</summary>
+        public void ShowGig(GigResolution gig, bool recovered = false)
         {
             GoTab(CareerTab.Home);
-            ToastManager.ToastSuccess(CareerText.WhereName(CareerApp.State.Bookings.First(b => b.Id == gig.Result.Record.BookingId)) + ": the gig's been played.");
+            Go(new GigReportScreen(gig.Result, true, recovered));
+        }
+
+        /// <summary>Live, at one venue.</summary>
+        public void ShowVenue(string venueId)
+        {
+            GoTab(CareerTab.Live);
+            ((LiveScreen) Current).Select(venueId);
         }
 
         // ---- Drawing ----

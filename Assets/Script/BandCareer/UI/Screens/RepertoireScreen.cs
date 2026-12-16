@@ -135,21 +135,17 @@ namespace BandCareer.Game.UI
             }
 
             stack.Fact("Played live", live == 0 ? "Not yet" : CareerText.Times(live));
-            if (entry.DebutOn != null) stack.Fact("First played", Date(entry.DebutOn.Value));
+            if (entry.DebutOn != null) stack.Fact("First played", CareerText.DateAndYear(entry.DebutOn.Value));
             var last = state.Gigs.LastOrDefault(g => g.SongKeys.Contains(key));
-            if (last != null) stack.Fact("Last played", Date(last.Date) + ", " + (world.City.Venue(last.VenueId)?.Name ?? "elsewhere"));
-            if (entry.BestPercent > 0) stack.Fact("Best performance", Percent(entry.BestPercent) + (entry.FcCount > 0 ? " · full combo" : ""));
+            if (last != null) stack.Fact("Last played", CareerText.DateAndYear(last.Date) + ", " + (world.City.Venue(last.VenueId)?.Name ?? "elsewhere"));
+            if (entry.BestPercent > 0) stack.Fact("Best performance", CareerText.Percent(entry.BestPercent) + (entry.FcCount > 0 ? " · full combo" : ""));
             if (reputation?.TimesSungBack > 0) stack.Fact("Sung back", CareerText.Times(reputation.TimesSungBack));
         }
-
-        private static string Date(GameDate date) => date.Calendar.ToString("d MMMM", CultureInfo.InvariantCulture) + ", Year " + date.Year;
-
-        private static string Percent(double share) => (share * 100).ToString(share >= 0.9995 ? "0" : "0.#", CultureInfo.InvariantCulture) + "%";
 
         /// <summary>The rehearsal that has just finished, in one line.</summary>
         private static string TakeWords(CareerRehearsal.Take take)
         {
-            string played = take.FullCombo ? "full combo" : Percent(take.Percent);
+            string played = take.FullCombo ? "full combo" : CareerText.Percent(take.Percent);
             switch (take.Line.Outcome)
             {
                 case SlotOutcome.Performed:

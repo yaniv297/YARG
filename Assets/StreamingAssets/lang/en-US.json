@@ -244,7 +244,10 @@
             "RemoveFromSet": "Take it out",
             "PlayOrSimulate": "Play or simulate",
             "MoveUp": "Move up",
-            "Column": "Change column"
+            "Column": "Change column",
+            "Done": "Done",
+            "BookNext": "Book the next one",
+            "GigReport": "Read the report"
         },
         "Calibrator": {
             "Detected": "Detected",

@@ -3,6 +3,7 @@ using System.Linq;
 using BandCareer.Sim;
 using UnityEngine;
 using YARG.Core.Input;
+using YARG.Menu.Persistent;
 
 namespace BandCareer.Game.UI
 {
@@ -21,6 +22,7 @@ namespace BandCareer.Game.UI
         public override string Eyebrow => "Live";
 
         private Booking Gig => _list?.Selected?.Data as Booking;
+        private GigRecord Played => _list?.Selected?.Data as GigRecord;
         private VenueOutlook Venue => _list?.Selected?.Data as VenueOutlook;
 
         protected override void Build(RectTransform body)
@@ -38,17 +40,39 @@ namespace BandCareer.Game.UI
                 TitleColor = CareerTheme.Pink, RightColor = b.Date == today ? CareerTheme.Pink : (Color?) null, Data = b,
             }));
 
+            var played = CareerApp.State.Gigs.AsEnumerable().Reverse().Select(PlayedRow).ToList();
+            if (played.Count > 0)
+            {
+                items.Add(ListItem.Heading("Last gig", "Crowd"));
+                items.Add(played[0]);
+            }
+
             var venues = CareerVenues.All.Where(_filter.Includes).OrderBy(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name).ToList();
             Section(items, "Would book the band", venues.Where(v => v.Accepts));
             Section(items, "Costs more than the band has", venues.Where(v => v.TooExpensive));
             Section(items, "Not yet", venues.Where(v => v.Answer != null && !v.Accepts && !v.TooExpensive));
             Section(items, "No free dates", venues.Where(v => v.Answer == null));
 
+            if (played.Count > 1)
+            {
+                items.Add(ListItem.Heading("Earlier gigs · " + (played.Count - 1), "Crowd"));
+                items.AddRange(played.Skip(1));
+            }
+
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Choose;
             ShowDetail();
         }
+
+        /// <summary>The row to be on when the screen is next drawn.</summary>
+        public void Select(string venueId) => _selected = venueId;
+
+        private static ListItem PlayedRow(GigRecord gig) => new ListItem
+        {
+            Key = "played" + gig.Id, Title = CareerApp.World.City.Venue(gig.VenueId)?.Name ?? "A gig", Sub = CareerText.DateAndYear(gig.Date), Data = gig,
+            Right = CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity), Tag = gig.SoldOut ? "Sold out" : null, TagColor = CareerTheme.Pink,
+        };
 
         private static string Key(Booking booking) => "gig" + booking.Id;
 
@@ -68,6 +92,7 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             if (Gig != null) yield return new CareerButton(MenuAction.Green, "Setlist", Choose);
+            if (Played != null) yield return new CareerButton(MenuAction.Green, "GigReport", Choose);
             if (Venue?.FirstDate != null) yield return new CareerButton(MenuAction.Green, "FreeDates", Choose);
             if (Gig != null && Gig.VenueId != null) yield return new CareerButton(MenuAction.Yellow, "CancelGig", () => Host.Go(new CancelGigScreen(Gig)));
             yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
@@ -80,12 +105,22 @@ namespace BandCareer.Game.UI
         private void Choose()
         {
             if (Gig != null) Host.Go(new SetlistScreen(Gig));
+            if (Played != null) OpenReport(Host, Played);
             if (Venue?.FirstDate == null) return;
             Host.Go(new BookingScreen(Venue.Venue, (booking, words) =>
             {
                 _selected = _answerKey = Key(booking);
                 _answer = words;
             }));
+        }
+
+        /// <summary>An old gig's report, written again from the save.</summary>
+        public static void OpenReport(CareerMenu host, GigRecord gig)
+        {
+            var row = CareerApp.Save.Gigs().LastOrDefault(g => g.GigRecordId == gig.Id);
+            var result = row == null ? null : CareerApp.Save.LoadGigResult(row.Id);
+            if (result == null) ToastManager.ToastInformation("There's no report for that gig.");
+            else host.Go(new GigReportScreen(result, false));
         }
 
         private void Filter()
@@ -104,6 +139,7 @@ namespace BandCareer.Game.UI
             Ui.Clear(_detail);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             if (Gig != null) ShowGig(stack, Gig);
+            else if (Played != null) ShowPlayed(stack, Played);
             else if (Venue != null) ShowVenue(stack, Venue);
             else stack.Title("No venues here");
         }
@@ -121,6 +157,22 @@ namespace BandCareer.Game.UI
             CareerText.Estimate(stack, estimate, venue);
             if (estimate.Reserved > 0) stack.Fact("Set aside for it", CareerApp.Money(estimate.Reserved));
             History(stack, venue);
+        }
+
+        private static void ShowPlayed(CareerStack stack, GigRecord gig)
+        {
+            var venue = CareerApp.World.City.Venue(gig.VenueId);
+            stack.Eyebrow(CareerText.DateAndYear(gig.Date), CareerTheme.Pink).Title(venue?.Name ?? "A gig");
+            stack.Fact("Attendance", CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity) + (gig.SoldOut ? " · sold out" : ""));
+            stack.Fact("Money", CareerApp.Money(gig.Fee + gig.Merch - gig.Costs));
+            if (gig.CutShort) stack.Fact("How it ended", "Cut short");
+            stack.Space(10f).Heading("The set");
+            for (int i = 0; i < gig.SongKeys.Count; i++)
+            {
+                if (i < gig.Outcomes.Count && gig.Outcomes[i] == SlotOutcome.NotReached) continue;
+                string title = CareerApp.State.Repertoire.TryGetValue(gig.SongKeys[i], out var entry) ? entry.Song.Title : "A song";
+                stack.Small(i + 1 + ".  " + title, CareerTheme.Text);
+            }
         }
 
         private static void ShowVenue(CareerStack stack, VenueOutlook outlook)

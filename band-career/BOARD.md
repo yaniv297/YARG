@@ -23,7 +23,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T13](tickets/T13-gigsim-tool.md) | GigSim tool | done | Mac (needs dotnet) | T11 |
 | [T14](tickets/T14-laptop-setup-and-spike-checklist.md) | Laptop setup + spike checklist (runbook: [LAPTOP-DAY.md](LAPTOP-DAY.md)) | todo | Windows (Yaniv + Claude) | — |
 | [T15](tickets/T15-saving.md) | Saving | doing | Mac (code), Windows (verify) | T11, T14 |
-| [T16](tickets/T16-screen-kit.md) | Screen kit | todo | Windows | T14 |
+| [T16](tickets/T16-screen-kit.md) | Screen kit | done | Windows | T14 |
 | [T17](tickets/T17-your-bands-and-create-band.md) | Your bands + Create band | todo | Windows | T15, T16 |
 | [T18](tickets/T18-home-and-continue-and-inbox-preview.md) | Home + Continue + inbox preview | todo | Windows | T17 |
 | [T19](tickets/T19-repertoire.md) | Repertoire | todo | Windows | T17 |

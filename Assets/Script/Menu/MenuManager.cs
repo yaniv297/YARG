@@ -29,6 +29,7 @@ namespace YARG.Menu
             GameModes,
             VenueSelect,
             InstrumentSelect,
+            BandCareer,
         }
 
         /// <summary>
@@ -43,6 +44,7 @@ namespace YARG.Menu
             Menu.Career,
             Menu.VenueSelect,
             Menu.InstrumentSelect,
+            Menu.BandCareer,
         };
 
         /// <summary>
@@ -80,6 +82,9 @@ namespace YARG.Menu
 
         protected override void SingletonAwake()
         {
+            // Built in code, so it has to exist before the menus are collected
+            global::BandCareer.Game.UI.CareerMenu.Register(this);
+
             // Convert to dictionary with "Menu" as key
             var children = GetComponentsInChildren<MenuObject>(true);
             _menus = children.ToDictionary(i => i.Menu, i => i);

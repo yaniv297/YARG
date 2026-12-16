@@ -205,6 +205,14 @@
         }
     },
     "Menu": {
+        "BandCareer": {
+            "Title": "Band Career",
+            "Back": "Back",
+            "Continue": "Continue",
+            "Sections": "Sections",
+            "NextSection": "Next section",
+            "OpenBand": "Open"
+        },
         "Calibrator": {
             "Detected": "Detected",
             "NotEnoughData": "There isn't enough data to get an accurate result.\nPress back to exit."

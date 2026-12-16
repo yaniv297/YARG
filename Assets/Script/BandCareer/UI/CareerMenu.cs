@@ -1,0 +1,278 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+using YARG.Core.Input;
+using YARG.Core.Logging;
+using YARG.Menu;
+using YARG.Menu.Navigation;
+using YARG.Menu.Persistent;
+
+namespace BandCareer.Game.UI
+{
+    /// <summary>
+    /// Band Career's one YARG menu. It draws the header and whichever career screen is on top, and turns YARG's
+    /// navigation into calls on that screen. The screens themselves are kept between scenes, so after a song
+    /// YARG opens this menu again and it carries on where it was.
+    /// </summary>
+    public sealed class CareerMenu : MonoBehaviour
+    {
+        private const string LabelPrefix = "Menu.BandCareer.";
+
+        private static readonly List<CareerScreen> _route = new List<CareerScreen>();
+        private static readonly Dictionary<CareerTab, CareerScreen> _tabs = new Dictionary<CareerTab, CareerScreen>();
+
+        public static CareerMenu Instance { get; private set; }
+
+        private RectTransform _root;
+        private CareerScreen _shown;
+        private string _schemeSignature;
+        private bool _schemePushed;
+        private bool _needsDraw;
+
+        public static CareerScreen Current => _route.Count > 0 ? _route[_route.Count - 1] : null;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _route.Clear();
+            _tabs.Clear();
+            Instance = null;
+        }
+
+        /// <summary>Adds the career menu beside YARG's own. Called by MenuManager before it collects its menus.</summary>
+        public static void Register(MenuManager manager)
+        {
+            var go = new GameObject("BandCareerMenu", typeof(RectTransform)) { layer = LayerMask.NameToLayer("UI") };
+            go.SetActive(false);
+            go.transform.SetParent(manager.transform, false);
+
+            // The same canvas settings as YARG's own menus.
+            go.AddComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = go.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(CareerTheme.Width, 1080f);
+            scaler.matchWidthOrHeight = 0f;
+            go.AddComponent<GraphicRaycaster>();
+            go.AddComponent<MenuObject>().Initialize(MenuManager.Menu.BandCareer);
+            go.AddComponent<CareerMenu>();
+        }
+
+        public static void Open() => MenuManager.Instance.PushMenu(MenuManager.Menu.BandCareer);
+
+        // ---- Moving between screens ----
+
+        public void Go(CareerScreen screen)
+        {
+            _route.Add(screen);
+            Redraw();
+        }
+
+        /// <summary>Swaps the screen on top for another, so Back skips the old one.</summary>
+        public void Replace(CareerScreen screen)
+        {
+            if (_route.Count > 0) _route.RemoveAt(_route.Count - 1);
+            Go(screen);
+        }
+
+        public void Back()
+        {
+            if (_route.Count <= 1)
+            {
+                _route.Clear();
+                MenuManager.Instance.PopMenu();
+                return;
+            }
+
+            _route.RemoveAt(_route.Count - 1);
+            Redraw();
+        }
+
+        /// <summary>Opens one of the band's sections, closing anything that was open on top of the sections.</summary>
+        public void GoTab(CareerTab tab)
+        {
+            if (!_tabs.TryGetValue(tab, out var screen)) _tabs[tab] = screen = NewTab(tab);
+            int first = _route.FindIndex(s => s.Tab != CareerTab.None);
+            if (first >= 0) _route.RemoveRange(first, _route.Count - first);
+            Go(screen);
+        }
+
+        private static CareerScreen NewTab(CareerTab tab)
+        {
+            switch (tab)
+            {
+                case CareerTab.Repertoire: return new RepertoireScreen();
+                case CareerTab.Live: return new LiveScreen();
+                default: return new HomeScreen();
+            }
+        }
+
+        /// <summary>The open band is ready: its sections start fresh, at Home.</summary>
+        public void EnterBand()
+        {
+            _tabs.Clear();
+            GoTab(CareerTab.Home);
+        }
+
+        private void StepTab(int step)
+        {
+            var current = Current;
+            if (current == null || current.Tab == CareerTab.None) return;
+            int count = Enum.GetValues(typeof(CareerTab)).Length - 1;
+            GoTab((CareerTab) (((int) current.Tab - 1 + step + count) % count + 1));
+        }
+
+        /// <summary>Start, and the header's button.</summary>
+        public void ContinueTime()
+        {
+        }
+
+        // ---- Drawing ----
+
+        private void Awake()
+        {
+            _root = (RectTransform) transform;
+        }
+
+        private void OnEnable()
+        {
+            Instance = this;
+            if (_route.Count == 0) _route.Add(new BandsScreen());
+            Draw();
+        }
+
+        private void OnDisable()
+        {
+            Leave();
+            PopScheme();
+            if (Instance == this) Instance = null;
+        }
+
+        private void Leave()
+        {
+            _shown?.Detach();
+            _shown = null;
+        }
+
+        /// <summary>Draws the current screen again, at the end of whatever is happening now.</summary>
+        public void Redraw() => _needsDraw = true;
+
+        private void Draw()
+        {
+            _needsDraw = false;
+            Leave();
+            Ui.Clear(_root);
+            Ui.Box(_root, "Background", CareerTheme.Background).rectTransform.Fill();
+
+            var screen = Current;
+            try
+            {
+                float header = CareerHeader.HeightFor(screen);
+                var top = Ui.Rect(_root, "Header");
+                top.Across(0f, 0f, 0f, header);
+                CareerHeader.Build(top, screen, this);
+                var body = Ui.Rect(_root, "Body");
+                body.Fill(CareerTheme.Margin, header + CareerTheme.BodyTop, CareerTheme.Margin, CareerTheme.HelpBarHeight);
+                _shown = screen;
+                screen.Attach(this, body);
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogException(e, "Band Career: a screen failed to draw");
+            }
+
+            UpdateScheme();
+        }
+
+        private void Update()
+        {
+            if (_needsDraw) Draw();
+            _shown?.Tick();
+            UpdateScheme();
+#if UNITY_EDITOR || YARG_DEV_BUILD
+            // Dev key: draw the open screen again, for trying out layout numbers.
+            if (UnityEngine.InputSystem.Keyboard.current?.f5Key.wasPressedThisFrame == true) Redraw();
+#endif
+        }
+
+        // ---- Buttons ----
+
+        private List<CareerButton> CurrentButtons()
+        {
+            var screen = Current;
+            if (screen == null) return new List<CareerButton>();
+            var buttons = screen.Buttons().ToList();
+            if (buttons.All(b => b.Action != MenuAction.Red)) buttons.Add(new CareerButton(MenuAction.Red, "Back", screen.Back));
+            if (screen.Tab != CareerTab.None)
+            {
+                buttons.Add(new CareerButton(MenuAction.Start, "Continue", ContinueTime));
+                buttons.Add(new CareerButton(MenuAction.Left, "Sections", () => StepTab(-1)));
+                buttons.Add(new CareerButton(MenuAction.Right, "Sections", () => StepTab(1)));
+                buttons.Add(new CareerButton(MenuAction.Select, "NextSection", () => StepTab(1)));
+            }
+
+            return buttons;
+        }
+
+        /// <summary>
+        /// Keeps YARG's help bar and input in step with the screen. Waits while a dialog is open, because the dialog's own
+        /// scheme is on top of ours until then.
+        /// </summary>
+        private void UpdateScheme()
+        {
+            if (DialogManager.Instance.IsDialogShowing) return;
+            var buttons = CurrentButtons();
+            string signature = string.Join("|", buttons.Select(b => b.Action + ":" + b.Label));
+            if (_schemePushed && signature == _schemeSignature) return;
+
+            PopScheme();
+            var entries = buttons.OrderBy(b => Order(b.Action)).Select(b =>
+            {
+                var action = b.Action;
+                return new NavigationScheme.Entry(action, LabelPrefix + b.Label, () => Press(action),
+                    hide: action == MenuAction.Select);
+            }).ToList();
+            entries.Add(new NavigationScheme.Entry(MenuAction.Up, "Menu.Common.Up", c => _shown?.Move(-1, c.IsRepeat)));
+            entries.Add(new NavigationScheme.Entry(MenuAction.Down, "Menu.Common.Down", c => _shown?.Move(1, c.IsRepeat)));
+            Navigator.Instance.PushSchemeImmediate(new NavigationScheme(entries, false));
+            _schemePushed = true;
+            _schemeSignature = signature;
+        }
+
+        private static int Order(MenuAction action)
+        {
+            switch (action)
+            {
+                case MenuAction.Green: return 0;
+                case MenuAction.Red: return 1;
+                case MenuAction.Yellow: return 2;
+                case MenuAction.Blue: return 3;
+                case MenuAction.Orange: return 4;
+                case MenuAction.Start: return 5;
+                default: return 6;
+            }
+        }
+
+        private void Press(MenuAction action)
+        {
+            if (_needsDraw) return; // the screen is about to change; a second press belongs to the next one
+            try
+            {
+                CurrentButtons().FirstOrDefault(b => b.Action == action).Run?.Invoke();
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogException(e, "Band Career: a button failed");
+                ToastManager.ToastError("Something went wrong there. Nothing was changed.");
+            }
+        }
+
+        private void PopScheme()
+        {
+            if (_schemePushed && Navigator.Instance != null) Navigator.Instance.PopScheme();
+            _schemePushed = false;
+            _schemeSignature = null;
+        }
+    }
+}

@@ -1,0 +1,251 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace BandCareer.Game.UI
+{
+    /// <summary>One line of a career list: a section heading, or a row that can be selected.</summary>
+    public sealed class ListItem
+    {
+        public string Title;
+        public string Sub;
+        /// <summary>Right-aligned, small capitals ("LIVE DEBUT", "Sat 17 June").</summary>
+        public string Tag;
+        public Color? TitleColor;
+        public Color? TagColor;
+        public bool IsHeading;
+        /// <summary>Finds the same row again after the list is rebuilt.</summary>
+        public string Key;
+        public object Data;
+
+        public static ListItem Heading(string title) => new ListItem { Title = title, IsHeading = true };
+
+        public float Height => IsHeading ? CareerTheme.RowHeader : string.IsNullOrEmpty(Sub) ? CareerTheme.RowShort : CareerTheme.RowTall;
+    }
+
+    /// <summary>
+    /// A scrolling list with section headings, moved with strum or D-pad. Only the rows on screen exist, so it's as
+    /// quick with six thousand songs as with six.
+    /// </summary>
+    public sealed class CareerList
+    {
+        private const float ScrollMargin = 110f;
+
+        private sealed class RowView
+        {
+            public RectTransform Root;
+            public Image Back, Edge;
+            public TextMeshProUGUI Title, Sub, Tag;
+            public int Index;
+        }
+
+        private readonly RectTransform _view;
+        private readonly RectTransform _bar;
+        private readonly List<RowView> _rows = new List<RowView>();
+        private readonly List<float> _tops = new List<float>();
+        private List<ListItem> _items = new List<ListItem>();
+        private float _scroll, _total, _lastHeight;
+
+        public int Index { get; private set; } = -1;
+        public ListItem Selected => Index >= 0 && Index < _items.Count ? _items[Index] : null;
+        public IReadOnlyList<ListItem> Items => _items;
+
+        /// <summary>False shows the selection as a quiet outline (the other column has the focus).</summary>
+        public bool Focused { get; private set; } = true;
+
+        public event Action SelectionChanged;
+        /// <summary>The mouse clicked the row that was already selected.</summary>
+        public event Action Confirmed;
+
+        public CareerList(RectTransform view)
+        {
+            _view = view;
+            view.gameObject.AddComponent<RectMask2D>();
+            var hit = view.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            view.gameObject.AddComponent<CareerScroll>().Scrolled = lines => ScrollBy(-lines * CareerTheme.RowTall);
+            _bar = Ui.Box(view, "ScrollBar", CareerTheme.PanelEdge, 3f).rectTransform;
+        }
+
+        public void SetItems(List<ListItem> items, string selectKey = null)
+        {
+            _items = items ?? new List<ListItem>();
+            _tops.Clear();
+            float y = 0f;
+            foreach (var item in _items)
+            {
+                _tops.Add(y);
+                y += item.Height + (item.IsHeading ? 0f : CareerTheme.RowGap);
+            }
+
+            _total = y;
+            Index = selectKey == null ? -1 : _items.FindIndex(i => !i.IsHeading && i.Key == selectKey);
+            if (Index < 0) Index = _items.FindIndex(i => !i.IsHeading);
+            ShowSelected();
+            Draw();
+        }
+
+        public void SetFocused(bool focused)
+        {
+            Focused = focused;
+            Draw();
+        }
+
+        public void Move(int step, bool repeat)
+        {
+            int next = Index;
+            for (int tries = 0; tries < _items.Count; tries++)
+            {
+                next += step;
+                if (next < 0 || next >= _items.Count)
+                {
+                    if (repeat) return; // holding the strum stops at the end; a fresh press goes round
+                    next = next < 0 ? _items.Count - 1 : 0;
+                }
+
+                if (!_items[next].IsHeading)
+                {
+                    Select(next);
+                    return;
+                }
+            }
+        }
+
+        /// <summary>Called every frame: the view's height is only final once the canvas has been laid out.</summary>
+        public void Tick()
+        {
+            if (Mathf.Approximately(_lastHeight, _view.rect.height)) return;
+            ShowSelected();
+            Draw();
+        }
+
+        private void Select(int index)
+        {
+            if (index == Index) return;
+            Index = index;
+            ShowSelected();
+            Draw();
+            SelectionChanged?.Invoke();
+        }
+
+        private void ScrollBy(float amount)
+        {
+            _scroll = Mathf.Clamp(_scroll + amount, 0f, Mathf.Max(0f, _total - _view.rect.height));
+            Draw();
+        }
+
+        private void ShowSelected()
+        {
+            float height = _view.rect.height;
+            float max = Mathf.Max(0f, _total - height);
+            if (Index >= 0 && Index < _tops.Count)
+            {
+                float top = _tops[Index] - ScrollMargin, bottom = _tops[Index] + _items[Index].Height + ScrollMargin;
+                if (top < _scroll) _scroll = top;
+                if (bottom > _scroll + height) _scroll = bottom - height;
+            }
+
+            _scroll = Mathf.Clamp(_scroll, 0f, max);
+        }
+
+        private void Draw()
+        {
+            float height = _view.rect.height;
+            _lastHeight = height;
+            int used = 0;
+            for (int i = 0; i < _items.Count; i++)
+            {
+                if (_tops[i] + _items[i].Height < _scroll) continue;
+                if (_tops[i] > _scroll + height) break;
+                if (used == _rows.Count) _rows.Add(NewRow());
+                Bind(_rows[used++], i);
+            }
+
+            for (int i = used; i < _rows.Count; i++) _rows[i].Root.gameObject.SetActive(false);
+
+            bool scrolls = _total > height + 1f && height > 0f;
+            _bar.gameObject.SetActive(scrolls);
+            if (scrolls)
+            {
+                float size = Mathf.Max(40f, height * height / _total);
+                _bar.Place(_view.rect.width - 8f, (height - size) * _scroll / (_total - height), 6f, size);
+                _bar.SetAsLastSibling();
+            }
+        }
+
+        private RowView NewRow()
+        {
+            var row = new RowView { Root = Ui.Rect(_view, "Row") };
+            row.Back = Ui.Box(row.Root, "Back", CareerTheme.Row);
+            row.Back.rectTransform.Fill();
+            row.Edge = Ui.Box(row.Root, "Edge", CareerTheme.SelectedEdge);
+            row.Edge.rectTransform.Across(0f, 0f, 0f, 5f);
+            row.Title = Ui.Text(row.Root, "Title", "", CareerTheme.RowTitle, CareerTheme.Text);
+            row.Sub = Ui.Text(row.Root, "Sub", "", CareerTheme.RowSub, CareerTheme.Muted);
+            row.Tag = Ui.Text(row.Root, "Tag", "", CareerTheme.Tag, CareerTheme.Muted, TextAlignmentOptions.Right);
+            Ui.OnClick(row.Root, () =>
+            {
+                if (_items[row.Index].IsHeading) return;
+                if (row.Index == Index) Confirmed?.Invoke();
+                else Select(row.Index);
+            });
+            return row;
+        }
+
+        private void Bind(RowView row, int index)
+        {
+            var item = _items[index];
+            row.Index = index;
+            row.Root.gameObject.SetActive(true);
+            row.Root.Across(0f, 16f, _tops[index] - _scroll, item.Height);
+            bool selected = index == Index && !item.IsHeading;
+            bool bright = selected && Focused;
+
+            row.Back.gameObject.SetActive(!item.IsHeading);
+            row.Back.color = bright ? CareerTheme.Selected : selected ? CareerTheme.TabSelected : CareerTheme.Row;
+            row.Edge.gameObject.SetActive(selected);
+            row.Edge.color = bright ? CareerTheme.SelectedEdge : CareerTheme.Line;
+
+            float tagWidth = 0f;
+            row.Tag.text = item.Tag ?? "";
+            if (!string.IsNullOrEmpty(item.Tag))
+            {
+                tagWidth = Mathf.Min(Ui.WidthOf(row.Tag) + 6f, 420f);
+                row.Tag.color = item.TagColor ?? (bright ? CareerTheme.OnSelected : CareerTheme.Muted);
+                row.Tag.rectTransform.anchorMin = row.Tag.rectTransform.anchorMax = row.Tag.rectTransform.pivot = new Vector2(1f, 0.5f);
+                row.Tag.rectTransform.anchoredPosition = new Vector2(-24f, 0f);
+                row.Tag.rectTransform.sizeDelta = new Vector2(tagWidth, 40f);
+            }
+
+            var style = item.IsHeading ? CareerTheme.EyebrowStyle : CareerTheme.RowTitle;
+            row.Title.font = CareerTheme.Font(style.Font);
+            row.Title.fontSize = style.Size;
+            row.Title.characterSpacing = style.Spacing;
+            row.Title.fontStyle = style.Upper ? FontStyles.UpperCase : FontStyles.Normal;
+            row.Title.text = item.Title ?? "";
+            row.Title.color = item.IsHeading ? CareerTheme.Pink : bright ? CareerTheme.Bright : item.TitleColor ?? CareerTheme.Text;
+
+            bool hasSub = !item.IsHeading && !string.IsNullOrEmpty(item.Sub);
+            float titleTop = item.IsHeading ? item.Height - 38f : hasSub ? 12f : (item.Height - 38f) / 2f;
+            row.Title.rectTransform.Across(24f, 24f + (tagWidth > 0f ? tagWidth + 20f : 0f), titleTop, 40f);
+            row.Sub.gameObject.SetActive(hasSub);
+            if (hasSub)
+            {
+                row.Sub.text = item.Sub;
+                row.Sub.color = bright ? CareerTheme.OnSelected : CareerTheme.Muted;
+                row.Sub.rectTransform.Across(24f, 24f + (tagWidth > 0f ? tagWidth + 20f : 0f), 50f, 34f);
+            }
+        }
+    }
+
+    /// <summary>Mouse wheel on a career list.</summary>
+    public sealed class CareerScroll : MonoBehaviour, IScrollHandler
+    {
+        public Action<float> Scrolled;
+
+        public void OnScroll(PointerEventData eventData) => Scrolled?.Invoke(Mathf.Sign(eventData.scrollDelta.y));
+    }
+}

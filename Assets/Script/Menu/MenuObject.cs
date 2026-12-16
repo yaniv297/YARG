@@ -14,6 +14,15 @@ namespace YARG.Menu
         [field: SerializeField]
         public bool SupportsOvershell { get; private set; }
 
+        /// <summary>
+        /// Sets up a menu that is created in code instead of in the menu scene.
+        /// </summary>
+        public void Initialize(MenuManager.Menu menu, bool hideBelow = true)
+        {
+            Menu = menu;
+            HideBelow = hideBelow;
+        }
+
         private void Start()
         {
             Assert.AreNotEqual(Menu, MenuManager.Menu.None);

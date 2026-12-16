@@ -26,8 +26,8 @@ namespace YARG.Menu
                 NavigationScheme.Entry.NavigateSelect,
                 NavigationScheme.Entry.NavigateUp,
                 NavigationScheme.Entry.NavigateDown,
-                new NavigationScheme.Entry(MenuAction.Yellow, "Band Career",
-                    () => global::BandCareer.Game.CareerSpikeMenu.Open()),
+                new NavigationScheme.Entry(MenuAction.Yellow, "Menu.BandCareer.Title",
+                    () => global::BandCareer.Game.UI.CareerMenu.Open()),
                 new NavigationScheme.Entry(MenuAction.Red, "Menu.Common.Back", () => MenuManager.Instance.PopMenu())
             }, true));
         }

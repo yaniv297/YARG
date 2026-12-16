@@ -302,7 +302,7 @@ namespace BandCareer.Game.UI
             var entries = buttons.OrderBy(b => Order(b.Action)).Select(b =>
             {
                 var action = b.Action;
-                return new NavigationScheme.Entry(action, LabelPrefix + b.Label, () => Press(action),
+                return new NavigationScheme.Entry(action, LabelPrefix + b.Label, c => Press(action, c.IsRepeat),
                     hide: action == MenuAction.Select);
             }).ToList();
             entries.Add(new NavigationScheme.Entry(MenuAction.Up, "Menu.Common.Up", c => _shown?.Move(-1, c.IsRepeat)));
@@ -326,8 +326,10 @@ namespace BandCareer.Game.UI
             }
         }
 
-        private void Press(MenuAction action)
+        private void Press(MenuAction action, bool repeat)
         {
+            // One press is one section, however long it's held or the next one takes to draw.
+            if (repeat && Current?.Tab != CareerTab.None) return;
             if (_needsDraw) return; // the screen is about to change; a second press belongs to the next one
             try
             {

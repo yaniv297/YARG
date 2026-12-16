@@ -12,16 +12,22 @@ namespace BandCareer.Game.UI
     {
         public string Title;
         public string Sub;
-        /// <summary>Right-aligned, small capitals ("LIVE DEBUT", "Sat 17 June").</summary>
+        /// <summary>A second column on a one-line row, or over it on a heading.</summary>
+        public string Middle;
+        /// <summary>Right-aligned ("68 / 100", "Likely").</summary>
+        public string Right;
+        /// <summary>A small outlined label left of <see cref="Right"/> ("SINGLE", "LIVE DEBUT").</summary>
         public string Tag;
         public Color? TitleColor;
+        public Color? RightColor;
         public Color? TagColor;
         public bool IsHeading;
         /// <summary>Finds the same row again after the list is rebuilt.</summary>
         public string Key;
         public object Data;
 
-        public static ListItem Heading(string title) => new ListItem { Title = title, IsHeading = true };
+        public static ListItem Heading(string title, string right = null, string middle = null) =>
+            new ListItem { Title = title, Right = right, Middle = middle, IsHeading = true };
 
         public float Height => IsHeading ? CareerTheme.RowHeader : string.IsNullOrEmpty(Sub) ? CareerTheme.RowShort : CareerTheme.RowTall;
     }
@@ -33,12 +39,14 @@ namespace BandCareer.Game.UI
     public sealed class CareerList
     {
         private const float ScrollMargin = 110f;
+        private const float Inset = 24f;
+        private const float MiddleAt = 0.46f;
 
         private sealed class RowView
         {
             public RectTransform Root;
-            public Image Back, Edge;
-            public TextMeshProUGUI Title, Sub, Tag;
+            public Image Back, Edge, TagBox;
+            public TextMeshProUGUI Title, Sub, Middle, Right, Tag;
             public int Index;
         }
 
@@ -114,6 +122,30 @@ namespace BandCareer.Game.UI
             }
         }
 
+        /// <summary>Goes to the first row of the next section, or back to the start of this one and then the one before.</summary>
+        public void JumpSection(int step)
+        {
+            if (Index < 0) return;
+            int First(int heading) => heading + 1 < _items.Count && !_items[heading + 1].IsHeading ? heading + 1 : -1;
+            int at = Index;
+            while (at >= 0 && !_items[at].IsHeading) at--;
+            if (step < 0 && (at < 0 || First(at) == Index))
+            {
+                for (at--; at >= 0 && (!_items[at].IsHeading || First(at) < 0); at--)
+                {
+                }
+            }
+            else if (step > 0)
+            {
+                for (at++; at < _items.Count && (!_items[at].IsHeading || First(at) < 0); at++)
+                {
+                }
+            }
+
+            if (at >= 0 && at < _items.Count && First(at) >= 0) Select(First(at));
+            else Select(step < 0 ? _items.FindIndex(i => !i.IsHeading) : _items.FindLastIndex(i => !i.IsHeading));
+        }
+
         /// <summary>Called every frame: the view's height is only final once the canvas has been laid out.</summary>
         public void Tick()
         {
@@ -185,7 +217,11 @@ namespace BandCareer.Game.UI
             row.Edge.rectTransform.Across(0f, 0f, 0f, 5f);
             row.Title = Ui.Text(row.Root, "Title", "", CareerTheme.RowTitle, CareerTheme.Text);
             row.Sub = Ui.Text(row.Root, "Sub", "", CareerTheme.RowSub, CareerTheme.Muted);
-            row.Tag = Ui.Text(row.Root, "Tag", "", CareerTheme.Tag, CareerTheme.Muted, TextAlignmentOptions.Right);
+            row.Middle = Ui.Text(row.Root, "Middle", "", CareerTheme.RowSub, CareerTheme.Muted, TextAlignmentOptions.Left);
+            row.Right = Ui.Text(row.Root, "Right", "", CareerTheme.RowSub, CareerTheme.Muted, TextAlignmentOptions.Right);
+            row.TagBox = Ui.Outline(row.Root, "TagBox", CareerTheme.Muted, 6f);
+            row.Tag = Ui.Text(row.TagBox.transform, "Tag", "", CareerTheme.Tag, CareerTheme.Muted, TextAlignmentOptions.Center);
+            row.Tag.rectTransform.Fill();
             Ui.OnClick(row.Root, () =>
             {
                 if (_items[row.Index].IsHeading) return;
@@ -209,35 +245,75 @@ namespace BandCareer.Game.UI
             row.Edge.gameObject.SetActive(selected);
             row.Edge.color = bright ? CareerTheme.SelectedEdge : CareerTheme.Line;
 
-            float tagWidth = 0f;
-            row.Tag.text = item.Tag ?? "";
-            if (!string.IsNullOrEmpty(item.Tag))
+            float width = _view.rect.width - 16f;
+            float free = width - Inset; // the right end of what's still free, moving left
+
+            SetColumn(row.Right, item.IsHeading, item.Right,
+                item.IsHeading ? CareerTheme.Muted : bright ? CareerTheme.OnSelected : item.RightColor ?? CareerTheme.Muted);
+            if (!string.IsNullOrEmpty(item.Right))
             {
-                tagWidth = Mathf.Min(Ui.WidthOf(row.Tag) + 6f, 420f);
-                row.Tag.color = item.TagColor ?? (bright ? CareerTheme.OnSelected : CareerTheme.Muted);
-                row.Tag.rectTransform.anchorMin = row.Tag.rectTransform.anchorMax = row.Tag.rectTransform.pivot = new Vector2(1f, 0.5f);
-                row.Tag.rectTransform.anchoredPosition = new Vector2(-24f, 0f);
-                row.Tag.rectTransform.sizeDelta = new Vector2(tagWidth, 40f);
+                float w = Mathf.Min(Ui.WidthOf(row.Right) + 4f, width * 0.5f);
+                float y = item.IsHeading ? item.Height - 38f : (item.Height - 40f) / 2f;
+                row.Right.rectTransform.Place(free - w, y, w, item.IsHeading ? 30f : 40f);
+                // Badges line up down the list, whatever the width of the number beside them.
+                free -= Mathf.Max(w, item.Tag == null ? 0f : 74f) + 20f;
+            }
+
+            bool tagged = !string.IsNullOrEmpty(item.Tag);
+            row.TagBox.gameObject.SetActive(tagged);
+            if (tagged)
+            {
+                row.Tag.text = item.Tag;
+                var color = bright ? CareerTheme.Bright : item.TagColor ?? CareerTheme.Muted;
+                row.Tag.color = color;
+                row.TagBox.color = color;
+                float w = Ui.WidthOf(row.Tag) + 24f;
+                row.TagBox.rectTransform.Place(free - w, (item.Height - 34f) / 2f, w, 34f);
+                free -= w + 20f;
+            }
+
+            bool hasSub = !item.IsHeading && !string.IsNullOrEmpty(item.Sub);
+            SetColumn(row.Middle, item.IsHeading, item.Middle,
+                item.IsHeading ? CareerTheme.Muted : bright ? CareerTheme.OnSelected : CareerTheme.Muted);
+            float titleEnd = free;
+            if (!string.IsNullOrEmpty(item.Middle))
+            {
+                float x = width * MiddleAt;
+                row.Middle.rectTransform.Place(x, item.IsHeading ? item.Height - 38f : (item.Height - 40f) / 2f, Mathf.Max(10f, free - x), item.IsHeading ? 30f : 40f);
+                titleEnd = x - 14f;
             }
 
             var style = item.IsHeading ? CareerTheme.EyebrowStyle : CareerTheme.RowTitle;
-            row.Title.font = CareerTheme.Font(style.Font);
-            row.Title.fontSize = style.Size;
-            row.Title.characterSpacing = style.Spacing;
-            row.Title.fontStyle = style.Upper ? FontStyles.UpperCase : FontStyles.Normal;
+            SetStyle(row.Title, style);
             row.Title.text = item.Title ?? "";
             row.Title.color = item.IsHeading ? CareerTheme.Pink : bright ? CareerTheme.Bright : item.TitleColor ?? CareerTheme.Text;
-
-            bool hasSub = !item.IsHeading && !string.IsNullOrEmpty(item.Sub);
             float titleTop = item.IsHeading ? item.Height - 38f : hasSub ? 12f : (item.Height - 38f) / 2f;
-            row.Title.rectTransform.Across(24f, 24f + (tagWidth > 0f ? tagWidth + 20f : 0f), titleTop, 40f);
+            row.Title.rectTransform.Place(Inset, titleTop, Mathf.Max(10f, titleEnd - Inset), 40f);
             row.Sub.gameObject.SetActive(hasSub);
             if (hasSub)
             {
                 row.Sub.text = item.Sub;
                 row.Sub.color = bright ? CareerTheme.OnSelected : CareerTheme.Muted;
-                row.Sub.rectTransform.Across(24f, 24f + (tagWidth > 0f ? tagWidth + 20f : 0f), 50f, 34f);
+                row.Sub.rectTransform.Place(Inset, 50f, Mathf.Max(10f, titleEnd - Inset), 34f);
             }
+        }
+
+        private static void SetColumn(TMP_Text text, bool heading, string value, Color color)
+        {
+            bool shown = !string.IsNullOrEmpty(value);
+            text.gameObject.SetActive(shown);
+            if (!shown) return;
+            SetStyle(text, heading ? CareerTheme.EyebrowStyle : CareerTheme.RowSub);
+            text.text = value;
+            text.color = color;
+        }
+
+        private static void SetStyle(TMP_Text text, TextStyle style)
+        {
+            text.font = CareerTheme.Font(style.Font);
+            text.fontSize = style.Size;
+            text.characterSpacing = style.Spacing;
+            text.fontStyle = style.Upper ? FontStyles.UpperCase : FontStyles.Normal;
         }
     }
 

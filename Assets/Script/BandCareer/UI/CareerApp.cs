@@ -128,6 +128,13 @@ namespace BandCareer.Game.UI
         /// <summary>"Saturday 17 June"</summary>
         public static string LongDate(GameDate date) => date.Calendar.ToString("dddd d MMMM", CultureInfo.InvariantCulture);
 
+        /// <summary>"3:44"</summary>
+        public static string Length(double seconds)
+        {
+            int total = (int) Math.Round(seconds);
+            return total / 60 + ":" + (total % 60).ToString("00", CultureInfo.InvariantCulture);
+        }
+
         /// <summary>"1 song", "4 songs"</summary>
         public static string Count(int n, string one, string many = null) =>
             n.ToString("N0", CultureInfo.InvariantCulture) + " " + (n == 1 ? one : many ?? one + "s");

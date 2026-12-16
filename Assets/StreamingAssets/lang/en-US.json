@@ -211,7 +211,20 @@
             "Continue": "Continue",
             "Sections": "Sections",
             "NextSection": "Next section",
-            "OpenBand": "Open"
+            "OpenBand": "Open",
+            "NewBand": "Form a new band",
+            "AddSong": "Add a song",
+            "RemoveSong": "Remove",
+            "Rename": "Change the name",
+            "FormBand": "Form the band",
+            "Preview": "Hear it",
+            "StopPreview": "Stop",
+            "PickSong": "Take this one",
+            "Search": "Search",
+            "ClearSearch": "Show everything",
+            "ByArtist": "By artist",
+            "ByTitle": "By title",
+            "Letter": "Next letter"
         },
         "Calibrator": {
             "Detected": "Detected",

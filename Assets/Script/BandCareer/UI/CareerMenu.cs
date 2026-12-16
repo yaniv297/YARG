@@ -71,6 +71,20 @@ namespace BandCareer.Game.UI
             Redraw();
         }
 
+        /// <summary>Opens a page, or goes back to it if it's one of those already open, so links between pages don't pile up behind Back.</summary>
+        public void Visit<T>(T screen, Predicate<T> isSame) where T : CareerScreen
+        {
+            int at = _route.FindLastIndex(s => s is T open && isSame(open));
+            if (at < 0)
+            {
+                Go(screen);
+                return;
+            }
+
+            _route.RemoveRange(at + 1, _route.Count - at - 1);
+            Redraw();
+        }
+
         /// <summary>Swaps the screen on top for another, so Back skips the old one.</summary>
         public void Replace(CareerScreen screen)
         {
@@ -160,6 +174,14 @@ namespace BandCareer.Game.UI
         {
             GoTab(CareerTab.Records);
             ((RecordsScreen) Current).Select(recordingId);
+        }
+
+        /// <summary>The page of an EP or album, with Records under it, closing whatever led there.</summary>
+        public void ShowAlbum(int releaseId)
+        {
+            GoTab(CareerTab.Records);
+            ((RecordsScreen) Current).SelectAlbum(releaseId);
+            Go(new AlbumPageScreen(releaseId));
         }
 
         // ---- Drawing ----

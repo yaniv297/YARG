@@ -61,7 +61,7 @@ namespace BandCareer.Game.UI
             var items = new List<ListItem> { ListItem.Heading("Fridays") };
             items.AddRange(days.Select(d => new ListItem
             {
-                Key = d.Day.ToString(), Title = CareerApp.LongDate(d), Right = Note(d), Data = (GameDate?) d,
+                Key = d.Day.ToString(), Title = CareerApp.LongDate(d), Right = Note(d, _moving?.Id), Data = (GameDate?) d,
                 Tag = _moving != null && _moving.Date == d ? "Now" : null, TagColor = CareerTheme.Amber,
             }));
             if (_session != null)
@@ -81,14 +81,14 @@ namespace BandCareer.Game.UI
             ShowDetail();
         }
 
-        /// <summary>One thing worth knowing about the week: a gig, or the band's last single still being new.</summary>
-        private string Note(GameDate date)
+        /// <summary>One thing worth knowing about the week: a gig, or the band's last record still being new.</summary>
+        public static string Note(GameDate date, int? movingId)
         {
             var state = CareerApp.State;
             var monday = date.AddDays(-4);
             var gig = state.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= monday && b.Date <= monday.AddDays(6)).OrderBy(b => b.Date).FirstOrDefault();
             if (gig != null) return "Gig that week: " + CareerText.WhereName(gig);
-            var before = state.Releases.Where(r => r.Id != _moving?.Id && r.Date <= date && date.DaysSince(r.Date) < 7 * RecentReleaseWeeks).OrderByDescending(r => r.Date).FirstOrDefault();
+            var before = state.Releases.Where(r => r.Id != movingId && r.Date <= date && date.DaysSince(r.Date) < 7 * RecentReleaseWeeks).OrderByDescending(r => r.Date).FirstOrDefault();
             if (before == null) return null;
             int weeks = date.DaysSince(before.Date) / 7;
             return weeks == 0 ? "Same day as " + before.Title : CareerApp.Count(weeks, "week") + " after " + before.Title;

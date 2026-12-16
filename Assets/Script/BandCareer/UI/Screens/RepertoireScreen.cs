@@ -77,7 +77,7 @@ namespace BandCareer.Game.UI
 
         private static string RecordTag(Recording r) =>
             r.ReleasedOn == null ? "Recorded" : !CareerRecords.IsOut(r) ? "Out " + r.ReleasedOn.Value.Calendar.ToString("d MMM", CultureInfo.InvariantCulture)
-            : CareerRecords.IsBSide(r) ? "B-side" : CareerRecords.Single(r) != null ? "Single" : "On a record";
+            : CareerRecords.IsBSide(r) ? "B-side" : CareerRecords.Single(r) != null ? "Single" : CareerAlbums.RecordsWith(r).Any(x => x.Kind == ReleaseKind.Album) ? "Album" : "EP";
 
         public override IEnumerable<CareerButton> Buttons()
         {

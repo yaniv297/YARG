@@ -7,25 +7,32 @@ using YARG.Menu.Persistent;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>Spending money so more people hear a song: which way, how much, and what it could reach.</summary>
+    /// <summary>Spending money so more people hear a song, or a whole record: which way, how much, and what it could reach.</summary>
     public sealed class PromoteScreen : CareerScreen
     {
         private static readonly int[] Budgets = { 25, 50, 100, 150, 250, 400, 600, 1000, 1500, 2500, 5000, 10000, 25000, 50000 };
         private static readonly PromotionKind[] Kinds =
             { PromotionKind.Local, PromotionKind.Press, PromotionKind.Radio, PromotionKind.National, PromotionKind.Video };
+        /// <summary>The ways a whole record can be pushed. Stations play songs, and so do videos.</summary>
+        private static readonly PromotionKind[] RecordKinds = { PromotionKind.Local, PromotionKind.Press, PromotionKind.National };
         private const int FirstBudget = 2, PastShown = 5;
 
         private readonly int _recordingId;
+        /// <summary>The EP or album being promoted, or null for a song.</summary>
+        private int? _releaseId;
         private readonly Dictionary<PromotionKind, int> _budget = new Dictionary<PromotionKind, int>();
         private string _selected;
         private CareerList _list;
         private RectTransform _detail;
 
-        public override string Title => "Promote " + CareerRecords.Song(Recording).Title;
+        public override string Title => "Promote " + Name;
         public override string Eyebrow => "Records";
 
         public PromoteScreen(int recordingId) => _recordingId = recordingId;
+        public static PromoteScreen ForRecord(int releaseId) => new PromoteScreen(0) { _releaseId = releaseId };
 
+        private Release Album => CareerAlbums.Release(_releaseId.Value);
+        private string Name => _releaseId != null ? Album.Title : CareerRecords.Song(Recording).Title;
         private Recording Recording => CareerRecords.Recording(_recordingId);
         private PromotionKind? Selected => _list?.Selected?.Data as PromotionKind?;
         private static int Free => Money.Available(CareerApp.State);
@@ -53,7 +60,7 @@ namespace BandCareer.Game.UI
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
             _detail = Ui.DetailPanel(body);
             var items = new List<ListItem> { ListItem.Heading("Ways to get it heard", "Price") };
-            foreach (var kind in Kinds)
+            foreach (var kind in _releaseId != null ? RecordKinds : Kinds)
             {
                 bool possible = Problem(kind) == null;
                 items.Add(new ListItem
@@ -106,10 +113,11 @@ namespace BandCareer.Game.UI
         {
             if (!(Selected is PromotionKind kind) || Problem(kind) != null) return;
             int cost = Cost(kind);
-            var promotion = CareerApp.Save.Run("promote", s => kind == PromotionKind.Video
+            var promotion = CareerApp.Save.Run("promote", s => _releaseId != null ? CareerApp.Career.PromoteAlbum(s, _releaseId.Value, kind, cost)
+                : kind == PromotionKind.Video
                 ? CareerApp.Career.Promote(s, _recordingId, kind)
                 : CareerApp.Career.Promote(s, _recordingId, kind, cost)).Value;
-            ToastManager.ToastSuccess(CareerRecords.Channel(kind) + " for " + CareerRecords.Song(Recording).Title + ", starting "
+            ToastManager.ToastSuccess(CareerRecords.Channel(kind) + " for " + Name + ", starting "
                 + (promotion.Start <= CareerApp.State.Today ? "today." : CareerApp.LongDate(promotion.Start) + "."));
             Host.Back();
         }
@@ -122,20 +130,19 @@ namespace BandCareer.Game.UI
             Ui.Clear(_detail);
             if (!(Selected is PromotionKind kind)) return;
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
-            var r = Recording;
-            stack.Eyebrow(CareerRecords.Song(r).Title).Title(CareerRecords.Channel(kind));
+            stack.Eyebrow(Name).Title(CareerRecords.Channel(kind));
             stack.Quote(About(kind));
             if (Problem(kind) is string problem) stack.Body(problem, CareerTheme.Amber);
             stack.Space(8f);
             int cost = Cost(kind);
             stack.Fact("Price", CareerApp.Money(cost), CareerTheme.Bright);
             if (cost <= Free) stack.Fact("Left to spend", CareerApp.Money(Free - cost));
-            var comesOut = CareerRecords.Single(r)?.Date ?? r.ReleasedOn.Value;
+            var comesOut = _releaseId != null ? Album.Date : CareerRecords.Single(Recording)?.Date ?? Recording.ReleasedOn.Value;
             stack.Fact("Starts", comesOut <= CareerApp.State.Today ? "today" : "when it comes out, " + CareerApp.ShortDate(comesOut));
             stack.Fact("Runs for", CareerRecords.WeeksOf(kind) + " weeks");
-            stack.Space(8f).Small("It brings people to the song. Whether they like it is up to the song.");
+            stack.Space(8f).Small("It brings people to the " + (_releaseId != null ? "record. Whether they like it is up to the record." : "song. Whether they like it is up to the song."));
 
-            var past = CareerRecords.Promotions(r).OrderByDescending(p => p.Start).Take(PastShown).ToList();
+            var past = (_releaseId != null ? CareerAlbums.Promotions(Album) : CareerRecords.Promotions(Recording)).OrderByDescending(p => p.Start).Take(PastShown).ToList();
             if (past.Count == 0) return;
             stack.Space(12f).Eyebrow("So far");
             foreach (var p in past) stack.Fact(CareerRecords.Channel(p.Kind) + ", " + CareerApp.ShortDate(p.Start), CareerApp.Money(p.Cost));

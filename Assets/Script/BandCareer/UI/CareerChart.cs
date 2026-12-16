@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>A recording's weekly listens as bars, with strips for radio, promotion and gigs under them, and numbers on what happened.</summary>
+    /// <summary>A record's weekly listens as bars, with strips for radio, promotion and gigs under them, and numbers on what happened.</summary>
     public static class CareerChart
     {
         private const int WholeLifeBars = 104;
@@ -17,9 +17,9 @@ namespace BandCareer.Game.UI
         private static readonly Color Radio = new Color(0.22f, 0.52f, 0.98f), Promotion = new Color(1f, 0.52f, 0.07f), Live = new Color(0.09f, 0.89f, 0.54f);
 
         /// <summary>The bars alone, for a panel. They sit at the right, with the latest week last.</summary>
-        public static void Small(RectTransform parent, Recording r, float x, float y, float width, float height, int weeks)
+        public static void Small(RectTransform parent, IReadOnlyList<int> weekly, float x, float y, float width, float height, int weeks)
         {
-            var shown = r.WeeklyListens.Skip(Math.Max(0, r.WeeklyListens.Count - weeks)).Select(n => (double) n).ToList();
+            var shown = weekly.Skip(Math.Max(0, weekly.Count - weeks)).Select(n => (double) n).ToList();
             double top = Math.Max(1, shown.DefaultIfEmpty(0).Max());
             float slot = width / weeks;
             Ui.Box(parent, "Base", CareerTheme.PanelEdge).rectTransform.Place(x, y + height, width, 2f);
@@ -34,17 +34,23 @@ namespace BandCareer.Game.UI
         /// <summary>The whole chart.</summary>
         /// <param name="weeks">How many of the last weeks to show, or 0 for its whole life.</param>
         /// <param name="marks">Week and number of each thing pointed out on the bars.</param>
-        public static void Full(RectTransform parent, Recording r, float width, float height, int weeks, IReadOnlyList<(int week, int number)> marks)
+        public static void Full(RectTransform parent, Recording r, float width, float height, int weeks, IReadOnlyList<(int week, int number)> marks) =>
+            Full(parent, r.WeeklyListens, r.ReleasedOn.Value, Strips(r), width, height, weeks, marks);
+
+        /// <summary>An EP's or album's own listens: the record played, not its songs one by one.</summary>
+        public static void Full(RectTransform parent, Release r, float width, float height, int weeks, IReadOnlyList<(int week, int number)> marks) =>
+            Full(parent, r.Album.WeeklyListens, r.Date, Strips(r), width, height, weeks, marks);
+
+        private static void Full(RectTransform parent, IReadOnlyList<int> weekly, GameDate released, List<(string name, HashSet<int> weeks, Color color)> strips, float width, float height, int weeks, IReadOnlyList<(int week, int number)> marks)
         {
             const float top = 44f;
-            var strips = Strips(r);
             float foot = strips.Count * StripStep + 46f, barsHeight = height - top - foot, floor = top + barsHeight;
-            int total = r.WeeklyListens.Count;
+            int total = weekly.Count;
             int from = weeks == 0 ? 0 : Math.Max(0, total - weeks);
             int count = total - from;
             int bucket = Math.Max(1, (int) Math.Ceiling(count / (double) WholeLifeBars));
             var values = new List<double>();
-            for (int i = from; i < total; i += bucket) values.Add(r.WeeklyListens.Skip(i).Take(bucket).Average());
+            for (int i = from; i < total; i += bucket) values.Add(weekly.Skip(i).Take(bucket).Average());
             double highest = Math.Max(1, values.DefaultIfEmpty(0).Max());
             float left = Axis, inner = width - Axis - Names;
             float slot = inner / Math.Max(26, values.Count);
@@ -76,7 +82,7 @@ namespace BandCareer.Game.UI
 
             // Weeks along the bottom. The first one carries its date.
             y += 4f;
-            Label(parent, "Week " + (from + 1) + " (" + CareerRecords.MondayOf(r, from + 1).Calendar.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture) + ")",
+            Label(parent, "Week " + (from + 1) + " (" + CareerRecords.MondayOf(released, from + 1).Calendar.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture) + ")",
                 left, y, 260f, TextAlignmentOptions.Left);
             float nowAt = values.Count == 0 ? left : left + slot * (values.Count - 1);
             int step = 13 * bucket;
@@ -102,15 +108,30 @@ namespace BandCareer.Game.UI
         {
             var radio = new HashSet<int>();
             foreach (var air in CareerRecords.Airplay(r))
-                for (int w = 0; w < air.Weeks; w++) radio.Add(CareerRecords.WeekOf(r, air.AddedOn) + w);
-            var pushed = new HashSet<int>();
-            foreach (var p in CareerRecords.Promotions(r).Where(p => p.Kind != PromotionKind.Radio && p.Kind != PromotionKind.RadioPitch))
-                for (int w = 0; w < CareerRecords.WeeksOf(p.Kind); w++) pushed.Add(CareerRecords.WeekOf(r, p.Start) + w);
-            var played = new HashSet<int>(CareerApp.State.Gigs.Where(g => g.Date >= r.ReleasedOn.Value && CareerRecords.WasPlayed(g, r.SongKey))
-                .Select(g => CareerRecords.WeekOf(r, g.Date.AddDays(1)))); // a gig shows in the next Monday's figure
-            return new List<(string, HashSet<int>, Color)> { ("radio", radio, Radio), ("promotion", pushed, Promotion), ("live", played, Live) }
-                .Where(x => x.Item2.Count > 0).ToList();
+                for (int w = 0; w < air.Weeks; w++) radio.Add(CareerRecords.WeekOf(r.ReleasedOn.Value, air.AddedOn) + w);
+            var pushed = Pushed(r.ReleasedOn.Value, CareerRecords.Promotions(r).Where(p => p.Kind != PromotionKind.Radio && p.Kind != PromotionKind.RadioPitch));
+            return Some(("radio", radio, Radio), ("promotion", pushed, Promotion), ("live", Played(r.ReleasedOn.Value, r.SongKey), Live));
         }
+
+        private static List<(string name, HashSet<int> weeks, Color color)> Strips(Release r) =>
+            Some(("promotion", Pushed(r.Date, CareerAlbums.Promotions(r)), Promotion),
+                ("live", Played(r.Date, r.Tracks.Select(id => CareerRecords.Recording(id).SongKey).ToArray()), Live));
+
+        private static List<(string name, HashSet<int> weeks, Color color)> Some(params (string name, HashSet<int> weeks, Color color)[] strips) =>
+            strips.Where(s => s.weeks.Count > 0).ToList();
+
+        private static HashSet<int> Pushed(GameDate released, IEnumerable<Promotion> promotions)
+        {
+            var weeks = new HashSet<int>();
+            foreach (var p in promotions)
+                for (int w = 0; w < CareerRecords.WeeksOf(p.Kind); w++) weeks.Add(CareerRecords.WeekOf(released, p.Start) + w);
+            return weeks;
+        }
+
+        /// <summary>The weeks one of these songs was played live. A gig shows in the next Monday's figure.</summary>
+        private static HashSet<int> Played(GameDate released, params string[] songKeys) =>
+            new HashSet<int>(CareerApp.State.Gigs.Where(g => g.Date >= released && songKeys.Any(k => CareerRecords.WasPlayed(g, k)))
+                .Select(g => CareerRecords.WeekOf(released, g.Date.AddDays(1))));
 
         private static float BarHeight(double value, double highest, float height) => value <= 0 ? 0f : Mathf.Max(2f, (float) (value / highest) * height);
 

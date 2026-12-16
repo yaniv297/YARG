@@ -50,11 +50,15 @@ namespace BandCareer.Game.UI
         private static Recording Record(Message message) =>
             message?.RecordingId == null ? null : CareerRecords.Recording(message.RecordingId.Value);
 
+        private static Release Album(Message message) =>
+            message?.ReleaseId == null ? null : CareerApp.State.Releases.FirstOrDefault(r => r.Id == message.ReleaseId && CareerAlbums.IsAlbum(r) && r.Date <= CareerApp.State.Today);
+
         private static VenueDef Venue(Message message) => message?.VenueId == null ? null : CareerApp.World.City.Venue(message.VenueId);
 
         public override IEnumerable<CareerButton> Buttons()
         {
             if (Gig(Selected) != null) yield return new CareerButton(MenuAction.Green, "GigReport", Open);
+            else if (Album(Selected) != null) yield return new CareerButton(MenuAction.Green, "AlbumPage", Open);
             else if (Record(Selected) != null) yield return new CareerButton(MenuAction.Green, "SongPage", Open);
             else if (Venue(Selected) != null) yield return new CareerButton(MenuAction.Green, "SeeVenue", Open);
             yield return new CareerButton(MenuAction.Left, "Month", () => _list.JumpSection(-1));
@@ -67,6 +71,7 @@ namespace BandCareer.Game.UI
         private void Open()
         {
             if (Gig(Selected) is GigRecord gig) LiveScreen.OpenReport(Host, gig);
+            else if (Album(Selected) is Release album) Host.Go(new AlbumPageScreen(album.Id));
             else if (Record(Selected) is Recording record) Host.Go(new SongPageScreen(record.Id));
             else if (Venue(Selected) is VenueDef venue) Host.ShowVenue(venue.Id);
         }

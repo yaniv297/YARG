@@ -19,26 +19,65 @@ namespace BandCareer.Game
     /// <summary>One visit to the studio: the songs, where each is recorded, and every take so far. Nothing is paid until it's recorded.</summary>
     public sealed class StudioSession
     {
-        public readonly string ASide;
-        /// <summary>Null for a single without a B-side.</summary>
-        public readonly string BSide;
+        /// <summary>The songs in the order they're recorded: the A-side and maybe a B-side, or tracks for a record.</summary>
+        public readonly IReadOnlyList<string> Songs;
+        /// <summary>The EP or album the songs are for, or null for a single.</summary>
+        public readonly int? ProjectId;
         public readonly Dictionary<string, StudioLevel> Levels = new Dictionary<string, StudioLevel>();
         /// <summary>Songs recorded from the band's usual take, whatever the player has played.</summary>
         public readonly HashSet<string> Usual = new HashSet<string>();
         public readonly List<RawSlotResult> Takes = new List<RawSlotResult>();
 
-        public StudioSession(string aSide, string bSide)
+        /// <param name="bSide">Null for a single without a B-side.</param>
+        public StudioSession(string aSide, string bSide) : this(null, bSide == null ? new[] { aSide } : new[] { aSide, bSide })
         {
-            ASide = aSide;
-            BSide = bSide;
+        }
+
+        /// <summary>A session for an EP or album. New recordings go on the end of its tracklist.</summary>
+        public StudioSession(int projectId, IEnumerable<string> songs) : this((int?) projectId, songs)
+        {
+        }
+
+        private StudioSession(int? projectId, IEnumerable<string> songs)
+        {
+            ProjectId = projectId;
+            Songs = songs.ToList();
             foreach (string key in Songs) Levels[key] = StudioLevel.Basic;
         }
 
-        public IEnumerable<string> Songs => BSide == null ? new[] { ASide } : new[] { ASide, BSide };
+        public string ASide => Songs[0];
 
         /// <summary>The whole session as the rules see it. Also used to look ahead: the result can simply be thrown away.</summary>
-        public Outcome<SessionResult> Record(CareerState state) =>
-            CareerApp.Career.RecordSingle(state, ASide, BSide, Takes, Usual, Levels);
+        public Outcome<StudioResult> Record(CareerState state)
+        {
+            var career = CareerApp.Career;
+            if (ProjectId == null)
+            {
+                var single = career.RecordSingle(state, ASide, Songs.Count > 1 ? Songs[1] : null, Takes, Usual, Levels);
+                return new Outcome<StudioResult>(single.State, new StudioResult
+                {
+                    Recordings = single.Value.Recordings, TakeOptions = single.Value.TakeOptions, Cost = single.Value.Cost, Refusal = single.Value.Refusal,
+                });
+            }
+
+            var session = career.RecordForProject(state, ProjectId.Value, Songs, Takes, Usual, Levels);
+            var next = session.State;
+            foreach (var r in session.Value.Recordings) next = career.AddTrack(next, ProjectId.Value, r.Id).State;
+            return new Outcome<StudioResult>(next, new StudioResult
+            {
+                Recordings = session.Value.Recordings.Concat(session.Value.Replaced).ToList(), TakeOptions = session.Value.TakeOptions,
+                Cost = session.Value.Cost, Refusal = session.Value.Refusal,
+            });
+        }
+    }
+
+    /// <summary>What a session came to, for a single or for a record.</summary>
+    public sealed class StudioResult
+    {
+        public List<Recording> Recordings;
+        public List<TakeOption> TakeOptions;
+        public int Cost;
+        public string Refusal;
     }
 
     /// <summary>
@@ -138,8 +177,8 @@ namespace BandCareer.Game
 
         // ---- Finishing ----
 
-        /// <summary>Records the single and pays for it, with a release date if there is one. One save.</summary>
-        public static SessionResult Finish(StudioSession session, GameDate? release)
+        /// <summary>Records the session and pays for it, with a release date for a single if there is one. One save.</summary>
+        public static StudioResult Finish(StudioSession session, GameDate? release)
         {
             var result = CareerApp.Save.Run("record", s =>
             {
@@ -148,7 +187,7 @@ namespace BandCareer.Game
                 if (release == null) return recorded;
                 var ids = recorded.Value.Recordings.Select(r => r.Id).ToList();
                 var scheduled = CareerApp.Career.ScheduleSingle(recorded.State, ids[0], ids.Count > 1 ? ids[1] : (int?) null, release.Value);
-                return new Outcome<SessionResult>(scheduled.State, recorded.Value);
+                return new Outcome<StudioResult>(scheduled.State, recorded.Value);
             }).Value;
             Forget();
             return result;

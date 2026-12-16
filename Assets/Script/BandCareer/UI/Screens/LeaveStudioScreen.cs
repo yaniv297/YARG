@@ -10,7 +10,7 @@ namespace BandCareer.Game.UI
         private readonly StudioSession _session;
 
         public override string Title => "Leave the studio?";
-        public override string Eyebrow => "Record a single";
+        public override string Eyebrow => _session.ProjectId == null ? "Record a single" : CareerAlbums.Project(_session.ProjectId.Value).Title;
 
         public LeaveStudioScreen(StudioSession session) => _session = session;
 
@@ -28,7 +28,14 @@ namespace BandCareer.Game.UI
             yield return new CareerButton(MenuAction.Green, "LeaveStudio", () =>
             {
                 CareerStudio.Leave(_session);
-                Host.GoTab(CareerTab.Records);
+                if (_session.ProjectId == null)
+                {
+                    Host.GoTab(CareerTab.Records);
+                    return;
+                }
+
+                Host.Back(); // out of this and the studio, to the record
+                Host.Back();
             });
         }
     }

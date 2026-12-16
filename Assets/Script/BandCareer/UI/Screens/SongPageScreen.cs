@@ -13,7 +13,7 @@ namespace BandCareer.Game.UI
     /// <summary>The life of one recording: its listens week by week, what happened on the way, radio, promotion and gigs.</summary>
     public sealed class SongPageScreen : CareerScreen
     {
-        private const float CardHeight = 176f, ChartHeight = 400f, ScrollStep = 150f, Pad = 30f;
+        private const float CardHeight = 176f, ChartHeight = 400f, Pad = 30f;
         private const int RecentWeeks = 26, LastGigs = 5;
 
         /// <summary>Something that happened to the song. The ones worth finding on the chart have a number.</summary>
@@ -27,14 +27,15 @@ namespace BandCareer.Game.UI
 
         private readonly int _recordingId;
         private bool _recent;
-        private float _scroll, _height;
-        private RectTransform _view, _content, _bar;
+        private CareerPage _page;
+        private RectTransform _content;
         private CareerMedia _media;
 
         public override CareerTab Tab => CareerTab.Records;
         public override string Eyebrow => "Records · Song page";
 
         public SongPageScreen(int recordingId) => _recordingId = recordingId;
+        public int RecordingId => _recordingId;
 
         private Recording Recording => CareerRecords.Recording(_recordingId);
 
@@ -47,16 +48,12 @@ namespace BandCareer.Game.UI
         protected override void Build(RectTransform body)
         {
             _media = new CareerMedia();
-            _view = Ui.Rect(body, "View").Fill();
-            _view.gameObject.AddComponent<RectMask2D>();
-            _view.gameObject.AddComponent<Image>().color = Color.clear;
-            _view.gameObject.AddComponent<CareerScroll>().Scrolled = lines => Scroll(-lines * ScrollStep);
-            _content = Ui.Rect(_view, "Content");
-            _bar = Ui.Box(_view, "ScrollBar", CareerTheme.PanelEdge, 3f).rectTransform;
+            _page = new CareerPage(body, _page?.At ?? 0f);
+            _content = _page.Content;
 
             var r = Recording;
             bool isOut = CareerRecords.IsOut(r);
-            float width = CareerTheme.Width - 2f * CareerTheme.Margin - 20f;
+            const float width = CareerPage.Width;
             BuildCard(r, width);
             float y = CardHeight + CareerTheme.Gap;
             var events = isOut ? Events(r) : new List<Event>();
@@ -71,9 +68,7 @@ namespace BandCareer.Game.UI
             BuildLive(right, r);
             BuildInbox(right, r);
 
-            _height = Mathf.Max(left.Y, right.Y) + 10f;
-            _content.Place(0f, 0f, width, _height);
-            Scroll(0f);
+            _page.Finish(Mathf.Max(left.Y, right.Y));
         }
 
         public override void Detach()
@@ -98,7 +93,9 @@ namespace BandCareer.Game.UI
             bool isOut = CareerRecords.IsOut(r);
             float textWidth = width - x - factsWidth - 60f;
             var other = CareerRecords.OtherSide(r);
-            string kind = CareerRecords.Single(r) == null ? "Recording" : CareerRecords.IsBSide(r) ? "B-side of " + CareerRecords.Song(other).Title : "Single";
+            var record = CareerAlbums.RecordsWith(r).FirstOrDefault();
+            string kind = CareerRecords.Single(r) == null ? record == null ? "Recording" : "Track " + (record.Tracks.IndexOf(r.Id) + 1) + " of " + record.Title
+                : CareerRecords.IsBSide(r) ? "B-side of " + CareerRecords.Song(other).Title : "Single" + (record == null ? "" : ", and track " + (record.Tracks.IndexOf(r.Id) + 1) + " of " + record.Title);
             string when = r.ReleasedOn == null ? "no date yet" : (isOut ? "out " : "comes out ") + CareerApp.ShortDate(r.ReleasedOn.Value) + ", Year " + r.ReleasedOn.Value.Year;
             Ui.Text(card, "Kind", kind + " · " + when, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(x, 22f, textWidth, 30f);
             Ui.Text(card, "Title", CareerRecords.Song(r).Title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(x, 46f, textWidth, 72f);
@@ -276,8 +273,10 @@ namespace BandCareer.Game.UI
         {
             var r = Recording;
             if (CareerRecords.OtherSide(r) is Recording other) yield return new CareerButton(MenuAction.Green, "OtherSide", () => Host.Replace(new SongPageScreen(other.Id)));
+            else if (CareerAlbums.RecordsWith(r).FirstOrDefault() is Release record) yield return new CareerButton(MenuAction.Green, "AlbumPage", () => Host.Visit(new AlbumPageScreen(record.Id), s => s.ReleaseId == record.Id));
             if (r.ReleasedOn == null) yield return new CareerButton(MenuAction.Yellow, "ChooseDate", () => Host.Go(ReleaseDateScreen.ForRecording(r.Id)));
             else if (CanChangeDate(r)) yield return new CareerButton(MenuAction.Yellow, "ChangeDate", () => Host.Go(ReleaseDateScreen.ToMove(CareerRecords.Single(r))));
+            else if (CareerRecords.Single(r) == null) yield return new CareerButton(MenuAction.Yellow, "AsSingle", () => Host.Go(ReleaseDateScreen.ForRecording(r.Id)));
             else if (r.WeeklyListens.Count > RecentWeeks) yield return new CareerButton(MenuAction.Yellow, _recent ? "WholeLife" : "LastWeeks", ChangeRange);
             if (r.ReleasedOn != null) yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(new PromoteScreen(r.Id)));
             yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(r.SongKey)));
@@ -289,24 +288,7 @@ namespace BandCareer.Game.UI
             Redraw();
         }
 
-        public override void Move(int step, bool repeat) => Scroll(step * ScrollStep);
-
-        /// <summary>The view's height is only final once the canvas has been laid out.</summary>
-        public override void Tick()
-        {
-            if (_view != null) Scroll(0f);
-        }
-
-        private void Scroll(float amount)
-        {
-            float height = _view.rect.height, most = Mathf.Max(0f, _height - height);
-            if (height > 0f) _scroll = Mathf.Clamp(_scroll + amount, 0f, most);
-            _content.anchoredPosition = new Vector2(0f, _scroll);
-            bool scrolls = most > 1f && height > 0f;
-            _bar.gameObject.SetActive(scrolls);
-            if (!scrolls) return;
-            float size = Mathf.Max(40f, height * height / _height);
-            _bar.Place(_view.rect.width - 8f, (height - size) * _scroll / most, 6f, size);
-        }
+        public override void Move(int step, bool repeat) => _page.Scroll(step * CareerPage.Step);
+        public override void Tick() => _page?.Tick();
     }
 }

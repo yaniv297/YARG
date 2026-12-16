@@ -45,21 +45,23 @@ namespace BandCareer.Game.UI
 
         // ---- Listens ----
 
-        public static Trend TrendOf(Recording r)
+        public static Trend TrendOf(IReadOnlyList<int> weekly)
         {
-            int n = r.WeeklyListens.Count;
+            int n = weekly.Count;
             if (n < 2) return Trend.New;
-            int now = r.WeeklyListens[n - 1], before = r.WeeklyListens[n - 2];
+            int now = weekly[n - 1], before = weekly[n - 2];
             if (now < TinyListens && before < TinyListens) return Trend.Steady;
             return now >= before * 1.1 ? Trend.Up : now <= before * 0.9 ? Trend.Down : Trend.Steady;
         }
 
         /// <summary>"3,210 a week, up". Null before its first Monday.</summary>
-        public static string Weekly(Recording r)
+        public static string Weekly(Recording r) => Weekly(r.WeeklyListens);
+
+        public static string Weekly(IReadOnlyList<int> weekly)
         {
-            if (r.WeeklyListens.Count == 0) return null;
-            string n = CareerText.Number(r.LastListens) + " a week";
-            switch (TrendOf(r))
+            if (weekly.Count == 0) return null;
+            string n = CareerText.Number(weekly[weekly.Count - 1]) + " a week";
+            switch (TrendOf(weekly))
             {
                 case Trend.Up: return n + ", up";
                 case Trend.Down: return n + ", down";
@@ -67,40 +69,47 @@ namespace BandCareer.Game.UI
             }
         }
 
-        public static string ThisWeek(Recording r)
+        public static string ThisWeek(Recording r) => ThisWeek(r.WeeklyListens);
+
+        public static string ThisWeek(IReadOnlyList<int> weekly)
         {
-            if (r.WeeklyListens.Count == 0) return "Counted on Monday";
-            string n = CareerText.Number(r.LastListens);
-            switch (TrendOf(r))
+            if (weekly.Count == 0) return "Counted on Monday";
+            string n = CareerText.Number(weekly[weekly.Count - 1]);
+            switch (TrendOf(weekly))
             {
                 case Trend.New: return n + ", its first week";
-                case Trend.Up: return n + ", up from " + CareerText.Number(r.WeeklyListens[r.WeeklyListens.Count - 2]);
-                case Trend.Down: return n + ", down from " + CareerText.Number(r.WeeklyListens[r.WeeklyListens.Count - 2]);
+                case Trend.Up: return n + ", up from " + CareerText.Number(weekly[weekly.Count - 2]);
+                case Trend.Down: return n + ", down from " + CareerText.Number(weekly[weekly.Count - 2]);
                 default: return n + ", about the same as last week";
             }
         }
 
-        public static string AllTold(Recording r) => r.TotalListens.ToString("N0", CultureInfo.InvariantCulture);
+        public static string AllTold(Recording r) => AllTold(r.TotalListens);
+        public static string AllTold(long listens) => listens.ToString("N0", CultureInfo.InvariantCulture);
 
-        public static Color TrendColor(Recording r)
+        public static Color TrendColor(Recording r) => TrendColor(r.WeeklyListens);
+
+        public static Color TrendColor(IReadOnlyList<int> weekly)
         {
-            var trend = TrendOf(r);
+            var trend = TrendOf(weekly);
             return trend == Trend.Up ? CareerTheme.Green : trend == Trend.Down ? CareerTheme.Amber : CareerTheme.Text;
         }
 
-        public static string FansWon(Recording r)
+        public static string FansWon(Recording r) => FansWon(r.FansWon);
+
+        public static string FansWon(int fans)
         {
-            if (r.FansWon == 0) return "None yet";
-            int home = (int) Math.Round(r.FansWon * Tuning.LondonShare);
-            return CareerText.Number(r.FansWon) + (home >= 5 ? ", about " + CareerText.Number(home) + " in " + CareerApp.World.City.Name : "");
+            if (fans == 0) return "None yet";
+            int home = (int) Math.Round(fans * Tuning.LondonShare);
+            return CareerText.Number(fans) + (home >= 5 ? ", about " + CareerText.Number(home) + " in " + CareerApp.World.City.Name : "");
         }
 
-        /// <summary>The Monday of a recording's week, from 1.</summary>
-        public static GameDate MondayOf(Recording r, int week) => r.ReleasedOn.Value.OnOrAfter(DayOfWeek.Monday).AddDays(7 * (week - 1));
+        /// <summary>The Monday of a record's week, from 1.</summary>
+        public static GameDate MondayOf(GameDate released, int week) => released.OnOrAfter(DayOfWeek.Monday).AddDays(7 * (week - 1));
 
-        /// <summary>The week something shows up in on a recording's chart, from 1.</summary>
-        public static int WeekOf(Recording r, GameDate date) =>
-            Math.Max(1, (int) Math.Ceiling(date.DaysSince(MondayOf(r, 1)) / 7.0) + 1);
+        /// <summary>The week something shows up in on a record's chart, from 1.</summary>
+        public static int WeekOf(GameDate released, GameDate date) =>
+            Math.Max(1, (int) Math.Ceiling(date.DaysSince(MondayOf(released, 1)) / 7.0) + 1);
 
         /// <summary>The song got as far as being heard at this gig, played or simulated.</summary>
         public static bool WasPlayed(GigRecord gig, string songKey)

@@ -8,10 +8,10 @@ using YARG.Menu.Persistent;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>The band's records: what's recorded and still to come, and everything that's out.</summary>
+    /// <summary>The band's records: what's being made, what's still to come, and everything that's out.</summary>
     public sealed class RecordsScreen : CareerScreen
     {
-        private const string RecordKey = "record";
+        private const string RecordKey = "record", StartKey = "start", ErasKey = "eras";
         private const int SmallChartWeeks = 12;
 
         private string _selected;
@@ -23,9 +23,13 @@ namespace BandCareer.Game.UI
         public override string Eyebrow => "Records";
 
         private Recording Selected => _list?.Selected?.Data as Recording;
+        private Release Album => _list?.Selected?.Data as Release;
+        private AlbumProject Project => _list?.Selected?.Data as AlbumProject;
 
         public void Select(int recordingId) => _selected = Key(recordingId);
+        public void SelectAlbum(int releaseId) => _selected = AlbumKey(releaseId);
 
+        private static string AlbumKey(int releaseId) => "album:" + releaseId.ToString(CultureInfo.InvariantCulture);
         private static string Key(int recordingId) => recordingId.ToString(CultureInfo.InvariantCulture);
 
         protected override void Build(RectTransform body)
@@ -38,20 +42,46 @@ namespace BandCareer.Game.UI
             var items = new List<ListItem>
             {
                 new ListItem { Key = RecordKey, Title = "+ Record a single", TitleColor = CareerTheme.Green, Right = "from " + CareerApp.Money(Cheapest()) + " a song" },
+                new ListItem { Key = StartKey, Title = "+ Start an EP or album", TitleColor = CareerTheme.Green },
             };
 
+            var projects = state.Projects.Where(CareerAlbums.InTheWorks).OrderByDescending(p => p.StartedOn).ThenByDescending(p => p.Id).ToList();
+            if (projects.Count > 0) items.Add(ListItem.Heading("In the works"));
+            foreach (var p in projects)
+            {
+                int left = CareerAlbums.ToRecord(p.Id).Count;
+                items.Add(new ListItem
+                {
+                    Key = "project:" + p.Id.ToString(CultureInfo.InvariantCulture), Data = p, Title = p.Title, Sub = CareerAlbums.Size(p),
+                    Right = left == 0 ? null : left + " to record", Tag = CareerAlbums.Kind(p.Format), TagColor = CareerTheme.Cyan,
+                });
+            }
+
             var coming = new List<ListItem>();
-            foreach (var release in state.Releases.Where(r => r.Kind == ReleaseKind.Single && r.Date > state.Today).OrderBy(r => r.Date).ThenBy(r => r.Id))
-                AddSingle(coming, release, r => (CareerRecords.InDays(release.Date), "Out " + release.Date.Calendar.ToString("ddd d MMM", CultureInfo.InvariantCulture), CareerTheme.Amber));
-            foreach (var r in state.Recordings.Where(r => r.ReleasedOn == null).OrderByDescending(r => r.RecordedOn).ThenBy(r => r.Id))
+            foreach (var release in state.Releases.Where(r => r.Date > state.Today).OrderBy(r => r.Date).ThenBy(r => r.Id))
+            {
+                string day = "Out " + release.Date.Calendar.ToString("ddd d MMM", CultureInfo.InvariantCulture);
+                if (CareerAlbums.IsAlbum(release)) coming.Add(AlbumRow(release, CareerRecords.InDays(release.Date), day, CareerTheme.Amber));
+                else AddSingle(coming, release, r => (CareerRecords.InDays(release.Date), day, CareerTheme.Amber));
+            }
+
+            // What's on a record in the works is listed there, not here.
+            foreach (var r in state.Recordings.Where(r => r.ReleasedOn == null && !projects.Any(p => p.Tracks.Contains(r.Id))).OrderByDescending(r => r.RecordedOn).ThenBy(r => r.Id))
                 coming.Add(Row(r, "Recorded " + CareerApp.ShortDate(r.RecordedOn), null, "No date yet", CareerTheme.Muted));
             if (coming.Count > 0) items.Add(ListItem.Heading("Still to come"));
             items.AddRange(coming);
 
             items.Add(ListItem.Heading("Out now", "Listens"));
             int before = items.Count;
-            foreach (var release in state.Releases.Where(r => r.Kind == ReleaseKind.Single && r.Date <= state.Today).OrderByDescending(r => r.Date).ThenByDescending(r => r.Id))
+            foreach (var release in state.Releases.Where(r => r.Date <= state.Today).OrderByDescending(r => r.Date).ThenByDescending(r => r.Id))
             {
+                if (CareerAlbums.IsAlbum(release))
+                {
+                    var standing = CareerAlbums.Status(release);
+                    items.Add(AlbumRow(release, CareerRecords.Weekly(release.Album.WeeklyListens), standing?.text, standing?.color ?? CareerTheme.Muted));
+                    continue;
+                }
+
                 AddSingle(items, release, r =>
                 {
                     var status = CareerRecords.Status(r);
@@ -60,6 +90,12 @@ namespace BandCareer.Game.UI
             }
 
             if (items.Count == before) items[before - 1] = ListItem.Heading("Nothing out yet");
+
+            if (state.Identity.Eras.Count > 0)
+            {
+                items.Add(ListItem.Heading("The story so far"));
+                items.Add(new ListItem { Key = ErasKey, Title = "The band's eras", Right = CareerApp.Count(state.Identity.Eras.Count, "era") });
+            }
 
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
@@ -73,6 +109,13 @@ namespace BandCareer.Game.UI
             _media = null;
             base.Detach();
         }
+
+        private static ListItem AlbumRow(Release r, string right, string tag, Color color) => new ListItem
+        {
+            Key = AlbumKey(r.Id), Data = r, Title = r.Title, Right = right, Tag = tag, TagColor = color,
+            Sub = CareerAlbums.Kind(r.Kind) + ", " + CareerText.DateAndYear(r.Date) + " · " + CareerAlbums.Size(r.Tracks.Count, CareerAlbums.Minutes(r)),
+            RightColor = r.Date <= CareerApp.State.Today ? CareerRecords.TrendColor(r.Album.WeeklyListens) : (Color?) null,
+        };
 
         private delegate (string right, string tag, Color color) Columns(Recording r);
 
@@ -100,7 +143,10 @@ namespace BandCareer.Game.UI
         {
             if (Selected == null)
             {
-                yield return new CareerButton(MenuAction.Green, "RecordSingle", Record);
+                string key = _list?.Selected?.Key;
+                yield return new CareerButton(MenuAction.Green, Project != null ? "OpenProject" : Album != null ? "AlbumPage" : key == StartKey ? "StartRecord" : key == ErasKey ? "Open" : "RecordSingle", Open);
+                if (key != RecordKey) yield return new CareerButton(MenuAction.Yellow, "RecordSingle", Record);
+                if (Album != null) yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(PromoteScreen.ForRecord(Album.Id)));
                 yield break;
             }
 
@@ -117,7 +163,11 @@ namespace BandCareer.Game.UI
 
         private void Open()
         {
-            if (Selected == null) Record();
+            if (Project != null) Host.Go(new ProjectScreen(Project.Id));
+            else if (Album != null) Host.Go(new AlbumPageScreen(Album.Id));
+            else if (_list.Selected?.Key == StartKey) Host.Go(new NewRecordScreen());
+            else if (_list.Selected?.Key == ErasKey) Host.Go(new ErasScreen());
+            else if (Selected == null) Record();
             else if (Selected.ReleasedOn == null) Host.Go(ReleaseDateScreen.ForRecording(Selected.Id));
             else Host.Go(new SongPageScreen(Selected.Id));
         }
@@ -166,7 +216,11 @@ namespace BandCareer.Game.UI
             var r = Selected;
             if (r == null)
             {
-                ShowRecord(stack);
+                if (Project != null) ShowProject(stack, Project);
+                else if (Album != null) ShowAlbum(stack, Album);
+                else if (_selected == StartKey) ShowStart(stack);
+                else if (_selected == ErasKey) ShowEras(stack);
+                else ShowRecord(stack);
                 return;
             }
 
@@ -180,7 +234,7 @@ namespace BandCareer.Game.UI
                 if (r.WeeklyListens.Count > 0)
                 {
                     const float height = 150f;
-                    CareerChart.Small(_detail, r, CareerTheme.PanelPadding, stack.Y, CareerTheme.DetailTextWidth, height, SmallChartWeeks);
+                    CareerChart.Small(_detail, r.WeeklyListens, CareerTheme.PanelPadding, stack.Y, CareerTheme.DetailTextWidth, height, SmallChartWeeks);
                     stack.Space(height + 10f).Small("Listens, the last " + SmallChartWeeks + " weeks").Space(6f);
                 }
 
@@ -204,6 +258,66 @@ namespace BandCareer.Game.UI
             if (now.Count == 0) return;
             stack.Space(12f).Eyebrow(isOut ? "Going on now" : "Booked for it");
             foreach (string line in now) stack.Body(line);
+        }
+
+        private void ShowProject(CareerStack stack, AlbumProject p)
+        {
+            CareerAlbums.Card(_detail, stack, p, null, CareerAlbums.Kind(p.Format) + " in the works", CareerAlbums.Size(p));
+            stack.Quote(CareerAlbums.Sound(p));
+            ShowSongs(stack, p.Tracks);
+        }
+
+        private void ShowAlbum(CareerStack stack, Release r)
+        {
+            bool isOut = r.Date <= CareerApp.State.Today;
+            CareerAlbums.Card(_detail, stack, null, r, CareerAlbums.Kind(r.Kind) + (isOut ? " · out " : " · comes out ") + CareerText.DateAndYear(r.Date), CareerAlbums.Size(r.Tracks.Count, CareerAlbums.Minutes(r)));
+            stack.Quote(CareerAlbums.Sound(CareerAlbums.ProjectOf(r)));
+            if (!isOut)
+            {
+                ShowSongs(stack, r.Tracks);
+                return;
+            }
+
+            if (r.Album.WeeklyListens.Count > 0)
+            {
+                const float height = 120f;
+                CareerChart.Small(_detail, r.Album.WeeklyListens, CareerTheme.PanelPadding, stack.Y, CareerTheme.DetailTextWidth, height, SmallChartWeeks);
+                stack.Space(height + 10f).Small("Listens to the record, the last " + SmallChartWeeks + " weeks").Space(6f);
+            }
+
+            stack.Fact("This week", CareerRecords.ThisWeek(r.Album.WeeklyListens), CareerRecords.TrendColor(r.Album.WeeklyListens));
+            stack.Fact("All told", CareerRecords.AllTold(r.Album.TotalListens));
+            stack.Fact("Fans won", CareerRecords.FansWon(r.Album.FansWon));
+        }
+
+        private static void ShowSongs(CareerStack stack, IReadOnlyList<int> tracks)
+        {
+            const int most = 10;
+            for (int i = 0; i < tracks.Count && i < most; i++)
+            {
+                var song = CareerRecords.Song(CareerRecords.Recording(tracks[i]));
+                stack.Fact(CareerAlbums.Numbered(i + 1, song.Title), CareerApp.Length(song.LengthSeconds)).Space(-9f);
+            }
+
+            if (tracks.Count > most) stack.Space(9f).Small("and " + (tracks.Count - most) + " more");
+        }
+
+        private static void ShowStart(CareerStack stack)
+        {
+            stack.Title("Start an EP or album");
+            stack.Body("It gets a name, and songs as the band records them, for as long as it takes. Gigs and singles carry on in the meantime.");
+            stack.Space(10f);
+            stack.Fact("An EP", CareerAlbums.Guide(ReleaseKind.EP));
+            stack.Fact("An album", CareerAlbums.Guide(ReleaseKind.Album));
+            stack.Fact("Recorded, and not on either", CareerApp.Count(CareerAlbums.SpareRecordings(), "song"));
+        }
+
+        private static void ShowEras(CareerStack stack)
+        {
+            stack.Title("The band's eras");
+            foreach (var era in Enumerable.Reverse(CareerApp.State.Identity.Eras))
+                stack.Fact(char.ToUpperInvariant(era.Name[0]) + era.Name.Substring(1), "from " + CareerText.DateAndYear(era.Start));
+            stack.Space(10f).Body(CareerApp.Career.ReputationWords(CareerApp.State)).Body(CareerApp.Career.IdentityWords(CareerApp.State));
         }
 
         private static void ShowRecord(CareerStack stack)

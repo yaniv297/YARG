@@ -13,6 +13,10 @@ namespace BandCareer.Game.UI
     /// </summary>
     public sealed class AddSongsScreen : CareerScreen
     {
+        private const string ArrangeKey = "arrange";
+
+        private static readonly Arrangement<RepertoireEntry> _arrangement = RepertoireScreen.NewArrangement("Recorded, then ready");
+
         private readonly int _projectId;
         private string _selected;
         private CareerList _list;
@@ -28,7 +32,17 @@ namespace BandCareer.Game.UI
         private List<string> ToRecord => CareerAlbums.ToRecord(_projectId);
         private TrackSuggestion Suggested => _list?.Selected?.Data as TrackSuggestion;
         /// <summary>The selected song's key, whichever section it's in.</summary>
-        private string SongKey => (_list?.Selected?.Data as Recording)?.SongKey ?? Suggested?.SongKey ?? _list?.Selected?.Data as string;
+        private string SongKey => KeyOf(_list?.Selected);
+        private bool OnArrange => _list?.Selected?.Key == ArrangeKey;
+
+        private static string KeyOf(ListItem row) => (row?.Data as Recording)?.SongKey ?? (row?.Data as TrackSuggestion)?.SongKey ?? row?.Data as string;
+
+        /// <summary>The band's songs that aren't on the record yet, before any filter.</summary>
+        private List<RepertoireEntry> Songs()
+        {
+            var on = new HashSet<string>(Project.Tracks.Select(id => CareerRecords.Recording(id).SongKey));
+            return CareerApp.State.Repertoire.Values.Where(e => !on.Contains(e.Song.Key)).ToList();
+        }
 
         protected override void Build(RectTransform body)
         {
@@ -37,7 +51,10 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var state = CareerApp.State;
             var career = CareerApp.Career;
+            var order = _arrangement.Order;
+            bool own = order.Shows != null;
             var items = new List<ListItem>();
+            if (Songs().Count > 1) items.Add(_arrangement.Row(ArrangeKey));
             void Section(string title, string column, IEnumerable<ListItem> rows)
             {
                 var list = rows.ToList();
@@ -46,16 +63,36 @@ namespace BandCareer.Game.UI
                 items.AddRange(list);
             }
 
-            var off = state.Recordings.Where(r => !Project.Tracks.Contains(r.Id)).OrderByDescending(r => r.RecordedOn).ThenBy(r => r.Id).ToList();
-            Section("Recorded already", null, off.Where(r => !CareerAlbums.RecordsWith(r).Any()).Select(Row));
-            Section("Might suit it, if that's any help", null, career.SuggestTracks(state, _projectId).Select(Row));
-            var songs = state.Repertoire.Values.Where(e => CareerRecords.RecordingOf(e.Song.Key) == null).ToList();
-            Section("Ready to record", "Basic studio", songs.Where(e => CareerAlbums.IsMastered(e.Song.Key))
-                .OrderByDescending(e => career.Popularity(state, e.Song.Key)).ThenBy(e => e.Song.Title).Select(Row));
-            Section("Still learning", "Mastery", songs.Where(e => !CareerAlbums.IsMastered(e.Song.Key)).OrderByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title).Select(Row));
-            Section("On another record", null, off.Where(r => CareerAlbums.RecordsWith(r).Any()).Select(Row));
+            // Where each song comes in the chosen order; the ones the filter leaves out aren't in here.
+            var place = new Dictionary<string, int>();
+            if (!_arrangement.IsPlain)
+                foreach (var e in _arrangement.Apply(Songs())) place[e.Song.Key] = place.Count;
+            IEnumerable<T> Arranged<T>(IEnumerable<T> songs, System.Func<T, string> key)
+            {
+                if (_arrangement.IsPlain) return songs;
+                var shown = songs.Where(s => place.ContainsKey(key(s)));
+                return own ? shown.OrderBy(s => place[key(s)]) : shown;
+            }
 
-            _list.SetItems(items, _selected);
+            string Column(string usual) => own ? order.Column : usual;
+            ListItem Shown(ListItem row)
+            {
+                if (own && state.Repertoire.TryGetValue(KeyOf(row), out var entry)) row.Right = order.Shows(entry);
+                return row;
+            }
+
+            var off = Arranged(state.Recordings.Where(r => !Project.Tracks.Contains(r.Id)).OrderByDescending(r => r.RecordedOn).ThenBy(r => r.Id), r => r.SongKey).ToList();
+            Section("Recorded already", Column(null), off.Where(r => !CareerAlbums.RecordsWith(r).Any()).Select(Row).Select(Shown));
+            if (_arrangement.IsPlain) Section("Might suit it, if that's any help", null, career.SuggestTracks(state, _projectId).Select(Row));
+            var songs = state.Repertoire.Values.Where(e => CareerRecords.RecordingOf(e.Song.Key) == null).ToList();
+            Section("Ready to record", Column("Basic studio"), Arranged(songs.Where(e => CareerAlbums.IsMastered(e.Song.Key))
+                .OrderByDescending(e => career.Popularity(state, e.Song.Key)).ThenBy(e => e.Song.Title), e => e.Song.Key).Select(Row).Select(Shown));
+            Section("Still learning", Column("Mastery"), Arranged(songs.Where(e => !CareerAlbums.IsMastered(e.Song.Key))
+                .OrderByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title), e => e.Song.Key).Select(Row).Select(Shown));
+            Section("On another record", Column(null), off.Where(r => CareerAlbums.RecordsWith(r).Any()).Select(Row).Select(Shown));
+
+            // It opens on a song, with the sorting a step above.
+            _list.SetItems(items, _selected ?? items.FirstOrDefault(i => i.Data != null)?.Key);
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Pick;
             ShowDetail();
@@ -105,7 +142,8 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            if (SongKey != null)
+            if (OnArrange) yield return new CareerButton(MenuAction.Green, "SortOrFilter", Pick);
+            else if (SongKey != null)
             {
                 bool recorded = CareerRecords.RecordingOf(SongKey) != null;
                 yield return new CareerButton(MenuAction.Green, recorded ? "PutOn" : ToRecord.Contains(SongKey) ? "OffTheList" : "PutOnList", Pick);
@@ -122,6 +160,14 @@ namespace BandCareer.Game.UI
 
         private void Pick()
         {
+            if (OnArrange)
+            {
+                // The list opens on its first song again, whatever is in it then.
+                _selected = null;
+                _arrangement.Choose(Host, Project.Title, Songs(), "Songs");
+                return;
+            }
+
             string key = SongKey;
             if (key == null) return;
             if (CareerRecords.RecordingOf(key) != null) StepOn();
@@ -176,6 +222,13 @@ namespace BandCareer.Game.UI
             Ui.Clear(_detail);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             string key = SongKey;
+            if (OnArrange)
+            {
+                stack.Title("Sort or filter").Body("The songs that aren't on it yet, in another order or only some of them.");
+                stack.Fact("Sorted by", _arrangement.Order.Name).Fact("Showing", _arrangement.Filter.Name);
+                return;
+            }
+
             if (key == null)
             {
                 stack.Title("No songs left").Body("Everything the band has is on it.");

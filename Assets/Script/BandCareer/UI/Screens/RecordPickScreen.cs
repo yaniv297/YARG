@@ -9,7 +9,9 @@ namespace BandCareer.Game.UI
     /// <summary>Choosing the A-side of a single, then its B-side, from the songs the band hasn't recorded.</summary>
     public sealed class RecordPickScreen : CareerScreen
     {
-        private const string NoneKey = "none";
+        private const string NoneKey = "none", ArrangeKey = "arrange";
+
+        private static readonly Arrangement<RepertoireEntry> _arrangement = RepertoireScreen.NewArrangement("Ready and best known");
 
         /// <summary>The A-side already picked; null while it's being picked.</summary>
         private readonly string _aSide;
@@ -36,19 +38,31 @@ namespace BandCareer.Game.UI
 
             var items = new List<ListItem>();
             if (_aSide != null) items.Add(new ListItem { Key = NoneKey, Title = "No B-side" });
-            var songs = state.Repertoire.Values.Where(e => e.Song.Key != _aSide && CareerRecords.RecordingOf(e.Song.Key) == null).ToList();
-            var ready = songs.Where(e => RepertoireRules.IsMastered(e, tuning)).OrderByDescending(e => career.Popularity(state, e.Song.Key)).ThenBy(e => e.Song.Title).ToList();
-            if (ready.Count > 0) items.Add(ListItem.Heading("Ready to record · " + ready.Count, "Popularity"));
-            items.AddRange(ready.Select(e => Row(e, CareerRecords.Popularity(e.Song.Key))));
-            var learning = songs.Where(e => !RepertoireRules.IsMastered(e, tuning)).OrderByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title).ToList();
-            if (learning.Count > 0) items.Add(ListItem.Heading("Still learning · " + learning.Count, "Mastery"));
-            items.AddRange(learning.Select(e => Row(e, e.MasteryPoints + " / " + tuning.Mastery.MasteredAt)));
+            var order = _arrangement.Order;
+            bool own = order.Shows != null;
+            var songs = _arrangement.Apply(Songs());
+            if (Songs().Count > 1) items.Add(_arrangement.Row(ArrangeKey));
+            var ready = songs.Where(e => RepertoireRules.IsMastered(e, tuning)).ToList();
+            if (!own) ready = ready.OrderByDescending(e => career.Popularity(state, e.Song.Key)).ThenBy(e => e.Song.Title).ToList();
+            if (ready.Count > 0) items.Add(ListItem.Heading("Ready to record · " + ready.Count, own ? order.Column : "Popularity"));
+            items.AddRange(ready.Select(e => Row(e, own ? order.Shows(e) : CareerRecords.Popularity(e.Song.Key))));
+            var learning = songs.Where(e => !RepertoireRules.IsMastered(e, tuning)).ToList();
+            if (!own) learning = learning.OrderByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title).ToList();
+            if (learning.Count > 0) items.Add(ListItem.Heading("Still learning · " + learning.Count, own ? order.Column : "Mastery"));
+            items.AddRange(learning.Select(e => Row(e, own ? order.Shows(e) : e.MasteryPoints + " / " + tuning.Mastery.MasteredAt)));
 
-            _list.SetItems(items, _selected);
+            // It opens on a song, with the sorting a step above.
+            _list.SetItems(items, _selected ?? (_aSide != null ? NoneKey : items.FirstOrDefault(i => i.Data != null)?.Key));
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Pick;
             ShowDetail();
         }
+
+        /// <summary>The songs there are to choose from, before any filter.</summary>
+        private List<RepertoireEntry> Songs() =>
+            CareerApp.State.Repertoire.Values.Where(e => e.Song.Key != _aSide && CareerRecords.RecordingOf(e.Song.Key) == null).ToList();
+
+        private bool OnArrange => _list?.Selected?.Key == ArrangeKey;
 
         private static ListItem Row(RepertoireEntry entry, string right) => new ListItem
         {
@@ -65,7 +79,7 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            if (_list?.Selected != null) yield return new CareerButton(MenuAction.Green, Selected == null ? "NoBSide" : "PickSong", Pick);
+            if (_list?.Selected != null) yield return new CareerButton(MenuAction.Green, OnArrange ? "SortOrFilter" : Selected == null ? "NoBSide" : "PickSong", Pick);
             if (Selected != null)
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(Selected.Song.Key)));
         }
@@ -75,6 +89,14 @@ namespace BandCareer.Game.UI
 
         private void Pick()
         {
+            if (OnArrange)
+            {
+                // The list opens on its first song again, whatever is in it then.
+                _selected = null;
+                _arrangement.Choose(Host, Title, Songs(), "Songs");
+                return;
+            }
+
             string key = Selected?.Song.Key;
             if (_aSide == null) Host.Go(new RecordPickScreen(key));
             else Host.Go(new StudioScreen(new StudioSession(_aSide, key)));
@@ -88,6 +110,13 @@ namespace BandCareer.Game.UI
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             var entry = Selected;
             var state = CareerApp.State;
+            if (OnArrange)
+            {
+                stack.Title("Sort or filter").Body("The songs the band hasn't recorded, in another order or only some of them.");
+                stack.Fact("Sorted by", _arrangement.Order.Name).Fact("Showing", _arrangement.Filter.Name);
+                return;
+            }
+
             if (entry == null)
             {
                 stack.Title("No B-side").Body(state.Repertoire[_aSide].Song.Title + " comes out on its own.");

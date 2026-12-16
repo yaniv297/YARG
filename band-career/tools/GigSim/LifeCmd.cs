@@ -18,6 +18,7 @@ namespace GigSim
     static partial class CareerCmd
     {
         static int SongSkip;
+        static readonly int[] SongMarks = { 100, 250, 500, 1000, 2000, 4000 };
         static Action<Player> EveryMonth;
 
         static readonly Dictionary<string, (double Pct, int Skip, string Booking)> PlayerKinds = new Dictionary<string, (double, int, string)>
@@ -35,7 +36,9 @@ namespace GigSim
             var head = new List<string> { "scene", "strategy", "player", "promo", "recpromo", "gigs", "seed" };
             for (int y = 1; y <= years; y++) head.AddRange(new[] { "fans" + y, "everywhere" + y, "funds" + y, "bigcrowd" + y, "ngigs" + y, "plays" + y });
             for (int y = 1; y <= years; y++) head.AddRange(kinds.Select(k => k.Replace(' ', '_') + y));
-            head.AddRange(new[] { "minavail", "brokemonths", "singles", "eps", "albums", "peakweek", "bestsong", "totalplays", "home", "basic", "pro", "showpromo", "recordpromo", "promogigs", "selfgigs", "biggestcap", "reaction", "error", "secs" });
+            head.AddRange(new[] { "minavail", "brokemonths", "singles", "eps", "albums", "peakweek", "bestsong", "totalplays", "home", "basic", "pro", "showpromo", "recordpromo", "promogigs", "selfgigs", "biggestcap", "reaction", "m_single", "m_record", "m_basic", "m_pro", "m_jobs", "firstalbum", "alb1y1", "alb1y2", "alb1y3", "bestalbum", "oldplays", "fansdevoted", "awayfans", "cancelled", "songsplayed" });
+            foreach (int n in SongMarks) head.AddRange(new[] { "week@" + n, "fans@" + n, "everywhere@" + n, "funds@" + n });
+            head.AddRange(new[] { "error", "secs" });
             var done = new HashSet<string>();
             if (File.Exists(path)) foreach (var l in File.ReadLines(path).Skip(1)) done.Add(string.Join("|", l.Split('\t').Take(7)));
             else File.WriteAllText(path, string.Join("\t", head) + "\n");
@@ -56,7 +59,12 @@ namespace GigSim
                 BookingStyle = k.Booking;
                 GigPattern = gigs;
                 Player.ShowPromo = double.Parse(promo, inv);
-                Player.RecordPromo = double.Parse(rp, inv);
+                // 0.1 = the usual spread; 0.1:radio (local, press, national, noradio) = that channel; 0.1:smart = strategic, shows too
+                var how = rp.Split(':');
+                Player.RecordPromo = double.Parse(how[0], inv);
+                Player.Smart = how.Length > 1 && how[1] == "smart";
+                Player.Channel = how.Length > 1 && !Player.Smart ? how[1] : "sensible";
+                var at = new string[SongMarks.Length];
                 Player.ProShare = 0.25;
                 int[] fans = new int[years + 1], all = new int[years + 1], funds = new int[years + 1];
                 int min = int.MaxValue;
@@ -69,6 +77,7 @@ namespace GigSim
                     fans[slot] = q.Fans;
                     all[slot] = (int) q.S.Fans.Values.Sum(f => (double) f.Everywhere);
                     funds[slot] = q.S.Funds;
+                    for (int i = 0; i < SongMarks.Length; i++) if (at[i] == null && q.SongsPlayed >= SongMarks[i]) at[i] = $"{q.S.Today.Day / 7}\t{q.Fans}\t{all[slot]}\t{q.S.Funds}";
                     int av = Money.Available(q.S);
                     min = Math.Min(min, av);
                     if (av < 30) broke.Add(q.S.Today.Day / 30);
@@ -102,6 +111,7 @@ namespace GigSim
                     s.Recordings.Count(r => r.Studio == StudioLevel.Home).ToString(inv), s.Recordings.Count(r => r.Studio == StudioLevel.Basic).ToString(inv), s.Recordings.Count(r => r.Studio == StudioLevel.Professional).ToString(inv),
                     p.PromoSpent.ToString(inv), p.RecordPromoSpent.ToString(inv), p.PromoterGigs.ToString(inv), p.SelfGigs.ToString(inv), cap.ToString(inv), s.Gigs.Select(g => g.Reaction).DefaultIfEmpty(0).Average().ToString("0.000", inv), error, clock.Elapsed.TotalSeconds.ToString("0", inv),
                 });
+                row.InsertRange(row.Count - 2, Extra(s, years).Select(v => v.ToString("0", inv)).Append(p.SongsPlayed.ToString(inv)).Concat(at.SelectMany(x => (x ?? "-1\t-1\t-1\t-1").Split('\t'))));
                 File.AppendAllText(path, string.Join("\t", row) + "\n");
                 p = null;
                 EveryMonth = null;
@@ -109,6 +119,34 @@ namespace GigSim
             }
 
             return 0;
+        }
+
+        /// <summary>Milestone weeks (-1 = never), the first album's plays in its first three years, the best album's lifetime plays, last-year plays of songs over three years old, and who the fans are.</summary>
+        static IEnumerable<double> Extra(CareerState s, int years)
+        {
+            var news = s.Inbox.Where(m => m.Kind == "money").OrderBy(m => m.Date).ToList();
+            for (int i = 0; i < 5; i++)
+            {
+                var kind = new[] { MilestoneKinds.Single, MilestoneKinds.Record, MilestoneKinds.BasicAlbum, MilestoneKinds.ProAlbum, MilestoneKinds.BeatsJobs }[i];
+                int at = s.Milestones.IndexOf(kind);
+                yield return at < 0 || at >= news.Count ? -1 : news[at].Date.DaysSince(s.StartedOn) / 7;
+            }
+
+            var albums = s.Releases.Where(r => r.Kind == ReleaseKind.Album && r.Date <= s.Today).OrderBy(r => r.Date).ToList();
+            yield return albums.Count == 0 ? -1 : albums[0].Date.DaysSince(s.StartedOn) / 7;
+            double Plays(Release rel, int fromWeek, int toWeek) => rel.Tracks.Select(id => s.Recordings.First(r => r.Id == id)).Where(r => r.ReleasedOn.HasValue).Sum(r =>
+            {
+                int shift = rel.Date.DaysSince(r.ReleasedOn.Value) / 7; // an advance single was out before the album
+                double sum = 0;
+                for (int w = 0; w < r.WeeklyListens.Count; w++) if (w - shift >= fromWeek && w - shift < toWeek) sum += r.WeeklyListens[w];
+                return sum;
+            });
+            for (int y = 0; y < 3; y++) yield return albums.Count == 0 || s.Today.DaysSince(albums[0].Date) < (y + 1) * 364 ? -1 : Plays(albums[0], y * 52, y * 52 + 52);
+            yield return albums.Select(a => Plays(a, -1000, 100000)).DefaultIfEmpty(0).Max();
+            yield return s.Recordings.Where(r => r.ReleasedOn.HasValue && s.Today.DaysSince(r.ReleasedOn.Value) > 3 * 364).Sum(r => r.WeeklyListens.Skip(Math.Max(0, r.WeeklyListens.Count - 52)).Sum(v => (double) v));
+            yield return s.Fans.Values.Sum(f => (double) f.Devoted);
+            yield return s.Fans.Values.Sum(f => (double) f.Everywhere) - s.Fans.Values.Sum(f => (double) f.Total);
+            yield return s.Bookings.Count(b => b.Status == BookingStatus.Cancelled);
         }
     }
 }

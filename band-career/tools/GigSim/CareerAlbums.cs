@@ -300,7 +300,7 @@ namespace GigSim
                 var pool = rig.Library.Where(s => !p.S.Repertoire.ContainsKey(s.Key));
                 if (IsQ7(run.Strategy)) pool = Rated(rig, pool);
                 var ranked = spec.Interleave ? Interleave(rig, pool, s => s.Key) : pool.OrderByDescending(s => score(s.Key)).ThenBy(s => s.Key, StringComparer.Ordinal).ToList();
-                var fresh = c.NewMaterial(p.S, ranked, need + 4 - have).ToList();
+                var fresh = c.NewMaterial(p.S, ranked.Skip(Math.Min(SongSkip, ranked.Count / 2)), need + 4 - have).ToList();
                 if (fresh.Count == 0) break;
                 foreach (var s in fresh) p.S = c.Adopt(p.S, s).State;
                 p.RehearseToMastery(fresh.Select(s => s.Key), pct);

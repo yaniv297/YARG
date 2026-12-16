@@ -728,7 +728,7 @@ namespace GigSim
             if (Unreleased(rig, p).Count >= 4) return;
             var ranked = rig.Library.Where(s => !p.S.Repertoire.ContainsKey(s.Key))
                 .OrderByDescending(s => Score(rig, p, strategy, run, s.Key, false)).ThenBy(s => s.Key, StringComparer.Ordinal);
-            var fresh = rig.Career.NewMaterial(p.S, ranked, 6).ToList(); // T53: a few per artist
+            var fresh = rig.Career.NewMaterial(p.S, ranked.Skip(SongSkip), 6).ToList(); // T53: a few per artist
             if (fresh.Count == 0) return;
             foreach (var s in fresh) p.S = rig.Career.Adopt(p.S, s).State;
             p.RehearseToMastery(fresh.Select(s => s.Key), pct);

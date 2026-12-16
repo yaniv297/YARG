@@ -65,15 +65,49 @@ namespace GigSim
         /// <summary>sensible = spread by budget; or everything into local, press, radio or national.</summary>
         public static string Channel = "sensible";
         public int RecordPromoSpent;
+        /// <summary>T133: songs the player has actually played: rehearsals, gig slots played for real, studio takes.</summary>
+        public int SongsPlayed;
+        /// <summary>T133: a strategic spender. Puts a lot behind a record better than its others and little behind a weaker one, picks press or national by who'd like it, and pushes the shows that matter (its biggest place yet, or the weeks after a record).</summary>
+        public static bool Smart;
+        readonly List<double> _strengths = new List<double>();
+
+        /// <summary>The share of all listeners who'd like it (what the song's own forecast tells a player), and how much of that is one scene.</summary>
+        (double liked, double oneScene) Strength(int id, bool album)
+        {
+            var t = C.World.Tuning.Release;
+            var recs = album ? S.Releases.First(r => r.Id == id).Tracks.Select(x => S.Recordings.First(r => r.Id == x)).ToList() : new List<Recording> { S.Recordings.First(r => r.Id == id) };
+            var by = C.World.Scenes.Select(sc => recs.Average(r => Listening.Like(t, Listening.Appeal(C.World, S, r, sc.Id))) * Listening.WorldSize(t, sc.Id)).ToList();
+            return (by.Sum() / C.World.Scenes.Sum(sc => Listening.WorldSize(t, sc.Id)), by.Max() / Math.Max(1e-9, by.Sum()));
+        }
+
+        double ShowShare(VenueDef v)
+        {
+            if (!Smart) return ShowPromo;
+            bool step = v.Capacity > S.Gigs.Select(g => g.Capacity).DefaultIfEmpty(0).Max();
+            bool fresh = S.Releases.Any(r => r.Kind != ReleaseKind.Single && S.Today.Day - r.Date.Day is >= -14 and <= 56);
+            return ShowPromo * (step || fresh ? 2.5 : 0.3);
+        }
 
         /// <summary>T131: promotes a song or (album true) a whole record with RecordPromo of what the band has.</summary>
         public void PromoteRecord(int id, bool album)
         {
-            int budget = (int) (RecordPromo * Math.Max(0, Money.Available(S)));
+            double share = RecordPromo;
+            string channel = Channel;
+            if (Smart)
+            {
+                var (liked, oneScene) = Strength(id, album);
+                double usual = _strengths.Count == 0 ? liked : _strengths.Average();
+                _strengths.Add(liked);
+                share *= liked >= usual * 1.15 ? 3.5 : liked >= usual * 0.95 ? 1 : 0.2;
+                channel = oneScene > 0.5 ? "specialist" : "broad";
+            }
+
+            int budget = (int) (Math.Min(0.6, share) * Math.Max(0, Money.Available(S)));
             if (budget < 20) return;
             // A small budget goes on posters and the local radio; a big one mostly on people who've never been near the band.
-            var mix = Channel == "local" ? new[] { 1.0, 0, 0, 0 } : Channel == "press" ? new[] { 0, 1.0, 0, 0 } : Channel == "radio" ? new[] { 0, 0, 1.0, 0 } : Channel == "national" ? new[] { 0, 0, 0, 1.0 }
+            var mix = channel == "specialist" && budget >= 300 ? new[] { 0.15, 0.7, 0.15, 0 } : channel == "broad" && budget >= 300 ? new[] { 0.1, 0.15, 0.15, 0.6 } : channel == "local" ? new[] { 1.0, 0, 0, 0 } : channel == "press" ? new[] { 0, 1.0, 0, 0 } : channel == "radio" ? new[] { 0, 0, 1.0, 0 } : channel == "national" ? new[] { 0, 0, 0, 1.0 }
                 : budget < 300 ? new[] { 0.5, 0.2, 0.3, 0 } : budget < 3000 ? new[] { 0.25, 0.3, 0.2, 0.25 } : new[] { 0.1, 0.3, 0.15, 0.45 };
+            if (channel == "noradio") mix = new[] { mix[0] / (1 - mix[2]), mix[1] / (1 - mix[2]), 0, mix[3] / (1 - mix[2]) };
             if (album && mix[2] > 0) mix = mix[2] >= 1 ? new[] { 0.0, 0, 0, 0 } : new[] { mix[0] / (1 - mix[2]), mix[1] / (1 - mix[2]), 0, mix[3] / (1 - mix[2]) };
             var kinds = new[] { PromotionKind.Local, PromotionKind.Press, PromotionKind.Radio, PromotionKind.National };
             for (int i = 0; i < 4; i++)
@@ -134,6 +168,7 @@ namespace GigSim
         public RawSlotResult Raw(string key, double pct, string tag, int n = 0, bool skip = false)
         {
             if (skip) return new RawSlotResult { SongKey = key, Skipped = true };
+            SongsPlayed++;
             var rng = Rng.For(Seed, "gigsim", tag, S.Today.Day, key, n);
             double p = Math.Min(1, Math.Max(0, pct + rng.Signed(0.02)));
             return new RawSlotResult { SongKey = key, BestHumanPercent = p, BestHumanFullCombo = pct >= 0.999 };
@@ -195,7 +230,7 @@ namespace GigSim
                 S = o.State;
                 if (backed) PromoterGigs++;
                 else if (est.Promoter != null) SelfGigs++;
-                int promo = C.World.City.Venue(venueId).Tier < 2 ? 0 : (int) (ShowPromo * Math.Max(0, Money.Available(S)));
+                int promo = C.World.City.Venue(venueId).Tier < 2 ? 0 : (int) (ShowShare(C.World.City.Venue(venueId)) * Math.Max(0, Money.Available(S)));
                 if (promo >= 10)
                 {
                     S = C.PromoteShow(S, o.Value.Booking.Id, promo);

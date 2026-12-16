@@ -7,12 +7,12 @@ namespace BandCareer.Game
     /// <summary>
     /// Added to the gameplay scene by <see cref="CareerPlayback"/> for each career song. Reports a fail as
     /// soon as it happens (it stays a fail even if the player turns on No Fail and carries on) and every
-    /// person's result when the song ends.
+    /// player's result when the song ends.
     /// </summary>
     public class CareerGameplayMonitor : GameplayBehaviour
     {
         public Action Failed;
-        /// <summary>Whether it was failed along the way, and the people's results.</summary>
+        /// <summary>Whether it was failed along the way, and every player's result.</summary>
         public Action<bool, IReadOnlyList<PlayerResult>> Finished;
 
         private bool _failed;
@@ -64,7 +64,7 @@ namespace BandCareer.Game
             var results = new List<PlayerResult>();
             foreach (var player in manager.Players)
             {
-                if (player.IsBot || !player.IsActive || player.Player.IsReplay)
+                if (!player.IsActive || player.Player.IsReplay)
                 {
                     continue;
                 }
@@ -74,6 +74,7 @@ namespace BandCareer.Game
                 {
                     ProfileId = profile.Id,
                     ProfileName = profile.Name,
+                    IsBot = player.IsBot,
                     Instrument = (int) profile.CurrentInstrument,
                     Difficulty = (int) profile.CurrentDifficulty,
                     Percent = player.BaseStats.Percent,

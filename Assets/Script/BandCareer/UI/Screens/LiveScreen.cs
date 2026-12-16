@@ -67,6 +67,7 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
+            if (Gig != null) yield return new CareerButton(MenuAction.Green, "Setlist", Choose);
             if (Venue?.FirstDate != null) yield return new CareerButton(MenuAction.Green, "FreeDates", Choose);
             if (Gig != null && Gig.VenueId != null) yield return new CareerButton(MenuAction.Yellow, "CancelGig", () => Host.Go(new CancelGigScreen(Gig)));
             yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
@@ -78,6 +79,7 @@ namespace BandCareer.Game.UI
 
         private void Choose()
         {
+            if (Gig != null) Host.Go(new SetlistScreen(Gig));
             if (Venue?.FirstDate == null) return;
             Host.Go(new BookingScreen(Venue.Venue, (booking, words) =>
             {

@@ -7,11 +7,12 @@ using YARG.Core.Song;
 
 namespace BandCareer.Game
 {
-    /// <summary>One person's result in a song. Bots never get one.</summary>
+    /// <summary>One player's result in a song.</summary>
     public sealed class PlayerResult
     {
         public Guid ProfileId;
         public string ProfileName;
+        public bool IsBot;
         public int Instrument;
         public int Difficulty;
         /// <summary>0..1</summary>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BandCareer.Save;
 using BandCareer.Sim;
 using UnityEngine;
 using UnityEngine.UI;
@@ -139,6 +140,13 @@ namespace BandCareer.Game.UI
             ((HomeScreen) Current).ShowNextGig();
         }
 
+        /// <summary>A gig has just been worked out: Home, with what happened.</summary>
+        private void ShowGig(GigResolution gig)
+        {
+            GoTab(CareerTab.Home);
+            ToastManager.ToastSuccess(CareerText.WhereName(CareerApp.State.Bookings.First(b => b.Id == gig.Result.Record.BookingId)) + ": the gig's been played.");
+        }
+
         // ---- Drawing ----
 
         private void Awake()
@@ -150,6 +158,8 @@ namespace BandCareer.Game.UI
         {
             Instance = this;
             CareerRehearsal.End();
+            CareerGig.Finish();
+            if (CareerGig.Take() is GigResolution gig) ShowGig(gig);
             if (_route.Count == 0) _route.Add(new BandsScreen());
             Draw();
         }

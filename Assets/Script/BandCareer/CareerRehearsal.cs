@@ -88,7 +88,7 @@ namespace BandCareer.Game
         {
             try
             {
-                var best = results.OrderByDescending(r => r.FullCombo).ThenByDescending(r => r.Percent).FirstOrDefault();
+                var best = results.Where(r => !r.IsBot).OrderByDescending(r => r.FullCombo).ThenByDescending(r => r.Percent).FirstOrDefault();
                 var raw = new RawSlotResult
                 {
                     SongKey = key, RealFail = failed, Speed = speed, AnyHuman = best != null,

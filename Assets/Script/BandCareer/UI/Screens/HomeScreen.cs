@@ -181,7 +181,7 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            string label = _stop == Stop.NextGig ? NextGig == null ? "FindGig" : "GigDetails" : "Open";
+            string label = _stop == Stop.NextGig ? NextGig == null ? "FindGig" : "Setlist" : "Open";
             yield return new CareerButton(MenuAction.Green, label, Open);
         }
 
@@ -198,7 +198,11 @@ namespace BandCareer.Game.UI
             Redraw();
         }
 
-        private void Open() => Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : CareerTab.Live);
+        private void Open()
+        {
+            if (_stop == Stop.NextGig && NextGig != null) Host.Go(new SetlistScreen(NextGig));
+            else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : CareerTab.Live);
+        }
 
         /// <summary>The next gig is what Home should be pointing at when time has just stopped for it.</summary>
         public void ShowNextGig() => _stop = Stop.NextGig;

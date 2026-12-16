@@ -236,7 +236,15 @@
             "CancelGig": "Cancel the gig",
             "Filter": "Filter",
             "ShowThese": "Show these",
-            "Section": "Section"
+            "Section": "Section",
+            "Setlist": "Setlist",
+            "AddToSet": "Add to the set",
+            "LastSet": "Last gig's set",
+            "PlaySet": "Play the set",
+            "RemoveFromSet": "Take it out",
+            "PlayOrSimulate": "Play or simulate",
+            "MoveUp": "Move up",
+            "Column": "Change column"
         },
         "Calibrator": {
             "Detected": "Detected",

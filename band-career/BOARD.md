@@ -28,7 +28,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T18](tickets/T18-home-and-continue-and-inbox-preview.md) | Home + Continue + inbox preview | done | Windows | T17 |
 | [T19](tickets/T19-repertoire.md) | Repertoire | done | Windows | T17 |
 | [T20](tickets/T20-live-venues-and-booking.md) | Live: venues and booking | done | Windows | T18 |
-| [T21](tickets/T21-setlist-builder-and-playing-the-gig.md) | Setlist builder + playing the gig | todo | Windows | T19, T20 |
+| [T21](tickets/T21-setlist-builder-and-playing-the-gig.md) | Setlist builder + playing the gig | done | Windows | T19, T20 |
 | [T22](tickets/T22-gig-report.md) | Gig report | todo | Windows | T21 |
 | [T23](tickets/T23-inbox.md) | Inbox | todo | Windows | T18 |
 | [T24](tickets/T24-designer-view.md) | Designer view | todo | Windows | T22 |

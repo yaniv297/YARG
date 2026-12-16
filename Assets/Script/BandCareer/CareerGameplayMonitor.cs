@@ -5,13 +5,15 @@ using YARG.Gameplay;
 namespace BandCareer.Game
 {
     /// <summary>
-    /// Added to the gameplay scene by <see cref="CareerSession"/> for each career song. Records a fail as
-    /// soon as it happens (it stays recorded even if the player turns on No Fail and carries on) and the
-    /// per-player results when the song ends.
+    /// Added to the gameplay scene by <see cref="CareerPlayback"/> for each career song. Reports a fail as
+    /// soon as it happens (it stays a fail even if the player turns on No Fail and carries on) and every
+    /// person's result when the song ends.
     /// </summary>
     public class CareerGameplayMonitor : GameplayBehaviour
     {
-        public Guid AttemptId;
+        public Action Failed;
+        /// <summary>Whether it was failed along the way, and the people's results.</summary>
+        public Action<bool, IReadOnlyList<PlayerResult>> Finished;
 
         private bool _failed;
         private bool _finished;
@@ -47,7 +49,7 @@ namespace BandCareer.Game
             }
 
             _failed = true;
-            CareerSession.MarkFailed(AttemptId);
+            Failed?.Invoke();
         }
 
         private void OnSongFinished(YARG.Gameplay.GameManager manager)
@@ -59,7 +61,7 @@ namespace BandCareer.Game
 
             _finished = true;
 
-            var results = new List<AttemptResultRow>();
+            var results = new List<PlayerResult>();
             foreach (var player in manager.Players)
             {
                 if (player.IsBot || !player.IsActive || player.Player.IsReplay)
@@ -68,7 +70,7 @@ namespace BandCareer.Game
                 }
 
                 var profile = player.Player.Profile;
-                results.Add(new AttemptResultRow
+                results.Add(new PlayerResult
                 {
                     ProfileId = profile.Id,
                     ProfileName = profile.Name,
@@ -80,7 +82,7 @@ namespace BandCareer.Game
                 });
             }
 
-            CareerSession.CompleteAttempt(AttemptId, _failed, results);
+            Finished?.Invoke(_failed, results);
         }
     }
 }

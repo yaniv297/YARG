@@ -79,13 +79,7 @@ namespace BandCareer.Game
             }));
             _showReportOnMenu = true;
 
-            // A gig is always a normal play. These outlive the menu they were set in: Practice mode in the music
-            // library leaves IsPractice on, which would start the gig as practice and record nothing. Same reset as
-            // MusicLibraryMenu does for Quickplay.
-            GlobalVariables.State.IsPractice = false;
-            GlobalVariables.State.CurrentReplay = null;
-            GlobalVariables.State.PlayingWithReplay = false;
-            GlobalVariables.State.SetPlaybackSong(first);
+            CareerPlayback.Prepare(first);
             MenuManager.Instance.PushMenu(MenuManager.Menu.DifficultySelect);
             return true;
         }
@@ -171,11 +165,12 @@ namespace BandCareer.Game
 
             var attemptId = Db.StartAttempt(gigId, key, state.SongSpeed);
 
-            // Created while the persistent scene may still be the active one, so move it into gameplay
-            // explicitly; it must be destroyed with the song.
-            var monitorObject = new GameObject("BandCareerMonitor");
-            SceneManager.MoveGameObjectToScene(monitorObject, scene);
-            monitorObject.AddComponent<CareerGameplayMonitor>().AttemptId = attemptId;
+            CareerPlayback.Watch(scene, () => MarkFailed(attemptId), (failed, results) =>
+                CompleteAttempt(attemptId, failed, results.Select(r => new AttemptResultRow
+                {
+                    ProfileId = r.ProfileId, ProfileName = r.ProfileName, Instrument = r.Instrument, Difficulty = r.Difficulty,
+                    Percent = r.Percent, FullCombo = r.FullCombo, Score = r.Score,
+                }).ToList()));
         }
 
         private static void OnMenuLoaded()

@@ -227,7 +227,9 @@
             "Letter": "Next letter",
             "FindGig": "Find a gig",
             "GigDetails": "Details",
-            "Open": "Open"
+            "Open": "Open",
+            "Rehearse": "Rehearse",
+            "AddMaterial": "Add a song"
         },
         "Calibrator": {
             "Detected": "Detected",

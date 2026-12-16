@@ -149,6 +149,7 @@ namespace BandCareer.Game.UI
         private void OnEnable()
         {
             Instance = this;
+            CareerRehearsal.End();
             if (_route.Count == 0) _route.Add(new BandsScreen());
             Draw();
         }

@@ -224,7 +224,10 @@
             "ClearSearch": "Show everything",
             "ByArtist": "By artist",
             "ByTitle": "By title",
-            "Letter": "Next letter"
+            "Letter": "Next letter",
+            "FindGig": "Find a gig",
+            "GigDetails": "Details",
+            "Open": "Open"
         },
         "Calibrator": {
             "Detected": "Detected",

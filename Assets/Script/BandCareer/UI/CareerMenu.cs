@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BandCareer.Sim;
 using UnityEngine;
 using UnityEngine.UI;
 using YARG.Core.Input;
@@ -126,6 +127,16 @@ namespace BandCareer.Game.UI
         /// <summary>Start, and the header's button.</summary>
         public void ContinueTime()
         {
+            var result = CareerApp.Save.Run("continue", state => CareerApp.Career.Continue(state)).Value;
+            if (result.Reason == StopReason.WeekPassed)
+            {
+                Redraw();
+                return;
+            }
+
+            // Time has stopped for a gig, or was already standing at one: that's what Home shows first.
+            GoTab(CareerTab.Home);
+            ((HomeScreen) Current).ShowNextGig();
         }
 
         // ---- Drawing ----

@@ -9,3 +9,5 @@ Offers from S4 with a headliner (a roster artist active that year, or a fictiona
 - [ ] Conflicts are shown before accepting; declining changes nothing
 - [ ] A strong run produces the facts S4 needs to start a relationship
 - [ ] Asking: the odds fall as the stature gap grows; a yes becomes a support offer; the same artist can't be asked again until the cooldown ends
+- [ ] Yaniv, 12-16: the crowd came for someone else. The same set wins a clearly smaller share of them than of strangers at the band's own show; many arrive late; musical fit and a great set make the difference
+- [ ] Offers range from one or two gigs to a whole tour

@@ -30,7 +30,7 @@ namespace GigSim
 
             Console.WriteLine("Money: {0} years, gigs {1}, booking {2}, promoter {3}, seeds 1..{4}", years, GigPattern, BookingStyle, Player.PromoterMode, seeds);
             Console.WriteLine();
-            Console.WriteLine("Money available at the end of each quarter (funds minus reservations), pounds:");
+            Console.WriteLine("Funds at the end of each quarter (reservations not taken off), pounds; home/basic = songs recorded at each level:");
             Console.Write("{0,-28}", "career");
             for (int q = 1; q <= years * 4; q++) Console.Write("{0,8}", "Q" + q);
             Console.WriteLine("{0,8}{1,6}{2,6}", "fans", "rec", "rel");
@@ -44,7 +44,8 @@ namespace GigSim
                     Console.Write("{0,8}", s.Ledger.Where(e => e.Date <= end).Sum(e => e.Amount));
                 }
 
-                Console.WriteLine("{0,8}{1,6}{2,6}", r.P.Fans, s.Recordings.Count, s.Releases.Count);
+                Console.WriteLine("{0,8}{1,6}{2,6}  home {3} basic {4}", r.P.Fans, s.Recordings.Count, s.Releases.Count,
+                    s.Recordings.Count(x => x.Studio == StudioLevel.Home), s.Recordings.Count(x => x.Studio == StudioLevel.Basic));
             }
 
             Console.WriteLine();

@@ -229,7 +229,14 @@
             "GigDetails": "Details",
             "Open": "Open",
             "Rehearse": "Rehearse",
-            "AddMaterial": "Add a song"
+            "AddMaterial": "Add a song",
+            "FreeDates": "See free dates",
+            "AskForDate": "Ask for this date",
+            "AskPromoter": "Ask with a promoter",
+            "CancelGig": "Cancel the gig",
+            "Filter": "Filter",
+            "ShowThese": "Show these",
+            "Section": "Section"
         },
         "Calibrator": {
             "Detected": "Detected",

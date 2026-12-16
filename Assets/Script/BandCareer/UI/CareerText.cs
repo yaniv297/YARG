@@ -54,9 +54,28 @@ namespace BandCareer.Game.UI
             }
         }
 
-        /// <summary>"about £40 up", "about £25 down", "about even"</summary>
-        public static string Profit(int amount) =>
-            amount == 0 ? "about even" : "about " + CareerApp.Money(Math.Abs(amount)) + (amount > 0 ? " up" : " down");
+        /// <summary>"about £40 up", "about £25 down", "about even": an estimate, so it's rounded.</summary>
+        public static string Profit(int amount)
+        {
+            int step = Math.Abs(amount) < 200 ? 5 : Math.Abs(amount) < 2000 ? 10 : 100;
+            int rounded = (int) Math.Round(amount / (double) step, MidpointRounding.AwayFromZero) * step;
+            return rounded == 0 ? "about even" : "about " + CareerApp.Money(Math.Abs(rounded)) + (rounded > 0 ? " up" : " down");
+        }
+
+        /// <summary>The figures a gig is decided on: the deal, the crowd and the money.</summary>
+        public static void Estimate(CareerStack stack, GigEstimate estimate, VenueDef venue)
+        {
+            stack.Fact("Deal", Deal(estimate.Deal));
+            stack.Fact("Expected crowd", Roughly(estimate.ExpectedAttendance) + " of " + Number(venue.Capacity));
+            stack.Fact("If it goes as expected", Profit(estimate.Expected));
+            stack.Fact("If it sells out", Profit(estimate.SoldOut));
+            stack.Fact("The most it can cost", estimate.MaxLoss > 0 ? CareerApp.Money(estimate.MaxLoss) : "Nothing");
+        }
+
+        public static string DaysAway(int days) => days == 0 ? "Tonight" : days == 1 ? "Tomorrow" : "In " + days + " days";
+
+        /// <summary>"Once", "Twice", "3 times"</summary>
+        public static string Times(int n) => n == 1 ? "Once" : n == 2 ? "Twice" : n + " times";
 
         public static string Number(int n) => n.ToString("N0", CultureInfo.InvariantCulture);
 

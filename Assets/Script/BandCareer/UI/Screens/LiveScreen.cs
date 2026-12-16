@@ -1,21 +1,154 @@
 using System.Collections.Generic;
+using System.Linq;
+using BandCareer.Sim;
 using UnityEngine;
+using YARG.Core.Input;
 
 namespace BandCareer.Game.UI
 {
+    /// <summary>The gigs that are booked, and every venue in the city with what it would say to the band today.</summary>
     public sealed class LiveScreen : CareerScreen
     {
+        private static VenueFilter _filter = VenueFilter.Everything;
+
+        private string _selected;
+        /// <summary>The venue's yes, shown once on the booking it made.</summary>
+        private string _answer, _answerKey;
+        private CareerList _list;
+        private RectTransform _detail;
+
         public override CareerTab Tab => CareerTab.Live;
         public override string Eyebrow => "Live";
 
+        private Booking Gig => _list?.Selected?.Data as Booking;
+        private VenueOutlook Venue => _list?.Selected?.Data as VenueOutlook;
+
         protected override void Build(RectTransform body)
         {
-            Ui.Panel(body, "Panel").Fill();
+            _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
+            _detail = Ui.DetailPanel(body);
+            var items = new List<ListItem>();
+            var today = CareerApp.State.Today;
+
+            var upcoming = CareerApp.State.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= today).OrderBy(b => b.Date).ToList();
+            if (upcoming.Count > 0) items.Add(ListItem.Heading("Upcoming · " + upcoming.Count));
+            items.AddRange(upcoming.Select(b => new ListItem
+            {
+                Key = Key(b), Title = CareerText.WhereName(b), Sub = CareerApp.LongDate(b.Date), Right = CareerText.DaysAway(b.Date.DaysSince(today)),
+                TitleColor = CareerTheme.Pink, RightColor = b.Date == today ? CareerTheme.Pink : (Color?) null, Data = b,
+            }));
+
+            var venues = CareerVenues.All.Where(_filter.Includes).OrderBy(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name).ToList();
+            Section(items, "Would book the band", venues.Where(v => v.Accepts));
+            Section(items, "Costs more than the band has", venues.Where(v => v.TooExpensive));
+            Section(items, "Not yet", venues.Where(v => v.Answer != null && !v.Accepts && !v.TooExpensive));
+            Section(items, "No free dates", venues.Where(v => v.Answer == null));
+
+            _list.SetItems(items, _selected);
+            _list.SelectionChanged += ShowDetail;
+            _list.Confirmed += Choose;
+            ShowDetail();
+        }
+
+        private static string Key(Booking booking) => "gig" + booking.Id;
+
+        private static void Section(List<ListItem> items, string title, IEnumerable<VenueOutlook> venues)
+        {
+            var list = venues.ToList();
+            if (list.Count == 0) return;
+            bool crowd = list[0].Estimate != null;
+            items.Add(ListItem.Heading(title + " · " + list.Count, crowd ? "Expected crowd" : null, "Holds"));
+            items.AddRange(list.Select(v => new ListItem
+            {
+                Key = v.Venue.Id, Title = v.Venue.Name, Sub = CareerText.MainScene(v.Venue) + " · " + v.Venue.Area, Middle = CareerText.Number(v.Venue.Capacity),
+                Right = crowd ? CareerText.Roughly(v.Estimate.ExpectedAttendance) : null, Data = v,
+            }));
         }
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            yield break;
+            if (Venue?.FirstDate != null) yield return new CareerButton(MenuAction.Green, "FreeDates", Choose);
+            if (Gig != null && Gig.VenueId != null) yield return new CareerButton(MenuAction.Yellow, "CancelGig", () => Host.Go(new CancelGigScreen(Gig)));
+            yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
+        }
+
+        public override void Move(int step, bool repeat) => _list.Move(step, repeat);
+        public override void Tick() => _list?.Tick();
+        public override void Back() => Host.GoTab(CareerTab.Home);
+
+        private void Choose()
+        {
+            if (Venue?.FirstDate == null) return;
+            Host.Go(new BookingScreen(Venue.Venue, (booking, words) =>
+            {
+                _selected = _answerKey = Key(booking);
+                _answer = words;
+            }));
+        }
+
+        private void Filter()
+        {
+            Host.Go(new VenueFilterScreen(_filter.Key, filter =>
+            {
+                _filter = filter;
+                _selected = CareerVenues.All.Where(filter.Includes).Where(v => v.Accepts).OrderBy(v => v.Venue.Capacity).FirstOrDefault()?.Venue.Id;
+            }));
+        }
+
+        private void ShowDetail()
+        {
+            _selected = _list.Selected?.Key;
+            if (_selected != _answerKey) _answer = _answerKey = null;
+            Ui.Clear(_detail);
+            var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
+            if (Gig != null) ShowGig(stack, Gig);
+            else if (Venue != null) ShowVenue(stack, Venue);
+            else stack.Title("No venues here");
+        }
+
+        private void ShowGig(CareerStack stack, Booking gig)
+        {
+            var venue = CareerText.Where(gig);
+            stack.Eyebrow(CareerApp.LongDate(gig.Date) + " · " + CareerText.DaysAway(gig.Date.DaysSince(CareerApp.State.Today)), CareerTheme.Pink);
+            stack.Title(CareerText.WhereName(gig));
+            if (_answer != null) stack.Quote(_answer).Space(6f);
+            if (venue == null) return;
+            stack.Fact("Where", CareerText.Room(venue)).Fact("Audience", CareerText.Audience(venue)).Fact("Set length", CareerText.SetMinutes(gig) + " minutes");
+            if (gig.VenueId == null || gig.Special != null) return;
+            var estimate = CareerApp.Career.EstimateGig(CareerApp.State, gig.VenueId, gig.Date);
+            CareerText.Estimate(stack, estimate, venue);
+            if (estimate.Reserved > 0) stack.Fact("Set aside for it", CareerApp.Money(estimate.Reserved));
+            History(stack, venue);
+        }
+
+        private static void ShowVenue(CareerStack stack, VenueOutlook outlook)
+        {
+            var venue = outlook.Venue;
+            stack.Eyebrow(CareerText.Room(venue)).Title(venue.Name);
+            if (outlook.Answer != null && !outlook.Accepts)
+            {
+                stack.Heading(outlook.TooExpensive ? "Costs more than the band has" : "Not yet", CareerTheme.Amber);
+                stack.Quote(Words.RefusalReason(CareerApp.World, CareerApp.State, venue, outlook.FirstDate.Value, outlook.Answer.Reason)).Space(6f);
+            }
+
+            stack.Fact("Audience", CareerText.Audience(venue)).Fact("Set length", CareerApp.World.SlotMinutes(venue) + " minutes");
+            stack.Fact("First free date", outlook.FirstDate == null ? "None the band could play" : CareerApp.LongDate(outlook.FirstDate.Value));
+            if (outlook.Estimate != null) CareerText.Estimate(stack, outlook.Estimate, venue);
+            History(stack, venue);
+        }
+
+        private static void History(CareerStack stack, VenueDef venue)
+        {
+            var gigs = CareerApp.State.Gigs.Where(g => g.VenueId == venue.Id).ToList();
+            if (gigs.Count == 0)
+            {
+                stack.Fact("Played here", "Never");
+                return;
+            }
+
+            int soldOut = gigs.Count(g => g.SoldOut);
+            stack.Fact("Played here", CareerText.Times(gigs.Count) + ", last on " + CareerApp.LongDate(gigs[gigs.Count - 1].Date));
+            stack.Fact("Biggest crowd", CareerText.Number(gigs.Max(g => g.Attendance)) + (soldOut > 0 ? " · sold out " + CareerText.Times(soldOut).ToLowerInvariant() : ""));
         }
     }
 }

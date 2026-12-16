@@ -134,12 +134,12 @@ namespace BandCareer.Game.UI
                 stack.Fact("Among the fans", Words.StandingWords(career.Standing(state, key)));
             }
 
-            stack.Fact("Played live", live == 0 ? "Not yet" : live == 1 ? "Once" : live + " times");
+            stack.Fact("Played live", live == 0 ? "Not yet" : CareerText.Times(live));
             if (entry.DebutOn != null) stack.Fact("First played", Date(entry.DebutOn.Value));
             var last = state.Gigs.LastOrDefault(g => g.SongKeys.Contains(key));
             if (last != null) stack.Fact("Last played", Date(last.Date) + ", " + (world.City.Venue(last.VenueId)?.Name ?? "elsewhere"));
             if (entry.BestPercent > 0) stack.Fact("Best performance", Percent(entry.BestPercent) + (entry.FcCount > 0 ? " · full combo" : ""));
-            if (reputation?.TimesSungBack > 0) stack.Fact("Sung back", reputation.TimesSungBack == 1 ? "Once" : reputation.TimesSungBack + " times");
+            if (reputation?.TimesSungBack > 0) stack.Fact("Sung back", CareerText.Times(reputation.TimesSungBack));
         }
 
         private static string Date(GameDate date) => date.Calendar.ToString("d MMMM", CultureInfo.InvariantCulture) + ", Year " + date.Year;

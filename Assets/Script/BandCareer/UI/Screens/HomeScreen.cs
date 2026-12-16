@@ -78,8 +78,7 @@ namespace BandCareer.Game.UI
             {
                 var venue = CareerText.Where(gig);
                 int days = gig.Date.DaysSince(state.Today);
-                string when = days == 0 ? "Tonight" : days == 1 ? "Tomorrow" : "In " + days + " days";
-                eyebrow = when + " · " + CareerApp.LongDate(gig.Date);
+                eyebrow = CareerText.DaysAway(days) + " · " + CareerApp.LongDate(gig.Date);
                 title = CareerText.WhereName(gig);
                 line = CareerText.Room(venue) + " · " + CareerText.SetMinutes(gig) + "-minute set · " + CareerText.Deal(gig.Deal);
                 more = CareerText.Audience(venue);

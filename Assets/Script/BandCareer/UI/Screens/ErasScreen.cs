@@ -19,7 +19,7 @@ namespace BandCareer.Game.UI
 
         private Era Selected => _list?.Selected?.Data as Era;
 
-        private static string Named(Era era) => char.ToUpperInvariant(era.Name[0]) + era.Name.Substring(1);
+        internal static string Named(Era era) => char.ToUpperInvariant(era.Name[0]) + era.Name.Substring(1);
 
         private static string Years(Era era)
         {

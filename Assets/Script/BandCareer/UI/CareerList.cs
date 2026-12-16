@@ -156,6 +156,13 @@ namespace BandCareer.Game.UI
             Draw();
         }
 
+        /// <summary>Goes straight to one row, if it's here.</summary>
+        public void Select(string key)
+        {
+            int at = _items.FindIndex(i => !i.IsHeading && i.Key == key);
+            if (at >= 0) Select(at);
+        }
+
         private void Select(int index)
         {
             if (index == Index) return;

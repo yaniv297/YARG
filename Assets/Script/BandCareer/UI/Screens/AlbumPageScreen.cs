@@ -134,7 +134,11 @@ namespace BandCareer.Game.UI
         }
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
-        public override void Tick() => _list?.Tick();
+        public override void Tick()
+        {
+            _list?.Tick();
+            if (_media?.Playing != null) _media.PlayOn(_list, _story.Tracks.Select(t => ("track:" + t.RecordingId, t.SongKey)).ToList());
+        }
 
         private void OpenStory() => Host.Go(new AlbumStoryScreen(_releaseId));
 

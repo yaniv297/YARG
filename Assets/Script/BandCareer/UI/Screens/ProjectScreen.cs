@@ -206,7 +206,11 @@ namespace BandCareer.Game.UI
             Fill();
         }
 
-        public override void Tick() => _list?.Tick();
+        public override void Tick()
+        {
+            _list?.Tick();
+            if (_moving == null && _media?.Playing != null) _media.PlayOn(_list, Project.Tracks.Select(id => (Key(id), CareerRecords.Recording(id).SongKey)).ToList());
+        }
 
         public override void Back()
         {
@@ -414,6 +418,8 @@ namespace BandCareer.Game.UI
             if (p.LastSessionOn != null) stack.Fact("Last day in the studio", CareerApp.ShortDate(p.LastSessionOn.Value));
             int spent = p.Recordings.Select(CareerRecords.Recording).Where(r => r != null).Sum(r => r.RecordingCost);
             if (spent > 0) stack.Fact("Spent recording", CareerApp.Money(spent));
+            var left = CareerAlbums.ToRecord(p.Id);
+            if (left.Count > 0) stack.Fact("Still to record", CareerApp.Count(left.Count, "song") + ", " + CareerApp.Money(CareerApp.Career.SessionCost(CareerApp.State, left)) + " in a basic studio");
             foreach (var single in p.AdvanceSingles.Select(CareerAlbums.Release).Where(r => r != null).OrderBy(r => r.Date))
                 stack.Fact("Single: " + single.Title, (single.Date <= CareerApp.State.Today ? "out " : "comes out ") + CareerApp.ShortDate(single.Date));
         }

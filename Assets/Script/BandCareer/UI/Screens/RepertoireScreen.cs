@@ -287,7 +287,7 @@ namespace BandCareer.Game.UI
             foreach (var era in Enumerable.Reverse(state.Identity.Eras))
             {
                 var keys = new HashSet<string>(CareerAlbums.SongsOf(era));
-                filters.Add(new ListFilter<RepertoireEntry>(eras, "era" + era.Id, era.Name, e => keys.Contains(e.Song.Key)));
+                filters.Add(new ListFilter<RepertoireEntry>(eras, "era" + era.Id, ErasScreen.Named(era), e => keys.Contains(e.Song.Key)));
             }
 
             return filters;

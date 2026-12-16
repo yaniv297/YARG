@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -18,12 +19,15 @@ namespace BandCareer.Game.UI
     public sealed class CareerMedia : IDisposable
     {
         private const double Delay = 0.1, Fade = 1.0;
+        /// <summary>How much of each song is heard when a record plays through, in seconds.</summary>
+        private const float Listen = 20f;
 
         private readonly PreviewPlayer _player = new PreviewPlayer();
         private readonly CancellationTokenSource _left = new CancellationTokenSource();
         private Texture2D _art;
         private SongEntry _artOf;
         private RawImage _artTarget;
+        private float _since;
 
         /// <summary>The song that's playing, or null.</summary>
         public SongEntry Playing { get; private set; }
@@ -38,7 +42,26 @@ namespace BandCareer.Game.UI
 
             float volume = SettingsManager.Settings.PreviewVolume.Value;
             Playing = song;
+            _since = Time.unscaledTime;
             _player.StartPreview(song, volume, 1f, Delay, Fade, SettingsManager.Settings.CensorMatureContent.Value).Forget(Report);
+        }
+
+        /// <summary>
+        /// Plays a record through: once a song has had its time, the list steps to the next one and that plays. Called every
+        /// frame; "order" is the songs' rows and keys in running order, and any other row just plays.
+        /// </summary>
+        public void PlayOn(CareerList list, IReadOnlyList<(string row, string song)> order)
+        {
+            if (Playing == null || Time.unscaledTime < _since + Listen) return;
+            int at = 0;
+            while (at < order.Count && order[at].row != list.Selected?.Key) at++;
+            if (at >= order.Count) return;
+            Stop();
+            // A song that has since left the library is passed over.
+            do at++; while (at < order.Count && CareerApp.Song(order[at].song) == null);
+            if (at >= order.Count) return;
+            list.Select(order[at].row);
+            Toggle(CareerApp.Song(order[at].song));
         }
 
         public void Stop()

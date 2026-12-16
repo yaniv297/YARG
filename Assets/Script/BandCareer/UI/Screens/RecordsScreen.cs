@@ -240,7 +240,7 @@ namespace BandCareer.Game.UI
                 new ListFilter<Release>(kinds, "radio", "On the radio now", r => !CareerAlbums.IsAlbum(r) && Sides(r).Any(x => CareerRecords.Airplay(x).Any(a => a.OnAir))),
             };
             foreach (var era in Enumerable.Reverse(CareerApp.State.Identity.Eras))
-                filters.Add(new ListFilter<Release>(eras, "era" + era.Id, era.Name, r => era.Releases.Contains(r.Id) || era.Departures.Contains(r.Id)));
+                filters.Add(new ListFilter<Release>(eras, "era" + era.Id, ErasScreen.Named(era), r => era.Releases.Contains(r.Id) || era.Departures.Contains(r.Id)));
             foreach (int year in DiscographyScreen.Out().Select(r => r.Date.Year).Distinct().Reverse())
                 filters.Add(new ListFilter<Release>(years, "year" + year, "Year " + year, r => r.Date.Year == year));
             return filters;
@@ -391,7 +391,7 @@ namespace BandCareer.Game.UI
         {
             stack.Title("The band's eras");
             foreach (var era in Enumerable.Reverse(CareerApp.State.Identity.Eras))
-                stack.Fact(char.ToUpperInvariant(era.Name[0]) + era.Name.Substring(1), "from " + CareerText.DateAndYear(era.Start));
+                stack.Fact(ErasScreen.Named(era), "from " + CareerText.DateAndYear(era.Start));
             stack.Space(10f).Body(CareerApp.Career.ReputationWords(CareerApp.State)).Body(CareerApp.Career.IdentityWords(CareerApp.State));
         }
 

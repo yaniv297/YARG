@@ -289,11 +289,17 @@ namespace BandCareer.Sim
         /// </summary>
         public Outcome<Promotion> Promote(CareerState state, int recordingId, PromotionKind kind)
         {
+            if (Channels.Is(kind)) throw new ArgumentException("a channel needs a budget", nameof(kind));
+            return Promote(state, recordingId, kind, null);
+        }
+
+        private Outcome<Promotion> Promote(CareerState state, int recordingId, PromotionKind kind, int? budget)
+        {
             var t = Tuning.Release;
             var next = state.Clone();
             var rec = next.Recordings.FirstOrDefault(r => r.Id == recordingId) ?? throw new ArgumentException("no such recording", nameof(recordingId));
             if (!rec.ReleasedOn.HasValue) throw new ArgumentException("only a recording with a release date can be promoted", nameof(recordingId));
-            int cost = PromotionCost(t, kind);
+            int cost = budget ?? PromotionCost(t, kind);
             Money.Spend(next, LedgerKinds.Promotion, cost, "that", recording: recordingId); // MONEY T127
             // A campaign for a single still to come starts with it (a later single from a record that's out, S3, too).
             var upcoming = next.Releases.Where(r => r.Kind == ReleaseKind.Single && (r.ASide == rec.Id || r.BSide == rec.Id) && r.Date > next.Today)

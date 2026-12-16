@@ -167,9 +167,13 @@ namespace BandCareer.Sim
             var t = Tuning.Album;
             if (kind != PromotionKind.CampaignSmall && kind != PromotionKind.CampaignBig)
                 throw new ArgumentException("an album campaign is small or big", nameof(kind));
+            return PushAlbum(state, releaseId, kind, kind == PromotionKind.CampaignBig ? t.CampaignBigCost : t.CampaignSmallCost);
+        }
+
+        private Outcome<Promotion> PushAlbum(CareerState state, int releaseId, PromotionKind kind, int cost)
+        {
             var next = state.Clone();
             var rel = AlbumRelease(next, releaseId);
-            int cost = kind == PromotionKind.CampaignBig ? t.CampaignBigCost : t.CampaignSmallCost;
             Money.Spend(next, LedgerKinds.Promotion, cost, "that", release: releaseId); // MONEY T127
             var start = rel.Date > next.Today ? rel.Date : next.Today;
             var p = new Promotion { Id = next.TakeId(), RecordingId = 0, ReleaseId = rel.Id, Kind = kind, Start = start, Cost = cost };

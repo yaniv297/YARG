@@ -199,6 +199,15 @@ namespace BandCareer.Sim
         CampaignBig,
         Video,
         RadioPitch,
+        // T131: channels, at any budget (Promotion.Cost). The fixed small and big campaigns above stay for old saves and GigSim only.
+        /// <summary>Posters, flyers, local listings: the band's own people and nearby listeners. Cheap, soon used up.</summary>
+        Local,
+        /// <summary>Specialist press and blogs: the scenes the record suits.</summary>
+        Press,
+        /// <summary>A plugger working the stations: better odds of a playlist, never a promise. Songs only.</summary>
+        Radio,
+        /// <summary>National publicity: everyone, whether it's for them or not.</summary>
+        National,
     }
 
     public sealed class Promotion

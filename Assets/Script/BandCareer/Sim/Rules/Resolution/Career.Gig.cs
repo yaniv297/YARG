@@ -85,6 +85,8 @@ namespace BandCareer.Sim
         public int Net => Fee - Costs;
         /// <summary>MONEY T128: merch sold on the night, after its own costs.</summary>
         public int Merch;
+        /// <summary>How the night was paid (DealKinds), for the words.</summary>
+        public string DealKind;
         /// <summary>Everything the night made.</summary>
         public int Earned => Net + Merch;
         public double BuzzBefore, BuzzAfter;
@@ -210,6 +212,7 @@ namespace BandCareer.Sim
 
             // ---- 3. money ----
             var deal = booking.Deal ?? Deals.For(World, state, venue); // MONEY T128
+            result.DealKind = deal.Kind;
             if (result.GatePassed)
             {
                 result.Fee = deal.Pays(crowd.Attendance);

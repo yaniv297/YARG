@@ -60,6 +60,8 @@ namespace BandCareer.Sim
         /// <summary>MONEY T127: every money movement (funds = their sum) and the money set aside for confirmed costs.</summary>
         public List<LedgerEntry> Ledger = new List<LedgerEntry>();
         public List<Commitment> Commitments = new List<Commitment>();
+        /// <summary>MONEY T132: the money milestones already told (MilestoneKinds), each once.</summary>
+        public List<string> Milestones = new List<string>();
         /// <summary>PACKED T97: scene id -> people turned away at the door lately (keener to come next time; fades weekly).</summary>
         public Dictionary<string, double> TurnedAway = new Dictionary<string, double>();
         /// <summary>T136: scene id -> friends of fans, and curious newcomers, who heard about the band and may come soon. Fade weekly.</summary>

@@ -42,6 +42,29 @@ namespace BandCareer.Sim
         public double ShowPromoFans = 0.25;
         public double ShowPromoFansHalf = 400;
 
+        /// <summary>
+        /// T131: promoting a record. Week-one contacts = the channel's reach x pounds ^ ChannelPower (so every pound does a little
+        /// less, with no cap on the budget), fading each week like any campaign. Local and press run out of people: never more than
+        /// their audience. Money spent in the same channel in the last ChannelDays counts as already spent (the same readers).
+        /// </summary>
+        public double ChannelPower = 0.8;
+        public double LocalReach = 30;
+        public double PressReach = 24;
+        public double NationalReach = 34;
+        public double LocalAudience = 40000;
+        public double PressAudience = 60000;
+        public double ChannelDays = 182;
+        /// <summary>Of each channel's contacts: the band's own following, the scenes the record suits; the rest goes to everyone.</summary>
+        public double[] LocalSplit = { 0.35, 0.5 };
+        public double[] PressSplit = { 0.05, 0.9 };
+        public double[] NationalSplit = { 0.1, 0.3 };
+        /// <summary>A plugger's effect on a station's add chance: (pounds / the old pitch's price) ^ this. The song still has to suit the station.</summary>
+        public double RadioPluggerPower = 0.35;
+
+        /// <summary>T132: the milestones. A standard album's songs (for "a year of record money pays for an album"), and how many times the day jobs a year of music must make.</summary>
+        public int AlbumSongs = 10;
+        public double BeatsJobsBy = 3;
+
         // ---- Merch (T128): pounds a head after merch costs ----
         public double MerchLocal = 0.25;
         public double MerchCasual = 0.5;

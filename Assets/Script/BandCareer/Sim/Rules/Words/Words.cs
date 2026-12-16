@@ -116,7 +116,7 @@ namespace BandCareer.Sim
             }
 
             // money
-            parts.Add(MoneyLine(currency, r, ref rng, recent));
+            parts.Add(MoneyLine(state, currency, r, ref rng, recent));
 
             // notable songs
             var heard = r.Slots.Where(s => s.Reaction != null && s.Performance.Outcome != SlotOutcome.Skipped).ToList();
@@ -290,13 +290,19 @@ namespace BandCareer.Sim
             return 4;
         }
 
-        private static string MoneyLine(string currency, GigResult r, ref Rng rng, IReadOnlyList<string> recent)
+        private static string MoneyLine(CareerState state, string currency, GigResult r, ref Rng rng, IReadOnlyList<string> recent)
         {
             string fee = currency + r.Fee.ToString(CultureInfo.InvariantCulture);
             string costs = currency + r.Costs.ToString(CultureInfo.InvariantCulture);
             string net = currency + Math.Abs(r.Net).ToString(CultureInfo.InvariantCulture);
             string[] pool = r.Fee == 0 ? WordTemplates.MoneyNoFee : r.Net > 0 ? WordTemplates.MoneyProfit : r.Net < 0 ? WordTemplates.MoneyLoss : WordTemplates.MoneyEven;
-            return Fill(WordVariety.Pick(pool, ref rng, recent), fee: fee, costs: costs, net: net);
+            // T132: ticket money isn't a fee.
+            if (r.Fee > 0 && (r.DealKind == DealKinds.Door || r.DealKind == DealKinds.Promoter))
+                pool = r.Costs == 0 ? MoneyWordTemplates.PromoterPaid : r.Net > 0 ? MoneyWordTemplates.DoorProfit : r.Net < 0 ? MoneyWordTemplates.DoorLoss : MoneyWordTemplates.DoorEven;
+            string line = Fill(WordVariety.Pick(pool, ref rng, recent), fee: fee, costs: costs, net: net);
+            if (r.Merch <= 0) return line;
+            var own = Rng.For(state.Seed, "words", "merch", r.Record.Id); // its own stream: the rest of the report reads as before
+            return line + " " + WordVariety.Pick(MoneyWordTemplates.Merch, ref own, recent).Replace("{merch}", currency + r.Merch.ToString(CultureInfo.InvariantCulture));
         }
 
         // ---- booking and cancellation ----

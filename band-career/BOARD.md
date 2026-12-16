@@ -138,8 +138,8 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T128](tickets/T128-money-gig-deals.md) | Money: venue deals, booking estimates, merch | done | Mac (needs dotnet) | T127, T97 |
 | [T129](tickets/T129-money-record-income.md) | Money: streaming, direct sales, catalogue | done | Mac (needs dotnet) | T127 |
 | [T130](tickets/T130-money-recording-levels.md) | Money: recording levels per song | done | Mac (needs dotnet) | T127, T126 |
-| [T131](tickets/T131-money-promotion-channels.md) | Money: promotion channels, scalable campaigns | todo | Mac (needs dotnet) | T127 |
-| [T132](tickets/T132-money-milestones-words.md) | Money: milestones, monthly summary, words | todo | Mac (needs dotnet) | T127-T131 |
+| [T131](tickets/T131-money-promotion-channels.md) | Money: promotion channels, scalable campaigns | done | Mac (needs dotnet) | T127 |
+| [T132](tickets/T132-money-milestones-words.md) | Money: milestones, monthly summary, words | done | Mac (needs dotnet) | T127-T131 |
 | [T133](tickets/T133-careersim-economy.md) | CareerSim: the economy check | todo | Mac (heavy) | T127-T132 |
 | [T134](tickets/T134-money-screens.md) | Money screens | todo | Windows | T132, T16 |
 | [T135](tickets/T135-words-match-the-song.md) | Gig words match the song's character (quiet songs) | todo | Mac | T86 |

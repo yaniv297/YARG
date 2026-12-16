@@ -387,6 +387,28 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void AlbumChannelsTakeAnyBudgetButRadioPlaysSongs()
+        {
+            var c = NewCareer(NoLuck);
+            var keys = Keys("m", 8);
+            var (s, album) = Album(c, Band(c, keys), keys, keys);
+            s.Funds = 10000;
+            var some = c.PromoteAlbum(s, album.Id, PromotionKind.Press, 400);
+            var more = c.PromoteAlbum(s, album.Id, PromotionKind.Press, 4000);
+            Assert.That(some.State.Funds, Is.EqualTo(9600));
+            double Heard(CareerState x)
+            {
+                for (int i = 0; i < 5; i++) x = c.Continue(x).State;
+                return x.Releases.Single(r => r.Id == album.Id).Album.Scenes.Values.Sum(v => v.PublicHeard);
+            }
+
+            double none = Heard(s), press = Heard(some.State), lots = Heard(more.State);
+            Assert.That(press, Is.GreaterThan(none));
+            Assert.That(lots, Is.GreaterThan(press));
+            Assert.Throws<ArgumentException>(() => c.PromoteAlbum(s, album.Id, PromotionKind.Radio, 400));
+        }
+
+        [Test]
         public void AlbumCampaignsAreForEpsAndAlbumsOnly()
         {
             var c = NewCareer();

@@ -488,6 +488,9 @@ namespace BandCareer.Sim.Tests
                 ["AudienceWordTemplates.EraFound"] = new[] { "era" }, ["AudienceWordTemplates.LiveFavourite"] = new[] { "song" },
                 ["AudienceWordTemplates.BeyondScene"] = new[] { "scene" }, ["AudienceWordTemplates.GoneQuiet"] = new string[0],
                 ["AudienceWordTemplates.MostlyCasual"] = new string[0], ["AudienceWordTemplates.Headline"] = new[] { "n" },
+                ["MoneyWordTemplates.SingleTitle"] = new[] { "title" }, ["MoneyWordTemplates.SingleBody"] = new[] { "title" }, ["MoneyWordTemplates.RecordTitle"] = new[] { "title" }, ["MoneyWordTemplates.RecordBody"] = new[] { "title" },
+                ["MoneyWordTemplates.BasicTitle"] = new string[0], ["MoneyWordTemplates.BasicBody"] = new string[0], ["MoneyWordTemplates.ProTitle"] = new string[0], ["MoneyWordTemplates.ProBody"] = new string[0], ["MoneyWordTemplates.JobsTitle"] = new string[0], ["MoneyWordTemplates.JobsBody"] = new string[0],
+                ["MoneyWordTemplates.DoorProfit"] = money, ["MoneyWordTemplates.DoorLoss"] = money, ["MoneyWordTemplates.DoorEven"] = money, ["MoneyWordTemplates.PromoterPaid"] = money, ["MoneyWordTemplates.Merch"] = new[] { "merch" },
                 ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
                 ["WordTemplates.RefusedInTheStudio"] = venueDate,
                 ["WordTemplates.RefusedCantCoverCosts"] = venueDate,
@@ -559,6 +562,10 @@ namespace BandCareer.Sim.Tests
             Every(WordTemplates.MoneyProfit, "{net}", "says the profit");
             Every(WordTemplates.MoneyLoss, "{net}", "says the loss");
             Every(WordTemplates.MoneyNoFee, "{costs}", "says the costs");
+            Every(MoneyWordTemplates.DoorProfit, "{net}", "says the profit");
+            Every(MoneyWordTemplates.DoorLoss, "{net}", "says the loss");
+            Every(MoneyWordTemplates.PromoterPaid, "{fee}", "says the pay");
+            Every(MoneyWordTemplates.Merch, "{merch}", "says the merch");
             Every(WordTemplates.BestSong.Concat(WordTemplates.BestSongModest), "{song}", "names the song");
             Every(WordTemplates.WorstSong, "{song}", "names the song");
             Every(WordTemplates.Headline.SelectMany(x => x).Concat(WordTemplates.HeadlineCutShort).Concat(WordTemplates.HeadlineNothing), "{venue}", "names the venue");

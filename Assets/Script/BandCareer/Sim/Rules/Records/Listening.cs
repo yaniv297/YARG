@@ -398,7 +398,7 @@ namespace BandCareer.Sim
         {
             var t = world.Tuning.Release;
             var outp = new Dictionary<(string, string), double>();
-            foreach (var p in s.Promotions.Where(p => p.RecordingId == rec.Id && !p.ReleaseId.HasValue && p.Kind != PromotionKind.RadioPitch && p.Start <= s.Today))
+            foreach (var p in s.Promotions.Where(p => p.RecordingId == rec.Id && !p.ReleaseId.HasValue && p.Kind != PromotionKind.RadioPitch && p.Kind != PromotionKind.Radio && p.Start <= s.Today))
             {
                 int week = (s.Today.Day - p.Start.Day) / 7;
                 if (week >= t.PromotionWeeks) continue;
@@ -407,6 +407,13 @@ namespace BandCareer.Sim
                 {
                     case PromotionKind.CampaignSmall: reach = t.CampaignSmallReach * Math.Pow(t.CampaignDecay, week); follow = t.CampaignFollowing; compatible = t.CampaignCompatible; break;
                     case PromotionKind.CampaignBig: reach = t.CampaignBigReach * Math.Pow(t.CampaignDecay, week); follow = t.CampaignFollowing; compatible = t.CampaignCompatible; break;
+                    case PromotionKind.Local:
+                    case PromotionKind.Press:
+                    case PromotionKind.National: // T131
+                        reach = Channels.WeekOne(world.Tuning.Money, p.Kind, p.Cost, Channels.Recent(world.Tuning.Money, s, p)) * Math.Pow(t.CampaignDecay, week);
+                        follow = Channels.Split(world.Tuning.Money, p.Kind)[0];
+                        compatible = Channels.Split(world.Tuning.Money, p.Kind)[1];
+                        break;
                     default: reach = t.VideoReach * Math.Pow(t.VideoDecay, week); follow = 0.1; compatible = t.VideoCompatible; break;
                 }
 
@@ -465,13 +472,13 @@ namespace BandCareer.Sim
                     }
 
                     if (s.Airplay.Any(a => a.SceneId == sc && a.RecordingId == rec.Id)) continue; // a station never comes back to a song in S2
-                    bool pitched = s.Promotions.Any(p => p.RecordingId == rec.Id && p.Kind == PromotionKind.RadioPitch && p.Start <= s.Today
-                                                         && (s.Today.Day - p.Start.Day) / 7 < t.RadioPitchWeeks);
+                    double plugging = Channels.Plugging(world, s, rec.Id); // T131: a pitch, or a plugger with a budget
+                    bool pitched = plugging > 0;
                     int listensHere = rec.Scenes.TryGetValue(sc, out var a2) ? a2.LastListens : 0;
                     if (!pitched && listensHere < t.RadioUnpitchedMinListens) continue;
                     double appeal = Appeal(world, s, rec, sc);
                     double momentum = 1 + Math.Min(2, listensHere / 2000.0);
-                    double p = t.RadioAddPitched * (pitched ? 1 : t.RadioUnpitchedFactor) * Math.Exp((appeal - t.LikeMid) / t.RadioAppealScale) * momentum * known;
+                    double p = t.RadioAddPitched * (pitched ? plugging : t.RadioUnpitchedFactor) * Math.Exp((appeal - t.LikeMid) / t.RadioAppealScale) * momentum * known;
                     if (rng.Chance(Math.Min(0.9, p)))
                     {
                         s.Airplay.Add(new Airplay { SceneId = sc, RecordingId = rec.Id, AddedOn = s.Today, Weeks = 1, Pitched = pitched });

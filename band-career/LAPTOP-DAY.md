@@ -10,9 +10,9 @@ Ticket T14 (then the Windows half of T15). Written 2026-12-15 on the Mac, which 
 
 ### First message for Claude Code on the laptop
 
-Install Git and Claude Code first, then paste this:
+Paste this into Claude Code on the laptop:
 
-> This is my hobby project, Band Career, a career mode in my own YARG fork. I have a fresh Windows laptop. Clone https://github.com/yaniv297/YARG.git, branch band-career-spike, to C:\dev\YARG (section 2 of the runbook says how), then read band-career/LAPTOP-DAY.md, band-career/SPIRIT.md and band-career/SPIKE.md. Take me through LAPTOP-DAY.md from section 1. Do everything you can yourself and tell me in short plain words what I have to click. Goal for today: the game builds and the 12 spike checks pass. Don't start on screens before that. Commit locally, push only when I ask.
+> This is my hobby project, Band Career, a career mode in my own YARG fork. I have a fresh Windows laptop. Clone https://github.com/yaniv297/YARG.git, branch band-career-spike, to C:\dev\YARG (section 2 of the runbook says how), then read band-career/LAPTOP-DAY.md, band-career/SPIRIT.md and band-career/SPIKE.md. Take me through LAPTOP-DAY.md from section 1. Do everything you can yourself and tell me in short plain words what I have to click. You do all the Unity work on this computer; the Mac does the game's rules, so don't change those. First goal: the game builds and the 12 spike checks pass. After that, build the career screens in the order of section 7, starting with T16, and show me each one in the game before the next. Commit locally, push only when I ask.
 
 ## 1. Install
 

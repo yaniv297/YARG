@@ -200,7 +200,9 @@ namespace BandCareer.Game.UI
             var sleeve = On(r);
             if (sleeve != null) CareerAlbums.Cover(row, 72f, 9f, 74f, sleeve);
             Ui.Text(row, "Title", song.Title, CareerTheme.RowTitle, playing ? Green : Color.white, TextAlignmentOptions.Left).rectTransform.Place(172f, 24f, SongsWidth - 172f - 330f, 44f);
-            Ui.Text(row, "Plays", r.WeeklyListens.Count == 0 ? "New" : CareerRecords.AllTold(r), CareerTheme.Body, Grey, TextAlignmentOptions.Right).rectTransform.Place(SongsWidth - 320f, 26f, 190f, 40f);
+            // Plays of the records it's on count here, as they do on the real page. Everywhere else a song has only its own.
+            long plays = CareerApp.Career.SongPlays(CareerApp.State, r.Id);
+            Ui.Text(row, "Plays", plays == 0 ? "New" : CareerRecords.AllTold(plays), CareerTheme.Body, Grey, TextAlignmentOptions.Right).rectTransform.Place(SongsWidth - 320f, 26f, 190f, 40f);
             Ui.Text(row, "Length", CareerApp.Length(song.LengthSeconds), CareerTheme.Body, Grey, TextAlignmentOptions.Right).rectTransform.Place(SongsWidth - 110f, 26f, 90f, 40f);
             Ui.OnClick(row, () =>
             {

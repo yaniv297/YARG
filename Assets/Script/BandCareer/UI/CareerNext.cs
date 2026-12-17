@@ -108,7 +108,7 @@ namespace BandCareer.Game.UI
         // ---- Lately ----
 
         /// <summary>The latest thing worth remembering, or null for a band that's just starting.</summary>
-        public static Highlight Latest() => Nights().Concat(Songs()).Concat(News()).OrderByDescending(h => h.Date).ThenByDescending(h => h.Weight).FirstOrDefault();
+        public static Highlight Latest() => Nights().Concat(Firsts()).Concat(Songs()).Concat(News()).OrderByDescending(h => h.Date).ThenByDescending(h => h.Weight).FirstOrDefault();
 
         /// <summary>The first gig, sold-out gigs that were a first or the biggest yet, and the biggest crowds.</summary>
         private static IEnumerable<Highlight> Nights()
@@ -142,6 +142,22 @@ namespace BandCareer.Game.UI
                 {
                     Date = gig.Date, Weight = weight, Title = title, Line = (gig.SoldOut ? "All " : "") + CareerApp.Count(gig.Attendance, "person", "people") + " at " + where,
                     ButtonLabel = "GigReport", Open = host => LiveScreen.OpenReport(host, gig),
+                };
+            }
+        }
+
+        /// <summary>The day the first single, the first EP and the first album came out.</summary>
+        private static IEnumerable<Highlight> Firsts()
+        {
+            foreach (var first in State.Releases.Where(r => r.Date <= State.Today).OrderBy(r => r.Date).ThenBy(r => r.Id).GroupBy(r => r.Kind).Select(g => g.First()))
+            {
+                bool album = CareerAlbums.IsAlbum(first);
+                var song = album ? null : CareerRecords.Recording(first.ASide);
+                yield return new Highlight
+                {
+                    Date = first.Date, Weight = 4, Title = "The first " + (album ? CareerAlbums.Kind(first.Kind).Replace("Album", "album") : "single"), Line = CareerMoney.Title(first),
+                    Album = album ? first : null, Song = song, ButtonLabel = album ? "AlbumPage" : "SongPage",
+                    Open = host => host.Go(album ? new AlbumPageScreen(first.Id) : (CareerScreen) new SongPageScreen(song.Id)),
                 };
             }
         }

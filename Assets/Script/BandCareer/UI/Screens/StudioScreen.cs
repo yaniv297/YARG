@@ -226,7 +226,7 @@ namespace BandCareer.Game.UI
             stack.Small(AboutStudio(_session.Levels[key]));
 
             stack.Space(16f);
-            if (_session.Songs.Count > 1) stack.Fact(_session.ProjectId == null ? "Both songs" : "All " + _session.Songs.Count + " songs", CareerApp.Money(Cost));
+            if (_session.Songs.Count > 1) stack.Fact(_session.Songs.Count == 2 ? "Both songs" : "All " + _session.Songs.Count + " songs", CareerApp.Money(Cost));
             ShowMoney(stack);
         }
 

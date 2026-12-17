@@ -80,7 +80,7 @@ namespace BandCareer.Game.UI
                 case Trend.New: return n + ", its first week";
                 case Trend.Up: return n + ", up from " + CareerText.Number(weekly[weekly.Count - 2]);
                 case Trend.Down: return n + ", down from " + CareerText.Number(weekly[weekly.Count - 2]);
-                default: return n + ", about the same as last week";
+                default: return n + (weekly[weekly.Count - 1] == weekly[weekly.Count - 2] ? ", the same as last week" : ", about the same as last week");
             }
         }
 

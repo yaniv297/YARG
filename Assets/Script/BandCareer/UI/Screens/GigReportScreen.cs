@@ -114,12 +114,12 @@ namespace BandCareer.Game.UI
             }
 
             if (slot.Debuted) text += " · live debut";
-            if (slot.MasteryGained > 0)
+            // A mastered song stays mastered, so more points mean nothing. Only tonight can the points before the gig be told.
+            if (_justPlayed && slot.MasteryGained > 0 && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var entry))
             {
-                // Only tonight can the points before this gig be told from the song's points now.
-                int now = _justPlayed && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var entry) ? entry.MasteryPoints : 0;
                 int full = CareerApp.World.Tuning.Mastery.MasteredAt;
-                text += now >= full && now - slot.MasteryGained < full ? " · now mastered" : " · +" + slot.MasteryGained + " mastery";
+                if (entry.MasteryPoints - slot.MasteryGained < full)
+                    text += entry.MasteryPoints >= full ? " · now mastered" : " · +" + slot.MasteryGained + " mastery";
             }
 
             return text;

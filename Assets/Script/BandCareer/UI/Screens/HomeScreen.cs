@@ -291,8 +291,9 @@ namespace BandCareer.Game.UI
 
             foreach (var message in state.Inbox.OrderByDescending(m => m.Date).ThenByDescending(m => m.Id).Take(InboxRows))
             {
-                Row(panel, y, inner, message.Date, message.Title, on ? CareerTheme.Bright : message.Read ? CareerTheme.Text : CareerTheme.Bright, null, default,
-                    on ? CareerTheme.OnSelected : CareerTheme.Muted);
+                // Unread ones stand out in the same amber as the count on the Home tab.
+                Row(panel, y, inner, message.Date, message.Title, on ? CareerTheme.Bright : message.Read ? CareerTheme.Text : CareerTheme.Amber,
+                    message.Read ? null : "New", CareerTheme.Amber, on ? CareerTheme.OnSelected : message.Read ? CareerTheme.Muted : CareerTheme.Amber);
                 y += 42f;
             }
         }

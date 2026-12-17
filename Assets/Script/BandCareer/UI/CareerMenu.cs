@@ -306,8 +306,9 @@ namespace BandCareer.Game.UI
         {
             if (DialogManager.Instance.IsDialogShowing) return;
             var buttons = CurrentButtons();
-            // YARG's menu music plays on, except where songs can be heard.
-            bool music = buttons.All(b => b.Label != "Preview" && b.Label != "StopPreview");
+            // YARG's menu music plays on, except while a song preview is actually playing.
+            // (Stopping it wherever a preview is merely offered restarted it on every move.)
+            bool music = buttons.All(b => b.Label != "StopPreview");
             string signature = string.Join("|", buttons.Select(b => b.Action + ":" + b.Label)) + music;
             if (_schemePushed && signature == _schemeSignature) return;
 

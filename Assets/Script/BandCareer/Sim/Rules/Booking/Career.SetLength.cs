@@ -24,11 +24,11 @@ namespace BandCareer.Sim
         {
             if (booking.Special != null && booking.Special.SetMinutes > 0) return booking.Special.SetMinutes;
             var venue = booking.VenueId != null ? World.City.Venue(booking.VenueId) : World.City.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
-            return venue == null ? 0 : Minutes(venue, BillingOf(state, booking));
+            return venue == null ? 0 : Minutes(state, venue, BillingOf(state, booking));
         }
 
         /// <summary>The set length at a venue on a date, for a booking not made yet.</summary>
-        public int SlotMinutes(CareerState state, VenueDef venue, GameDate date) => Minutes(venue, BillingOf(state, date));
+        public int SlotMinutes(CareerState state, VenueDef venue, GameDate date) => Minutes(state, venue, BillingOf(state, date));
 
         /// <summary>
         /// The length a set is held against when the crowd decides it was short. First on the bill, two songs are a set, so
@@ -37,7 +37,13 @@ namespace BandCareer.Sim
         public int ExpectedMinutes(CareerState state, Booking booking)
         {
             int slot = SlotMinutes(state, booking);
-            return BillingOf(state, booking) == Billing.Opening ? System.Math.Min(slot, World.Tuning.Tiers.OpeningExpectedMinutes) : slot;
+            var billing = BillingOf(state, booking);
+            if (billing == Billing.Opening) slot = System.Math.Min(slot, World.Tuning.Tiers.OpeningExpectedMinutes);
+            if (billing == Billing.Own) return slot;
+            // Nobody on early in the night expects more than a share of what the band knows: one song from a handful, more as it grows.
+            var t = World.Tuning.Tiers;
+            int songs = System.Math.Max(1, (int) System.Math.Floor(state.Repertoire.Count * t.RepertoireShare));
+            return System.Math.Min(slot, songs * t.MinutesPerSong);
         }
 
         public Billing BillingOf(CareerState state, Booking booking) =>
@@ -76,12 +82,14 @@ namespace BandCareer.Sim
             return 1 + (billing == Billing.Opening ? t.OpeningBillCrowd : billing == Billing.Support ? t.SupportBillCrowd : 0);
         }
 
-        private int Minutes(VenueDef venue, Billing billing)
+        private int Minutes(CareerState state, VenueDef venue, Billing billing)
         {
             int normal = World.SlotMinutes(venue);
             var t = World.Tuning.Tiers;
-            return billing == Billing.Opening ? System.Math.Min(normal, t.NewBandSlotMinutes)
-                : billing == Billing.Support ? System.Math.Min(normal, t.SupportSlotMinutes) : normal;
+            int cap = billing == Billing.Opening ? t.NewBandSlotMinutes : billing == Billing.Support ? t.SupportSlotMinutes : normal;
+            // A band that has its songs down can have a longer go, up to the venue's usual set: you play less if you like.
+            int mastered = state.Repertoire.Values.Count(e => RepertoireRules.IsMastered(e, World.Tuning));
+            return System.Math.Min(normal, System.Math.Max(cap, mastered * t.MinutesPerSong));
         }
     }
 }

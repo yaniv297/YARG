@@ -203,6 +203,10 @@ namespace BandCareer.Sim
         public int NewBandSlotMinutes = 15;
         /// <summary>What the crowd expects of the first band on: two short songs are enough.</summary>
         public int OpeningExpectedMinutes = 10;
+        /// <summary>On the early bills the crowd expects no more than this share of the repertoire (at least one song)...</summary>
+        public double RepertoireShare = 0.25;
+        /// <summary>...at about this many minutes a song.</summary>
+        public int MinutesPerSong = 5;
         /// <summary>...for this many gigs, counted in date order with the gigs already booked.</summary>
         public int NewBandGigs = 4;
         /// <summary>Then support sets of at most this many minutes, for this many gigs.</summary>

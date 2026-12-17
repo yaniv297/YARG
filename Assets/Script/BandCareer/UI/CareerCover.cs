@@ -14,12 +14,13 @@ namespace BandCareer.Game.UI
 {
     /// <summary>
     /// Record covers: the band's own, never a song's real artwork. A cover is a short text in the save, either
-    /// "design:style:colours:number" for one of the designs drawn here, or "file:name" for a picture in the covers folder.
+    /// "design:style:colours:number" for one of the designs drawn here, "file:name" for a picture in the covers folder, or
+    /// "photo:id" for one of the free pictures that come with the game (see CoverPictures).
     /// </summary>
     public static class CareerCover
     {
-        private const string DesignPrefix = "design:", FilePrefix = "file:";
-        private const int Size = 384, Kept = 24, LargestFile = 30 * 1024 * 1024;
+        private const string DesignPrefix = "design:", FilePrefix = "file:", PhotoPrefix = "photo:", ThumbPrefix = "thumb:";
+        private const int Size = 384, Kept = 64, LargestFile = 30 * 1024 * 1024;
 
         public static readonly string[] Styles =
         {
@@ -62,6 +63,7 @@ namespace BandCareer.Game.UI
 
         public static string Design(int style, int palette, int number) => DesignPrefix + style + ":" + palette + ":" + number;
         public static string File(string name) => FilePrefix + name;
+        public static string Photo(string id) => PhotoPrefix + id;
 
         /// <summary>
         /// A cover for a record nobody has chosen one for. The same record always gets the same one, and records made one
@@ -79,6 +81,13 @@ namespace BandCareer.Game.UI
         }
 
         public static bool IsFile(string artwork) => artwork != null && artwork.StartsWith(FilePrefix, StringComparison.Ordinal);
+        public static bool IsPhoto(string artwork) => artwork != null && artwork.StartsWith(PhotoPrefix, StringComparison.Ordinal);
+
+        /// <summary>The id of one of the game's free pictures, or null.</summary>
+        public static string PhotoId(string artwork) => IsPhoto(artwork) ? artwork.Substring(PhotoPrefix.Length) : null;
+
+        /// <summary>A square thumbnail of one of the game's free pictures, for browsing. Null if it isn't there.</summary>
+        public static Texture2D Thumbnail(string id) => Texture(ThumbPrefix + id);
 
         /// <summary>The style, colours and number of a design.</summary>
         public static bool TryDesign(string artwork, out int style, out int palette, out int number)
@@ -93,6 +102,7 @@ namespace BandCareer.Game.UI
 
         public static string NameOf(string artwork) =>
             IsFile(artwork) ? Path.GetFileNameWithoutExtension(artwork.Substring(FilePrefix.Length))
+            : IsPhoto(artwork) ? (CoverPictures.Find(PhotoId(artwork)) is { } picture ? CoverPictures.CategoryName(picture) : "")
             : TryDesign(artwork, out int style, out int palette, out _) ? Styles[style] + ", " + Palettes[palette].Name.ToLowerInvariant() : "";
 
         public static string ColourName(int palette) => Palettes[palette].Name;
@@ -125,7 +135,7 @@ namespace BandCareer.Game.UI
         public static RawImage Draw(RectTransform parent, float x, float y, float size, string artwork, int id, string title, CareerState of)
         {
             string band = of.BandName;
-            var texture = IsFile(artwork) ? Texture(artwork) : null;
+            var texture = IsFile(artwork) || IsPhoto(artwork) ? Texture(artwork) : null;
             if (texture == null && !TryDesign(artwork, out _, out _, out _)) artwork = Default(id, of);
             TryDesign(artwork, out int style, out int colours, out int number);
             bool design = texture == null;
@@ -168,7 +178,10 @@ namespace BandCareer.Game.UI
             Texture2D made = null;
             try
             {
-                made = IsFile(artwork) ? Load(artwork.Substring(FilePrefix.Length)) : Paint(artwork);
+                made = IsFile(artwork) ? Load(artwork.Substring(FilePrefix.Length))
+                    : IsPhoto(artwork) ? LoadPhoto(PhotoId(artwork))
+                    : artwork.StartsWith(ThumbPrefix, StringComparison.Ordinal) ? LoadThumbnail(artwork.Substring(ThumbPrefix.Length))
+                    : Paint(artwork);
             }
             catch (Exception e)
             {
@@ -197,13 +210,43 @@ namespace BandCareer.Game.UI
             if (Path.GetFileName(name) != name) return null;
             string path = Path.Combine(Folder, name);
             if (!System.IO.File.Exists(path) || new FileInfo(path).Length > LargestFile) return null;
+            return Square(path, 0.5f);
+        }
+
+        /// <summary>One of the game's free pictures, cut square round the part of it that matters. Null if it isn't there.</summary>
+        private static Texture2D LoadPhoto(string id)
+        {
+            var picture = CoverPictures.Find(id);
+            string path = CoverPictures.PathOf(id, false);
+            if (picture == null || path == null || !System.IO.File.Exists(path)) return null;
+            return Square(path, Mathf.Clamp01(picture.Focus));
+        }
+
+        private static Texture2D LoadThumbnail(string id)
+        {
+            string path = CoverPictures.PathOf(id, true);
+            if (path == null || !System.IO.File.Exists(path)) return null;
+            var thumbnail = new Texture2D(2, 2, TextureFormat.RGB24, false);
+            if (thumbnail.LoadImage(System.IO.File.ReadAllBytes(path), true)) return thumbnail;
+            UnityEngine.Object.Destroy(thumbnail);
+            return null;
+        }
+
+        /// <summary>
+        /// A picture cut to a square and made smaller. Focus says where along its long side the square sits: 0 the top or
+        /// left, 0.5 the middle, 1 the bottom or right.
+        /// </summary>
+        private static Texture2D Square(string path, float focus)
+        {
             var full = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             try
             {
                 if (!full.LoadImage(System.IO.File.ReadAllBytes(path))) return null;
                 int side = Mathf.Min(full.width, full.height);
                 var scale = new Vector2((float) side / full.width, (float) side / full.height);
-                var offset = (Vector2.one - scale) / 2f;
+                // Texture coordinates start at the bottom, so a tall picture's top is the high end.
+                var offset = new Vector2(Mathf.Clamp(focus - scale.x / 2f, 0f, 1f - scale.x),
+                    1f - scale.y - Mathf.Clamp(focus - scale.y / 2f, 0f, 1f - scale.y));
                 var target = RenderTexture.GetTemporary(Size * 2, Size * 2, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
                 var before = RenderTexture.active;
                 Graphics.Blit(full, target, scale, offset);

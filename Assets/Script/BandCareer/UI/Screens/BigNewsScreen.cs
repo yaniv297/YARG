@@ -30,6 +30,7 @@ namespace BandCareer.Game.UI
         private CareerMedia _media;
 
         public override string Title => _story.Where;
+        public override CareerMood Mood => CareerTheme.Stage;
         public override string Eyebrow => _story.When;
 
         public BigNewsScreen(BigStory story) => _story = story;
@@ -71,7 +72,7 @@ namespace BandCareer.Game.UI
                 var art = Ui.Rect(body, "Art").gameObject.AddComponent<RawImage>();
                 art.raycastTarget = false;
                 art.rectTransform.Place(x, 352f, ArtSize, ArtSize);
-                _media.ShowArt(CareerApp.Song(song), art);
+                _media.ShowArt(CareerApp.Song(song), art, false);
                 Ui.Text(body, "Song", entry.Song.Title, CareerTheme.Heading, CareerTheme.Bright, TextAlignmentOptions.Top).rectTransform.Place(x - 120f, 352f + ArtSize + 10f, ArtSize + 240f, 42f);
             }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BandCareer.Sim;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace BandCareer.Game.UI
 {
@@ -56,6 +57,15 @@ namespace BandCareer.Game.UI
             var check = CareerApp.Career.CheckFormat(State, p.Id);
             string size = Size(check.Tracks, check.Minutes);
             return !check.Valid(p.Format) ? size : size + ": " + (p.Format == ReleaseKind.EP ? "an EP" : check.Long ? "a double album" : "an album");
+        }
+
+        /// <summary>"9 tracks, 28 minutes": the size once the songs still to record are on it too, or null when there are none.</summary>
+        public static string SizeWithTheRest(AlbumProject p)
+        {
+            var left = ToRecord(p.Id);
+            if (left.Count == 0) return null;
+            double minutes = p.Tracks.Count == 0 ? 0 : CareerApp.Career.CheckFormat(State, p.Id).Minutes;
+            return Size(p.Tracks.Count + left.Count, minutes + left.Sum(key => State.Repertoire[key].Song.LengthSeconds) / 60.0);
         }
 
         /// <summary>"3 to 6 tracks, or 12 to 30 minutes"</summary>
@@ -168,13 +178,13 @@ namespace BandCareer.Game.UI
         }
 
         /// <summary>Draws a record's cover.</summary>
-        public static void Cover(RectTransform parent, float x, float y, float size, AlbumProject p) =>
+        public static RawImage Cover(RectTransform parent, float x, float y, float size, AlbumProject p) =>
             CareerCover.Draw(parent, x, y, size, p.Artwork, p.Id, p.Title, State);
 
-        public static void Cover(RectTransform parent, float x, float y, float size, Release r) => Cover(parent, x, y, size, r, State);
+        public static RawImage Cover(RectTransform parent, float x, float y, float size, Release r) => Cover(parent, x, y, size, r, State);
 
         /// <summary>The cover of any band's record, whether or not that band is open.</summary>
-        public static void Cover(RectTransform parent, float x, float y, float size, Release r, CareerState of) =>
+        public static RawImage Cover(RectTransform parent, float x, float y, float size, Release r, CareerState of) =>
             CareerCover.Draw(parent, x, y, size, r.Artwork, IsAlbum(r) ? r.ProjectId ?? r.Id : r.Id + 5, r.Title, of);
 
         /// <summary>The top of a record's detail: its cover, a line over the title, the title and a line under it.</summary>
@@ -182,8 +192,7 @@ namespace BandCareer.Game.UI
         {
             const float size = 210f;
             float x = CareerTheme.PanelPadding, y = stack.Y, textX = x + size + 28f, width = CareerTheme.DetailTextWidth - size - 28f;
-            if (r != null) Cover(panel, x, y, size, r);
-            else Cover(panel, x, y, size, p);
+            CareerBackdrop.Glow(r != null ? Cover(panel, x, y, size, r) : Cover(panel, x, y, size, p));
             var text = new CareerStack(panel, textX, y, width);
             text.Eyebrow(over);
             var title = Ui.Text(panel, "RecordTitle", r?.Title ?? p.Title, new TextStyle("Barlow-Bold", 40f), CareerTheme.Bright, TMPro.TextAlignmentOptions.TopLeft, true);

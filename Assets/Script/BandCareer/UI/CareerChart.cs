@@ -26,7 +26,7 @@ namespace BandCareer.Game.UI
             for (int i = 0; i < shown.Count; i++)
             {
                 float h = BarHeight(shown[i], top, height);
-                Ui.Box(parent, "Bar", i == shown.Count - 1 ? CareerTheme.Cyan : Bars, 2f).rectTransform
+                Ui.Box(parent, "Bar", i == shown.Count - 1 ? CareerTheme.Now : Bars, 2f).rectTransform
                     .Place(x + slot * (weeks - shown.Count + i) + slot * 0.08f, y + height - h, slot * 0.84f, h);
             }
         }
@@ -66,7 +66,7 @@ namespace BandCareer.Game.UI
             for (int i = 0; i < values.Count; i++)
             {
                 float h = BarHeight(values[i], highest, barsHeight);
-                var color = i == values.Count - 1 ? CareerTheme.Cyan : i == peak ? Bars : new Color(Bars.r, Bars.g, Bars.b, 0.72f);
+                var color = i == values.Count - 1 ? CareerTheme.Now : i == peak ? Bars : new Color(Bars.r, Bars.g, Bars.b, 0.72f);
                 Ui.Box(parent, "Bar", color, slot > 8f ? 2f : 0f).rectTransform.Place(left + slot * i + slot * 0.08f, floor - h, slot * 0.84f, h);
             }
 

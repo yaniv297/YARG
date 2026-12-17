@@ -94,7 +94,7 @@ namespace BandCareer.Game.UI
                     var back = Ui.Box(box, "Back", CareerTheme.TabSelected).rectTransform;
                     back.Fill();
                     back.SetAsFirstSibling();
-                    Ui.Box(box, "Under", CareerTheme.Cyan).rectTransform.Place(0f, barHeight - 5f, width, 5f);
+                    Ui.Box(box, "Under", CareerTheme.Now).rectTransform.Place(0f, barHeight - 5f, width, 5f);
                 }
 
                 label.rectTransform.Fill();
@@ -129,14 +129,14 @@ namespace BandCareer.Game.UI
                 bool gig = state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date == date);
                 var box = Ui.Box(bar, "Day", today ? CareerTheme.TabSelected : CareerTheme.Panel, 6f).rectTransform;
                 box.Place(x + DayStep * i, 10f, DayWidth, DayHeight);
-                Ui.Outline(box, "Edge", today ? CareerTheme.Cyan : CareerTheme.PanelEdge, 6f).rectTransform.Fill();
+                Ui.Outline(box, "Edge", today ? CareerTheme.Now : CareerTheme.PanelEdge, 6f).rectTransform.Fill();
                 string day = date.Calendar.ToString("ddd d", System.Globalization.CultureInfo.InvariantCulture);
                 Ui.Text(box, "Date", day, CareerTheme.Day, today ? CareerTheme.Bright : CareerTheme.Text, TextAlignmentOptions.Center)
                     .rectTransform.Place(0f, 9f, DayWidth, 26f);
                 bool release = state.Releases.Any(r => r.Date == date), studio = CareerApp.Career.InStudio(state, date);
                 string mark = gig ? "GIG" : release ? "OUT" : studio ? "STUDIO" : today ? "TODAY" : null;
                 if (mark != null)
-                    Ui.Text(box, "Mark", mark, CareerTheme.Day, gig ? CareerTheme.Pink : release ? CareerTheme.Amber : studio ? CareerTheme.Text : CareerTheme.Cyan, TextAlignmentOptions.Center)
+                    Ui.Text(box, "Mark", mark, CareerTheme.Day, gig ? CareerTheme.Pink : release ? CareerTheme.Amber : studio ? CareerTheme.Text : CareerTheme.Now, TextAlignmentOptions.Center)
                         .rectTransform.Place(0f, 32f, DayWidth, 26f);
             }
         }

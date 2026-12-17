@@ -22,6 +22,20 @@ namespace BandCareer.Game.UI
         }
     }
 
+    /// <summary>The wash behind a screen: its top, its bottom, and the two soft lights in it.</summary>
+    public sealed class CareerMood
+    {
+        public readonly Color Top, Bottom, Glow, Second;
+
+        public CareerMood(Color top, Color bottom, Color glow, Color second)
+        {
+            Top = top;
+            Bottom = bottom;
+            Glow = glow;
+            Second = second;
+        }
+    }
+
     /// <summary>
     /// Every colour, font and layout number of the career screens, for a 1920 x 1080 canvas (it scales with the
     /// screen's width). Secondary text is kept large and light so it can be read from a sofa.
@@ -53,25 +67,35 @@ namespace BandCareer.Game.UI
         public const float RowGap = 5f;
 
         // ---- Colours ----
-        public static readonly Color Background = Hex(0x020408);
-        public static readonly Color HeaderTop = Hex(0x030509);
-        public static readonly Color HeaderBar = Hex(0x080C14);
-        public static readonly Color Line = Hex(0x1070B8);
-        public static readonly Color Panel = Hex(0x030812);
-        public static readonly Color PanelEdge = Hex(0x1B3350);
-        public static readonly Color Row = Hex(0x0C121E);
-        public static readonly Color Selected = Hex(0x006CB0);
-        public static readonly Color SelectedEdge = Hex(0x00D0FF);
-        public static readonly Color TabSelected = Hex(0x0F1C2E);
+        // One set of colours for the whole career. Only the wash behind it shifts a little on stage and in the studio.
+        public static readonly CareerMood Everyday = new CareerMood(Hex(0x1D4E7E), Hex(0x0F2A4E), Hex(0x5DB4E6), Hex(0x2C78B8));
+        public static readonly CareerMood Stage = new CareerMood(Hex(0x17426F), Hex(0x0B2142), Hex(0x62CBE0), Hex(0x2F7FC4));
+        public static readonly CareerMood InStudio = new CareerMood(Hex(0x1F5676), Hex(0x102E4C), Hex(0x63BFD4), Hex(0x2C78B8));
+
+        /// <summary>A solid colour that goes with the wash, for what has to hide something.</summary>
+        public static readonly Color Background = Hex(0x0F2A4E);
+        public static readonly Color Line = Hex(0x3FA9E4);
+        public static readonly Color Selected = Hex(0x0F78BF);
+        public static readonly Color SelectedEdge = Hex(0x74E1FF);
+        public static readonly Color OnSelected = Hex(0xDDF3FF);
+        public static readonly Color Eyebrow = Hex(0xA9D6F3);
+        /// <summary>The one to look at: today, this week, the open section.</summary>
+        public static readonly Color Now = SelectedEdge;
+
+        // Panels and rows are see-through, so the wash shows in them.
+        public static readonly Color HeaderTop = Color.clear;
+        public static readonly Color HeaderBar = new Color(0f, 0f, 0f, 0.20f);
+        public static readonly Color Panel = new Color(0.02f, 0.06f, 0.14f, 0.46f);
+        public static readonly Color PanelEdge = new Color(0.6f, 0.85f, 1f, 0.11f);
+        public static readonly Color Row = new Color(0.6f, 0.85f, 1f, 0.045f);
+        public static readonly Color TabSelected = new Color(0.6f, 0.85f, 1f, 0.15f);
 
         public static readonly Color Bright = Color.white;
-        public static readonly Color Title = Hex(0xCFE3FF);
+        public static readonly Color Title = Hex(0xF2F9FF);
         public static readonly Color Pink = Hex(0xFFD6DC);
-        public static readonly Color Eyebrow = Hex(0xC08C98);
-        public static readonly Color Text = Hex(0xC6D2F0);
-        public static readonly Color Muted = Hex(0x9DB0DA);
-        public static readonly Color OnSelected = Hex(0xB4F1FF);
-        public static readonly Color Cyan = Hex(0x2ED9FF);
+        public static readonly Color Text = Hex(0xE0ECF9);
+        public static readonly Color Muted = Hex(0xB7CFE6);
+        public static readonly Color Cyan = Hex(0x6FE3FF);
         public static readonly Color Green = Hex(0x1CE588);
         public static readonly Color Amber = Hex(0xFFC02E);
         public static readonly Color Red = Hex(0xFF6B6B);

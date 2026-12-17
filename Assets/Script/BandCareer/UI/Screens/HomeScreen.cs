@@ -106,7 +106,7 @@ namespace BandCareer.Game.UI
             if (_latest.Album != null || _latest.Song != null)
             {
                 const float size = CardHeight - 2f * Pad;
-                if (_latest.Album != null) CareerAlbums.Cover(card, Pad, Pad, size, _latest.Album);
+                if (_latest.Album != null) CareerBackdrop.Glow(CareerAlbums.Cover(card, Pad, Pad, size, _latest.Album));
                 else
                 {
                     var art = Ui.Rect(card, "Art").gameObject.AddComponent<UnityEngine.UI.RawImage>();

@@ -43,6 +43,8 @@ namespace BandCareer.Game.UI
         /// <summary>The big title when there's no band header.</summary>
         public virtual string Title => "";
         public virtual string Eyebrow => "Band Career";
+        /// <summary>The wash behind it.</summary>
+        public virtual CareerMood Mood => CareerTheme.Everyday;
         /// <summary>True shows the band's header (name, date, money, week).</summary>
         public virtual bool ShowsBand => Tab != CareerTab.None;
 

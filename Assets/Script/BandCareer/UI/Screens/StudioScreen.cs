@@ -26,6 +26,7 @@ namespace BandCareer.Game.UI
         private CareerState _after;
 
         public override string Title => "In the studio";
+        public override CareerMood Mood => CareerTheme.InStudio;
         public override string Eyebrow => _session.ProjectId == null ? "Record a single · today and tomorrow"
             : CareerAlbums.Project(_session.ProjectId.Value).Title + " · " + CareerAlbums.FromToday(CareerAlbums.StudioDays(_session.Songs.Count));
 

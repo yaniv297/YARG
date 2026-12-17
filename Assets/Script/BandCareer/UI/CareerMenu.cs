@@ -226,7 +226,7 @@ namespace BandCareer.Game.UI
             _needsDraw = false;
             Leave();
             Ui.Clear(_root);
-            Ui.Box(_root, "Background", CareerTheme.Background).rectTransform.Fill();
+            CareerBackdrop.Draw(_root, Current.Mood);
 
             var screen = Current;
             try

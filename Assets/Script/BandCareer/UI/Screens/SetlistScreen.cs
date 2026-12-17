@@ -29,6 +29,7 @@ namespace BandCareer.Game.UI
         private CareerMedia _media;
 
         public override string Title => CareerText.WhereName(Booking);
+        public override CareerMood Mood => CareerTheme.Stage;
         public override string Eyebrow => "Live · Setlist · " + CareerApp.LongDate(Booking.Date);
 
         public SetlistScreen(Booking booking)

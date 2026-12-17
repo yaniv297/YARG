@@ -27,6 +27,7 @@ namespace BandCareer.Game.UI
         private Texture2D _art;
         private SongEntry _artOf;
         private RawImage _artTarget;
+        private bool _glow;
         private float _since;
 
         /// <summary>The song that's playing, or null.</summary>
@@ -71,17 +72,17 @@ namespace BandCareer.Game.UI
             _player.StopPreview().Forget(Report);
         }
 
-        /// <summary>Loads a song's album art into an image. The last picture is kept, so redrawing doesn't flicker.</summary>
-        public void ShowArt(SongEntry song, RawImage target)
+        /// <summary>Loads a song's album art into an image. The last picture is kept, so redrawing doesn't flicker. Its colours glow on the panel it's in, unless it isn't in one.</summary>
+        public void ShowArt(SongEntry song, RawImage target, bool glow = true)
         {
             _artTarget = target;
+            _glow = glow;
             target.uvRect = new Rect(0f, 1f, 1f, -1f); // YARG loads album art upside down
             target.enabled = false;
             if (song == null) return;
             if (song == _artOf && _art != null)
             {
-                target.texture = _art;
-                target.enabled = true;
+                Show(target, _art);
                 return;
             }
 
@@ -97,8 +98,14 @@ namespace BandCareer.Game.UI
             if (_art != null) UnityEngine.Object.Destroy(_art);
             _art = texture;
             if (_artTarget == null || texture == null) return;
-            _artTarget.texture = texture;
-            _artTarget.enabled = true;
+            Show(_artTarget, texture);
+        }
+
+        private void Show(RawImage target, Texture2D art)
+        {
+            target.texture = art;
+            target.enabled = true;
+            if (_glow) CareerBackdrop.Glow(target);
         }
 
         public void Dispose()

@@ -122,7 +122,7 @@ namespace BandCareer.Game.UI
         // ---- Drawing ----
 
         /// <summary>Draws a record's cover as a square. A design also carries the title and the name of the band it's of.</summary>
-        public static void Draw(RectTransform parent, float x, float y, float size, string artwork, int id, string title, CareerState of)
+        public static RawImage Draw(RectTransform parent, float x, float y, float size, string artwork, int id, string title, CareerState of)
         {
             string band = of.BandName;
             var texture = IsFile(artwork) ? Texture(artwork) : null;
@@ -135,7 +135,7 @@ namespace BandCareer.Game.UI
             image.raycastTarget = false;
             image.texture = texture;
             image.rectTransform.Place(x, y, size, size);
-            if (!design || size < 60f) return;
+            if (!design || size < 60f) return image;
 
             // The words sit on a band of the cover's own back colour, so they can be read over any pattern.
             var palette = Palettes[colours];
@@ -153,6 +153,7 @@ namespace BandCareer.Game.UI
             heading.fontSizeMax = size * (words ? 0.2f : 0.13f);
             heading.lineSpacing = -18f;
             heading.rectTransform.Place(pad, top + pad * 0.7f + (bandFirst ? bandHeight + pad * 0.5f : 0f), inner, titleHeight);
+            return image;
         }
 
         private static Texture2D Texture(string artwork)

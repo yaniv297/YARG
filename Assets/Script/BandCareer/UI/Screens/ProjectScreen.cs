@@ -351,6 +351,8 @@ namespace BandCareer.Game.UI
             }
 
             if (p.Tracks.Count > 0 && _selected != StudioKey) stack.Space(16f).Eyebrow("The record so far").Heading(CareerAlbums.Size(p)).Quote(CareerAlbums.Sound(p));
+            string planned = CareerAlbums.SizeWithTheRest(p);
+            if (planned != null && _selected != StudioKey) stack.Fact("With everything recorded", planned);
         }
 
         /// <summary>A recording and how it's getting on, for every screen about a record in the works.</summary>

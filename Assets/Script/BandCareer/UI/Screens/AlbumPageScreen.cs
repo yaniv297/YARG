@@ -89,7 +89,7 @@ namespace BandCareer.Game.UI
         {
             var card = Ui.Panel(body, "Card").Place(0f, 0f, width, CardHeight);
             const float cover = CardHeight - 40f, x = 20f + cover + 32f, factsWidth = 480f;
-            CareerAlbums.Cover(card, 20f, 20f, cover, Release);
+            CareerBackdrop.Glow(CareerAlbums.Cover(card, 20f, 20f, cover, Release));
             float text = width - x - factsWidth - 70f;
             string when = (IsOut ? "out " : "comes out ") + CareerText.DateAndYear(Release.Date);
             Ui.Text(card, "Kind", CareerAlbums.Kind(Release.Kind) + " · " + CareerAlbums.Size(_story.Tracks.Count, _story.Minutes) + " · " + when, CareerTheme.EyebrowStyle, CareerTheme.Muted)

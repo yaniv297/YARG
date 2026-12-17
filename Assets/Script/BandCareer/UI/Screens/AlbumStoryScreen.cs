@@ -40,7 +40,7 @@ namespace BandCareer.Game.UI
 
             var card = Ui.Panel(content, "Card").Place(0f, 0f, width, CardHeight);
             const float cover = CardHeight - 40f, x = 20f + cover + 32f;
-            CareerAlbums.Cover(card, 20f, 20f, cover, Release);
+            CareerBackdrop.Glow(CareerAlbums.Cover(card, 20f, 20f, cover, Release));
             float text = width - x - Pad;
             string order = CareerApp.State.Releases.Count(r => r.Kind == Release.Kind && r.Date < Release.Date) == 0 ? "The band's first " + (Release.Kind == ReleaseKind.EP ? "EP" : "album") : CareerAlbums.Kind(Release.Kind);
             Ui.Text(card, "Kind", order + " · " + CareerAlbums.Size(story.Tracks.Count, story.Minutes) + " · out " + CareerText.DateAndYear(Release.Date), CareerTheme.EyebrowStyle, CareerTheme.Muted)

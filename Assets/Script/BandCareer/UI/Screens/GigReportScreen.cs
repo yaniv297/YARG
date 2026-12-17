@@ -20,6 +20,7 @@ namespace BandCareer.Game.UI
         private CareerList _list;
 
         public override string Title => _text.Headline;
+        public override CareerMood Mood => CareerTheme.Stage;
         public override string Eyebrow => "Gig report · " + CareerApp.LongDate(_gig.Record.Date) + ", Year " + _gig.Record.Date.Year + " · " + Venue.Name + ", " + Venue.Area;
 
         private VenueDef Venue => CareerApp.World.City.Venue(_gig.Record.VenueId);

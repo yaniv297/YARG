@@ -24,7 +24,7 @@ namespace BandCareer.Game.UI
         private CareerMedia _media;
 
         public override string Title => "Add songs";
-        public override string Eyebrow => Project.Title + " · " + CareerAlbums.Size(Project) + (ToRecord.Count > 0 ? " · " + ToRecord.Count + " to record" : "");
+        public override string Eyebrow => Project.Title + " · " + CareerAlbums.Size(Project) + (ToRecord.Count > 0 ? " · " + ToRecord.Count + " to record, which makes " + CareerAlbums.SizeWithTheRest(Project) : "");
 
         public AddSongsScreen(int projectId) => _projectId = projectId;
 

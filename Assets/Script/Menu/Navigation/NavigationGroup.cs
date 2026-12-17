@@ -95,6 +95,20 @@ namespace YARG.Menu.Navigation
             navigatable.SelectionStateChanged += OnSelectionStateChanged;
         }
 
+        /// <summary>
+        /// Puts a navigatable made at runtime right after one the group already has. Does nothing when the group hasn't
+        /// collected its children yet, because it will then find the new one by itself.
+        /// </summary>
+        public void InsertAfter(NavigatableBehaviour existing, NavigatableBehaviour added)
+        {
+            int at = _navigatables.IndexOf(existing);
+            if (at < 0 || _navigatables.Contains(added)) return;
+
+            _AddNavigatable(added);
+            _navigatables.Remove(added);
+            _navigatables.Insert(at + 1, added);
+        }
+
         public void AddNavigatable(NavigatableBehaviour navigatable)
         {
             if (_addAllChildrenOnAwake)

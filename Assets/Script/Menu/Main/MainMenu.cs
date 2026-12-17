@@ -44,7 +44,9 @@ namespace YARG.Menu.Main
                 var copy = Instantiate(button.gameObject, button.transform.parent);
                 copy.name = "Band Career";
                 copy.transform.SetSiblingIndex(button.transform.GetSiblingIndex() + 1);
-                copy.GetComponent<NavigatableButton>().ReplaceOnClickEvent(global::BandCareer.Game.UI.CareerMenu.Open);
+                var entry = copy.GetComponent<NavigatableButton>();
+                entry.ReplaceOnClickEvent(global::BandCareer.Game.UI.CareerMenu.Open);
+                button.GetComponentInParent<NavigationGroup>(true)?.InsertAfter(button, entry);
 
                 foreach (var text in copy.GetComponentsInChildren<TextMeshProUGUI>(true))
                 {

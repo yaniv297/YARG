@@ -155,6 +155,13 @@
       "definition": "How much the song moves between quiet and loud: builds, drops, contrasts. A song that stays at one level all the way through is low.",
       "low": "\"Highway to Hell\" (AC/DC) = 1",
       "high": "\"Stairway to Heaven\" (Led Zeppelin) = 10"
+    },
+    {
+      "id": "epicness",
+      "name": "Epicness",
+      "definition": "How much it feels like a big event in a concert: it builds, goes somewhere and arrives. Not loudness or length alone: a quiet song can be epic and a long jam can be flat.",
+      "low": "\"Blitzkrieg Bop\" (Ramones) = 1",
+      "high": "\"Jungleland\" (Bruce Springsteen) = 10"
     }
   ]
 }

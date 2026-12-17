@@ -973,3 +973,15 @@ Questions: specs/LIVING-WORLD-questions.md. **Principle: the player isn't the on
 ## Real artists from the wider world (Yaniv + ChatGPT, 2026-12-16)
 - **2,500 well-chosen, believable artists** (Yaniv), not an exhaustive database; it can grow later and must not delay the playable game. Filter cheaply first, look up details only for the ones that may be picked.
 - **Who to pick:** recognizable major artists in every scene; established mid-sized acts; historically influential artists whose streaming numbers undersell them; different generations, subgenres and countries; smaller acts of today who could become the player's peers. Being in Yaniv's library doesn't matter.
+
+## Version 4: great songs and great sets (Yaniv, 2026-12-17, after the first playtest)
+
+Guiding principle, Yaniv's words: "rewarding musical intelligence, not optimization of hidden formulas. I want to build a set using the same instincts I'd use if I were actually playing a concert, and have the game respond convincingly."
+
+- **Epic songs:** crowds' reference lists get epic branches where they belong (indie "epics & slow builds", rock "epics & long jams"), not in every scene. A prog epic and an orchestral indie epic are different things.
+- **Epicness becomes its own attribute.** No universal "standout" bonus: extreme attributes must not make a song better for everybody.
+- **Set order is a real part of the strategy:** a well-built set can beat slightly stronger songs played in a poor order, but can't rescue songs the crowd fundamentally dislikes. Several ways to build a great set: momentum (enthusiasm carries over), contrast (a change refreshes attention), continuity (similar songs can belong together), the opener (who the band is, grab attention), the closer (a huge climax or a beautiful quiet ending), familiarity (loved songs anchor adventurous ones). No automatic penalty for two slow songs in a row, and five loud ones in a row can wear people out.
+- **The setlist shows each song's character in words** ("Raw, scrappy, energetic", "Bittersweet, climactic guitar solo"): the band knows its songs. Never numbers or how a crowd would take it.
+- **Solos:** a performance lift for the player's own instrument only, weighted by the solo's length, notes and difficulty; short solos barely count. Other instruments' solos are part of the song's character.
+- **Encores:** yes, and special: only at fitting venues and own shows, only when the crowd is enthusiastic, never guaranteed; the player chooses whether to go back on and which song, not one already played that night.
+- **Big rock endings:** a small lift. **Star power:** no part in the career.

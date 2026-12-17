@@ -30,6 +30,21 @@ def read_reply(path):
     return list(csv.reader(io.StringIO("\n".join(lines))))
 
 
+def minutes(length):
+    try:
+        m, sec = length.strip().split(":")
+        return int(m) + int(sec) / 60
+    except ValueError:
+        return 4.0
+
+
+def derived_epicness(v, length):
+    """0-10 from the build, intensity, atmosphere and complexity, and a little from the length. Most songs come out low."""
+    long = min(10.0, max(0.0, (minutes(length) - 3) / 5 * 10))
+    raw = 0.30 * v["dynamics"] + 0.25 * v["emotional_intensity"] + 0.20 * v["atmosphere"] + 0.10 * v["complexity"] + 0.15 * long
+    return int(min(10, max(0, round((raw - 4.6) * 1.7 + 1))))
+
+
 def main():
     attr_ids = [a["id"] for a in json.loads(ATTRIBUTES.read_text())["attributes"]]
     expected = ["song_key"] + attr_ids + ["confidence", "note"]
@@ -94,6 +109,16 @@ def main():
             rated[key] = {"values": values, "confidence": conf, "note": row.get("note", ""), "source": path.stem}
             if demands:
                 rated[key]["recordingDemands"] = int(demands)
+
+    # Epicness (2026-12-17): worked out from the other ratings and the length until a batch rates it; Yaniv corrects it
+    # in overrides.csv, which comes after this and wins.
+    if "epicness" in attr_ids:
+        for key, r in rated.items():
+            v = r["values"]
+            if "epicness" in v or not all(c in v for c in ("dynamics", "emotional_intensity", "atmosphere", "complexity")):
+                continue
+            v["epicness"] = derived_epicness(v, songs[key].get("length", ""))
+            r["derived"] = ["epicness"]
 
     if OVERRIDES.exists():
         for r in csv.DictReader(OVERRIDES.open()):

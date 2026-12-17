@@ -82,6 +82,7 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             yield return new CareerButton(MenuAction.Yellow, "Announce", () => Host.Go(new AnnounceScreen()));
+            if (CareerApp.State.Recordings.Any(CareerRecords.IsOut)) yield return new CareerButton(MenuAction.Orange, "SpotifyPage", () => Host.Go(new SpotifyScreen()));
             if (CareerApp.State.Identity.Eras.Count > 0) yield return new CareerButton(MenuAction.Blue, "Eras", () => Host.Go(new ErasScreen()));
         }
     }

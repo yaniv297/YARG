@@ -83,6 +83,9 @@ namespace BandCareer.Game.UI
             light.rectTransform.Fill();
         }
 
+        /// <summary>A picture's colours, blended into each other.</summary>
+        public static Texture2D Soft(Texture picture) => Blurred(picture);
+
         /// <summary>The picture as a handful of colours, which the screen then blends into each other.</summary>
         private static Texture2D Blurred(Texture source)
         {

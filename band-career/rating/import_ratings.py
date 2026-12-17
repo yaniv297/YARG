@@ -39,10 +39,10 @@ def minutes(length):
 
 
 def derived_epicness(v, length):
-    """0-10 from the build, intensity, atmosphere and complexity, and a little from the length. Most songs come out low."""
-    long = min(10.0, max(0.0, (minutes(length) - 3) / 5 * 10))
-    raw = 0.30 * v["dynamics"] + 0.25 * v["emotional_intensity"] + 0.20 * v["atmosphere"] + 0.10 * v["complexity"] + 0.15 * long
-    return int(min(10, max(0, round((raw - 4.6) * 1.7 + 1))))
+    """0-10 from the build, intensity, atmosphere and complexity. Not the length: a three-minute song can be a 9 and a
+    ten-minute jam a 4 (Yaniv's review, 2026-12-17). Most songs come out low."""
+    raw = 0.35 * v["dynamics"] + 0.30 * v["emotional_intensity"] + 0.25 * v["atmosphere"] + 0.10 * v["complexity"]
+    return int(min(10, max(0, round((raw - 5.2) * 1.9 + 1))))
 
 
 def main():

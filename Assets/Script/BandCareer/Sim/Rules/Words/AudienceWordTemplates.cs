@@ -55,7 +55,7 @@ namespace BandCareer.Sim
         public static readonly string[] MostlyCasual =
         {
             "Most of your fans only know a song or two. Plenty of time to win them over.",
-            "Your following is wide but shallow for now: a lot of people who know the single.",
+            "Most of them came for a song or two. The rest comes with time.",
             "Most fans are just dipping a toe in. The deep end comes later.",
         };
 

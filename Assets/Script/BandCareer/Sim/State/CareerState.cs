@@ -422,13 +422,15 @@ namespace BandCareer.Sim
         public int Merch;
         public double Reaction;
         public bool CutShort;
+        /// <summary>New fans the gig won (counted since 2026-12-17; older gigs say 0).</summary>
+        public int NewFans;
         public List<string> SongKeys = new List<string>();
         public List<SlotOutcome> Outcomes = new List<SlotOutcome>();
 
         internal GigRecord Copy() => new GigRecord
         {
             Id = Id, BookingId = BookingId, VenueId = VenueId, Date = Date, Attendance = Attendance, Capacity = Capacity,
-            SoldOut = SoldOut, Fee = Fee, Costs = Costs, Merch = Merch, Reaction = Reaction, CutShort = CutShort,
+            SoldOut = SoldOut, Fee = Fee, Costs = Costs, Merch = Merch, Reaction = Reaction, CutShort = CutShort, NewFans = NewFans,
             SongKeys = StateCopy.List(SongKeys, k => k), Outcomes = StateCopy.List(Outcomes, o => o),
         };
     }

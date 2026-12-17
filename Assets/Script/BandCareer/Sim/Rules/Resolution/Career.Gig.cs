@@ -461,6 +461,7 @@ namespace BandCareer.Sim
                 Costs = result.Costs,
                 Merch = result.Merch,
                 Reaction = result.Reaction,
+                NewFans = result.Fans.Sum(f => f.NewCasual),
                 CutShort = cutShort,
                 SongKeys = result.Slots.Select(s => s.SongKey).ToList(),
                 Outcomes = outcomes,

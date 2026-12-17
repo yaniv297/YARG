@@ -198,7 +198,7 @@ namespace BandCareer.Sim
             var setKeys = heard.Where(l => l.Performance.Outcome != SlotOutcome.Skipped).Select(l => l.SongKey).Distinct().ToList();
             var reactions = heard.Select(s => s.Reaction).ToList();
             double setMinutes = heard.Where(s => s.Performance.Outcome != SlotOutcome.Skipped).Sum(s => s.Reaction.Minutes);
-            double slotMinutes = World.SlotMinutes(venue);
+            double slotMinutes = SlotMinutes(state, booking);
             if (reactions.Count > 0)
             {
                 result.Reaction = Reception.GigReaction(World, reactions, setMinutes, slotMinutes, out var gigBd);

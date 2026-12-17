@@ -198,6 +198,10 @@ namespace BandCareer.Sim
         public int[] Fee = { 60, 180, 550, 2000, 6500 };
         public int[] GigCost = { 40, 90, 220, 700, 2200 };
         public int[] SlotMinutes = { 30, 40, 50, 60, 75 };
+        /// <summary>A new band's first gigs are short opening sets (Yaniv, 2026-12-17): at most this many minutes...</summary>
+        public int NewBandSlotMinutes = 20;
+        /// <summary>...for this many gigs, counted in date order with the gigs already booked.</summary>
+        public int NewBandGigs = 4;
         public int[] LeadDaysMin = { 5, 7, 14, 21, 35 };
         public int[] LeadDaysMax = { 14, 21, 35, 56, 90 };
         /// <summary>

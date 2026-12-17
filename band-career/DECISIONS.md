@@ -767,6 +767,7 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - Change one thing at a time so CareerSim can tell which helped. No broad mid-career or top-end changes yet. Goal: the first ten gigs are interesting, the first album is consequential, the fiftieth gig opens possibilities the tenth didn't.
 
 ### First twenty gigs (ChatGPT via Yaniv, 2026-12-15)
+- **A new band's first 4 gigs are 20-minute sets** (Yaniv, 2026-12-17; tiers.newBandSlotMinutes 20, tiers.newBandGigs 4, counted in date order with gigs already booked; special gigs keep their own length). Why: a band starts with 4-6 songs, about 17-21 minutes, so a 30-minute first slot was nearly always a short set. A real new band with five full-combo songs won 1 fan in its first month. Songs that don't suit the crowd still do badly.
 - **Approved order:** local word of mouth and friends; temporary enthusiasm of newly won fans; investigate venue-independent demand and the reaction scale; an early conversion lift only if those aren't enough. Fix missing audience behaviour before adding early-game bonuses.
 - **Two kinds of word of mouth:** friends that fans bring, and people who have never seen the band and get curious. Keenness is counted in weeks, not gigs. A band's own demand travels with it between suitable venues; regulars supplement it.
 - **Familiarity helps but is never required:** strangers can be blown away. Any early lift should come from the intimacy of small rooms, not a hidden bonus for young bands.

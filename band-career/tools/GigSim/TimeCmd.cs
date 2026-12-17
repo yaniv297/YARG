@@ -306,7 +306,7 @@ namespace GigSim
         {
             var tuning = p.R.World.Tuning;
             var pool = p.S.Repertoire.Keys.OrderByDescending(k => p.R.VenueFit(k, v)).ThenBy(k => k, StringComparer.Ordinal).ToList();
-            double target = p.R.World.SlotMinutes(v), minutes = 0;
+            double target = p.R.Career.SlotMinutes(p.S, v, p.S.Today), minutes = 0;
             var script = new GigScript();
             foreach (var key in pool)
             {

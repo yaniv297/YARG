@@ -2,6 +2,8 @@
   "format": 1,
   "note": "Every balancing number (S1-rules section 4). All provisional; GigSim exists to tune them.",
   "tiers": {
+    "newBandSlotMinutes": 20,
+    "newBandGigs": 4,
     "maxCapacity": [
       150,
       400,

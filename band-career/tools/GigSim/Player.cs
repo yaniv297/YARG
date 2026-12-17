@@ -432,7 +432,7 @@ namespace GigSim
             var pool = (o.Pool ?? p.S.Repertoire.Keys.ToList()).Where(k => k != o.Always).ToList();
             if (!o.KeepOrder) pool = pool.OrderByDescending(k => p.R.VenueFit(k, v) + (o.Learn ? p.Learned(k) : 0)).ThenBy(k => k, StringComparer.Ordinal).ToList();
             if (o.Always != null) pool.Insert(0, o.Always);
-            double target = p.R.World.SlotMinutes(v) * o.Fill;
+            double target = p.R.Career.SlotMinutes(p.S, v, p.S.Today) * o.Fill;
             double minutes = 0;
             var script = new GigScript();
             foreach (var key in pool)

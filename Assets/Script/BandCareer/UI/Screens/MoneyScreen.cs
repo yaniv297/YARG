@@ -47,12 +47,12 @@ namespace BandCareer.Game.UI
 
             foreach (var year in months.GroupBy(CareerMoney.Year))
             {
-                items.Add(ListItem.Heading("Year " + year.Key, CareerMoney.UpOrDown(year.Sum(m => m.Net))));
+                items.Add(ListItem.Heading("Year " + year.Key, CareerMoney.UpOrDown(year.Sum(CareerMoney.Made))));
                 items.AddRange(year.Select(m => new ListItem
                 {
                     Key = Key(m), Data = m, Title = CareerMoney.Name(m) + (CareerMoney.IsNow(m) ? " so far" : ""),
                     Sub = "In " + CareerApp.Money(m.In.Sum(k => k.Value)) + " · Out " + CareerApp.Money(m.Out.Sum(k => k.Value)),
-                    Right = CareerMoney.Signed(m.Net), RightColor = m.Net > 0 ? CareerTheme.Green : (Color?) null,
+                    Right = CareerMoney.Signed(CareerMoney.Made(m)), RightColor = CareerMoney.Made(m) > 0 ? CareerTheme.Green : (Color?) null,
                 }));
             }
 
@@ -90,8 +90,10 @@ namespace BandCareer.Game.UI
         private static void ShowMonth(CareerStack stack, MoneyMonth m)
         {
             bool now = CareerMoney.IsNow(m);
-            stack.Eyebrow(CareerMoney.Name(m) + ", Year " + CareerMoney.Year(m) + (now ? ", so far" : ""), CareerTheme.Muted).Title(CareerMoney.UpOrDown(m.Net));
-            stack.Small("From " + CareerApp.Money(m.Opening) + " to " + CareerApp.Money(m.Closing) + ".").Space(6f);
+            stack.Eyebrow(CareerMoney.Name(m) + ", Year " + CareerMoney.Year(m) + (now ? ", so far" : ""), CareerTheme.Muted).Title(CareerMoney.UpOrDown(CareerMoney.Made(m)));
+            int savings = CareerMoney.Savings(m);
+            stack.Small(savings > 0 ? "The band started with " + CareerApp.Money(savings) + (now ? " and has " : " and had ") + CareerApp.Money(m.Closing) + (now ? " now." : " at the end of the month.")
+                : "From " + CareerApp.Money(m.Opening) + " to " + CareerApp.Money(m.Closing) + ".").Space(6f);
             Side(stack, "Came in", m.In, CareerTheme.Green);
             Side(stack, "Went out", m.Out, CareerTheme.Bright);
             if (!now) return;

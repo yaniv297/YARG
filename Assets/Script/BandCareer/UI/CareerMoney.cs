@@ -27,6 +27,12 @@ namespace BandCareer.Game.UI
         /// <summary>The career's year the month is in.</summary>
         public static int Year(MoneyMonth m) => State.Today.Year - (State.Today.Calendar.Year - m.Year);
 
+        /// <summary>What the band had on its first day, if that was this month.</summary>
+        public static int Savings(MoneyMonth m) => m.In.Where(k => k.Key == LedgerKinds.Start).Sum(k => k.Value);
+
+        /// <summary>What the month made or lost. The savings the band started with aren't something it made.</summary>
+        public static int Made(MoneyMonth m) => m.Net - Savings(m);
+
         /// <summary>"+£40", "-£60"</summary>
         public static string Signed(int amount) => (amount > 0 ? "+" : "") + CareerApp.Money(amount);
 

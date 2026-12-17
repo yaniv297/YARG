@@ -84,7 +84,8 @@ namespace BandCareer.Game.UI
             var gigs = CareerApp.State.Gigs;
             string eyebrow = Next?.Eyebrow ?? "Next up", title = Next?.Title ?? "Nothing booked";
             string line = Next != null ? Next.Line : gigs.Count == 0 ? "The band hasn't played a gig yet." : "The last gig was " + CareerApp.LongDate(gigs[gigs.Count - 1].Date) + ".";
-            string more = _diary.Count > 1 ? "After that, " + Within(_diary[1].Short) + "." : Next?.More;
+            string more = _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
+                : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + (_diary[1].Gig == null ? " comes out" : " is") + " the same day.";
             float inner = width - 2f * (Pad + 6f);
             Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(Pad + 6f, 32f, inner, 30f);
             Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(Pad + 6f, 60f, inner, 64f);
@@ -203,7 +204,7 @@ namespace BandCareer.Game.UI
             float half = (inner - between) / 2f;
             Side(panel, Pad, y, half, "In", month.In, soft, on ? CareerTheme.Bright : CareerTheme.Green, bright);
             Side(panel, Pad + half + between, y, half, "Out", month.Out, soft, bright, bright);
-            Ui.Text(panel, "Net", CareerMoney.UpOrDown(month.Net) + " this month", CareerTheme.Body, bright).rectTransform.Place(Pad, y + 218f, inner, 38f);
+            Ui.Text(panel, "Net", CareerMoney.UpOrDown(CareerMoney.Made(month)) + " this month" + (CareerMoney.Savings(month) > 0 ? ", not counting the savings" : ""), CareerTheme.Body, bright).rectTransform.Place(Pad, y + 218f, inner, 38f);
         }
 
         private static void Side(RectTransform panel, float x, float y, float width, string title, List<KeyValuePair<string, int>> kinds, Color soft, Color total, Color bright)

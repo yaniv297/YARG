@@ -57,6 +57,13 @@ namespace BandCareer.Game
                 songs.Add(song);
             }
 
+            // YARG goes back to the menu when a song's sound can't be loaded, and that would cut the gig short.
+            if (songs.Distinct().FirstOrDefault(song => !HasSound(song)) is SongEntry broken)
+            {
+                ToastManager.ToastWarning("\"" + broken.Name.Original + "\" won't play. Its sound file is broken.");
+                return false;
+            }
+
             Finish();
             Setlist.Reset();
             foreach (var song in songs) Setlist.Playlist.AddSong(song);
@@ -81,6 +88,20 @@ namespace BandCareer.Game
             CareerPlayback.Prepare(first);
             MenuManager.Instance.PushMenu(MenuManager.Menu.DifficultySelect);
             return true;
+        }
+
+        private static bool HasSound(SongEntry song)
+        {
+            try
+            {
+                using var mixer = song.LoadAudio(1f, 0, false);
+                return mixer != null;
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogException(e, "Band Career: a song's sound couldn't be loaded");
+                return false;
+            }
         }
 
         /// <summary>

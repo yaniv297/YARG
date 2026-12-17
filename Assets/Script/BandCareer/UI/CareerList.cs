@@ -42,7 +42,7 @@ namespace BandCareer.Game.UI
     {
         private const float ScrollMargin = 110f;
         private const float Inset = 24f;
-        private const float MiddleAt = 0.46f;
+        private const float MiddleAt = 0.5f;
 
         private sealed class RowView
         {

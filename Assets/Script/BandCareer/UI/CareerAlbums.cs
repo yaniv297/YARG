@@ -13,7 +13,6 @@ namespace BandCareer.Game.UI
         /// Songs put down to be recorded for a project, in order. The save has no place for a song on a record before it's
         /// recorded, so the list only lasts while the game is open.
         /// </summary>
-        private static readonly Dictionary<(string band, int project), List<string>> _toRecord = new Dictionary<(string, int), List<string>>();
 
         private static CareerState State => CareerApp.State;
         private static AlbumTuning Tuning => CareerApp.World.Tuning.Album;
@@ -105,8 +104,7 @@ namespace BandCareer.Game.UI
 
         public static List<string> ToRecord(int projectId)
         {
-            var key = (CareerApp.Save.Path, projectId);
-            if (!_toRecord.TryGetValue(key, out var list)) _toRecord[key] = list = new List<string>();
+            var list = CareerPlans.ToRecord(projectId);
             list.RemoveAll(k => !State.Repertoire.ContainsKey(k) || CareerRecords.RecordingOf(k) != null);
             return list;
         }

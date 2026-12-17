@@ -114,6 +114,7 @@ namespace BandCareer.Game.UI
 
         public static void CloseBand()
         {
+            if (Save != null) CareerPlans.Close();
             Save?.Dispose();
             Save = null;
         }

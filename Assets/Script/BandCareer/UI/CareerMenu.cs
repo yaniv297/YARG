@@ -206,6 +206,7 @@ namespace BandCareer.Game.UI
 
         private void OnDisable()
         {
+            CareerPlans.Keep();
             Leave();
             PopScheme();
             if (Instance == this) Instance = null;
@@ -245,6 +246,7 @@ namespace BandCareer.Game.UI
             }
 
             UpdateScheme();
+            CareerPlans.Keep();
         }
 
         private void Update()

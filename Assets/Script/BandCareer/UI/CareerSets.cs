@@ -4,20 +4,11 @@ using BandCareer.Sim;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>The sets being put together for booked gigs. Kept while the game runs; a played set is in the save.</summary>
+    /// <summary>The sets being put together for booked gigs. CareerPlans keeps them; a played set is in the save.</summary>
     public static class CareerSets
     {
-        private static readonly Dictionary<string, List<SlotPlan>> _sets = new Dictionary<string, List<SlotPlan>>();
-
-        private static string Key(Booking booking) => CareerApp.Save.Path + "|" + booking.Id;
-
         /// <summary>The set for a gig, to be changed in place. Empty until something's been added.</summary>
-        public static List<SlotPlan> For(Booking booking)
-        {
-            string key = Key(booking);
-            if (!_sets.TryGetValue(key, out var set)) _sets[key] = set = new List<SlotPlan>();
-            return set;
-        }
+        public static List<SlotPlan> For(Booking booking) => CareerPlans.Set(booking.Id);
 
         /// <summary>The set from the band's last gig, as far as it fits, or null before the first one.</summary>
         public static List<SlotPlan> FromLastGig(double seconds)

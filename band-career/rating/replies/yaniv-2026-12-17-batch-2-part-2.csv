@@ -1,0 +1,427 @@
+artist,title,song_key,catchiness,accessibility,sing_along,danceability,heaviness,energy,aggression,groove,rawness,atmosphere,melancholy,emotional_intensity,intimacy,playfulness,complexity,experimentalism,technical_musicianship,lyrical_emphasis,lyrical_depth,euphoria,melodicism,dynamics,confidence,note
+Pearl Jam,Alive,rb:254,8,8,9,3,6,7,4,6,4,5,2,8,7,2,6,3,5,7,8,8,7,8,high,-
+Pearl Jam,Daughter,rb:1743300950,7,8,7,2,3,5,2,5,4,6,6,7,7,3,5,4,5,7,8,4,6,7,high,-
+Pearl Jam,Even Flow,rb:1005485,8,7,8,5,7,8,5,8,5,4,4,6,3,6,6,3,7,7,7,5,5,6,high,-
+Pearl Jam,Yellow Ledbetter,rb:far_yellowled,6,7,5,2,4,4,2,4,5,7,7,6,7,6,6,3,7,3,4,4,7,6,high,-
+Peter Gabriel,Biko,rb:1152100188,5,5,6,1,4,6,3,3,4,9,6,9,2,3,7,5,5,9,9,4,8,7,high,-
+Peter Gabriel,Steam,rb:2134882227,8,8,3,9,4,7,2,9,3,4,0,6,3,7,6,4,8,4,6,5,5,7,high,-
+Pink Floyd,Arnold Layne,rb:1657300764,7,6,4,4,3,5,2,5,4,5,3,4,3,8,6,5,5,7,5,7,5,5,high,-
+Pink Floyd,Astronomy Domine,rb:PFAstronomyDominev3,4,4,4,3,5,5,4,5,5,9,4,7,2,5,7,8,7,6,3,7,5,7,high,-
+Pink Floyd,Breathe (in the Air),rb:PFBreathev1,6,5,4,4,2,3,1,4,4,9,5,4,6,5,5,5,6,6,5,3,7,4,high,-
+Pink Floyd,Goodbye Blue Sky,rb:goodbyeblueskyv5,6,6,4,1,2,2,0,1,3,8,6,7,8,3,4,5,6,7,7,1,5,7,high,-
+Pink Floyd,Have a Cigar,rb:PFHaveaCigarv2,7,7,6,5,5,6,4,8,4,7,3,6,3,7,7,4,6,7,6,5,5,6,high,-
+Pink Floyd,Hey You,rb:1019701657,7,7,6,2,5,6,4,6,5,9,7,8,8,2,8,5,6,8,7,3,7,9,high,-
+Pink Floyd,High Hopes,rb:PFHighHopesv2,6,8,8,2,5,4,2,4,4,9,8,8,8,3,7,5,6,8,7,6,7,9,high,-
+Pink Floyd,Mother,rb:PFMotherv8,7,7,7,1,4,4,2,3,6,8,6,7,8,3,6,5,6,8,8,4,6,8,high,-
+Pink Floyd,Run Like Hell,rb:runv2,8,7,8,6,5,7,5,8,5,9,4,8,3,5,6,5,6,4,6,6,5,7,high,-
+Pink Floyd,See Emily Play,rb:1657300763,9,9,4,5,3,4,3,5,4,7,3,5,4,8,6,7,6,6,5,6,6,8,high,-
+Pink Floyd,Us and Them,rb:PFUsandThemv6,6,3,3,1,3,3,2,3,4,9,7,9,8,3,9,6,7,8,9,4,8,9,high,-
+Pink Floyd,Welcome to the Machine,rb:PFWelcometotheMachinev2,5,4,3,2,5,5,3,3,4,10,7,4,2,3,6,8,7,7,8,3,4,7,high,-
+Pixies,Alec Eiffel,rb:1072300326,7,7,4,5,6,7,4,6,6,6,3,7,3,7,7,5,6,5,5,7,6,7,high,-
+Pixies,Allison,rb:2132350289,7,7,2,4,5,6,4,7,5,5,3,6,4,7,5,4,5,5,5,7,5,4,high,-
+Pixies,Bone Machine,rb:1710700335,7,6,3,4,7,7,6,7,8,6,3,6,3,6,6,5,6,7,4,6,6,8,high,-
+Pixies,Debaser,rb:1005149,9,7,4,5,6,8,4,7,6,5,3,6,4,8,6,4,5,8,7,8,6,6,high,-
+Pixies,Gigantic,rb:1715400206,8,8,7,5,5,6,3,6,5,5,3,6,5,6,6,4,5,6,4,7,6,7,high,-
+Pixies,Gouge Away,rb:1005136,7,7,4,4,7,7,5,6,6,6,5,5,2,6,6,4,5,7,4,5,6,8,high,-
+Pixies,Here Comes Your Man,rb:1005146,10,9,7,6,3,5,2,6,4,4,1,6,4,7,6,3,4,5,5,8,7,5,high,-
+Pixies,Hey,rb:1005138,7,9,7,4,5,6,4,8,6,7,6,4,6,2,6,4,5,8,2,5,6,8,high,-
+Pixies,Monkey Gone to Heaven,rb:1005144,8,6,6,4,4,6,3,5,5,5,5,5,3,7,6,4,5,8,8,6,6,7,high,-
+Pixies,Planet of Sound,rb:899230068,6,5,3,5,7,8,7,6,7,6,1,8,3,6,6,4,6,6,4,8,6,8,high,-
+Pixies,Tame,rb:1005148,6,6,3,2,8,8,8,8,8,7,2,8,2,6,6,5,5,4,3,8,4,9,high,-
+Pixies,U-Mass,rb:1000002807,7,7,5,4,7,8,7,6,6,6,2,7,3,7,6,4,5,5,4,8,6,6,high,-
+Pixies,Wave of Mutilation,rb:42,7,7,6,5,5,5,3,5,5,6,5,5,5,6,5,4,5,6,4,7,6,4,high,-
+PJ Harvey,A Perfect Day Elise,rb:1682700493,7,7,6,4,4,7,4,7,6,8,6,7,4,3,7,5,6,7,8,4,6,8,high,-
+PJ Harvey,Angelene,rb:1682700566,6,7,4,1,2,2,1,2,5,8,7,7,8,2,5,4,5,9,8,4,6,5,high,-
+PJ Harvey,The Community of Hope,rb:1682700536,6,7,4,4,3,5,2,5,5,6,6,5,3,9,6,4,6,8,4,5,5,6,high,-
+PJ Harvey,This Mess We're In (Feat. Thom Yorke),rb:thismesswerein,6,7,6,2,4,4,2,4,4,8,7,8,8,2,7,5,6,9,8,3,7,8,high,-
+Placebo,Meds,rb:867570107,6,8,5,3,5,6,4,6,5,6,7,8,7,2,6,4,5,7,8,4,6,8,high,-
+Placebo,Special Needs,rb:1776200107,7,7,6,3,5,6,4,6,4,7,7,7,8,2,6,4,5,7,4,5,6,7,high,-
+Placebo,The Bitter End,rb:bitterend,7,7,6,5,4,7,4,6,6,5,6,8,4,2,6,4,5,6,5,5,6,5,high,-
+Portishead,The Rip,rb:1710700200,6,8,8,1,1,2,1,2,3,9,7,9,8,3,7,7,6,7,4,3,7,8,high,-
+Prince,1999,rb:1657300086,10,9,9,10,2,7,3,9,3,6,0,6,4,8,6,4,6,4,6,9,8,7,high,-
+Prince,Cream,rb:1657300491,9,8,8,8,2,7,2,9,2,5,0,5,3,8,6,4,5,4,5,6,6,5,high,-
+Prince,I Would Die 4 U,rb:1657300085,9,9,10,9,2,7,2,8,2,6,2,8,4,8,5,4,5,4,7,8,7,5,high,-
+Prince,Let's Go Crazy,rb:1657300084,9,9,8,8,5,8,4,8,5,5,1,5,4,9,8,4,9,4,8,9,8,9,high,-
+Prince,Little Red Corvette,rb:1657300050,8,9,8,7,3,6,3,8,4,6,4,6,5,6,7,4,5,7,6,6,8,7,high,-
+Prince,Purple Rain,rb:1657300646,8,8,10,2,4,5,3,5,5,8,8,10,10,3,8,4,9,8,8,7,8,9,high,-
+Prince,Raspberry Beret,rb:1019701411,9,9,9,6,2,6,2,7,3,5,4,5,4,8,6,4,5,7,7,7,7,6,high,-
+Prince,When Doves Cry,rb:1005400043,10,8,8,8,4,7,3,9,3,7,6,7,6,3,7,8,6,8,8,7,7,8,high,-
+Pulp,F.E.E.L.I.N.G.C.A.L.L.E.D.L.O.V.E,rb:1682700706,5,5,7,3,5,6,4,6,6,9,6,5,4,3,7,5,6,8,8,5,7,9,high,-
+Pulp,I Spy,rb:1682700651,6,6,4,3,5,6,4,6,5,9,8,8,8,3,7,5,6,9,9,5,7,9,high,-
+Pulp,Joyriders,rb:1682700611,6,6,4,5,5,7,4,6,5,6,5,8,3,8,6,4,5,8,4,5,7,6,high,-
+Pulp,Pencil Skirt,rb:1682700626,7,7,4,3,4,5,3,5,4,6,6,6,6,8,6,4,5,8,5,3,7,6,high,-
+Pulp,Pink Glove,rb:1682700721,7,7,5,4,4,6,4,6,5,7,6,7,5,8,6,4,5,7,5,6,7,8,high,-
+Pulp,Razzmatazz,rb:razzmatazz_pulp,7,7,6,4,4,6,4,6,5,6,5,7,6,7,6,4,5,8,8,9,7,7,high,-
+Pulp,Spike Island,rb:1682700687,7,7,6,6,4,6,3,6,5,6,4,6,4,7,6,4,5,7,5,7,7,7,medium,Recent album version
+Queen,Another One Bites the Dust,rb:1005797,10,8,10,8,4,7,4,10,3,5,1,5,3,8,5,4,5,4,6,9,6,4,high,-
+Queen,Crazy Little Thing Called Love,rb:1005659,9,9,9,7,4,6,3,8,3,4,1,8,3,8,5,4,5,4,7,9,7,6,high,-
+Queen,Fat Bottomed Girls,rb:1005800,8,9,8,6,6,7,4,7,5,6,1,6,3,7,6,4,5,4,5,8,6,6,high,-
+Queen,I Want To Break Free (RB3 version),rb:1010064,9,9,9,6,2,6,2,7,4,5,4,8,3,8,6,4,5,5,6,8,7,6,medium,RB3 version
+Queen,Killer Queen (RB3 version),rb:1010063,9,10,8,5,3,6,2,7,4,6,4,8,4,8,8,5,8,7,7,8,9,7,medium,RB3 version
+Queen,Love Of My Life,rb:far_loveofmylifev3,7,9,9,1,0,1,0,1,3,7,8,9,10,2,8,4,8,8,9,5,8,5,high,-
+Queen,Radio Ga Ga,rb:1010203,9,9,10,6,3,6,2,6,4,6,4,7,4,8,6,4,5,6,7,8,7,7,high,-
+Queen,Somebody To Love (RB3 version),rb:1010066,9,8,9,4,4,6,4,6,6,7,6,9,10,3,8,5,9,7,8,8,9,9,medium,RB3 version
+Queen,Stone Cold Crazy,rb:1010198,7,9,3,3,7,9,9,8,6,6,1,7,2,8,7,4,8,4,5,8,6,6,high,-
+Queen,The Show Must Go On,rb:1010206,8,9,10,3,8,7,4,6,5,8,7,9,8,2,7,4,8,7,8,7,8,8,high,-
+Queen,Tie Your Mother Down,rb:1005804,8,8,8,6,6,8,8,8,6,6,1,7,3,8,6,4,5,4,5,7,6,6,high,-
+Queen,Under Pressure (RB3 version),rb:1010060,10,9,10,4,3,7,4,8,4,8,6,9,5,3,8,5,6,7,8,8,8,9,medium,RB3 version
+Queen,We Are the Champions (RB3 version),rb:1010061,9,9,10,3,4,5,4,4,5,7,4,10,5,3,8,4,5,6,8,9,8,8,medium,RB3 version
+Queen,We Will Rock You (RB3 version),rb:1010112,10,10,10,4,3,6,2,6,4,6,1,5,0,9,4,3,4,4,5,9,6,7,medium,RB3 version
+Queen,You're My Best Friend,rb:1010210,8,9,8,5,2,5,2,5,4,5,4,8,4,8,6,4,5,6,8,9,7,6,high,-
+Queens of the Stone Age,3's & 7's,rb:1005009,7,8,6,6,6,8,4,8,6,6,3,6,3,5,7,5,6,5,4,6,7,6,high,-
+Queens of the Stone Age,First It Giveth,rb:1690500667,6,6,3,4,7,8,8,7,6,7,4,6,3,5,7,5,6,6,5,5,7,8,high,-
+Queens of the Stone Age,Go with the Flow,rb:18,8,7,6,5,6,8,4,7,5,6,3,8,3,6,6,4,5,4,5,8,7,5,high,-
+Queens of the Stone Age,I Sat by the Ocean,rb:1000003129,7,8,6,5,5,6,4,6,5,6,5,6,3,6,6,4,5,7,4,6,7,6,high,-
+Queens of the Stone Age,In My Head,rb:1010540,7,8,8,5,5,6,4,6,5,6,4,6,3,6,6,4,5,6,5,6,7,6,high,-
+Queens of the Stone Age,Little Sister,rb:1005008,8,8,7,6,5,8,4,8,6,6,3,7,3,8,6,4,5,4,5,7,7,6,high,-
+Queens of the Stone Age,Make It Wit Chu,rb:1715400140,7,7,6,6,4,4,3,8,4,6,4,5,6,6,6,4,5,6,5,6,7,6,high,-
+Queens of the Stone Age,My God Is The Sun,rb:rb4_msl_qotsamgits,7,6,4,6,6,8,4,8,6,7,3,5,3,6,7,5,8,5,5,7,7,8,high,-
+Queens of the Stone Age,"Sick, Sick, Sick",rb:1005007,7,5,6,6,7,8,8,8,7,7,3,8,3,6,6,4,5,4,5,6,7,6,high,-
+Queens of the Stone Age,Smooth Sailing,rb:1000003131,8,5,6,8,6,8,4,9,6,7,3,6,3,8,7,5,6,5,5,6,7,6,high,-
+Queens of the Stone Age,The Lost Art of Keeping a Secret,rb:LostArtOfKeepingASecretv3,7,7,6,6,5,7,4,7,5,6,4,6,3,6,6,4,5,7,5,5,7,6,high,-
+Queens of the Stone Age,The Way You Used to Do,rb:10645229,7,7,5,8,5,8,4,9,5,6,3,5,3,8,6,4,5,4,5,6,7,6,high,-
+R.E.M.,(Don't Go Back To) Rockville,rb:1694000263,7,7,8,4,3,4,2,5,4,6,6,7,6,8,6,4,5,6,7,5,7,6,high,-
+R.E.M.,Begin the Begin,rb:2053700107,6,8,6,4,6,7,4,6,6,6,4,7,3,6,6,4,5,7,4,6,7,6,high,-
+R.E.M.,Driver 8,rb:1006183,7,7,6,4,3,5,3,5,5,6,5,5,4,6,6,4,5,7,8,6,7,6,high,-
+R.E.M.,Electrolite,rb:1710700275,7,7,4,2,2,2,1,2,4,7,7,8,8,3,6,4,5,8,7,5,7,5,high,-
+R.E.M.,It's the End of the World as We Know It,rb:1006167,7,8,7,6,5,8,4,7,5,6,3,5,4,9,6,4,5,8,6,8,7,6,high,-
+R.E.M.,Losing My Religion,rb:1005451,9,9,8,3,3,4,2,4,4,7,7,7,8,3,7,4,5,8,7,5,8,7,high,-
+R.E.M.,Man on the Moon,rb:1010237,9,9,9,4,3,5,3,5,4,6,6,9,6,8,6,4,5,8,7,8,7,7,high,-
+R.E.M.,Nightswimming,rb:far_nightswimming,7,9,4,1,1,1,0,1,2,8,8,8,10,2,6,4,5,8,9,5,7,4,high,-
+R.E.M.,Orange Crush,rb:29,7,7,5,5,5,7,6,7,6,7,4,7,3,3,6,4,5,7,8,4,7,7,high,-
+R.E.M.,Radio Free Europe,rb:1006184,7,7,6,4,5,5,3,5,6,6,5,5,3,6,6,4,5,4,5,7,7,6,high,-
+R.E.M.,Shiny Happy People,rb:far_shinyhappypeoplev3,9,9,8,7,2,6,3,7,4,5,1,4,4,8,6,4,5,4,6,8,7,6,high,-
+R.E.M.,Stand,rb:1006172,9,9,10,6,3,6,3,7,5,5,1,6,4,9,6,4,5,5,6,7,7,6,high,-
+R.E.M.,Talk About the Passion,rb:talkpassion_rem,6,7,7,3,4,4,2,4,5,7,6,6,5,3,6,4,5,6,5,3,7,4,high,-
+R.E.M.,The One I Love,rb:rb4_msl_remtoil,6,7,4,4,5,7,4,6,6,6,6,8,5,2,6,4,5,7,7,4,7,6,high,-
+R.E.M.,"What's the Frequency, Kenneth?",rb:1006112,8,7,6,5,6,7,4,7,5,6,4,8,3,6,6,4,5,7,5,6,7,6,high,-
+Radiohead,15 Step,rb:1011701690,7,7,4,6,4,7,4,8,4,8,5,7,3,6,8,5,6,6,4,7,7,7,high,-
+Radiohead,Airbag,rb:1026300070,7,5,4,4,5,6,4,6,5,8,6,4,3,7,7,7,6,8,7,6,7,8,high,-
+Radiohead,Bodysnatchers,rb:rhbodysnatchers,7,7,2,5,7,8,8,7,4,7,4,7,3,6,7,5,6,7,4,6,7,7,high,-
+Radiohead,Everything in Its Right Place,rb:1663300258,7,7,4,7,3,6,4,6,3,9,6,8,5,5,7,8,7,3,5,5,7,7,high,-
+Radiohead,Exit Music (For a Film),rb:1026300072,6,4,3,1,4,6,4,6,7,9,9,10,10,2,8,5,6,9,9,2,7,10,high,-
+Radiohead,Fake Plastic Trees,rb:1663300230,9,8,8,2,3,6,4,5,7,8,8,8,10,3,7,4,5,8,7,3,7,9,high,-
+Radiohead,I Might Be Wrong,rb:o192825172,7,9,4,5,6,7,4,8,6,8,6,7,3,5,7,5,6,7,4,5,7,6,high,-
+Radiohead,Idioteque,rb:1663300284,7,6,3,8,4,7,4,8,4,9,6,6,3,3,7,8,7,6,8,5,7,8,high,-
+Radiohead,Just,rb:RH_Justv3,8,8,8,5,6,8,8,7,7,7,5,8,3,5,7,5,8,8,4,5,7,9,high,-
+Radiohead,Karma Police,rb:1026300074,9,9,4,2,4,5,3,5,6,8,8,7,8,3,7,5,6,8,7,5,7,8,high,-
+Radiohead,Knives Out,rb:1710700201,6,6,3,3,3,5,3,5,4,9,7,8,6,3,7,5,6,7,8,5,7,4,high,-
+Radiohead,Let Down,rb:1026300073,7,7,7,3,4,5,3,5,5,9,8,9,8,3,7,5,6,8,8,6,8,8,high,-
+Radiohead,Lucky,rb:1026300080,6,9,4,3,5,6,4,6,5,9,8,8,8,3,7,5,6,7,7,6,7,8,high,-
+Radiohead,My Iron Lung,rb:1005025,7,7,5,4,5,8,8,7,6,8,6,9,3,5,7,5,6,8,4,6,7,9,high,-
+Radiohead,No Surprises,rb:1026300079,8,9,8,1,1,2,0,1,4,8,9,9,8,3,7,4,5,8,8,3,7,3,high,-
+Radiohead,Optimistic,rb:1663300282,7,8,4,5,5,6,4,6,6,9,7,7,3,5,7,5,6,7,4,6,7,7,high,-
+Radiohead,Reckoner,rb:reckonerv19,6,7,5,3,4,4,2,9,4,9,7,8,7,3,7,5,6,6,7,5,7,7,high,-
+Radiohead,Street Spirit (Fade Out),rb:1663300243,8,8,7,2,2,3,1,2,4,9,9,8,8,3,7,5,6,8,7,3,7,6,high,-
+Radiohead,The Bends,rb:1663300229,7,8,6,4,6,7,4,6,5,7,6,8,3,6,6,4,5,7,4,6,7,7,high,-
+Radiohead,The National Anthem,rb:1663300279,6,8,2,6,5,8,4,8,5,10,6,8,3,5,7,9,7,7,4,3,7,8,high,-
+Radiohead,Weird Fishes / Arpeggi,rb:1978100029,7,7,4,4,4,5,3,8,4,9,7,7,7,3,7,5,8,7,7,5,7,8,high,-
+Ramones,I Don't Wanna Go Down to the Basement,rb:2138460040,6,8,3,5,6,8,8,7,7,6,3,5,3,8,4,4,5,5,4,8,7,4,high,-
+Ramones,Rock 'n' Roll High School,rb:1005868,7,8,9,5,6,8,8,7,6,5,1,7,3,8,4,4,5,4,5,8,7,4,high,-
+Ramones,Theme from Spiderman,rb:1005700170,8,9,8,6,6,8,8,7,6,5,1,6,3,9,4,4,5,3,5,10,7,4,high,-
+Razorlight,In The Morning,rb:1649900349,7,7,6,6,4,6,3,6,5,5,4,6,3,7,6,4,5,5,5,7,7,6,high,-
+Red Hot Chili Peppers,Breaking the Girl,rb:1005245,7,7,5,3,4,5,3,5,5,8,7,7,7,3,7,5,7,7,8,5,7,7,high,-
+Red Hot Chili Peppers,By the Way,rb:1010363,9,8,9,6,6,8,4,8,5,6,4,7,3,6,6,4,5,7,5,8,7,8,high,-
+Red Hot Chili Peppers,Californication,rb:1010365,8,8,7,3,4,4,2,4,5,7,7,6,7,3,6,4,5,8,8,4,7,6,high,-
+Red Hot Chili Peppers,Can't Stop,rb:1844200091,9,9,9,8,6,8,4,9,5,6,1,8,3,7,6,4,5,7,5,8,7,6,high,-
+Red Hot Chili Peppers,Otherside,rb:1010366,8,9,6,3,5,6,4,6,6,7,7,7,7,3,7,4,5,8,8,4,7,6,high,-
+Red Hot Chili Peppers,Parallel Universe,rb:1010368,8,8,4,4,6,8,8,7,6,8,6,7,3,6,7,5,6,6,4,6,7,8,high,-
+Red Hot Chili Peppers,Road Trippin',rb:1788700026,7,7,5,1,0,1,0,1,3,7,7,4,7,3,6,4,5,7,6,4,7,3,high,-
+Red Hot Chili Peppers,Scar Tissue,rb:1010367,8,8,8,3,4,4,2,4,5,7,7,6,3,6,6,4,7,6,5,6,7,6,high,-
+Red Hot Chili Peppers,Snow ((Hey Oh)),rb:1005160,9,8,9,5,4,7,4,6,6,7,6,7,3,6,6,4,8,6,5,7,7,6,high,-
+Red Hot Chili Peppers,Suck My Kiss,rb:1005243,8,7,5,9,6,8,7,9,6,6,1,7,3,8,6,4,5,4,4,6,7,6,high,-
+Red Hot Chili Peppers,Tell Me Baby,rb:1005159,8,7,5,7,5,8,4,8,5,6,3,6,3,8,6,4,5,5,5,7,7,6,high,-
+Red Hot Chili Peppers,Under the Bridge,rb:1005238,8,8,8,2,2,4,2,4,6,7,8,9,8,3,7,4,5,8,8,6,7,8,high,-
+Ride,Dreams Burn Down,rb:2047000396,6,5,2,4,6,6,4,6,6,10,7,7,7,2,7,5,6,6,4,3,7,8,high,-
+Ride,Kaleidoscope,rb:2047000398,6,6,3,4,5,6,4,6,6,8,6,8,4,6,7,5,6,6,4,6,7,7,high,-
+Ride,Seagull,rb:2047000410,7,5,4,4,6,7,4,6,6,9,6,7,4,6,7,5,6,6,4,6,7,7,high,-
+Ride,Taste,rb:894598552,7,6,4,4,5,6,4,6,6,9,6,6,4,6,7,5,6,6,5,6,7,5,high,-
+Robbie Williams,Feel,rb:feel_robbie,8,8,7,3,3,4,2,4,4,7,7,8,8,3,7,4,5,7,7,6,7,7,high,-
+Robbie Williams,Let Me Entertain You,rb:1000000021,8,9,9,7,5,8,4,7,6,5,1,8,3,8,6,4,5,4,5,8,7,6,high,-
+Robbie Williams,Rock DJ,rb:108192794,9,8,8,9,3,8,3,8,4,5,1,6,3,8,6,4,5,4,5,8,7,6,high,-
+Roy Orbison,Crying,rb:1657300960,8,9,8,1,3,2,1,2,5,8,8,10,10,2,7,4,5,8,8,6,9,8,high,-
+Roy Orbison,"Oh, Pretty Woman",rb:1005396,10,9,10,6,3,6,2,6,4,5,1,5,3,8,5,4,5,4,6,8,7,6,medium,In Dreams recording credited
+Roy Orbison,Only the Lonely (Know the Way I Feel),rb:1010260,9,10,9,3,2,3,1,3,4,6,7,6,7,6,6,4,5,6,7,5,7,6,medium,In Dreams recording credited
+Roy Orbison,You Got It,rb:1005393,8,9,8,5,3,5,3,5,4,5,4,5,4,8,6,4,5,6,6,8,7,5,high,-
+Royal Blood,Come On Over,rb:RC_RB_COO,8,8,9,6,7,8,8,8,6,6,3,7,3,5,6,4,5,5,4,8,7,5,high,-
+Royal Blood,How Did We Get So Dark?,rb:1839600157,8,7,7,6,6,8,4,7,6,6,4,8,3,6,6,4,5,6,4,6,7,6,high,-
+Royal Blood,Little Monster,rb:1695504959,8,7,7,6,7,8,8,8,6,4,2,6,3,5,5,3,4,5,4,6,5,6,high,-
+Royal Blood,Loose Change,rb:RC_RB_LC,7,7,6,6,6,7,7,8,6,4,2,6,3,5,5,3,4,5,4,6,5,6,high,-
+Royal Blood,Out of the Black,rb:1678400219,8,7,6,4,9,9,9,8,6,6,2,9,3,5,4,3,5,4,4,7,3,7,high,-
+Royal Blood,Ten Tonne Skeleton,rb:1787300001,7,7,6,6,6,8,8,8,6,5,3,6,3,6,5,3,4,6,4,7,6,6,high,-
+Sam Cooke,A Change Is Gonna Come,rb:1649900122,7,7,4,1,3,3,0,1,5,8,9,10,10,2,7,3,5,9,9,6,9,6,high,-
+Sam Cooke,Wonderful World,rb:1675600603,9,9,9,4,1,4,1,6,2,3,1,6,4,8,4,3,4,6,7,4,7,4,high,-
+Sam Cooke,You Send Me,rb:1675600604,8,9,9,2,1,3,1,3,2,3,4,6,6,6,5,3,5,6,7,5,7,4,high,-
+Silver Jews,Blue Arrangements,rb:bluearrangements_sj_rb3co,6,6,4,4,4,4,1,3,6,6,6,7,7,8,5,4,5,9,9,7,5,5,high,-
+Silver Jews,Honk If You're Lonely,rb:honkifyourlonely_sj_rb3co,6,6,4,4,3,3,1,4,5,5,5,5,7,8,5,4,5,9,7,6,5,4,high,-
+Silver Jews,K-Hole,rb:khole_sj,6,6,5,3,5,6,5,5,6,7,6,6,8,7,5,4,5,9,8,3,5,6,high,-
+Simon & Garfunkel,Bridge over Troubled Water,rb:1128800071,8,8,10,1,2,4,3,4,5,8,8,10,10,3,8,4,6,8,8,9,9,9,high,-
+Simon & Garfunkel,Cecilia,rb:1004200009,10,9,8,6,2,6,2,8,4,3,3,8,4,8,7,5,6,4,6,8,7,5,high,-
+Simon & Garfunkel,The Boxer,rb:1967100116,8,8,8,1,4,3,1,2,5,7,7,8,8,3,6,4,5,10,9,5,7,8,high,-
+Simon & Garfunkel,The Only Living Boy in New York,rb:onlylivingboyny,7,8,6,2,3,3,1,2,4,8,7,9,7,7,6,4,5,7,8,7,8,7,high,-
+Simon & Garfunkel,The Sounds of Silence,rb:1005856,9,9,9,2,3,3,1,3,4,7,7,9,8,2,7,4,5,10,9,6,7,5,high,Electric Sounds of Silence album version
+Siouxsie and The Banshees,Cities in Dust,rb:1010029,8,8,7,6,5,7,4,7,6,8,3,5,3,8,6,5,6,6,5,6,7,6,high,-
+Siouxsie and The Banshees,Hong Kong Garden,rb:1005280,8,9,6,7,4,7,4,7,5,5,2,5,3,8,7,5,6,6,5,7,7,6,high,-
+Siouxsie and The Banshees,Spellbound,rb:857247423,8,7,6,7,6,8,4,8,5,8,2,7,3,7,7,5,7,6,4,6,7,7,high,-
+Sir Chloe,Animal,rb:1710700379,7,7,6,4,5,6,3,6,5,7,5,7,6,5,5,4,5,6,5,5,5,5,high,-
+Sir Chloe,Sedona,rb:1710700394,6,8,3,4,4,6,3,6,5,7,5,6,6,6,5,4,5,6,5,5,5,5,medium,-
+Sir Chloe,Too Close,rb:1710700389,6,7,3,4,6,6,4,6,5,7,6,6,6,3,5,4,5,6,4,5,5,6,medium,-
+Sir Chloe,Walk You Home,rb:1710700381,6,7,4,3,4,4,2,3,4,6,6,7,6,5,5,4,5,6,5,5,5,5,medium,-
+Slowdive,40 Days,rb:2047000323,5,6,3,4,6,6,4,6,6,9,7,7,4,6,6,5,6,6,4,5,6,6,high,-
+Slowdive,Alison,rb:2047000328,6,7,5,3,5,5,3,5,6,9,7,6,4,6,6,4,5,6,4,5,6,5,high,-
+Slowdive,Machine Gun,rb:1663300259,5,6,3,2,5,4,3,5,6,10,7,6,7,3,6,5,6,6,4,3,6,6,high,-
+Slowdive,Sugar for the Pill,rb:2047000285,7,7,4,3,3,4,2,5,3,9,7,8,7,6,6,4,5,6,5,4,6,5,high,-
+Slowdive,When the Sun Hits,rb:1663300262,7,8,6,3,6,6,4,6,5,10,7,9,8,2,6,5,6,6,4,6,7,8,high,-
+Snow Patrol,Chasing Cars,rb:1129700119,8,9,8,2,2,3,2,3,4,6,6,9,8,3,6,4,5,7,7,5,6,8,high,-
+Sonic Youth,Dirty Boots,rb:SYDirtyBootsFB,7,6,4,3,6,6,4,6,7,9,6,8,3,6,7,7,6,6,4,6,6,8,high,-
+Sonic Youth,Schizophrenia,rb:SYSchizophrenia,6,5,2,2,6,5,3,5,6,9,7,7,7,3,6,7,7,7,8,4,5,8,high,-
+Sonic Youth,Superstar,rb:1710700086,6,7,5,1,5,4,4,4,6,9,8,6,8,3,7,6,7,7,7,2,5,7,high,Sonic Youth cover with feedback and whispered vocals
+Sonic Youth,Teen Age Riot,rb:315,7,7,4,4,6,6,4,6,6,9,6,7,3,6,7,8,8,6,5,8,7,8,high,-
+Spoon,Don't Make Me a Target,rb:1715400481,7,8,6,4,5,7,4,7,6,6,6,5,3,6,6,4,6,7,4,5,6,7,high,-
+Spoon,Don't You Evah,rb:1006061,8,7,3,6,5,7,3,9,5,5,4,5,3,8,6,4,6,3,5,6,6,5,high,-
+Spoon,The Hardest Cut,rb:1715400772,8,7,5,6,6,7,8,8,6,6,3,5,3,7,6,5,6,4,4,6,6,6,high,-
+Squeeze,Cool for Cats,rb:266,9,8,9,6,3,6,3,7,5,4,2,4,4,9,6,4,6,9,7,7,5,5,high,-
+St. Vincent,Huey Newton,rb:StVincent_HueyNewton,7,8,7,3,6,6,4,7,6,9,6,7,3,5,7,8,7,8,7,5,6,9,high,-
+St. Vincent,Los Ageless,rb:1710700158,8,7,6,8,4,7,4,8,6,9,5,7,4,7,6,6,7,8,6,5,6,8,high,-
+St. Vincent,Regret,rb:1694000344,6,5,6,4,5,6,4,6,6,8,6,7,4,5,7,5,6,7,8,5,6,7,high,-
+Steely Dan,Aja,rb:1965201631,7,8,3,6,3,5,3,9,0,8,4,5,4,5,9,5,10,7,8,4,7,8,high,-
+Steely Dan,Deacon Blues,rb:1965201633,7,7,5,4,3,4,2,8,2,7,7,6,7,8,8,4,9,8,9,6,7,6,high,-
+Steely Dan,Dirty Work,rb:1965200069,8,8,7,6,2,5,2,7,3,5,6,7,6,5,6,4,6,6,7,6,8,5,high,-
+Steely Dan,My Old School,rb:1005548,8,8,7,7,3,7,4,9,4,4,4,7,4,7,6,5,9,7,8,7,8,7,high,-
+Steely Dan,Reelin' In the Years,rb:RitYv1,9,9,6,6,3,7,3,8,4,4,4,6,4,7,6,4,9,7,8,6,7,6,high,-
+Steely Dan,Rikki Don't Lose That Number,rb:o12554673,8,8,7,6,3,5,2,7,3,5,4,5,7,8,6,4,8,7,6,5,7,5,high,-
+Stevie Ray Vaughan and Double Trouble,Love Struck Baby,rb:1005449,8,8,5,6,6,7,4,8,6,4,1,6,3,8,6,3,9,3,4,7,7,5,high,-
+Stevie Ray Vaughan and Double Trouble,Pride and Joy,rb:1005448,8,8,5,7,6,7,4,9,6,4,1,5,3,8,6,3,10,4,4,8,7,5,high,-
+Stevie Wonder,Higher Ground,rb:1010405,9,8,8,8,4,7,4,10,5,4,1,5,3,8,6,4,7,6,8,7,7,5,high,-
+Stevie Wonder,I Wish,rb:1010409,9,9,8,8,4,7,4,10,4,4,1,7,4,9,6,4,9,7,7,9,8,6,high,-
+Stevie Wonder,Isn't She Lovely,rb:1000000300,9,9,8,8,2,6,3,9,3,4,1,6,6,9,6,4,7,6,6,10,9,6,high,-
+Stevie Wonder,Living for the City,rb:1010407,8,9,4,8,8,7,4,9,6,6,4,9,3,9,7,5,7,10,9,4,8,9,high,-
+Stevie Wonder,My Cherie Amour,rb:1000000291,8,9,8,5,2,4,2,6,2,4,4,4,6,9,6,4,6,6,7,8,9,5,high,-
+Stevie Wonder,"Signed, Sealed, Delivered, I'm Yours",rb:1000000306,10,9,9,8,3,7,3,9,4,4,0,10,3,9,6,4,5,6,8,9,8,6,high,-
+Stevie Wonder,Sir Duke,rb:1010408,10,9,9,9,3,7,4,10,5,4,0,7,4,9,7,5,10,5,8,10,9,7,high,-
+Sublime,Badfish,rb:subbaddrumsonly,8,8,6,6,3,5,2,8,4,4,4,6,4,8,5,4,5,6,6,6,6,5,high,-
+Sublime,Santeria,rb:1010609,9,8,9,6,5,6,3,8,5,4,4,6,4,8,6,4,5,7,7,6,7,6,high,-
+Sublime,What I Got,rb:1010588,9,9,10,6,4,6,2,8,4,4,1,6,4,8,6,4,5,6,7,8,6,5,high,-
+Sublime,Wrong Way,rb:1010610,8,9,7,8,5,8,4,8,6,5,3,6,3,8,6,4,5,7,6,7,7,6,high,-
+Suede,Heroine,rb:heroine_su,7,7,5,4,6,6,4,6,6,7,6,8,3,6,7,4,5,7,4,6,7,7,high,-
+Suede,My Insatiable One,rb:myinsatiableone,7,7,5,4,6,6,4,6,7,6,6,7,3,6,7,4,5,7,4,6,7,7,high,-
+Suede,She Still Leads Me On,rb:shestillleads_su,7,7,7,5,6,7,4,6,6,7,6,7,8,3,7,4,5,9,7,7,7,7,high,-
+Suede,To the Birds,rb:tothebirds_suede,7,6,3,4,6,6,4,6,7,8,7,9,7,3,7,5,6,7,4,6,7,8,high,-
+Supergrass,Alright,rb:1152100170,10,5,4,6,4,6,3,7,4,5,1,5,4,8,6,4,5,6,7,10,10,6,high,-
+Supertramp,Dreamer,rb:2130928945,9,9,10,6,4,6,2,6,4,5,3,5,3,8,7,5,6,4,6,7,7,8,high,-
+Supertramp,Give A Little Bit,rb:2138848896,8,9,9,4,2,4,2,4,4,5,4,6,4,6,6,4,5,6,6,7,7,5,high,-
+Supertramp,Take the Long Way Home,rb:2139547805,8,8,8,6,3,6,2,7,4,6,4,7,4,6,7,5,6,6,6,6,8,6,high,-
+T. Rex,Bang a Gong,rb:1005006,9,8,6,6,6,7,4,9,5,6,1,5,3,8,5,4,5,4,5,8,6,5,high,-
+T. Rex,Children of the Revolution,rb:1006135,8,9,9,6,5,7,4,8,5,6,1,5,3,7,5,4,5,4,4,7,6,6,high,-
+T. Rex,Jeepster,rb:1006119,8,8,7,6,5,7,4,9,5,6,1,4,3,8,5,4,5,4,4,7,6,5,high,-
+T. Rex,Ride a White Swan,rb:775,8,8,5,5,3,5,2,7,4,5,1,6,3,8,5,4,5,4,4,7,6,5,high,-
+Talking Heads,And She Was,rb:1005638,8,8,9,6,3,6,2,7,3,5,3,5,3,8,6,4,5,5,6,8,7,6,high,-
+Talking Heads,Burning Down the House,rb:1010047,9,9,8,9,5,8,4,9,5,6,1,7,3,8,7,5,6,4,5,8,7,6,high,-
+Talking Heads,Crosseyed and Painless,rb:1005778,7,6,3,9,5,8,4,10,5,8,1,5,3,9,8,8,8,6,4,6,6,7,high,-
+Talking Heads,Girlfriend Is Better,rb:1005776,8,7,6,9,5,8,4,9,4,7,3,7,3,8,7,5,6,5,4,6,7,6,high,-
+Talking Heads,Once in a Lifetime,rb:1005770,9,8,9,8,4,8,4,10,4,7,3,6,3,9,8,8,8,8,9,7,7,7,high,-
+Talking Heads,Psycho Killer,rb:302,9,8,7,7,4,7,4,8,4,7,3,7,3,7,7,5,6,7,5,7,7,7,high,-
+Talking Heads,Pulled Up,rb:1715400672,7,7,6,6,5,7,4,7,5,6,3,6,4,8,6,5,6,4,6,6,7,6,high,-
+Talking Heads,Take Me to the River,rb:1005631,8,8,8,8,4,8,4,9,3,7,3,7,4,7,7,5,6,6,7,7,7,6,high,-
+Talking Heads,Wild Wild Life,rb:2053700042,8,8,6,8,3,7,4,8,3,6,1,3,4,7,6,4,5,5,5,7,7,6,high,-
+Tears For Fears,Change,rb:1818400003,7,8,5,7,3,6,3,8,4,7,4,5,3,7,6,5,6,6,4,7,6,6,high,-
+Tears for Fears,Head Over Heels,rb:1010377,9,8,8,7,3,6,3,7,4,8,6,8,7,7,7,5,6,6,7,5,8,7,high,-
+Tears For Fears,Mad World,rb:1005600005,8,8,6,6,3,6,3,7,4,8,8,8,7,7,6,5,6,7,7,3,7,6,high,-
+Tears For Fears,Pale Shelter,rb:1967100203,8,8,7,6,3,6,3,7,4,8,7,7,7,7,7,5,6,6,7,5,7,6,high,-
+Tears for Fears,Shout,rb:1010378,9,8,10,7,4,7,4,7,4,8,4,8,3,7,7,5,6,5,7,7,7,8,high,-
+Tears For Fears,Sowing the Seeds of Love,rb:1005600006,8,8,7,6,3,6,3,7,4,6,4,5,4,8,8,5,6,6,7,8,9,8,high,-
+Teenage Fanclub,December,rb:december_teenage,6,7,4,3,3,5,3,5,4,6,6,7,7,4,6,4,5,7,4,4,6,5,high,-
+Teenage Fanclub,Hang On,rb:hangon_tfc,7,6,5,4,4,6,4,6,5,7,6,6,7,5,7,5,6,7,4,4,6,8,high,-
+Teenage Fanclub,Metal Baby,rb:1682700780,6,6,5,4,4,6,4,6,5,6,4,7,3,8,6,4,5,5,4,6,6,5,high,-
+Television,Marquee Moon,rb:1788700110,7,6,2,4,6,7,4,6,7,8,5,8,3,2,8,6,10,6,4,5,8,9,high,-
+The Allman Brothers Band,Melissa,rb:1000001192,7,6,7,2,2,2,1,2,4,6,7,8,7,6,6,4,5,7,7,5,7,6,high,-
+The Allman Brothers Band,Midnight Rider,rb:1005538,8,8,7,4,4,4,2,8,5,6,6,7,3,6,6,4,5,6,4,6,7,5,high,-
+The Allman Brothers Band,Ramblin' Man,rb:304,8,8,9,6,4,6,3,8,5,5,4,7,3,8,7,4,8,5,7,8,7,6,high,-
+The Animals,Don't Let Me Be Misunderstood,rb:ANDontLetMeBeMisunderstoov3,9,9,9,4,4,5,3,5,5,6,6,9,7,6,6,4,5,7,4,5,7,6,high,-
+The Animals,House of the Rising Sun,rb:1005400028,9,9,10,3,5,6,4,5,6,7,8,9,8,2,7,4,5,7,8,6,7,8,high,-
+The Animals,We Gotta Get out of This Place,rb:1657300578,9,8,9,4,4,6,4,6,5,6,6,8,8,6,6,4,5,7,7,7,7,7,high,-
+The Beach Boys,Barbara Ann,rb:far_barbaraannv2,10,9,10,6,1,6,2,6,7,3,1,5,4,9,5,4,5,4,5,10,10,3,high,-
+The Beach Boys,California Girls,rb:far_californiagirlsv2,9,9,8,6,2,6,2,7,4,5,1,6,4,9,7,5,6,6,7,8,9,7,high,-
+The Beach Boys,Don't Worry Baby,rb:1005600503,8,9,9,3,2,4,2,4,4,6,6,8,7,6,7,5,6,6,7,6,9,6,high,-
+The Beach Boys,"Fun, Fun, Fun",rb:far_funfunfunv4,9,9,8,6,3,6,3,7,4,5,1,5,3,9,5,4,5,4,7,10,10,5,high,-
+The Beach Boys,God Only Knows,rb:1005600388,8,9,9,2,2,4,2,4,3,7,6,7,9,8,8,5,6,6,7,7,10,7,high,-
+The Beach Boys,Good Vibrations (Original Version),rb:1690500798,10,8,7,4,2,6,3,6,4,8,4,7,4,9,9,9,8,5,6,10,9,9,high,-
+The Beach Boys,"Help Me, Ronda",rb:far_helpmerondav4,8,9,6,6,3,6,2,7,4,5,1,7,3,8,7,5,6,5,6,8,10,5,medium,Today! version indicated
+The Beach Boys,Sloop John B,rb:1005600393,9,10,10,5,2,5,2,6,4,6,6,6,7,8,7,5,6,6,7,8,9,7,high,-
+The Beach Boys,Surfin' USA,rb:far_surfinusav2,9,9,9,6,3,6,3,7,4,4,1,5,3,9,5,4,5,4,7,10,7,5,high,-
+The Beach Boys,Wouldn't It Be Nice,rb:1005600399,10,9,8,5,3,5,3,6,4,6,4,7,4,9,8,5,6,6,9,10,10,7,high,-
+The Beatles,A Day In The Life,rb:1005700002,6,6,3,1,5,4,2,4,4,9,7,7,7,3,9,10,8,9,9,6,8,10,high,-
+The Beatles,A Hard Day's Night,rb:1005700003,10,9,3,6,3,6,3,7,4,4,1,5,3,8,6,4,5,4,7,9,8,5,high,-
+The Beatles,All My Loving,rb:1005700084,9,10,10,5,2,5,2,6,4,4,1,5,4,8,6,4,5,4,7,9,9,5,high,-
+The Beatles,All You Need Is Love,rb:1005700004,9,10,10,5,2,5,2,5,4,6,1,5,4,9,7,5,6,6,8,9,10,7,high,-
+The Beatles,Back In The U.S.S.R.,rb:1005700006,8,8,4,6,4,7,4,7,4,5,1,8,3,9,6,4,5,4,8,9,6,5,high,-
+The Beatles,Blackbird,rb:1005700085,8,9,9,0,0,1,0,1,3,7,6,5,9,9,5,4,5,7,8,3,5,4,high,-
+The Beatles,Can't Buy Me Love,rb:1005700011,9,8,9,6,3,6,3,7,4,4,1,6,3,8,5,4,5,4,7,9,10,5,high,-
+The Beatles,Come Together,rb:1005700013,9,10,10,7,4,6,3,9,5,6,3,7,3,8,6,5,6,6,4,7,6,6,high,-
+The Beatles,Day Tripper,rb:1005700014,9,8,8,6,4,7,3,8,4,5,1,5,3,8,6,4,5,4,6,8,6,5,high,-
+The Beatles,Drive My Car,rb:1005700018,9,8,9,6,3,6,3,8,4,5,1,5,3,9,6,4,5,4,6,8,6,5,high,-
+The Beatles,Eight Days A Week,rb:1005700019,9,9,9,5,2,5,2,6,4,4,1,4,3,9,6,4,5,4,7,9,10,5,high,-
+The Beatles,For No One,rb:ohfornoone,7,9,3,1,1,2,0,1,3,7,8,8,8,5,7,5,6,8,9,3,9,6,high,-
+The Beatles,Get Back,rb:1005700021,9,9,9,6,4,7,3,8,4,5,1,5,3,8,6,4,5,4,6,8,6,5,high,-
+The Beatles,Got To Get You Into My Life,rb:1853800355,9,9,9,6,4,7,3,8,4,5,1,6,4,8,7,5,6,5,7,9,8,6,high,-
+The Beatles,Happiness Is a Warm Gun,rb:1715400389,7,8,3,4,7,7,4,7,6,8,6,8,5,6,9,8,7,7,8,5,7,9,high,-
+The Beatles,Help!,rb:1005700087,10,9,10,5,3,6,3,6,4,5,4,8,3,8,6,4,5,6,7,8,9,6,high,-
+The Beatles,Helter Skelter,rb:1005700028,8,8,3,3,8,9,8,8,8,7,2,7,3,6,6,5,6,4,4,8,5,8,high,-
+The Beatles,Hey Jude,rb:11835HeyJude_v1,10,8,10,3,3,5,3,5,4,7,6,5,10,7,7,5,6,6,8,10,8,8,high,-
+The Beatles,I Am The Walrus,rb:1005700032,8,6,4,4,5,6,4,6,6,9,6,8,5,8,8,9,8,9,8,6,8,9,high,-
+The Beatles,I Saw Her Standing There,rb:1005700038,9,9,10,6,4,7,3,8,4,5,1,5,3,9,5,4,5,4,6,9,6,5,high,-
+The Beatles,I Want To Hold Your Hand,rb:1005700041,10,10,9,5,3,6,3,7,5,5,1,5,3,9,6,4,5,4,7,9,8,5,high,-
+The Beatles,I Want You (She's So Heavy),rb:1005700042,8,6,3,3,8,8,7,8,6,8,5,5,8,3,7,6,7,6,4,5,7,9,high,-
+The Beatles,I've Got A Feeling,rb:1005700039,8,7,10,5,5,7,4,8,6,7,4,7,3,8,7,5,6,6,7,8,7,6,high,-
+The Beatles,In My Life,rb:1005700037,8,9,5,2,1,2,1,2,3,7,7,6,8,6,7,5,6,8,7,6,9,7,high,-
+The Beatles,Let It Be,rb:1005700090,9,9,9,2,2,4,2,4,4,7,6,6,8,5,6,4,5,7,8,8,9,8,high,-
+The Beatles,Lucy In The Sky With Diamonds,rb:1005700045,8,8,10,4,3,5,3,5,4,8,4,8,4,9,8,8,7,7,8,6,8,7,high,-
+The Beatles,Michelle,rb:1005700048,8,9,7,2,2,2,1,2,3,7,6,5,7,5,7,5,6,6,7,4,9,6,high,-
+The Beatles,Norwegian Wood (This Bird Has Flown),rb:1005700050,8,8,7,2,2,2,1,2,3,7,6,5,7,5,6,5,6,7,8,4,8,5,high,-
+The Beatles,Nowhere Man,rb:1005700051,8,9,7,3,2,4,2,4,3,7,6,6,7,5,7,5,6,7,7,5,9,7,high,-
+The Beatles,Oh! Darling,rb:1005700053,8,8,7,2,3,6,3,5,5,7,7,9,10,3,7,5,8,6,7,5,7,8,high,-
+The Beatles,Paperback Writer,rb:1005700054,9,9,8,6,4,6,3,8,5,5,1,5,3,9,6,4,5,4,6,7,7,6,high,-
+The Beatles,Penny Lane,rb:1853800380,10,9,10,4,2,5,2,5,4,5,4,5,4,9,8,5,6,8,6,9,9,8,high,-
+The Beatles,Rain,rb:oh_rain,7,9,7,4,4,6,3,8,5,7,5,6,4,8,7,7,6,6,6,6,7,7,high,-
+The Beatles,Revolution,rb:1005700057,9,9,8,6,7,8,8,7,7,6,3,8,3,8,6,4,5,7,5,7,7,7,high,-
+The Beatles,Something,rb:1005700065,8,8,10,2,2,4,2,4,4,7,6,7,9,6,7,4,8,6,7,7,10,8,high,-
+The Beatles,Taxman,rb:1005700068,8,8,7,6,4,7,4,8,4,6,3,5,3,9,6,4,5,7,5,6,7,6,high,-
+The Beatles,Ticket To Ride,rb:1005700072,9,8,7,5,4,6,4,8,4,6,4,8,4,8,6,4,5,5,7,6,8,7,high,-
+The Beatles,While My Guitar Gently Weeps,rb:1005700049,8,8,8,3,3,5,3,5,4,8,8,6,8,4,8,5,9,6,8,5,8,8,high,-
+The Beatles,Yesterday,rb:1005700095,9,10,8,0,0,1,0,1,3,7,8,8,10,2,7,4,5,8,7,3,10,5,high,-
+The Black Keys,Gotta Get Away,rb:1674700019,7,8,6,5,5,6,3,5,5,5,4,5,3,8,6,4,5,5,4,7,6,5,high,-
+The Black Keys,Howlin' for You,rb:1010576,9,8,10,7,6,7,3,8,5,6,1,5,3,8,6,4,5,4,4,6,6,5,high,-
+The Black Keys,I Got Mine,rb:1005953,8,7,6,6,7,8,8,8,6,6,1,6,3,6,6,4,5,4,4,6,6,6,high,-
+The Black Keys,Little Black Submarines,rb:RLCHZLITTLEBLACKSUBMARINE,8,7,7,3,6,6,4,6,6,8,6,9,7,2,7,4,5,7,8,4,7,10,high,-
+The Black Keys,Lonely Boy,rb:1010531,9,9,9,7,5,8,4,8,6,5,1,5,3,8,6,4,5,4,5,8,6,6,high,-
+The Black Keys,Your Touch,rb:1006150,8,7,8,6,6,8,8,8,6,7,1,6,3,8,6,4,5,4,4,6,6,5,high,-
+The Breeders,Cannonball,rb:cannonballv11,9,8,7,7,6,8,4,8,6,7,3,6,3,8,7,5,6,6,5,7,7,7,high,-
+The Breeders,Glorious,rb:1710700295,5,5,4,4,5,7,4,6,6,8,5,7,6,5,6,5,6,6,4,3,7,6,high,-
+The Breeders,Saints,rb:1715400451,7,7,6,5,5,7,4,6,6,7,4,5,4,6,6,4,5,6,4,6,7,6,high,-
+The Byrds,My Back Pages,rb:1682700509,7,8,8,3,2,4,2,4,4,7,6,7,7,7,6,4,5,8,9,5,7,6,high,-
+The Byrds,Turn! Turn! Turn! (To Everything There is a Season),rb:turnturnturn,9,9,9,3,3,5,2,5,4,7,6,5,4,8,6,4,5,9,8,8,8,6,high,-
+The Cars,Bye Bye Love,rb:1005115,8,8,6,5,4,6,4,6,4,6,4,5,3,8,6,4,5,6,5,7,7,6,high,-
+The Cars,Good Times Roll,rb:1005121,8,8,8,7,4,7,3,7,4,5,3,6,4,8,6,4,5,5,5,7,7,6,high,-
+The Cars,Moving in Stereo,rb:1005114,7,8,7,6,4,6,3,6,4,9,4,5,4,7,7,5,6,6,4,6,7,7,high,-
+The Cars,My Best Friend's Girl,rb:1005120,9,9,9,6,4,7,3,8,4,5,3,5,3,8,6,4,5,6,5,7,7,5,high,-
+The Clash,Brand New Cadillac,rb:1010140,8,9,10,6,6,8,8,8,8,6,1,5,3,8,6,4,5,3,4,7,7,5,high,-
+The Clash,Clampdown,rb:1010150,8,7,7,6,6,8,4,7,6,6,4,8,3,7,7,5,6,9,8,7,7,7,high,-
+The Clash,Complete Control,rb:1005053,8,7,7,5,7,8,8,7,8,6,3,8,3,6,6,4,5,9,4,8,7,7,high,-
+The Clash,I Fought the Law,rb:1005023,9,8,9,5,5,8,8,7,6,6,1,6,3,8,6,4,5,8,6,8,7,4,high,-
+The Clash,Lost in the Supermarket,rb:1010152,8,8,8,5,3,5,3,5,5,6,6,8,7,8,6,4,5,8,8,5,7,6,high,-
+The Clash,Rock the Casbah,rb:1010238,10,9,9,9,4,7,4,9,4,6,3,5,3,8,7,5,6,8,5,7,7,6,high,-
+The Clash,Rudie Can't Fail,rb:1010147,8,8,8,7,5,7,4,8,5,6,3,5,3,8,7,5,6,8,5,7,7,6,high,-
+The Clash,Safe European Home,rb:1649200066,8,8,6,5,6,8,8,7,6,6,3,6,3,8,7,5,6,8,4,7,7,8,high,-
+The Clash,Should I Stay or Should I Go,rb:35,10,8,9,6,5,8,8,7,5,6,1,5,3,8,6,4,5,4,5,7,7,5,high,-
+The Clash,Spanish Bombs,rb:1010149,8,8,8,4,4,6,4,6,5,6,5,5,5,8,6,4,5,8,8,7,7,6,high,-
+The Clash,Straight to Hell,rb:649200036,6,6,3,2,3,4,2,4,6,10,8,8,8,5,7,5,6,9,9,3,7,7,high,-
+The Clash,The Guns of Brixton,rb:1010139,8,8,4,7,5,6,4,9,5,8,4,6,3,8,6,5,6,8,7,7,7,6,high,-
+The Clash,Tommy Gun,rb:1687400206,8,7,5,5,7,8,8,7,6,6,3,7,3,8,6,4,5,9,4,6,7,7,high,-
+The Clash,Train in Vain (Stand by Me),rb:1005101,9,8,10,6,4,7,4,8,4,6,4,8,4,7,6,4,5,6,6,7,7,6,high,-
+The Coral,Dreaming of You,rb:759,9,8,8,6,4,7,4,8,4,6,4,5,3,8,6,4,5,4,6,8,7,6,high,-
+The Cranberries,Linger,rb:1005571,9,9,8,3,3,4,2,4,4,7,8,8,9,8,7,4,5,6,7,6,8,8,high,-
+The Cranberries,Ode to My Family,rb:537826797,8,8,6,2,2,2,1,2,4,7,8,8,10,2,7,4,5,8,7,4,8,7,high,-
+The Cure,10:15 Saturday Night,rb:1659200022,7,8,7,2,5,4,2,4,6,8,6,6,7,7,6,5,6,5,4,5,7,7,high,-
+The Cure,A Fragile Thing,rb:1682700630,6,8,6,3,4,4,3,5,5,9,8,8,8,2,7,5,6,7,8,4,7,7,high,-
+The Cure,Boys Don't Cry,rb:BoysDontCryv31,9,9,9,5,4,5,3,5,3,6,5,7,5,8,6,4,5,6,5,7,7,4,high,-
+The Cure,Fascination Street,rb:1026300099,8,9,9,7,5,7,4,9,6,9,6,5,3,5,7,5,6,5,4,6,7,7,high,-
+The Cure,Friday I'm In Love,rb:rb4_msl_tcfiil,10,9,10,6,3,6,2,6,4,5,4,5,4,9,6,4,5,4,7,9,8,6,high,-
+The Cure,In Between Days,rb:1129700188,9,9,8,6,3,6,3,6,4,6,5,7,4,9,6,4,5,4,6,8,7,6,high,-
+The Cure,Jumping Someone Else's Train,rb:1659200021,8,7,8,5,4,6,4,6,5,7,4,8,3,8,6,4,5,5,4,6,7,4,high,-
+The Cure,Let's Go To Bed,rb:cure_LGTBv3,8,8,8,7,4,7,3,7,4,7,3,4,3,8,6,4,5,5,4,6,7,6,high,-
+The Cure,Lullaby,rb:Lullabyv7,8,8,6,6,4,6,3,7,4,10,7,7,3,9,7,5,6,7,6,5,7,6,high,-
+The Cure,The Caterpillar,rb:1129700187,7,8,6,4,4,5,3,5,4,7,4,5,4,8,7,7,6,6,5,6,7,6,high,-
+The Cure,The Love Cats,rb:TheLovecatsv6,9,8,5,6,3,6,2,8,4,6,3,6,4,9,7,5,6,5,6,9,7,6,high,-
+The Cure,The Walk,rb:cure_thewalkv4,8,8,8,8,4,6,3,7,4,7,4,5,4,8,7,5,6,5,4,6,7,6,high,-
+The Dismemberment Plan,Gyroscope,rb:gyroscope,6,7,4,5,5,7,4,6,6,7,5,7,3,6,8,5,6,7,4,5,7,7,high,-
+The Dismemberment Plan,Spider In the Snow,rb:spiderinthesnow,6,5,3,4,4,5,3,5,6,7,7,7,8,6,7,5,6,8,7,3,7,6,high,-
+The Dismemberment Plan,What Do You Want Me To Say?,rb:whatdoyouwant,7,6,8,5,4,6,4,6,6,6,5,7,3,6,7,5,6,6,5,6,7,6,high,-
+The Doors,"Hello, I Love You",rb:1010010,8,8,7,6,4,6,3,6,4,5,1,5,3,8,5,4,5,4,5,7,7,5,high,-
+The Doors,Light My Fire,rb:1010006,9,9,9,5,5,6,3,6,6,7,4,5,3,8,8,5,8,6,7,8,7,8,high,-
+The Doors,People Are Strange,rb:1010021,8,8,7,3,3,4,2,4,4,6,6,6,4,8,6,4,5,6,7,6,7,6,high,-
+The Doors,Riders on the Storm,rb:1010022,8,8,6,2,4,4,2,8,5,10,7,5,7,5,7,5,6,6,7,6,7,6,high,-
+The Eagles,Already Gone,rb:1107900288,8,8,6,5,4,6,4,6,5,5,4,8,3,8,6,4,8,6,7,8,7,6,high,-
+The Eagles,Desperado,rb:1107900284,8,8,9,1,1,2,0,1,3,7,8,9,8,4,7,4,5,8,7,5,7,7,high,-
+The Eagles,Hotel California,rb:1128800219,9,9,10,3,4,5,3,5,5,8,7,7,8,8,8,5,9,8,9,6,8,8,high,-
+The Eagles,Life in the Fast Lane,rb:1128800278,9,8,9,6,5,8,4,8,6,6,1,6,3,8,7,5,6,8,6,5,7,6,high,-
+The Eagles,One of These Nights,rb:1128801275,8,8,8,7,4,6,3,9,4,7,5,8,4,6,7,5,6,6,7,6,7,6,high,-
+The Eagles,Take It To The Limit,rb:1107900291,9,9,8,2,3,4,2,4,5,7,8,9,8,6,7,4,5,7,8,6,8,8,high,-
+The Fratellis,Chelsea Dagger,rb:ChelseaDaggerv5,10,9,10,7,5,8,4,7,5,6,1,6,3,9,5,4,5,4,7,9,7,6,high,-
+The Gaslight Anthem,"""45""",rb:1038702174,8,8,9,5,5,7,4,6,6,6,5,9,4,7,6,4,5,7,6,8,7,6,high,-
+The Gaslight Anthem,Great Expectations,rb:649200048,7,8,8,5,5,7,4,6,6,6,6,9,4,6,6,4,5,8,7,5,7,6,high,-
+The Gaslight Anthem,Mae,rb:1682700688,6,7,4,2,2,3,2,3,4,7,7,8,8,5,7,4,5,8,7,3,7,7,high,-
+The Gaslight Anthem,The '59 Sound,rb:2041000222,8,8,9,4,4,7,4,6,5,7,6,9,8,8,6,4,5,9,8,5,7,7,high,-
+The Gaslight Anthem,The Backseat,rb:1038702692,7,7,6,5,5,7,4,6,5,6,6,7,4,6,6,4,5,8,7,7,7,7,high,-
+The Gaslight Anthem,The Patient Ferris Wheel,rb:1038702688,7,7,7,5,4,7,4,6,5,6,5,9,4,6,6,4,5,8,6,6,7,6,high,-
+The Jam,Boy About Town,rb:1682700592,7,8,8,5,4,6,4,6,5,5,4,8,3,8,6,4,5,6,5,7,7,6,high,-
+The Jam,Going Underground,rb:1005644,9,7,5,6,5,8,4,8,6,6,4,9,3,8,7,5,6,8,5,7,7,7,high,-
+The Jam,In The City,rb:1687400066,8,9,8,6,6,8,8,7,7,6,2,7,3,8,5,4,5,7,5,7,7,5,high,-
+The Jam,Man in the Corner Shop,rb:1682700588,7,8,6,4,3,5,3,5,4,6,6,6,7,6,6,4,5,8,8,5,7,6,high,-
+The Jam,Start!,rb:1687400067,9,8,7,6,4,7,4,8,5,6,3,9,3,8,6,4,5,7,4,7,7,6,high,-
+The Jam,Town Called Malice,rb:1005771,10,9,9,8,4,7,3,9,4,5,3,7,4,9,6,4,5,8,7,8,7,6,high,-
+The Killers,Human,rb:human,9,8,9,8,3,6,3,7,4,7,4,6,4,8,6,4,5,8,7,8,7,6,high,-
+The Killers,Shot At The Night,rb:1100000017,8,8,6,7,3,6,3,7,4,7,4,7,4,6,6,4,5,6,6,7,7,6,high,-
+The Kinks,(Wish I Could Fly Like) Superman,rb:2130975486,8,8,7,8,5,7,4,8,5,6,3,6,3,8,7,5,6,7,5,6,7,6,high,-
+The Kinks,Set Me Free,rb:1710700401,7,8,6,5,3,5,3,5,4,5,4,5,4,6,6,4,5,6,5,6,7,5,high,-
+The Kinks,Sunny Afternoon,rb:far_sunnyafternoonv4,9,9,9,4,3,4,2,4,4,5,6,6,4,7,6,4,5,9,8,5,7,6,high,-
+The Last Shadow Puppets,The Age of the Understatement,rb:theageofunderstatement,8,8,7,4,5,7,4,7,6,8,5,6,3,8,8,5,6,7,4,6,7,8,high,-
+The Lemonheads,It's a Shame About Ray,rb:itsashameaboutray,8,8,7,4,3,5,3,5,4,6,6,6,7,6,6,4,5,7,7,5,7,5,high,-
+The Lemonheads,My Drug Buddy,rb:1682700778,6,8,4,2,2,2,1,2,4,7,7,9,8,7,6,4,5,8,8,4,7,5,high,-
+The Libertines,Time For Heroes,rb:timeforheroes_tl,8,8,8,5,5,7,4,6,8,6,5,7,4,6,6,4,5,8,7,6,7,5,high,-
+The Magnetic Fields,I Think I Need a New Heart,rb:neednewheart_mf,8,8,7,5,2,5,2,5,4,6,4,7,7,7,6,4,5,8,7,5,7,5,high,-
+The Magnetic Fields,No One Will Ever Love You,rb:noonewilleverlove_mf,7,7,7,2,2,4,2,4,5,7,7,7,8,6,6,4,5,8,7,4,7,6,high,-
+The Magnetic Fields,The Death of Ferdinand de Saussure,rb:deathofferdinand_mf_rb3co,7,8,3,4,3,5,3,5,4,6,5,9,7,8,6,4,5,9,8,6,7,6,high,-
+The National,Afraid of Everyone,rb:afraidofeveryone,5,7,6,2,4,4,3,5,5,9,8,6,8,2,7,5,6,8,7,3,7,8,high,-
+The National,Rylan,rb:rylan,8,8,6,4,4,5,3,5,4,7,7,8,7,6,6,4,5,8,7,5,7,7,high,-
+The National,Terrible Love (Live),rb:terriblelove_national,7,8,9,4,5,6,4,6,6,8,7,8,8,3,7,5,6,8,7,6,7,9,medium,Specific live release
+The National,Vanderlyle Crybaby Geeks,rb:vanderlyle,8,8,6,2,2,2,1,2,3,7,8,8,8,4,7,4,5,8,7,6,7,7,high,-
+The Raconteurs,Consoler of the Lonely,rb:consolerofthelonelyv2,7,7,6,6,6,8,4,7,6,7,4,8,3,7,7,5,6,7,5,7,7,8,high,-
+The Raconteurs,Hold Up,rb:holdupv1,7,8,7,6,6,8,4,7,5,7,3,5,3,8,7,5,6,6,4,6,7,6,high,-
+The Raconteurs,Many Shades of Black,rb:1005640,8,8,5,4,5,6,4,6,5,7,6,8,8,5,6,4,5,7,7,5,7,7,high,-
+The Raconteurs,Salute Your Solution,rb:1005635,9,8,7,7,6,9,4,8,6,6,1,7,3,8,6,4,5,6,4,7,7,6,high,-
+The Replacements,Swingin' Party,rb:swingingparty,7,7,6,3,3,4,3,5,4,7,7,8,8,7,6,4,5,8,7,3,7,5,high,-
+The Replacements,Unsatisfied,rb:unsatisfied_mats,7,7,3,4,4,5,3,5,5,7,9,9,10,2,7,5,6,8,8,3,7,7,high,-
+The Smiths,Rubber Ring,rb:rubberring_smiths,8,6,7,6,4,6,4,6,4,8,6,7,7,8,7,7,6,9,8,6,7,7,high,-
+The Smiths,Shoplifters of the World Unite,rb:shopliftersworld_smiths,8,8,6,5,4,7,4,6,5,6,4,7,3,8,6,4,5,8,5,6,7,6,high,-
+The Smiths,Some Girls Are Bigger Than Others,rb:somegirlsarebigger_smiths,8,8,7,4,3,5,3,5,4,7,5,8,4,8,6,4,7,9,7,5,7,6,high,-
+The Smiths,The Boy with the Thorn in His Side,rb:boywiththethornsmiths,9,8,8,4,3,5,3,5,4,6,6,7,7,7,6,4,5,8,7,6,8,6,high,-
+The Smiths,The Headmaster Ritual,rb:headmasterritual,8,8,9,5,4,6,4,8,5,7,6,7,4,8,7,5,6,9,8,6,7,6,high,-
+The Smiths,What Difference Does It Make?,rb:whatdifference_smiths,9,8,8,6,5,7,4,7,5,6,4,7,3,8,6,4,5,7,5,7,7,6,high,-
+The Stone Roses,Waterfall,rb:waterfall_roses,8,8,9,5,4,6,3,8,5,8,5,7,7,6,7,5,6,8,7,6,7,7,high,-
+The Stooges,Gimme Danger,rb:ud_gimmedanger,6,8,3,3,7,7,4,6,9,9,6,8,8,3,7,5,6,8,7,3,7,8,high,-
+The Sundays,I Won,rb:1682700666,6,7,5,3,2,4,2,4,4,7,7,5,7,5,6,4,5,7,7,4,7,6,high,-
+The Sundays,My Finest Hour,rb:1682700664,7,7,6,4,3,5,3,5,4,6,6,6,7,6,6,4,5,7,7,5,7,6,high,-
+The Sundays,Skin & Bones,rb:1682700646,6,7,9,3,2,4,2,4,4,7,7,6,7,6,6,4,5,7,7,4,7,6,medium,-
+The Undertones,Here Comes The Summer,rb:1682700609,8,8,8,5,4,7,3,6,5,5,1,5,3,9,5,4,5,4,7,9,7,4,high,-
+The Undertones,You've Got My Number (Why Don't You Use It?),rb:1682700618,8,8,9,5,5,7,4,6,5,5,3,6,3,8,5,4,5,5,4,6,7,4,high,-
+The Velvet Underground,Oh! Sweet Nuthin',rb:ohsweetnuthin_vu,7,7,4,2,4,3,1,3,6,7,8,8,8,7,7,5,8,8,7,5,7,8,high,-
+The Velvet Underground,Who Loves the Sun,rb:wholovesthesun_vu,8,8,10,5,3,4,2,5,4,6,5,5,4,9,6,4,5,8,7,5,8,6,high,-
+The White Stripes,Blue Orchid,rb:2130183611,9,8,8,7,8,8,4,8,6,7,1,6,3,8,6,4,5,4,4,6,7,6,high,-
+The White Stripes,Hello Operator,rb:2131193012,8,7,6,6,7,8,4,8,8,6,3,6,3,8,5,4,5,4,4,6,7,6,high,-
+The White Stripes,I Just Don't Know What To Do With Myself,rb:2131716855,8,8,3,2,4,6,4,6,6,8,8,9,8,3,7,5,6,6,7,3,7,9,high,-
+The White Stripes,Icky Thump,rb:1005828,9,8,7,6,8,8,4,8,6,7,1,6,3,9,7,5,6,8,5,6,7,8,high,-
+Tom Waits,Cemetery Polka,rb:cemeterypolka,7,6,2,4,5,5,3,5,6,9,6,7,4,9,7,7,6,9,7,5,7,6,high,-
+Tom Waits,Cold Water,rb:1682700785,6,6,3,6,6,8,4,7,8,9,3,8,3,8,6,5,6,8,7,6,7,6,high,-
+Tom Waits,Old Shoes (& Picture Postcards),rb:1682700458,6,8,5,1,2,2,0,1,5,7,7,8,8,8,6,4,5,8,7,5,7,4,high,-
+U2,All I Want Is You,rb:2053700012,8,8,7,3,4,5,3,5,5,9,8,9,8,3,7,5,6,8,8,8,8,9,high,-
+U2,Desire,rb:1005600065,9,9,9,7,5,8,4,8,5,6,1,8,3,8,6,4,5,4,5,8,7,6,high,-
+U2,Even Better Than the Real Thing,rb:2053700018,9,8,8,7,5,8,4,8,5,6,4,6,3,8,6,4,5,5,5,7,7,6,high,-
+U2,I Still Haven't Found What I'm Looking For,rb:istillhaventfoundwhatv1,9,8,9,3,3,4,2,4,4,8,6,8,8,5,7,4,5,8,8,8,7,8,high,-
+U2,I Will Follow,rb:546141933,8,9,8,5,5,8,4,6,6,7,4,8,4,6,6,4,5,6,5,8,7,7,high,-
+U2,New Year's Day,rb:newyearsdayv2v1,9,8,8,5,4,6,4,8,5,8,6,8,4,6,7,5,6,8,7,6,8,7,high,-
+U2,Pride (In the Name of Love),rb:In,9,9,9,6,4,7,4,7,5,7,4,9,4,7,6,4,5,8,8,9,7,7,high,-
+U2,"Stay (Faraway, So Close!)",rb:2053700009,8,8,6,2,2,2,1,2,4,7,8,8,8,3,7,4,5,8,8,3,7,6,high,-
+U2,Vertigo,rb:782558270,10,8,8,7,5,8,4,8,5,6,1,7,3,8,6,4,5,4,5,8,7,6,high,-
+Violent Femmes,Please Do Not Go,rb:kam_vf_pdng1_CON,7,8,6,5,5,7,4,7,8,7,6,7,4,7,6,4,5,6,5,6,7,7,high,-
+Weezer,Holiday,rb:1013101206,8,8,9,5,4,7,4,6,5,6,4,6,4,7,6,4,5,6,6,7,7,8,high,-
+Weezer,In the Garage,rb:1038700652,8,8,7,5,4,7,4,6,5,6,4,6,5,8,6,4,5,8,7,6,7,6,high,-
+Weezer,No One Else,rb:1038700653,8,8,9,5,4,7,4,6,5,6,4,5,4,8,6,4,5,7,5,6,7,5,high,-
+Wilco,Casino Queen,rb:casinoqueen_w,7,8,8,5,4,8,4,7,6,6,3,7,4,8,6,4,5,7,4,6,7,6,high,-
+Wilco,How to Fight Loneliness,rb:howtofightlonliness_w,7,7,5,2,2,2,1,2,4,7,7,7,8,8,6,4,5,8,7,4,7,6,high,-
+Wilco,Hummingbird,rb:hummingbird,7,7,6,4,4,5,3,5,5,7,6,8,8,8,7,5,6,8,7,6,7,8,high,-
+Wilco,Outtasite (Outta Mind),rb:outtasight_wilco,9,9,8,5,5,7,4,6,5,6,4,6,3,8,6,4,5,7,5,8,7,6,high,-
+Wilco,Passenger Side,rb:passengerside_w,7,8,5,4,3,5,3,5,5,6,6,7,8,8,6,4,5,8,7,5,7,5,high,-
+Wilco,Walken,rb:walken_wilco,8,7,7,5,4,7,4,6,5,6,4,7,4,8,6,4,8,6,5,7,7,7,high,-
+Wolf Alice,Bros,rb:2041700918,8,8,7,4,4,6,4,6,5,7,6,7,7,8,6,4,5,8,7,6,7,7,high,-
+Wolf Alice,How Can I Make it OK?,rb:2133766322,8,8,8,3,3,4,3,5,4,8,7,8,8,3,7,5,6,8,7,6,7,8,high,-
+Wolf Alice,Moaning Lisa Smile,rb:1689100425,8,8,8,5,7,8,4,7,6,7,4,6,3,7,6,4,5,6,4,6,7,7,high,-

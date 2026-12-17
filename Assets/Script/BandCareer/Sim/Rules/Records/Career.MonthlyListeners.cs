@@ -30,8 +30,8 @@ namespace BandCareer.Sim
                 people += Math.Max(here.Max(x => x.Fans + x.Public), Either(here.Select(x => x.Fans), fans) + Either(here.Select(x => x.Public), size - fans));
             }
 
-            long plays = state.Recordings.Where(r => r.IsOut(state.Today)).Sum(r => LastFour(r.WeeklyListens))
-                         + state.Releases.Where(r => r.Album != null && r.Date <= state.Today).Sum(r => LastFour(r.Album.WeeklyListens));
+            long plays = state.Recordings.Where(r => r.IsOut(state.Today)).Sum(r => Last(r.WeeklyListens, 4))
+                         + state.Releases.Where(r => r.Album != null && r.Date <= state.Today).Sum(r => Last(r.Album.WeeklyListens, 4));
             return (int) Math.Round(Math.Min(people, plays));
         }
 
@@ -58,7 +58,5 @@ namespace BandCareer.Sim
             foreach (double g in groups) none *= 1 - Math.Min(1, g / of);
             return of * (1 - none);
         }
-
-        private static long LastFour(List<int> weekly) => weekly.Skip(Math.Max(0, weekly.Count - 4)).Sum(x => (long) x);
     }
 }

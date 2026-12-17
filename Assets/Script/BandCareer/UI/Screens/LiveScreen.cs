@@ -86,7 +86,7 @@ namespace BandCareer.Game.UI
             items.Add(ListItem.Heading(title + " · " + list.Count, crowd ? "Expected crowd" : null, "Holds"));
             items.AddRange(list.Select(v => new ListItem
             {
-                Key = v.Venue.Id, Title = v.Venue.Name, Sub = CareerText.MainScene(v.Venue) + " · " + v.Venue.Area, Middle = CareerText.Number(v.Venue.Capacity),
+                Key = v.Venue.Id, Title = v.Venue.Name, Sub = CareerText.MainScenes(v.Venue) + " · " + v.Venue.Area, Middle = CareerText.Number(v.Venue.Capacity),
                 Right = crowd ? CareerText.Crowd(v.Estimate.ExpectedAttendance, v.Venue.Capacity) : null, Data = v,
             }));
         }

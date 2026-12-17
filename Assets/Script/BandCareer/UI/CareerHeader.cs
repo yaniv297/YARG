@@ -21,7 +21,7 @@ namespace BandCareer.Game.UI
             Ui.Box(root, "Top", CareerTheme.HeaderTop).rectTransform.Fill();
             string eyebrow = screen.ShowsBand ? "Band Career · " + screen.Eyebrow : screen.Eyebrow;
             string title = screen.ShowsBand ? CareerApp.State.BandName : screen.Title;
-            float width = screen.ShowsBand ? 1000f : CareerTheme.Width - 2f * CareerTheme.Margin;
+            float width = screen.ShowsBand ? 780f : CareerTheme.Width - 2f * CareerTheme.Margin;
             Ui.Text(root, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, CareerTheme.Eyebrow)
                 .rectTransform.Place(CareerTheme.Margin, 14f, width, 28f);
             Ui.Text(root, "Title", title, CareerTheme.ScreenTitle, CareerTheme.Title)
@@ -50,8 +50,10 @@ namespace BandCareer.Game.UI
             Ui.Box(button, "Key", Color.white, 5f).rectTransform.Place(22f, 19f, 74f, 27f);
             Ui.Text(button, "KeyText", "START", new TextStyle("Barlow-Bold", 18f, 4f), Color.black, TextAlignmentOptions.Center)
                 .rectTransform.Place(22f, 18f, 76f, 28f);
-            Ui.Text(button, "Label", "Continue", CareerTheme.HeaderFact, Color.white, TextAlignmentOptions.Left)
-                .rectTransform.Place(110f, 7f, 136f, 50f);
+            string to = ContinuesTo(state);
+            Ui.Text(button, "Label", "Continue", to == null ? CareerTheme.HeaderFact : new TextStyle("Barlow-Bold", 27f), Color.white, TextAlignmentOptions.Left)
+                .rectTransform.Place(110f, to == null ? 7f : 2f, 150f, to == null ? 50f : 34f);
+            if (to != null) Ui.Text(button, "To", to, new TextStyle("Barlow-Medium", 19f), CareerTheme.OnSelected, TextAlignmentOptions.Left).rectTransform.Place(110f, 32f, 156f, 24f);
             Ui.OnClick(button, host.ContinueTime);
 
             // Money, then the date, right-aligned against it.
@@ -71,8 +73,26 @@ namespace BandCareer.Game.UI
                 block = Mathf.Max(block, spareWidth);
             }
 
+            var fans = Ui.Text(root, "Fans", CareerFans.Count(CareerFans.Total(state)), CareerTheme.HeaderFact, CareerTheme.Title, TextAlignmentOptions.Right);
+            float fansWidth = Ui.WidthOf(fans) + 4f;
+            fans.rectTransform.Place(right - block - 44f - fansWidth, 26f, fansWidth, 44f);
+            block += 44f + fansWidth;
+
             Ui.Text(root, "Date", state.Today.ToString(), CareerTheme.HeaderFact, CareerTheme.Title, TextAlignmentOptions.Right)
-                .rectTransform.Place(right - block - 50f - 460f, 26f, 460f, 44f);
+                .rectTransform.Place(right - block - 44f - 460f, 26f, 460f, 44f);
+        }
+
+        private static CareerState _asked;
+        private static string _to;
+
+        /// <summary>Where Continue would stop: "to Fri 9 February". Null on the day of a gig, when it doesn't move.</summary>
+        private static string ContinuesTo(CareerState state)
+        {
+            if (ReferenceEquals(_asked, state)) return _to;
+            _asked = state;
+            var ahead = CareerApp.Career.Continue(state);
+            _to = ahead.Value.DaysAdvanced == 0 ? null : "to " + ahead.State.Today.Calendar.ToString("ddd d MMM", System.Globalization.CultureInfo.InvariantCulture);
+            return _to;
         }
 
         private static void BuildTabs(RectTransform bar, CareerScreen screen, CareerMenu host)
@@ -85,22 +105,35 @@ namespace BandCareer.Game.UI
                 if (tab == CareerTab.None) continue;
                 bool on = tab == screen.Tab;
                 var box = Ui.Rect(bar, "Tab" + tab);
+                int unread = tab == CareerTab.Home ? CareerFans.Unread(CareerApp.State) : 0;
                 var label = Ui.Text(box, "Label", tab.ToString(), CareerTheme.Tab, on ? CareerTheme.Bright : CareerTheme.Text,
                     TextAlignmentOptions.Center);
-                float width = Ui.WidthOf(label) + 44f;
-                box.Place(x, 0f, width, barHeight);
+                float width = Ui.WidthOf(label) + 40f;
+                float badge = 0f;
+                if (unread > 0)
+                {
+                    // Messages nobody has read yet, next to Home, where the inbox is.
+                    var pill = Ui.Box(box, "Unread", CareerTheme.Amber, 12f).rectTransform;
+                    var number = Ui.Text(pill, "Number", unread > 99 ? "99" : unread.ToString(), new TextStyle("Barlow-Bold", 20f), CareerTheme.Background, TextAlignmentOptions.Center);
+                    float pillWidth = Mathf.Max(28f, Ui.WidthOf(number) + 16f);
+                    pill.Place(width - 12f, (barHeight - 26f) / 2f, pillWidth, 26f);
+                    number.rectTransform.Fill();
+                    badge = pillWidth + 4f;
+                }
+
+                box.Place(x, 0f, width + badge, barHeight);
                 if (on)
                 {
                     var back = Ui.Box(box, "Back", CareerTheme.TabSelected).rectTransform;
                     back.Fill();
                     back.SetAsFirstSibling();
-                    Ui.Box(box, "Under", CareerTheme.Now).rectTransform.Place(0f, barHeight - 5f, width, 5f);
+                    Ui.Box(box, "Under", CareerTheme.Now).rectTransform.Place(0f, barHeight - 5f, width + badge, 5f);
                 }
 
-                label.rectTransform.Fill();
+                label.rectTransform.Place(0f, 0f, width, barHeight);
                 var target = tab;
                 Ui.OnClick(box, () => host.GoTab(target));
-                x += width;
+                x += width + badge;
             }
 
             Arrow(bar, "Next", x + 12f, barHeight, 0f);

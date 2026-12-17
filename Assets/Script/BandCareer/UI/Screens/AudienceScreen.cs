@@ -7,23 +7,23 @@ using YARG.Core.Input;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>Who likes the band, roughly how many of them there are, how much they care, and why. Never exact counts.</summary>
+    /// <summary>Who likes the band, roughly how many of them there are, which kind of music they come from, and what brought them.</summary>
     public sealed class AudienceScreen : CareerScreen
     {
         private const float BarTop = 108f, BarHeight = 78f, PanelTop = 300f, Pad = 34f;
         private const int MostRecords = 7;
 
-        public override CareerTab Tab => CareerTab.Home;
-        public override string Eyebrow => "Home · The fans";
+        public override CareerTab Tab => CareerTab.Fans;
+        public override string Eyebrow => "The fans";
 
         protected override void Build(RectTransform body)
         {
             const float width = CareerTheme.Width - 2f * CareerTheme.Margin, half = (width - CareerTheme.Gap) / 2f;
             var audience = CareerApp.Career.Audience(CareerApp.State);
-            Ui.Text(body, "Fans", audience.Headline, new TextStyle("Barlow-Bold", 78f), CareerTheme.Bright).rectTransform.Place(4f, -10f, width, 100f);
+            Ui.Text(body, "Fans", CareerFans.Count(CareerFans.Total(CareerApp.State)), new TextStyle("Barlow-Bold", 78f), CareerTheme.Bright).rectTransform.Place(4f, -10f, width, 100f);
             BuildBar(body, width, audience);
             BuildReasons(Ui.Panel(body, "Why").Column(0f, half, PanelTop), half, audience);
-            BuildRecords(Ui.Panel(body, "Records").Column(half + CareerTheme.Gap, half, PanelTop), half);
+            BuildRecords(Ui.Panel(body, "Records").Column(half + CareerTheme.Gap, half, PanelTop), half, audience);
         }
 
         private static void BuildBar(RectTransform body, float width, AudienceView audience)
@@ -62,15 +62,24 @@ namespace BandCareer.Game.UI
 
         private static void BuildReasons(RectTransform panel, float width, AudienceView audience)
         {
-            var stack = new CareerStack(panel, Pad, 28f, width - 2f * Pad).Eyebrow("What they're like", CareerTheme.Pink).Space(4f);
-            if (audience.Lines.Count == 0) stack.Body("Too few of them to say.");
-            foreach (string line in audience.Lines) stack.Heading(line, CareerTheme.Title).Space(10f);
+            var stack = new CareerStack(panel, Pad, 28f, width - 2f * Pad).Eyebrow("What kind of fans", CareerTheme.Pink).Space(4f);
+            var kinds = CareerFans.Kinds(CareerApp.State);
+            if (kinds.Count == 0) stack.Body("Nobody yet. The first ones come from gigs.");
+            foreach (var (name, fans) in kinds) stack.Fact(name, CareerText.Number(fans)).Meter(fans / (float) kinds[0].fans, CareerTheme.Line);
             foreach (var a in CareerAnnouncements.Open) stack.Space(2f).Small(CareerAnnouncements.Name(a) + ", announced " + CareerText.DateAndYear(a.Date), CareerTheme.Cyan);
         }
 
-        private static void BuildRecords(RectTransform panel, float width)
+        private static void BuildRecords(RectTransform panel, float width, AudienceView audience)
         {
-            var stack = new CareerStack(panel, Pad, 28f, width - 2f * Pad).Eyebrow("The records that won them", CareerTheme.Pink).Space(4f);
+            var stack = new CareerStack(panel, Pad, 28f, width - 2f * Pad);
+            if (audience.Lines.Count > 0)
+            {
+                stack.Eyebrow("What they're like", CareerTheme.Pink).Space(4f);
+                foreach (string line in audience.Lines) stack.Body(line, CareerTheme.Title);
+                stack.Space(14f);
+            }
+
+            stack.Eyebrow("The records that won them", CareerTheme.Pink).Space(4f);
             var state = CareerApp.State;
             var won = state.Recordings.Where(CareerRecords.IsOut).Select(r => (name: CareerRecords.Song(r).Title, fans: r.FansWon))
                 .Concat(state.Releases.Where(r => CareerAlbums.IsAlbum(r) && r.Date <= state.Today).Select(r => (name: r.Title + ", the " + (r.Kind == ReleaseKind.EP ? "EP" : "album"), fans: r.Album.FansWon)))
@@ -82,7 +91,6 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             yield return new CareerButton(MenuAction.Yellow, "Announce", () => Host.Go(new AnnounceScreen()));
-            if (CareerApp.State.Recordings.Any(CareerRecords.IsOut)) yield return new CareerButton(MenuAction.Orange, "SpotifyPage", () => Host.Go(new SpotifyScreen()));
             if (CareerApp.State.Identity.Eras.Count > 0) yield return new CareerButton(MenuAction.Blue, "Eras", () => Host.Go(new ErasScreen()));
         }
     }

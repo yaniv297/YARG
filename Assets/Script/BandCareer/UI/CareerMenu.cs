@@ -121,6 +121,8 @@ namespace BandCareer.Game.UI
                 case CareerTab.Repertoire: return new RepertoireScreen();
                 case CareerTab.Live: return new LiveScreen();
                 case CareerTab.Records: return new RecordsScreen();
+                case CareerTab.Fans: return new AudienceScreen();
+                case CareerTab.Management: return new ManagementScreen();
                 default: return new HomeScreen();
             }
         }
@@ -145,15 +147,21 @@ namespace BandCareer.Game.UI
         {
             var before = CareerApp.State;
             var result = CareerApp.Save.Run("continue", state => CareerApp.Career.Continue(state)).Value;
-            if (result.Reason == StopReason.WeekPassed) Redraw();
-            else
+            if (result.Reason != StopReason.WeekPassed)
             {
                 // Time has stopped for a gig, or was already standing at one: that's what Home shows first.
                 GoTab(CareerTab.Home);
                 ((HomeScreen) Current).ShowNextGig();
             }
 
-            if (CareerBigNews.Since(before) is BigStory story) Go(new BigNewsScreen(story));
+            // The days that went by are shown going by, with what happened on them.
+            if (result.DaysAdvanced > 0)
+            {
+                var passed = new TimePassedScreen(before, result);
+                if (Current is TimePassedScreen) Replace(passed);
+                else Go(passed);
+            }
+            else if (CareerBigNews.Since(before) is BigStory story) Go(new BigNewsScreen(story));
         }
 
         /// <summary>A gig has just been worked out: its report, with Home under it.</summary>
@@ -207,6 +215,7 @@ namespace BandCareer.Game.UI
         private void OnDisable()
         {
             CareerPlans.Keep();
+            ShowPlayer(true);
             Leave();
             PopScheme();
             if (Instance == this) Instance = null;
@@ -297,10 +306,14 @@ namespace BandCareer.Game.UI
         {
             if (DialogManager.Instance.IsDialogShowing) return;
             var buttons = CurrentButtons();
-            string signature = string.Join("|", buttons.Select(b => b.Action + ":" + b.Label));
+            // YARG's menu music plays on, except where songs can be heard.
+            bool music = buttons.All(b => b.Label != "Preview" && b.Label != "StopPreview");
+            string signature = string.Join("|", buttons.Select(b => b.Action + ":" + b.Label)) + music;
             if (_schemePushed && signature == _schemeSignature) return;
 
             PopScheme();
+            // Left and right share a button, and Select has none.
+            ShowPlayer(buttons.Count(b => b.Action != MenuAction.Select && b.Action != MenuAction.Left) <= 4);
             var entries = buttons.OrderBy(b => Order(b.Action)).Select(b =>
             {
                 var action = b.Action;
@@ -309,9 +322,19 @@ namespace BandCareer.Game.UI
             }).ToList();
             entries.Add(new NavigationScheme.Entry(MenuAction.Up, "Menu.Common.Up", c => _shown?.Move(-1, c.IsRepeat)));
             entries.Add(new NavigationScheme.Entry(MenuAction.Down, "Menu.Common.Down", c => _shown?.Move(1, c.IsRepeat)));
-            Navigator.Instance.PushSchemeImmediate(new NavigationScheme(entries, false));
+            Navigator.Instance.PushSchemeImmediate(new NavigationScheme(entries, music));
             _schemePushed = true;
             _schemeSignature = signature;
+        }
+
+        /// <summary>YARG's music player sits where a long row of buttons ends. The music plays on while it's hidden.</summary>
+        private static void ShowPlayer(bool shown)
+        {
+            if (HelpBar.Instance == null) return;
+            var player = HelpBar.Instance.MusicPlayer.gameObject;
+            if (!player.TryGetComponent<CanvasGroup>(out var group)) group = player.AddComponent<CanvasGroup>();
+            group.alpha = shown ? 1f : 0f;
+            group.blocksRaycasts = shown;
         }
 
         private static int Order(MenuAction action)

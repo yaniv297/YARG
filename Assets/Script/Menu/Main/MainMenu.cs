@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using YARG.Localization;
 using YARG.Core.Input;
 using YARG.Menu.MusicLibrary;
 using YARG.Menu.Navigation;
@@ -25,6 +26,38 @@ namespace YARG.Menu.Main
         private void Awake()
         {
             _socialsBaseY = _socials.anchoredPosition.y;
+            AddBandCareer();
+        }
+
+        /// <summary>
+        /// Band Career's own entry, right under Quickplay: a copy of that button, so it always looks like the others.
+        /// </summary>
+        private void AddBandCareer()
+        {
+            foreach (var button in GetComponentsInChildren<NavigatableButton>(true))
+            {
+                if (!button.Calls(nameof(QuickPlay)))
+                {
+                    continue;
+                }
+
+                var copy = Instantiate(button.gameObject, button.transform.parent);
+                copy.name = "Band Career";
+                copy.transform.SetSiblingIndex(button.transform.GetSiblingIndex() + 1);
+                copy.GetComponent<NavigatableButton>().ReplaceOnClickEvent(global::BandCareer.Game.UI.CareerMenu.Open);
+
+                foreach (var text in copy.GetComponentsInChildren<TextMeshProUGUI>(true))
+                {
+                    if (text.TryGetComponent<LocalizeText>(out var localize))
+                    {
+                        Destroy(localize);
+                    }
+
+                    text.text = Localize.Key("Menu.BandCareer.Title");
+                }
+
+                return;
+            }
         }
 
         private void Start()

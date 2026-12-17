@@ -88,6 +88,7 @@ namespace BandCareer.Game.UI
             double songs = CareerApp.State.Repertoire.Values.Sum(e => e.Song.LengthSeconds);
             string more = Next == null && gigs.Count == 0 && CareerText.IsShort(songs, CareerText.FirstSetMinutes * 60.0)
                 ? "All its songs together last " + CareerApp.Count((int) Math.Round(songs / 60.0), "minute") + ". A first gig is " + CareerText.FirstSetMinutes + "."
+                : Next == null && NextStep() is string step ? step
                 : _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
                 : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + (_diary[1].Gig == null ? " comes out" : " is") + " the same day.";
             float inner = width - 2f * (Pad + 6f);
@@ -95,6 +96,18 @@ namespace BandCareer.Game.UI
             Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(Pad + 6f, 60f, inner, 64f);
             Ui.Text(card, "Line", line, CareerTheme.Body, soft).rectTransform.Place(Pad + 6f, 128f, inner, 36f);
             if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(Pad + 6f, 164f, inner, 34f);
+        }
+
+        /// <summary>With nothing in the diary: where the band has got to, so it's clear what's open to it now. Null once it's past the first steps.</summary>
+        private static string NextStep()
+        {
+            var state = CareerApp.State;
+            var ready = state.Repertoire.Values.FirstOrDefault(e => RepertoireRules.IsMastered(e, CareerApp.World.Tuning) && state.Recordings.All(r => r.SongKey != e.Song.Key));
+            if (state.Gigs.Count > 0 && state.Recordings.Count == 0)
+                return ready != null ? ready.Song.Title + " is mastered, so it can be recorded." : "No song is mastered yet. A mastered song can be recorded.";
+            var quiet = state.Recordings.Where(CareerRecords.IsOut).OrderByDescending(r => r.ReleasedOn).FirstOrDefault();
+            return state.Recordings.Count < 3 && quiet != null && quiet.LastListens < 100 && !CareerRecords.Promotions(quiet).Any()
+                ? CareerRecords.Song(quiet).Title + " is out, and nobody's promoting it." : null;
         }
 
         /// <summary>"The studio's booked..." starts small in the middle of a sentence. Names keep their capitals.</summary>
@@ -155,7 +168,8 @@ namespace BandCareer.Game.UI
             Tile(body, 2, y, width, Stop.Records, "Records", records, string.Join("\n", new[] { listens, next }.Where(s => s != null)));
 
             var audience = career.Audience(state);
-            Tile(body, 3, y, width, Stop.Fans, "The fans", audience.Headline, audience.Lines.FirstOrDefault());
+            Tile(body, 3, y, width, Stop.Fans, "The fans", CareerFans.Count(CareerFans.Total(state)),
+                CareerFans.Kinds(state) is var kinds && kinds.Count > 0 ? "Mostly " + kinds[0].name.ToLowerInvariant() : audience.Lines.FirstOrDefault());
         }
 
         private void Tile(RectTransform body, int column, float y, float width, Stop? stop, string eyebrow, string title, string sub)
@@ -308,8 +322,8 @@ namespace BandCareer.Game.UI
             if (_stop == Stop.Next && Next != null) Next.Open(Host);
             else if (_stop == Stop.Latest && _latest != null) _latest.Open(Host);
             else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
-            else if (_stop == Stop.Fans) Host.Go(new AudienceScreen());
-            else if (_stop == Stop.Money) Host.Go(new MoneyScreen());
+            else if (_stop == Stop.Fans) Host.GoTab(CareerTab.Fans);
+            else if (_stop == Stop.Money) Host.GoTab(CareerTab.Management);
             else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : _stop == Stop.Records ? CareerTab.Records : CareerTab.Live);
         }
 

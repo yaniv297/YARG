@@ -184,6 +184,33 @@ namespace YARG.Gameplay
 
         private async UniTask ResolveVenueAsync(VocalGender vocalGender)
         {
+            // 0. A Band Career gig is at one place, so all its songs get the same venue
+            if (global::BandCareer.Game.CareerGig.Look is string look)
+            {
+                if (look.Length > 0 && await TryLoadHintedVenueAsync(look, vocalGender))
+                {
+                    _mostRecentGlobal = null;
+                    return;
+                }
+
+                if (IsGameplaySceneGone)
+                {
+                    return;
+                }
+
+                using var stage = VenueLoader.LoadDefaultVenue();
+                if (stage != null && await TryLoadLocalBackgroundAsync(stage, VenueSource.Default))
+                {
+                    _mostRecentGlobal = null;
+                    return;
+                }
+
+                if (IsGameplaySceneGone)
+                {
+                    return;
+                }
+            }
+
             // 1. Curated career venue, unless the user disabled it
             if (await TryLoadHintedVenueAsync(GlobalVariables.State.CurrentCareer?.VenueHint, vocalGender))
             {

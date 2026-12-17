@@ -37,6 +37,8 @@ namespace BandCareer.Game.UI
             var state = CareerApp.State;
             if (session.Songs.Any(k => !state.UsualTakes.ContainsKey(k) && IsMastered(state, k)))
                 CareerApp.Save.Run("usual takes", s => CareerApp.Career.DrawUsualTakes(s, session.Songs));
+            // A mastered song is ready as the band always plays it; playing it again is a choice.
+            session.Usual.UnionWith(session.Songs.Where(HasUsual));
         }
 
         /// <summary>The song that's selected, or null on the row for all of them.</summary>

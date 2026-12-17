@@ -22,5 +22,11 @@ namespace YARG.Menu.Persistent
             gameObject.SetActive(false);
 #endif
         }
+
+        // Band Career has its own words in this corner
+        private void Update()
+        {
+            _watermarkText.enabled = global::BandCareer.Game.UI.CareerMenu.Instance == null;
+        }
     }
 }

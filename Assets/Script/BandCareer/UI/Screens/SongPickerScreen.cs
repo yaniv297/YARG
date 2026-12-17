@@ -46,7 +46,7 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
 
             string wanted = SongKey.Normalize(_search);
-            var songs = CareerApp.World.Songs.Library
+            var songs = Offered()
                 .Where(s => wanted.Length == 0 || SongKey.Normalize(s.Title).Contains(wanted) || SongKey.Normalize(s.Artist).Contains(wanted));
             songs = _byTitle
                 ? songs.OrderBy(s => SortName(s.Title), StringComparer.OrdinalIgnoreCase).ThenBy(s => SortName(s.Artist), StringComparer.OrdinalIgnoreCase)
@@ -72,6 +72,20 @@ namespace BandCareer.Game.UI
             _list.Confirmed += Pick;
             ShowDetail();
         }
+
+        /// <summary>
+        /// The library as the career offers it: only songs it knows the sound of (rated), and each of them once. Of two charts
+        /// of a song the newer one is offered, unless the band already plays the other. A library with nothing rated is offered whole.
+        /// </summary>
+        private List<LibrarySong> Offered()
+        {
+            var library = CareerApp.World.Songs.Library;
+            var rated = library.Where(s => !CareerApp.World.Songs.Profile(s).Untagged || _taken.Contains(s.Key)).ToList();
+            return (rated.Count > 0 ? rated : library.ToList()).GroupBy(s => s.ArtistTitleKey)
+                .Select(g => g.Count() == 1 ? g.First() : g.OrderByDescending(s => _taken.Contains(s.Key)).ThenByDescending(Newest).First()).ToList();
+        }
+
+        private static DateTime Newest(LibrarySong song) => CareerApp.Song(song.Key)?.GetLastWriteTime() ?? DateTime.MinValue;
 
         public override void Detach()
         {

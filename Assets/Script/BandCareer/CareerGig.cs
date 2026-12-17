@@ -23,6 +23,12 @@ namespace BandCareer.Game
     {
         private static long? _gigId;
 
+        /// <summary>
+        /// The YARG venue the gig being played is shown in, or null when no gig is on. Every song of a gig gets the same one: a
+        /// festival's is YARG's festival, and everywhere else its smallest, the church, until venues have their own looks (T37).
+        /// </summary>
+        public static string Look { get; private set; }
+
         /// <summary>What the last gig came to, until a screen takes it.</summary>
         private static GigResolution _resolution;
 
@@ -30,6 +36,7 @@ namespace BandCareer.Game
         private static void Initialize()
         {
             _gigId = null;
+            Look = null;
             _resolution = null;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -81,6 +88,8 @@ namespace BandCareer.Game
                 throw;
             }
 
+            var booking = CareerApp.State.Bookings.FirstOrDefault(b => b.Id == plan.BookingId);
+            Look = booking?.Special != null && booking.VenueId == null ? "Venue/Festival" : "Venue/Church";
             CareerPlayback.Prepare(first);
             MenuManager.Instance.PushMenu(MenuManager.Menu.DifficultySelect);
             return true;
@@ -95,6 +104,7 @@ namespace BandCareer.Game
         {
             if (!(_gigId is long gigId)) return;
             _gigId = null;
+            Look = null;
             Setlist.Reset();
             try
             {
@@ -126,7 +136,9 @@ namespace BandCareer.Game
         {
             try
             {
+                CareerScoreStrip.Hide();
                 if (scene.buildIndex == (int) SceneIndex.Gameplay) OnSongLoaded(scene);
+                else if (scene.buildIndex == (int) SceneIndex.Score) OnScore();
                 else if (scene.buildIndex == (int) SceneIndex.Menu) Finish();
             }
             catch (Exception e)
@@ -146,7 +158,28 @@ namespace BandCareer.Game
             if (!(save.StartAttempt(gigId, SongKeys.For(state.CurrentSong), state.SongSpeed) is long attempt)) return;
             CareerPlayback.Watch(scene,
                 () => Try(() => save.MarkFailed(attempt)),
-                (failed, results) => Try(() => save.CompleteAttempt(attempt, failed, results.Select(Row))));
+                (failed, results) => Try(() =>
+                {
+                    _lastResult = results.Where(r => !r.IsBot).OrderByDescending(r => r.FullCombo).ThenByDescending(r => r.Percent).FirstOrDefault();
+                    _lastFailed = failed;
+                    save.CompleteAttempt(attempt, failed, results.Select(Row));
+                }));
+        }
+
+        /// <summary>How the song that has just ended went, for the score screen. Null when only bots played.</summary>
+        private static PlayerResult _lastResult;
+        private static bool _lastFailed;
+
+        private static void OnScore()
+        {
+            if (_gigId == null || !Setlist.IsPlaying) return;
+            var songs = Setlist.ResolveSongs();
+            int at = Setlist.Index;
+            string key = SongKeys.For(songs[at]);
+            var today = CareerApp.State.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.Date == CareerApp.State.Today);
+            CareerScoreStrip.Show("Song " + (at + 1) + " of " + songs.Count + (today == null ? "" : " · " + CareerText.WhereName(today)),
+                at + 1 < songs.Count ? "Next: " + songs[at + 1].Name.Original : "That was the last one",
+                _lastResult == null ? null : CareerScoreStrip.Mastery(key, _lastResult.Percent, _lastResult.FullCombo, _lastFailed, GlobalVariables.State.SongSpeed));
         }
 
         private static AttemptResultRow Row(PlayerResult r) => new AttemptResultRow

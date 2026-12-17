@@ -47,8 +47,15 @@ namespace BandCareer.Game.UI
             return List(names.ToList());
         }
 
-        /// <summary>The venue's main scene alone, for a column.</summary>
-        public static string MainScene(VenueDef venue) => CareerApp.World.Scene(venue.Scenes.OrderByDescending(s => s.Value).First().Key).Name;
+        /// <summary>The venue's one or two main scenes, for a column: "Punk and rock" when the second matters nearly as much.</summary>
+        public static string MainScenes(VenueDef venue)
+        {
+            var scenes = venue.Scenes.Where(s => s.Value > 0).OrderByDescending(s => s.Value).ToList();
+            // Two full names ("Folk & singer-songwriter and indie & alternative") don't fit, and the short ids read well.
+            string first = scenes[0].Key;
+            first = char.ToUpperInvariant(first[0]) + first.Substring(1);
+            return scenes.Count < 2 || scenes[1].Value < 0.5 * scenes[0].Value ? CareerApp.World.Scene(scenes[0].Key).Name : first + " and " + scenes[1].Key;
+        }
 
         public static string Deal(VenueDeal deal)
         {

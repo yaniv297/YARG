@@ -14,8 +14,8 @@ namespace BandCareer.Game.UI
         private CareerList _list;
         private RectTransform _detail;
 
-        public override CareerTab Tab => CareerTab.Home;
-        public override string Eyebrow => "Home · Money";
+        public override CareerTab Tab => CareerTab.Management;
+        public override string Eyebrow => "Management · Money";
 
         private MoneyMonth Month => _list?.Selected?.Data as MoneyMonth;
         private Commitment Aside => _list?.Selected?.Data as Commitment;

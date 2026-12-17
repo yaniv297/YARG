@@ -120,6 +120,8 @@ namespace BandCareer.Game
                 return false;
             }
 
+            if (!CareerPlayback.HaveSound(songs)) return false;
+
             Setlist.Reset();
             foreach (var song in songs) Setlist.Playlist.AddSong(song);
             if (Setlist.ResolveSongs().Count != songs.Count || !Setlist.TryStart(out var first))

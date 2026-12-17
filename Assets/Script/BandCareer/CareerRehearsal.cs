@@ -56,6 +56,8 @@ namespace BandCareer.Game
                 return false;
             }
 
+            if (!CareerPlayback.HaveSound(new[] { song })) return false;
+
             Last = null;
             _songKey = songKey;
             CareerPlayback.Prepare(song);

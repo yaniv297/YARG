@@ -5,7 +5,9 @@ using BandCareer.Sim;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using YARG;
+using YARG.Core.Logging;
 using YARG.Core.Song;
+using YARG.Menu.Persistent;
 
 namespace BandCareer.Game
 {
@@ -37,6 +39,29 @@ namespace BandCareer.Game
             GlobalVariables.State.CurrentReplay = null;
             GlobalVariables.State.PlayingWithReplay = false;
             GlobalVariables.State.SetPlaybackSong(song);
+        }
+
+        /// <summary>Whether the sound of every one of these songs loads. Says which one doesn't.</summary>
+        public static bool HaveSound(IEnumerable<SongEntry> songs)
+        {
+            var broken = songs.Distinct().FirstOrDefault(song => !HasSound(song));
+            if (broken == null) return true;
+            ToastManager.ToastWarning("\"" + broken.Name.Original + "\" won't play. Its sound file is broken.");
+            return false;
+        }
+
+        private static bool HasSound(SongEntry song)
+        {
+            try
+            {
+                using var mixer = song.LoadAudio(1f, 0, false);
+                return mixer != null;
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogException(e, "Band Career: a song's sound couldn't be loaded");
+                return false;
+            }
         }
 
         /// <summary>Follows the song in a gameplay scene that has just loaded. It's gone with the scene.</summary>

@@ -181,10 +181,10 @@ namespace BandCareer.Game.UI
             name.fontSizeMin = 48f;
             name.fontSizeMax = 100f;
             name.rectTransform.Place(Pad, 44f, right - Pad, 112f);
-            long plays = state.Recordings.Where(CareerRecords.IsOut).Sum(r => Recent(r.WeeklyListens));
+            int listeners = CareerApp.Career.MonthlyListeners(state);
             string line = _songs.Count == 0 ? "No music on here yet" : _songs.All(r => r.WeeklyListens.Count == 0) ? "New here. Plays are counted on Monday"
-                : CareerRecords.AllTold(plays) + (plays == 1 ? " play" : " plays") + " in the last four weeks";
-            Ui.Text(banner, "Plays", line, CareerTheme.Heading, Color.white).rectTransform.Place(Pad, 156f, right - Pad, 42f);
+                : CareerRecords.AllTold(listeners) + " monthly listener" + (listeners == 1 ? "" : "s");
+            Ui.Text(banner, "Listeners", line, CareerTheme.Heading, Color.white).rectTransform.Place(Pad, 156f, right - Pad, 42f);
         }
 
         private void DrawSong(int index, float y)

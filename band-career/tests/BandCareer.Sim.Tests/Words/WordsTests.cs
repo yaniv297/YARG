@@ -228,6 +228,58 @@ namespace BandCareer.Sim.Tests
             Assert.That(Words.SongDescription(World, s, "loud"), Does.Not.Match(@"\d"));
         }
 
+        // ---- a first month (12-17) ----
+
+        [Test]
+        public void AVenueCalledTheKeepsOneArticle()
+        {
+            var venue = World.City.Venue("punk-pub");
+            string name = venue.Name;
+            try
+            {
+                venue.Name = "The Windmill";
+                var s = Seeded(Band(), x => x.Gigs.Add(new GigRecord { Id = 1, VenueId = "elsewhere", Date = new GameDate(0), Attendance = 10, Capacity = 50 }));
+                bool debut = false;
+                for (int id = 2; id < 400; id++)
+                {
+                    var text = Words.GigReport(World, s, Great(id));
+                    Assert.That(text.Headline + " " + text.Body, Does.Not.Match(@"(?i)\b(the|a|your|first) The Windmill"));
+                    debut |= text.Body.Contains("Your Windmill debut.");
+                }
+
+                Assert.That(debut, Is.True);
+            }
+            finally
+            {
+                venue.Name = name;
+            }
+        }
+
+        [Test]
+        public void AColdCrowdIsntBlamedOnASongPlayedWell()
+        {
+            var s = Band();
+            for (int id = 1; id < 60; id++)
+            {
+                var played = Bad(id);
+                foreach (var slot in played.Slots) slot.Performance.FullCombo = true;
+                var lines = Words.GigReport(World, s, played).Songs;
+                Assert.That(WordTemplates.SongWrongCrowd[1], Does.Contain(lines[2].Words), "lost, full combo");
+                Assert.That(WordTemplates.SongCrowd[(int) ReactionBand.Lost], Does.Contain(Words.GigReport(World, s, Bad(id)).Songs[2].Words), "lost, 93%");
+            }
+        }
+
+        [Test]
+        public void MerchIsCountedInTheNightsTotal()
+        {
+            var s = Band();
+            var r = Gig(7, 0.1, 30, 30, 60, 40, Slot(1, "loud", 0.1));
+            r.Merch = 8;
+            Assert.That(Words.GigReport(World, s, r).Body, Does.Match(@"\D28\b"), "60 - 40 + 8");
+            r.Merch = 0;
+            Assert.That(Words.GigReport(World, s, r).Body, Does.Not.Contain("28"));
+        }
+
         // ---- determinism ----
 
         [Test]
@@ -444,7 +496,7 @@ namespace BandCareer.Sim.Tests
                 ["WordTemplates.CtxLongGapBad"] = venue, ["WordTemplates.CtxBiggestCrowd"] = venue, ["WordTemplates.CtxNearlySoldOut"] = venue,
                 ["WordTemplates.CtxOwnFans"] = venue, ["WordTemplates.CtxStrangers"] = venue, ["WordTemplates.CtxFriends"] = venue,
                 ["WordTemplates.CtxSceneWarming"] = new[] { "venue", "scene" },
-                ["WordTemplates.SongCrowd"] = none, ["WordTemplates.SongSkipped"] = none, ["WordTemplates.SongNotReached"] = none,
+                ["WordTemplates.SongCrowd"] = none, ["WordTemplates.SongWrongCrowd"] = none, ["WordTemplates.SongSkipped"] = none, ["WordTemplates.SongNotReached"] = none,
                 ["WordTemplates.FirstSellOutTitle"] = none, ["WordTemplates.FirstSellOutBody"] = venueN,
                 ["WordTemplates.BookedTitle"] = venue, ["WordTemplates.BookedBody"] = venueDate, ["WordTemplates.RefusedTitle"] = venue,
                 ["WordTemplates.RefusedDateUnavailable"] = venueDate, ["WordTemplates.RefusedNotEnoughDraw"] = venueDate,
@@ -490,7 +542,7 @@ namespace BandCareer.Sim.Tests
                 ["AudienceWordTemplates.MostlyCasual"] = new string[0], ["AudienceWordTemplates.Headline"] = new[] { "n" },
                 ["MoneyWordTemplates.SingleTitle"] = new[] { "title" }, ["MoneyWordTemplates.SingleBody"] = new[] { "title" }, ["MoneyWordTemplates.RecordTitle"] = new[] { "title" }, ["MoneyWordTemplates.RecordBody"] = new[] { "title" },
                 ["MoneyWordTemplates.BasicTitle"] = new string[0], ["MoneyWordTemplates.BasicBody"] = new string[0], ["MoneyWordTemplates.ProTitle"] = new string[0], ["MoneyWordTemplates.ProBody"] = new string[0], ["MoneyWordTemplates.JobsTitle"] = new string[0], ["MoneyWordTemplates.JobsBody"] = new string[0],
-                ["MoneyWordTemplates.DoorProfit"] = money, ["MoneyWordTemplates.DoorLoss"] = money, ["MoneyWordTemplates.DoorEven"] = money, ["MoneyWordTemplates.PromoterPaid"] = money, ["MoneyWordTemplates.Merch"] = new[] { "merch" },
+                ["MoneyWordTemplates.DoorProfit"] = money, ["MoneyWordTemplates.DoorLoss"] = money, ["MoneyWordTemplates.DoorEven"] = money, ["MoneyWordTemplates.PromoterPaid"] = money, ["MoneyWordTemplates.Merch"] = new[] { "merch" }, ["MoneyWordTemplates.NightUp"] = new[] { "total" }, ["MoneyWordTemplates.NightDown"] = new[] { "total" },
                 ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
                 ["WordTemplates.RefusedInTheStudio"] = venueDate,
                 ["WordTemplates.RefusedCantCoverCosts"] = venueDate,

@@ -148,5 +148,19 @@ namespace BandCareer.Sim
             "{merch} of merch went home with people.",
             "The merch table added {merch}.",
         };
+
+        /// <summary>After the merch line: what the night made in all.</summary>
+        public static readonly string[] NightUp =
+        {
+            "That's {total} up on the night.", "All told, {total} up.", "{total} up, all in.", "So you went home {total} up.",
+            "Call it {total} up on the night.", "That makes {total} for the night.",
+        };
+
+        /// <summary>After the merch line: the night still lost money.</summary>
+        public static readonly string[] NightDown =
+        {
+            "That's still {total} down on the night.", "All told, {total} down.", "{total} down, all in.", "So you went home {total} down.",
+            "Call it {total} down on the night.", "The night still cost you {total}.",
+        };
     }
 }

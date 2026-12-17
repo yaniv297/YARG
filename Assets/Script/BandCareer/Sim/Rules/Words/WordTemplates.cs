@@ -1626,6 +1626,27 @@ namespace BandCareer.Sim
                 "sank without trace", "got a few people booing and the rest leaving", "was the end of the night for most",
             },
         };
+        /// <summary>Played well, but the crowd didn't take to it (index: 0 poor, 1 lost). Never blames the band.</summary>
+        public static readonly string[][] SongWrongCrowd =
+        {
+            new[]
+            {
+                "was played well, but it wasn't their thing", "didn't suit this crowd", "was a good take for the wrong crowd",
+                "got a shrug, and not because of the playing", "was tight, but they wanted something else",
+                "deserved better than it got", "left them cold, however well you played it", "wasn't what they came for",
+                "was spot on, and they still talked over it", "would have gone down better somewhere else",
+                "was lovely, if anyone had been listening", "needed a different crowd",
+            },
+            new[]
+            {
+                "was the wrong song for this crowd", "couldn't have been played better, and they didn't want it",
+                "was perfect, and met with silence", "was played beautifully to people who wanted something else",
+                "was wasted on this lot", "lost them, through no fault of yours", "was never going to work on this crowd",
+                "was note for note, and nobody cared", "sent people to the bar, however well you played it",
+                "was the right song on the wrong night", "got nothing back, and you'd played it well",
+                "didn't stand a chance with this crowd",
+            },
+        };
         public static readonly string[] SongSkipped =
         {
             "was skipped, and people noticed", "was dropped halfway through the set", "got skipped", "got left out on the night",

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace BandCareer.Sim
 {
@@ -160,7 +161,7 @@ namespace BandCareer.Sim
             foreach (var slot in r.Slots)
             {
                 string w = slot.Reaction != null
-                    ? SongCrowd(state, gigId, slot.SongKey, slot.Performance.Outcome, slot.Reaction.Reaction, world, tonight)
+                    ? SongCrowd(state, gigId, slot.SongKey, slot.Performance.Outcome, slot.Reaction.Reaction, world, tonight, PlayedWell(slot.Performance))
                     : SongCrowd(state, gigId, slot.SongKey, SlotOutcome.NotReached, 0, world, tonight);
                 tonight.Insert(0, w);
                 text.Songs.Add(new SongCrowdLine { SongKey = slot.SongKey, Title = TitleOf(state, slot.SongKey), Words = w });
@@ -224,18 +225,28 @@ namespace BandCareer.Sim
             return null;
         }
 
+        /// <summary>From here up a cold crowd is put down to the song, not the playing.</summary>
+        private const double WellPlayedPercent = 0.95;
+
         /// <summary>How one song went down on one night, in words ("went down a storm", "fell flat").</summary>
         public static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world) =>
             SongCrowd(state, gigId, songKey, outcome, reaction, world, null);
 
         /// <summary>As above, steering away from <paramref name="usedTonight"/> (the words of the songs before it, newest first).</summary>
-        private static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world, IReadOnlyList<string> usedTonight)
+        private static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world, IReadOnlyList<string> usedTonight, bool playedWell = false)
         {
             var rng = Rng.For(state.Seed, "words", "gig", gigId, "song", songKey);
             if (outcome == SlotOutcome.NotReached) return WordVariety.Pick(WordTemplates.SongNotReached, ref rng, usedTonight);
             if (outcome == SlotOutcome.Skipped) return WordVariety.Pick(WordTemplates.SongSkipped, ref rng, usedTonight);
-            return WordVariety.Pick(WordTemplates.SongCrowd[(int) ReactionBandOf(world.Tuning.Words, reaction)], ref rng, usedTonight);
+            var band = ReactionBandOf(world.Tuning.Words, reaction);
+            // Played well and still a cold crowd: the song didn't suit them, so the words mustn't blame the playing.
+            if (playedWell && band >= ReactionBand.Poor)
+                return WordVariety.Pick(WordTemplates.SongWrongCrowd[band == ReactionBand.Poor ? 0 : 1], ref rng, usedTonight);
+            return WordVariety.Pick(WordTemplates.SongCrowd[(int) band], ref rng, usedTonight);
         }
+
+        private static bool PlayedWell(SongPerformance perf) =>
+            (perf.Outcome == SlotOutcome.Performed || perf.Outcome == SlotOutcome.Simulated) && (perf.FullCombo || perf.Percent >= WellPlayedPercent);
 
         /// <summary>The milestone message for a first sell-out.</summary>
         public static WordsMessage FirstSellOut(World world, CareerState state, GigResult r)
@@ -302,7 +313,12 @@ namespace BandCareer.Sim
             string line = Fill(WordVariety.Pick(pool, ref rng, recent), fee: fee, costs: costs, net: net);
             if (r.Merch <= 0) return line;
             var own = Rng.For(state.Seed, "words", "merch", r.Record.Id); // its own stream: the rest of the report reads as before
-            return line + " " + WordVariety.Pick(MoneyWordTemplates.Merch, ref own, recent).Replace("{merch}", currency + r.Merch.ToString(CultureInfo.InvariantCulture));
+            line += " " + WordVariety.Pick(MoneyWordTemplates.Merch, ref own, recent).Replace("{merch}", currency + r.Merch.ToString(CultureInfo.InvariantCulture));
+            // The report's own figure counts the merch, so say the total too. Same stream, after the merch line.
+            int all = r.Net + r.Merch;
+            if (all == 0) return line;
+            return line + " " + WordVariety.Pick(all > 0 ? MoneyWordTemplates.NightUp : MoneyWordTemplates.NightDown, ref own, recent)
+                .Replace("{total}", currency + Math.Abs(all).ToString(CultureInfo.InvariantCulture));
         }
 
         // ---- booking and cancellation ----
@@ -486,11 +502,20 @@ namespace BandCareer.Sim
 
         private static string Pick(string[] variants, ref Rng rng) => variants.Length == 0 ? "" : variants[rng.Int(0, variants.Length)];
 
+        private static readonly Regex VenueAfterArticle = new Regex(@"\b(the|a|your|first) \{venue\}", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>Puts the venue's name in. "The Windmill" loses its "The" after "the", "a", "your" or "first": "Your Windmill debut."</summary>
+        private static string VenueIn(string template, string venue)
+        {
+            if (venue != null && venue.StartsWith("The ", StringComparison.Ordinal))
+                template = VenueAfterArticle.Replace(template, m => m.Groups[1].Value + " " + venue.Substring(4));
+            return template.Replace("{venue}", venue);
+        }
+
         private static string Fill(string template, string venue = null, string n = null, string song = null, string scene = null,
             string date = null, string fee = null, string costs = null, string net = null, string cost = null)
         {
-            return template
-                .Replace("{venue}", venue).Replace("{n}", n).Replace("{song}", song).Replace("{scene}", scene)
+            return VenueIn(template, venue).Replace("{n}", n).Replace("{song}", song).Replace("{scene}", scene)
                 .Replace("{date}", date).Replace("{fee}", fee).Replace("{costs}", costs).Replace("{net}", net).Replace("{cost}", cost);
         }
     }

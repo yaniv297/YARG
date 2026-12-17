@@ -81,17 +81,22 @@ namespace BandCareer.Game.UI
                 stack.Space(14f);
             }
 
-            stack.Eyebrow("The records that won them", CareerTheme.Pink).Space(4f);
+            stack.Eyebrow("Where they came from", CareerTheme.Pink).Space(4f);
+            var gigs = CareerApp.State.Gigs.Where(g => g.NewFans > 0 && g.VenueId != null).OrderByDescending(g => g.NewFans).ThenByDescending(g => g.Date).Take(4).ToList();
+            foreach (var g in gigs) stack.Fact(CareerApp.World.City.Venue(g.VenueId)?.Name + ", " + CareerApp.ShortDate(g.Date), CareerApp.Count(g.NewFans, "fan"));
+            int friends = CareerFans.Friends(CareerApp.State);
+            if (friends > 0) stack.Fact("Friends and family", "there from the start");
             var state = CareerApp.State;
             var won = state.Recordings.Where(CareerRecords.IsOut).Select(r => (name: CareerRecords.Song(r).Title, fans: r.FansWon))
                 .Concat(state.Releases.Where(r => CareerAlbums.IsAlbum(r) && r.Date <= state.Today).Select(r => (name: r.Title + ", the " + (r.Kind == ReleaseKind.EP ? "EP" : "album"), fans: r.Album.FansWon)))
                 .Where(x => x.fans > 0).OrderByDescending(x => x.fans).Take(MostRecords).ToList();
             foreach (var (name, fans) in won) stack.Fact(name, CareerApp.Count(fans, "fan"));
-            if (won.Count == 0) stack.Body((state.Recordings.Any(CareerRecords.IsOut) ? "None yet." : "Nothing's out yet.") + (state.Gigs.Count > 0 ? " The ones there are came from gigs." : ""));
+            if (won.Count == 0 && gigs.Count == 0 && state.Gigs.Count > 0) stack.Body("From the gigs, mostly.");
         }
 
         public override IEnumerable<CareerButton> Buttons()
         {
+            yield return new CareerButton(MenuAction.Green, "WhatPeopleSay", () => Host.Go(new WordOnTheStreetScreen()));
             yield return new CareerButton(MenuAction.Yellow, "Announce", () => Host.Go(new AnnounceScreen()));
             if (CareerApp.State.Identity.Eras.Count > 0) yield return new CareerButton(MenuAction.Blue, "Eras", () => Host.Go(new ErasScreen()));
         }

@@ -65,6 +65,7 @@ namespace BandCareer.Game.UI
             else if (Album(Selected) != null) yield return new CareerButton(MenuAction.Green, "AlbumPage", Open);
             else if (Record(Selected) != null) yield return new CareerButton(MenuAction.Green, "SongPage", Open);
             else if (Venue(Selected) != null) yield return new CareerButton(MenuAction.Green, "SeeVenue", Open);
+            if (CareerApp.State.Inbox.Any(m => !m.Read)) yield return new CareerButton(MenuAction.Yellow, "MarkAllRead", ReadAll);
             yield return new CareerButton(MenuAction.Left, "Month", () => _list.JumpSection(-1));
             yield return new CareerButton(MenuAction.Right, "Month", () => _list.JumpSection(1));
         }
@@ -82,10 +83,28 @@ namespace BandCareer.Game.UI
             var message = Selected;
             if (message == null || message.Read) return;
             CareerApp.Save.Run("read", s => CareerApp.Career.MarkRead(s, message.Id));
-            // The save has a new copy of every message, and the list has the old ones.
+            TakeNewCopies();
+        }
+
+        private void ReadAll()
+        {
+            CareerApp.Save.Run("read all", s => CareerApp.Career.MarkAllRead(s));
+            TakeNewCopies();
+        }
+
+        /// <summary>After a change the save has a new copy of every message, and the list has the old ones.</summary>
+        private void TakeNewCopies()
+        {
+            var messages = CareerApp.State.Inbox.ToDictionary(m => m.Id);
             foreach (var item in _list.Items)
-                if (item.Data is Message old) item.Data = CareerApp.State.Inbox.First(m => m.Id == old.Id);
-            _list.Selected.TitleColor = CareerTheme.Text;
+            {
+                if (item.Data is not Message old) continue;
+                var message = messages[old.Id];
+                item.Data = message;
+                item.TitleColor = message.Read ? CareerTheme.Text : CareerTheme.Bright;
+            }
+
+            _list.SetItems(_list.Items.ToList(), _selected);
         }
 
         private void Open()

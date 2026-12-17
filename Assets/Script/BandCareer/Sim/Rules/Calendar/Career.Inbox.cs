@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace BandCareer.Sim
 {
     public sealed partial class Career
@@ -11,6 +13,17 @@ namespace BandCareer.Sim
             var next = state.Clone();
             next.Inbox[at].Read = true;
             return new Outcome<bool>(next, true);
+        }
+
+        /// <summary>Marks every message as read. The value is how many were new.</summary>
+        public Outcome<int> MarkAllRead(CareerState state)
+        {
+            int unread = state.Inbox.Count(m => !m.Read);
+            if (unread == 0) return new Outcome<int>(state, 0);
+
+            var next = state.Clone();
+            foreach (var message in next.Inbox) message.Read = true;
+            return new Outcome<int>(next, unread);
         }
     }
 }

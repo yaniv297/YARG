@@ -38,5 +38,17 @@ namespace BandCareer.Sim.Tests
                 Assert.That(r.State.ToJson(), Is.EqualTo(before));
             }
         }
+
+        [Test] public void EveryMessageCanBeMarkedAtOnce()
+        {
+            var c = TestWorld.Career();
+            var s = WithMessages(c);
+            s.Inbox[0].Read = true;
+            var r = c.MarkAllRead(s);
+            Assert.That(r.Value, Is.EqualTo(1), "only the new one counts");
+            Assert.That(r.State.Inbox.TrueForAll(m => m.Read), Is.True);
+            Assert.That(s.Inbox[1].Read, Is.False, "the state it was given stays as it was");
+            Assert.That(c.MarkAllRead(r.State).Value, Is.Zero);
+        }
     }
 }

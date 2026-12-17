@@ -125,6 +125,9 @@
     "shortSetShare": 0.75,
     "shortSetPenalty": 0.1,
     "execution": {
+      "newBandBoost": 1.0,
+      "newBandFullGigs": 6,
+      "newBandEndGigs": 12,
       "curve": [
         [
           0.7,

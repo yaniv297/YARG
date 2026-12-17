@@ -39,6 +39,13 @@ namespace BandCareer.Sim
 
             double resonance = Resonance.Live(state.Seed, perf.SongKey, t.Resonance);
             double execution = ExecutionOf(t.Execution, perf);
+            double boost = NewBandBoost(t.Execution, state.Gigs.Count);
+            if (execution > 0 && boost > 0)
+            {
+                bd.Add("new band", execution * boost, "good playing counts for more early on (gig " + (state.Gigs.Count + 1) + ")");
+                execution *= 1 + boost;
+            }
+
             state.Reputation.TryGetValue(perf.SongKey, out var reputation);
             var released = ReleasedRecording(state, perf.SongKey);
 
@@ -123,6 +130,17 @@ namespace BandCareer.Sim
             result.Reaction = people == 0 ? 0 : Clamp(sum / people);
             bd.Value = result.Reaction;
             return result;
+        }
+
+        /// <summary>
+        /// The new-band boost on good playing for a band that has played <paramref name="gigsBefore"/> gigs: full for the first
+        /// NewBandFullGigs, then fading in a straight line to 0 at NewBandEndGigs.
+        /// </summary>
+        public static double NewBandBoost(ExecutionTuning e, int gigsBefore)
+        {
+            if (e.NewBandBoost <= 0 || gigsBefore >= e.NewBandEndGigs) return 0;
+            if (gigsBefore < e.NewBandFullGigs) return e.NewBandBoost;
+            return e.NewBandBoost * (e.NewBandEndGigs - gigsBefore) / (double) (e.NewBandEndGigs - e.NewBandFullGigs + 1);
         }
 
         /// <summary>T139: how much strangers at this venue expect songs they know (0..1), by its tier. An unknown venue: in full.</summary>

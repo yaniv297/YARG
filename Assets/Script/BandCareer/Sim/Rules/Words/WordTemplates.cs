@@ -1626,6 +1626,21 @@ namespace BandCareer.Sim
                 "sank without trace", "got a few people booing and the rest leaving", "was the end of the night for most",
             },
         };
+        /// <summary>The night went flat although most songs were played well: the crowd wanted other songs. {scene} = the biggest group of strangers.</summary>
+        public static readonly string[] CtxWrongCrowd =
+        {
+            "You played well. The {scene} crowd at {venue} just wanted something else.",
+            "Nothing wrong with the playing. These weren't songs for the {scene} crowd.",
+            "Tight as anything, but the {scene} regulars came for something different.",
+            "The playing was spot on. The songs weren't what the {scene} crowd were after.",
+            "Good playing, wrong songs for the {scene} crowd at {venue}.",
+            "You couldn't have played it better. It just wasn't the {scene} crowd's sort of thing.",
+            "The {scene} crowd were polite about it, but these songs weren't for them.",
+            "Well played, wrong crowd: {venue} was full of {scene} fans.",
+            "The band was on form. The {scene} crowd wanted different songs.",
+            "It wasn't the playing. The {scene} crowd at {venue} had other songs in mind.",
+        };
+
         /// <summary>Played well, but the crowd didn't take to it (index: 0 poor, 1 lost). Never blames the band.</summary>
         public static readonly string[][] SongWrongCrowd =
         {

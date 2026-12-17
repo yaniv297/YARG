@@ -31,6 +31,16 @@ namespace BandCareer.Sim.Tests
 
         private double React(Crowd crowd, SongPerformance perf) => Reception.React(_world, _state, crowd, perf, 3).Reaction;
 
+        /// <summary>The same band after <paramref name="gigs"/> gigs (the new-band boost is gone from 12).</summary>
+        private CareerState After(int gigs)
+        {
+            var s = _state.Clone();
+            for (int i = 0; i < gigs; i++) s.Gigs.Add(new GigRecord { Id = i + 1, VenueId = "punk-pub", Date = new GameDate(i), Capacity = 100 });
+            return s;
+        }
+
+        private double ReactAfter(int gigs, Crowd crowd, SongPerformance perf) => Reception.React(_world, After(gigs), crowd, perf, 3).Reaction;
+
         private static Crowd Punk() => CrowdOf("punk-pub", ("punk", CrowdGroup.Local, 100));
         private static Crowd Folk() => CrowdOf("folk-room", ("folk", CrowdGroup.Local, 100));
 
@@ -59,10 +69,11 @@ namespace BandCareer.Sim.Tests
         [Test]
         public void ExecutionMovesReactionModeratelyBothWays()
         {
-            double fc = React(Punk(), Perf(TestWorld.Middle, pct: 1, fc: true));
-            double p80 = React(Punk(), Perf(TestWorld.Middle, pct: 0.82));
-            double below = React(Punk(), Perf(TestWorld.Middle, pct: 0.6));
-            double rough = React(Punk(), Perf(TestWorld.Middle, SlotOutcome.Rough, 0.3));
+            // an established band: a new band's good playing counts for more (below)
+            double fc = ReactAfter(12, Punk(), Perf(TestWorld.Middle, pct: 1, fc: true));
+            double p80 = ReactAfter(12, Punk(), Perf(TestWorld.Middle, pct: 0.82));
+            double below = ReactAfter(12, Punk(), Perf(TestWorld.Middle, pct: 0.6));
+            double rough = ReactAfter(12, Punk(), Perf(TestWorld.Middle, SlotOutcome.Rough, 0.3));
             Assert.That(fc, Is.GreaterThan(p80));
             Assert.That(p80, Is.GreaterThan(below));
             Assert.That(below, Is.GreaterThan(rough));
@@ -122,8 +133,23 @@ namespace BandCareer.Sim.Tests
         [Test]
         public void NinetyThreeVersusNinetySevenIsNoticeableNotDecisive()
         {
-            double gap = React(Punk(), Perf(TestWorld.Middle, pct: 0.97)) - React(Punk(), Perf(TestWorld.Middle, pct: 0.93));
+            double gap = ReactAfter(12, Punk(), Perf(TestWorld.Middle, pct: 0.97)) - ReactAfter(12, Punk(), Perf(TestWorld.Middle, pct: 0.93));
             Assert.That(gap, Is.InRange(0.02, 0.05));
+        }
+
+        [Test]
+        public void ANewBandsGoodPlayingCountsDoubleThenFades()
+        {
+            var e = _world.Tuning.Reception.Execution;
+            Assert.That(Enumerable.Range(0, 14).Select(g => Reception.NewBandBoost(e, g)),
+                Is.EqualTo(new[] { 1, 1, 1, 1, 1, 1, 6 / 7.0, 5 / 7.0, 4 / 7.0, 3 / 7.0, 2 / 7.0, 1 / 7.0, 0, 0 }).Within(1e-9));
+
+            var fc = Perf(TestWorld.Middle, pct: 1, fc: true);
+            double extra = React(Punk(), fc) - ReactAfter(12, Punk(), fc);
+            Assert.That(extra, Is.EqualTo(e.Fc).Within(1e-9), "a full combo's execution counts twice at a first gig");
+
+            var rough = Perf(TestWorld.Middle, SlotOutcome.Rough, 0.3);
+            Assert.That(React(Punk(), rough), Is.EqualTo(ReactAfter(12, Punk(), rough)).Within(1e-9), "mistakes never count extra");
         }
 
         [Test]

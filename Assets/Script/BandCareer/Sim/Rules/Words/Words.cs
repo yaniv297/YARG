@@ -96,6 +96,10 @@ namespace BandCareer.Sim
             // how the night went
             parts.Add(Say(played ? WordTemplates.Night[(int) band] : WordTemplates.NothingPlayed));
 
+            // good playing, the wrong crowd: say so, so a cold night doesn't read as if the playing didn't count
+            var wrong = played && band >= ReactionBand.Flat ? WrongCrowdScene(world, r) : null;
+            if (wrong != null) parts.Add(Say(WordTemplates.CtxWrongCrowd, scene: SceneName(world, wrong)));
+
             // how full it was
             var full = FullBandOf(t, att, venue.Capacity);
             string attN = att.ToString("N0", CultureInfo.InvariantCulture);
@@ -223,6 +227,19 @@ namespace BandCareer.Sim
             if (fans >= OwnFansShare) return WordTemplates.CtxOwnFans;
             if (locals >= StrangersShare) return WordTemplates.CtxStrangers;
             return null;
+        }
+
+        /// <summary>
+        /// The scene of the strangers who made up most of the crowd, when most of the set was played well (a full combo or
+        /// 95%+) and they still didn't take to it; otherwise null.
+        /// </summary>
+        private static string WrongCrowdScene(World world, GigResult r)
+        {
+            var heard = r.Slots.Where(s => s.Reaction != null && s.Performance.Outcome != SlotOutcome.Skipped).ToList();
+            if (heard.Count == 0 || heard.Count(s => PlayedWell(s.Performance)) * 2 < heard.Count) return null;
+            return r.Crowd.Segments.Where(s => s.IsStranger && s.SceneId != null).GroupBy(s => s.SceneId)
+                .Select(g => (scene: g.Key, n: g.Sum(s => s.Count))).Where(x => x.n > 0)
+                .OrderByDescending(x => x.n).ThenBy(x => x.scene, StringComparer.Ordinal).Select(x => x.scene).FirstOrDefault();
         }
 
         /// <summary>From here up a cold crowd is put down to the song, not the playing.</summary>

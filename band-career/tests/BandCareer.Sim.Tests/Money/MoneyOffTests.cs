@@ -16,7 +16,7 @@ namespace BandCareer.Sim.Tests
     public class MoneyOffTests
     {
         /// <summary>From band-career-spike e441461 (T142), before session 2 changed anything.</summary>
-        private const string BeforeMoneyFingerprint = "354e3b4fb9bfb9134eaac6acb5c3ff3849c22cb855c0c636efe80575bcf1457c"; // 12-17: a new band's first 4 gigs are 20-minute sets (tiers.newBandGigs; at 0 the run is the one before, byte for byte).
+        private const string BeforeMoneyFingerprint = "b9b3b27f12ca9d86283c5ebc3f9d9ecba63d720f7a503e3a3ce968aa1cd251e8"; // 12-17: a new band's good playing counts double for 6 gigs, fading out by gig 12 (execution.newBandBoost; at 0 the run is the one before, byte for byte). Before that, 12-17: a new band's first 4 gigs are 20-minute sets (tiers.newBandGigs; at 0 the run is the one before, byte for byte).
 
         /// <summary>Money fields, now and from session 2 on. None of these names is used for anything but money.</summary>
         private static readonly string[] MoneyFields =

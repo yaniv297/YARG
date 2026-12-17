@@ -495,7 +495,7 @@ namespace BandCareer.Sim.Tests
                 ["WordTemplates.CtxBackAgain"] = venue, ["WordTemplates.CtxRegular"] = venue, ["WordTemplates.CtxLongGapGood"] = venue,
                 ["WordTemplates.CtxLongGapBad"] = venue, ["WordTemplates.CtxBiggestCrowd"] = venue, ["WordTemplates.CtxNearlySoldOut"] = venue,
                 ["WordTemplates.CtxOwnFans"] = venue, ["WordTemplates.CtxStrangers"] = venue, ["WordTemplates.CtxFriends"] = venue,
-                ["WordTemplates.CtxSceneWarming"] = new[] { "venue", "scene" },
+                ["WordTemplates.CtxSceneWarming"] = new[] { "venue", "scene" }, ["WordTemplates.CtxWrongCrowd"] = new[] { "venue", "scene" },
                 ["WordTemplates.SongCrowd"] = none, ["WordTemplates.SongWrongCrowd"] = none, ["WordTemplates.SongSkipped"] = none, ["WordTemplates.SongNotReached"] = none,
                 ["WordTemplates.FirstSellOutTitle"] = none, ["WordTemplates.FirstSellOutBody"] = venueN,
                 ["WordTemplates.BookedTitle"] = venue, ["WordTemplates.BookedBody"] = venueDate, ["WordTemplates.RefusedTitle"] = venue,

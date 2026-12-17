@@ -331,6 +331,13 @@ namespace BandCareer.Sim
         /// <summary>A full combo: this value instead of the curve's. The one deliberate step, because an FC is an achievement.</summary>
         public double Fc = 0.12;
         public double RoughOrSlowed = -0.25;
+        /// <summary>
+        /// A new band's good playing counts for more (Yaniv, 2026-12-17): a positive execution x (1 + newBandBoost) for the
+        /// band's first newBandFullGigs gigs, fading to nothing by newBandEndGigs. Mistakes never count extra.
+        /// </summary>
+        public double NewBandBoost = 1.0;
+        public int NewBandFullGigs = 6;
+        public int NewBandEndGigs = 12;
 
         /// <summary>The curve's execution value at a percent.</summary>
         public double At(double percent) => Piecewise.At(Curve, percent);

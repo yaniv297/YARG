@@ -120,9 +120,9 @@ namespace BandCareer.Sim.Tests
 
             var o = c.RecordSingle(s, "loud", null, new[] { Take("loud", 0.99) });
             Assert.That(o.Value.Recordings, Is.Empty);
-            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(1).ToString()), "names the gig day");
+            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(1).Spoken(s.Today)), "names the gig day");
             Assert.That(o.Value.NextFree, Is.EqualTo(s.Today.AddDays(2)));
-            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(2).ToString()), "says when the band is next free");
+            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(2).Spoken(s.Today)), "says when the band is next free");
             Assert.That(o.State.ToJson(), Is.EqualTo(before), "nothing recorded, nothing paid, the gig still on");
 
             var today = s.Clone();

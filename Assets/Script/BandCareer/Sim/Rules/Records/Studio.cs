@@ -45,7 +45,7 @@ namespace BandCareer.Sim
         {
             var rng = Rng.For(s.Seed, "studio-refusal", what ?? "", s.Today.Day, d.Days);
             string line = WordVariety.Pick(StudioWordTemplates.GigInTheWay, ref rng, null);
-            return line.Replace("{date}", d.GigOn?.ToString() ?? "").Replace("{free}", d.NextFree.ToString());
+            return line.Replace("{date}", d.GigOn?.Spoken(s.Today) ?? "").Replace("{free}", d.NextFree.Spoken(s.Today));
         }
     }
 }

@@ -42,7 +42,7 @@ namespace BandCareer.Sim
         {
             "You're reaching people well beyond the {scene} crowd now.",
             "It's not just the {scene} crowd any more. Word's getting around.",
-            "A good chunk of your fans never set foot in a {scene} club.",
+            "A good chunk of your fans never set foot in the {scene} clubs.",
         };
 
         public static readonly string[] GoneQuiet =

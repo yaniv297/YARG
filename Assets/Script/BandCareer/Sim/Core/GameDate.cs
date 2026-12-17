@@ -34,6 +34,16 @@ namespace BandCareer.Sim
             return "Year " + Year + " · " + c.ToString("ddd d MMMM", CultureInfo.InvariantCulture);
         }
 
+        /// <summary>
+        /// The date as a person says it in a sentence: "Sunday 7 January", "Sunday 6 January next year", or with ", Year 4" when it's
+        /// any other year than <paramref name="today"/>'s. For headings and lists use <see cref="ToString"/>.
+        /// </summary>
+        public string Spoken(GameDate today)
+        {
+            string day = Calendar.ToString("dddd d MMMM", CultureInfo.InvariantCulture);
+            return Year == today.Year ? day : Year == today.Year + 1 ? day + " next year" : day + ", Year " + Year;
+        }
+
         public bool Equals(GameDate other) => Day == other.Day;
         public override bool Equals(object obj) => obj is GameDate d && Equals(d);
         public override int GetHashCode() => Day;

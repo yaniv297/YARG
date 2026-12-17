@@ -124,7 +124,7 @@ namespace BandCareer.Sim.Tests
             clash.Bookings.Add(new Booking { Id = clash.TakeId(), VenueId = "punk-pub", Date = o.GigDate.Value, Status = BookingStatus.Booked });
             var refused = c.AnswerOffer(clash, o.Id, Career.Accept);
             Assert.That(refused.Value.Done, Is.False);
-            Assert.That(refused.Value.Refusal, Does.Contain(o.GigDate.Value.ToString()));
+            Assert.That(refused.Value.Refusal, Does.Contain(o.GigDate.Value.Spoken(clash.Today)));
             Assert.That(refused.State.Offers.Single().IsOpen, Is.True);
 
             var ok = c.AnswerOffer(s, o.Id, Career.Accept);

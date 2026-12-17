@@ -68,13 +68,13 @@ namespace BandCareer.Sim
                 var day = offer.GigDate.Value;
                 if (next.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date == day))
                 {
-                    result.Refusal = "You already have a gig on " + day + ". Free the day first.";
+                    result.Refusal = "You already have a gig on " + day.Spoken(state.Today) + ". Free the day first.";
                     return new Outcome<OfferAnswer>(state.Clone(), result);
                 }
 
                 if (InStudio(next, day))
                 {
-                    result.Refusal = "You're in the studio on " + day + ".";
+                    result.Refusal = "You're in the studio on " + day.Spoken(state.Today) + ".";
                     return new Outcome<OfferAnswer>(state.Clone(), result);
                 }
             }

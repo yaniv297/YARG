@@ -97,12 +97,12 @@ namespace BandCareer.Sim
 
             // how full it was
             var full = FullBandOf(t, att, venue.Capacity);
-            string attN = att.ToString(CultureInfo.InvariantCulture);
+            string attN = att.ToString("N0", CultureInfo.InvariantCulture);
             parts.Add(Say(WordTemplates.Full[(int) full], n: attN));
             if (r.Crowd.SoldOut)
             {
                 int turned = r.Crowd.TurnedAway;
-                parts.Add(turned > 0 ? Say(WordTemplates.SoldOut, n: turned.ToString(CultureInfo.InvariantCulture)) : Say(WordTemplates.SoldOutNoQueue));
+                parts.Add(turned > 0 ? Say(WordTemplates.SoldOut, n: turned.ToString("N0", CultureInfo.InvariantCulture)) : Say(WordTemplates.SoldOutNoQueue));
             }
 
             // the new-fans line names the scene that grew most; the "who came" line won't name it again
@@ -245,7 +245,7 @@ namespace BandCareer.Sim
             return new WordsMessage
             {
                 Title = Pick(WordTemplates.FirstSellOutTitle, ref rng),
-                Body = Fill(Pick(WordTemplates.FirstSellOutBody, ref rng), venue: venue.Name, n: r.Crowd.TurnedAway.ToString(CultureInfo.InvariantCulture)),
+                Body = Fill(Pick(WordTemplates.FirstSellOutBody, ref rng), venue: venue.Name, n: r.Crowd.TurnedAway.ToString("N0", CultureInfo.InvariantCulture)),
             };
         }
 
@@ -314,7 +314,7 @@ namespace BandCareer.Sim
         public static WordsMessage BookingAnswer(World world, CareerState state, VenueDef venue, GameDate date, BookingAnswer answer)
         {
             var rng = Rng.For(state.Seed, "words", "booking", venue.Id, date.Day, answer.Reason);
-            string d = date.ToString();
+            string d = date.Spoken(state.Today);
             if (answer.Accepted)
             {
                 var recent = WordVariety.Recent(state, m => m.Kind == "booking", WordVariety.OtherMemory);
@@ -337,7 +337,7 @@ namespace BandCareer.Sim
         {
             var rng = Rng.For(state.Seed, "words", "booking", venue.Id, date.Day, reason);
             Pick(WordTemplates.RefusedTitle, ref rng); // keep the draw order identical to BookingAnswer
-            return Fill(Pick(RefusalPool(reason), ref rng), venue: venue.Name, date: date.ToString());
+            return Fill(Pick(RefusalPool(reason), ref rng), venue: venue.Name, date: date.Spoken(state.Today));
         }
 
         private static string[] RefusalPool(BookingRefusal reason)
@@ -363,7 +363,7 @@ namespace BandCareer.Sim
             {
                 Title = Fill(WordVariety.Pick(WordTemplates.CancelTitle, ref rng, recent), venue: venue.Name),
                 Body = Fill(WordVariety.Pick(late ? WordTemplates.CancelLate : WordTemplates.CancelEarly, ref rng, recent),
-                    venue: venue.Name, date: until.ToString(), cost: (world.City.Currency ?? "") + cost.ToString(CultureInfo.InvariantCulture)),
+                    venue: venue.Name, date: until.Spoken(state.Today), cost: (world.City.Currency ?? "") + cost.ToString(CultureInfo.InvariantCulture)),
             };
         }
 

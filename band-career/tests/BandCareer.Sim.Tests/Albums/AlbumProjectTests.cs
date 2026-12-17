@@ -150,8 +150,8 @@ namespace BandCareer.Sim.Tests
             var o = c.RecordForProject(s, p.Value.Id, new[] { "m1", "m2" });
             Assert.That(o.Value.Refusal, Is.Not.Null);
             Assert.That(o.Value.NextFree, Is.EqualTo(s.Today.AddDays(2)));
-            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(1).ToString()), "names the gig day");
-            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(2).ToString()), "says when the band is next free");
+            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(1).Spoken(s.Today)), "names the gig day");
+            Assert.That(o.Value.Refusal, Does.Contain(s.Today.AddDays(2).Spoken(s.Today)), "says when the band is next free");
             Assert.That(o.Value.Recordings, Is.Empty);
             Assert.That(o.State.ToJson(), Is.EqualTo(before), "nothing recorded, nothing paid, the gig still on");
 

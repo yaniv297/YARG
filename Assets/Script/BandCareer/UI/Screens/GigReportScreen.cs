@@ -55,7 +55,6 @@ namespace BandCareer.Game.UI
             _list.SetItems(items);
 
             var panel = Ui.Panel(body, "Night");
-            panel.Column(CareerTheme.DetailX, CareerTheme.DetailWidth, TopHeight);
             var stack = new CareerStack(panel, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             if (_recovered) stack.Body("The game closed in the middle of this gig, so it ended there.", CareerTheme.Amber).Space(6f);
             if (_gig.FirstSellOut)
@@ -69,6 +68,7 @@ namespace BandCareer.Game.UI
             if (_gig.Merch != 0) stack.Fact("Merch", CareerApp.Money(_gig.Merch));
             if (_gig.Costs != 0) stack.Fact("Costs", CareerApp.Money(-_gig.Costs));
             stack.Fact(_gig.Earned < 0 ? "The night lost" : "The night made", CareerApp.Money(System.Math.Abs(_gig.Earned)), _gig.Earned < 0 ? CareerTheme.Amber : CareerTheme.Green);
+            panel.Place(CareerTheme.DetailX, TopHeight, CareerTheme.DetailWidth, stack.Y + 24f);
         }
 
         private void BuildFigures(RectTransform body)

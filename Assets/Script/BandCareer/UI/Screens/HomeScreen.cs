@@ -170,6 +170,8 @@ namespace BandCareer.Game.UI
             const float room = 62f;
             for (int end = sub.LastIndexOf(". ", System.StringComparison.Ordinal); end > 0 && Ui.HeightOf(small, inner) > room; end = sub.LastIndexOf(". ", end - 1, System.StringComparison.Ordinal))
                 small.text = sub.Substring(0, end + 1);
+            // One long sentence gets slightly smaller letters instead.
+            while (Ui.HeightOf(small, inner) > room && small.fontSize > 19f) small.fontSize -= 1f;
             small.rectTransform.Place(Pad, 94f, inner, room);
         }
 

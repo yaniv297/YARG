@@ -10,9 +10,13 @@ namespace BandCareer.Game.UI
     /// <summary>Every message the band has had, newest first. A message about a gig opens its report.</summary>
     public sealed class InboxScreen : CareerScreen
     {
+        /// <summary>How long a message is on screen before it counts as read, so going past it doesn't.</summary>
+        private const float ReadAfter = 0.6f;
+
         private string _selected;
         private CareerList _list;
         private RectTransform _detail;
+        private float _shownAt;
 
         public override string Title => "Inbox";
         public override string Eyebrow => CareerApp.State.BandName;
@@ -66,10 +70,27 @@ namespace BandCareer.Game.UI
         }
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
-        public override void Tick() => _list?.Tick();
+
+        public override void Tick()
+        {
+            _list?.Tick();
+            if (Time.unscaledTime - _shownAt >= ReadAfter) Read();
+        }
+
+        private void Read()
+        {
+            var message = Selected;
+            if (message == null || message.Read) return;
+            CareerApp.Save.Run("read", s => CareerApp.Career.MarkRead(s, message.Id));
+            // The save has a new copy of every message, and the list has the old ones.
+            foreach (var item in _list.Items)
+                if (item.Data is Message old) item.Data = CareerApp.State.Inbox.First(m => m.Id == old.Id);
+            _list.Selected.TitleColor = CareerTheme.Text;
+        }
 
         private void Open()
         {
+            Read();
             if (Gig(Selected) is GigRecord gig) LiveScreen.OpenReport(Host, gig);
             else if (Album(Selected) is Release album) Host.Go(new AlbumPageScreen(album.Id));
             else if (Record(Selected) is Recording record) Host.Go(new SongPageScreen(record.Id));
@@ -79,6 +100,7 @@ namespace BandCareer.Game.UI
         private void ShowDetail()
         {
             _selected = _list.Selected?.Key;
+            _shownAt = Time.unscaledTime;
             Ui.Clear(_detail);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             var message = Selected;

@@ -30,7 +30,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T20](tickets/T20-live-venues-and-booking.md) | Live: venues and booking | done | Windows | T18 |
 | [T21](tickets/T21-setlist-builder-and-playing-the-gig.md) | Setlist builder + playing the gig | done | Windows | T19, T20 |
 | [T22](tickets/T22-gig-report.md) | Gig report | done | Windows | T21 |
-| [T23](tickets/T23-inbox.md) | Inbox | doing | Windows | T18 |
+| [T23](tickets/T23-inbox.md) | Inbox | done | Windows | T18 |
 | [T24](tickets/T24-designer-view.md) | Designer view | done | Windows | T22 |
 | [T25](tickets/T25-first-playtest-and-tuning.md) | First playtest + tuning | todo | Yaniv | T02, T22 |
 | [T26](tickets/T26-recordings-and-releases-data.md) | S2: recordings and releases data | todo | Mac | T11 |

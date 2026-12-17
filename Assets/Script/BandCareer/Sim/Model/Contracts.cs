@@ -99,6 +99,8 @@ namespace BandCareer.Sim
         /// <summary>The best human result, 0..1.</summary>
         public double BestHumanPercent;
         public bool BestHumanFullCombo;
+        /// <summary>The best human result had YARG's gold stars.</summary>
+        public bool BestHumanGoldStars;
     }
 
     public enum SlotOutcome
@@ -119,6 +121,7 @@ namespace BandCareer.Sim
         /// <summary>0..1 (for Simulated, the figure drawn from ability).</summary>
         public double Percent;
         public bool FullCombo;
+        public bool GoldStars;
     }
 
     public sealed class SegmentReaction

@@ -15,6 +15,8 @@ namespace BandCareer.Sim.Tests
         private int Normal => _career.World.SlotMinutes(Pub);
         private int Short => System.Math.Min(Normal, _career.World.Tuning.Tiers.NewBandSlotMinutes);
 
+        private int Support => System.Math.Min(Normal, _career.World.Tuning.Tiers.SupportSlotMinutes);
+
         private CareerState WithGigs(int n)
         {
             var s = TestWorld.NewBand(_career, 42).Clone();
@@ -30,7 +32,12 @@ namespace BandCareer.Sim.Tests
             var day = new GameDate(100);
             Assert.That(_career.SlotMinutes(WithGigs(0), Pub, day), Is.EqualTo(Short));
             Assert.That(_career.SlotMinutes(WithGigs(3), Pub, day), Is.EqualTo(Short));
-            Assert.That(_career.SlotMinutes(WithGigs(4), Pub, day), Is.EqualTo(Normal));
+            Assert.That(_career.SlotMinutes(WithGigs(4), Pub, day), Is.EqualTo(Support));
+            Assert.That(_career.SlotMinutes(WithGigs(7), Pub, day), Is.EqualTo(Support));
+            Assert.That(_career.SlotMinutes(WithGigs(8), Pub, day), Is.EqualTo(Normal));
+            Assert.That(_career.BillingOf(WithGigs(0), day), Is.EqualTo(Billing.Opening));
+            Assert.That(_career.BillingOf(WithGigs(4), day), Is.EqualTo(Billing.Support));
+            Assert.That(_career.BillingOf(WithGigs(8), day), Is.EqualTo(Billing.Own));
         }
 
         [Test]
@@ -43,7 +50,7 @@ namespace BandCareer.Sim.Tests
 
             Assert.That(_career.SlotMinutes(s, s.Bookings[0]), Is.EqualTo(Short), "the 3rd gig");
             Assert.That(_career.SlotMinutes(s, s.Bookings[1]), Is.EqualTo(Short), "the 4th gig");
-            Assert.That(_career.SlotMinutes(s, Pub, new GameDate(70)), Is.EqualTo(Normal), "a 5th");
+            Assert.That(_career.SlotMinutes(s, Pub, new GameDate(70)), Is.EqualTo(Support), "a 5th");
             Assert.That(_career.SlotMinutes(s, Pub, new GameDate(50)), Is.EqualTo(Short), "between them: the 4th in date order");
         }
 

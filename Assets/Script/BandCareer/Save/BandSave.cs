@@ -196,8 +196,8 @@ namespace BandCareer.Save
                 foreach (var r in results ?? Enumerable.Empty<AttemptResultRow>())
                 {
                     _db.Execute(
-                        "INSERT INTO AttemptResult (AttemptId, ProfileId, ProfileName, IsBot, Instrument, Difficulty, Percent, FullCombo, Score) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        attemptId, r.ProfileId, r.ProfileName, r.IsBot, r.Instrument, r.Difficulty, r.Percent, r.FullCombo, r.Score);
+                        "INSERT INTO AttemptResult (AttemptId, ProfileId, ProfileName, IsBot, Instrument, Difficulty, Percent, FullCombo, Score, GoldStars) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        attemptId, r.ProfileId, r.ProfileName, r.IsBot, r.Instrument, r.Difficulty, r.Percent, r.FullCombo, r.Score, r.GoldStars);
                 }
 
                 recorded = true;

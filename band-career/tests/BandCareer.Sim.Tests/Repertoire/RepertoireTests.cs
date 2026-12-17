@@ -15,9 +15,9 @@ namespace BandCareer.Sim.Tests
         private static RepertoireEntry Entry() => new RepertoireEntry { Song = TestWorld.Loud, AdoptedOn = new GameDate(0) };
 
         [TestCase(1.0, true, 100)]
-        [TestCase(0.99, false, 65)]
-        [TestCase(0.96, false, 50)]
-        [TestCase(0.91, false, 34)]
+        [TestCase(0.99, false, 80)]
+        [TestCase(0.96, false, 60)]
+        [TestCase(0.91, false, 40)]
         [TestCase(0.85, false, 20)]
         [TestCase(0.5, false, 10)]
         public void PerformedEarnsMasteryByPercentAndFullCombo(double pct, bool fc, int points)
@@ -177,7 +177,7 @@ namespace BandCareer.Sim.Tests
             var r = c.RecordRehearsal(s, new[] { Play("loud", 0.99), Play("loud", 0.99) });
             Assert.That(r.Value.Songs.Count, Is.EqualTo(2));
             Assert.That(r.Value.Songs[1].Mastered, Is.True);
-            Assert.That(r.State.Repertoire["loud"].MasteryPoints, Is.EqualTo(130));
+            Assert.That(r.State.Repertoire["loud"].MasteryPoints, Is.EqualTo(160));
         }
 
         [Test] public void RehearsingASongNotInTheRepertoireIsAnErrorAndChangesNothing()

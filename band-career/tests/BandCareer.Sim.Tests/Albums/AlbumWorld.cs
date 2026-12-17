@@ -119,7 +119,7 @@ namespace BandCareer.Sim.Tests
             };
             var rated = Defs.Select(d => new RatedSong { Key = d.Song.Key, Artist = d.Song.Artist, Title = d.Song.Title, Genre = d.Song.Genre, Values = d.Values }).ToList();
             var catalog = new SongCatalog(AttributeIds, rated, Library);
-            return new World(attributes, scenes, test.City, tuning ?? new Tuning(), catalog, publications);
+            return new World(attributes, scenes, test.City, TestWorld.Plain(tuning), catalog, publications);
         }
 
         public static Career Career(Action<AlbumTuning> tweak = null)

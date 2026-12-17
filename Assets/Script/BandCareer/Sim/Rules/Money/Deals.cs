@@ -93,19 +93,24 @@ namespace BandCareer.Sim
             }
         }
 
+        /// <summary>T-shirts or a record to sell. Always true where shirts cost nothing.</summary>
+        internal static bool HasMerch(World world, CareerState s) =>
+            world.Tuning.Money.ShirtsCost <= 0 || s.ShirtsMadeOn.HasValue || s.Releases.Exists(r => r.Date <= s.Today);
+
         public static GigEstimate Estimate(World world, CareerState s, VenueDeal deal, Crowd forecast)
         {
+            bool merch = HasMerch(world, s);
             int available = Math.Max(0, Money.Available(s));
             int here = forecast.Attendance;
             // Sold out: the expected crowd's mix in a full house.
             var full = new Crowd { VenueId = forecast.VenueId, Capacity = forecast.Capacity, Demand = forecast.Capacity + 1, Segments = new List<CrowdSegment>() };
             double scale = here <= 0 ? 0 : forecast.Capacity / (double) here;
-            double fullMerch = PerHeads(world.Tuning.Money, forecast) * scale * PackedLift(world, full);
+            double fullMerch = !merch ? 0 : PerHeads(world.Tuning.Money, forecast) * scale * PackedLift(world, full);
             return new GigEstimate
             {
                 Deal = deal,
                 MaxLoss = deal.Costs,
-                Expected = deal.Pays(here) + Merch(world, forecast) - deal.Costs,
+                Expected = deal.Pays(here) + (merch ? Merch(world, forecast) : 0) - deal.Costs,
                 SoldOut = deal.Pays(forecast.Capacity) + (int) Math.Round(fullMerch, MidpointRounding.AwayFromZero) - deal.Costs,
                 Reserved = Math.Min(deal.Costs, available),
                 // A pub pays on the night and takes anyone: the fee covers the costs. Everywhere else the money has to be there.

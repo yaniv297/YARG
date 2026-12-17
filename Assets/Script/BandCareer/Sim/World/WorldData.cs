@@ -160,6 +160,7 @@ namespace BandCareer.Sim
         public ResolutionTuning Resolution = new ResolutionTuning();
         public BookingTuning Booking = new BookingTuning();
         public MasteryTuning Mastery = new MasteryTuning();
+        public LettersTuning Letters = new LettersTuning();
         public WordsTuning Words = new WordsTuning();
         public TasteTuning Taste = new TasteTuning();
         public ReleaseTuning Release = new ReleaseTuning();
@@ -199,9 +200,17 @@ namespace BandCareer.Sim
         public int[] GigCost = { 40, 90, 220, 700, 2200 };
         public int[] SlotMinutes = { 30, 40, 50, 60, 75 };
         /// <summary>A new band's first gigs are short opening sets (Yaniv, 2026-12-17): at most this many minutes...</summary>
-        public int NewBandSlotMinutes = 20;
+        public int NewBandSlotMinutes = 15;
+        /// <summary>What the crowd expects of the first band on: two short songs are enough.</summary>
+        public int OpeningExpectedMinutes = 10;
         /// <summary>...for this many gigs, counted in date order with the gigs already booked.</summary>
         public int NewBandGigs = 4;
+        /// <summary>Then support sets of at most this many minutes, for this many gigs.</summary>
+        public int SupportSlotMinutes = 20;
+        public int SupportGigs = 4;
+        /// <summary>The other bands on a shared bill bring people too: this share on top of the venue's regulars.</summary>
+        public double OpeningBillCrowd = 0.5;
+        public double SupportBillCrowd = 0.3;
         public int[] LeadDaysMin = { 5, 7, 14, 21, 35 };
         public int[] LeadDaysMax = { 14, 21, 35, 56, 90 };
         /// <summary>
@@ -481,12 +490,21 @@ namespace BandCareer.Sim
     public sealed class MasteryTuning
     {
         public int Fc = 100;
-        public int P98 = 65;
-        public int P95 = 50;
-        public int P90 = 34;
+        public int P98 = 80;
+        public int P95 = 60;
+        public int P90 = 40;
         public int P80 = 20;
         public int Below = 10;
         public int MasteredAt = 100;
+        /// <summary>Points for YARG's gold stars without a full combo; never less than P98 gives.</summary>
+        public int GoldStars = 100;
+    }
+
+    /// <summary>Mail from the world around the band (Letters). Words only.</summary>
+    public sealed class LettersTuning
+    {
+        public bool Enabled = true;
+        public double ChancePerWeek = 0.6;
     }
 
     /// <summary>Everything that doesn't change during a career: attributes, scenes, the city, tuning and songs.</summary>

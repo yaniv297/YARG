@@ -80,6 +80,7 @@ namespace BandCareer.Game
                     Percent = player.BaseStats.Percent,
                     FullCombo = player.IsFc,
                     Score = player.Score,
+                    GoldStars = player.BaseStats.Stars >= 6f,
                 });
             }
 

@@ -20,6 +20,7 @@ namespace BandCareer.Sim
             Funds = Funds,
             Buzz = Buzz,
             FriendsGigs = FriendsGigs,
+            ShirtsMadeOn = ShirtsMadeOn,
             LastGigDate = LastGigDate,
             FirstSellOutDone = FirstSellOutDone,
             FirstSungBackDone = FirstSungBackDone,

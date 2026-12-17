@@ -23,6 +23,7 @@ namespace BandCareer.Game
         public double Percent;
         public bool FullCombo;
         public int Score;
+        public bool GoldStars;
     }
 
     /// <summary>Handing a song to YARG as a normal play, and listening to how it goes.</summary>
@@ -83,7 +84,7 @@ namespace BandCareer.Game
             return new RawSlotResult
             {
                 SongKey = songKey, RealFail = failed, Speed = speed, AnyHuman = best != null,
-                BestHumanPercent = best?.Percent ?? 0, BestHumanFullCombo = best?.FullCombo ?? false,
+                BestHumanPercent = best?.Percent ?? 0, BestHumanFullCombo = best?.FullCombo ?? false, BestHumanGoldStars = best?.GoldStars ?? false,
             };
         }
     }

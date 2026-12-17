@@ -159,7 +159,9 @@ namespace BandCareer.Game.UI
             stack.Title(CareerText.WhereName(gig));
             if (_answer != null) stack.Quote(_answer).Space(6f);
             if (venue == null) return;
-            stack.Fact("Where", CareerText.Room(venue)).Fact("Audience", CareerText.Audience(venue)).Fact("Set length", CareerText.SetMinutes(gig) + " minutes");
+            stack.Fact("Where", CareerText.Room(venue)).Fact("Who comes", CareerText.WhoComes(venue)).Fact("The bill", CareerText.Bill(CareerApp.Career.BillingOf(CareerApp.State, gig)))
+                .Fact("Also on", gig.VenueId == null ? null : CareerText.List(CareerApp.Career.AlsoOn(CareerApp.State, gig.VenueId, gig.Date, CareerApp.Career.BillingOf(CareerApp.State, gig))))
+                .Fact("Set length", CareerText.SetMinutes(gig) + " minutes");
             if (gig.VenueId == null || gig.Special != null) return;
             var estimate = CareerApp.Career.EstimateGig(CareerApp.State, gig.VenueId, gig.Date);
             CareerText.Estimate(stack, estimate, venue);
@@ -200,7 +202,12 @@ namespace BandCareer.Game.UI
                 stack.Quote(Words.RefusalReason(CareerApp.World, CareerApp.State, venue, outlook.FirstDate.Value, outlook.Answer.Reason)).Space(6f);
             }
 
-            stack.Fact("Audience", CareerText.Audience(venue)).Fact("Set length", CareerApp.Career.SlotMinutes(CareerApp.State, venue, outlook.FirstDate ?? CareerApp.State.Today) + " minutes");
+            var night = outlook.FirstDate ?? CareerApp.State.Today;
+            var billing = CareerApp.Career.BillingOf(CareerApp.State, night);
+            var others = CareerApp.Career.AlsoOn(CareerApp.State, venue.Id, night, billing);
+            stack.Fact("Who comes", CareerText.WhoComes(venue))
+                .Fact("The bill", CareerText.Bill(billing) ?? "Your own show").Fact("Also on", others.Count == 0 ? null : CareerText.List(others))
+                .Fact("Set length", CareerApp.Career.SlotMinutes(CareerApp.State, venue, outlook.FirstDate ?? CareerApp.State.Today) + " minutes");
             stack.Fact("First free date", outlook.FirstDate == null ? "None the band could play" : CareerApp.LongDate(outlook.FirstDate.Value));
             if (outlook.Estimate != null) CareerText.Estimate(stack, outlook.Estimate, venue);
             History(stack, venue);

@@ -84,6 +84,8 @@ namespace BandCareer.Save
                     Command TEXT,
                     SavedAt TEXT NOT NULL)",
             },
+            // 1 -> 2: gold stars master a song
+            new[] { "ALTER TABLE AttemptResult ADD COLUMN GoldStars INTEGER NOT NULL DEFAULT 0" },
         };
 
         /// <summary>The file's schema version (0 = a new, empty file).</summary>

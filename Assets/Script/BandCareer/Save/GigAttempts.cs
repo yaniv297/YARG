@@ -63,6 +63,7 @@ namespace BandCareer.Save
                         AnyHuman = best != null,
                         BestHumanPercent = best?.Percent ?? 0,
                         BestHumanFullCombo = best?.FullCombo ?? false,
+                        BestHumanGoldStars = best?.GoldStars ?? false,
                     };
                 }
                 else if (last.Status == AttemptState.Skipped || laterStarted)

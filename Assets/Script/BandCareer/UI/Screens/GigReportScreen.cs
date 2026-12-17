@@ -11,13 +11,15 @@ namespace BandCareer.Game.UI
     /// <summary>How a gig went: who came, what it made, and how each song went down.</summary>
     public sealed class GigReportScreen : CareerScreen
     {
-        private const float TopHeight = 100f;
+        private const float TopHeight = 100f, WhyHeight = 138f;
 
         private readonly GigResult _gig;
         private readonly GigReportText _text;
         private readonly bool _justPlayed, _recovered;
         private readonly BigStory _story;
         private CareerList _list;
+        private RectTransform _why;
+        private float _whyWidth;
 
         public override string Title => _text.Headline;
         public override CareerMood Mood => CareerTheme.Stage;
@@ -40,7 +42,17 @@ namespace BandCareer.Game.UI
         {
             BuildFigures(body);
 
-            _list = new CareerList(Ui.Rect(body, "Songs").Column(0f, CareerTheme.ListWidth, TopHeight));
+            // The reason for the selected song sits under the night's story, or under the songs when the story is a long one.
+            float full = 1080f - CareerTheme.TitleHeaderHeight - CareerTheme.BodyTop - CareerTheme.HelpBarHeight;
+            var panel = Ui.Panel(body, "Night");
+            float story = BuildNight(panel);
+            panel.Place(CareerTheme.DetailX, TopHeight, CareerTheme.DetailWidth, story);
+            bool under = TopHeight + story + 16f + WhyHeight <= full;
+            float bottom = under ? 0f : WhyHeight + 14f;
+            _whyWidth = under ? CareerTheme.DetailWidth : CareerTheme.ListWidth;
+            _why = Ui.Panel(body, "Why").Place(under ? CareerTheme.DetailX : 0f, under ? TopHeight + story + 16f : full - WhyHeight, _whyWidth, WhyHeight);
+
+            _list = new CareerList(Ui.Rect(body, "Songs").Column(0f, CareerTheme.ListWidth, TopHeight, bottom));
             var items = new List<ListItem> { ListItem.Heading("The set", "How it went down") };
             for (int i = 0; i < _gig.Slots.Count; i++)
             {
@@ -53,8 +65,13 @@ namespace BandCareer.Game.UI
             }
 
             _list.SetItems(items);
+            _list.SelectionChanged += ShowWhy;
+            ShowWhy();
 
-            var panel = Ui.Panel(body, "Night");
+        }
+
+        private float BuildNight(RectTransform panel)
+        {
             var stack = new CareerStack(panel, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             if (_recovered) stack.Body("The game closed in the middle of this gig, so it ended there.", CareerTheme.Amber).Space(6f);
             if (_gig.FirstSellOut)
@@ -68,7 +85,18 @@ namespace BandCareer.Game.UI
             if (_gig.Merch != 0) stack.Fact("Merch", CareerApp.Money(_gig.Merch));
             if (_gig.Costs != 0) stack.Fact("Costs", CareerApp.Money(-_gig.Costs));
             stack.Fact(_gig.Earned < 0 ? "The night lost" : "The night made", CareerApp.Money(System.Math.Abs(_gig.Earned)), _gig.Earned < 0 ? CareerTheme.Amber : CareerTheme.Green);
-            panel.Place(CareerTheme.DetailX, TopHeight, CareerTheme.DetailWidth, stack.Y + 24f);
+            return stack.Y + 24f;
+        }
+
+        /// <summary>Why the selected song went down the way it did: who took to it, and what about it did it.</summary>
+        private void ShowWhy()
+        {
+            Ui.Clear(_why);
+            var slot = _gig.Slots.FirstOrDefault(s => s.SongKey == _list.Selected?.Key);
+            string why = slot == null ? null : Words.WhySong(CareerApp.World, CareerApp.State, _gig, slot);
+            _why.gameObject.SetActive(why != null);
+            if (why == null) return;
+            new CareerStack(_why, CareerTheme.PanelPadding, 16f, _whyWidth - 2f * CareerTheme.PanelPadding).Eyebrow(CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var e) ? e.Song.Title : "This one", CareerTheme.Pink).Body(why, CareerTheme.Title);
         }
 
         private void BuildFigures(RectTransform body)

@@ -35,6 +35,8 @@ namespace BandCareer.Sim
         /// other shows here in the last ShowPromoDays counts as already spent (the same people saw those posters).
         /// </summary>
         public double ShowPromoReach = 2;
+        /// <summary>What the band's first T-shirts cost. Until they're made, or a record is out, there's no merch. 0 = always merch.</summary>
+        public int ShirtsCost = 100;
         public double ShowPromoPower = 0.7;
         public double ShowPromoFit = 0.35;
         public double ShowPromoDays = 60;

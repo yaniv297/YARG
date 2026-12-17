@@ -92,6 +92,6 @@ namespace BandCareer.Sim
     public static class LedgerKinds
     {
         public const string Start = "start", DayJobs = "day jobs", GigFee = "gig fee", GigCosts = "gig costs", Cancellation = "cancellation",
-            Recording = "recording", Promotion = "promotion", Event = "event", Merch = "merch", Streaming = "streaming", DirectSales = "direct sales";
+            Recording = "recording", Promotion = "promotion", Event = "event", Merch = "merch", Shirts = "shirts", Streaming = "streaming", DirectSales = "direct sales";
     }
 }

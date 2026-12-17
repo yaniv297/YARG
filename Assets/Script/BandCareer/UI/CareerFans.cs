@@ -7,7 +7,10 @@ namespace BandCareer.Game.UI
     /// <summary>How many fans the band has, and which kind. Counted everywhere, not only in London.</summary>
     public static class CareerFans
     {
-        public static int Total(CareerState state) => state.Fans.Values.Where(f => f != null).Sum(f => f.Everywhere);
+        /// <summary>Everybody who follows the band, with the friends and family it started with.</summary>
+        public static int Total(CareerState state) => Friends(state) + state.Fans.Values.Where(f => f != null).Sum(f => f.Everywhere);
+
+        public static int Friends(CareerState state) => CareerApp.Career.FriendsNow(state);
 
         /// <summary>Fans of each kind of music, most first. Only the kinds there are any of.</summary>
         public static List<(string name, int fans)> Kinds(CareerState state) => state.Fans

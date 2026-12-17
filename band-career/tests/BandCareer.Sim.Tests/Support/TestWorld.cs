@@ -24,6 +24,17 @@ namespace BandCareer.Sim.Tests
 
         public static IEnumerable<LibrarySong> Library => new[] { Loud, Quiet, Hook, Twisty, Middle, Unrated };
 
+        /// <summary>No letters in the inbox and a merch table from the start, so tests about other things aren't about those.</summary>
+        public static Tuning Plain(Tuning tuning)
+        {
+            tuning = tuning ?? new Tuning();
+            tuning.Letters.Enabled = false;
+            tuning.Money.ShirtsCost = 0;
+            tuning.Release.NearbyShare = 0;
+            tuning.Tiers.OpeningBillCrowd = tuning.Tiers.SupportBillCrowd = 0;
+            return tuning;
+        }
+
         public static World Build(Tuning tuning = null)
         {
             var attributes = AttributeIds.Select(id => new AttributeDef { Id = id, Name = id }).ToList();
@@ -57,7 +68,7 @@ namespace BandCareer.Sim.Tests
                 Rated(Middle, energy: 5, rawness: 5, intimacy: 5, complexity: 5, catchiness: 5, heaviness: 5),
             };
             var catalog = new SongCatalog(AttributeIds, rated, Library);
-            return new World(attributes, scenes, city, tuning ?? new Tuning(), catalog);
+            return new World(attributes, scenes, city, Plain(tuning), catalog);
         }
 
         public static Career Career(Tuning tuning = null) => new Career(Build(tuning));

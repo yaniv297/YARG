@@ -179,13 +179,13 @@ namespace BandCareer.Game
             var today = CareerApp.State.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.Date == CareerApp.State.Today);
             CareerScoreStrip.Show("Song " + (at + 1) + " of " + songs.Count + (today == null ? "" : " · " + CareerText.WhereName(today)),
                 at + 1 < songs.Count ? "Next: " + songs[at + 1].Name.Original : "That was the last one",
-                _lastResult == null ? null : CareerScoreStrip.Mastery(key, _lastResult.Percent, _lastResult.FullCombo, _lastFailed, GlobalVariables.State.SongSpeed));
+                _lastResult == null ? null : CareerScoreStrip.Mastery(key, _lastResult.Percent, _lastResult.FullCombo, _lastResult.GoldStars, _lastFailed, GlobalVariables.State.SongSpeed));
         }
 
         private static AttemptResultRow Row(PlayerResult r) => new AttemptResultRow
         {
             ProfileId = r.ProfileId.ToString(), ProfileName = r.ProfileName, IsBot = r.IsBot, Instrument = r.Instrument,
-            Difficulty = r.Difficulty, Percent = r.Percent, FullCombo = r.FullCombo, Score = r.Score,
+            Difficulty = r.Difficulty, Percent = r.Percent, FullCombo = r.FullCombo, Score = r.Score, GoldStars = r.GoldStars,
         };
 
         /// <summary>These run inside YARG's gameplay code, where an exception would stop the song from ending.</summary>

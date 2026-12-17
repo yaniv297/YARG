@@ -84,9 +84,18 @@ namespace BandCareer.Game.UI
             var soft = on ? CareerTheme.OnSelected : CareerTheme.Text;
             var gigs = CareerApp.State.Gigs;
             string eyebrow = Next?.Eyebrow ?? "Next up", title = Next?.Title ?? "Nothing booked";
-            string line = Next != null ? Next.Line : gigs.Count == 0 ? "The band hasn't played a gig yet." : "The last gig was " + CareerApp.LongDate(gigs[gigs.Count - 1].Date) + ".";
+            _offer = Next == null && gigs.Count == 0 ? FirstOffer() : null;
+            if (_offer != null)
+            {
+                eyebrow = "An offer";
+                title = _offer.Venue.Name + " needs a band";
+            }
+
+            string line = _offer != null ? "Somebody's dropped out on " + CareerApp.LongDate(_offer.FirstDate.Value) + ". " + CareerText.Bill(CareerApp.Career.BillingOf(CareerApp.State, _offer.FirstDate.Value)) + ", two or three songs."
+                : Next != null ? Next.Line : gigs.Count == 0 ? "The band hasn't played a gig yet." : "The last gig was " + CareerApp.LongDate(gigs[gigs.Count - 1].Date) + ".";
             double songs = CareerApp.State.Repertoire.Values.Sum(e => e.Song.LengthSeconds);
-            string more = Next == null && gigs.Count == 0 && CareerText.IsShort(songs, CareerText.FirstSetMinutes * 60.0)
+            string more = _offer != null ? CareerText.Room(_offer.Venue) + " · " + CareerText.Audience(_offer.Venue)
+                : Next == null && gigs.Count == 0 && CareerText.IsShort(songs, CareerText.FirstSetMinutes * 60.0)
                 ? "All its songs together last " + CareerApp.Count((int) Math.Round(songs / 60.0), "minute") + ". A first gig is " + CareerText.FirstSetMinutes + "."
                 : Next == null && NextStep() is string step ? step
                 : _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
@@ -96,6 +105,27 @@ namespace BandCareer.Game.UI
             Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(Pad + 6f, 60f, inner, 64f);
             Ui.Text(card, "Line", line, CareerTheme.Body, soft).rectTransform.Place(Pad + 6f, 128f, inner, 36f);
             if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(Pad + 6f, 164f, inner, 34f);
+        }
+
+        private VenueOutlook _offer;
+
+        /// <summary>
+        /// A new band isn't left looking at an empty diary: a small venue that would have it, and whose crowd is the likeliest to
+        /// enjoy its songs, asks first. It's an ordinary booking once it's taken, and Live has every other venue as usual.
+        /// </summary>
+        private static VenueOutlook FirstOffer()
+        {
+            var songs = CareerApp.State.Repertoire.Values.Select(e => CareerApp.World.Songs.Profile(e.Song)).ToList();
+            if (songs.Count == 0) return null;
+            return CareerVenues.All.Where(v => v.Accepts && v.FirstDate != null)
+                .OrderByDescending(v => v.Venue.Scenes.Sum(s => s.Value * songs.Average(p => Fit.Of(p, CareerApp.World.Scene(s.Key))))).ThenBy(v => v.Venue.Id).FirstOrDefault();
+        }
+
+        private void TakeOffer()
+        {
+            var answer = CareerApp.Save.Run("book", s => CareerApp.Career.RequestBooking(s, _offer.Venue.Id, _offer.FirstDate.Value)).Value;
+            if (!answer.Accepted) Host.GoTab(CareerTab.Live);
+            else Redraw();
         }
 
         /// <summary>With nothing in the diary: where the band has got to, so it's clear what's open to it now. Null once it's past the first steps.</summary>
@@ -281,7 +311,7 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            string label = _stop == Stop.Next ? Next?.ButtonLabel ?? "FindGig" : _stop == Stop.Latest ? _latest.ButtonLabel : "Open";
+            string label = _stop == Stop.Next ? Next?.ButtonLabel ?? (_offer != null ? "TakeGig" : "FindGig") : _stop == Stop.Latest ? _latest.ButtonLabel : "Open";
             yield return new CareerButton(MenuAction.Green, label, Open);
         }
 
@@ -320,6 +350,7 @@ namespace BandCareer.Game.UI
         private void Open()
         {
             if (_stop == Stop.Next && Next != null) Next.Open(Host);
+            else if (_stop == Stop.Next && _offer != null) TakeOffer();
             else if (_stop == Stop.Latest && _latest != null) _latest.Open(Host);
             else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
             else if (_stop == Stop.Fans) Host.GoTab(CareerTab.Fans);

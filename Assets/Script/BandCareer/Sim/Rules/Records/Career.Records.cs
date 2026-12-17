@@ -269,6 +269,7 @@ namespace BandCareer.Sim
                 a.FirstReleaseId = release.Id;
                 a.ReleasedOn = date;
                 a.BSide = false;
+                Nearby(next, a, date);
             }
 
             if (bFirst)
@@ -281,6 +282,24 @@ namespace BandCareer.Sim
             LinkSingle(next, release, a, b);
             foreach (var p in next.Promotions.Where(p => waiting.Contains(p.RecordingId))) p.Start = date;
             return new Outcome<Release>(next, release);
+        }
+
+        /// <summary>The people already around a small band hear its first few singles: friends, and whoever was at the last gigs.</summary>
+        private void Nearby(CareerState next, Recording rec, GameDate date)
+        {
+            var t = Tuning.Release;
+            if (t.NearbyShare <= 0 || next.Releases.Count(r => r.Kind == ReleaseKind.Single) > t.NearbySingles) return;
+            foreach (var gig in next.Gigs.Where(g => g.VenueId != null && next.Today.DaysSince(g.Date) <= t.NearbyDays))
+            {
+                var scenes = World.City.Venue(gig.VenueId)?.Scenes;
+                double all = scenes == null ? 0 : scenes.Values.Sum();
+                if (all <= 0) continue;
+                foreach (var s in scenes.OrderBy(s => s.Key, StringComparer.Ordinal)) rec.In(s.Key).Pending += gig.Attendance * t.NearbyShare * s.Value / all;
+            }
+
+            if (World.Scenes.Count == 0 || !next.Repertoire.TryGetValue(rec.SongKey, out var entry)) return;
+            var profile = World.Songs.Profile(entry.Song);
+            rec.In(World.Scenes.OrderByDescending(s => Fit.Of(profile, s)).ThenBy(s => s.Id, StringComparer.Ordinal).First().Id).Pending += FriendsNow(next);
         }
 
         /// <summary>

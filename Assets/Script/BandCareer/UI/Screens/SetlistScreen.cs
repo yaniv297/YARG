@@ -91,7 +91,7 @@ namespace BandCareer.Game.UI
             float width = CareerTheme.Width - 2f * CareerTheme.Margin;
             string text = "Set " + CareerApp.Length(seconds) + " of " + CareerApp.Length(slot) + " · you play " + CareerApp.Length(played);
             Ui.Text(body, "Times", text, CareerTheme.Heading, CareerTheme.Title).rectTransform.Place(24f, 0f, width * 0.5f, 42f);
-            bool brief = _set.Count > 0 && CareerText.IsShort(seconds, slot);
+            bool brief = _set.Count > 0 && CareerText.IsShort(seconds, CareerApp.Career.ExpectedMinutes(CareerApp.State, Booking) * 60.0);
             string problem = Problem() ?? (brief ? "That's short for a " + Math.Round(slot / 60.0) + "-minute slot. The crowd will notice." : null);
             if (problem != null)
                 Ui.Text(body, "Problem", problem, CareerTheme.Body, CareerTheme.Amber, TextAlignmentOptions.TopRight).rectTransform.Place(width * 0.5f, 4f, width * 0.5f - 24f, 38f);

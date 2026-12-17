@@ -7,10 +7,12 @@ namespace BandCareer.Sim
     public static class RepertoireRules
     {
         /// <summary>Mastery earned by one slot: only Performed earns, by percent and full combo.</summary>
-        public static int PointsFor(SlotOutcome outcome, double percent, bool fullCombo, MasteryTuning t)
+        public static int PointsFor(SlotOutcome outcome, double percent, bool fullCombo, MasteryTuning t, bool goldStars = false)
         {
             if (outcome != SlotOutcome.Performed) return 0;
             if (fullCombo) return t.Fc;
+            // Gold stars are enough (Yaniv, 2026-12-17: "a gold star, which is already high, should be enough to master it").
+            if (goldStars) return Math.Max(t.GoldStars, t.P98);
             if (percent >= 0.98) return t.P98;
             if (percent >= 0.95) return t.P95;
             if (percent >= 0.90) return t.P90;
@@ -27,7 +29,7 @@ namespace BandCareer.Sim
             if (entry == null) throw new ArgumentNullException(nameof(entry));
             if (perf == null) throw new ArgumentNullException(nameof(perf));
 
-            int gained = PointsFor(perf.Outcome, perf.Percent, perf.FullCombo, tuning.Mastery);
+            int gained = PointsFor(perf.Outcome, perf.Percent, perf.FullCombo, tuning.Mastery, perf.GoldStars);
             entry.MasteryPoints += gained;
 
             if (perf.Outcome == SlotOutcome.Performed)

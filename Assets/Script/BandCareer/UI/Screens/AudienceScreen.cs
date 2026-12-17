@@ -37,7 +37,7 @@ namespace BandCareer.Game.UI
             if (parts.Count == 0)
             {
                 Ui.Box(body, "Empty", CareerTheme.PanelEdge, 12f).rectTransform.Place(0f, BarTop, width, BarHeight);
-                Ui.Text(body, "Nobody", "Every band starts with nobody.", CareerTheme.Body, CareerTheme.Muted).rectTransform.Place(4f, BarTop + BarHeight + 14f, width, 36f);
+                Ui.Text(body, "Nobody", "Every band starts by playing to its mates.", CareerTheme.Body, CareerTheme.Muted).rectTransform.Place(4f, BarTop + BarHeight + 14f, width, 36f);
                 return;
             }
 
@@ -64,8 +64,10 @@ namespace BandCareer.Game.UI
         {
             var stack = new CareerStack(panel, Pad, 28f, width - 2f * Pad).Eyebrow("What kind of fans", CareerTheme.Pink).Space(4f);
             var kinds = CareerFans.Kinds(CareerApp.State);
-            if (kinds.Count == 0) stack.Body("Nobody yet. The first ones come from gigs.");
-            foreach (var (name, fans) in kinds) stack.Fact(name, CareerText.Number(fans)).Meter(fans / (float) kinds[0].fans, CareerTheme.Line);
+            int friends = CareerFans.Friends(CareerApp.State), most = System.Math.Max(friends, kinds.Count > 0 ? kinds[0].fans : 0);
+            if (friends > 0) stack.Fact("Friends and family", CareerText.Number(friends)).Meter(friends / (float) most, CareerTheme.Pink);
+            if (kinds.Count == 0) stack.Body("You're playing to your mates so far. New fans come from gigs.");
+            foreach (var (name, fans) in kinds) stack.Fact(name, CareerText.Number(fans)).Meter(fans / (float) most, CareerTheme.Line);
             foreach (var a in CareerAnnouncements.Open) stack.Space(2f).Small(CareerAnnouncements.Name(a) + ", announced " + CareerText.DateAndYear(a.Date), CareerTheme.Cyan);
         }
 

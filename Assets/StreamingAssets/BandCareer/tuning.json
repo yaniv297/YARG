@@ -2,8 +2,13 @@
   "format": 1,
   "note": "Every balancing number (S1-rules section 4). All provisional; GigSim exists to tune them.",
   "tiers": {
-    "newBandSlotMinutes": 20,
+    "newBandSlotMinutes": 15,
+    "openingExpectedMinutes": 10,
     "newBandGigs": 4,
+    "supportSlotMinutes": 20,
+    "supportGigs": 4,
+    "openingBillCrowd": 0.5,
+    "supportBillCrowd": 0.3,
     "maxCapacity": [
       150,
       400,
@@ -230,11 +235,17 @@
     "lateCancelBuzz": 0.05,
     "lateCancelCooldownDays": 42
   },
+  "letters": {
+    "note": "Mail from people and places around the band (Yaniv, 2026-12-17). Words only, at most one a week.",
+    "enabled": true,
+    "chancePerWeek": 0.6
+  },
   "mastery": {
     "fc": 100,
-    "p98": 65,
-    "p95": 50,
-    "p90": 34,
+    "goldStars": 100,
+    "p98": 80,
+    "p95": 60,
+    "p90": 40,
     "p80": 20,
     "below": 10,
     "masteredAt": 100
@@ -275,6 +286,9 @@
     "traitFalloff": 3
   },
   "release": {
+    "nearbyShare": 0.25,
+    "nearbyDays": 60,
+    "nearbySingles": 3,
     "studioDays": 2,
     "minDaysToRelease": 14,
     "changeLockDays": 7,
@@ -720,6 +734,7 @@
     "keenHalfLifeWeeks": 10
   },
   "money": {
+    "shirtsCost": 100,
     "note": "MONEY T127 onward. Placeholders for CareerSim.",
     "dayJobsPerWeek": 40,
     "dealByTier": [

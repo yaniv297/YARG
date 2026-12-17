@@ -10,6 +10,13 @@ namespace BandCareer.Sim
     {
         // ---- Recording ----
         public int StudioDays = 2;
+        /// <summary>
+        /// A small band's first few singles don't come out to silence (Yaniv's first one had 4 listens, 2026-12-17): its friends
+        /// and family hear it, and this share of everybody who was at its gigs lately looks it up.
+        /// </summary>
+        public double NearbyShare = 0.25;
+        public int NearbyDays = 60;
+        public int NearbySingles = 3;
         public int MinDaysToRelease = 14;
         /// <summary>A scheduled single can be moved or cancelled, free, until this many days before it comes out; then it's locked.</summary>
         public int ChangeLockDays = 7;

@@ -111,6 +111,7 @@ namespace BandCareer.Save
         public double Percent { get; set; }
         public bool FullCombo { get; set; }
         public long Score { get; set; }
+        public bool GoldStars { get; set; }
     }
 
     /// <summary>A copy of every inbox message a command posted, as history.</summary>

@@ -38,7 +38,7 @@ namespace BandCareer.Sim
     /// (seed + gig id / song key / booking), so the same inputs always read the same, even after a save and reload.
     /// Thresholds live in tuning.json ("words"); sentences live in WordTemplates.cs.
     /// </summary>
-    public static class Words
+    public static partial class Words
     {
         // ---- gig report ----
 
@@ -76,6 +76,8 @@ namespace BandCareer.Sim
             bool played = r.Slots.Any(s => s.Reaction != null);
             var band = ReactionBandOf(t, r.Reaction);
             string v = venue.Name;
+            // The better half of an ordinary night is a good night, and reads like one (Yaniv, 2026-12-17).
+            bool good = band == ReactionBand.Fine && r.Reaction >= (t.ReactionFine + t.ReactionWarm) / 2;
 
             string Say(string[] pool, string n = null, string song = null, string scene = null) =>
                 Fill(WordVariety.Pick(pool, ref rng, recent), venue: v, n: n, song: song, scene: scene);
@@ -83,7 +85,7 @@ namespace BandCareer.Sim
             // headline
             if (r.CutShort) text.Headline = Say(WordTemplates.HeadlineCutShort);
             else if (!played) text.Headline = Say(WordTemplates.HeadlineNothing);
-            else text.Headline = Say(WordTemplates.Headline[(int) band]);
+            else text.Headline = Say(good ? WordTemplates.HeadlineGood : WordTemplates.Headline[(int) band]);
 
             var parts = new List<string>();
             int att = r.Crowd.Attendance;
@@ -94,7 +96,7 @@ namespace BandCareer.Sim
             if (when != null) parts.Add(Say(when));
 
             // how the night went
-            parts.Add(Say(played ? WordTemplates.Night[(int) band] : WordTemplates.NothingPlayed));
+            parts.Add(Say(!played ? WordTemplates.NothingPlayed : good ? WordTemplates.NightGood : WordTemplates.Night[(int) band]));
 
             // good playing, the wrong crowd: say so, so a cold night doesn't read as if the playing didn't count
             var wrong = played && band >= ReactionBand.Flat ? WrongCrowdScene(world, r) : null;

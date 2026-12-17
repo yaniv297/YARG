@@ -168,6 +168,7 @@ namespace BandCareer.Sim
                         Outcome = outcome,
                         Percent = raw?.BestHumanPercent ?? 0,
                         FullCombo = raw?.BestHumanFullCombo ?? false,
+                        GoldStars = raw?.BestHumanGoldStars ?? false,
                     };
                 }
                 else
@@ -201,7 +202,7 @@ namespace BandCareer.Sim
             double slotMinutes = SlotMinutes(state, booking);
             if (reactions.Count > 0)
             {
-                result.Reaction = Reception.GigReaction(World, reactions, setMinutes, slotMinutes, out var gigBd);
+                result.Reaction = Reception.GigReaction(World, reactions, setMinutes, ExpectedMinutes(state, booking), out var gigBd);
                 gigBd.Add("set minutes", setMinutes, "slot " + slotMinutes.ToString("0", CultureInfo.InvariantCulture));
                 bd.Parts.Add(gigBd);
             }
@@ -216,7 +217,7 @@ namespace BandCareer.Sim
             if (result.GatePassed)
             {
                 result.Fee = deal.Pays(crowd.Attendance);
-                result.Merch = Deals.Merch(World, crowd);
+                result.Merch = HasMerch(state) ? Deals.Merch(World, crowd) : 0;
             }
 
             int firstEntry = next.NextMoneyId;

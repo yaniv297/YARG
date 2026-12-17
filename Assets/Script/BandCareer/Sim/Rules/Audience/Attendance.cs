@@ -119,7 +119,7 @@ namespace BandCareer.Sim
                 else if (daysSinceHere.Value < 30) venueFatigue = a.VenueFatigue.Under30;
             }
 
-            int regulars = world.Regulars(venue);
+            int regulars = (int) Math.Round(world.Regulars(venue) * Career.SharedBillCrowd(world, state, venue.Id, date));
             bool damaged = state.LiveRepDamagedUntil.HasValue && date < state.LiveRepDamagedUntil.Value;
             double repFactor = damaged ? t.Resolution.RepLocalFactor : 1;
             var localPart = bd.Add("Locals", 0, regulars + " regulars");

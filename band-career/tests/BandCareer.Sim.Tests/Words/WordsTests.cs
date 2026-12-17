@@ -484,7 +484,7 @@ namespace BandCareer.Sim.Tests
             var fills = new Dictionary<string, string[]>
             {
                 ["WordTemplates.Headline"] = venue, ["WordTemplates.HeadlineCutShort"] = venue, ["WordTemplates.HeadlineNothing"] = venue,
-                ["WordTemplates.Night"] = venue, ["WordTemplates.Full"] = venueN, ["WordTemplates.SoldOut"] = venueN,
+                ["WordTemplates.HeadlineGood"] = venue, ["WordTemplates.NightGood"] = venue, ["WordTemplates.Night"] = venue, ["WordTemplates.Full"] = venueN, ["WordTemplates.SoldOut"] = venueN,
                 ["WordTemplates.SoldOutNoQueue"] = venue, ["WordTemplates.MoneyProfit"] = money, ["WordTemplates.MoneyLoss"] = money,
                 ["WordTemplates.MoneyEven"] = money, ["WordTemplates.MoneyNoFee"] = money, ["WordTemplates.BestSong"] = new[] { "venue", "song" }, ["WordTemplates.BestSongModest"] = new[] { "venue", "song" },
                 ["WordTemplates.WorstSong"] = new[] { "venue", "song" }, ["WordTemplates.BestAndWorstSame"] = song,

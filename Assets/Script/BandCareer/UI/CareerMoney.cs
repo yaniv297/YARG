@@ -49,6 +49,7 @@ namespace BandCareer.Game.UI
                 case LedgerKinds.GigFee: return "Gigs";
                 case LedgerKinds.GigCosts: return "Gig costs";
                 case LedgerKinds.Merch: return "Merch";
+                case LedgerKinds.Shirts: return "T-shirts";
                 case LedgerKinds.Cancellation: return "Cancelled gigs";
                 case LedgerKinds.Recording: return "Recording";
                 case LedgerKinds.Promotion: return "Promotion";

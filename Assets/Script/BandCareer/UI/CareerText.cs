@@ -23,6 +23,9 @@ namespace BandCareer.Game.UI
 
         public static int SetMinutes(Booking booking) => CareerApp.Career.SlotMinutes(CareerApp.State, booking);
 
+        /// <summary>"First on the bill", "Supporting", or null for the band's own show.</summary>
+        public static string Bill(Billing billing) => billing == Billing.Opening ? "First on the bill" : billing == Billing.Support ? "Supporting" : null;
+
         /// <summary>How long a band's very first gig is: the new band's short set, or the smallest venues' slot without that rule.</summary>
         public static int FirstSetMinutes
         {
@@ -45,6 +48,17 @@ namespace BandCareer.Game.UI
             var names = venue.Scenes.Where(s => s.Value > 0).OrderByDescending(s => s.Value)
                 .Select((s, i) => i == 0 ? CareerApp.World.Scene(s.Key).Name : CareerApp.World.Scene(s.Key).Name.ToLowerInvariant());
             return List(names.ToList());
+        }
+
+        /// <summary>"Half indie, some punk, a few rock": who comes to a venue, in plain shares.</summary>
+        public static string WhoComes(VenueDef venue)
+        {
+            var scenes = venue.Scenes.Where(s => s.Value > 0).OrderByDescending(s => s.Value).ToList();
+            double all = scenes.Sum(s => s.Value);
+            if (scenes.Count == 1) return "All " + scenes[0].Key;
+            string Share(double v) => v >= 0.65 ? "mostly" : v >= 0.45 ? "half" : v >= 0.35 ? "a lot of" : v >= 0.25 ? "some" : "a few";
+            string text = string.Join(", ", scenes.Select(s => Share(s.Value / all) + " " + s.Key));
+            return char.ToUpperInvariant(text[0]) + text.Substring(1);
         }
 
         /// <summary>The venue's one or two main scenes, for a column: "Punk and rock" when the second matters nearly as much.</summary>

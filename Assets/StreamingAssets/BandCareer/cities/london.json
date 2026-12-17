@@ -24,6 +24,47 @@
       }
     },
     {
+      "id": "blind-badger",
+      "name": "The Blind Badger",
+      "area": "Kentish Town",
+      "capacity": 90,
+      "scenes": {
+        "rock": 0.7,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "rusty-anchor",
+      "name": "The Rusty Anchor",
+      "area": "Deptford",
+      "capacity": 110,
+      "scenes": {
+        "rock": 0.6,
+        "punk": 0.4
+      }
+    },
+    {
+      "id": "cellar-door",
+      "name": "The Cellar Door",
+      "area": "Soho",
+      "capacity": 130,
+      "scenes": {
+        "rock": 0.6,
+        "pop": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "last-orders",
+      "name": "Last Orders",
+      "area": "Holloway",
+      "capacity": 150,
+      "scenes": {
+        "rock": 0.7,
+        "indie": 0.3
+      }
+    },
+    {
       "id": "dublin-castle",
       "name": "The Dublin Castle",
       "area": "Camden",

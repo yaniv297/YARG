@@ -43,6 +43,7 @@ namespace BandCareer.Sim
                     Outcome = PerformanceRules.Classify(raw),
                     Percent = raw.BestHumanPercent,
                     FullCombo = raw.BestHumanFullCombo,
+                    GoldStars = raw.BestHumanGoldStars,
                 };
                 int gained = RepertoireRules.ApplyManual(entry, perf, next.Today, Tuning, false);
                 summary.Songs.Add(new RehearsalLine

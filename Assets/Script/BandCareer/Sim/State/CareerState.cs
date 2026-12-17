@@ -22,6 +22,8 @@ namespace BandCareer.Sim
         public double Buzz;
         /// <summary>Gigs that friends and family have come to so far (their turnout fades after a few).</summary>
         public int FriendsGigs;
+        /// <summary>When the band had T-shirts made, or null when it has none to sell.</summary>
+        public GameDate? ShirtsMadeOn;
         public GameDate? LastGigDate;
         public bool FirstSellOutDone;
         /// <summary>The first gig where a crowd sang back a released song has happened (S2 milestone, once per career).</summary>

@@ -43,15 +43,15 @@ namespace BandCareer.Game.UI
         }
 
         /// <summary>"Strong · 98.3% · mastery 65 to 100, now mastered"</summary>
-        public static string Mastery(string songKey, double percent, bool fullCombo, bool failed, float speed)
+        public static string Mastery(string songKey, double percent, bool fullCombo, bool goldStars, bool failed, float speed)
         {
             if (!CareerApp.State.Repertoire.TryGetValue(songKey, out var entry)) return null;
             var tuning = CareerApp.World.Tuning;
             int needed = tuning.Mastery.MasteredAt;
-            string name = entry.Song.Title + " · " + (fullCombo ? "full combo" : CareerText.Percent(percent)) + " · ";
+            string name = entry.Song.Title + " · " + (fullCombo ? "full combo" : CareerText.Percent(percent) + (goldStars ? ", gold stars" : "")) + " · ";
             if (entry.MasteryPoints >= needed) return name + "already mastered";
             var outcome = failed ? SlotOutcome.Rough : speed < 0.999f ? SlotOutcome.Slowed : SlotOutcome.Performed;
-            int after = entry.MasteryPoints + RepertoireRules.PointsFor(outcome, percent, fullCombo, tuning.Mastery);
+            int after = entry.MasteryPoints + RepertoireRules.PointsFor(outcome, percent, fullCombo, tuning.Mastery, goldStars);
             return name + (after >= needed ? "now mastered" : "mastery " + after + " of " + needed);
         }
     }

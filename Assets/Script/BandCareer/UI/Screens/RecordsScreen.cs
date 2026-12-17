@@ -133,10 +133,10 @@ namespace BandCareer.Game.UI
             var b = release.BSide == null ? null : CareerRecords.Recording(release.BSide.Value);
             var (right, tag, color) = columns(a);
             string date = "Single, " + release.Date.Calendar.ToString("d MMMM", CultureInfo.InvariantCulture) + ", Year " + release.Date.Year;
-            items.Add(Row(a, CareerRecords.IsOut(a) ? date + " · " + CareerRecords.Popularity(a.SongKey) : date, right, tag, color));
+            items.Add(Row(a, CareerRecords.IsOut(a) ? date + Known(a) : date, right, tag, color));
             if (b == null) return;
             (right, tag, color) = columns(b);
-            items.Add(Row(b, "B-side of " + CareerRecords.Song(a).Title + (CareerRecords.IsOut(b) ? " · " + CareerRecords.Popularity(b.SongKey) : ""), right, tag, color, true));
+            items.Add(Row(b, "B-side of " + CareerRecords.Song(a).Title + (CareerRecords.IsOut(b) ? Known(b) : ""), right, tag, color, true));
         }
 
         private static ListItem Row(Recording r, string sub, string right, string tag, Color color, bool inset = false) => new ListItem
@@ -302,7 +302,7 @@ namespace BandCareer.Game.UI
                 stack.Fact("This week", CareerRecords.ThisWeek(r), CareerRecords.TrendColor(r));
                 stack.Fact("All told", CareerRecords.AllTold(r));
                 stack.Fact("Fans won", CareerRecords.FansWon(r));
-                stack.Fact("Popularity", CareerRecords.Popularity(r.SongKey));
+                stack.Fact("Popularity", CareerRecords.PopularityInWords(r.SongKey));
                 stack.Fact("Among the fans", Words.StandingWords(CareerApp.Career.Standing(CareerApp.State, r.SongKey)));
             }
             else
@@ -393,6 +393,13 @@ namespace BandCareer.Game.UI
             foreach (var era in Enumerable.Reverse(CareerApp.State.Identity.Eras))
                 stack.Fact(ErasScreen.Named(era), "from " + CareerText.DateAndYear(era.Start));
             stack.Space(10f).Body(CareerApp.Career.ReputationWords(CareerApp.State)).Body(CareerApp.Career.IdentityWords(CareerApp.State));
+        }
+
+        /// <summary>" · getting around · 50", and nothing for a song nobody knows.</summary>
+        private static string Known(Recording r)
+        {
+            string popularity = CareerRecords.Popularity(r.SongKey);
+            return popularity == "-" ? "" : " · " + popularity;
         }
 
         private static void ShowRecord(CareerStack stack)

@@ -216,7 +216,7 @@ namespace BandCareer.Game.UI
             }
 
             int soldOut = gigs.Count(g => g.SoldOut);
-            stack.Fact("Played here", CareerText.Times(gigs.Count) + ", last on " + CareerText.DateAndYear(gigs[gigs.Count - 1].Date));
+            stack.Fact("Played here", CareerText.Times(gigs.Count) + (gigs.Count == 1 ? ", on " : ", last on ") + CareerText.DateAndYear(gigs[gigs.Count - 1].Date));
             stack.Fact("Biggest crowd", CareerText.Number(gigs.Max(g => g.Attendance)) + (soldOut > 0 ? " · sold out " + CareerText.Times(soldOut).ToLowerInvariant() : ""));
         }
     }

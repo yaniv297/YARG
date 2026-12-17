@@ -128,6 +128,13 @@ namespace BandCareer.Game.UI
             return string.IsNullOrEmpty(words) || words == "-" ? "-" : words + " · " + Math.Round(popularity).ToString(CultureInfo.InvariantCulture);
         }
 
+        /// <summary>The same where there's no column to line up with: a song nobody knows says so.</summary>
+        public static string PopularityInWords(string songKey)
+        {
+            string popularity = Popularity(songKey);
+            return popularity == "-" ? "Nobody knows it yet" : popularity;
+        }
+
         // ---- Takes and studios ----
 
         public static string Take(Recording r) => Take(r.TakePercent, r.TakeFullCombo, r.TakeSimulated);

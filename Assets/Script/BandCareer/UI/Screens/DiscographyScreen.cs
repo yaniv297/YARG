@@ -223,7 +223,7 @@ namespace BandCareer.Game.UI
             yield return ("fans won", CareerText.Number(album ? r.Album.FansWon : sides.Sum(s => s.FansWon)));
             if (!album)
             {
-                yield return ("popularity now", CareerRecords.Popularity(sides[0].SongKey));
+                yield return ("popularity now", CareerRecords.PopularityInWords(sides[0].SongKey));
                 yield break;
             }
 

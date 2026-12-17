@@ -211,9 +211,11 @@ namespace BandCareer.Game.UI
                 stack.Quote(CareerRecords.TakeWords(take.Percent, take.FullCombo));
             }
 
-            if (HasUsual(key)) stack.Fact("The band's usual take", CareerText.Percent(state.UsualTakes[key].Percent));
-            for (int i = 0; i < takes.Count; i++) stack.Fact("Take " + (i + 1), Describe(takes[i]), takes[i] == BestTake(key) ? CareerTheme.Green : (Color?) null);
-            if (takes.Count == 0 && !_session.Usual.Contains(key)) stack.Body(HasUsual(key)
+            // The one that goes on the record is the green one.
+            bool usual = _session.Usual.Contains(key);
+            if (HasUsual(key)) stack.Fact("The band's usual take", CareerText.Percent(state.UsualTakes[key].Percent), usual ? CareerTheme.Green : (Color?) null);
+            for (int i = 0; i < takes.Count; i++) stack.Fact("Take " + (i + 1), Describe(takes[i]), !usual && takes[i] == BestTake(key) ? CareerTheme.Green : (Color?) null);
+            if (takes.Count == 0 && !usual) stack.Body(HasUsual(key)
                 ? "The best take played today is the one on the record, or the band's usual one."
                 : "It's still being learned. Every take counts as rehearsal.");
 

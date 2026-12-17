@@ -365,7 +365,7 @@ namespace BandCareer.Game.UI
             stack.Fact("Where", CareerRecords.Studio(r.Studio));
             if (isOut)
             {
-                stack.Fact("Popularity", CareerRecords.Popularity(r.SongKey));
+                stack.Fact("Popularity", CareerRecords.PopularityInWords(r.SongKey));
                 stack.Fact("This week", CareerRecords.ThisWeek(r), CareerRecords.TrendColor(r));
             }
 

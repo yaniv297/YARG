@@ -127,7 +127,8 @@ namespace BandCareer.Game.UI
                 .ThenByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title).ToList();
             string name = _arrangement.Filter.Key == "all" ? "The band's songs" : _arrangement.Filter.Name;
             var items = new List<ListItem> { ListItem.Heading(name + (songs.Count > 0 ? " · " + songs.Count : ""), order.Column) };
-            if (state.Repertoire.Count > 1) items.Add(_arrangement.Row(ArrangeKey));
+            // Nothing to sort once every song is in the set, unless a filter is what's hiding them.
+            if (songs.Count > 1 || !_arrangement.IsPlain) items.Add(_arrangement.Row(ArrangeKey));
             var gigs = LastGigs();
             items.AddRange(songs.Select(e =>
             {
@@ -201,7 +202,7 @@ namespace BandCareer.Game.UI
             var song = Active?.Selected?.Data as RepertoireEntry;
             if (_onSongs)
             {
-                if (Active?.Selected != null) yield return new CareerButton(MenuAction.Green, Active.Selected.Key == ArrangeKey ? "SortOrFilter" : "AddToSet", Confirm);
+                if (Active?.Selected != null) yield return new CareerButton(MenuAction.Green, Active.Selected.Key == ArrangeKey ? "SortOrFilter" : Active.Selected.Key == LibraryKey ? "AddSong" : "AddToSet", Confirm);
                 if (CareerApp.State.Gigs.Count > 0) yield return new CareerButton(MenuAction.Yellow, "LastSet", () => Use(CareerSets.FromLastGig(SlotSeconds)));
                 if (CareerSets.Earlier().Skip(1).Any()) yield return new CareerButton(MenuAction.Blue, "EarlierSet", () => Host.Go(new EarlierSetScreen(SlotSeconds, Use)));
                 if (song != null) yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(song.Song.Key)));

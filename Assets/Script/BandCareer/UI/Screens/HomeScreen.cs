@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -84,7 +85,10 @@ namespace BandCareer.Game.UI
             var gigs = CareerApp.State.Gigs;
             string eyebrow = Next?.Eyebrow ?? "Next up", title = Next?.Title ?? "Nothing booked";
             string line = Next != null ? Next.Line : gigs.Count == 0 ? "The band hasn't played a gig yet." : "The last gig was " + CareerApp.LongDate(gigs[gigs.Count - 1].Date) + ".";
-            string more = _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
+            double songs = CareerApp.State.Repertoire.Values.Sum(e => e.Song.LengthSeconds);
+            string more = Next == null && gigs.Count == 0 && CareerText.IsShort(songs, CareerText.FirstSetMinutes * 60.0)
+                ? "All its songs together last " + CareerApp.Count((int) Math.Round(songs / 60.0), "minute") + ". A first gig is " + CareerText.FirstSetMinutes + "."
+                : _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
                 : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + (_diary[1].Gig == null ? " comes out" : " is") + " the same day.";
             float inner = width - 2f * (Pad + 6f);
             Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(Pad + 6f, 32f, inner, 30f);

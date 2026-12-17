@@ -21,8 +21,20 @@ namespace BandCareer.Game.UI
 
         public static string WhereName(Booking booking) => Where(booking)?.Name ?? "A gig";
 
-        public static int SetMinutes(Booking booking) =>
-            booking.Special != null && booking.Special.SetMinutes > 0 ? booking.Special.SetMinutes : CareerApp.World.SlotMinutes(Where(booking));
+        public static int SetMinutes(Booking booking) => CareerApp.Career.SlotMinutes(CareerApp.State, booking);
+
+        /// <summary>How long a band's very first gig is: the new band's short set, or the smallest venues' slot without that rule.</summary>
+        public static int FirstSetMinutes
+        {
+            get
+            {
+                var tiers = CareerApp.World.Tuning.Tiers;
+                return tiers.NewBandGigs > 0 ? Math.Min(tiers.SlotMinutes[0], tiers.NewBandSlotMinutes) : tiers.SlotMinutes[0];
+            }
+        }
+
+        /// <summary>Whether a set is so much shorter than its slot that the crowd feels cheated.</summary>
+        public static bool IsShort(double seconds, double slotSeconds) => seconds < CareerApp.World.Tuning.Reception.ShortSetShare * slotSeconds;
 
         /// <summary>"Camden · holds 120"</summary>
         public static string Room(VenueDef venue) => venue.Area + " · holds " + Number(venue.Capacity);

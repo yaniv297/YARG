@@ -200,7 +200,7 @@ namespace BandCareer.Game.UI
                 stack.Quote(Words.RefusalReason(CareerApp.World, CareerApp.State, venue, outlook.FirstDate.Value, outlook.Answer.Reason)).Space(6f);
             }
 
-            stack.Fact("Audience", CareerText.Audience(venue)).Fact("Set length", CareerApp.World.SlotMinutes(venue) + " minutes");
+            stack.Fact("Audience", CareerText.Audience(venue)).Fact("Set length", CareerApp.Career.SlotMinutes(CareerApp.State, venue, outlook.FirstDate ?? CareerApp.State.Today) + " minutes");
             stack.Fact("First free date", outlook.FirstDate == null ? "None the band could play" : CareerApp.LongDate(outlook.FirstDate.Value));
             if (outlook.Estimate != null) CareerText.Estimate(stack, outlook.Estimate, venue);
             History(stack, venue);

@@ -36,7 +36,7 @@ namespace BandCareer.Game.UI
             {
                 ListItem.Heading("The name"),
                 new ListItem { Key = NameKey, Title = named ? _name : "Name the band", TitleColor = named ? (Color?) null : CareerTheme.Green },
-                ListItem.Heading("Songs to start with", _songs.Count + " of " + MaxSongs),
+                ListItem.Heading("Songs to start with", _songs.Count + " of " + MaxSongs + (_songs.Count > 0 ? " · " + CareerApp.Length(PlayingTime) : "")),
             };
             foreach (var song in _songs)
             {
@@ -74,6 +74,7 @@ namespace BandCareer.Game.UI
         }
 
         private bool IsReady => !string.IsNullOrEmpty(_name) && _songs.Count >= MinSongs;
+        private double PlayingTime => _songs.Sum(s => s.LengthSeconds);
         private LibrarySong SelectedSong => _list?.Selected?.Data as LibrarySong;
 
         public override IEnumerable<CareerButton> Buttons()
@@ -175,7 +176,8 @@ namespace BandCareer.Game.UI
             stack.Body("Nobody has heard of the band yet. A few friends have promised to come to the first shows.");
             stack.Space(12f);
             stack.Fact("Songs", _songs.Count + " of " + MaxSongs);
-            stack.Fact("Playing time", CareerApp.Length(_songs.Sum(s => s.LengthSeconds)));
+            stack.Fact("Playing time", CareerApp.Length(PlayingTime));
+            stack.Fact("A first gig", CareerText.FirstSetMinutes + " minutes");
             stack.Fact("Cash", CareerApp.Money(CareerApp.World.Tuning.Start.Funds));
             stack.Space(12f);
             if (_songs.Count < MinSongs) stack.Small("A band starts with " + MinSongs + " to " + MaxSongs + " songs. Any other song can join later.");

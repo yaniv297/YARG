@@ -19,7 +19,7 @@ namespace BandCareer.Game.UI
         private RectTransform _detail;
 
         public override string Title => "Pick a release date";
-        public override string Eyebrow => "Records · " + Project.Title;
+        public override string Eyebrow => "Records · " + Project.DisplayName();
 
         public FinishRecordScreen(int projectId) => _projectId = projectId;
 
@@ -39,7 +39,9 @@ namespace BandCareer.Game.UI
         {
             try
             {
-                CareerApp.Career.FinalizeProject(CareerApp.State, _projectId, date);
+                // The name is asked for last, so a record with none yet is checked as if it had one.
+                var state = Project.HasName() ? CareerApp.State : CareerApp.Career.RenameProject(CareerApp.State, _projectId, "Untitled").State;
+                CareerApp.Career.FinalizeProject(state, _projectId, date);
                 return true;
             }
             catch (ArgumentException)
@@ -71,7 +73,19 @@ namespace BandCareer.Game.UI
         private void Finish()
         {
             if (!(Selected is GameDate date)) return;
-            var release = CareerApp.Save.Run("finish record", s => CareerApp.Career.FinalizeProject(s, _projectId, date)).Value;
+            if (Project.HasName())
+            {
+                Done(CareerApp.Save.Run("finish record", s => CareerApp.Career.FinalizeProject(s, _projectId, date)).Value, date);
+                return;
+            }
+
+            // It comes out with a name: asked for now, and saved with the date in one go.
+            Host.Go(NameScreen.ForRecord("Records · " + Project.DisplayName(), name => Done(CareerApp.Save.Run("finish record", s =>
+                CareerApp.Career.FinalizeProject(CareerApp.Career.RenameProject(s, _projectId, name).State, _projectId, date)).Value, date)));
+        }
+
+        private void Done(Release release, GameDate date)
+        {
             ToastManager.ToastSuccess(release.Title + " is finished. It comes out " + CareerApp.LongDate(date) + ".");
             Host.ShowAlbum(release.Id);
         }

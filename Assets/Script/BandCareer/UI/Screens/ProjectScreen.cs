@@ -15,7 +15,7 @@ namespace BandCareer.Game.UI
     /// </summary>
     public sealed class ProjectScreen : CareerScreen
     {
-        private const string AddKey = "add", StudioKey = "studio", CoverKey = "cover", FormatKey = "format", AnnounceKey = "announce", FinishKey = "finish";
+        private const string AddKey = "add", StudioKey = "studio", CoverKey = "cover", NameKey = "name", FormatKey = "format", AnnounceKey = "announce", FinishKey = "finish";
 
         private readonly int _projectId;
         private string _selected;
@@ -41,7 +41,7 @@ namespace BandCareer.Game.UI
         protected override void Build(RectTransform body)
         {
             _media = new CareerMedia();
-            Ui.Text(body, "Title", Project.Title, new TextStyle("Barlow-Bold", 44f), CareerTheme.Pink).rectTransform.Place(24f, -6f, CareerTheme.ListWidth - 48f, 58f);
+            Ui.Text(body, "Title", Project.DisplayName(), new TextStyle("Barlow-Bold", 44f), CareerTheme.Pink).rectTransform.Place(24f, -6f, CareerTheme.ListWidth - 48f, 58f);
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth, 50f));
             _detail = Ui.DetailPanel(body);
             Fill();
@@ -115,6 +115,7 @@ namespace BandCareer.Game.UI
             }
 
             items.Add(ListItem.Heading("The record"));
+            items.Add(new ListItem { Key = NameKey, Title = "The name", Right = p.HasName() ? p.Title : "Not yet" });
             items.Add(new ListItem { Key = CoverKey, Title = "The cover", Right = CareerCover.NameOf(p.Artwork) });
             items.Add(new ListItem { Key = FormatKey, Title = p.Format == ReleaseKind.EP ? "It's an EP" : "It's an album", Right = CareerAlbums.Guide(p.Format) });
             var announced = CareerAnnouncements.Of(p);
@@ -158,6 +159,9 @@ namespace BandCareer.Game.UI
                     break;
                 case CoverKey:
                     yield return new CareerButton(MenuAction.Green, "ChangeCover", Confirm);
+                    break;
+                case NameKey:
+                    yield return new CareerButton(MenuAction.Green, Project.HasName() ? "Rename" : "NameIt", Confirm);
                     break;
                 case FormatKey:
                     yield return new CareerButton(MenuAction.Green, Project.Format == ReleaseKind.EP ? "MakeAlbum" : "MakeEP", Confirm);
@@ -246,6 +250,13 @@ namespace BandCareer.Game.UI
                     break;
                 case CoverKey:
                     Host.Go(new CoverScreen(_projectId));
+                    break;
+                case NameKey:
+                    Host.Go(NameScreen.ForRecord("Records · " + Project.DisplayName(), name =>
+                    {
+                        CareerApp.Save.Run("name record", s => CareerApp.Career.RenameProject(s, _projectId, name));
+                        Redraw();
+                    }));
                     break;
                 case FormatKey:
                     var other = Project.Format == ReleaseKind.EP ? ReleaseKind.Album : ReleaseKind.EP;

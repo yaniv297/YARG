@@ -265,6 +265,9 @@ namespace YARG.Gameplay
             EngineManager.OnCodaEnd -= EndCoda;
             EngineManager.OnUnisonPhraseSuccess -= OnUnisonPhraseSuccess;
 
+            // Log the play for the scrobble CSV (needs the song runner still alive).
+            YARG.Scrobbling.Scrobbler.OnGameplayExit(this);
+
             // Stop playback-owned work before teardown callbacks touch the mixer or UI.
             _metronomeScheduler?.Dispose();
             _crowdClapScheduler?.Dispose();

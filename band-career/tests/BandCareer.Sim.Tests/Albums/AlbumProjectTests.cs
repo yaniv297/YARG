@@ -94,7 +94,6 @@ namespace BandCareer.Sim.Tests
             Assert.That(o.Value.Format, Is.EqualTo(ReleaseKind.EP));
             Assert.That(o.Value.StatusOn(o.State.Today), Is.EqualTo(ProjectStatus.InDevelopment));
             Assert.That(s.Projects, Is.Empty, "the command never changes the state it was given");
-            Assert.Throws<ArgumentException>(() => c.StartProject(s, " ", ReleaseKind.Album));
             Assert.Throws<ArgumentException>(() => c.StartProject(s, "A single", ReleaseKind.Single));
             var ep = c.SetFormat(o.State, o.Value.Id, ReleaseKind.Album);
             Assert.That(Project(ep.State, o.Value.Id).Format, Is.EqualTo(ReleaseKind.Album));
@@ -211,6 +210,36 @@ namespace BandCareer.Sim.Tests
             Assert.Throws<InvalidOperationException>(() => c.RemoveTrack(s, id, m9));
             Assert.Throws<InvalidOperationException>(() => c.MoveTrack(s, id, m9, 0));
             Assert.Throws<InvalidOperationException>(() => c.RecordForProject(s, id, new[] { "m1" }));
+        }
+
+        [Test]
+        public void ARecordNeedsANameOnlyWhenItComesOut()
+        {
+            var c = AlbumWorld.Career();
+            var s = Band(c, Keys("m", 8));
+            var start = c.StartProject(s, " ", ReleaseKind.EP);
+            Assert.That(start.Value.Title, Is.Null);
+            Assert.That(start.Value.HasName(), Is.False);
+            Assert.That(start.Value.DisplayName(), Is.EqualTo("The new EP"));
+            Assert.That(c.StartProject(s, null, ReleaseKind.Album).Value.DisplayName(false), Is.EqualTo("the new album"));
+            int id = start.Value.Id;
+
+            var saved = CareerState.FromJson(start.State.Clone().ToJson());
+            Assert.That(Project(saved, id).Title, Is.Null, "an unnamed record saves and copies as it is");
+
+            s = Record(c, start.State, id, Keys("m", 4));
+            foreach (var k in Keys("m", 4)) s = c.AddTrack(s, id, RecId(s, k)).State;
+            var day = Project(s, id).LastSessionOn.Value.AddDays(28);
+            Assert.Throws<ArgumentException>(() => c.FinalizeProject(s, id, day), "it can't come out without a name");
+            Assert.Throws<ArgumentException>(() => c.RenameProject(s, id, "  "));
+
+            var named = c.RenameProject(s, id, "  First Light ");
+            Assert.That(Project(s, id).Title, Is.Null, "the command never changes the state it was given");
+            Assert.That(named.Value.Title, Is.EqualTo("First Light"));
+            var renamed = c.RenameProject(named.State, id, "Second Thoughts");
+            var fin = c.FinalizeProject(renamed.State, id, day);
+            Assert.That(fin.Value.Title, Is.EqualTo("Second Thoughts"));
+            Assert.Throws<InvalidOperationException>(() => c.RenameProject(fin.State, id, "Too Late"), "settled once it's finished");
         }
 
         [Test]

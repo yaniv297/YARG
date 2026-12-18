@@ -49,7 +49,7 @@ namespace BandCareer.Game.UI
         public static NameScreen ForRecord(string eyebrow, Action<string> picked)
         {
             var state = CareerApp.State;
-            var taken = new HashSet<string>(state.Projects.Select(p => p.Title), StringComparer.OrdinalIgnoreCase);
+            var taken = new HashSet<string>(state.Projects.Where(p => p.HasName()).Select(p => p.Title), StringComparer.OrdinalIgnoreCase);
             // The same band sees them in the same order, and another band in another.
             var random = new System.Random((int) (state.Seed % int.MaxValue));
             var ideas = Titles.OrderBy(_ => random.Next()).ToList().Prepend(state.BandName).Where(t => !taken.Contains(t));

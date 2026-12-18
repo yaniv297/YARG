@@ -58,7 +58,7 @@ namespace BandCareer.Game.UI
                 int left = CareerAlbums.ToRecord(p.Id).Count;
                 items.Add(new ListItem
                 {
-                    Key = "project:" + p.Id.ToString(CultureInfo.InvariantCulture), Data = p, Title = p.Title, Sub = CareerAlbums.Size(p),
+                    Key = "project:" + p.Id.ToString(CultureInfo.InvariantCulture), Data = p, Title = p.DisplayName(), Sub = CareerAlbums.Size(p),
                     Right = left == 0 ? null : left + " to record", Tag = CareerAlbums.Kind(p.Format), TagColor = CareerTheme.Cyan,
                 });
             }

@@ -25,7 +25,7 @@ namespace BandCareer.Game.UI
         }
 
         public override string Title => Category?.Name ?? "Pictures";
-        public override string Eyebrow => Project.Title + " · The cover";
+        public override string Eyebrow => Project.DisplayName() + " · The cover";
 
         private AlbumProject Project => CareerAlbums.Project(_projectId);
         private CoverPictures.Category Category => CoverPictures.Categories.Count == 0 ? null : CoverPictures.Categories[_category];
@@ -57,7 +57,7 @@ namespace BandCareer.Game.UI
             }
 
             const float size = 600f;
-            CareerCover.Draw(detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, CareerCover.Photo(picture.Id), _projectId, Project.Title, CareerApp.State);
+            CareerCover.Draw(detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, CareerCover.Photo(picture.Id), _projectId, Project.Title ?? "", CareerApp.State);
             var stack = new CareerStack(detail, CareerTheme.PanelPadding, CareerTheme.PanelPadding + size + 24f, CareerTheme.DetailTextWidth);
             string about = string.Join(", ", picture.About.Concat(picture.Colours).Distinct().Take(4));
             stack.Small((_index + 1) + " of " + pictures.Count + (about.Length > 0 ? " · " + about : ""));

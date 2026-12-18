@@ -51,6 +51,23 @@ namespace BandCareer.Sim
             return new Outcome<RepertoireEntry>(next, entry);
         }
 
+        /// <summary>
+        /// A song the band took on but never touched: not rehearsed, played, simulated or recorded. Such a song can be let go
+        /// again, as if it had never been taken on.
+        /// </summary>
+        public static bool Untouched(CareerState state, string songKey) =>
+            state.Repertoire.TryGetValue(songKey, out var e) && e.MasteryPoints == 0 && e.Recent.Count == 0 && e.TimesPlayed == 0
+            && e.TimesSimulated == 0 && !e.Debuted && e.BestPercent <= 0 && state.Recordings.All(r => r.SongKey != songKey);
+
+        /// <summary>Lets go of an untouched song (see Untouched). Anything else stays: the band's history keeps it.</summary>
+        public Outcome<bool> Drop(CareerState state, string songKey)
+        {
+            if (!Untouched(state, songKey)) throw new ArgumentException("only a song the band never touched can be let go", nameof(songKey));
+            var next = state.Clone();
+            next.Repertoire.Remove(songKey);
+            return new Outcome<bool>(next, true);
+        }
+
         private static RepertoireEntry AddToRepertoire(CareerState state, LibrarySong song)
         {
             if (song == null) throw new ArgumentNullException(nameof(song));

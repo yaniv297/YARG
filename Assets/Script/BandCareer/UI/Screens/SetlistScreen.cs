@@ -38,12 +38,40 @@ namespace BandCareer.Game.UI
             _bookingId = booking.Id;
             _set = CareerSets.For(booking);
             _onSongs = _set.Count == 0;
+            // A song saved as Play that could have been simulated was the player's choice.
+            foreach (var slot in _set)
+                if (slot.Mode == SlotMode.Play && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var e) && CanSimulate(e)) _manualPlay.Add(slot.SongKey);
         }
 
         private Booking Booking => CareerApp.State.Bookings.First(b => b.Id == _bookingId);
         private bool IsTonight => Booking.Date == CareerApp.State.Today;
         private double SlotSeconds => CareerText.SetMinutes(Booking) * 60.0;
         private int Played => _set.Count(s => s.Mode == SlotMode.Play);
+
+        /// <summary>Songs the player switched to Play by hand. Every other song that may be simulated is simulated.</summary>
+        private readonly HashSet<string> _manualPlay = new HashSet<string>();
+
+        /// <summary>
+        /// Simulate as much as the rules allow, by default: a song is played for real only if it can't be simulated yet, or the
+        /// player chose to play it. If that leaves fewer real songs than a set needs, the earliest ones in the set are played.
+        /// </summary>
+        private void Normalize()
+        {
+            foreach (var slot in _set)
+            {
+                bool canSim = CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var e) && CanSimulate(e);
+                slot.Mode = canSim && !_manualPlay.Contains(slot.SongKey) ? SlotMode.Sim : SlotMode.Play;
+            }
+
+            int need = CareerSets.MustPlay(_set.Count) - Played;
+            foreach (var slot in _set)
+            {
+                if (need <= 0) break;
+                if (slot.Mode != SlotMode.Sim) continue;
+                slot.Mode = SlotMode.Play;
+                need--;
+            }
+        }
         private CareerList Active => _onSongs ? _songList : _setList;
 
         private static RepertoireEntry Entry(string key) => key != null && CareerApp.State.Repertoire.TryGetValue(key, out var entry) ? entry : null;
@@ -299,6 +327,7 @@ namespace BandCareer.Game.UI
 
             _set.Add(new SlotPlan { SongKey = key, Mode = SlotMode.Play });
             _setKey = key;
+            Normalize();
             Redraw();
             return true;
         }
@@ -309,6 +338,8 @@ namespace BandCareer.Game.UI
             _set.Clear();
             _set.AddRange(set);
             _setKey = _set[0].SongKey;
+            _manualPlay.Clear();
+            Normalize();
             _onSongs = false;
             Redraw();
         }
@@ -318,8 +349,16 @@ namespace BandCareer.Game.UI
             int at = _set.FindIndex(s => s.SongKey == _setKey);
             if (at < 0) return;
             _songKey = _setKey;
+            string gone = _set[at].SongKey;
             _set.RemoveAt(at);
             _setKey = _set.Count == 0 ? null : _set[Mathf.Min(at, _set.Count - 1)].SongKey;
+            // A song picked from the library today and taken straight back out was a change of mind: let it go again.
+            if (BandCareer.Sim.Career.Untouched(CareerApp.State, gone) && CareerApp.State.Repertoire[gone].AdoptedOn == CareerApp.State.Today)
+            {
+                CareerApp.Save.Run("drop", st => CareerApp.Career.Drop(st, gone));
+                if (_songKey == gone) _songKey = null;
+            }
+            Normalize();
             Redraw();
         }
 
@@ -335,6 +374,9 @@ namespace BandCareer.Game.UI
             }
 
             slot.Mode = slot.Mode == SlotMode.Play ? SlotMode.Sim : SlotMode.Play;
+            if (slot.Mode == SlotMode.Play) _manualPlay.Add(slot.SongKey);
+            else _manualPlay.Remove(slot.SongKey);
+            Normalize();
             Redraw();
         }
 

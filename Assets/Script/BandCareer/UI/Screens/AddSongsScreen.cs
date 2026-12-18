@@ -24,7 +24,7 @@ namespace BandCareer.Game.UI
         private CareerMedia _media;
 
         public override string Title => "Add songs";
-        public override string Eyebrow => Project.Title + " · " + CareerAlbums.Size(Project) + (ToRecord.Count > 0 ? " · " + ToRecord.Count + " to record, which makes " + CareerAlbums.SizeWithTheRest(Project) : "");
+        public override string Eyebrow => Project.DisplayName() + " · " + CareerAlbums.Size(Project) + (ToRecord.Count > 0 ? " · " + ToRecord.Count + " to record, which makes " + CareerAlbums.SizeWithTheRest(Project) : "");
 
         public AddSongsScreen(int projectId) => _projectId = projectId;
 
@@ -164,7 +164,7 @@ namespace BandCareer.Game.UI
             {
                 // The list opens on its first song again, whatever is in it then.
                 _selected = null;
-                _arrangement.Choose(Host, Project.Title, Songs(), "Songs");
+                _arrangement.Choose(Host, Project.DisplayName(), Songs(), "Songs");
                 return;
             }
 

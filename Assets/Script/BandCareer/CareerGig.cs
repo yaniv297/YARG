@@ -22,6 +22,7 @@ namespace BandCareer.Game
     public static class CareerGig
     {
         private static long? _gigId;
+        private static int _bookingId;
 
         /// <summary>
         /// The YARG venue the gig being played is shown in, or null when no gig is on. Every song of a gig gets the same one: a
@@ -81,6 +82,7 @@ namespace BandCareer.Game
             try
             {
                 _gigId = CareerApp.Save.StartGig(plan);
+                _bookingId = plan.BookingId;
             }
             catch
             {
@@ -160,26 +162,45 @@ namespace BandCareer.Game
                 () => Try(() => save.MarkFailed(attempt)),
                 (failed, results) => Try(() =>
                 {
-                    _lastResult = results.Where(r => !r.IsBot).OrderByDescending(r => r.FullCombo).ThenByDescending(r => r.Percent).FirstOrDefault();
-                    _lastFailed = failed;
+                    _lastTake = CareerPlayback.ToTake(SongKeys.For(state.CurrentSong), state.SongSpeed, failed, results);
                     save.CompleteAttempt(attempt, failed, results.Select(Row));
                 }));
         }
 
-        /// <summary>How the song that has just ended went, for the score screen. Null when only bots played.</summary>
-        private static PlayerResult _lastResult;
-        private static bool _lastFailed;
+        /// <summary>How the song that has just ended went, as the rules will count it, for the score screen.</summary>
+        private static RawSlotResult _lastTake;
 
         private static void OnScore()
         {
-            if (_gigId == null || !Setlist.IsPlaying) return;
+            if (_gigId == null || !Setlist.IsPlaying)
+            {
+                CareerRehearsal.OnScore();
+                return;
+            }
+
+            var take = _lastTake;
+            _lastTake = null;
             var songs = Setlist.ResolveSongs();
             int at = Setlist.Index;
             string key = SongKeys.For(songs[at]);
-            var today = CareerApp.State.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.Date == CareerApp.State.Today);
-            CareerScoreStrip.Show("Song " + (at + 1) + " of " + songs.Count + (today == null ? "" : " · " + CareerText.WhereName(today)),
-                at + 1 < songs.Count ? "Next: " + songs[at + 1].Name.Original : "That was the last one",
-                _lastResult == null ? null : CareerScoreStrip.Mastery(key, _lastResult.Percent, _lastResult.FullCombo, _lastResult.GoldStars, _lastFailed, GlobalVariables.State.SongSpeed));
+            var state = CareerApp.State;
+            var booking = state.Bookings.FirstOrDefault(b => b.Id == _bookingId);
+            var info = new CareerScoreStrip.Info
+            {
+                Eyebrow = "Song " + (at + 1) + " of " + songs.Count + (booking == null ? "" : " · " + CareerText.WhereName(booking)),
+                Title = songs[at].Name.Original,
+                Next = at + 1 < songs.Count ? "Next: " + songs[at + 1].Name.Original : "That was the last one. Time for the verdict.",
+            };
+
+            if (take != null && take.SongKey == key)
+            {
+                info.AnyHuman = take.AnyHuman;
+                info.Mastery = RepertoireRules.Projected(state, take, CareerApp.World.Tuning, true);
+                var tonight = CareerApp.Career.HowItWentDown(state, _bookingId, take);
+                info.Crowd = tonight != null ? info.Title + " " + tonight.Words + "." : null;
+            }
+
+            CareerScoreStrip.Show(info);
         }
 
         private static AttemptResultRow Row(PlayerResult r) => new AttemptResultRow

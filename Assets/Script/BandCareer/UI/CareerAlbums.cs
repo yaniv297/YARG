@@ -179,7 +179,7 @@ namespace BandCareer.Game.UI
 
         /// <summary>Draws a record's cover.</summary>
         public static RawImage Cover(RectTransform parent, float x, float y, float size, AlbumProject p) =>
-            CareerCover.Draw(parent, x, y, size, p.Artwork, p.Id, p.Title, State);
+            CareerCover.Draw(parent, x, y, size, p.Artwork, p.Id, p.Title ?? "", State);
 
         public static RawImage Cover(RectTransform parent, float x, float y, float size, Release r) => Cover(parent, x, y, size, r, State);
 
@@ -195,7 +195,7 @@ namespace BandCareer.Game.UI
             CareerBackdrop.Glow(r != null ? Cover(panel, x, y, size, r) : Cover(panel, x, y, size, p));
             var text = new CareerStack(panel, textX, y, width);
             text.Eyebrow(over);
-            var title = Ui.Text(panel, "RecordTitle", r?.Title ?? p.Title, new TextStyle("Barlow-Bold", 40f), CareerTheme.Bright, TMPro.TextAlignmentOptions.TopLeft, true);
+            var title = Ui.Text(panel, "RecordTitle", r?.Title ?? p.DisplayName(), new TextStyle("Barlow-Bold", 40f), CareerTheme.Bright, TMPro.TextAlignmentOptions.TopLeft, true);
             float height = Mathf.Min(Ui.HeightOf(title, width), 98f) + 2f;
             title.rectTransform.Place(textX, text.Y, width, height);
             text.Space(height + 6f).Body(under, underColor);

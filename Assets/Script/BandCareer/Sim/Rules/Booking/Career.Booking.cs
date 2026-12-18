@@ -69,7 +69,8 @@ namespace BandCareer.Sim
         /// but a flat-fee pub): a promoter carries the costs for a smaller share, so a band that has the crowd but not the
         /// money can still play; the venue's answer is the same either way.
         /// </summary>
-        public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date, bool promoterBacked = false)
+        /// <param name="setMinutes">A shorter set than the slot, asked for at booking (one of <see cref="SetLengths"/>). Null = the full slot.</param>
+        public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date, bool promoterBacked = false, int? setMinutes = null)
         {
             var venue = Venue(venueId);
             if (promoterBacked && World.DealKind(venue) == DealKinds.Flat) throw new ArgumentException("a pub pays a flat fee: no promoter needed", nameof(promoterBacked));
@@ -137,6 +138,8 @@ namespace BandCareer.Sim
             if (answer.Accepted)
             {
                 var booking = new Booking { Id = next.TakeId(), VenueId = venueId, Date = date, BookedOn = next.Today, Status = BookingStatus.Booked, Deal = answer.Estimate.Deal };
+                int slot = SlotMinutes(next, venue, date);
+                if (setMinutes.HasValue && setMinutes.Value > 0 && setMinutes.Value < slot) booking.SetMinutes = setMinutes.Value;
                 next.Bookings.Add(booking);
                 Money.Reserve(next, LedgerKinds.GigCosts, answer.Estimate.Reserved, booking: booking.Id); // MONEY T127: the gig's costs, set aside
                 answer.Booking = booking;

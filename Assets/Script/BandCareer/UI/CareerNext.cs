@@ -72,7 +72,7 @@ namespace BandCareer.Game.UI
             {
                 Date = session.First, Title = now ? "In the studio" : "Into the studio",
                 Eyebrow = now ? "Today" : "In " + CareerApp.Count(session.First.DaysSince(State.Today), "day") + " · " + CareerApp.LongDate(session.First),
-                Line = project == null ? "Recording a single. " + until : "Recording " + project.Title + ". " + until,
+                Line = project == null ? "Recording a single. " + until : "Recording " + project.DisplayName(false) + ". " + until,
                 Short = now ? "The studio's booked until " + CareerApp.LongDate(session.Last) : "The studio's booked from " + CareerApp.LongDate(session.First),
                 ButtonLabel = open ? "OpenProject" : "Open",
                 Open = host =>

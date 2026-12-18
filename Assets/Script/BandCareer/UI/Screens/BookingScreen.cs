@@ -23,6 +23,8 @@ namespace BandCareer.Game.UI
         private string _refusal, _refusalKey;
         private CareerList _list;
         private RectTransform _detail;
+        /// <summary>The shorter set the band will ask for, or null for the full slot.</summary>
+        private int? _setMinutes;
 
         public override string Title => _venue.Name;
         public override string Eyebrow => "Live · Ask for a date";
@@ -60,12 +62,34 @@ namespace BandCareer.Game.UI
             if (Selected == null) yield break;
             yield return new CareerButton(MenuAction.Green, "AskForDate", Ask);
             if (Selected.Estimate.Promoter != null) yield return new CareerButton(MenuAction.Yellow, "AskPromoter", AskWithPromoter);
+            if (Career.SetLengths(Slot(Selected)).Count > 1) yield return new CareerButton(MenuAction.Blue, "SetLength", NextSetLength);
         }
 
         public override Breakdown Numbers() => Selected == null ? null : DesignerScreen.Booking(_venue, Selected.Date);
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
         public override void Tick() => _list?.Tick();
+
+        private int Slot(Night night) => CareerApp.Career.SlotMinutes(CareerApp.State, _venue, night.Date);
+
+        /// <summary>The length the band will ask for on this night: the chosen one if the slot allows it, else the full slot.</summary>
+        private int Chosen(Night night)
+        {
+            int slot = Slot(night);
+            return _setMinutes.HasValue && _setMinutes.Value < slot ? _setMinutes.Value : slot;
+        }
+
+        /// <summary>Steps through the lengths the slot allows, shortest after the full slot.</summary>
+        private void NextSetLength()
+        {
+            var night = Selected;
+            if (night == null) return;
+            int slot = Slot(night);
+            var lengths = Career.SetLengths(slot);
+            int next = lengths[(lengths.IndexOf(Chosen(night)) + 1) % lengths.Count];
+            _setMinutes = next < slot ? next : (int?) null;
+            ShowDetail();
+        }
 
         private void Ask() => Request(false);
         private void AskWithPromoter() => Request(true);
@@ -75,7 +99,7 @@ namespace BandCareer.Game.UI
             var night = Selected;
             if (night == null) return;
             int before = CareerApp.State.Inbox.Count;
-            var answer = CareerApp.Save.Run("book", s => CareerApp.Career.RequestBooking(s, _venue.Id, night.Date, promoterBacked)).Value;
+            var answer = CareerApp.Save.Run("book", s => CareerApp.Career.RequestBooking(s, _venue.Id, night.Date, promoterBacked, Chosen(night) < Slot(night) ? Chosen(night) : (int?) null)).Value;
             var state = CareerApp.State;
             string words = state.Inbox.Count > before
                 ? state.Inbox.OrderByDescending(m => m.Id).First(m => m.Kind == "booking").Body
@@ -107,6 +131,8 @@ namespace BandCareer.Game.UI
             stack.Eyebrow(CareerText.Room(_venue)).Title(CareerApp.LongDate(night.Date));
             if (_refusal != null && _refusalKey == _selected) stack.Heading("Not yet", CareerTheme.Amber).Quote(_refusal).Space(8f);
             CareerText.Estimate(stack, night.Estimate, _venue);
+            int slot = Slot(night), chosen = Chosen(night);
+            stack.Fact("Set length", chosen < slot ? chosen + " minutes of a " + slot + "-minute slot" : slot + " minutes");
             stack.Fact("Money available", CareerApp.Money(Math.Max(0, BandCareer.Sim.Money.Available(CareerApp.State))),
                 night.Estimate.Affordable ? (Color?) null : CareerTheme.Amber);
             if (night.Estimate.Promoter != null)

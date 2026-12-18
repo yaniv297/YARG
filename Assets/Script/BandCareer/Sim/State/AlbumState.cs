@@ -36,6 +36,13 @@ namespace BandCareer.Sim
         public GameDate? ReleaseDate;
         public int? ReleaseId;
 
+        /// <summary>True once the player has named it. A record can go without a name until it comes out.</summary>
+        public bool HasName() => !string.IsNullOrWhiteSpace(Title);
+
+        /// <summary>The name, or "The new EP" / "The new album" while it has none (lower case for the middle of a sentence).</summary>
+        public string DisplayName(bool capital = true) =>
+            HasName() ? Title : (capital ? "The new " : "the new ") + (Format == ReleaseKind.EP ? "EP" : "album");
+
         public ProjectStatus StatusOn(GameDate today) =>
             Status == ProjectStatus.Finalised && ReleaseDate.HasValue && ReleaseDate.Value <= today ? ProjectStatus.Released : Status;
 

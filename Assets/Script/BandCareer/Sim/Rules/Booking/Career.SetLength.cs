@@ -24,7 +24,22 @@ namespace BandCareer.Sim
         {
             if (booking.Special != null && booking.Special.SetMinutes > 0) return booking.Special.SetMinutes;
             var venue = booking.VenueId != null ? World.City.Venue(booking.VenueId) : World.City.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
-            return venue == null ? 0 : Minutes(state, venue, BillingOf(state, booking));
+            if (venue == null) return 0;
+            int slot = Minutes(state, venue, BillingOf(state, booking));
+            // The band asked for a shorter set when it booked: that is the slot now, and what the crowd holds it to.
+            return booking.SetMinutes.HasValue && booking.SetMinutes.Value > 0 ? System.Math.Min(slot, booking.SetMinutes.Value) : slot;
+        }
+
+        /// <summary>
+        /// The set lengths the band can ask for in a slot: every ten minutes from ten, then the full slot (a fifteen-minute
+        /// slot offers ten and fifteen). The last is the full slot.
+        /// </summary>
+        public static System.Collections.Generic.List<int> SetLengths(int slotMinutes)
+        {
+            var result = new System.Collections.Generic.List<int>();
+            for (int m = 10; m < slotMinutes; m += 10) result.Add(m);
+            if (slotMinutes > 0) result.Add(slotMinutes);
+            return result;
         }
 
         /// <summary>The set length at a venue on a date, for a booking not made yet.</summary>

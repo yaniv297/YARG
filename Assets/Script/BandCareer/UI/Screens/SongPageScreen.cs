@@ -373,6 +373,15 @@ namespace BandCareer.Game.UI
 
         // ---- Buttons and scrolling ----
 
+        /// <summary>Takes back a song the band never touched, as if it had never been picked.</summary>
+        private void LetItGo()
+        {
+            _media?.Stop();
+            string key = _songKey;
+            CareerApp.Save.Run("drop", st => CareerApp.Career.Drop(st, key));
+            Host.Back();
+        }
+
         public override IEnumerable<CareerButton> Buttons()
         {
             var r = Recording;
@@ -381,6 +390,7 @@ namespace BandCareer.Game.UI
                 if (_page?.LinkLabel != null) yield return new CareerButton(MenuAction.Green, _page.LinkLabel, _page.OpenLink);
                 else if (Entry != null) yield return new CareerButton(MenuAction.Green, "Rehearse", Rehearse);
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(_songKey)));
+                if (BandCareer.Sim.Career.Untouched(CareerApp.State, _songKey)) yield return new CareerButton(MenuAction.Yellow, "LetItGo", LetItGo);
                 yield break;
             }
 

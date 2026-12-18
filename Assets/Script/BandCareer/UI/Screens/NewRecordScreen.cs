@@ -6,7 +6,7 @@ using YARG.Core.Input;
 
 namespace BandCareer.Game.UI
 {
-    /// <summary>Starting an EP or an album. Which one it is can change until it's finished; the name comes next.</summary>
+    /// <summary>Starting an EP or an album. Which one it is can change until it's finished; it needs a name only when it comes out.</summary>
     public sealed class NewRecordScreen : CareerScreen
     {
         private static readonly ReleaseKind[] Kinds = { ReleaseKind.EP, ReleaseKind.Album };
@@ -33,7 +33,7 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            yield return new CareerButton(MenuAction.Green, "NameIt", Pick);
+            yield return new CareerButton(MenuAction.Green, "StartRecord", Pick);
         }
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
@@ -42,16 +42,14 @@ namespace BandCareer.Game.UI
         private void Pick()
         {
             if (!(_list.Selected?.Data is ReleaseKind kind)) return;
-            Host.Go(NameScreen.ForRecord(kind == ReleaseKind.EP ? "A new EP" : "A new album", name =>
+            // No name yet: the record is named when it's finished. The cover it starts with is written down, so it stays the
+            // same until the player picks another.
+            var project = CareerApp.Save.Run("start record", s =>
             {
-                // The cover it starts with is written down, so it stays the same until the player picks another.
-                var project = CareerApp.Save.Run("start record", s =>
-                {
-                    var started = CareerApp.Career.StartProject(s, name, kind);
-                    return CareerApp.Career.SetArtwork(started.State, started.Value.Id, CareerCover.Default(started.Value.Id));
-                }).Value;
-                Host.Replace(new ProjectScreen(project.Id));
-            }));
+                var started = CareerApp.Career.StartProject(s, null, kind);
+                return CareerApp.Career.SetArtwork(started.State, started.Value.Id, CareerCover.Default(started.Value.Id));
+            }).Value;
+            Host.Replace(new ProjectScreen(project.Id));
         }
 
         private void ShowDetail()
@@ -67,7 +65,7 @@ namespace BandCareer.Game.UI
             stack.Fact("Usually", CareerAlbums.Guide(ep ? ReleaseKind.EP : ReleaseKind.Album));
             stack.Fact("In the studio", "about a day for each song");
             stack.Fact("Already recorded", CareerApp.Count(CareerAlbums.SpareRecordings(), "song") + " not on an EP or album");
-            stack.Small("Singles that are out already can go on it too. It can change from one to the other until it's finished.");
+            stack.Small("Singles that are out already can go on it too. It can change from one to the other until it's finished, and it doesn't need a name until then.");
         }
     }
 }

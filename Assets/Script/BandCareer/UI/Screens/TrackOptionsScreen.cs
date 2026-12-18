@@ -16,7 +16,7 @@ namespace BandCareer.Game.UI
         private CareerMedia _media;
 
         public override string Title => CareerRecords.Song(Recording).Title;
-        public override string Eyebrow => CareerAlbums.Project(_projectId).Title;
+        public override string Eyebrow => CareerAlbums.Project(_projectId).DisplayName();
 
         public TrackOptionsScreen(int projectId, int recordingId)
         {

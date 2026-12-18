@@ -251,6 +251,10 @@ namespace BandCareer.Sim
         public static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world) =>
             SongCrowd(state, gigId, songKey, outcome, reaction, world, null);
 
+        /// <summary>As above for a song with its performance, so a well played song in front of the wrong crowd isn't blamed on the playing.</summary>
+        public static string SongCrowd(CareerState state, int gigId, SongPerformance perf, double reaction, World world) =>
+            SongCrowd(state, gigId, perf.SongKey, perf.Outcome, reaction, world, null, PlayedWell(perf));
+
         /// <summary>As above, steering away from <paramref name="usedTonight"/> (the words of the songs before it, newest first).</summary>
         private static string SongCrowd(CareerState state, int gigId, string songKey, SlotOutcome outcome, double reaction, World world, IReadOnlyList<string> usedTonight, bool playedWell = false)
         {

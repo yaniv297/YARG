@@ -34,7 +34,7 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var state = CareerApp.State;
             var items = state.Projects.Where(CareerAlbums.InTheWorks).OrderByDescending(p => p.StartedOn).ThenByDescending(p => p.Id)
-                .Select(p => Row(Key(p.Id), p.Title, CareerAlbums.Kind(p.Format) + " in the works · " + CareerAlbums.Size(p), CareerAnnouncements.Of(p), p)).ToList();
+                .Select(p => Row(Key(p.Id), p.DisplayName(), CareerAlbums.Kind(p.Format) + " in the works · " + CareerAlbums.Size(p), CareerAnnouncements.Of(p), p)).ToList();
             int booked = state.Bookings.Count(b => b.Status == BookingStatus.Booked && b.Date > state.Today);
             items.Add(Row(ShowsKey, "Some shows", booked == 0 ? "Nothing booked yet" : CareerApp.Count(booked, "gig") + " booked", CareerAnnouncements.Shows, null));
             _list.SetItems(items, _selected);
@@ -81,7 +81,7 @@ namespace BandCareer.Game.UI
             if (Project != null)
             {
                 CareerAlbums.Card(_detail, stack, Project, null, CareerAlbums.Kind(Project.Format) + " in the works", CareerAlbums.Size(Project));
-                stack.Body("Tells people " + Project.Title + " is coming, whether or not it's finished.");
+                stack.Body("Tells people " + Project.DisplayName(false) + " is coming, whether or not it's finished.");
             }
             else stack.Title("Some shows").Body("Tells people the band's playing again. It counts for whatever gets played next.");
 

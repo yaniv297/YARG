@@ -28,7 +28,7 @@ namespace BandCareer.Game.UI
         public override string Title => "In the studio";
         public override CareerMood Mood => CareerTheme.InStudio;
         public override string Eyebrow => _session.ProjectId == null ? "Record a single · today and tomorrow"
-            : CareerAlbums.Project(_session.ProjectId.Value).Title + " · " + CareerAlbums.FromToday(CareerAlbums.StudioDays(_session.Songs.Count));
+            : CareerAlbums.Project(_session.ProjectId.Value).DisplayName() + " · " + CareerAlbums.FromToday(CareerAlbums.StudioDays(_session.Songs.Count));
 
         public StudioScreen(StudioSession session)
         {
@@ -242,7 +242,7 @@ namespace BandCareer.Game.UI
 
         private void ShowAll(CareerStack stack)
         {
-            stack.Eyebrow(CareerAlbums.Project(_session.ProjectId.Value).Title).Title(_session.Songs.Count + " songs");
+            stack.Eyebrow(CareerAlbums.Project(_session.ProjectId.Value).DisplayName()).Title(_session.Songs.Count + " songs");
             int usual = _session.Songs.Count(_session.Usual.Contains), own = _session.Songs.Count(k => !_session.Usual.Contains(k) && BestTake(k) != null);
             stack.Body("They go on the end of the record in this order, about a day each.");
             stack.Space(8f);

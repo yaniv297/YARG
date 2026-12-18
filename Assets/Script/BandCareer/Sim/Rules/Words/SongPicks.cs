@@ -26,9 +26,11 @@ namespace BandCareer.Sim
             }
 
             /// <summary>On average the traits sit this far (in spreads) the right side of the usual value...</summary>
-            public const double Together = 1.0;
+            public const double Together = 0.7;
             /// <summary>...and none of them on the wrong side of it, give or take this.</summary>
             public const double EachAtLeast = 0.2;
+            /// <summary>How far together this one needs; some kinds are common in a rock library and need less to stand out.</summary>
+            public double Need = Together;
 
             /// <summary>True when the song is this kind; "standing" is <see cref="SongCharacter.Standing"/>, null for an unrated song.</summary>
             public bool Matches(IReadOnlyDictionary<string, double> standing)
@@ -43,7 +45,7 @@ namespace BandCareer.Sim
                     sum += toward;
                 }
 
-                return sum / Traits.Length >= Together;
+                return sum / Traits.Length >= Need;
             }
         }
 
@@ -52,7 +54,7 @@ namespace BandCareer.Sim
             new Character("epic", "Epic", ("epicness", true), ("dynamics", true)),
             new Character("dancey", "Dancey", ("danceability", true), ("groove", true)),
             new Character("sad", "Sad", ("melancholy", true)),
-            new Character("rocking", "Rocking", ("energy", true), ("rawness", true)),
+            new Character("rocking", "Rocking", ("energy", true), ("heaviness", true)) { Need = 0.45 },
             new Character("singalong", "Sing-alongs", ("sing_along", true), ("catchiness", true)),
             new Character("happy", "Happy", ("melancholy", false), ("euphoria", true)),
             new Character("angry", "Angry", ("aggression", true)),

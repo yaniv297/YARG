@@ -19,6 +19,7 @@ namespace YARG.Menu.Persistent
 
         private object _lock = new();
         private StemMixer _mixer = null;
+        private SongEntry _mixerSong = null;
 
         [SerializeField]
         private Image _playPauseButton;
@@ -50,8 +51,19 @@ namespace YARG.Menu.Persistent
             NextSong();
         }
 
+        private void Update()
+        {
+            // Scrobbling: accrue listened time for the song the mixer is actually playing.
+            lock (_lock)
+            {
+                YARG.Scrobbling.Scrobbler.MenuTick(_mixer != null ? _mixerSong : null,
+                    _mixer != null && !_mixer.IsPaused, Time.unscaledDeltaTime, _mixer?.Length ?? 0);
+            }
+        }
+
         private void OnDisable()
         {
+            YARG.Scrobbling.Scrobbler.MenuFlush();
             StemSettings.ApplySettings = SettingsManager.Settings.ApplyVolumesInMusicLibrary.Value; // reset to default value
             lock (_lock)
             {
@@ -96,6 +108,7 @@ namespace YARG.Menu.Persistent
 
                     _mixer?.Dispose();
                     _mixer = mixer;
+                    _mixerSong = entry;
                     _mixer.SongEnd += () =>
                     {
                         _mixer.Dispose();

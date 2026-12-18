@@ -5,75 +5,90 @@ using System.Linq;
 namespace BandCareer.Sim
 {
     /// <summary>
-    /// What a song is like, in one plain line ("A sad one, with a lovely tune and the words up front."), from its hidden
-    /// attributes. Picks the two or three that stand furthest from the library's usual values, high or low, so the words hint
-    /// at the numbers without ever showing one. Deterministic: the same song and library always give the same line.
+    /// What a song is like, in one plain line the way a fan would put it ("Breezy, gentle, easygoing indie rock, with an
+    /// unhurried pace."), from its hidden attributes. Picks the traits that stand furthest from the library's usual values,
+    /// high or low, so the words hint at the numbers without ever showing one. Only ever says what's good about a song
+    /// (Yaniv, 2026-12-18): a low score either reads as a quality ("gentle", "laid-back") or is left out.
+    /// Deterministic: the same song and library always give the same line.
     /// </summary>
     public static class SongCharacter
     {
         /// <summary>How far from the library's usual value (in spreads) an attribute has to be before it's worth a word.</summary>
         private const double Distinct = 1.0;
-        private const int MostTraits = 3;
+        /// <summary>Traits looked at: up to three become adjectives, and one more can give the "with" phrase.</summary>
+        private const int MostTraits = 4;
+        private const int MostAdjectives = 3;
         /// <summary>The smallest spread used, so an attribute every song shares doesn't make tiny differences look big.</summary>
         private const double MinSpread = 0.75;
 
-        /// <summary>One way of putting an attribute: a head ("a sad one") to open the line, and a "with" phrase for after. A null head means it only works after "with".</summary>
+        /// <summary>One way of putting a trait: a single adjective ("breezy") and/or a phrase that follows "with". Either may be null.</summary>
         public sealed class Phrase
         {
-            public readonly string Head, With;
-            public Phrase(string head, string with)
+            public readonly string Adjective, With;
+            /// <summary>Says both parts, not one or the other (a pair worth its two halves).</summary>
+            public readonly bool Both;
+            public Phrase(string adjective, string with, bool both = false)
             {
-                Head = head;
+                Adjective = adjective;
                 With = with;
+                Both = both;
             }
         }
 
-        /// <summary>attribute id -> (high, low). A side left null reads badly and is never used.</summary>
+        /// <summary>attribute id -> (high, low). A null side has nothing nice to say and is never picked.</summary>
         public static readonly Dictionary<string, (Phrase High, Phrase Low)> Phrases = new Dictionary<string, (Phrase, Phrase)>
         {
-            ["catchiness"] = (new Phrase("a proper earworm", "a hook that won't leave you alone"), new Phrase("a slow grower", "no hook to speak of")),
-            ["accessibility"] = (new Phrase("an easy one to love", "nothing to put anyone off"), new Phrase("an acquired taste", "plenty to put the casuals off")),
-            ["sing_along"] = (new Phrase("a sing-along", "a chorus made for shouting back"), new Phrase("one to listen to, not sing", "nothing for the crowd to sing")),
-            ["danceability"] = (new Phrase("a floor filler", "a beat you can't stand still to"), new Phrase("one for the head, not the feet", "nothing to dance to")),
-            ["heaviness"] = (new Phrase("a heavy one", "a riff that weighs a ton"), new Phrase("a light one", "a light touch")),
-            ["energy"] = (new Phrase("a flat-out belter", "no let-up"), new Phrase("a slow one", "a slow, easy pace")),
-            ["aggression"] = (new Phrase("an angry one", "a snarl in it"), new Phrase("a gentle one", "no edge at all")),
-            ["groove"] = (new Phrase("a groover", "a groove you nod along to"), new Phrase(null, "not much swing")),
-            ["rawness"] = (new Phrase("a rough and ready one", "the rough edges left on"), new Phrase("a polished one", "a shiny finish")),
-            ["atmosphere"] = (new Phrase("a moody one", "plenty of space and echo"), new Phrase("a dry, plain one", "a dry, close sound")),
-            ["melancholy"] = (new Phrase("a sad one", "a sad streak"), new Phrase("a cheerful one", "not a cloud in the sky")),
-            ["emotional_intensity"] = (new Phrase("a heart-on-sleeve one", "the feelings turned right up"), new Phrase("a cool customer", "a cool head")),
-            ["intimacy"] = (new Phrase("a close, quiet confession", "the feel of someone singing just to you"), new Phrase("a big, public sort of song", "nothing private about it")),
-            ["playfulness"] = (new Phrase("a daft one", "a sense of humour"), new Phrase("a serious one", "no jokes in it")),
-            ["complexity"] = (new Phrase("a twisty one", "more twists and turns than most"), new Phrase("a simple one", "three chords and the truth")),
-            ["experimentalism"] = (new Phrase("a strange one", "some odd ideas in it"), new Phrase("a by-the-book one", "nothing you haven't heard before")),
-            ["technical_musicianship"] = (new Phrase("a show-off's song", "the chops on full display"), new Phrase("a no-frills one", "no showing off")),
-            ["lyrical_emphasis"] = (new Phrase("a song about the words", "the words up front"), new Phrase("a song about the sound", "the words in the back seat")),
-            ["lyrical_depth"] = (new Phrase("a thinker", "words worth a second look"), new Phrase("one that doesn't overthink it", "words that don't need much thought")),
-            ["euphoria"] = (new Phrase("an arms-in-the-air one", "a lift that gets the arms up"), new Phrase("a down-to-earth one", "no big lift")),
-            ["melodicism"] = (new Phrase("a tuneful one", "a lovely tune"), new Phrase("a song that's all riff", "more riff than tune")),
-            ["dynamics"] = (new Phrase("a quiet-loud one", "big drops and builds"), new Phrase("a steady one", "one level all the way through")),
-            ["epicness"] = (new Phrase("a big one that goes somewhere", "a build that ends big"), new Phrase("a no-fuss one", "no grand finale")),
+            ["catchiness"] = (new Phrase("catchy", "a hook that sticks"), null),
+            ["accessibility"] = (new Phrase("friendly", "something for everyone"), null),
+            ["sing_along"] = (new Phrase(null, "a chorus made for singing along"), null),
+            ["danceability"] = (new Phrase("danceable", "a beat you can't sit still to"), null),
+            ["heaviness"] = (new Phrase("heavy", "riffs that weigh a ton"), new Phrase("breezy", null)),
+            ["energy"] = (new Phrase("high-energy", "no let-up"), new Phrase("relaxing", "an unhurried pace")),
+            ["aggression"] = (new Phrase("fierce", "plenty of snarl"), new Phrase("gentle", null)),
+            ["groove"] = (new Phrase("groovy", "a groove you can't help nodding to"), null),
+            ["rawness"] = (new Phrase("raw", "the rough edges left on"), new Phrase("polished", "a lovely shine on it")),
+            ["atmosphere"] = (new Phrase("atmospheric", "plenty of space and echo"), null),
+            ["melancholy"] = (new Phrase("bittersweet", "a sad streak"), new Phrase("sunny", null)),
+            ["emotional_intensity"] = (new Phrase("heartfelt", "the feelings turned right up"), new Phrase("mellow", null)),
+            ["intimacy"] = (new Phrase("intimate", "the feel of someone singing just to you"), new Phrase(null, "a big, open sound")),
+            ["playfulness"] = (new Phrase("playful", "a sense of humour"), null),
+            ["complexity"] = (new Phrase("intricate", "plenty of twists and turns"), null),
+            ["experimentalism"] = (new Phrase("adventurous", "some wonderfully odd ideas"), new Phrase("old-school", null)),
+            ["technical_musicianship"] = (new Phrase(null, "some serious playing"), null),
+            ["lyrical_emphasis"] = (new Phrase(null, "the words up front"), new Phrase(null, "the sound doing the talking")),
+            ["lyrical_depth"] = (new Phrase("thoughtful", "lyrics worth a second listen"), null),
+            ["euphoria"] = (new Phrase("uplifting", "a lift that gets the arms up"), null),
+            ["melodicism"] = (new Phrase("melodic", "a lovely tune"), new Phrase(null, "the riff doing the work")),
+            ["dynamics"] = (new Phrase(null, "big swells and quiet stretches"), null),
+            ["epicness"] = (new Phrase("epic", "a build that ends big"), null),
         };
 
-        /// <summary>Two traits that read better as one head. Both must be among the song's picks, on the given sides.</summary>
-        public static readonly (string A, bool AHigh, string B, bool BHigh, string Head)[] Pairs =
+        /// <summary>Two traits that read better as one. Both must be among the song's picks, on the given sides.</summary>
+        public static readonly (string A, bool AHigh, string B, bool BHigh, Phrase Says)[] Pairs =
         {
-            ("dynamics", true, "epicness", true, "a slow builder that ends big"),
-            ("energy", true, "sing_along", true, "a loud one made for shouting along"),
-            ("melancholy", true, "intimacy", true, "a quiet heartbreaker"),
-            ("energy", true, "heaviness", true, "a heavy, flat-out racket"),
-            ("energy", false, "intimacy", true, "a hushed, late-night one"),
-            ("playfulness", true, "danceability", true, "a daft one you can dance to"),
-            ("lyrical_emphasis", false, "lyrical_depth", false, "one where the words hardly matter"),
-            ("lyrical_emphasis", true, "lyrical_depth", true, "a wordsmith's song"),
+            ("dynamics", true, "heaviness", true, new Phrase(null, "a big, noisy climax")),
+            ("heaviness", false, "aggression", false, new Phrase("breezy", "a lovely, relaxed feel", true)),
+            ("dynamics", true, "epicness", true, new Phrase(null, "a slow build to a big finish")),
+            ("melancholy", true, "intimacy", true, new Phrase("heartbreaking", null)),
+            ("intimacy", true, "melodicism", true, new Phrase("romantic", null)),
+            ("energy", true, "heaviness", true, new Phrase("thundering", null)),
+            ("energy", true, "sing_along", true, new Phrase("rousing", "a chorus made for singing along", true)),
+            ("playfulness", true, "danceability", true, new Phrase("fun", "a beat you can't sit still to")),
         };
 
-        /// <summary>The head when none of the song's traits makes one.</summary>
-        private const string PlainHead = "a fairly plain one";
+        /// <summary>Genre (lowercased, letters only) -> the words for it at the end of the adjectives.</summary>
+        private static readonly Dictionary<string, string> GenreNames = new Dictionary<string, string>
+        {
+            ["alternative"] = "alt rock", ["indierock"] = "indie rock", ["indie"] = "indie", ["classicrock"] = "classic rock", ["rock"] = "rock",
+            ["poprock"] = "pop rock", ["hardrock"] = "hard rock", ["newwave"] = "new wave", ["pop"] = "pop", ["rbsoulfunk"] = "soul",
+            ["punk"] = "punk", ["metal"] = "metal", ["heavymetal"] = "metal", ["hiphoprap"] = "hip hop", ["country"] = "country",
+            ["prog"] = "prog", ["progressive"] = "prog", ["electronic"] = "electronic", ["rockroll"] = "rock and roll", ["folk"] = "folk",
+            ["glam"] = "glam rock", ["grunge"] = "grunge", ["synthpopelectropop"] = "synthpop", ["dance"] = "dance", ["southernrock"] = "southern rock",
+            ["psychedelic"] = "psychedelia", ["surfrock"] = "surf rock", ["emo"] = "emo", ["reggae"] = "reggae", ["blues"] = "blues", ["jazz"] = "jazz",
+        };
 
         /// <summary>The line for a song nothing stands out in.</summary>
-        public const string AllRounder = "A solid all-rounder, nothing too far either way.";
+        public const string AllRounder = "A good all-rounder, with a bit of everything.";
 
         /// <summary>The library's usual value and spread for each attribute.</summary>
         public sealed class Norms
@@ -114,15 +129,21 @@ namespace BandCareer.Sim
             return cached;
         }
 
-        /// <summary>The song's line, or null if it was never rated (a genre average says nothing about the song itself).</summary>
-        public static string Describe(World world, string songKey)
+        private static SongProfile ProfileOf(World world, string songKey)
         {
             if (world?.Songs == null || songKey == null) return null;
             var catalog = world.Songs;
             var song = catalog.Song(songKey);
             var profile = song != null ? catalog.Profile(song) : catalog.RatedProfile(songKey);
-            if (profile == null || profile.Untagged) return null;
-            return Describe(profile, NormsOf(catalog));
+            return profile == null || profile.Untagged ? null : profile;
+        }
+
+        /// <summary>The song's line, or null if it was never rated (a genre average says nothing about the song itself).</summary>
+        public static string Describe(World world, string songKey)
+        {
+            var profile = ProfileOf(world, songKey);
+            // The rating's genre can be blank or odd; the game library's genre for the song fills in for it.
+            return profile == null ? null : Describe(profile, NormsOf(world.Songs), world.Songs.Song(songKey)?.Genre);
         }
 
         /// <summary>
@@ -131,40 +152,57 @@ namespace BandCareer.Sim
         /// </summary>
         public static IReadOnlyDictionary<string, double> Standing(World world, string songKey)
         {
-            if (world?.Songs == null || songKey == null) return null;
-            var catalog = world.Songs;
-            var song = catalog.Song(songKey);
-            var profile = song != null ? catalog.Profile(song) : catalog.RatedProfile(songKey);
-            if (profile == null || profile.Untagged) return null;
+            var profile = ProfileOf(world, songKey);
+            if (profile == null) return null;
             var standing = new Dictionary<string, double>();
-            foreach (var kv in NormsOf(catalog).Values) standing[kv.Key] = (profile[kv.Key] - kv.Value.Mean) / kv.Value.Spread;
+            foreach (var kv in NormsOf(world.Songs).Values) standing[kv.Key] = (profile[kv.Key] - kv.Value.Mean) / kv.Value.Spread;
             return standing;
         }
 
-        /// <summary>A short tag for lists: just the head of the line ("A sad one"), or null.</summary>
+        /// <summary>A short tag for lists: the song's first adjective ("Breezy"), or null.</summary>
         public static string Tag(World world, string songKey)
         {
-            if (world?.Songs == null || songKey == null) return null;
-            var catalog = world.Songs;
-            var song = catalog.Song(songKey);
-            var profile = song != null ? catalog.Profile(song) : catalog.RatedProfile(songKey);
-            if (profile == null || profile.Untagged) return null;
-            var picks = Picks(profile, NormsOf(catalog));
-            return picks.Count == 0 ? null : Capital(Compose(picks).Head);
+            var profile = ProfileOf(world, songKey);
+            if (profile == null) return null;
+            var adjective = Qualities(Picks(profile, NormsOf(world.Songs))).Select(q => q.Adjective).FirstOrDefault(a => a != null);
+            return adjective == null ? null : Capital(adjective);
         }
 
-        public static string Describe(SongProfile profile, Norms norms)
+        /// <param name="libraryGenre">The game library's genre for the song, used when the profile's own doesn't name one.</param>
+        public static string Describe(SongProfile profile, Norms norms, string libraryGenre = null)
         {
-            var picks = Picks(profile, norms);
-            if (picks.Count == 0) return AllRounder;
-            var (head, withs) = Compose(picks);
-            string line = Capital(head);
-            if (withs.Count == 1) line += ", with " + withs[0];
-            else if (withs.Count >= 2) line += ", with " + string.Join(", ", withs.Take(withs.Count - 1)) + " and " + withs[withs.Count - 1];
-            return line + ".";
+            var adjectives = new List<string>();
+            string with = null;
+            foreach (var q in Qualities(Picks(profile, norms)))
+            {
+                bool said = q.Adjective != null && adjectives.Count < MostAdjectives && !adjectives.Contains(q.Adjective);
+                if (said) adjectives.Add(q.Adjective);
+                if ((!said || q.Both) && with == null && q.With != null) with = q.With;
+            }
+
+            if (adjectives.Count == 0 && with == null) return AllRounder;
+            string genre = GenreName(profile.Genre) ?? GenreName(libraryGenre);
+            string line;
+            if (adjectives.Count == 0) line = (genre ?? "a song") + " with " + with;
+            else
+            {
+                line = genre != null ? string.Join(", ", adjectives) + " " + genre
+                    : adjectives.Count == 1 ? adjectives[0]
+                    : string.Join(", ", adjectives.Take(adjectives.Count - 1)) + " and " + adjectives[adjectives.Count - 1];
+                if (with != null) line += ", with " + with;
+            }
+
+            return Capital(line) + ".";
         }
 
-        /// <summary>The most distinctive usable traits, furthest first; ties go to the attribute listed first.</summary>
+        private static string GenreName(string genre)
+        {
+            if (string.IsNullOrEmpty(genre)) return null;
+            string key = new string(genre.ToLowerInvariant().Where(char.IsLetter).ToArray());
+            return GenreNames.TryGetValue(key, out var name) ? name : null;
+        }
+
+        /// <summary>The most distinctive traits with something nice to say, furthest first; ties go to the attribute listed first.</summary>
         private static List<(string Id, bool High)> Picks(SongProfile profile, Norms norms)
         {
             var scored = new List<(string Id, bool High, double Z, int Order)>();
@@ -182,23 +220,24 @@ namespace BandCareer.Sim
             return scored.OrderByDescending(s => s.Z).ThenBy(s => s.Order).Take(MostTraits).Select(s => (s.Id, s.High)).ToList();
         }
 
-        private static (string Head, List<string> Withs) Compose(List<(string Id, bool High)> picks)
+        /// <summary>The picks as phrases, in order, with any pair merged into one at the place of its first trait.</summary>
+        private static List<Phrase> Qualities(List<(string Id, bool High)> picks)
         {
+            var slots = picks.Select(p => p.High ? Phrases[p.Id].High : Phrases[p.Id].Low).ToList();
+            var merged = new HashSet<int>();
             foreach (var pair in Pairs)
             {
                 int a = picks.FindIndex(p => p.Id == pair.A && p.High == pair.AHigh);
                 int b = picks.FindIndex(p => p.Id == pair.B && p.High == pair.BHigh);
-                if (a < 0 || b < 0) continue;
-                var rest = picks.Where((p, i) => i != a && i != b).Select(p => PhraseOf(p).With).ToList();
-                return (pair.Head, rest);
+                if (a < 0 || b < 0 || merged.Contains(a) || merged.Contains(b)) continue;
+                merged.Add(a);
+                merged.Add(b);
+                slots[Math.Min(a, b)] = pair.Says;
+                slots[Math.Max(a, b)] = null;
             }
 
-            int first = picks.FindIndex(p => PhraseOf(p).Head != null);
-            if (first < 0) return (PlainHead, picks.Select(p => PhraseOf(p).With).ToList());
-            return (PhraseOf(picks[first]).Head, picks.Where((p, i) => i != first).Select(p => PhraseOf(p).With).ToList());
+            return slots.Where(s => s != null).ToList();
         }
-
-        private static Phrase PhraseOf((string Id, bool High) pick) => pick.High ? Phrases[pick.Id].High : Phrases[pick.Id].Low;
 
         private static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
     }

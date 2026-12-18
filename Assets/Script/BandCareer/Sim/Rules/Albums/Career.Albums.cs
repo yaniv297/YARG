@@ -69,11 +69,23 @@ namespace BandCareer.Sim
     {
         public Outcome<AlbumProject> StartProject(CareerState state, string title, ReleaseKind format, string artwork = null)
         {
-            if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("a record needs a name", nameof(title));
             CheckProjectFormat(format);
             var next = state.Clone();
-            var p = new AlbumProject { Id = next.TakeId(), Title = title.Trim(), Format = format, StartedOn = next.Today, Artwork = artwork };
+            var p = new AlbumProject
+            {
+                Id = next.TakeId(), Title = string.IsNullOrWhiteSpace(title) ? null : title.Trim(), Format = format, StartedOn = next.Today, Artwork = artwork,
+            };
             next.Projects.Add(p);
+            return new Outcome<AlbumProject>(next, p);
+        }
+
+        /// <summary>Names (or renames) a record still in the works. It needs a name before it's finalised.</summary>
+        public Outcome<AlbumProject> RenameProject(CareerState state, int projectId, string title)
+        {
+            if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("a record needs a name", nameof(title));
+            var next = state.Clone();
+            var p = Editable(next, projectId);
+            p.Title = title.Trim();
             return new Outcome<AlbumProject>(next, p);
         }
 
@@ -299,13 +311,14 @@ namespace BandCareer.Sim
 
         /// <summary>
         /// Locks the tracklist and order and creates the EP or album release on <paramref name="releaseDate"/>, at least
-        /// release.minDaysToRelease after the last studio day. Needs a valid format. Tracks released before keep their history
+        /// release.minDaysToRelease after the last studio day. Needs a name (<see cref="RenameProject"/>) and a valid format. Tracks released before keep their history
         /// and first release; the others come out with the record.
         /// </summary>
         public Outcome<Release> FinalizeProject(CareerState state, int projectId, GameDate releaseDate)
         {
             var next = state.Clone();
             var p = Editable(next, projectId);
+            if (!p.HasName()) throw new ArgumentException("a record needs a name before it comes out", nameof(projectId));
             if (p.Tracks.Count == 0) throw new InvalidOperationException("the tracklist is empty");
             var format = CheckFormat(next, projectId);
             if (!format.Valid(p.Format))

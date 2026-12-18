@@ -72,6 +72,9 @@ namespace BandCareer.Sim
     /// <summary>T92: picks the announcement's words by how much anticipation it found.</summary>
     internal static class AnnounceWords
     {
+        /// <summary>Titles that read oddly for a record with no name yet.</summary>
+        private static readonly string[] UnnamedOdd = { "New record: {record}", "The new one has a name: {record}" };
+
         public static (string title, string body) For(World world, CareerState s, Announcement a)
         {
             var rng = Rng.For(s.Seed, "announce-words", a.Id);
@@ -79,13 +82,15 @@ namespace BandCareer.Sim
             string years = away.HasValue ? System.Math.Max(1, (int) System.Math.Round(away.Value / 364.0)).ToString() + (away.Value >= 728 ? " years" : " year") : "a while";
             bool comeback = a.PentUp >= 0.15;
             bool quiet = !comeback && a.Woken < 10 && s.Fans.Values.Sum(f => f.AllDevoted) < 20;
-            string record = a.ProjectId.HasValue ? s.Projects.Find(p => p.Id == a.ProjectId)?.Title ?? "the new record" : "";
-            string Pick(string[] pool) => pool[rng.Int(0, pool.Length)].Replace("{record}", record).Replace("{years}", years);
+            // A record with no name yet goes by "the new EP" or "the new album"; a line that starts with it gets a capital.
+            var project = a.ProjectId.HasValue ? s.Projects.Find(p => p.Id == a.ProjectId) : null;
+            string record = !a.ProjectId.HasValue ? "" : project == null ? "the new record" : project.DisplayName(false);
+            string Pick(string[] pool) => AlbumWords.Capitalise(pool[rng.Int(0, pool.Length)].Replace("{record}", record).Replace("{years}", years));
             if (a.Kind == AnnouncementKind.Tour)
                 return (Pick(AnnounceWordTemplates.TourTitle), Pick(comeback ? AnnounceWordTemplates.ComebackTourBody : AnnounceWordTemplates.TourBody));
             return comeback
                 ? (Pick(AnnounceWordTemplates.ComebackTitle), Pick(AnnounceWordTemplates.ComebackBody))
-                : (Pick(AnnounceWordTemplates.AlbumTitle), Pick(quiet ? AnnounceWordTemplates.QuietBody : AnnounceWordTemplates.AlbumBody));
+                : (Pick(project != null && !project.HasName() ? AnnounceWordTemplates.AlbumTitle.Where(t => !UnnamedOdd.Contains(t)).ToArray() : AnnounceWordTemplates.AlbumTitle), Pick(quiet ? AnnounceWordTemplates.QuietBody : AnnounceWordTemplates.AlbumBody));
         }
     }
 }

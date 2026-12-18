@@ -10,7 +10,7 @@ namespace BandCareer.Game.UI
         private readonly StudioSession _session;
 
         public override string Title => "Leave the studio?";
-        public override string Eyebrow => _session.ProjectId == null ? "Record a single" : CareerAlbums.Project(_session.ProjectId.Value).Title;
+        public override string Eyebrow => _session.ProjectId == null ? "Record a single" : CareerAlbums.Project(_session.ProjectId.Value).DisplayName();
 
         public LeaveStudioScreen(StudioSession session) => _session = session;
 

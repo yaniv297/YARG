@@ -75,6 +75,8 @@ namespace BandCareer.Save.Tests
             s.NextMoneyId = 902;
             // T128: the deal agreed at booking.
             s.Bookings.Add(new Booking { Id = 8, VenueId = "mixed-club", Date = new GameDate(400), Deal = new VenueDeal { Kind = DealKinds.Door, Share = 0.25, Ticket = 16, Costs = 2020 } });
+            // The shorter set asked for at booking.
+            s.Bookings.Add(new Booking { Id = 905, VenueId = "punk-pub", Date = new GameDate(410), SetMinutes = 20 });
             // T129: what a release has earned; one from an older save has nothing yet.
             s.Releases.Add(new Release { Id = 903, Title = "Earner", Income = new ReleaseIncome { Streaming = 40, Sales = 61, StreamingOwed = 0.4, SalesOwed = 3, Copies = 9.5, LastCopies = 0.5, Owners = 9 } });
             s.Releases.Add(new Release { Id = 904, Title = "Older save" });
@@ -86,7 +88,9 @@ namespace BandCareer.Save.Tests
                 Assert.That(again.State.Releases.Single(r => r.Id == 903).Income.Total, Is.EqualTo(101));
                 Assert.That(again.State.Releases.Single(r => r.Id == 904).Income, Is.Null);
                 Assert.That(again.State.Commitments.Single().BookingId, Is.EqualTo(8));
-                Assert.That(again.State.Bookings.Last().Deal.Costs, Is.EqualTo(2020));
+                Assert.That(again.State.Bookings.Single(b => b.Id == 8).Deal.Costs, Is.EqualTo(2020));
+                Assert.That(again.State.Bookings.Single(b => b.Id == 905).SetMinutes, Is.EqualTo(20));
+                Assert.That(again.State.Bookings.Single(b => b.Id == 8).SetMinutes, Is.Null);
             }
         }
 

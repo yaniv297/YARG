@@ -549,6 +549,9 @@ namespace BandCareer.Sim.Tests
                 ["LiveReleaseWordTemplates.SungBackLateTitle"] = none, ["LiveReleaseWordTemplates.SungBackLateBody"] = new[] { "song", "venue" },
                 ["LiveReleaseWordTemplates.SungBackOverlookedTitle"] = none, ["LiveReleaseWordTemplates.SungBackOverlookedBody"] = new[] { "song", "venue" },
                 ["RecordWordTemplates.Popularity"] = none, ["RecordWordTemplates.Standing"] = none,
+                ["GigNightWordTemplates.Opener"] = none, ["GigNightWordTemplates.Start"] = none, ["GigNightWordTemplates.YourTurn"] = none,
+                ["GigNightWordTemplates.During"] = none, ["GigNightWordTemplates.End"] = none, ["GigNightWordTemplates.DuringUnknown"] = none,
+                ["GigNightWordTemplates.VibeLevels"] = none, ["GigNightWordTemplates.SetOver"] = none,
 
                 // T47 album news and story (AlbumNews, AlbumStoryModel, Career.ReputationWords / IdentityWords).
                 ["AlbumNewsWordTemplates.ReleasedTitle"] = new[] { "record", "kind" },

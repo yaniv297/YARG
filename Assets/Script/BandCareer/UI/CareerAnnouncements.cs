@@ -19,7 +19,7 @@ namespace BandCareer.Game.UI
         public static Announcement Of(AlbumProject p) => State.Announcements.LastOrDefault(a => a.ProjectId == p.Id && IsOpen(a));
         public static Announcement Shows => State.Announcements.LastOrDefault(a => a.Kind == AnnouncementKind.Tour && IsOpen(a));
 
-        public static string Name(Announcement a) => a.Kind == AnnouncementKind.Tour ? "Some shows" : CareerAlbums.Project(a.ProjectId.Value)?.Title;
+        public static string Name(Announcement a) => a.Kind == AnnouncementKind.Tour ? "Some shows" : CareerAlbums.Project(a.ProjectId.Value)?.DisplayName();
 
         /// <summary>The news it made. Every announcement posts one message, in order.</summary>
         public static Message News(Announcement a)

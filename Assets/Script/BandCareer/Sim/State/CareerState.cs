@@ -296,10 +296,13 @@ namespace BandCareer.Sim
         public VenueDeal Deal;
         /// <summary>MONEY T145: pounds the band has spent on promoting this show.</summary>
         public int PromoSpend;
+        /// <summary>The set length the band asked for when booking, shorter than the slot. Null = the slot the venue offers.</summary>
+        public int? SetMinutes;
 
         internal Booking Copy() => new Booking
         {
             Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(), PromoSpend = PromoSpend,
+            SetMinutes = SetMinutes,
         };
     }
 

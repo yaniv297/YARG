@@ -346,7 +346,7 @@ namespace BandCareer.Sim
             {
                 var project = _s.Projects.FirstOrDefault(p => p.AdvanceSingles.Any(id => _s.Releases.Any(r => r.Id == id && r.ASide == e.RecordingId)));
                 if (project == null) return null;
-                var f = new Fills { Song = Song(e.RecordingId), Record = project.Title ?? "", Kind = project.Format == ReleaseKind.EP ? "EP" : "album" };
+                var f = new Fills { Song = Song(e.RecordingId), Record = project.DisplayName(false), Kind = project.Format == ReleaseKind.EP ? "EP" : "album" };
                 return new AlbumMessage
                 {
                     Kind = "album", ReleaseId = project.ReleaseId, RecordingId = e.RecordingId,

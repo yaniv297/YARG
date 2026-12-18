@@ -19,7 +19,7 @@ namespace BandCareer.Game.UI
         private RectTransform _detail;
 
         public override string Title => "The cover";
-        public override string Eyebrow => Project.Title;
+        public override string Eyebrow => Project.DisplayName();
 
         public CoverScreen(int projectId)
         {
@@ -104,7 +104,7 @@ namespace BandCareer.Game.UI
                 : _selected;
             Ui.Clear(_detail);
             const float size = 600f;
-            CareerCover.Draw(_detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, _artwork, _projectId, Project.Title, CareerApp.State);
+            CareerCover.Draw(_detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, _artwork, _projectId, Project.Title ?? "", CareerApp.State);
             new CareerStack(_detail, CareerTheme.PanelPadding, CareerTheme.PanelPadding + size + 24f, CareerTheme.DetailTextWidth)
                 .Small(category != null ? CareerText.Number(category.Pictures.Count) + " free pictures, cut square. They carry no words."
                     : OnDesign ? "Pictures of your own go in the covers folder, JPG or PNG. Square ones fit best." : "A picture of your own, cut square from the middle.");

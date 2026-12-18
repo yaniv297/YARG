@@ -141,11 +141,11 @@ namespace BandCareer.Game.UI
 
         private void Add()
         {
-            Host.Go(new SongPickerScreen("Add a song", CareerApp.State.Repertoire.Keys, "In the repertoire", song =>
+            Host.Go(SongFinderScreen.AddSong(song =>
             {
                 CareerApp.Save.Run("adopt", s => CareerApp.Career.Adopt(s, song));
                 _selected = song.Key;
-            }));
+            }, false));
         }
 
         private void ShowDetail()
@@ -213,6 +213,7 @@ namespace BandCareer.Game.UI
             Fact("Played live", songs.Count(e => TimesLive(e) > 0));
             Fact("Recorded", songs.Count(e => CareerRecords.RecordingOf(e.Song.Key) != null));
             Fact("Out on a record", songs.Count(IsOut));
+            if (songs.Count > 0) stack.Space(14f).Eyebrow("How the band sounds").Sound(SoundProfile.Of(CareerApp.World, songs.Select(e => e.Song.Key)));
             if (!_arrangement.IsPlain)
                 stack.Space(10f).Eyebrow("Showing now").Body(_arrangement.Filter.Name + (_arrangement.Order.Key == AsItIs ? "" : ", " + Lower(_arrangement.Order.Name)), CareerTheme.Cyan);
         }

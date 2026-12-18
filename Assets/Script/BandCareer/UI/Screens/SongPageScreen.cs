@@ -261,13 +261,14 @@ namespace BandCareer.Game.UI
             stack.Space(18f);
         }
 
-        /// <summary>What the song is like, from its hidden attributes, in words only.</summary>
+        /// <summary>What the song is like, from its hidden attributes: a line, then bars.</summary>
         private static void BuildCharacter(CareerStack stack, string songKey)
         {
             string character = SongCharacter.Describe(CareerApp.World, songKey);
             if (character == null) return;
             stack.Eyebrow("The song", CareerTheme.Pink);
-            stack.Body(character).Space(18f);
+            stack.Body(character).Space(6f);
+            stack.Sound(SoundProfile.Of(CareerApp.World, new[] { songKey }), true).Space(12f);
         }
 
         private void BuildLive(CareerStack stack, float x, float width, string songKey)

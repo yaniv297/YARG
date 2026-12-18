@@ -357,7 +357,12 @@ namespace BandCareer.Game.UI
                 CareerAlbums.Card(_detail, stack, p, null, CareerAlbums.Kind(p.Format) + " in the works", CareerAlbums.Size(p));
                 stack.Quote(CareerAlbums.Sound(p));
                 if (_selected == FinishKey) ShowFinish(stack, p);
-                else ShowFacts(stack, p);
+                else
+                {
+                    ShowFacts(stack, p);
+                    var keys = p.Tracks.Select(CareerRecords.Recording).Where(r => r != null).Select(r => r.SongKey).ToList();
+                    if (keys.Count > 0) stack.Space(10f).Eyebrow("How it sounds").Sound(SoundProfile.Of(CareerApp.World, keys));
+                }
                 return;
             }
 

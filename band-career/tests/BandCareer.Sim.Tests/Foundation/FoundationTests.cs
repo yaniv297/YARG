@@ -203,7 +203,7 @@ namespace BandCareer.Sim.Tests
             var world = WorldLoader.Load(Live("attributes.json"), Live("scenes.json"), Live("cities/london.json"), Live("tuning.json"),
                 null, Enumerable.Empty<LibrarySong>());
             var attributeIds = world.Attributes.Select(a => a.Id).ToHashSet();
-            Assert.That(world.Attributes.Count, Is.EqualTo(23), "22 rated plus epicness, worked out until it is rated");
+            Assert.That(world.Attributes.Count, Is.EqualTo(24), "22 rated plus epicness (worked out until it is rated) plus romantic (descriptive)");
             Assert.That(world.Scenes.Count, Is.EqualTo(7));
             Assert.That(world.City.Name, Is.EqualTo("London"));
             Assert.That(world.City.Venues.Count, Is.GreaterThanOrEqualTo(20));

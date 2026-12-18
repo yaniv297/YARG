@@ -57,6 +57,14 @@ namespace BandCareer.Game.UI
             return caption == null ? this : Small(caption);
         }
 
+        /// <summary>What the songs sound like, as bars (<see cref="CareerSound"/>). Nothing for an empty profile.</summary>
+        public CareerStack Sound(BandCareer.Sim.SoundProfile.Result profile, bool compact = false)
+        {
+            float height = CareerSound.Draw(_parent, _x, Y, _width, profile, compact);
+            if (height > 0f) Y += height + 12f;
+            return this;
+        }
+
         private CareerStack Add(string text, TextStyle style, Color color, float after)
         {
             if (string.IsNullOrEmpty(text)) return this;

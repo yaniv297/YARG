@@ -249,6 +249,8 @@ namespace BandCareer.Game.UI
                 if (_set.Count > 1) yield return new CareerButton(MenuAction.Orange, "MoveUp", MoveUp);
             }
 
+            if (_set.Count > 0)
+                yield return new CareerButton(MenuAction.Start, "SetSound", () => Host.Go(new SoundScreen(Title, "Live · Setlist", "This set", _set.Select(s => s.SongKey))));
             yield return new CareerButton(MenuAction.Left, "Column", () => Focus(false));
             yield return new CareerButton(MenuAction.Right, "Column", () => Focus(true));
         }
@@ -295,11 +297,11 @@ namespace BandCareer.Game.UI
         {
             if (_songList.Selected?.Key == LibraryKey)
             {
-                Host.Go(new SongPickerScreen("Add a song", CareerApp.State.Repertoire.Keys, "In the repertoire", song =>
+                Host.Go(SongFinderScreen.AddSong(song =>
                 {
                     CareerApp.Save.Run("adopt", s => CareerApp.Career.Adopt(s, song));
                     Append(song.Key);
-                }));
+                }, true));
                 return;
             }
 

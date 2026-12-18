@@ -1,0 +1,100 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BandCareer.Game.UI;
+using BandCareer.Sim;
+using Newtonsoft.Json;
+using UnityEngine;
+using YARG.Core.Logging;
+
+namespace BandCareer.Game
+{
+    /// <summary>
+    /// Picks one of the generated Band Career venues (StreamingAssets/BandCareer/venues/catalog.json, made by
+    /// Assets/Editor/BandCareerVenues) for a booking, by the venue's size and kind of music. The same venue always gets
+    /// the same room. <see cref="File"/> is null when there is no catalogue or no fit; the gig then keeps
+    /// <see cref="CareerGig.Look"/> as before.
+    /// </summary>
+    public static class CareerVenues
+    {
+        private sealed class Entry
+        {
+            [JsonProperty("file")] public string FileName;
+            [JsonProperty("capacityMin")] public int CapMin;
+            [JsonProperty("capacityMax")] public int CapMax;
+            [JsonProperty("scenes")] public string[] Scenes = Array.Empty<string>();
+            [JsonProperty("festival")] public bool Festival;
+        }
+
+        private sealed class Catalogue
+        {
+            [JsonProperty("venues")] public List<Entry> Venues = new List<Entry>();
+        }
+
+        private static string Folder => Path.Combine(Application.streamingAssetsPath, "BandCareer", "venues");
+        private static List<Entry> _entries;
+
+        /// <summary>Full path of the .yarground for the gig being started, or null.</summary>
+        public static string File { get; private set; }
+
+        /// <summary>Called when a gig starts. Never throws: a missing or broken catalogue just means no local venue.</summary>
+        public static void Choose(Booking booking)
+        {
+            File = null;
+            try
+            {
+                if (booking == null) return;
+                var city = CareerApp.World?.City;
+                if (city == null) return;
+                var def = booking.VenueId != null
+                    ? city.Venues.FirstOrDefault(v => v.Id == booking.VenueId)
+                    : booking.Special?.PlaceId != null ? city.Places?.FirstOrDefault(v => v.Id == booking.Special.PlaceId) : null;
+                if (def == null) return;
+                var entry = Pick(def.Id, def.Capacity, def.Scenes, festival: booking.VenueId == null && def.Capacity >= 2000);
+                if (entry == null) return;
+                string path = Path.Combine(Folder, entry.FileName);
+                if (System.IO.File.Exists(path)) File = path;
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogWarning($"Band Career venue choice failed: {e.Message}");
+            }
+        }
+
+        private static Entry Pick(string id, int capacity, Dictionary<string, double> scenes, bool festival)
+        {
+            var all = Load().Where(e => e.Festival == festival).ToList();
+            if (all.Count == 0) return null;
+            // Best fit: capacity inside the room's range first, then the share of the venue's music it suits;
+            // ties broken by a stable hash of the venue id, so one venue always looks the same.
+            int seed = id.Aggregate(17, (h, ch) => unchecked(h * 31 + ch));
+            return all
+                .Select((e, i) => (e, score: SizeFit(e, capacity) + 0.5 * SceneFit(e, scenes), tie: unchecked((uint) (seed * 7919 + i * 104729)) % 1000))
+                .OrderByDescending(x => x.score).ThenBy(x => x.tie)
+                .Select(x => x.e).First();
+        }
+
+        /// <summary>1 inside the room's range, falling off with how many times too big or small it is.</summary>
+        private static double SizeFit(Entry e, int capacity)
+        {
+            if (capacity >= e.CapMin && capacity <= e.CapMax) return 1;
+            double ratio = capacity < e.CapMin ? (double) e.CapMin / Math.Max(1, capacity) : (double) capacity / Math.Max(1, e.CapMax);
+            return 1 - Math.Log(ratio, 2);
+        }
+
+        private static double SceneFit(Entry e, Dictionary<string, double> scenes) =>
+            scenes == null || scenes.Count == 0 ? 0.5 : scenes.Where(kv => e.Scenes.Contains(kv.Key)).Sum(kv => kv.Value);
+
+        private static List<Entry> Load()
+        {
+            if (_entries != null) return _entries;
+            _entries = new List<Entry>();
+            string path = Path.Combine(Folder, "catalog.json");
+            if (!System.IO.File.Exists(path)) return _entries;
+            _entries = JsonConvert.DeserializeObject<Catalogue>(System.IO.File.ReadAllText(path))?.Venues?
+                .Where(e => !string.IsNullOrEmpty(e.FileName)).ToList() ?? new List<Entry>();
+            return _entries;
+        }
+    }
+}

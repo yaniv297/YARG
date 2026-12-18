@@ -187,6 +187,22 @@ namespace YARG.Gameplay
             // 0. A Band Career gig is at one place, so all its songs get the same venue
             if (global::BandCareer.Game.CareerGig.Look is string look)
             {
+                // 0a. The generated venue picked for the booked place (CareerVenues), if any
+                if (global::BandCareer.Game.CareerVenues.File is string venueFile)
+                {
+                    using var local = VenueLoader.OpenLocalCandidate(new LocalGlobalVenueCandidate(venueFile, BackgroundType.Yarground));
+                    if (local != null && await TryLoadLocalBackgroundAsync(local, VenueSource.Global))
+                    {
+                        _mostRecentGlobal = null;
+                        return;
+                    }
+
+                    if (IsGameplaySceneGone)
+                    {
+                        return;
+                    }
+                }
+
                 if (look.Length > 0 && await TryLoadHintedVenueAsync(look, vocalGender))
                 {
                     _mostRecentGlobal = null;

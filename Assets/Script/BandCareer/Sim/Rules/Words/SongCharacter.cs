@@ -195,6 +195,9 @@ namespace BandCareer.Sim
             return Capital(line) + ".";
         }
 
+        /// <summary>A genre as the game says it ("indie rock"), or null for a blank or unknown one.</summary>
+        public static string GenreWords(string genre) => GenreName(genre);
+
         private static string GenreName(string genre)
         {
             if (string.IsNullOrEmpty(genre)) return null;

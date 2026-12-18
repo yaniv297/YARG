@@ -22,6 +22,9 @@ OVERRIDES = HERE / "overrides.csv"  # song_key,attribute,value
 DEMANDS = "recording_demands"  # MONEY T126: optional 1-5 column (blank = unrated = a standard band, 2 in the game)
 CONFIDENCE = {"high", "medium", "low"}
 DRIFT_WARN = 3  # calibration song rated this far from its first rating
+# Reply files that only add one attribute to songs rated elsewhere (romantic, 2026-12-18). Read after every other reply so
+# they only fill in that attribute and never become a song's source, confidence or note.
+ADD_ON_SUFFIXES = ("-romantic",)
 
 
 def read_reply(path):
@@ -54,7 +57,7 @@ def main():
 
     aliases = {"sing_along_potential": "sing_along", "recording_note": "note"}
     extras = {"artist", "title", "confidence", "note", DEMANDS}
-    for path in sorted(REPLIES.glob("*.csv")):
+    for path in sorted(REPLIES.glob("*.csv"), key=lambda p: (p.stem.endswith(ADD_ON_SUFFIXES), p.name)):
         table = read_reply(path)
         head = [aliases.get(h.strip(), h.strip()) for h in table[0]] if table else []
         unknown = [h for h in head if h != "song_key" and h not in attr_ids and h not in extras]

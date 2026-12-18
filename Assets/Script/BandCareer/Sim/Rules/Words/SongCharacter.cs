@@ -38,6 +38,7 @@ namespace BandCareer.Sim
         /// <summary>attribute id -> (high, low). A null side has nothing nice to say and is never picked.</summary>
         public static readonly Dictionary<string, (Phrase High, Phrase Low)> Phrases = new Dictionary<string, (Phrase, Phrase)>
         {
+            ["romantic"] = (new Phrase("romantic", "a lot of love in it"), null),
             ["catchiness"] = (new Phrase("catchy", "a hook that sticks"), null),
             ["accessibility"] = (new Phrase("friendly", "something for everyone"), null),
             ["sing_along"] = (new Phrase(null, "a chorus made for singing along"), null),

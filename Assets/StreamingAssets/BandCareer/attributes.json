@@ -162,6 +162,13 @@
       "definition": "How much it feels like a big event in a concert: it builds, goes somewhere and arrives. Not loudness or length alone: a quiet song can be epic and a long jam can be flat.",
       "low": "\"Blitzkrieg Bop\" (Ramones) = 1",
       "high": "\"Jungleland\" (Bruce Springsteen) = 10"
+    },
+    {
+      "id": "romantic",
+      "name": "Romantic",
+      "definition": "How much it is about love and feels romantic: love songs, longing for someone, tender devotion. Breakup songs that are still about love sit in the middle; political, party, nihilist or aggressive songs are low. Descriptive only: no scene's taste uses it.",
+      "low": "\"War Pigs\" (Black Sabbath) = 1",
+      "high": "\"Save My Love\" (Bruce Springsteen) = 9"
     }
   ]
 }

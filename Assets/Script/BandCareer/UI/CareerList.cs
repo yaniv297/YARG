@@ -27,6 +27,10 @@ namespace BandCareer.Game.UI
         /// <summary>Finds the same row again after the list is rebuilt.</summary>
         public string Key;
         public object Data;
+        /// <summary>Small mouse-only buttons at the row's right end, e.g. Up, Down, Remove. The controller has its own way.</summary>
+        public List<(string Label, Action Act)> Actions;
+        /// <summary>What a click on the Right text does, if anything (mouse only).</summary>
+        public Action RightClicked;
 
         public static ListItem Heading(string title, string right = null, string middle = null) =>
             new ListItem { Title = title, Right = right, Middle = middle, IsHeading = true };
@@ -49,6 +53,7 @@ namespace BandCareer.Game.UI
             public RectTransform Root;
             public Image Back, Edge, TagBox;
             public TextMeshProUGUI Title, Sub, Middle, Right, Tag;
+            public List<TextMeshProUGUI> Acts = new List<TextMeshProUGUI>();
             public int Index;
         }
 
@@ -174,7 +179,28 @@ namespace BandCareer.Game.UI
 
         private void ScrollBy(float amount)
         {
-            _scroll = Mathf.Clamp(_scroll + amount, 0f, Mathf.Max(0f, _total - _view.rect.height));
+            float height = _view.rect.height;
+            _scroll = Mathf.Clamp(_scroll + amount, 0f, Mathf.Max(0f, _total - height));
+            // The selection stays among the rows on show, so the highlight and the panel beside the list never part ways.
+            if (Index >= 0 && Index < _tops.Count && height > 0f && (_tops[Index] < _scroll || _tops[Index] + _items[Index].Height > _scroll + height))
+            {
+                int at = -1;
+                for (int i = 0; i < _items.Count; i++)
+                {
+                    if (_items[i].IsHeading || _tops[i] < _scroll || _tops[i] + _items[i].Height > _scroll + height) continue;
+                    at = i;
+                    if (amount > 0f) break; // scrolling down takes the first row on show, up the last
+                }
+
+                if (at >= 0 && at != Index)
+                {
+                    Index = at;
+                    Draw();
+                    SelectionChanged?.Invoke();
+                    return;
+                }
+            }
+
             Draw();
         }
 
@@ -257,6 +283,27 @@ namespace BandCareer.Game.UI
             float width = _view.rect.width - 16f;
             float free = width - Inset; // the right end of what's still free, moving left
 
+            int acts = item.IsHeading || item.Actions == null ? 0 : item.Actions.Count;
+            while (row.Acts.Count < acts)
+            {
+                var t = Ui.Text(row.Root, "Act", "", CareerTheme.RowSub, CareerTheme.Cyan, TextAlignmentOptions.Center);
+                row.Acts.Add(t);
+            }
+            for (int a = row.Acts.Count - 1; a >= 0; a--)
+            {
+                var t = row.Acts[a];
+                t.gameObject.SetActive(a < acts);
+                if (a >= acts) continue;
+                var (label, act) = item.Actions[a];
+                t.text = label;
+                t.color = bright ? CareerTheme.OnSelected : CareerTheme.Cyan;
+                float w = Ui.WidthOf(t) + 16f;
+                t.rectTransform.Place(free - w, (item.Height - 40f) / 2f, w, 40f);
+                Ui.OnClick(t.rectTransform, act);
+                free -= w + 8f;
+            }
+            if (acts > 0) free -= 16f;
+
             SetColumn(row.Right, item.IsHeading, item.Right,
                 item.IsHeading ? CareerTheme.Muted : bright ? CareerTheme.OnSelected : item.RightColor ?? CareerTheme.Muted);
             if (!string.IsNullOrEmpty(item.Right))
@@ -264,6 +311,8 @@ namespace BandCareer.Game.UI
                 float w = Mathf.Min(Ui.WidthOf(row.Right) + 4f, width * 0.5f);
                 float y = item.IsHeading ? item.Height - 38f : (item.Height - 40f) / 2f;
                 row.Right.rectTransform.Place(free - w, y, w, item.IsHeading ? 30f : 40f);
+                if (item.RightClicked != null) Ui.OnClick(row.Right.rectTransform, item.RightClicked);
+                else if (row.Right.TryGetComponent<CareerClick>(out var rc)) { rc.Clicked = null; row.Right.raycastTarget = false; }
                 // Badges line up down the list, whatever the width of the number beside them.
                 free -= Mathf.Max(w, item.Tag == null ? 0f : 74f) + 20f;
             }

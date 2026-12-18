@@ -106,12 +106,15 @@ namespace BandCareer.Game.UI
             for (int i = 0; i < _set.Count; i++)
             {
                 var entry = Entry(_set[i].SongKey);
+                string key = entry.Song.Key;
                 bool play = _set[i].Mode == SlotMode.Play;
                 items.Add(new ListItem
                 {
                     Key = entry.Song.Key, Title = i + 1 + ".  " + entry.Song.Title, Sub = entry.Song.Artist + " · " + CareerApp.Length(entry.Song.LengthSeconds),
                     Right = play ? "Play" : "Simulate", RightColor = play ? CareerTheme.Cyan : CareerTheme.Amber,
                     Tag = entry.Debuted ? null : "Live debut", TagColor = CareerTheme.Pink, Data = entry,
+                    RightClicked = () => On(key, ToggleMode),
+                    Actions = new List<(string, System.Action)> { ("Up", () => On(key, MoveUp)), ("Down", () => On(key, MoveDown)), ("Remove", () => On(key, Remove)) },
                 });
             }
 
@@ -336,6 +339,23 @@ namespace BandCareer.Game.UI
         }
 
         /// <summary>One place earlier; the first song goes round to the end.</summary>
+        /// <summary>A mouse button on a row: act on that row's song, whichever is selected.</summary>
+        private void On(string key, System.Action act)
+        {
+            _setKey = key;
+            act();
+        }
+
+        private void MoveDown()
+        {
+            int at = _set.FindIndex(s => s.SongKey == _setKey);
+            if (at < 0) return;
+            var slot = _set[at];
+            _set.RemoveAt(at);
+            _set.Insert(at == _set.Count ? 0 : at + 1, slot);
+            Redraw();
+        }
+
         private void MoveUp()
         {
             int at = _set.FindIndex(s => s.SongKey == _setKey);

@@ -96,11 +96,12 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            if (Selected != null) yield return new CareerButton(MenuAction.Green, "Rehearse", Rehearse);
+            // Pressing a song opens its page; rehearsing is a separate, deliberate button.
+            if (Selected != null)
+                yield return new CareerButton(MenuAction.Green, "SongPage", OpenPage);
             else if (_list?.Selected?.Key == ArrangeKey) yield return new CareerButton(MenuAction.Green, "SortOrFilter", Arrange);
             yield return new CareerButton(MenuAction.Yellow, "AddMaterial", Add);
-            if (Selected != null && CareerRecords.RecordingOf(Selected.Song.Key) is Recording record)
-                yield return new CareerButton(MenuAction.Blue, "RecordPage", () => Host.Go(new SongPageScreen(record.Id)));
+            if (Selected != null) yield return new CareerButton(MenuAction.Blue, "Rehearse", Rehearse);
             if (Selected != null)
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(Selected.Song.Key)));
         }
@@ -111,9 +112,17 @@ namespace BandCareer.Game.UI
         public override void Tick() => _list?.Tick();
         public override void Back() => Host.GoTab(CareerTab.Home);
 
+        /// <summary>Every song has a page: its recording's if it has been recorded, otherwise the song's own.</summary>
+        private void OpenPage()
+        {
+            if (Selected == null) return;
+            _media.Stop();
+            Host.Go(SongPageScreen.ForSong(Selected.Song.Key));
+        }
+
         private void Confirm()
         {
-            if (Selected != null) Rehearse();
+            if (Selected != null) OpenPage();
             else if (_list.Selected?.Key == ArrangeKey) Arrange();
         }
 
@@ -164,6 +173,8 @@ namespace BandCareer.Game.UI
             var take = CareerRehearsal.Last;
             if (take != null && take.SongKey == key) stack.Body(TakeWords(take), CareerTheme.Cyan).Space(8f);
 
+            string character = SongCharacter.Describe(world, key);
+            if (character != null) stack.Body(character, CareerTheme.Muted).Space(4f);
             stack.Quote(Words.SongDescription(world, state, key));
             if (!mastered) stack.Meter(entry.MasteryPoints / (float) world.Tuning.Mastery.MasteredAt, CareerTheme.Cyan, "Mastery " + entry.MasteryPoints + " of " + world.Tuning.Mastery.MasteredAt);
             stack.Space(10f);

@@ -27,19 +27,31 @@ namespace BandCareer.Game.UI
             public GigRecord Gig;
         }
 
-        private readonly int _recordingId;
+        /// <summary>The recording shown, or null for a repertoire song that hasn't been recorded (then <see cref="_songKey"/>).</summary>
+        private readonly int? _recordingId;
+        private readonly string _songKey;
         private bool _recent;
         private CareerPage _page;
         private RectTransform _content;
         private CareerMedia _media;
 
-        public override CareerTab Tab => CareerTab.Records;
-        public override string Eyebrow => "Records · Song page";
+        public override CareerTab Tab => Recording == null ? CareerTab.Repertoire : CareerTab.Records;
+        public override string Eyebrow => Recording == null ? "Repertoire · Song page" : "Records · Song page";
 
         public SongPageScreen(int recordingId) => _recordingId = recordingId;
-        public int RecordingId => _recordingId;
+        private SongPageScreen(string songKey) => _songKey = songKey;
 
-        private Recording Recording => CareerRecords.Recording(_recordingId);
+        /// <summary>Any repertoire song's page: its recording's page if it has one, otherwise the page of the song itself.</summary>
+        public static SongPageScreen ForSong(string songKey) =>
+            CareerRecords.RecordingOf(songKey) is Recording r ? new SongPageScreen(r.Id) : new SongPageScreen(songKey);
+
+        /// <summary>The recording's id, or -1 for a song that hasn't been recorded.</summary>
+        public int RecordingId => _recordingId ?? -1;
+        public string SongKey => Recording?.SongKey ?? _songKey;
+
+        private Recording Recording => _recordingId is int id ? CareerRecords.Recording(id) : CareerRecords.RecordingOf(_songKey);
+
+        private RepertoireEntry Entry => SongKey != null && CareerApp.State.Repertoire.TryGetValue(SongKey, out var e) ? e : null;
 
         private static bool CanChangeDate(Recording r)
         {
@@ -54,8 +66,14 @@ namespace BandCareer.Game.UI
             _content = _page.Content;
 
             var r = Recording;
-            bool isOut = CareerRecords.IsOut(r);
             const float width = CareerPage.Width;
+            if (r == null)
+            {
+                BuildUnrecorded(width);
+                return;
+            }
+
+            bool isOut = CareerRecords.IsOut(r);
             BuildCard(r, width);
             float y = CardHeight + CareerTheme.Gap;
             var events = isOut ? Events(r) : new List<Event>();
@@ -68,7 +86,8 @@ namespace BandCareer.Game.UI
             BuildRadio(left, r);
             BuildPromotion(left, r);
             BuildMoney(left, r);
-            BuildLive(right, half + 2f * CareerTheme.Gap, half, r);
+            BuildCharacter(right, r.SongKey);
+            BuildLive(right, half + 2f * CareerTheme.Gap, half, r.SongKey);
             BuildInbox(right, r);
 
             _page.Finish(Mathf.Max(left.Y, right.Y));
@@ -242,11 +261,20 @@ namespace BandCareer.Game.UI
             stack.Space(18f);
         }
 
-        private void BuildLive(CareerStack stack, float x, float width, Recording r)
+        /// <summary>What the song is like, from its hidden attributes, in words only.</summary>
+        private static void BuildCharacter(CareerStack stack, string songKey)
+        {
+            string character = SongCharacter.Describe(CareerApp.World, songKey);
+            if (character == null) return;
+            stack.Eyebrow("The song", CareerTheme.Pink);
+            stack.Body(character).Space(18f);
+        }
+
+        private void BuildLive(CareerStack stack, float x, float width, string songKey)
         {
             var state = CareerApp.State;
             stack.Eyebrow("Live", CareerTheme.Pink);
-            state.Reputation.TryGetValue(r.SongKey, out var reputation);
+            state.Reputation.TryGetValue(songKey, out var reputation);
             int real = reputation?.TimesPlayedLive ?? 0, simulated = reputation?.TimesSimulated ?? 0;
             if (real + simulated == 0)
             {
@@ -254,11 +282,12 @@ namespace BandCareer.Game.UI
                 return;
             }
 
-            stack.Quote(Words.SongDescription(CareerApp.World, state, r.SongKey));
+            stack.Quote(Words.SongDescription(CareerApp.World, state, songKey));
             stack.Fact("Played live", CareerText.Times(real + simulated) + (simulated == 0 ? "" : ", " + simulated + " simulated"));
             if (reputation.PeakCrowd > 0) stack.Fact("Biggest crowd", CareerText.Number(reputation.PeakCrowd));
             if (reputation.TimesSungBack > 0) stack.Fact("Sung back", CareerText.Times(reputation.TimesSungBack));
-            foreach (var gig in state.Gigs.Where(g => CareerRecords.WasPlayed(g, r.SongKey)).Reverse().Take(LastGigs))
+            if (Entry?.DebutOn is GameDate debut) stack.Fact("First played", CareerText.DateAndYear(debut));
+            foreach (var gig in state.Gigs.Where(g => CareerRecords.WasPlayed(g, songKey)).Reverse().Take(LastGigs))
             {
                 float y = stack.Y;
                 stack.Fact(CareerApp.World.City.Venue(gig.VenueId)?.Name ?? "A gig", Short(gig.Date));
@@ -282,11 +311,79 @@ namespace BandCareer.Game.UI
             return date.Year == CareerApp.State.Today.Year ? day : day + ", Year " + date.Year;
         }
 
+        // ---- A song that hasn't been recorded ----
+
+        private void BuildUnrecorded(float width)
+        {
+            string key = _songKey;
+            var entry = Entry;
+            var song = entry?.Song ?? CareerApp.World.Songs.Song(key);
+            var tuning = CareerApp.World.Tuning;
+            bool mastered = entry != null && RepertoireRules.IsMastered(entry, tuning);
+            string stage = entry == null ? "Not in the repertoire" : mastered ? "Mastered" : entry.MasteryPoints > 0 || entry.Debuted ? "Learning" : "New";
+
+            var card = Ui.Panel(_content, "Card").Place(0f, 0f, width, CardHeight);
+            const float art = CardHeight - 48f, x = 24f + art + 28f, factsWidth = 620f;
+            Ui.Box(card, "ArtFrame", CareerTheme.PanelEdge, 8f).rectTransform.Place(24f, 24f, art, art);
+            var image = Ui.Rect(card, "Art").gameObject.AddComponent<RawImage>();
+            image.raycastTarget = false;
+            image.rectTransform.Place(24f, 24f, art, art);
+            _media.ShowArt(CareerApp.Song(key), image);
+
+            float textWidth = width - x - factsWidth - 60f;
+            Ui.Text(card, "Kind", stage + " · not recorded yet", CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(x, 22f, textWidth, 30f);
+            Ui.Text(card, "Title", song?.Title ?? "A song", CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(x, 46f, textWidth, 72f);
+            string fans = Words.StandingWords(CareerApp.Career.Standing(CareerApp.State, key));
+            string popularity = CareerRecords.Popularity(key);
+            popularity = popularity == "-" ? "Nobody knows it yet" : "Popularity: " + popularity;
+            Ui.Text(card, "Popularity", popularity + (fans == null ? "" : ". Among the fans: " + fans), CareerTheme.Body, CareerTheme.Pink)
+                .rectTransform.Place(x, 116f, textWidth, 36f);
+
+            var facts = new CareerStack(card, width - factsWidth - 30f, 22f, factsWidth);
+            if (song != null)
+            {
+                facts.Fact("Artist", song.Artist);
+                facts.Fact("Length", CareerApp.Length(song.LengthSeconds));
+            }
+
+            if (entry != null) facts.Fact("Mastery", mastered ? "Mastered" : entry.MasteryPoints + " of " + tuning.Mastery.MasteredAt);
+
+            float y = CardHeight + CareerTheme.Gap;
+            float half = (width - 2f * CareerTheme.Gap) / 2f;
+            var left = new CareerStack(_content, 4f, y, half);
+            var right = new CareerStack(_content, half + 2f * CareerTheme.Gap, y, half);
+            BuildCharacter(left, key);
+            if (entry != null)
+            {
+                left.Eyebrow("Rehearsals", CareerTheme.Pink);
+                if (!mastered) left.Meter(entry.MasteryPoints / (float) tuning.Mastery.MasteredAt, CareerTheme.Cyan, "Mastery " + entry.MasteryPoints + " of " + tuning.Mastery.MasteredAt);
+                left.Fact("Best performance", entry.BestPercent > 0 ? CareerText.Percent(entry.BestPercent) + (entry.FcCount > 0 ? " · full combo" : "") : "Not yet");
+                left.Space(18f);
+            }
+
+            BuildLive(right, half + 2f * CareerTheme.Gap, half, key);
+            _page.Finish(Mathf.Max(left.Y, right.Y));
+        }
+
+        private void Rehearse()
+        {
+            _media?.Stop();
+            CareerRehearsal.Start(_songKey);
+        }
+
         // ---- Buttons and scrolling ----
 
         public override IEnumerable<CareerButton> Buttons()
         {
             var r = Recording;
+            if (r == null)
+            {
+                if (_page?.LinkLabel != null) yield return new CareerButton(MenuAction.Green, _page.LinkLabel, _page.OpenLink);
+                else if (Entry != null) yield return new CareerButton(MenuAction.Green, "Rehearse", Rehearse);
+                yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(_songKey)));
+                yield break;
+            }
+
             if (_page?.LinkLabel != null) yield return new CareerButton(MenuAction.Green, _page.LinkLabel, _page.OpenLink);
             else if (CareerRecords.OtherSide(r) is Recording other) yield return new CareerButton(MenuAction.Green, "OtherSide", () => Host.Replace(new SongPageScreen(other.Id)));
             else if (CareerAlbums.RecordsWith(r).FirstOrDefault() is Release record) yield return new CareerButton(MenuAction.Green, "AlbumPage", () => Host.Visit(new AlbumPageScreen(record.Id), s => s.ReleaseId == record.Id));

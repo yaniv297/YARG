@@ -328,15 +328,25 @@ namespace BandCareer.Game.UI
             _schemeSignature = signature;
         }
 
-        /// <summary>YARG's music player sits where a long row of buttons ends. The music plays on while it's hidden.</summary>
-        private static void ShowPlayer(bool shown)
+        /// <summary>
+        /// YARG's music player (what's playing, with skip) is always shown. On its own in the help bar when there's room;
+        /// when a long row of buttons would run into it, it sits just above the bar, in the bottom right corner.
+        /// </summary>
+        private static Vector2? _playerHome;
+        private static void ShowPlayer(bool roomInBar)
         {
             if (HelpBar.Instance == null) return;
             var player = HelpBar.Instance.MusicPlayer.gameObject;
             if (!player.TryGetComponent<CanvasGroup>(out var group)) group = player.AddComponent<CanvasGroup>();
-            group.alpha = shown ? 1f : 0f;
-            group.blocksRaycasts = shown;
+            group.alpha = 1f;
+            group.blocksRaycasts = true;
+            var rect = (RectTransform) player.transform;
+            _playerHome ??= rect.anchoredPosition;
+            rect.anchoredPosition = _playerHome.Value + (roomInBar ? Vector2.zero : new Vector2(0f, RaisedBy));
         }
+
+        /// <summary>How far above its place in the help bar the player sits when the bar is full.</summary>
+        private const float RaisedBy = 62f;
 
         private static int Order(MenuAction action)
         {

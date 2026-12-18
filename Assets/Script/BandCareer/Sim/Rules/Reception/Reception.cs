@@ -244,7 +244,15 @@ namespace BandCareer.Sim
         public static double GigReaction(World world, IReadOnlyList<SongReaction> songs, double setMinutes, double slotMinutes) =>
             GigReaction(world, songs, setMinutes, slotMinutes, out _);
 
-        public static double GigReaction(World world, IReadOnlyList<SongReaction> songs, double setMinutes, double slotMinutes, out Breakdown breakdown)
+        /// <summary>The gig's reaction with no set order known: the plain length-weighted mean (and the short-set penalty).</summary>
+        public static double GigReaction(World world, IReadOnlyList<SongReaction> songs, double setMinutes, double slotMinutes, out Breakdown breakdown) =>
+            GigReaction(world, songs, setMinutes, slotMinutes, null, out breakdown);
+
+        /// <summary>
+        /// The gig's reaction: the length-weighted mean of the songs' reactions, moved a little by the set's order when
+        /// <paramref name="order"/> is given (V4, SetOrder.cs), and the short-set penalty.
+        /// </summary>
+        public static double GigReaction(World world, IReadOnlyList<SongReaction> songs, double setMinutes, double slotMinutes, SetOrderResult order, out Breakdown breakdown)
         {
             var t = world.Tuning.Reception;
             breakdown = new Breakdown("gig reaction");
@@ -253,8 +261,18 @@ namespace BandCareer.Sim
             breakdown.Add("weighted mean", mean, songs.Count + " songs");
             double penalty = setMinutes < t.ShortSetShare * slotMinutes ? -t.ShortSetPenalty : 0;
             breakdown.Add("short set", penalty);
-            breakdown.Add("momentum", 0, "later mechanic");
-            double total = Clamp(mean + penalty);
+            double effect = order?.Effect ?? 0;
+            var part = breakdown.Add("set order", effect, order == null ? "no order given" : null);
+            breakdown.Add("momentum", order?.Momentum ?? 0, "the running mood; counted in the set order");
+            if (order != null)
+            {
+                part.Add("opener", order.Opener);
+                part.Add("closer", order.Closer, "fit " + order.CloserFit.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
+                part.Add("runs enjoyed", order.Enjoyed, order.EnjoyedScene == null ? null : order.EnjoyedScene + " " + order.EnjoyedKind);
+                part.Add("runs that tired", order.Tired, order.TiredScene == null ? null : order.TiredScene + " " + order.TiredKind);
+            }
+
+            double total = Clamp(mean + effect + penalty);
             breakdown.Value = total;
             return total;
         }

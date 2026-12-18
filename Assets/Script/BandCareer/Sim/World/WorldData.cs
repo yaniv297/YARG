@@ -54,8 +54,27 @@ namespace BandCareer.Sim
         public double ChangeTolerance = 1;
         /// <summary>The scene's taste for album shape (S3 "Whole-album appeal"); null = no leaning. A branch can override it.</summary>
         public AlbumShapeTaste AlbumShape;
+        /// <summary>V4 set order: how this scene's crowd takes the shape of a set (runs and the closer); null = no leaning.</summary>
+        public ScenePacing Pacing;
 
         [Newtonsoft.Json.JsonIgnore] internal SceneTaste Taste;
+    }
+
+    /// <summary>
+    /// V4 set order (Yaniv, 2026-12-18): a scene's pacing tastes. Kinds of song are "loud", "quiet" and "catchy"
+    /// (reception.setOrder says where each starts). Taste, never a formula: the effects are small and only ask "does this
+    /// order suit this crowd".
+    /// </summary>
+    public sealed class ScenePacing
+    {
+        /// <summary>A run of these builds this crowd up a little (null = none).</summary>
+        public string EnjoysRun;
+        /// <summary>A long run of these tires this crowd (null = none)...</summary>
+        public string TiresOfRun;
+        /// <summary>...from the song after this many in a row.</summary>
+        public double TiresAfter = 2;
+        /// <summary>What it loves in a closer: attribute id -> weight (null = no leaning).</summary>
+        public Dictionary<string, double> Closer;
     }
 
     public sealed class SceneBranch
@@ -325,6 +344,45 @@ namespace BandCareer.Sim
         public ExecutionTuning Execution = new ExecutionTuning();
         public ResonanceTuning Resonance = new ResonanceTuning();
         public SimulatedTuning Simulated = new SimulatedTuning();
+        public SetOrderTuning SetOrder = new SetOrderTuning();
+    }
+
+    /// <summary>
+    /// V4 set order: how the order of a set moves the gig's reaction (SetOrder.cs). Small on purpose: a great set in a bad
+    /// order still beats a weak set in a great order. Per-song reactions never change; only the gig's total does.
+    /// </summary>
+    public sealed class SetOrderTuning
+    {
+        /// <summary>The opener counts this much extra in the gig (0.5 = one and a half times its length).</summary>
+        public double OpenerWeight = 0.5;
+        /// <summary>The closer counts this much extra in how the night is remembered.</summary>
+        public double CloserWeight = 0.3;
+        /// <summary>The crowd's mood before the first song (a reaction, -1..+1).</summary>
+        public double MoodStart = 0;
+        /// <summary>How far the opener moves the mood towards its reaction: it sets the tone.</summary>
+        public double OpenerMood = 0.6;
+        /// <summary>How far a later song moves the mood up towards its reaction...</summary>
+        public double MoodUp = 0.35;
+        /// <summary>...and down: a crowd that has been won over forgives a dip.</summary>
+        public double MoodDown = 0.15;
+        /// <summary>Momentum: each song after the opener counts this share of (mood before it - the set's mean) on top.</summary>
+        public double MoodNudge = 0.25;
+        /// <summary>Kinds of song, on the 0..10 attribute scale: loud from this energy...</summary>
+        public double LoudAt = 7;
+        /// <summary>...quiet up to this energy...</summary>
+        public double QuietAt = 3.5;
+        /// <summary>...catchy from this mean of catchiness and sing_along.</summary>
+        public double CatchyAt = 7;
+        /// <summary>A run a crowd enjoys: each song after the first adds this, up to RunLiftMax.</summary>
+        public double RunLift = 0.01;
+        public double RunLiftMax = 0.03;
+        /// <summary>A run that tires a crowd: each song past its tolerance costs this more, up to RunCostMax.</summary>
+        public double RunCost = 0.04;
+        public double RunCostMax = 0.1;
+        /// <summary>A closer the crowd loves (by its scenes' closer tastes) adds up to this to the gig; one it doesn't care for costs as much.</summary>
+        public double CloserFitLift = 0.02;
+        /// <summary>The gig report mentions the order when one part of it moved the night by at least this.</summary>
+        public double WorthSaying = 0.012;
     }
 
     /// <summary>
@@ -429,8 +487,11 @@ namespace BandCareer.Sim
         public int BadGigVenueDays = 30;
         public double BadGigAcceptPenalty = 0.1;
         public double BuzzGain = 0.25;
-        /// <summary>Songs that must be played for real at every gig (fewer only if the set is shorter). The rest may be simulated.</summary>
-        public int MinManualSlots = 2;
+        /// <summary>
+        /// The share of a set that must be played for real, rounded up, at least one and never more than the set
+        /// (Career.ManualSlotsNeeded: 2-4 songs one, 5-8 two, 9-12 three). The rest may be simulated.
+        /// </summary>
+        public double ManualShare = 0.25;
         /// <summary>One extraordinary song wins people: conversion uses mean + standout × (best song − mean).</summary>
         public double StandoutWeight = 0.5;
         /// <summary>Share of a venue's regulars replaced each week (new people who haven't seen you yet).</summary>

@@ -66,6 +66,7 @@ namespace BandCareer.Sim
             {
                 SongKey = songKey,
                 Outcome = perf.Outcome,
+                Reaction = reaction.Reaction,
                 Band = Words.ReactionBandOf(Tuning.Words, reaction.Reaction),
                 Words = Words.SongCrowd(state, state.NextId, perf, reaction.Reaction, World),
             };
@@ -73,51 +74,46 @@ namespace BandCareer.Sim
     }
 
     /// <summary>
-    /// The gig night screen's vibe meter: a running feel of the night from each song's reaction band, between nought and
-    /// one. Purely for show: the gig's result never reads it. It carries over from song to song, so a dud after two strong
-    /// songs hurts less than a dud opener.
+    /// The gig night screen's vibe meter, nought to one: the crowd's running mood, the same one the gig's momentum follows
+    /// (SetOrder.MoodAfter), shown from Start. It rises readily and falls slowly, and the opener sets the tone, so a dud
+    /// after two strong songs hurts less than a dud opener.
     /// </summary>
     public static class GigVibe
     {
-        /// <summary>Where the meter sits before the first song.</summary>
+        /// <summary>Where the meter sits before the first song (the mood's start, reception.setOrder.moodStart).</summary>
         public const double Start = 0.4;
 
-        /// <summary>The level a song of this band pulls the vibe towards.</summary>
-        public static double Pull(ReactionBand band)
+        /// <summary>A reaction typical of each band, for when only the band is known.</summary>
+        public static double Typical(ReactionBand band)
         {
             switch (band)
             {
-                case ReactionBand.Storm: return 1.0;
-                case ReactionBand.Warm: return 0.8;
-                case ReactionBand.Fine: return 0.58;
-                case ReactionBand.Flat: return 0.38;
-                case ReactionBand.Poor: return 0.2;
-                default: return 0.05;
+                case ReactionBand.Storm: return 0.6;
+                case ReactionBand.Warm: return 0.4;
+                case ReactionBand.Fine: return 0.2;
+                case ReactionBand.Flat: return 0;
+                case ReactionBand.Poor: return -0.2;
+                default: return -0.45;
             }
         }
 
         /// <summary>
-        /// The vibe after one more song. <paramref name="before"/> holds the bands of the songs already heard, in order;
-        /// a null band (a song nobody could tell) leaves the vibe where it was.
+        /// The vibe after one more song with this reaction, by the gig's own mood rule. <paramref name="heardBefore"/> counts
+        /// the songs already told (0 = the opener). A null reaction (a song nobody could tell) leaves the vibe where it was.
         /// </summary>
-        public static double After(double vibe, IReadOnlyList<ReactionBand?> before, ReactionBand? band)
+        public static double After(SetOrderTuning t, double vibe, int heardBefore, double? reaction)
         {
-            if (band == null) return vibe;
-            double pull = Pull(band.Value);
-            int heard = before?.Count(b => b != null) ?? 0;
-            // The opener sets the tone; later songs move it less.
-            double weight = heard == 0 ? 0.7 : 0.45;
-            if (pull < vibe)
-            {
-                // Momentum: a crowd that's been won over forgives a dip.
-                int streak = 0;
-                for (int i = (before?.Count ?? 0) - 1; i >= 0 && before[i] is ReactionBand b && b <= ReactionBand.Warm; i--) streak++;
-                if (streak >= 2) weight *= 0.3;
-                else if (streak == 1) weight *= 0.6;
-            }
-
-            return Math.Max(0, Math.Min(1, vibe + (pull - vibe) * weight));
+            if (reaction == null) return vibe;
+            double mood = SetOrder.MoodAfter(t, vibe - Start + t.MoodStart, reaction.Value, heardBefore == 0);
+            return Math.Max(0, Math.Min(1, Start + mood - t.MoodStart));
         }
+
+        /// <summary>
+        /// The vibe after one more song when only its band is known (a typical reaction for the band, default tuning).
+        /// <paramref name="before"/> holds the bands of the songs already heard, in order.
+        /// </summary>
+        public static double After(double vibe, IReadOnlyList<ReactionBand?> before, ReactionBand? band) =>
+            After(new SetOrderTuning(), vibe, before?.Count(b => b != null) ?? 0, band == null ? (double?) null : Typical(band.Value));
 
         /// <summary>The vibe through the night: the level after each song in turn.</summary>
         public static List<double> Through(IReadOnlyList<ReactionBand?> bands)

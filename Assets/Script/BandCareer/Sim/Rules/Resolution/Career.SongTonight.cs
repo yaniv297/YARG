@@ -9,6 +9,8 @@ namespace BandCareer.Sim
         public string SongKey;
         public SlotOutcome Outcome;
         public ReactionBand Band;
+        /// <summary>The reaction itself, never shown: the gig night's vibe follows it as the gig's momentum does (SetOrder).</summary>
+        public double Reaction;
         /// <summary>Follows the song's title, lower case: "went down a storm".</summary>
         public string Words;
     }
@@ -46,6 +48,7 @@ namespace BandCareer.Sim
             {
                 SongKey = raw.SongKey,
                 Outcome = perf.Outcome,
+                Reaction = reaction.Reaction,
                 Band = Words.ReactionBandOf(Tuning.Words, reaction.Reaction),
                 // The gig's record takes the next id when it's worked out, so the report usually picks the same words.
                 Words = Words.SongCrowd(state, state.NextId, perf, reaction.Reaction, World),

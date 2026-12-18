@@ -128,7 +128,7 @@ namespace BandCareer.Sim
             if (plan.Slots.Count == 0) throw new ArgumentException("a gig needs at least one slot", nameof(plan));
             if (plan.Slots.Select(s => s.SongKey).Distinct().Count() != plan.Slots.Count)
                 throw new ArgumentException("a song can only be in the set once", nameof(plan));
-            int needManual = Math.Min(Tuning.Resolution.MinManualSlots, plan.Slots.Count);
+            int needManual = ManualSlotsNeeded(Tuning, plan.Slots.Count);
             if (plan.Slots.Count(sl => sl.Mode == SlotMode.Play) < needManual)
                 throw new ArgumentException("at least " + needManual + " songs must be played for real", nameof(plan));
 
@@ -202,7 +202,8 @@ namespace BandCareer.Sim
             double slotMinutes = SlotMinutes(state, booking);
             if (reactions.Count > 0)
             {
-                result.Reaction = Reception.GigReaction(World, reactions, setMinutes, ExpectedMinutes(state, booking), out var gigBd);
+                var order = SetOrderOf(state, result);
+                result.Reaction = Reception.GigReaction(World, reactions, setMinutes, ExpectedMinutes(state, booking), order, out var gigBd);
                 gigBd.Add("set minutes", setMinutes, "slot " + slotMinutes.ToString("0", CultureInfo.InvariantCulture));
                 bd.Parts.Add(gigBd);
             }
@@ -687,7 +688,25 @@ namespace BandCareer.Sim
         }
 
         /// <summary>Song length in minutes; 4 when the library doesn't know it.</summary>
+        /// <summary>
+        /// How many songs of a set this long must be played for real: resolution.manualShare of it, rounded up, at least one,
+        /// never more than the set. The setlist screen and the gig both use this, so they agree. Songs that can't be
+        /// simulated yet count towards it.
+        /// </summary>
+        public static int ManualSlotsNeeded(Tuning tuning, int songs)
+        {
+            if (songs <= 0) return 0;
+            int need = (int) Math.Ceiling(songs * tuning.Resolution.ManualShare - 1e-9);
+            return Math.Min(songs, Math.Max(1, need));
+        }
+
         internal static double SongMinutes(RepertoireEntry entry) => entry.Song.LengthSeconds > 0 ? entry.Song.Minutes : 4.0;
+
+        /// <summary>
+        /// V4: what the order of a played gig's set did (SetOrder.cs), from its slots and crowd. Pure; the gig and its report
+        /// both read it, so they agree. <paramref name="state"/> only needs the band's repertoire (before or after the gig).
+        /// </summary>
+        public SetOrderResult SetOrderOf(CareerState state, GigResult r) => SetOrder.Of(World, state, r);
 
         private void UpdateReputation(CareerState next, CareerState before, Crowd crowd, GigSlotResult line, Breakdown part)
         {

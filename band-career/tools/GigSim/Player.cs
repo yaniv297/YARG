@@ -444,8 +444,8 @@ namespace GigSim
                 minutes += Career_SongMinutes(entry);
             }
 
-            // The game's rule: at least MinManualSlots songs played for real (fewer only if the set is shorter).
-            int need = Math.Min(p.R.World.Tuning.Resolution.MinManualSlots, script.Slots.Count);
+            // The game's rule: a quarter of the set played for real, rounded up, at least one (Career.ManualSlotsNeeded).
+            int need = Career.ManualSlotsNeeded(p.R.World.Tuning, script.Slots.Count);
             // Convert from the end of the set, so a scenario's chosen simulated song (usually first) stays simulated.
             foreach (var slot in Enumerable.Reverse(script.Slots).ToList())
             {

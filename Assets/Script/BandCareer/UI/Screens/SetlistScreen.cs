@@ -121,8 +121,10 @@ namespace BandCareer.Game.UI
             Ui.Text(body, "Times", text, CareerTheme.Heading, CareerTheme.Title).rectTransform.Place(24f, 0f, width * 0.5f, 42f);
             bool brief = _set.Count > 0 && CareerText.IsShort(seconds, CareerApp.Career.ExpectedMinutes(CareerApp.State, Booking) * 60.0);
             string problem = Problem() ?? (brief ? "That's short for a " + Math.Round(slot / 60.0) + "-minute slot. The crowd will notice." : null);
-            if (problem != null)
-                Ui.Text(body, "Problem", problem, CareerTheme.Body, CareerTheme.Amber, TextAlignmentOptions.TopRight).rectTransform.Place(width * 0.5f, 4f, width * 0.5f - 24f, 38f);
+            // V4 set order: otherwise at most one short line about the order, in words.
+            string hint = problem == null ? Words.SetOrderHint(CareerApp.World, CareerApp.State, Booking, _set.Select(s => s.SongKey).ToList()) : null;
+            if (problem != null || hint != null)
+                Ui.Text(body, "Problem", problem ?? hint, CareerTheme.Body, problem != null ? CareerTheme.Amber : CareerTheme.Muted, TextAlignmentOptions.TopRight).rectTransform.Place(width * 0.5f, 4f, width * 0.5f - 24f, 38f);
             Ui.Box(body, "Bar", CareerTheme.PanelEdge, 5f).rectTransform.Place(0f, 52f, width, 12f);
             float fill = Mathf.Clamp01((float) (seconds / slot)) * width;
             if (fill > 0f) Ui.Box(body, "BarFill", brief ? CareerTheme.Amber : CareerTheme.Pink, 5f).rectTransform.Place(0f, 52f, Mathf.Max(12f, fill), 12f);

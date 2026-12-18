@@ -171,7 +171,25 @@
       "jitterPoints": 1.5,
       "fcNeedsOfWindow": 2
     },
-    "fitKnee": 0.65
+    "fitKnee": 0.65,
+    "setOrder": {
+      "openerWeight": 0.5,
+      "closerWeight": 0.3,
+      "moodStart": 0,
+      "openerMood": 0.6,
+      "moodUp": 0.35,
+      "moodDown": 0.15,
+      "moodNudge": 0.25,
+      "loudAt": 7,
+      "quietAt": 3.5,
+      "catchyAt": 7,
+      "runLift": 0.01,
+      "runLiftMax": 0.03,
+      "runCost": 0.04,
+      "runCostMax": 0.1,
+      "closerFitLift": 0.02,
+      "worthSaying": 0.012
+    }
   },
   "resolution": {
     "convLocal": 1.0,
@@ -189,7 +207,7 @@
     "badGigVenueDays": 30,
     "badGigAcceptPenalty": 0.1,
     "buzzGain": 0.25,
-    "minManualSlots": 2,
+    "manualShare": 0.25,
     "standoutWeight": 0.5,
     "regularsTurnoverPerWeek": 0.03,
     "catchmentFactor": 8,

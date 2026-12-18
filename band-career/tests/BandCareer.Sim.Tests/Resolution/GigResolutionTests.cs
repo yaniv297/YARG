@@ -430,8 +430,9 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
-        public void AtLeastTwoSongsMustBePlayedForReal()
+        public void AQuarterOfTheSetMustBePlayedForReal()
         {
+            // 2026-12-18: a quarter of the set, rounded up, at least one (was two songs). Three songs: one played is enough, none isn't.
             var s = ToGigDay(TestWorld.NewBand(_career), "punk-pub");
             s = Play(s, new[] { Played("loud", 1.0, true), Played("hook", 1.0, true) }).State; // both mastered and debuted
             s = ToGigDay(s, "pop-bar");
@@ -439,7 +440,17 @@ namespace BandCareer.Sim.Tests
             plan.Slots.Add(new SlotPlan { SongKey = "quiet", Mode = SlotMode.Play });
             plan.Slots.Add(new SlotPlan { SongKey = "loud", Mode = SlotMode.Sim });
             plan.Slots.Add(new SlotPlan { SongKey = "hook", Mode = SlotMode.Sim });
-            Assert.Throws<ArgumentException>(() => _career.PlayGig(s, plan, new[] { Played("quiet") }, false));
+            Assert.DoesNotThrow(() => _career.PlayGig(s, plan, new[] { Played("quiet") }, false));
+            plan.Slots[0].Mode = SlotMode.Sim;
+            Assert.Throws<ArgumentException>(() => _career.PlayGig(s, plan, new RawSlotResult[0], false));
+        }
+
+        [Test]
+        public void ManualSlotsNeededIsAQuarterRoundedUp()
+        {
+            var t = _career.World.Tuning;
+            var expected = new[] { 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3 };
+            for (int n = 0; n < expected.Length; n++) Assert.That(Career.ManualSlotsNeeded(t, n), Is.EqualTo(expected[n]), n + " songs");
         }
 
         [Test]

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using BandCareer.Sim;
 
 namespace BandCareer.Game
@@ -44,7 +45,7 @@ namespace BandCareer.Game
         public readonly List<GigNightSong> Songs;
         public readonly List<FeedLine> Feed = new List<FeedLine>();
 
-        /// <summary>The meter's level, nought to one. For show only.</summary>
+        /// <summary>The meter's level, nought to one: the crowd's running mood, as the gig's momentum counts it.</summary>
         public double Vibe { get; private set; } = GigVibe.Start;
 
         public int At { get; private set; }
@@ -88,7 +89,7 @@ namespace BandCareer.Game
             if (!HalfwayTold) Say(GigNightWords.During(Before, BookingId, song.SongKey, band, _used));
             HalfwayTold = true;
             if (GigNightWords.End(Before, BookingId, song.SongKey, band, _used) is string end) Say(end);
-            Vibe = GigVibe.After(Vibe, Heard, band);
+            Vibe = GigVibe.After(global::BandCareer.Game.UI.CareerApp.World.Tuning.Reception.SetOrder, Vibe, Heard.Count(b => b != null), song.Tonight?.Reaction);
             Heard.Add(band);
             Phase = NightPhase.Reveal;
         }

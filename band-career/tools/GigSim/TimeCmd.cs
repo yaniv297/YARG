@@ -316,7 +316,7 @@ namespace GigSim
                 minutes += Len(e);
             }
 
-            int need = Math.Min(Math.Max(o.Manual, tuning.Resolution.MinManualSlots), script.Slots.Count);
+            int need = Math.Min(Math.Max(o.Manual, Career.ManualSlotsNeeded(tuning, script.Slots.Count)), script.Slots.Count);
             foreach (var s in script.Slots)
             {
                 if (script.Slots.Count(x => x.Mode == SlotMode.Play) >= need) break;

@@ -137,6 +137,9 @@ namespace BandCareer.Sim
                     parts.Add(Say(WordTemplates.WorstSong, song: TitleOf(state, worst.SongKey)));
             }
 
+            // V4: what the order did, when it mattered (its own seed, so the other picks stay as they were)
+            if (played && OrderLine(world, state, r, recent) is string order) parts.Add(order);
+
             // new fans
             int newFaces = r.Fans.Sum(f => f.NewCasual);
             int promoted = r.Fans.Sum(f => f.Promoted);
@@ -174,6 +177,28 @@ namespace BandCareer.Sim
             }
 
             return text;
+        }
+
+        /// <summary>
+        /// V4: one short line about the set's order, or null when no part of it moved the night by reception.setOrder.worthSaying:
+        /// the opener, the closer, a run the crowd enjoyed or one that tired it, whichever mattered most.
+        /// </summary>
+        private static string OrderLine(World world, CareerState state, GigResult r, IReadOnlyList<string> recent)
+        {
+            var o = SetOrder.Of(world, state, r);
+            var heard = r.Slots.Where(s => s.Reaction != null).ToList();
+            var picks = new List<(double effect, string[] pool, string song, string scene)>();
+            if (o.OpenerAt >= 0) picks.Add((o.Opener, o.Opener > 0 ? SetOrderWordTemplates.OpenerGood : SetOrderWordTemplates.OpenerBad, heard[o.OpenerAt].SongKey, null));
+            if (o.CloserAt >= 0) picks.Add((o.Closer, o.Closer > 0 ? SetOrderWordTemplates.CloserGood : SetOrderWordTemplates.CloserBad, heard[o.CloserAt].SongKey, null));
+            if (o.TiredScene != null)
+                picks.Add((o.Tired, o.TiredKind == SetOrder.Quiet ? SetOrderWordTemplates.TiredQuiet : o.TiredKind == SetOrder.Loud ? SetOrderWordTemplates.TiredLoud : SetOrderWordTemplates.TiredOther, null, o.TiredScene));
+            if (o.EnjoyedScene != null)
+                picks.Add((o.Enjoyed, o.EnjoyedKind == SetOrder.Quiet ? SetOrderWordTemplates.EnjoyedQuiet : o.EnjoyedKind == SetOrder.Catchy ? SetOrderWordTemplates.EnjoyedCatchy : SetOrderWordTemplates.EnjoyedLoud, null, o.EnjoyedScene));
+            var top = picks.OrderByDescending(p => Math.Abs(p.effect)).FirstOrDefault();
+            if (top.pool == null || Math.Abs(top.effect) < world.Tuning.Reception.SetOrder.WorthSaying) return null;
+            var rng = Rng.For(state.Seed, "words", "order", r.Record.Id);
+            return Fill(WordVariety.Pick(top.pool, ref rng, recent), song: top.song == null ? null : TitleOf(state, top.song),
+                scene: top.scene == null ? null : SceneName(world, top.scene));
         }
 
         /// <summary>

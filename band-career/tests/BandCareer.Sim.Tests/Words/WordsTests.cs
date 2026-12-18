@@ -479,7 +479,7 @@ namespace BandCareer.Sim.Tests
         public void EveryPlaceholderIsOneItsCallerFills()
         {
             // What each caller (Words, ReleaseWords, LiveReleaseWords) fills, per list. A new list must be added here.
-            string[] none = { }, venue = { "venue" }, venueN = { "venue", "n" }, venueDate = { "venue", "date" }, song = { "song" };
+            string[] none = { }, venue = { "venue" }, venueN = { "venue", "n" }, venueDate = { "venue", "date" }, song = { "song" }, scene = { "scene" };
             string[] money = { "fee", "costs", "net" }, rel = { "song", "scene", "n" };
             var fills = new Dictionary<string, string[]>
             {
@@ -552,6 +552,15 @@ namespace BandCareer.Sim.Tests
                 ["GigNightWordTemplates.Opener"] = none, ["GigNightWordTemplates.Start"] = none, ["GigNightWordTemplates.YourTurn"] = none,
                 ["GigNightWordTemplates.During"] = none, ["GigNightWordTemplates.End"] = none, ["GigNightWordTemplates.DuringUnknown"] = none,
                 ["GigNightWordTemplates.VibeLevels"] = none, ["GigNightWordTemplates.SetOver"] = none,
+                // V4 set order: the report fills {song} and {scene} on every order line; the setlist hint fills {scene}.
+                ["SetOrderWordTemplates.OpenerGood"] = song, ["SetOrderWordTemplates.OpenerBad"] = song,
+                ["SetOrderWordTemplates.CloserGood"] = song, ["SetOrderWordTemplates.CloserBad"] = song,
+                ["SetOrderWordTemplates.TiredQuiet"] = scene, ["SetOrderWordTemplates.TiredLoud"] = scene, ["SetOrderWordTemplates.TiredOther"] = scene,
+                ["SetOrderWordTemplates.EnjoyedLoud"] = scene, ["SetOrderWordTemplates.EnjoyedQuiet"] = scene, ["SetOrderWordTemplates.EnjoyedCatchy"] = scene,
+                ["SetOrderWordTemplates.HintTiredQuiet"] = scene, ["SetOrderWordTemplates.HintTiredLoud"] = scene,
+                ["SetOrderWordTemplates.HintCloserEpic"] = scene, ["SetOrderWordTemplates.HintCloserSingAlong"] = scene,
+                ["SetOrderWordTemplates.HintCloserHeartfelt"] = scene, ["SetOrderWordTemplates.HintCloserLoud"] = scene,
+                ["SetOrderWordTemplates.HintQuietOpener"] = none,
 
                 // T47 album news and story (AlbumNews, AlbumStoryModel, Career.ReputationWords / IdentityWords).
                 ["AlbumNewsWordTemplates.ReleasedTitle"] = new[] { "record", "kind" },

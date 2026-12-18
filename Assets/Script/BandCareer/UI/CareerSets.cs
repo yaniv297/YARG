@@ -44,6 +44,6 @@ namespace BandCareer.Game.UI
         public static double Seconds(IEnumerable<SlotPlan> set) => set.Sum(s => CareerApp.State.Repertoire[s.SongKey].Song.LengthSeconds);
 
         /// <summary>How many songs of a set this long have to be played for real.</summary>
-        public static int MustPlay(int songs) => System.Math.Min(CareerApp.World.Tuning.Resolution.MinManualSlots, songs);
+        public static int MustPlay(int songs) => global::BandCareer.Sim.Career.ManualSlotsNeeded(CareerApp.World.Tuning, songs);
     }
 }

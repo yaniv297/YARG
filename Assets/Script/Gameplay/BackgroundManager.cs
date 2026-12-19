@@ -692,6 +692,21 @@ namespace YARG.Gameplay
             // Position venue as close to origin as conveniently possible
             SetYargroundOrigin(bgInstance);
 
+            // Band Career venues borrow YARG's crowd people and drum kit, and tie their baked light zones to the cues
+            if (global::BandCareer.Game.CareerVenueDresser.IsCareerVenue(bgInstance))
+            {
+                var borrowed = await global::BandCareer.Game.CareerVenueDresser.Dress(bgInstance);
+                if (borrowed is { } borrowedHandle)
+                {
+                    _handles.Add(borrowedHandle);
+                }
+
+                if (IsGameplaySceneGone)
+                {
+                    return false;
+                }
+            }
+
             // Destroy default camera (venue has its own)
             Destroy(_videoPlayer.targetCamera.gameObject);
 

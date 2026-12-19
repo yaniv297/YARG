@@ -38,10 +38,14 @@ namespace BandCareer.Game
         /// <summary>Full path of the .yarground for the gig being started, or null.</summary>
         public static string File { get; private set; }
 
+        /// <summary>Name of the booked place, written on the venue's CareerSign at load (CareerVenueDresser), or null.</summary>
+        public static string VenueName { get; private set; }
+
         /// <summary>Called when a gig starts. Never throws: a missing or broken catalogue just means no local venue.</summary>
         public static void Choose(Booking booking)
         {
             File = null;
+            VenueName = null;
             try
             {
                 if (booking == null) return;
@@ -55,6 +59,7 @@ namespace BandCareer.Game
                 if (entry == null) return;
                 string path = Path.Combine(Folder, entry.FileName);
                 if (System.IO.File.Exists(path)) File = path;
+                VenueName = def.Name;
             }
             catch (Exception e)
             {

@@ -34,9 +34,13 @@ namespace BandCareer.Sim
                                                       && s.Today.DaysSince(p.Start) >= 14 && s.Today.DaysSince(p.Start) < 21))
             {
                 var rec = s.Recordings.FirstOrDefault(r => r.Id == p.RecordingId);
-                if (rec == null || rec.WeeklyListens.Count < 2 || !s.Repertoire.TryGetValue(rec.SongKey, out var entry)) continue;
-                int n = rec.WeeklyListens.Count;
-                int during = rec.WeeklyListens[n - 1] + rec.WeeklyListens[n - 2], before = n >= 4 ? rec.WeeklyListens[n - 3] + rec.WeeklyListens[n - 4] : 0;
+                if (rec == null || !s.Repertoire.TryGetValue(rec.SongKey, out var entry)) continue;
+                // One count a week: "since" of them have had the push in them. The two weeks are the first two of those,
+                // set against the two just before it, however late in the fortnight the news is.
+                var weeks = rec.WeeklyListens;
+                int since = (s.Today.DaysSince(p.Start) + 6) / 7, first = weeks.Count - since;
+                if (first < 0 || since < 2) continue;
+                int during = weeks[first] + weeks[first + 1], before = (first >= 1 ? weeks[first - 1] : 0) + (first >= 2 ? weeks[first - 2] : 0);
                 string verdict = during >= 2 * before + 100 ? "Money well spent." : during > before + 20 ? "It helped a bit." : "It barely moved.";
                 var culture = System.Globalization.CultureInfo.InvariantCulture;
                 Post(s, "release", "How the push for " + entry.Song.Title + " went",

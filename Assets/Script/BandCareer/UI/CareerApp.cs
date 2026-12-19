@@ -68,6 +68,7 @@ namespace BandCareer.Game.UI
             var world = WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("cities", "london.json"),
                 Read("tuning.json"), Read("song_attributes.json"), library, Read("publications.json"),
                 ReadIfThere("events.json"), ReadIfThere("cast.json"), ReadIfThere("real_artists.json"));
+            CareerRatingFixes.Load(world);
             _career = new Career(world);
             _libraryRevision = revision;
         }

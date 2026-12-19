@@ -1053,7 +1053,7 @@
           "lines": [
             "{promoter} was by the bar at {venue} for your whole set. They took your number.",
             "Someone said {promoter} was in tonight at {venue}. They clapped. Promoters don't usually clap.",
-            "{promoter} caught your set at {venue} and said to keep in touch."
+            "{promoter}, a local promoter, caught your set at {venue} and said to keep in touch."
           ]
         }
       ]

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using YARG.Core.Input;
 
 namespace BandCareer.Game.UI
 {
@@ -39,7 +40,7 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            yield break;
+            yield return new CareerButton(MenuAction.Green, "YourFans", () => Host.Go(new AudienceScreen()));
         }
     }
 }

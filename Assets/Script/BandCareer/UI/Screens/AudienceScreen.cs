@@ -98,7 +98,6 @@ namespace BandCareer.Game.UI
         {
             yield return new CareerButton(MenuAction.Green, "WhatPeopleSay", () => Host.Go(new WordOnTheStreetScreen()));
             yield return new CareerButton(MenuAction.Yellow, "Announce", () => Host.Go(new AnnounceScreen()));
-            yield return new CareerButton(MenuAction.Orange, "YourSound", () => Host.Go(new BandSoundScreen()));
             if (CareerApp.State.Identity.Eras.Count > 0) yield return new CareerButton(MenuAction.Blue, "Eras", () => Host.Go(new ErasScreen()));
         }
     }

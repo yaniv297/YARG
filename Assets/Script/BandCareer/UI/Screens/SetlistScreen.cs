@@ -46,6 +46,8 @@ namespace BandCareer.Game.UI
         private Booking Booking => CareerApp.State.Bookings.First(b => b.Id == _bookingId);
         private bool IsTonight => Booking.Date == CareerApp.State.Today;
         private double SlotSeconds => CareerText.SetMinutes(Booking) * 60.0;
+        /// <summary>A set may run a little over its slot: the venue lets it slide, and a last song doesn't have to fit to the second.</summary>
+        private const double OverrunSeconds = 150.0;
         private int Played => _set.Count(s => s.Mode == SlotMode.Play);
 
         /// <summary>Songs the player switched to Play by hand. Every other song that may be simulated is simulated.</summary>
@@ -81,7 +83,11 @@ namespace BandCareer.Game.UI
             var c = FullSimulation.Check(CareerApp.World.Tuning, CareerApp.State, _set.Select(s => s.SongKey));
             if (c.Available) return ("You can simulate this whole gig", CareerTheme.Green);
             if (!c.GigsOk) return ("Whole gigs can be simulated after " + c.GigsNeeded + " gigs (" + c.Gigs + " so far)", CareerTheme.Muted);
-            if (!c.SetOk) return ("Whole gig: " + c.SetReady + " of " + c.SetSongs + " songs mastered and played live", CareerTheme.Muted);
+            if (!c.SetOk)
+            {
+                var not = _set.Select(s => Entry(s.SongKey)).Where(e => e != null && !CanSimulate(e)).Select(e => e.Song.Title).ToList();
+                return ("Whole gig: " + not.FirstOrDefault() + (not.Count > 1 ? " and " + (not.Count - 1) + " more need" : " needs") + " mastering and a live play", CareerTheme.Muted);
+            }
             if (!c.SeasonedOk) return ("Whole gig: " + Mathf.RoundToInt((float) (c.Seasoned * 100)) + "% of the set played twice, " + Mathf.RoundToInt((float) (c.SeasonedNeeded * 100)) + "% needed", CareerTheme.Muted);
             return ("Simulated " + c.InARow + " gigs in a row: play at least one song tonight", CareerTheme.Amber);
         }
@@ -134,7 +140,7 @@ namespace BandCareer.Game.UI
             string text = "Set " + CareerApp.Length(seconds) + " of " + CareerApp.Length(slot) + " · you play " + CareerApp.Length(played);
             Ui.Text(body, "Times", text, CareerTheme.Heading, CareerTheme.Title).rectTransform.Place(24f, 0f, width * 0.5f, 42f);
             bool brief = _set.Count > 0 && CareerText.IsShort(seconds, CareerApp.Career.ExpectedMinutes(CareerApp.State, Booking) * 60.0);
-            string problem = Problem() ?? (brief ? "That's short for a " + Math.Round(slot / 60.0) + "-minute slot. The crowd will notice." : null);
+            string problem = Problem() ?? (brief ? "A bit short for " + Math.Round(slot / 60.0) + " minutes: you can still play it, but they'll notice." : null);
             // V4 set order: otherwise at most one short line about the order, in words.
             string hint = problem == null ? Words.SetOrderHint(CareerApp.World, CareerApp.State, Booking, _set.Select(s => s.SongKey).ToList()) : null;
             var freedom = problem == null && hint == null ? FullSimulationLine() : null;
@@ -332,7 +338,7 @@ namespace BandCareer.Game.UI
             var entry = Entry(key);
             if (entry == null) return false;
             double seconds = CareerSets.Seconds(_set) + entry.Song.LengthSeconds;
-            if (seconds > SlotSeconds)
+            if (seconds > SlotSeconds + OverrunSeconds)
             {
                 ToastManager.ToastInformation("That would make " + CareerApp.Length(seconds) + ", and the set is " + CareerText.SetMinutes(Booking) + " minutes.");
                 return false;
@@ -429,7 +435,7 @@ namespace BandCareer.Game.UI
 
         private void Play()
         {
-            if (!IsTonight || Problem() != null || CareerSets.Seconds(_set) > SlotSeconds) return;
+            if (!IsTonight || Problem() != null || CareerSets.Seconds(_set) > SlotSeconds + OverrunSeconds) return;
             _media.Stop();
             CareerGig.Start(new GigPlan
             {

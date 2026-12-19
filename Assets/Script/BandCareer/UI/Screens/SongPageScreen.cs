@@ -268,6 +268,7 @@ namespace BandCareer.Game.UI
             if (character == null) return;
             stack.Eyebrow("The song", CareerTheme.Pink);
             stack.Body(character).Space(6f);
+            if (CareerApp.State.Repertoire.TryGetValue(songKey, out var played) && played.TimesPlayed + played.TimesSimulated >= 3 && LandsLive(songKey) is string lands) stack.Body(lands).Space(6f);
             stack.Sound(SoundProfile.Of(CareerApp.World, new[] { songKey }), true).Space(12f);
         }
 
@@ -374,6 +375,14 @@ namespace BandCareer.Game.UI
 
         // ---- Buttons and scrolling ----
 
+        /// <summary>The song's hidden live pull, said in words once the band has played it enough to know.</summary>
+        private static string LandsLive(string key)
+        {
+            double r = Resonance.Live(CareerApp.State.Seed, key, CareerApp.World.Tuning.Reception.Resonance);
+            return r >= 0.08 ? "Live, this one goes down far better than its style suggests." : r >= 0.035 ? "Live, crowds like it a bit more than you'd expect."
+                : r <= -0.08 ? "Live, it keeps falling flatter than it should." : r <= -0.035 ? "Live, it lands a bit softer than you'd expect." : null;
+        }
+
         /// <summary>Takes back a song the band never touched, as if it had never been picked.</summary>
         private void LetItGo()
         {
@@ -391,6 +400,7 @@ namespace BandCareer.Game.UI
                 if (_page?.LinkLabel != null) yield return new CareerButton(MenuAction.Green, _page.LinkLabel, _page.OpenLink);
                 else if (Entry != null) yield return new CareerButton(MenuAction.Green, "Rehearse", Rehearse);
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(_songKey)));
+                if (Entry != null) yield return new CareerButton(MenuAction.Blue, "FixRating", () => Host.Go(new FixRatingScreen(SongKey)));
                 if (BandCareer.Sim.Career.Untouched(CareerApp.State, _songKey)) yield return new CareerButton(MenuAction.Yellow, "LetItGo", LetItGo);
                 yield break;
             }

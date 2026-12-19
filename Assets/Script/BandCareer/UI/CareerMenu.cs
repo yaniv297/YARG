@@ -121,7 +121,7 @@ namespace BandCareer.Game.UI
                 case CareerTab.Repertoire: return new RepertoireScreen();
                 case CareerTab.Live: return new LiveScreen();
                 case CareerTab.Records: return new RecordsScreen();
-                case CareerTab.Fans: return new AudienceScreen();
+                case CareerTab.Fans: return new BandSoundScreen();
                 case CareerTab.Management: return new ManagementScreen();
                 default: return new HomeScreen();
             }

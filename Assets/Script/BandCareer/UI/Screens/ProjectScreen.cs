@@ -177,7 +177,7 @@ namespace BandCareer.Game.UI
                     {
                         if (!IsOn(Track)) yield return new CareerButton(MenuAction.Green, "PutOn", Confirm);
                         else if (Project.Tracks.Count > 1) yield return new CareerButton(MenuAction.Green, "MoveTrack", Confirm);
-                        yield return new CareerButton(MenuAction.Blue, "TrackOptions", () => Host.Go(new TrackOptionsScreen(_projectId, Track.Id)));
+                        yield return new CareerButton(MenuAction.Blue, Track != null && CareerRecords.Single(Track) == null ? "SingleAndMore" : "TrackOptions", () => Host.Go(new TrackOptionsScreen(_projectId, Track.Id)));
                     }
                     else
                     {

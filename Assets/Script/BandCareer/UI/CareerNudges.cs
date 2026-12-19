@@ -134,7 +134,7 @@ namespace BandCareer.Game.UI
                     return ready.Count >= 4 && studioFree && ready.Any(Affords) ? To("NudgeStudio", records) : null;
                 case "recording-without-release":
                 {
-                    var waiting = state.Recordings.FirstOrDefault(r => r.FirstReleaseId == null && r.ProjectId == null && today.DaysSince(r.RecordedOn) >= 14);
+                    var waiting = state.Recordings.FirstOrDefault(r => r.FirstReleaseId == null && today.DaysSince(r.RecordedOn) >= 14);
                     return waiting == null ? null : To("NudgeSong", h => h.Go(new SongPageScreen(waiting.Id)), CareerRecords.Song(waiting).Title);
                 }
                 case "nearly-mastered-song":

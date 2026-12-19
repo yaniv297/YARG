@@ -79,11 +79,14 @@ namespace BandCareer.Game.UI
             items.AddRange(list);
         }
 
-        private static ListItem Row(RepertoireEntry entry, string right)
+        private ListItem Row(RepertoireEntry entry, string right)
         {
             var record = CareerRecords.RecordingOf(entry.Song.Key);
+            string songKey = entry.Song.Key;
             return new ListItem
             {
+                // A row action, not a button: Red is Back, and a stray press must never drop a song.
+                Actions = RowActions(songKey),
                 Key = entry.Song.Key, Title = entry.Song.Title, Sub = entry.Song.Artist, Data = entry, Right = right,
                 Tag = record != null ? RecordTag(record) : entry.Debuted ? null : "Not played live",
                 TagColor = record != null && CareerRecords.IsOut(record) ? CareerTheme.Cyan : CareerTheme.Amber,
@@ -102,7 +105,6 @@ namespace BandCareer.Game.UI
             else if (_list?.Selected?.Key == ArrangeKey) yield return new CareerButton(MenuAction.Green, "SortOrFilter", Arrange);
             yield return new CareerButton(MenuAction.Yellow, "AddMaterial", Add);
             if (Selected != null) yield return new CareerButton(MenuAction.Blue, "Rehearse", Rehearse);
-            if (Selected != null && BandCareer.Sim.Career.Untouched(CareerApp.State, Selected.Song.Key)) yield return new CareerButton(MenuAction.Red, "LetItGo", LetGo);
             if (Selected != null)
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(Selected.Song.Key)));
         }
@@ -133,11 +135,16 @@ namespace BandCareer.Game.UI
             _arrangement.Choose(Host, "Repertoire", CareerApp.State.Repertoire.Values, "Songs");
         }
 
-        /// <summary>Puts a song the band never touched back in the library, as if it had never been added.</summary>
-        private void LetGo()
+        private List<(string, System.Action)> RowActions(string songKey)
         {
-            var key = Selected?.Song.Key;
-            if (key == null) return;
+            var actions = new List<(string, System.Action)> { ("Fix rating", () => { _media?.Stop(); Host.Go(new FixRatingScreen(songKey)); }) };
+            if (BandCareer.Sim.Career.Untouched(CareerApp.State, songKey)) actions.Add(("Let it go", () => LetGo(songKey)));
+            return actions;
+        }
+
+        /// <summary>Puts a song the band never touched back in the library, as if it had never been added.</summary>
+        private void LetGo(string key)
+        {
             _media.Stop();
             var items = _list.Items;
             int at = items.ToList().FindIndex(i => i.Key == key);

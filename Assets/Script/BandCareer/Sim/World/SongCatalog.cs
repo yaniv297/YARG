@@ -95,6 +95,25 @@ namespace BandCareer.Sim
             }
         }
 
+        /// <summary>The player's own corrections to a song's rating (key -> attribute -> 0..10), used in place of the rated value.</summary>
+        private readonly Dictionary<string, Dictionary<string, double>> _fixes = new Dictionary<string, Dictionary<string, double>>();
+
+        public IReadOnlyDictionary<string, Dictionary<string, double>> Fixes => _fixes;
+
+        /// <summary>Sets the player's values for a song (only what they changed); null or empty takes the correction away.</summary>
+        public void SetFix(string key, Dictionary<string, double> values)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            if (values == null || values.Count == 0) _fixes.Remove(key);
+            else _fixes[key] = new Dictionary<string, double>(values);
+        }
+
+        private void ApplyFix(string key, Dictionary<string, double> values)
+        {
+            if (key == null || !_fixes.TryGetValue(key, out var fix)) return;
+            foreach (var kv in fix) if (values.ContainsKey(kv.Key)) values[kv.Key] = Math.Max(0, Math.Min(10, kv.Value));
+        }
+
         public IEnumerable<LibrarySong> Library => _library.Values;
 
         public LibrarySong Song(string key) => _library.TryGetValue(key, out var s) ? s : null;
@@ -114,6 +133,7 @@ namespace BandCareer.Sim
                 else values[id] = fallback.TryGetValue(id, out var g) ? g : Neutral;
             }
 
+            ApplyFix(song.Key, values);
             var genre = song.Genre ?? rated?.Genre;
             return new SongProfile { Key = song.Key, Values = values, Untagged = rated == null, Genre = genre?.ToLowerInvariant(), RecordingDemands = Demands(rated) };
         }
@@ -136,6 +156,7 @@ namespace BandCareer.Sim
                 else values[id] = fallback.TryGetValue(id, out var g) ? g : Neutral;
             }
 
+            ApplyFix(rated.Key, values);
             return new SongProfile { Key = rated.Key, Values = values, Untagged = false, Genre = rated.Genre?.ToLowerInvariant(), RecordingDemands = Demands(rated) };
         }
 

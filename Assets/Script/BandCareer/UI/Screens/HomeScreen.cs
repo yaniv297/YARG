@@ -132,6 +132,11 @@ namespace BandCareer.Game.UI
         private static string NextStep()
         {
             var state = CareerApp.State;
+            if (state.Gigs.Count > 0 && state.Today.DaysSince(state.Gigs[state.Gigs.Count - 1].Date) is int since && since >= 21)
+                return since / 7 + " weeks since your last gig. Fans mostly come from gigs: book one.";
+            int sitting = state.Recordings.Count(r => r.FirstReleaseId == null);
+            if (sitting > 0 && state.Gigs.Count > 0)
+                return sitting == 1 ? "A recorded song isn't out yet. Its page can put it out." : sitting + " recorded songs aren't out yet. Their pages can put one out.";
             var ready = state.Repertoire.Values.FirstOrDefault(e => RepertoireRules.IsMastered(e, CareerApp.World.Tuning) && state.Recordings.All(r => r.SongKey != e.Song.Key));
             if (state.Gigs.Count > 0 && state.Recordings.Count == 0)
                 return ready != null ? ready.Song.Title + " is mastered, so it can be recorded." : "No song is mastered yet. A mastered song can be recorded.";

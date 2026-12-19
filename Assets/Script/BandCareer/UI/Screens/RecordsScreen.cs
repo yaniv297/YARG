@@ -304,7 +304,7 @@ namespace BandCareer.Game.UI
                 stack.Fact("This week", CareerRecords.ThisWeek(r), CareerRecords.TrendColor(r));
                 stack.Fact("All told", CareerRecords.AllTold(r));
                 stack.Fact("Fans won", CareerRecords.FansWon(r));
-                stack.Fact("Popularity", CareerRecords.PopularityInWords(r.SongKey));
+                CareerRecords.Level(stack, r.SongKey);
                 stack.Fact("Among the fans", Words.StandingWords(CareerApp.Career.Standing(CareerApp.State, r.SongKey)));
             }
             else

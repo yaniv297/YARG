@@ -210,7 +210,7 @@ namespace BandCareer.Game.UI
             if (isOut) stack.Fact("This week", CareerRecords.ThisWeek(record), CareerRecords.TrendColor(record));
             if (live > 0 || isOut)
             {
-                stack.Fact("Popularity", CareerRecords.PopularityInWords(key));
+                CareerRecords.Level(stack, key);
                 stack.Fact("Among the fans", Words.StandingWords(career.Standing(state, key)));
             }
 

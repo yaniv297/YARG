@@ -643,7 +643,10 @@ namespace BandCareer.Sim
         /// 0..100 from the people who currently care: engaged listeners weighted by how much they care, the lasting
         /// core, and London fans who know the song and like it live. Not a points total: it falls as people move on.
         /// </summary>
-        public static double Popularity(World world, CareerState s, Recording rec)
+        public static double Popularity(World world, CareerState s, Recording rec) =>
+            Math.Min(100, world.Tuning.Release.PopularityPerDecade * Math.Log10(1 + Care(world, s, rec)));
+
+        internal static double Care(World world, CareerState s, Recording rec)
         {
             var t = world.Tuning.Release;
             double care = 0;
@@ -654,7 +657,7 @@ namespace BandCareer.Sim
             }
 
             care += LiveCare(s, rec.SongKey);
-            return Math.Min(100, t.PopularityPerDecade * Math.Log10(1 + care));
+            return care;
         }
 
         internal static double LiveCare(CareerState s, string songKey)

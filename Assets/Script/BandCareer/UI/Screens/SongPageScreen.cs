@@ -123,7 +123,7 @@ namespace BandCareer.Game.UI
             Ui.Text(card, "Title", CareerRecords.Song(r).Title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(x, 46f, textWidth, 72f);
             string fans = Words.StandingWords(CareerApp.Career.Standing(CareerApp.State, r.SongKey));
             string popularity = CareerRecords.Popularity(r.SongKey);
-            popularity = popularity == "-" ? "Nobody knows it yet" : "Popularity: " + popularity;
+            popularity = popularity == "-" ? "Nobody knows it yet" : popularity + " people care";
             Ui.Text(card, "Popularity", popularity + (fans == null ? "" : ". Among the fans: " + fans), CareerTheme.Body, CareerTheme.Pink)
                 .rectTransform.Place(x, 116f, textWidth, 36f);
 
@@ -337,7 +337,7 @@ namespace BandCareer.Game.UI
             Ui.Text(card, "Title", song?.Title ?? "A song", CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(x, 46f, textWidth, 72f);
             string fans = Words.StandingWords(CareerApp.Career.Standing(CareerApp.State, key));
             string popularity = CareerRecords.Popularity(key);
-            popularity = popularity == "-" ? "Nobody knows it yet" : "Popularity: " + popularity;
+            popularity = popularity == "-" ? "Nobody knows it yet" : popularity + " people care";
             Ui.Text(card, "Popularity", popularity + (fans == null ? "" : ". Among the fans: " + fans), CareerTheme.Body, CareerTheme.Pink)
                 .rectTransform.Place(x, 116f, textWidth, 36f);
 

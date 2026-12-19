@@ -101,8 +101,7 @@ namespace BandCareer.Game.UI
 
             if (record != null && record.ReleasedOn != null)
             {
-                double popularity = CareerApp.Career.Popularity(state, record.SongKey);
-                stack.Bar("The song's popularity", Mathf.RoundToInt((float) popularity) + " of 100", (float) popularity / 100f, CareerTheme.Cyan);
+                CareerRecords.Level(stack, record.SongKey);
                 int stations = CareerRecords.Airplay(record).Count(a => a.OnAir);
                 if (stations > 0) stack.Bar("Stations playing it", CareerText.Number(stations), stations / (float) Mathf.Max(1, CareerApp.World.Scenes.Count), CareerTheme.Pink);
             }

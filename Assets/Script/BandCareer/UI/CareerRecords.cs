@@ -120,12 +120,25 @@ namespace BandCareer.Game.UI
 
         // ---- Popularity ----
 
-        /// <summary>"a small following · 38", or "-" for a song nobody knows.</summary>
+        /// <summary>"Local favourite · 840" (people who care), or "-" for a song nobody knows.</summary>
         public static string Popularity(string songKey)
         {
-            double popularity = CareerApp.Career.Popularity(State, songKey);
-            string words = Words.PopularityWords(CareerApp.World, popularity);
-            return string.IsNullOrEmpty(words) || words == "-" ? "-" : words + " · " + Math.Round(popularity).ToString(CultureInfo.InvariantCulture);
+            double people = CareerApp.Career.PeopleWhoCare(State, songKey);
+            int rung = SongLevel.Rung(people);
+            return rung < 0 ? "-" : SongLevel.Ladder[rung].Name + " · " + CareerText.Number(SongLevel.Roughly(people));
+        }
+
+        /// <summary>The level, how many care, a bar towards the next level and what it is.</summary>
+        public static CareerStack Level(CareerStack stack, string songKey)
+        {
+            double people = CareerApp.Career.PeopleWhoCare(State, songKey);
+            int rung = SongLevel.Rung(people);
+            if (rung < 0) return stack.Fact("Popularity", "Nobody knows it yet");
+            var here = SongLevel.Ladder[rung];
+            bool top = rung == SongLevel.Ladder.Length - 1;
+            var next = top ? here : SongLevel.Ladder[rung + 1];
+            stack.Bar(here.Name, CareerText.Number(SongLevel.Roughly(people)) + " people", top ? 1f : (float) ((people - here.People) / (next.People - here.People)), CareerTheme.Cyan);
+            return top ? stack : stack.Small("Next: " + next.Name + ", at " + CareerText.Number(next.People) + " people who care about it.");
         }
 
         /// <summary>The same where there's no column to line up with: a song nobody knows says so.</summary>

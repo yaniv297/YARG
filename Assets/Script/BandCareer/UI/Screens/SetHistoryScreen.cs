@@ -16,7 +16,8 @@ namespace BandCareer.Game.UI
             public GameDate Last;
         }
 
-        private const string Overall = "overall";
+        private const string Overall = "overall", Played = "cat:played", Openers = "cat:openers", Closers = "cat:closers", Sets = "cat:sets";
+        private string _section;
         private string _selected;
         private CareerList _list;
         private RectTransform _detail;
@@ -44,6 +45,11 @@ namespace BandCareer.Game.UI
             return all.Values.OrderByDescending(c => c.Plays).ThenBy(c => c.Title).ToList();
         }
 
+        private static void Category(List<ListItem> items, string key, string title, int count)
+        {
+            if (count > 0) items.Add(new ListItem { Key = key, Data = key, Title = title, Right = CareerText.Number(count) });
+        }
+
         private static string Venue(GigRecord gig) => CareerApp.World.City.Venue(gig.VenueId)?.Name ?? "A gig";
 
         protected override void Build(RectTransform body)
@@ -51,14 +57,37 @@ namespace BandCareer.Game.UI
             _songs = Songs();
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
             _detail = Ui.DetailPanel(body);
-            var items = new List<ListItem> { new ListItem { Key = Overall, Data = Overall, Title = "The whole picture" } };
-            items.Add(ListItem.Heading("Songs · " + _songs.Count, "Played"));
-            items.AddRange(_songs.Select(c => new ListItem { Key = "song:" + c.Key, Data = c, Title = c.Title, Right = CareerText.Times(c.Plays) }));
-            items.Add(ListItem.Heading("Sets", "Songs"));
-            items.AddRange(Enumerable.Reverse(CareerApp.State.Gigs).Select(g => new ListItem
+            var items = new List<ListItem>();
+            if (_section == null)
             {
-                Key = "gig:" + g.Id, Data = g, Title = Venue(g), Sub = CareerText.DateAndYear(g.Date), Right = CareerText.Number(g.SongKeys.Count),
-            }));
+                items.Add(new ListItem { Key = Overall, Data = Overall, Title = "The whole picture" });
+                Category(items, Played, "Most played", _songs.Count);
+                Category(items, Openers, "Most openers", _songs.Count(c => c.Openers > 0));
+                Category(items, Closers, "Most closers", _songs.Count(c => c.Closers > 0));
+                Category(items, Sets, "Every set", CareerApp.State.Gigs.Count);
+            }
+            else if (_section == Sets)
+            {
+                items.Add(ListItem.Heading("Sets", "Songs"));
+                items.AddRange(Enumerable.Reverse(CareerApp.State.Gigs).Select(g => new ListItem
+                {
+                    Key = "gig:" + g.Id, Data = g, Title = Venue(g), Sub = CareerText.DateAndYear(g.Date), Right = CareerText.Number(g.SongKeys.Count),
+                }));
+            }
+            else
+            {
+                System.Func<Count, int> by = _section == Openers ? c => c.Openers : _section == Closers ? c => c.Closers : c => c.Plays;
+                var ranked = _songs.Where(c => by(c) > 0).OrderByDescending(by).ThenBy(c => c.Title).ToList();
+                int most = ranked.Count == 0 ? 1 : by(ranked[0]);
+                items.Add(ListItem.Heading(_section == Openers ? "Most openers" : _section == Closers ? "Most closers" : "Most played", "Times"));
+                items.AddRange(ranked.Select(c => new ListItem
+                {
+                    Key = "song:" + c.Key, Data = c, Title = c.Title, Sub = "Last played " + CareerText.DateAndYear(c.Last),
+                    Right = CareerText.Times(by(c)), Meter = by(c) / (float) most,
+                    MeterColor = _section == Openers ? CareerTheme.Green : _section == Closers ? CareerTheme.Pink : CareerTheme.Cyan,
+                }));
+            }
+
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Open;
@@ -85,6 +114,7 @@ namespace BandCareer.Game.UI
                 stack.Eyebrow(CareerText.DateAndYear(gig.Date)).Title(Venue(gig));
                 for (int i = 0; i < gig.SongKeys.Count && i < 18; i++) stack.Body((i + 1) + ".  " + Name(gig.SongKeys[i]), CareerTheme.Title);
             }
+            else if (data as string != Overall && data is string) stack.Title(_list.Selected.Title);
             else Picture(stack);
         }
 
@@ -130,14 +160,34 @@ namespace BandCareer.Game.UI
         private void Open()
         {
             if (_list.Selected?.Data is GigRecord gig) LiveScreen.OpenReport(Host, gig);
+            else if (_list.Selected?.Data is string key && key != Overall)
+            {
+                _section = key;
+                _selected = null;
+                Redraw();
+            }
         }
 
         public override IEnumerable<CareerButton> Buttons()
         {
             if (_list?.Selected?.Data is GigRecord) yield return new CareerButton(MenuAction.Green, "GigReport", Open);
+            else if (_list?.Selected?.Data is string key && key != Overall) yield return new CareerButton(MenuAction.Green, "Open", Open);
         }
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
+
+        public override void Back()
+        {
+            if (_section == null)
+            {
+                base.Back();
+                return;
+            }
+
+            _selected = _section;
+            _section = null;
+            Redraw();
+        }
         public override void Tick() => _list?.Tick();
     }
 }

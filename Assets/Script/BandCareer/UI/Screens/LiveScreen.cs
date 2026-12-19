@@ -12,6 +12,10 @@ namespace BandCareer.Game.UI
     {
         private static VenueFilter _filter = VenueFilter.Everything;
 
+        private const string Good = "cat:good", Small = "cat:small", Big = "cat:big", Earlier = "cat:earlier";
+
+        /// <summary>The category being looked through, or null on the front page.</summary>
+        private string _section;
         private string _selected;
         /// <summary>The venue's yes, shown once on the booking it made.</summary>
         private string _answer, _answerKey;
@@ -50,22 +54,43 @@ namespace BandCareer.Game.UI
             }));
 
             var played = CareerApp.State.Gigs.AsEnumerable().Reverse().Select(PlayedRow).ToList();
-            if (played.Count > 0)
-            {
-                items.Add(ListItem.Heading("Last gig", "Crowd"));
-                items.Add(played[0]);
-            }
-
             var venues = CareerVenues.All.Where(_filter.Includes).OrderBy(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name).ToList();
-            Section(items, "Would book the band", AtTheBandsLevel(venues.Where(v => v.Accepts)));
-            Section(items, "Costs more than the band has", venues.Where(v => v.TooExpensive));
-            Section(items, "Not yet", venues.Where(v => v.Answer != null && !v.Accepts && !v.TooExpensive));
-            Section(items, "No free dates", venues.Where(v => v.Answer == null));
+            // Sent to a particular venue (from the inbox, a nudge or the filter): open the category it's in.
+            var wanted = venues.FirstOrDefault(v => v.Venue.Id == _selected);
+            if (_section == null && wanted != null) _section = !wanted.Accepts ? Big : Fits(wanted) ? Good : Small;
 
-            if (played.Count > 1)
+            if (_section == Good || _section == Small)
             {
-                items.Add(ListItem.Heading("Earlier gigs · " + (played.Count - 1), "Crowd"));
-                items.AddRange(played.Skip(1));
+                items.Clear();
+                Section(items, _section == Good ? "Would book you, your size" : "Would book you, small for you now",
+                    AtTheBandsLevel(venues.Where(v => v.Accepts && Fits(v) == (_section == Good))));
+            }
+            else if (_section == Big)
+            {
+                items.Clear();
+                Section(items, "Costs more than the band has", venues.Where(v => v.TooExpensive));
+                Section(items, "Not yet", venues.Where(v => v.Answer != null && !v.Accepts && !v.TooExpensive));
+                Section(items, "No free dates", venues.Where(v => v.Answer == null));
+            }
+            else if (_section == Earlier)
+            {
+                items.Clear();
+                items.Add(ListItem.Heading("Earlier gigs · " + played.Count, "Crowd"));
+                items.AddRange(played);
+            }
+            else
+            {
+                if (played.Count > 0)
+                {
+                    items.Add(ListItem.Heading("Last gig", "Crowd"));
+                    items.Add(played[0]);
+                }
+
+                items.Add(ListItem.Heading("Venues", "How many"));
+                Category(items, Good, "Would book you", "Places your size", venues.Count(v => v.Accepts && Fits(v)));
+                Category(items, Small, "Small for you now", "They'd have you, but you'd more than fill them", venues.Count(v => v.Accepts && !Fits(v)));
+                Category(items, Big, "Bigger venues", "Not ready for you yet, or no free date", venues.Count(v => !v.Accepts));
+                if (played.Count > 1) Category(items, Earlier, "Earlier gigs", "Every report", played.Count);
             }
 
             _list.SetItems(items, _selected);
@@ -75,7 +100,7 @@ namespace BandCareer.Game.UI
         }
 
         /// <summary>The row to be on when the screen is next drawn.</summary>
-        public void Select(string venueId) => _selected = venueId;
+        public void Select(string venueId) => (_section, _selected) = (null, venueId);
 
         private static ListItem PlayedRow(GigRecord gig) => new ListItem
         {
@@ -84,6 +109,13 @@ namespace BandCareer.Game.UI
         };
 
         private static string Key(Booking booking) => "gig" + booking.Id;
+
+        private static bool Fits(VenueOutlook v) => v.Estimate != null && v.Estimate.ExpectedAttendance * 2 >= v.Venue.Capacity;
+
+        private static void Category(List<ListItem> items, string key, string title, string sub, int count)
+        {
+            if (count > 0) items.Add(new ListItem { Key = key, Data = key, Title = title, Sub = sub, Right = CareerText.Number(count) });
+        }
 
         private static void Section(List<ListItem> items, string title, IEnumerable<VenueOutlook> venues)
         {
@@ -108,18 +140,36 @@ namespace BandCareer.Game.UI
             if (Gig != null && Gig.VenueId != null && Gig.Special == null) yield return new CareerButton(MenuAction.Blue, "PromoteGig", () => Host.Go(new PromoteShowScreen(Gig)));
             yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
             if (OnBands) yield return new CareerButton(MenuAction.Green, "LocalBands", Choose);
-            if (_list?.Selected?.Data as string == "history") yield return new CareerButton(MenuAction.Green, "Open", Choose);
+            if (_list?.Selected?.Data is string) yield return new CareerButton(MenuAction.Green, "Open", Choose);
         }
 
         public override Breakdown Numbers() => Venue?.FirstDate == null ? null : DesignerScreen.Booking(Venue.Venue, Venue.FirstDate.Value);
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
         public override void Tick() => _list?.Tick();
-        public override void Back() => Host.GoTab(CareerTab.Home);
+        public override void Back()
+        {
+            if (_section == null)
+            {
+                Host.GoTab(CareerTab.Home);
+                return;
+            }
+
+            _selected = _section;
+            _section = null;
+            Redraw();
+        }
 
         private void Choose()
         {
             if (_list.Selected?.Data as string == "history") Host.Go(new SetHistoryScreen());
+            else if (_list.Selected?.Data is string category)
+            {
+                _section = category;
+                _selected = null;
+                Redraw();
+                return;
+            }
             if (OnBands) Host.Go(new LocalBandsScreen());
             if (Gig != null) Host.Go(new SetlistScreen(Gig));
             if (Played != null) OpenReport(Host, Played);
@@ -129,6 +179,7 @@ namespace BandCareer.Game.UI
         /// <summary>The free dates at a venue, and back here with its answer.</summary>
         private void AskFor(VenueDef venue) => Host.Go(new BookingScreen(venue, (booking, words) =>
         {
+            _section = null;
             _selected = _answerKey = Key(booking);
             _answer = words;
         }));
@@ -146,7 +197,6 @@ namespace BandCareer.Game.UI
         /// rest, smallest first.</summary>
         private static IEnumerable<VenueOutlook> AtTheBandsLevel(IEnumerable<VenueOutlook> venues)
         {
-            bool Fits(VenueOutlook v) => v.Estimate != null && v.Estimate.ExpectedAttendance * 2 >= v.Venue.Capacity;
             var all = venues.ToList();
             return all.Where(Fits).OrderByDescending(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name)
                 .Concat(all.Where(v => !Fits(v)).OrderBy(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name));
@@ -171,6 +221,8 @@ namespace BandCareer.Game.UI
             else if (Gig != null) ShowGig(stack, Gig);
             else if (Played != null) ShowPlayed(stack, Played);
             else if (Venue != null) ShowVenue(stack, Venue);
+            else if (_list.Selected?.Data is string && _list.Selected.Key.StartsWith("cat:")) stack.Title(_list.Selected.Title).Body(_list.Selected.Sub + ".", CareerTheme.Title);
+            else if (_list.Selected?.Key == "history") stack.Title("Setlist history").Body(_list.Selected.Sub + ".", CareerTheme.Title);
             else stack.Title("No venues here");
         }
 

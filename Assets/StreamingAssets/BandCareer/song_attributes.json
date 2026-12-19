@@ -115804,6 +115804,44 @@
    "confidence": "high",
    "note": "-",
    "source": "yaniv-2026-12-17-batch-3-part-2"
+  },
+  {
+   "key": "rb:1797522095",
+   "artist": "Alex Cameron",
+   "title": "Stranger's Kiss",
+   "genre": "indierock",
+   "values": {
+    "catchiness": 8,
+    "accessibility": 7,
+    "sing_along": 7,
+    "danceability": 5,
+    "melodicism": 7,
+    "heaviness": 2,
+    "energy": 6,
+    "aggression": 1,
+    "groove": 6,
+    "rawness": 3,
+    "atmosphere": 8,
+    "dynamics": 7,
+    "melancholy": 8,
+    "emotional_intensity": 8,
+    "intimacy": 7,
+    "playfulness": 6,
+    "euphoria": 6,
+    "complexity": 4,
+    "experimentalism": 4,
+    "technical_musicianship": 6,
+    "lyrical_emphasis": 8,
+    "lyrical_depth": 8,
+    "romantic": 7,
+    "epicness": 5
+   },
+   "confidence": "high",
+   "note": "Yaniv via ChatGPT 2026-12-19; no epicness given",
+   "source": "yaniv-2026-12-19-strangers-kiss",
+   "derived": [
+    "epicness"
+   ]
   }
  ]
 }

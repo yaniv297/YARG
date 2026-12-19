@@ -10,7 +10,7 @@ namespace BandCareer.Game.UI
     /// <summary>Spending money so more people hear a song, or a whole record: which way, how much, and what it could reach.</summary>
     public sealed class PromoteScreen : CareerScreen
     {
-        private static readonly int[] Budgets = { 25, 50, 100, 150, 250, 400, 600, 1000, 1500, 2500, 5000, 10000, 25000, 50000 };
+        private static readonly int[] Budgets = { 25, 50, 100, 150, 250, 400, 500, 600, 1000, 1500, 2500, 5000, 10000, 25000, 50000 };
         private static readonly PromotionKind[] Kinds =
             { PromotionKind.Local, PromotionKind.Press, PromotionKind.Radio, PromotionKind.National, PromotionKind.Video };
         /// <summary>The ways a whole record can be pushed. Stations play songs, and so do videos.</summary>

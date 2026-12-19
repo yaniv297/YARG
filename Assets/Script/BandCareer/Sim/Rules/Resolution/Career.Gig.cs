@@ -715,7 +715,8 @@ namespace BandCareer.Sim
             int usual = ManualSlotsNeeded(tuning, keys.Count);
             if (keys.Count == 0) return 0;
             var check = FullSimulation.Check(tuning, state, keys);
-            if (!check.Earned) return usual;
+            // A set that is simulable bar a few new songs: only those songs are played, not a share of the whole set.
+            if (!check.Earned) return check.GigsOk && check.InARowOk && check.SetReady > 0 && check.SetSongs > check.SetReady ? Math.Min(usual, check.SetSongs - check.SetReady) : usual;
             return check.InARowOk ? 0 : Math.Min(1, usual);
         }
 

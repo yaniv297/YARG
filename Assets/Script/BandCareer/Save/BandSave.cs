@@ -212,7 +212,7 @@ namespace BandCareer.Save
         /// A gig where no song was ever started is discarded (the booking stays, the player can start it again).
         /// A gig the Sim refuses is marked void with the reason, so the band still opens.
         /// </summary>
-        public GigResolution ResolveGig(Career career, long gigId)
+        public GigResolution ResolveGig(Career career, long gigId, bool nightFinished = false)
         {
             if (career == null) throw new ArgumentNullException(nameof(career));
             var gig = Gig(gigId) ?? throw new ArgumentException("no gig " + gigId, nameof(gigId));
@@ -226,7 +226,9 @@ namespace BandCareer.Save
             var resolution = new GigResolution { GigId = gigId, CutShort = reading.CutShort };
             string now = Now();
 
-            if (!reading.AnyAttempt)
+            // A set that was simulated from start to finish has no played songs, and still happened.
+            bool allSimulated = nightFinished && slots.Count > 0 && slots.All(x => x.Mode == SlotMode.Sim.ToString());
+            if (!reading.AnyAttempt && !allSimulated)
             {
                 resolution.Status = GigStatus.Discarded;
                 return Close(gig, resolution, now, null, null) ? resolution : null;

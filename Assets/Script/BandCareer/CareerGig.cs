@@ -206,7 +206,7 @@ namespace BandCareer.Game
             Setlist.Reset();
             try
             {
-                var resolution = CareerApp.Save?.ResolveGig(CareerApp.Career, gigId);
+                var resolution = CareerApp.Save?.ResolveGig(CareerApp.Career, gigId, night != null && night.Phase == NightPhase.Over);
                 if (resolution == null) return;
                 if (resolution.Status == GigStatus.Resolved) _resolution = resolution;
                 else if (resolution.Status == GigStatus.Void)

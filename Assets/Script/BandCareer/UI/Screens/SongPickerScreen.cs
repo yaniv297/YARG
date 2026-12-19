@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using BandCareer.Sim;
+using TMPro;
 using UnityEngine;
 using YARG.Core;
 using YARG.Core.Input;
 using YARG.Helpers;
-using YARG.Menu.Persistent;
 
 namespace BandCareer.Game.UI
 {
     /// <summary>
     /// The whole library as a list that works from a guitar: strum through it, jump by section with Left and Right, hear a
-    /// song, or type a search. Blue goes through the orders (artist, artists folded into one row each, title, year, length and
+    /// song, or type in the search box over it. Blue goes through the orders (artist, artists folded into one row each, title, year, length and
     /// what suits the band's crowd); Start narrows it down (what the songs are like, genre, decade, length, leaving out the
-    /// band's own). YARG's own search dialog can only be browsed with a mouse or keyboard.
+    /// band's own).
     /// </summary>
     public sealed class SongPickerScreen : CareerScreen
     {
@@ -47,7 +47,10 @@ namespace BandCareer.Game.UI
         private List<LibrarySong> _offered;
         private List<LibrarySong> _shown;
         private Dictionary<string, double> _crowd;
+        private const float SearchHeight = 64f, SearchGap = 16f;
+
         private CareerList _list;
+        private TMP_InputField _box;
         private RectTransform _detail;
         private CareerMedia _media;
 
@@ -61,7 +64,6 @@ namespace BandCareer.Game.UI
                 if (_artist != null) eyebrow += " · " + _artist;
                 if (_filter != SongFilter.Everything) eyebrow += " · " + _filter.Name;
                 if (_hideRepertoire && CareerApp.State != null) eyebrow += " · New to the band";
-                if (_search.Length > 0) eyebrow += " · \"" + _search + "\"";
                 return eyebrow;
             }
         }
@@ -79,16 +81,34 @@ namespace BandCareer.Game.UI
         protected override void Build(RectTransform body)
         {
             _media = new CareerMedia();
-            _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
+            var search = Ui.Rect(body, "Search");
+            search.Place(0f, 0f, CareerTheme.ListWidth - 16f, SearchHeight);
+            _box = Ui.SearchBox(search, "Search for a song or artist", _search, Typed);
+            _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth, SearchHeight + SearchGap));
             _detail = Ui.DetailPanel(body);
             _offered = Offered();
             _crowd = SongPicks.CrowdWeights(CareerApp.World, CareerApp.State);
 
+            Fill();
+            _list.SelectionChanged += ShowDetail;
+            _list.Confirmed += Pick;
+            ShowDetail();
+        }
+
+        private void Fill()
+        {
             var songs = _shown = Shown();
             var items = _order == Order.Artists && _artist == null ? ArtistRows(songs) : SongRows(songs);
             _list.SetItems(items, _selected);
-            _list.SelectionChanged += ShowDetail;
-            _list.Confirmed += Pick;
+        }
+
+        /// <summary>Only the list and the panel are made again, so the box keeps the keyboard.</summary>
+        private void Typed(string text)
+        {
+            _search = text.Trim();
+            _selected = null;
+            _artist = null;
+            Fill();
             ShowDetail();
         }
 
@@ -306,19 +326,12 @@ namespace BandCareer.Game.UI
         {
             if (_search.Length > 0)
             {
-                _search = "";
-                Redraw();
+                _box.text = ""; // which narrows the list again, to nothing
                 return;
             }
 
             _media.Stop();
-            DialogManager.Instance.ShowRenameDialog("Song or artist", text =>
-            {
-                _search = text.Trim();
-                _selected = null;
-                _artist = null;
-                Redraw();
-            });
+            _box.ActivateInputField();
         }
 
         private void ShowDetail()

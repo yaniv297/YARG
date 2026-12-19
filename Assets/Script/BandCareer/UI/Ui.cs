@@ -149,6 +149,51 @@ namespace BandCareer.Game.UI
             click.Clicked = action;
         }
 
+        /// <summary>
+        /// A text box that's always on show, for narrowing a list as you type. While it has the keyboard the menu's buttons
+        /// are held back (YARG does that for any focused text box); Enter, Escape or a click elsewhere hands them back.
+        /// </summary>
+        public static TMP_InputField SearchBox(RectTransform area, string placeholder, string text, Action<string> changed)
+        {
+            var back = Box(area, "Back", CareerTheme.Row, 8f);
+            back.rectTransform.Fill();
+            back.raycastTarget = true;
+            Outline(area, "Edge", CareerTheme.PanelEdge, 8f).rectTransform.Fill();
+
+            // Off while it's put together: the field reads its parts as soon as it's enabled.
+            var root = Rect(area, "Field");
+            root.gameObject.SetActive(false);
+            root.Fill();
+            var view = Rect(root, "View");
+            view.Fill(24f, 8f, 24f, 8f);
+            view.gameObject.AddComponent<RectMask2D>();
+            var hint = Text(view, "Placeholder", placeholder, CareerTheme.RowSub, CareerTheme.Muted, TextAlignmentOptions.Left);
+            hint.rectTransform.Fill();
+            var typed = Text(view, "Text", "", CareerTheme.RowTitle, CareerTheme.Text, TextAlignmentOptions.Left);
+            typed.rectTransform.Fill();
+            typed.overflowMode = TextOverflowModes.Overflow;
+
+            var field = root.gameObject.AddComponent<TMP_InputField>();
+            var hit = root.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            field.targetGraphic = hit;
+            field.transition = Selectable.Transition.None;
+            field.textViewport = view;
+            field.textComponent = typed;
+            field.placeholder = hint;
+            field.richText = false;
+            field.customCaretColor = true;
+            field.caretColor = CareerTheme.Text;
+            field.caretWidth = 2;
+            field.restoreOriginalTextOnEscape = false;
+            field.onFocusSelectAll = false;
+            field.SetTextWithoutNotify(text ?? "");
+            field.onValueChanged.AddListener(value => changed(value));
+            field.onSubmit.AddListener(_ => EventSystem.current?.SetSelectedGameObject(null));
+            root.gameObject.SetActive(true);
+            return field;
+        }
+
         public static void Clear(Transform parent)
         {
             for (int i = parent.childCount - 1; i >= 0; i--)

@@ -54,7 +54,7 @@ namespace BandCareer.Game.UI
             }
 
             var venues = CareerVenues.All.Where(_filter.Includes).OrderBy(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name).ToList();
-            Section(items, "Would book the band", venues.Where(v => v.Accepts));
+            Section(items, "Would book the band", AtTheBandsLevel(venues.Where(v => v.Accepts)));
             Section(items, "Costs more than the band has", venues.Where(v => v.TooExpensive));
             Section(items, "Not yet", venues.Where(v => v.Answer != null && !v.Accepts && !v.TooExpensive));
             Section(items, "No free dates", venues.Where(v => v.Answer == null));
@@ -137,12 +137,22 @@ namespace BandCareer.Game.UI
             else host.Go(new GigReportScreen(result, false));
         }
 
+        /// <summary>The places worth the band's while first: those its crowd would at least half fill, biggest first. Then the
+        /// rest, smallest first.</summary>
+        private static IEnumerable<VenueOutlook> AtTheBandsLevel(IEnumerable<VenueOutlook> venues)
+        {
+            bool Fits(VenueOutlook v) => v.Estimate != null && v.Estimate.ExpectedAttendance * 2 >= v.Venue.Capacity;
+            var all = venues.ToList();
+            return all.Where(Fits).OrderByDescending(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name)
+                .Concat(all.Where(v => !Fits(v)).OrderBy(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name));
+        }
+
         private void Filter()
         {
             Host.Go(new VenueFilterScreen(_filter.Key, filter =>
             {
                 _filter = filter;
-                _selected = CareerVenues.All.Where(filter.Includes).Where(v => v.Accepts).OrderBy(v => v.Venue.Capacity).FirstOrDefault()?.Venue.Id;
+                _selected = AtTheBandsLevel(CareerVenues.All.Where(filter.Includes).Where(v => v.Accepts)).FirstOrDefault()?.Venue.Id;
             }));
         }
 

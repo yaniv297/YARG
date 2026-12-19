@@ -31,7 +31,23 @@ namespace BandCareer.Game.UI
 
         public override string Title => CareerText.WhereName(Booking);
         public override CareerMood Mood => CareerTheme.Stage;
-        public override string Eyebrow => "Live · Setlist · " + CareerApp.LongDate(Booking.Date);
+        public override string Eyebrow => "Setlist · " + CareerApp.LongDate(Booking.Date) + WhereAndWho();
+
+        /// <summary>A reminder of the night while choosing: the kind of place, its size and who else is on.</summary>
+        private string WhereAndWho()
+        {
+            var booking = Booking;
+            string text = "";
+            if (booking.VenueId != null)
+            {
+                var venue = CareerApp.World.City.Venue(booking.VenueId);
+                text += " · " + CareerWho.Kind(venue) + " for " + venue.Capacity;
+            }
+
+            if (CareerApp.Career.GuestSetOf(CareerApp.State, booking) is BandCareer.Sim.GuestSet guest)
+                text += " · with " + guest.Name + " (" + guest.Scene + (guest.Opens ? ", on first)" : ", on after you)");
+            return text;
+        }
 
         public SetlistScreen(Booking booking)
         {

@@ -81,7 +81,7 @@ namespace BandCareer.Sim.Tests
                 int before = News(s).Count;
                 var o = c.Continue(s);
                 s = o.State;
-                var posted = News(s).Skip(before).ToList();
+                var posted = News(s).Skip(before).Where(m => m.Kind != "milestone").ToList(); // a new fan status is told whenever it comes
                 if (o.Value.Events.Count == 0)
                 {
                     Assert.That(posted, Is.Empty, "a week with nothing happening posts nothing");

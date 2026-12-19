@@ -68,8 +68,13 @@ namespace BandCareer.Game.UI
 
             var fans = Ui.Text(root, "Fans", CareerFans.Count(CareerFans.Total(state)), CareerTheme.HeaderFact, CareerTheme.Title, TextAlignmentOptions.Right);
             float fansWidth = Ui.WidthOf(fans) + 4f;
-            fans.rectTransform.Place(right - block - 44f - fansWidth, 26f, fansWidth, 44f);
-            block += 44f + fansWidth;
+            // Under the fans, what that makes the band.
+            var status = Ui.Text(root, "Status", BandCareer.Sim.BandStatus.Ladder[BandCareer.Sim.BandStatus.Rung(BandCareer.Sim.BandStatus.Fans(state))].Name,
+                new TextStyle("Barlow-Medium", 22f), CareerTheme.Muted, TextAlignmentOptions.Right);
+            float statusWidth = Ui.WidthOf(status) + 4f;
+            fans.rectTransform.Place(right - block - 44f - fansWidth, 14f, fansWidth, 44f);
+            status.rectTransform.Place(right - block - 44f - statusWidth, 53f, statusWidth, 30f);
+            block += 44f + Mathf.Max(fansWidth, statusWidth);
 
             Ui.Text(root, "Date", state.Today.ToString(), CareerTheme.HeaderFact, CareerTheme.Title, TextAlignmentOptions.Right)
                 .rectTransform.Place(right - block - 44f - 460f, 26f, 460f, 44f);

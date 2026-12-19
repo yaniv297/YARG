@@ -13,6 +13,7 @@ namespace BandCareer.Sim
         /// </summary>
         internal void RecordNews(CareerState s)
         {
+            StatusNews(s);
             foreach (var rec in s.Recordings.Where(r => r.WeeklyListens.Count >= 2))
             {
                 int now = rec.WeeklyListens[rec.WeeklyListens.Count - 1], was = rec.WeeklyListens[rec.WeeklyListens.Count - 2];
@@ -49,6 +50,20 @@ namespace BandCareer.Sim
                     recordingId: rec.Id, id: -(3000000 + p.Id));
             }
         }
+
+        /// <summary>A new rung on the ladder of fans is told once. Its id is the rung's, so it never comes twice.</summary>
+        private void StatusNews(CareerState s)
+        {
+            int rung = BandStatus.Rung(BandStatus.Fans(s)), id = -(4000000 + rung);
+            if (rung <= 0 || s.Inbox.Any(m => m.Id <= id && m.Id > -5000000)) return;
+            var next = rung + 1 < BandStatus.Ladder.Length ? BandStatus.Ladder[rung + 1] : default;
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+            Post(s, "milestone", "You're a " + Called(BandStatus.Ladder[rung].Name) + " now",
+                BandStatus.Ladder[rung].Fans.ToString("N0", culture) + " fans and counting."
+                + (next.Name == null ? "" : " Next up: " + Called(next.Name) + ", at " + next.Fans.ToString("N0", culture) + "."), id: id);
+        }
+
+        private static string Called(string name) => name.ToLowerInvariant();
 
         private static string ChannelName(PromotionKind kind) =>
             kind == PromotionKind.Local ? "local push" : kind == PromotionKind.Press ? "music press"

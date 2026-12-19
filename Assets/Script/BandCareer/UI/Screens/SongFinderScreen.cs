@@ -27,7 +27,8 @@ namespace BandCareer.Game.UI
 
         private readonly Action<LibrarySong> _picked;
         private readonly bool _oneSong;
-        private static int _visits;
+        /// <summary>What's been offered since the game started, so another visit shows other songs.</summary>
+        private static readonly HashSet<string> _offered = new HashSet<string>();
         private SongFinder _finder;
         private int _steer;
         private string _selected;
@@ -71,8 +72,14 @@ namespace BandCareer.Game.UI
         {
             _media = new CareerMedia();
             var state = CareerApp.State;
-            // Each visit shuffles among the best songs, so the same few don't come up every time.
-            if (_finder == null) _finder = new SongFinder(CareerApp.World, state, SongFinder.Candidates(CareerApp.World, state.Repertoire.Keys), ++_visits);
+            // Each visit shuffles the best songs its own way (a new number every time, the game restarted or not).
+            if (_finder == null)
+            {
+                _finder = new SongFinder(CareerApp.World, state, SongFinder.Candidates(CareerApp.World, state.Repertoire.Keys), UnityEngine.Random.Range(1, int.MaxValue));
+                _finder.ShownBefore(_offered);
+            }
+
+            _offered.UnionWith(_finder.Batch.Select(s => s.Key));
 
             BuildSteers(body);
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth, Top));

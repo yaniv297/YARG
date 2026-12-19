@@ -47,6 +47,8 @@ namespace BandCareer.Sim
         /// <summary>How much the crowd's fit counts against closeness to the wanted sound.</summary>
         public const double FitWeight = 0.8;
         public const int BatchSize = 7;
+        /// <summary>How many batches' worth of the best songs a visit shuffles among.</summary>
+        public const int ShuffledBatches = 12;
 
         public sealed class Suggestion
         {
@@ -174,6 +176,14 @@ namespace BandCareer.Sim
             Refill();
         }
 
+        /// <summary>Songs offered on earlier visits: they wait while there are others to show.</summary>
+        public void ShownBefore(IEnumerable<string> keys)
+        {
+            _seen.UnionWith(keys);
+            if (Ranked().Count() < BatchSize) _seen.Clear();
+            Refill();
+        }
+
         /// <summary>"Not for us": the song goes for this visit and the next best takes its place.</summary>
         public void Drop(string key) => Replace(key);
 
@@ -265,7 +275,7 @@ namespace BandCareer.Sim
             var ranked = Ranked().ToList();
             if (_visit != 0)
             {
-                int pool = BatchSize * 4;
+                int pool = BatchSize * ShuffledBatches;
                 ranked = ranked.Take(pool).OrderBy(k => VisitHash(k, _visit)).Concat(ranked.Skip(pool)).ToList();
             }
 

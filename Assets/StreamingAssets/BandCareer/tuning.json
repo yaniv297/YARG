@@ -120,6 +120,11 @@
   },
   "reception": {
     "wFit": 0.6,
+    "liveFit": 0.35,
+    "baseWarmth": 0.07,
+    "nightSwing": 0.1,
+    "venueLean": 0.07,
+    "hitPull": 0.18,
     "wNew": 0.15,
     "strangersExpect": [0.3, 0.5, 0.75, 1.0, 1.0],
     "wRecog": 0.03,

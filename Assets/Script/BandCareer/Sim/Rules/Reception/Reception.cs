@@ -61,6 +61,16 @@ namespace BandCareer.Sim
             double well = entry == null || entry.Recent.Count == 0 ? 0.5 : Math.Max(0, Math.Min(1, (entry.Recent.Average(x => x.Percent) - 0.8) / 0.2));
             double done = (plays + pushed) / 2 * (0.5 + 0.5 * well);
             double big = profile == null ? 0 : Math.Max(0, Math.Min(1, ((profile["epicness"] + profile["emotional_intensity"] + profile["dynamics"]) / 3 - 7) / 2));
+            // A hit lands whatever the room. Short of that, a song has good nights and off ones, and each venue has its leanings.
+            double hit = released == null ? 0 : Math.Max(0, Math.Min(1, (released.Popularity - 45) / 45));
+            double night = Rng.For(state.Seed, "reaction", "night", perf.SongKey, state.Today.Day).Signed(t.NightSwing);
+            if (night < 0) night *= 1 - hit;
+            double lean = Rng.For(state.Seed, "reaction", "venue", crowd.VenueId, perf.SongKey).Signed(t.VenueLean);
+            double extra = night + lean + t.HitPull * hit;
+            if (execution < 0) extra = Math.Min(0, extra); // rough playing gets no lucky night
+            bd.Add("tonight", night, night >= 0 ? "a good night for it" : "an off night for it");
+            bd.Add("this venue", lean, "how this crowd takes to it");
+            if (hit > 0) bd.Add("hit", t.HitPull * hit, "people know it");
             double sum = 0;
             int people = 0;
             for (int i = 0; i < crowd.Segments.Count; i++)
@@ -132,10 +142,12 @@ namespace BandCareer.Sim
                 if (big > 0 && fit > -0.1 && fit < reach) fit += (reach - fit) * big;
 
                 double noise = Rng.For(state.Seed, "reaction", crowd.VenueId, state.Today.Day, perf.SongKey, i).Signed(t.ReactionNoise);
-                double fitTerm = t.WFit * Saturate(fit, t.FitKnee);
+                double fitTerm = t.LiveFit * Saturate(fit, t.FitKnee);
+                // Any room that doesn't mind a song warms to it a little, when it's played cleanly.
+                if (fit > 0 && execution >= 0) fitTerm += t.BaseWarmth;
                 if (fitTerm > 0 && execution >= 0) fitTerm *= t.GoodFitLift; // rough playing earns no lift
                 double earned = t.WEarned * done * (0.5 + 0.5 * Math.Max(0, Math.Min(1, fit / 0.4)));
-                double baseReaction = (closer && fit > -0.1 ? BigCloser * big : 0) + fitTerm + earned + resonance + execution + newMaterial + noise + warmth + atmosphere;
+                double baseReaction = (closer && fit > -0.1 ? BigCloser * big : 0) + extra + fitTerm + earned + resonance + execution + newMaterial + noise + warmth + atmosphere;
                 double total = Clamp(baseReaction + familiar + devotedWarmth + recentAlbum);
 
                 result.Segments.Add(new SegmentReaction { Segment = seg, Base = baseReaction, Familiar = familiar, Total = total });

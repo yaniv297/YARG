@@ -53,8 +53,8 @@ namespace BandCareer.Sim.Tests
         [Test]
         public void SameSongLandsBetterWithPunkThanFolkAndViceVersa()
         {
-            Assert.That(React(Punk(), Perf(TestWorld.Loud)), Is.GreaterThan(React(Folk(), Perf(TestWorld.Loud)) + 0.3));
-            Assert.That(React(Folk(), Perf(TestWorld.Quiet)), Is.GreaterThan(React(Punk(), Perf(TestWorld.Quiet)) + 0.3));
+            Assert.That(React(Punk(), Perf(TestWorld.Loud)), Is.GreaterThan(React(Folk(), Perf(TestWorld.Loud)) + 0.2));
+            Assert.That(React(Folk(), Perf(TestWorld.Quiet)), Is.GreaterThan(React(Punk(), Perf(TestWorld.Quiet)) + 0.2));
         }
 
         [Test]

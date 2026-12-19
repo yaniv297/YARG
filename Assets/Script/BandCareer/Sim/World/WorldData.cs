@@ -324,6 +324,16 @@ namespace BandCareer.Sim
     public sealed class ReceptionTuning
     {
         public double WFit = 0.6;
+        /// <summary>What the match between song and crowd counts for on stage (records keep WFit).</summary>
+        public double LiveFit = 0.35;
+        /// <summary>What any song gets for being played live, before its fit.</summary>
+        public double BaseWarmth = 0.07;
+        /// <summary>A song's good or off night, felt by the whole room: up to this much either way.</summary>
+        public double NightSwing = 0.1;
+        /// <summary>How much a venue's own crowd leans for or against a song, up to this much.</summary>
+        public double VenueLean = 0.07;
+        /// <summary>The most a real hit adds. A song only starts to count as one past the middle of the popularity scale.</summary>
+        public double HitPull = 0.18;
         public double WNew = 0.15;
         /// <summary>
         /// T139: how much strangers mind not knowing the songs, by venue tier (times wNew). A pub expects bands it has never

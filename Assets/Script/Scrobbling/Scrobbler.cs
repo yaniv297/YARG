@@ -9,6 +9,7 @@ using YARG.Core.Logging;
 using YARG.Core.Song;
 using YARG.Core.Utility;
 using YARG.Gameplay;
+using YARG.Menu.Persistent;
 
 namespace YARG.Scrobbling
 {
@@ -146,6 +147,57 @@ namespace YARG.Scrobbling
             catch (Exception e)
             {
                 YargLogger.LogException(e, "Scrobbler: menu flush failed");
+            }
+        }
+
+        // ---------------------------------------------------------------- clipboard
+
+        private const string COPIED_FILE = "scrobbles-copied.txt";
+
+        /// <summary>Copies the plays logged since the last copy (with the header) to the clipboard, so none is pasted twice.</summary>
+        public static void CopyNewToClipboard() => CopyToClipboard(onlyNew: true);
+
+        /// <summary>Copies the whole log (with the header) to the clipboard.</summary>
+        public static void CopyAllToClipboard() => CopyToClipboard(onlyNew: false);
+
+        private static void CopyToClipboard(bool onlyNew)
+        {
+            try
+            {
+                string dir = Dir;
+                lock (_lock)
+                {
+                    string logPath = Path.Combine(dir, LOG_FILE);
+                    string copiedPath = Path.Combine(dir, COPIED_FILE);
+                    if (!File.Exists(logPath))
+                    {
+                        ToastManager.ToastWarning("No plays logged yet.");
+                        return;
+                    }
+
+                    var rows = File.ReadAllLines(logPath, Encoding.UTF8).Skip(1).Where(l => l.Length > 0).ToList();
+                    int already = 0;
+                    if (onlyNew && File.Exists(copiedPath) && int.TryParse(File.ReadAllText(copiedPath).Trim(), out int n))
+                    {
+                        already = Math.Min(Math.Max(n, 0), rows.Count);
+                    }
+
+                    var copy = rows.Skip(already).ToList();
+                    if (copy.Count == 0)
+                    {
+                        ToastManager.ToastInformation("No new plays since the last copy.");
+                        return;
+                    }
+
+                    GUIUtility.systemCopyBuffer = LOG_HEADER + "\n" + string.Join("\n", copy) + "\n";
+                    File.WriteAllText(copiedPath, rows.Count.ToString(CultureInfo.InvariantCulture));
+                    ToastManager.ToastInformation($"Copied {copy.Count} play{(copy.Count == 1 ? "" : "s")} to the clipboard.");
+                }
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogException(e, "Scrobbler: copy to clipboard failed");
+                ToastManager.ToastError("Couldn't copy the plays.");
             }
         }
 

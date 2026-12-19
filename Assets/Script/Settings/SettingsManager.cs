@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -217,6 +217,8 @@ namespace YARG.Settings
                 new ButtonRowMetadata(
                     nameof(Settings.CopyCurrentSongTextFilePath),
                     nameof(Settings.CopyCurrentSongJsonFilePath)),
+                new HeaderMetadata("Scrobbles"),
+                new ButtonRowMetadata(nameof(Settings.CopyNewScrobbles), nameof(Settings.CopyAllScrobbles)),
                 new ButtonRowMetadata(nameof(Settings.OpenPersistentDataPath)),
                 new ButtonRowMetadata(nameof(Settings.OpenExecutablePath)),
                 new HeaderMetadata("CacheManagement"),

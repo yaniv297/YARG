@@ -27,6 +27,7 @@ namespace BandCareer.Game.UI
 
         private readonly Action<LibrarySong> _picked;
         private readonly bool _oneSong;
+        private static int _visits;
         private SongFinder _finder;
         private int _steer;
         private string _selected;
@@ -70,7 +71,8 @@ namespace BandCareer.Game.UI
         {
             _media = new CareerMedia();
             var state = CareerApp.State;
-            if (_finder == null) _finder = new SongFinder(CareerApp.World, state, SongFinder.Candidates(CareerApp.World, state.Repertoire.Keys));
+            // Each visit shuffles among the best songs, so the same few don't come up every time.
+            if (_finder == null) _finder = new SongFinder(CareerApp.World, state, SongFinder.Candidates(CareerApp.World, state.Repertoire.Keys), ++_visits);
 
             BuildSteers(body);
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth, Top));
@@ -107,7 +109,6 @@ namespace BandCareer.Game.UI
                 string key = options[i];
                 int pressed = _finder.Pressed.TryGetValue(key, out var n) ? n : 0;
                 string label = key == OurSound ? "Back to our sound" : SongFinder.Steers.First(s => s.Key == key).Label;
-                label += new string('+', Math.Min(pressed, 5));
                 bool chosen = i == _steer;
                 var text = Ui.Text(body, "SteerLabel", label, CareerTheme.Tab, chosen ? CareerTheme.Bright : pressed > 0 ? CareerTheme.Cyan : CareerTheme.Text, TextAlignmentOptions.Center);
                 float w = Ui.WidthOf(text) + 40f;
@@ -123,6 +124,14 @@ namespace BandCareer.Game.UI
                 });
                 x += w + SteerGap;
             }
+
+            // A clickable "More songs" for the mouse: the same as the Start button.
+            var more = Ui.Text(body, "SteerLabel", "More songs", CareerTheme.Tab, CareerTheme.Text, TextAlignmentOptions.Center);
+            var moreChip = Ui.Outline(body, "Steer", CareerTheme.Line, 10f).rectTransform;
+            moreChip.Place(x, 0f, Ui.WidthOf(more) + 40f, SteerHeight);
+            more.transform.SetParent(moreChip, false);
+            more.rectTransform.Fill();
+            Ui.OnClick(moreChip, Different);
         }
 
         public override void Detach()

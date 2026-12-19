@@ -101,11 +101,9 @@ namespace BandCareer.Sim.Tests
             var finder = new SongFinder(world, state, SongFinder.Candidates(world, state.Repertoire.Keys));
             var first = finder.Batch.Select(s => s.Key).ToList();
             finder.Push("louder");
-            finder.Push("louder");
             var louder = finder.Batch.Select(s => s.Key).ToList();
             Assert.That(Mean(world, louder, "energy"), Is.GreaterThan(Mean(world, first, "energy") + 0.5));
-            finder.Push("quieter");
-            finder.Push("quieter");
+            finder.BackToOurSound();
             Assert.That(finder.IsSteered, Is.False);
             Assert.That(finder.Batch.Select(s => s.Key), Is.EqualTo(first));
         }
@@ -120,7 +118,6 @@ namespace BandCareer.Sim.Tests
             foreach (var steer in SongFinder.Steers)
             {
                 var finder = new SongFinder(world, state, candidates);
-                finder.Push(steer.Key);
                 finder.Push(steer.Key);
                 var (id, push) = steer.Moves[0];
                 double moved = Mean(world, finder.Batch.Select(s => s.Key), id) - Mean(world, plain, id);
@@ -142,6 +139,34 @@ namespace BandCareer.Sim.Tests
             finder.Push("epic");
             finder.BackToOurSound();
             Assert.That(finder.Batch.Select(s => s.Key), Is.EqualTo(first));
+        }
+
+        [Test]
+        public void ChoosingASteerReplacesTheLastOneAndPressingItAgainDoesNotStack()
+        {
+            var world = RealWorld();
+            var state = IndieBand(world);
+            var finder = new SongFinder(world, state, SongFinder.Candidates(world, state.Repertoire.Keys));
+            finder.Push("louder");
+            finder.Push("louder");
+            Assert.That(finder.Pressed.Single().Value, Is.EqualTo(SongFinder.SteerStrength));
+            finder.Push("epic");
+            Assert.That(finder.Pressed.Keys, Is.EqualTo(new[] { "epic" }));
+            finder.Push("sadder");
+            Assert.That(finder.Pressed.Keys, Is.EqualTo(new[] { "sadder" }));
+        }
+
+        [Test]
+        public void EachVisitOffersDifferentSongsButTheSameVisitAlwaysTheSame()
+        {
+            var world = RealWorld();
+            var state = IndieBand(world);
+            var candidates = SongFinder.Candidates(world, state.Repertoire.Keys);
+            List<string> Batch(int visit) => new SongFinder(world, state, candidates, visit).Batch.Select(s => s.Key).ToList();
+            Assert.That(Batch(1), Is.EqualTo(Batch(1)));
+            Assert.That(Batch(1), Is.Not.EqualTo(Batch(2)));
+            Assert.That(Batch(1).Count, Is.EqualTo(SongFinder.BatchSize));
+            Assert.That(Batch(0), Is.EqualTo(Batch(0)));
         }
 
         [Test]

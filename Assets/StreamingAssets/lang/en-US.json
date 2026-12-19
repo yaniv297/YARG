@@ -1,4 +1,4 @@
-﻿{
+{
     "Language": {
         "Name": "English",
         "Region": "United States",
@@ -2146,6 +2146,7 @@
             "LightingGeneral": "Lighting General",
             "ExportSongs": "Export Songs List",
             "PathsAndFolders": "Paths and Folders",
+            "Scrobbles": "Scrobbles",
             "CacheManagement": "Cache Management",
             "MusicLibrary": "Music Library",
             "LibraryDisplay": "Library Display",
@@ -2174,6 +2175,8 @@
             "NoIgnoredDevices": "No controllers are ignored. To ignore one, pick \"Ignore This Device\" on its Overshell."
         },
         "Button": {
+            "CopyAllScrobbles": "Copy All Plays",
+            "CopyNewScrobbles": "Copy New Plays",
             "CopyCurrentSongJsonFilePath": "Copy Current Song Json File Path",
             "CopyCurrentSongTextFilePath": "Copy Current Song Text File Path",
             "ExportSongsJson": "Ouvert (JSON)",

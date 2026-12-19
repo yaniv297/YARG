@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Threading.Tasks;
@@ -850,6 +850,16 @@ namespace YARG.Settings
             public void CopyCurrentSongJsonFilePath()
             {
                 GUIUtility.systemCopyBuffer = CurrentSongController.JsonFilePath;
+            }
+
+            public void CopyNewScrobbles()
+            {
+                YARG.Scrobbling.Scrobbler.CopyNewToClipboard();
+            }
+
+            public void CopyAllScrobbles()
+            {
+                YARG.Scrobbling.Scrobbler.CopyAllToClipboard();
             }
 
             public void OpenPersistentDataPath()

@@ -11,7 +11,7 @@ namespace BandCareer.Game.UI
     public sealed class InboxScreen : CareerScreen
     {
         /// <summary>How long a message is on screen before it counts as read, so going past it doesn't.</summary>
-        private const float ReadAfter = 0.6f;
+        private const float ReadAfter = 1.5f;
 
         private string _selected;
         private CareerList _list;
@@ -19,7 +19,23 @@ namespace BandCareer.Game.UI
         private float _shownAt;
 
         public override string Title => "Inbox";
-        public override string Eyebrow => CareerApp.State.BandName;
+        public override string Eyebrow
+        {
+            get
+            {
+                int unread = CareerApp.State.Inbox.Count(m => !m.Read);
+                return unread == 0 ? CareerApp.State.BandName : CareerApp.State.BandName + " · " + unread + " new";
+            }
+        }
+
+        /// <summary>Unread: amber with a NEW label. Read: dimmed, no label.</summary>
+        private static void Style(ListItem item, Message message)
+        {
+            item.TitleColor = message.Read ? CareerTheme.Muted : CareerTheme.Amber;
+            item.RightColor = message.Read ? CareerTheme.Muted : CareerTheme.Amber;
+            item.Tag = message.Read ? null : "NEW";
+            item.TagColor = message.Read ? (Color?)null : CareerTheme.Amber;
+        }
 
         private Message Selected => _list?.Selected?.Data as Message;
 
@@ -34,12 +50,13 @@ namespace BandCareer.Game.UI
                 string next = message.Date.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + ", Year " + message.Date.Year;
                 if (next != month) items.Add(ListItem.Heading(next));
                 month = next;
-                items.Add(new ListItem
+                var item = new ListItem
                 {
                     Key = message.Id.ToString(CultureInfo.InvariantCulture), Title = message.Title, Data = message,
                     Right = message.Date.Calendar.ToString("ddd d", CultureInfo.InvariantCulture),
-                    TitleColor = message.Read ? CareerTheme.Text : CareerTheme.Bright,
-                });
+                };
+                Style(item, message);
+                items.Add(item);
             }
 
             _list.SetItems(items, _selected);
@@ -101,7 +118,7 @@ namespace BandCareer.Game.UI
                 if (item.Data is not Message old) continue;
                 var message = messages[old.Id];
                 item.Data = message;
-                item.TitleColor = message.Read ? CareerTheme.Text : CareerTheme.Bright;
+                Style(item, message);
             }
 
             _list.SetItems(_list.Items.ToList(), _selected);

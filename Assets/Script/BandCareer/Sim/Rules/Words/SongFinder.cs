@@ -68,15 +68,22 @@ namespace BandCareer.Sim
         private readonly List<Suggestion> _batch = new List<Suggestion>();
         private readonly bool _hasFans;
 
+        /// <summary>How hard the one chosen steer pulls (a steer used to stack a press at a time; now one steer is chosen).</summary>
+        public const int SteerStrength = 2;
+        private readonly int _visit;
+
         public IReadOnlyList<Suggestion> Batch => _batch;
         /// <summary>Steer key -> times pressed (the opposite one takes presses back).</summary>
         public IReadOnlyDictionary<string, int> Pressed => _pressed;
         public bool IsSteered => _pressed.Values.Any(n => n != 0);
 
         /// <param name="candidates">The songs on offer (see <see cref="Candidates"/>); songs the band already has are left out of it.</param>
-        public SongFinder(World world, CareerState state, IEnumerable<string> candidates)
+        /// <param name="visit">0 deals the best songs first, always the same. Any other number (a count of visits) shuffles the
+        /// batch among the best few dozen, the same way for the same number, so each visit offers different songs.</param>
+        public SongFinder(World world, CareerState state, IEnumerable<string> candidates, int visit = 0)
         {
             _world = world;
+            _visit = visit;
             var weights = SongPicks.CrowdWeights(world, state);
             _hasFans = state?.Fans != null && state.Fans.Values.Any(f => f.Casual + f.Established + f.Devoted > 0);
             _candidates = new List<string>();
@@ -126,19 +133,13 @@ namespace BandCareer.Sim
 
         // ---- What the player does ----
 
-        /// <summary>Steers once more, then deals a fresh batch.</summary>
+        /// <summary>Chooses this steer in place of any other (steers never combine), then deals a fresh batch.</summary>
         public void Push(string steerKey)
         {
             var steer = Steers.FirstOrDefault(s => s.Key == steerKey);
             if (steer == null) return;
-            var opposite = Opposite(steer);
-            if (opposite != null && _pressed.TryGetValue(opposite.Key, out var back) && back > 0)
-            {
-                if (back == 1) _pressed.Remove(opposite.Key);
-                else _pressed[opposite.Key] = back - 1;
-            }
-            else _pressed[steer.Key] = (_pressed.TryGetValue(steer.Key, out var n) ? n : 0) + 1;
-
+            _pressed.Clear();
+            _pressed[steer.Key] = SteerStrength;
             _seen.Clear();
             Refill();
         }
@@ -262,6 +263,12 @@ namespace BandCareer.Sim
         {
             _batch.Clear();
             var ranked = Ranked().ToList();
+            if (_visit != 0)
+            {
+                int pool = BatchSize * 4;
+                ranked = ranked.Take(pool).OrderBy(k => VisitHash(k, _visit)).Concat(ranked.Skip(pool)).ToList();
+            }
+
             // One song an artist in a batch, unless there aren't enough artists to go round.
             foreach (string key in ranked)
             {
@@ -274,6 +281,14 @@ namespace BandCareer.Sim
                 if (_batch.Count >= BatchSize) break;
                 if (_batch.All(s => s.Key != key)) _batch.Add(Suggest(key));
             }
+        }
+
+        /// <summary>A fixed shuffle (FNV-1a over the key and the visit): the same inputs always give the same order.</summary>
+        private static uint VisitHash(string key, int visit)
+        {
+            uint h = 2166136261;
+            foreach (char c in key) h = (h ^ c) * 16777619;
+            return (h ^ (uint)visit) * 16777619;
         }
 
         private Suggestion Suggest(string key) => new Suggestion { Key = key, Fit = _fit[key], Reason = Reason(key) };

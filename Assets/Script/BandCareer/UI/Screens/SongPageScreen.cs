@@ -82,6 +82,7 @@ namespace BandCareer.Game.UI
             float half = (width - 2f * CareerTheme.Gap) / 2f;
             var left = new CareerStack(_content, 4f, y, half);
             var right = new CareerStack(_content, half + 2f * CareerTheme.Gap, y, half);
+            if (r.ReleasedOn != null) BuildVideo(left, half, r);
             BuildEvents(left, half, events);
             BuildRadio(left, r);
             BuildPromotion(left, r);
@@ -98,6 +99,18 @@ namespace BandCareer.Game.UI
             _media?.Dispose();
             _media = null;
             base.Detach();
+        }
+
+        /// <summary>The song's video, or the offer to make one. The first link on the page.</summary>
+        private void BuildVideo(CareerStack stack, float width, Recording r)
+        {
+            var video = BandCareer.Sim.Career.VideoOf(CareerApp.State, r.Id);
+            stack.Eyebrow("Music video");
+            float y = stack.Y;
+            stack.Heading(video == null ? "Make one" : video.Views.ToString("N0", CultureInfo.InvariantCulture) + " views",
+                video == null ? CareerTheme.Green : CareerTheme.Cyan);
+            _page.AddLink(4f, y, width, stack.Y - y - 8f, "MusicVideo", () => Host.Go(new VideoScreen(r.Id)));
+            stack.Space(18f);
         }
 
         // ---- The top ----

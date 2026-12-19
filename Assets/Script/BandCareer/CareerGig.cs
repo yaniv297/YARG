@@ -149,9 +149,29 @@ namespace BandCareer.Game
             return true;
         }
 
+        /// <summary>The crowd wanted more, and this is it: the song joins the saved set and the night carries on.</summary>
+        public static void Encore(string songKey, SlotMode mode)
+        {
+            var night = Night;
+            if (!(_gigId is long gigId) || night == null || night.Phase != NightPhase.Encore) return;
+            if (!night.Before.Repertoire.TryGetValue(songKey, out var entry)) return;
+            CareerApp.Save.AddSlot(gigId, new SlotPlan { SongKey = songKey, Mode = mode });
+            night.AddEncore(new GigNightSong
+            {
+                Position = night.Songs.Count + 1,
+                SongKey = songKey,
+                Title = entry.Song.Title,
+                Mode = mode,
+                Tonight = mode == SlotMode.Sim ? CareerApp.Career.HowItWillGoDown(night.Before, night.BookingId, songKey, true) : null,
+            });
+        }
+
         /// <summary>The gig night is over (the set has finished, or the band stops early): the gig is worked out now.</summary>
         public static void EndNight()
         {
+            // An encore picked and then not played was never part of the set.
+            if (_gigId is long gigId && Night?.EncoreSong is GigNightSong encore && Night.Current == encore && Night.Phase == NightPhase.Turn)
+                CareerApp.Save.RemoveSlot(gigId, encore.SongKey);
             Night?.End();
             Finish();
         }

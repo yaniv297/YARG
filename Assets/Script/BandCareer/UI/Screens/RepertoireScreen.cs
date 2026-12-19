@@ -88,7 +88,7 @@ namespace BandCareer.Game.UI
                 // A row action, not a button: Red is Back, and a stray press must never drop a song.
                 Actions = RowActions(songKey),
                 Key = entry.Song.Key, Title = entry.Song.Title, Sub = entry.Song.Artist, Data = entry, Right = right,
-                Tag = record != null ? RecordTag(record) : entry.Debuted ? null : "Not played live",
+                Tag = record != null ? RecordTag(record) + (BandCareer.Sim.Career.VideoOf(CareerApp.State, record.Id) != null ? " · Video" : "") : entry.Debuted ? null : "Not played live",
                 TagColor = record != null && CareerRecords.IsOut(record) ? CareerTheme.Cyan : CareerTheme.Amber,
             };
         }

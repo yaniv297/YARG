@@ -147,6 +147,23 @@ namespace BandCareer.Save
             return gigId;
         }
 
+        /// <summary>An encore: one more song on the end of the open gig's set.</summary>
+        public void AddSlot(long gigId, SlotPlan slot)
+        {
+            var gig = Gig(gigId);
+            if (gig == null || gig.Processed) throw new InvalidOperationException("gig " + gigId + " isn't open");
+            _db.Execute("INSERT INTO GigSlot (GigId, Position, SongKey, Mode) VALUES (?, ?, ?, ?)",
+                gigId, Slots(gigId).Count + 1, slot.SongKey, slot.Mode.ToString());
+        }
+
+        /// <summary>Takes back an encore that was chosen and never played, so the set isn't counted as cut short.</summary>
+        public void RemoveSlot(long gigId, string songKey)
+        {
+            var gig = Gig(gigId);
+            if (gig == null || gig.Processed) return;
+            _db.Execute("DELETE FROM GigSlot WHERE GigId = ? AND SongKey = ?", gigId, songKey);
+        }
+
         /// <summary>
         /// Save point 2: one of the gig's PLAY songs has loaded. Any attempt still open (a restart or a skip) is
         /// closed as abandoned first. Returns null when the song isn't a PLAY slot of this open gig.

@@ -108,6 +108,7 @@ namespace BandCareer.Game.UI
                 case NightPhase.Turn: eyebrow = "Your turn"; break;
                 case NightPhase.Playing: eyebrow = "On stage"; break;
                 case NightPhase.Reveal: eyebrow = "How it went down"; break;
+                case NightPhase.Encore: eyebrow = "One more?"; break;
                 default: eyebrow = "That's the set"; break;
             }
 
@@ -116,7 +117,7 @@ namespace BandCareer.Game.UI
 
             if (song == null)
             {
-                Ui.Text(panel, "Title", "Time to see how it went", CareerTheme.PanelTitle, CareerTheme.Title, TextAlignmentOptions.TopLeft, true)
+                Ui.Text(panel, "Title", night.Phase == NightPhase.Encore ? "They want more" : "Time to see how it went", CareerTheme.PanelTitle, CareerTheme.Title, TextAlignmentOptions.TopLeft, true)
                     .rectTransform.Place(pad, 76f, inner, 140f);
                 return;
             }
@@ -236,6 +237,10 @@ namespace BandCareer.Game.UI
                 case NightPhase.Turn:
                     yield return new CareerButton(MenuAction.Green, "PlayYourSong", PlayTurn);
                     break;
+                case NightPhase.Encore:
+                    yield return new CareerButton(MenuAction.Green, "PlayEncore", () => Host.Go(new EncoreScreen()));
+                    yield return new CareerButton(MenuAction.Yellow, "SayGoodnight", () => { night.DeclineEncore(); Redraw(); });
+                    yield break;
                 case NightPhase.Over:
                     // Red (Back) goes to the report too.
                     yield return new CareerButton(MenuAction.Green, "ToTheReport", EndNight);

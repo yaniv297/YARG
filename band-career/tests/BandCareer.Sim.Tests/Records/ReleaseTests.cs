@@ -141,6 +141,24 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void AVideoIsMadeOnceAndItsViewsKeepClimbing()
+        {
+            var c = NewCareer(t => { t.SparkBase = 0; t.RadioAddPitched = 0; });
+            var (s, song, _) = Release(c, Band(c), "loud");
+            var made = c.MakeVideo(s, song.Id, VideoStyle.Story, 500);
+            Assert.That(made.State.Funds, Is.EqualTo(s.Funds - 500));
+            Assert.Throws<InvalidOperationException>(() => c.MakeVideo(made.State, song.Id, VideoStyle.Odd, 100));
+            var early = Weeks(c, made.State, 4);
+            var later = Weeks(c, early, 20);
+            int after = Career.VideoOf(early, song.Id).Views;
+            Assert.That(after, Is.GreaterThan(0));
+            Assert.That(Career.VideoOf(later, song.Id).Views, Is.GreaterThan(after));
+            var chart = c.LocalChart(later);
+            Assert.That(chart.Count, Is.LessThanOrEqualTo(Career.ChartLength));
+            Assert.That(chart.Select(e => e.Place), Is.EqualTo(Enumerable.Range(1, chart.Count)));
+        }
+
+        [Test]
         public void PromotionBuysReachNotLiking()
         {
             var c = NewCareer(t => { t.SparkBase = 0; t.RadioAddPitched = 0; });

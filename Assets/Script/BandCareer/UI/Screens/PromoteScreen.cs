@@ -12,7 +12,7 @@ namespace BandCareer.Game.UI
     {
         private static readonly int[] Budgets = { 25, 50, 100, 150, 250, 400, 500, 600, 1000, 1500, 2500, 5000, 10000, 25000, 50000 };
         private static readonly PromotionKind[] Kinds =
-            { PromotionKind.Local, PromotionKind.Press, PromotionKind.Radio, PromotionKind.National, PromotionKind.Video };
+            { PromotionKind.Local, PromotionKind.Press, PromotionKind.Radio, PromotionKind.National };
         /// <summary>The ways a whole record can be pushed. Stations play songs, and so do videos.</summary>
         private static readonly PromotionKind[] RecordKinds = { PromotionKind.Local, PromotionKind.Press, PromotionKind.National };
         private const int FirstBudget = 2, VideoBudget = 6, PastShown = 5;

@@ -14,6 +14,8 @@ namespace BandCareer.Game
         Turn,
         /// <summary>That song is being played in YARG.</summary>
         Playing,
+        /// <summary>The set is done and the crowd wants one more.</summary>
+        Encore,
         /// <summary>The set is over; the gig report is next.</summary>
         Over,
     }
@@ -65,6 +67,29 @@ namespace BandCareer.Game
         /// <summary>Tonight's lines so far, newest first, so the feed doesn't repeat itself.</summary>
         private readonly List<string> _used = new List<string>();
 
+        /// <summary>Only a long set can earn an encore, and only one.</summary>
+        public const int EncoreSetMinutes = 60;
+        private const double EncoreVibe = 0.5;
+        private bool _encoreDue;
+
+        /// <summary>The encore that was chosen, or null.</summary>
+        public GigNightSong EncoreSong { get; private set; }
+
+        public void AddEncore(GigNightSong song)
+        {
+            if (Phase != NightPhase.Encore) return;
+            EncoreSong = song;
+            Songs.Add(song);
+            Begin();
+        }
+
+        public void DeclineEncore()
+        {
+            if (Phase != NightPhase.Encore) return;
+            Phase = NightPhase.Over;
+            Say(GigNightWords.SetOver(Before, BookingId));
+        }
+
         public CareerGigNight(CareerState before, int bookingId, List<GigNightSong> songs)
         {
             Before = before;
@@ -72,6 +97,8 @@ namespace BandCareer.Game
             Songs = songs;
             Guest = global::BandCareer.Game.UI.CareerApp.Career.GuestSetOf(before, before.Bookings.FirstOrDefault(b => b.Id == bookingId));
             GuestOn = Guest?.Opens == true;
+            var booking = before.Bookings.FirstOrDefault(b => b.Id == bookingId);
+            _encoreDue = booking != null && global::BandCareer.Game.UI.CareerApp.Career.SlotMinutes(before, booking) >= EncoreSetMinutes;
             Begin();
         }
 
@@ -138,6 +165,14 @@ namespace BandCareer.Game
             HalfwayTold = false;
             if (At >= Songs.Count)
             {
+                if (_encoreDue && Vibe >= EncoreVibe)
+                {
+                    _encoreDue = false;
+                    Phase = NightPhase.Encore;
+                    Say("They're shouting for more.");
+                    return;
+                }
+
                 Phase = NightPhase.Over;
                 Say(GigNightWords.SetOver(Before, BookingId));
                 return;

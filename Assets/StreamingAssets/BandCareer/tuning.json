@@ -648,6 +648,8 @@
     "activityWeeks": 8,
     "activityFull": 4.0,
     "activityListens": 100,
+    "offerShare": 0.25,
+    "offerTurnout": 1.25,
     "maxOpenOffers": 2,
     "ownMessageAt": 2,
     "dormantAfterDays": 365,

@@ -21,6 +21,9 @@ namespace BandCareer.Game.UI
         public Color? TitleColor;
         public Color? RightColor;
         public Color? TagColor;
+        /// <summary>A bar under <see cref="Right"/>, 0 to 1, on a tall row.</summary>
+        public float? Meter;
+        public Color MeterColor;
         public bool IsHeading;
         /// <summary>Moves the text in, for a row that belongs to the one above it.</summary>
         public float Indent;
@@ -44,14 +47,14 @@ namespace BandCareer.Game.UI
     /// </summary>
     public sealed class CareerList
     {
-        private const float ScrollMargin = 110f;
+        private const float ScrollMargin = 110f, MeterWidth = 260f;
         private const float Inset = 24f;
         private const float MiddleAt = 0.5f;
 
         private sealed class RowView
         {
             public RectTransform Root;
-            public Image Back, Edge, TagBox;
+            public Image Back, Edge, TagBox, Track, Fill;
             public TextMeshProUGUI Title, Sub, Middle, Right, Tag;
             public List<TextMeshProUGUI> Acts = new List<TextMeshProUGUI>();
             public int Index;
@@ -255,6 +258,8 @@ namespace BandCareer.Game.UI
             row.Middle = Ui.Text(row.Root, "Middle", "", CareerTheme.RowSub, CareerTheme.Muted, TextAlignmentOptions.Left);
             row.Right = Ui.Text(row.Root, "Right", "", CareerTheme.RowSub, CareerTheme.Muted, TextAlignmentOptions.Right);
             row.TagBox = Ui.Outline(row.Root, "TagBox", CareerTheme.Muted, 6f);
+            row.Track = Ui.Box(row.Root, "Track", CareerTheme.PanelEdge, 5f);
+            row.Fill = Ui.Box(row.Root, "Fill", CareerTheme.Cyan, 5f);
             row.Tag = Ui.Text(row.TagBox.transform, "Tag", "", CareerTheme.Tag, CareerTheme.Muted, TextAlignmentOptions.Center);
             row.Tag.rectTransform.Fill();
             Ui.OnClick(row.Root, () =>
@@ -314,7 +319,25 @@ namespace BandCareer.Game.UI
                 if (item.RightClicked != null) Ui.OnClick(row.Right.rectTransform, item.RightClicked);
                 else if (row.Right.TryGetComponent<CareerClick>(out var rc)) { rc.Clicked = null; row.Right.raycastTarget = false; }
                 // Badges line up down the list, whatever the width of the number beside them.
+                if (item.Meter.HasValue)
+                {
+                    w = Mathf.Max(w, MeterWidth);
+                    row.Right.rectTransform.Place(free - w, 12f, w, 40f);
+                }
+
                 free -= Mathf.Max(w, item.Tag == null ? 0f : 74f) + 20f;
+            }
+
+            // The bar sits against the same right edge as the words over it.
+            bool metered = item.Meter.HasValue && !item.IsHeading;
+            row.Track.gameObject.SetActive(metered);
+            row.Fill.gameObject.SetActive(metered);
+            if (metered)
+            {
+                float edge = row.Right.rectTransform.anchoredPosition.x + row.Right.rectTransform.sizeDelta.x;
+                row.Track.rectTransform.Place(edge - MeterWidth, 62f, MeterWidth, 12f);
+                row.Fill.rectTransform.Place(edge - MeterWidth, 62f, Mathf.Max(12f, Mathf.Clamp01(item.Meter.Value) * MeterWidth), 12f);
+                row.Fill.color = item.MeterColor;
             }
 
             bool tagged = !string.IsNullOrEmpty(item.Tag);

@@ -70,8 +70,11 @@ namespace BandCareer.Game.UI
             {
                 var slot = _gig.Slots[i];
                 bool best = slot == Best;
+                float? score = slot.Reaction == null ? (float?) null : (float) slot.Reaction.Reaction;
                 items.Add(new ListItem
                 {
+                    Meter = score.HasValue ? 0.5f + score.Value / 2f : (float?) null,
+                    MeterColor = score >= 0.3f ? CareerTheme.Green : score >= 0.1f ? CareerTheme.Cyan : CareerTheme.Amber,
                     Key = slot.SongKey, Title = slot.Position + ".  " + _text.Songs[i].Title, Sub = Performance(slot), Right = Sentence(_text.Songs[i].Words),
                     RightColor = slot.Reaction == null ? CareerTheme.Muted : CareerTheme.Text,
                     Tag = best ? "Best" : null, TagColor = CareerTheme.Green,

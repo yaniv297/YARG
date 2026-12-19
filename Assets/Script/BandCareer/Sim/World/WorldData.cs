@@ -472,7 +472,7 @@ namespace BandCareer.Sim
         /// <summary>0 = off: a mastered, debuted set can be simulated whole (Yaniv, 19 Dec: "if it's mastered, it's mastered").</summary>
         public double SeasonedShare = 0.0;
         public int SeasonedPlays = 2;
-        public int MaxInARow = 2;
+        public int MaxInARow = 0;
     }
 
     public sealed class ResolutionTuning

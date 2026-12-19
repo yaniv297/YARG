@@ -95,6 +95,11 @@ namespace BandCareer.Sim.Tests
         public void AnEarnedGigNeedsNoSongPlayedAndTwoInARowIsTheLimit()
         {
             var t = _career.World.Tuning;
+            // The game has no limit now; the rule itself still works when one is set.
+            int limit = t.Resolution.FullSimulation.MaxInARow;
+            t.Resolution.FullSimulation.MaxInARow = 2;
+            try
+            {
             var s = Seasoned(GigDay(TestWorld.NewBand(_career)), 3);
             Assert.That(Career.ManualSlotsNeeded(t, s, Keys(s)), Is.EqualTo(0));
 
@@ -108,6 +113,8 @@ namespace BandCareer.Sim.Tests
             var key = Keys(s)[0];
             var oneSong = _career.PlayGig(s, Plan(s, SlotMode.Sim, playFirst: 1), new[] { new RawSlotResult { SongKey = key, BestHumanPercent = 0.95 } }, false);
             Assert.That(oneSong.State.SimulatedInARow, Is.EqualTo(0));
+            }
+            finally { t.Resolution.FullSimulation.MaxInARow = limit; }
         }
 
         [Test]

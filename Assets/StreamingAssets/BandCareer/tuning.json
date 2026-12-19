@@ -197,7 +197,7 @@
     }
   },
   "resolution": {
-    "fullSimulation": { "minGigs": 3, "seasonedShare": 0.0, "seasonedPlays": 2, "maxInARow": 2 },
+    "fullSimulation": { "minGigs": 3, "seasonedShare": 0.0, "seasonedPlays": 2, "maxInARow": 0 },
     "convLocal": 1.0,
     "convCasual": 1.0,
     "convEstablished": 0.6,

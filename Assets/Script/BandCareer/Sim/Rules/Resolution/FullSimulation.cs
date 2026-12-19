@@ -22,7 +22,7 @@ namespace BandCareer.Sim
             public bool GigsOk => Gigs >= GigsNeeded;
             public bool SetOk => SetSongs > 0 && SetReady == SetSongs;
             public bool SeasonedOk => Seasoned >= SeasonedNeeded - 1e-9;
-            public bool InARowOk => InARow < MaxInARow;
+            public bool InARowOk => MaxInARow <= 0 || InARow < MaxInARow; // 0 = no limit
             /// <summary>The band has earned it (the streak limit aside).</summary>
             public bool Earned => GigsOk && SetOk && SeasonedOk;
             /// <summary>Every song of the set may be simulated and none has to be played.</summary>

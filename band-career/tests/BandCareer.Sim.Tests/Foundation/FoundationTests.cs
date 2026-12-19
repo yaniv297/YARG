@@ -245,7 +245,9 @@ namespace BandCareer.Sim.Tests
             var root = Newtonsoft.Json.Linq.JObject.Parse(Live("tuning.json"));
             Assert.That(root["release"], Is.Not.Null, "tuning.json has a release section");
             string fromFile = Newtonsoft.Json.JsonConvert.SerializeObject(WorldLoader.Tuning(Live("tuning.json")));
-            string fromCode = Newtonsoft.Json.JsonConvert.SerializeObject(new Tuning());
+            var code = new Tuning();
+            code.Events.Enabled = true; // world part 1: the live file switches events on; the code default stays off for tests
+            string fromCode = Newtonsoft.Json.JsonConvert.SerializeObject(code);
             Assert.That(fromFile, Is.EqualTo(fromCode));
         }
 

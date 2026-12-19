@@ -141,6 +141,11 @@ namespace BandCareer.Sim
     {
         public string Id;
         public string Name;
+        /// <summary>
+        /// Written but not live yet: the engine never fires it (it waits on a later ticket, e.g. T65's special gig crowds). Loaded and
+        /// checked like any other, so its data stays valid.
+        /// </summary>
+        public bool Draft;
         /// <summary>One of the eight mix categories.</summary>
         public string Category;
         /// <summary>Any of the twelve content areas.</summary>
@@ -205,6 +210,11 @@ namespace BandCareer.Sim
     public sealed class OfferSpec
     {
         public string Kind;
+        /// <summary>
+        /// "gig": "normal" in events.json: accepting books an ordinary gig at the venue on the offer's date (the band's usual billing,
+        /// set length, deal and crowd, shared-bill crowd included), not a special gig. Local scene offers (world part 1) use it.
+        /// </summary>
+        public bool Normal;
         /// <summary>Slot names.</summary>
         public string Venue;
         public string Place;

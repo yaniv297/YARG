@@ -178,7 +178,8 @@ namespace BandCareer.Sim
             return fx;
         }
 
-        private static IEnumerable<EventArchetype> Archetypes(World w) => w.Events?.Archetypes ?? Enumerable.Empty<EventArchetype>();
+        /// <summary>The archetypes that can fire: drafts (waiting on a later ticket) never do.</summary>
+        private static IEnumerable<EventArchetype> Archetypes(World w) => (w.Events?.Archetypes ?? Enumerable.Empty<EventArchetype>()).Where(a => !a.Draft);
 
         /// <summary>A simulation-driven event for one trigger: at most one, weighted among the archetypes that answer it.</summary>
         internal static EventEffects Simulated(Career c, CareerState s, EventTrigger trigger, string key, Breakdown bd = null)
@@ -203,6 +204,7 @@ namespace BandCareer.Sim
             var w = c.World;
             var t = w.Tuning.Events;
             var fired = new List<EventRecord>();
+            EventCast.EnsureLocals(w, s);
             Expire(c, s);
             double activity = Activity(w, s, bd);
             foreach (EventBand band in Enum.GetValues(typeof(EventBand)))
@@ -255,6 +257,7 @@ namespace BandCareer.Sim
         /// <summary>The Monday pass, after the week's listening: the week's simulation-driven events, then the digest.</summary>
         public static List<EventRecord> Monday(Career c, CareerState s, IReadOnlyList<ListeningEvent> week, Breakdown bd = null)
         {
+            EventCast.EnsureLocals(c.World, s);
             var fired = new List<EventRecord>();
             int n = 0;
             foreach (var ev in week ?? new List<ListeningEvent>())
@@ -287,6 +290,7 @@ namespace BandCareer.Sim
         /// <summary>Gig-driven events, after the gig is resolved.</summary>
         public static List<EventRecord> AfterGig(Career c, CareerState s, GigRecord gig, Breakdown bd = null)
         {
+            EventCast.EnsureLocals(c.World, s);
             var fx = Simulated(c, s, new EventTrigger { Kind = "gig", GigId = gig.Id }, "gig:" + gig.Id, bd);
             return fx == null ? new List<EventRecord>() : new List<EventRecord> { fx.Event };
         }
@@ -304,6 +308,7 @@ namespace BandCareer.Sim
         /// </summary>
         internal static bool Spark(Career c, CareerState s, Recording rec, string sceneId, double contacts, double quantile, ListeningEvent ev)
         {
+            EventCast.EnsureLocals(c.World, s);
             var trigger = new EventTrigger
             {
                 Kind = "spark", RecordingId = rec.Id, SceneId = sceneId, Size = SparkSize(c.Tuning, quantile), Contacts = contacts,

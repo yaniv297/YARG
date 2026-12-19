@@ -13,6 +13,15 @@ namespace BandCareer.Sim
 
         public List<CastRoleDef> Roles = new List<CastRoleDef>();
         public CastNames Names = new CastNames();
+        /// <summary>
+        /// The local scene (Band Career world part 1): named people who are there from the start in one city, a few local bands,
+        /// promoters, a radio presenter and a blogger. Made-up names only. They join a save's cast the first time the event engine
+        /// runs in that city (<see cref="EventCast.EnsureLocals"/>), so events can keep coming back to the same faces.
+        /// </summary>
+        public List<CastLocalDef> Locals = new List<CastLocalDef>();
+
+        /// <summary>The local people of a city (by its id).</summary>
+        public IEnumerable<CastLocalDef> LocalsIn(string cityId) => Locals.Where(l => l.City == cityId);
 
         public CastRoleDef Role(string id) => Roles.FirstOrDefault(r => r.Id == id) ?? throw new KeyNotFoundException("cast role " + id);
         public bool HasRole(string id) => Roles.Any(r => r.Id == id);
@@ -31,6 +40,28 @@ namespace BandCareer.Sim
         public List<CastStepDef> Ladder = new List<CastStepDef>();
         /// <summary>Trait -> [min, max] for a new person of this role, each 0-1. Traits: <see cref="CastTraits.All"/>.</summary>
         public Dictionary<string, double[]> Personality = new Dictionary<string, double[]>();
+    }
+
+    /// <summary>One of a city's local scene people (cast.json "locals").</summary>
+    public sealed class CastLocalDef
+    {
+        /// <summary>Stable id within cast.json; the save's person keeps it (<see cref="CastMember.Key"/>).</summary>
+        public string Key;
+        public string City;
+        public string Role;
+        public string Name;
+        /// <summary>A band's scene, or the scene a presenter or blogger mostly covers.</summary>
+        public string Scene;
+        /// <summary>A band's size (venue tier it plays). 0 for people.</summary>
+        public int Size;
+        /// <summary>Their home venue (a band's usual haunt, a promoter's night), or null.</summary>
+        public string Venue;
+        /// <summary>Where on their role's ladder they start.</summary>
+        public int Step;
+        /// <summary>A line about them, for the people pages later (T76). Not shown yet.</summary>
+        public string About;
+        /// <summary>Their personality traits, 0-1 (curiosity, risk, influence, loyalty, workingStyle). Missing traits: the middle of the role's range.</summary>
+        public Dictionary<string, double> Personality = new Dictionary<string, double>();
     }
 
     public sealed class CastStepDef

@@ -130,7 +130,8 @@ namespace BandCareer.Sim
                 o.GigDate = fx.Today.AddDays(pick);
                 o.Closes = o.GigDate.Value.AddDays(-1);
                 o.Conflicts = Conflicts(fx.Career, fx.State, o.GigDate.Value, venue ?? place);
-                o.Special = new SpecialGig { Kind = spec.Kind, PlaceId = place, Brief = spec.Brief, OfferId = o.Id, Request = Request(fx, spec.Request) };
+                // A normal gig offer (the local scene's invitations) books an ordinary gig: no special spec.
+                o.Special = spec.Normal ? null : new SpecialGig { Kind = spec.Kind, PlaceId = place, Brief = spec.Brief, OfferId = o.Id, Request = Request(fx, spec.Request) };
                 o.Circumstances.VenueId = venue ?? o.Circumstances.VenueId;
                 o.Circumstances.PlaceId = place ?? o.Circumstances.PlaceId;
             }
@@ -141,6 +142,21 @@ namespace BandCareer.Sim
             var m = EventText.Post(fx, "offer");
             if (!fx.Event.MessageId.HasValue) fx.Event.MessageId = m.Id;
             return o;
+        }
+
+        private static Booking BookNormal(EventEffects fx, Offer o)
+        {
+            var w = fx.World;
+            var s = fx.State;
+            var venue = o.Circumstances?.VenueId == null ? null : w.City.Venues.FirstOrDefault(v => v.Id == o.Circumstances.VenueId);
+            if (venue == null) return null;
+            var deal = Deals.Promoted(w, s, venue) ?? Deals.For(w, s, venue);
+            var b = new Booking { Id = s.TakeEventId(), VenueId = venue.Id, Date = o.GigDate.Value, BookedOn = fx.Today, Status = BookingStatus.Booked, Deal = deal };
+            s.Bookings.Add(b);
+            int reserve = Math.Min(deal.Costs, Math.Max(0, Money.Available(s)));
+            if (reserve > 0) Money.Reserve(s, LedgerKinds.GigCosts, reserve, booking: b.Id); // MONEY T127: the gig's costs, set aside
+            o.BookingId = b.Id;
+            return b;
         }
 
         private static SetlistRequest Request(EventEffects fx, RequestSpec r)
@@ -197,17 +213,42 @@ namespace BandCareer.Sim
             return o;
         }
 
-        /// <summary>The accepted offer's special gig, booked on its date (a booking with a Special spec).</summary>
+        /// <summary>
+        /// The accepted offer's gig, booked on its date: a booking with a Special spec, or for a normal gig offer (no Special) an
+        /// ordinary booking at the venue. The host carries the night's costs: promoter-backed (the promoter's share of the door, never
+        /// a loss) where the venue isn't a flat-fee pub, the pub's flat fee where it is. Billing, set length and crowd are the usual ones.
+        /// </summary>
         internal static Booking Book(EventEffects fx)
         {
             var o = fx.Offer;
             if (o?.GigDate == null || o.BookingId.HasValue) return null;
+            if (o.Special == null) return BookNormal(fx, o);
             string where = o.Circumstances?.VenueId ?? o.Special?.PlaceId;
             if (where == null) return null;
             var b = new Booking { Id = fx.State.TakeEventId(), VenueId = where, Date = o.GigDate.Value, BookedOn = fx.Today, Status = BookingStatus.Booked, Special = o.Special?.Copy() };
             fx.State.Bookings.Add(b);
             o.BookingId = b.Id;
             return b;
+        }
+    }
+
+    /// <summary>T64-lite: what happens to an accepted offer's booking when the band cancels it.</summary>
+    public static class EventLetDowns
+    {
+        /// <summary>
+        /// The band cancelled a gig it got from an offer: the offer is cancelled (with the days of notice), and the person who offered
+        /// it remembers a let-down and cools a little (more on short notice). Declining an offer never does this. No offer, no change.
+        /// </summary>
+        internal static void BookingCancelled(CareerState s, int bookingId)
+        {
+            var o = s.Offers.FirstOrDefault(x => x != null && x.BookingId == bookingId && x.Status == OfferStatus.Accepted);
+            if (o == null) return;
+            o.Status = OfferStatus.Cancelled;
+            o.NoticeDays = o.GigDate.HasValue ? Math.Max(0, o.GigDate.Value.Day - s.Today.Day) : 0;
+            var p = o.PersonId.HasValue ? s.Cast.FirstOrDefault(c => c != null && c.Id == o.PersonId.Value) : null;
+            if (p == null) return;
+            p.LetDowns++;
+            p.Warmth = Math.Max(-1, p.Warmth - (o.NoticeDays < 7 ? 0.3 : 0.15));
         }
     }
 
@@ -245,6 +286,38 @@ namespace BandCareer.Sim
             p.Events.Add(fx.Event.Id);
             s.Cast.Add(p);
             return p;
+        }
+
+        /// <summary>
+        /// The city's local scene (cast.json "locals") joins the save's cast the first time the engine runs there: the same named
+        /// bands, promoters, presenter and blogger in every save of that city, so the early game keeps meeting the same faces. Their
+        /// personality is from the data (the middle of the role's range where it gives none); only their yearly career day is seeded.
+        /// </summary>
+        public static void EnsureLocals(World w, CareerState s)
+        {
+            var city = w?.City?.Id;
+            if (city == null || w.Cast == null || w.Cast.Locals.Count == 0) return;
+            foreach (var l in w.Cast.LocalsIn(city))
+            {
+                if (s.Cast.Any(c => c != null && c.Key == l.Key)) continue;
+                var role = w.Cast.HasRole(l.Role) ? w.Cast.Role(l.Role) : null;
+                double Trait(string t)
+                {
+                    if (l.Personality.TryGetValue(t, out var v)) return v;
+                    return role != null && role.Personality.TryGetValue(t, out var r) && r != null && r.Length == 2 ? (r[0] + r[1]) / 2 : 0.5;
+                }
+
+                var rng = Rng.For(s.Seed, "event", "local", l.Key);
+                s.Cast.Add(new CastMember
+                {
+                    Id = s.TakeEventId(), Key = l.Key, Role = l.Role, Name = l.Name, Scene = l.Scene, Size = l.Size, Step = l.Step, MetOn = s.Today,
+                    StepDay = rng.Int(0, 365), LinkedKind = l.Venue != null ? "venue" : role?.Linked, LinkedId = l.Venue,
+                    Personality = new Personality
+                    {
+                        Curiosity = Trait("curiosity"), Risk = Trait("risk"), Influence = Trait("influence"), Loyalty = Trait("loyalty"), WorkingStyle = Trait("workingStyle"),
+                    },
+                });
+            }
         }
 
         private static string MakeName(CastNames n, CastRoleDef role, CareerState s, ref Rng rng)

@@ -57,6 +57,19 @@ namespace BandCareer.Sim
         public LibrarySong Song(string key) =>
             key != null && State.Repertoire.TryGetValue(key, out var e) && e.Song != null ? e.Song : World.Songs?.Song(key);
 
+        /// <summary>The gig that triggered a gig-driven event, or null.</summary>
+        public GigRecord TriggerGig => Trigger?.GigId == null ? null : State.Gigs.FirstOrDefault(g => g.Id == Trigger.GigId.Value);
+
+        /// <summary>The offer whose booking the triggering gig was (a support slot, a band night), or null.</summary>
+        public Offer TriggerOffer
+        {
+            get
+            {
+                var gig = TriggerGig;
+                return gig == null ? null : State.Offers.FirstOrDefault(o => o != null && o.BookingId == gig.BookingId);
+            }
+        }
+
         public Recording Recording(int id) => State.Recordings.FirstOrDefault(r => r.Id == id);
         public Release Release(int id) => State.Releases.FirstOrDefault(r => r.Id == id);
 

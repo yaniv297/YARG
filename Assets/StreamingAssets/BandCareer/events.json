@@ -32,6 +32,7 @@
   "archetypes": [
     {
       "id": "support-slot",
+      "draft": true,
       "name": "Let Me Entertain You",
       "note": "L1",
       "category": "live",
@@ -89,6 +90,7 @@
     },
     {
       "id": "invited-back",
+      "draft": true,
       "name": "One More Time",
       "note": "L2",
       "category": "live",
@@ -280,6 +282,7 @@
     },
     {
       "id": "farewell-night",
+      "draft": true,
       "name": "Closing Time",
       "note": "G5: only venues marked historic and not iconic; London's two are iconic, so S5's cities bring the first candidates",
       "category": "legacy",
@@ -317,6 +320,7 @@
     },
     {
       "id": "early-critic-returns",
+      "draft": true,
       "name": "Paperback Writer",
       "note": "I5",
       "category": "industry",
@@ -493,6 +497,7 @@
     },
     {
       "id": "unusual-venue",
+      "draft": true,
       "name": "Space Oddity",
       "note": "L9",
       "category": "live",
@@ -528,6 +533,7 @@
     },
     {
       "id": "b-side-people-want",
+      "draft": true,
       "name": "The Masterplan",
       "note": "R3",
       "category": "recording",
@@ -589,6 +595,574 @@
             "Turn it up: {presenter} is playing {recording} on their {scene} show, and you never even sent it.",
             "No email, no plugger, no begging. {presenter} found {recording} and played it on the {scene} show.",
             "{presenter} stumbled on {recording} and put it straight on their {scene} show. Lovely when that happens."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-support-invite",
+      "name": "Come Together",
+      "note": "W1, world part 1: a local band asks the band to play their night. A normal gig.",
+      "category": "live",
+      "areas": ["live", "relationships"],
+      "source": "conditional",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 45,
+      "conditions": {
+        "all": [
+          { "gigsPlayed": { "min": 2 } },
+          { "castMember": { "role": "fellowBand", "local": true } },
+          { "freeDaysWithin": { "days": 24, "min": 3 } },
+          { "noOpenOfferOf": { "kind": "localSupport" } }
+        ]
+      },
+      "subjects": [
+        { "slot": "band", "selector": "castBy", "args": { "role": "fellowBand", "local": true, "allowNew": false, "preferFans": true } },
+        { "slot": "venue", "selector": "castVenue", "args": { "of": "band" } }
+      ],
+      "offer": { "kind": "localSupport", "gig": "normal", "venue": "venue", "person": "band" },
+      "consequences": [ { "offer": {} }, { "meet": { "person": "band" } } ],
+      "variants": [
+        {
+          "id": "their-night",
+          "lines": [
+            "{band} asks if you'd like to open for them at {venue}. They have seen you play and reckon you'd suit the night.",
+            "You're offered the support slot at {band}'s next gig. For once, somebody else is sorting out the posters.",
+            "{band} saw you at {venue} and offers you the support slot at their next show. This qualifies as getting by with a little help from your friends.",
+            "{band} enjoyed your last set and wants you on their next bill. Your band gets to play to people who didn't necessarily come to see you.",
+            "An opening slot for {band} comes your way at {venue}. The music starts at eight, which feels unusually organised.",
+            "{band} offers you half an hour at their next gig. The guarantee is modest, but the main act does have an actual following."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-night",
+      "name": "Saturday Night's Alright for Fighting",
+      "note": "W2, world part 1: a local promoter puts the band on at their night. A normal gig.",
+      "category": "live",
+      "areas": ["live", "industry", "relationships"],
+      "source": "conditional",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 60,
+      "conditions": {
+        "all": [
+          { "gigsPlayed": { "min": 3 } },
+          { "castMember": { "role": "promoter", "local": true, "minWarmth": -0.3 } },
+          { "freeDaysWithin": { "days": 24, "min": 3 } },
+          { "noOpenOfferOf": { "kind": "bandNight" } }
+        ]
+      },
+      "subjects": [
+        { "slot": "promoter", "selector": "castBy", "args": { "role": "promoter", "local": true, "allowNew": false, "minWarmth": -0.3 } },
+        { "slot": "venue", "selector": "castVenue", "args": { "of": "promoter" } }
+      ],
+      "offer": { "kind": "bandNight", "gig": "normal", "venue": "venue", "person": "promoter" },
+      "consequences": [ { "offer": {} }, { "meet": { "person": "promoter" } } ],
+      "variants": [
+        {
+          "id": "new-bands-night",
+          "lines": [
+            "{promoter} invites you to a new bands night at {venue}. Four bands, a shared drum kit and just enough time to change over.",
+            "There's a local music night coming up at {venue}, and {promoter} wants you on the bill. You're promised a proper soundcheck.",
+            "You get invited to a regular band night at {venue}. It's on a Tuesday, but somebody has been going every week since June.",
+            "{promoter} has a short slot for you at {venue}. Your band can be home before the last bus, in theory."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battle-of-the-bands",
+      "name": "Eye of the Tiger",
+      "note": "W3, world part 1: a battle of the bands. Played as a normal gig; nobody is crowned yet.",
+      "category": "live",
+      "areas": ["live", "reputation"],
+      "source": "conditional",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 300,
+      "conditions": {
+        "all": [
+          { "gigsPlayed": { "min": 4, "max": 40 } },
+          { "castMember": { "role": "promoter", "local": true, "risk": [0.6, 1] } },
+          { "freeDaysWithin": { "days": 28, "min": 3 } },
+          { "noOpenOfferOf": { "kind": "battleOfBands" } }
+        ]
+      },
+      "subjects": [
+        { "slot": "promoter", "selector": "castBy", "args": { "role": "promoter", "local": true, "allowNew": false, "risk": [0.6, 1] } },
+        { "slot": "venue", "selector": "castVenue", "args": { "of": "promoter" } }
+      ],
+      "offer": { "kind": "battleOfBands", "gig": "normal", "venue": "venue", "person": "promoter" },
+      "consequences": [ { "offer": {} }, { "meet": { "person": "promoter" } } ],
+      "variants": [
+        {
+          "id": "sign-up",
+          "lines": [
+            "{promoter} asks if you fancy entering the local battle of the bands. A few familiar faces are already on the bill.",
+            "{promoter} offers you a place in a competition for local acts. It could get you a few new listeners, or a lengthy conversation about judging afterwards.",
+            "{promoter} is running a battle of the bands at {venue}. Want in?",
+            "Battle of the bands at {venue}, put on by {promoter}. Eight bands, one night, a lot of shouting.",
+            "{promoter} has a spare place in the battle of the bands at {venue}. It's yours if you want it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "promoter-wants-you-back",
+      "name": "Back in Black",
+      "note": "W4, world part 1: a good band night, and the promoter asks the band back. A normal gig.",
+      "category": "live",
+      "areas": ["live", "relationships"],
+      "source": "simulation",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 60,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "triggerGig": { "minReaction": 0.25, "offerKind": "bandNight" } },
+          { "noOpenOfferOf": { "kind": "promoterBack" } },
+          { "chance": { "p": 0.6 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "promoter", "selector": "triggerPerson" },
+        { "slot": "venue", "selector": "triggerVenue" }
+      ],
+      "offer": { "kind": "promoterBack", "gig": "normal", "venue": "venue", "person": "promoter" },
+      "consequences": [ { "offer": {} }, { "warmth": { "person": "promoter", "by": 0.1 } } ],
+      "variants": [
+        {
+          "id": "same-again",
+          "lines": [
+            "You get a message from {promoter} about another date at {venue}. Apparently the last one went down well enough to do again.",
+            "{promoter} says your band is welcome back any time. It's a small improvement on being told to clear the stage.",
+            "{promoter} was pleased with your last set at {venue} and offers you another booking. Your band is becoming a known quantity.",
+            "You've been asked back to {venue} by {promoter}. The people behind the bar might start recognising you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gig-swap",
+      "name": "Swap Meet",
+      "note": "W5, world part 1: after a good support night, the local band returns the favour at their usual venue. A normal gig.",
+      "category": "live",
+      "areas": ["live", "relationships"],
+      "source": "simulation",
+      "format": "opportunity",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 90,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "triggerGig": { "minReaction": 0.2, "offerKind": "localSupport" } },
+          { "noOpenOfferOf": { "kind": "gigSwap" } },
+          { "chance": { "p": 0.4 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "band", "selector": "triggerPerson" },
+        { "slot": "venue", "selector": "castVenue", "args": { "of": "band" } }
+      ],
+      "offer": { "kind": "gigSwap", "gig": "normal", "venue": "venue", "person": "band" },
+      "consequences": [ { "offer": {} }, { "warmth": { "person": "band", "by": 0.1 } } ],
+      "variants": [
+        {
+          "id": "return-favour",
+          "lines": [
+            "{band} enjoyed that. They want to do it again at {venue}, with the bill the other way round if it fits.",
+            "Gig swap? {band} will share their night at {venue} with you.",
+            "{band} say you were a good fit. Another night together, this time at {venue}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-stranger-fan",
+      "name": "Strangers",
+      "note": "W6, world part 1: the first fan who isn't a friend.",
+      "category": "fans",
+      "areas": ["fans"],
+      "source": "simulation",
+      "format": "news",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "oneTime": true,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "gigsPlayed": { "min": 2 } },
+          { "fansAtLeast": { "count": 15, "where": "home" } },
+          { "triggerGig": { "minReaction": 0 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "fan", "selector": "castBy", "args": { "role": "superfan", "known": false } }, { "slot": "venue", "selector": "triggerVenue" } ],
+      "consequences": [ { "post": {} }, { "history": { "on": "venue" } } ],
+      "variants": [
+        {
+          "id": "not-a-friend",
+          "lines": [
+            "Someone called {fan} introduces themselves after your set at {venue}. Nobody in your band knows them, which makes for a pleasant change.",
+            "{fan} has come to {venue} specifically to see your band. A quick check confirms they're not somebody's cousin.",
+            "{fan} asks when you're playing again. For once, this isn't followed by a question about where to park.",
+            "A stranger at {venue} knows your band's name and wants to buy you a pint. You're fairly sure this is how it's supposed to work."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-radio-plays-single",
+      "name": "On the Radio",
+      "note": "W7, world part 1: the local late show plays a released song. A few new listeners.",
+      "category": "media",
+      "areas": ["media", "relationships"],
+      "source": "world",
+      "format": "news",
+      "band": "meaningful",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "specific",
+      "cooldownDays": 150,
+      "conditions": {
+        "all": [
+          { "releasedAtLeast": { "count": 1 } },
+          { "castMember": { "role": "presenter", "local": true } }
+        ]
+      },
+      "subjects": [
+        { "slot": "presenter", "selector": "castBy", "args": { "role": "presenter", "local": true, "allowNew": false } },
+        { "slot": "song", "selector": "anySong", "args": { "released": true } }
+      ],
+      "consequences": [
+        { "exposure": { "recording": "song", "person": "presenter", "min": 20, "max": 60 } },
+        { "meet": { "person": "presenter" } },
+        { "post": {} },
+        { "history": { "on": "song" } }
+      ],
+      "variants": [
+        {
+          "id": "late-show",
+          "lines": [
+            "{presenter} plays {song} on the local radio show. Your band briefly shares a medium with the traffic report.",
+            "{song} gets a spin on local radio. {presenter} gets your band's name right as well, which is a bonus.",
+            "{presenter} introduces {song} as something from just down the road. You sound quite good coming out of a kitchen radio.",
+            "{presenter} gives {song} a slot on the evening show. You spend the next three minutes pretending this happens all the time."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blogger-mentions-release",
+      "name": "Paperback Writer",
+      "note": "W8, world part 1: the local blogger writes a few lines about a released song.",
+      "category": "media",
+      "areas": ["media"],
+      "source": "world",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "specific",
+      "cooldownDays": 120,
+      "conditions": {
+        "all": [
+          { "releasedAtLeast": { "count": 1 } },
+          { "castMember": { "role": "critic", "local": true } }
+        ]
+      },
+      "subjects": [
+        { "slot": "critic", "selector": "castBy", "args": { "role": "critic", "local": true, "allowNew": false } },
+        { "slot": "song", "selector": "anySong", "args": { "released": true } }
+      ],
+      "consequences": [
+        { "exposure": { "recording": "song", "person": "critic", "min": 10, "max": 40 } },
+        { "meet": { "person": "critic" } },
+        { "digest": {} }
+      ],
+      "variants": [
+        {
+          "id": "blog-post",
+          "lines": [
+            "{critic} includes {song} in a round-up of local releases. Your band gets a whole paragraph and a working link.",
+            "{critic} writes a few kind words about {song}. You now have something to quote besides what your friends said.",
+            "{song} turns up on {critic}'s list of things worth hearing this week. You're between a record review and a piece about a pub closing.",
+            "{critic} singles out {song} for praise. You resist the temptation to make it your band biography.",
+            "Your release gets a mention on {critic}'s music blog. Someone has finally described your band without asking you to do it yourself."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "song-request",
+      "name": "Play That Funky Music",
+      "note": "W9, world part 1: someone shouts for a song by name.",
+      "category": "fans",
+      "areas": ["fans", "live"],
+      "source": "simulation",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "specific",
+      "cooldownDays": 120,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "gigsPlayed": { "min": 4 } },
+          { "triggerGig": { "minReaction": 0.1 } },
+          { "chance": { "p": 0.3 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "song", "selector": "anySong", "args": { "debuted": true } },
+        { "slot": "venue", "selector": "triggerVenue" }
+      ],
+      "consequences": [ { "digest": {} } ],
+      "variants": [
+        {
+          "id": "shouted",
+          "lines": [
+            "Someone at {venue} shouts for {song} between numbers. A request for one of your own songs is a new development.",
+            "Halfway through your set at {venue}, someone calls out the name of {song}. You briefly feel like a band with a greatest hits problem.",
+            "Someone near the front requests {song}. It's nice not to be asked for 'Wonderwall' for a change.",
+            "A voice from the bar at {venue} asks for {song}. Your band has acquired its first unofficial setlist consultant."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-band-in-crowd",
+      "name": "Friends",
+      "note": "W10, world part 1: a local band comes to watch.",
+      "category": "live",
+      "areas": ["live", "relationships"],
+      "source": "simulation",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 120,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "castMember": { "role": "fellowBand", "local": true } },
+          { "triggerGig": { "minReaction": 0 } },
+          { "chance": { "p": 0.3 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "band", "selector": "castBy", "args": { "role": "fellowBand", "local": true, "allowNew": false, "preferFans": true } },
+        { "slot": "venue", "selector": "triggerVenue" }
+      ],
+      "consequences": [ { "meet": { "person": "band" } }, { "warmth": { "person": "band", "by": 0.1 } }, { "digest": {} } ],
+      "variants": [
+        {
+          "id": "at-the-back",
+          "lines": [
+            "{band} were at the back for your set at {venue}. They stayed to the end.",
+            "Half of {band} turned up at {venue} to watch you. The other half sent their love.",
+            "{band} came to {venue} and bought you a drink after. Nice lot."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lent-an-amp",
+      "name": "With a Little Help from My Friends",
+      "note": "W11, world part 1: a local band helps out with gear.",
+      "category": "live",
+      "areas": ["live", "relationships"],
+      "source": "world",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 180,
+      "conditions": {
+        "all": [
+          { "gigsPlayed": { "min": 1 } },
+          { "castMember": { "role": "fellowBand", "local": true, "loyalty": [0.6, 1] } }
+        ]
+      },
+      "subjects": [ { "slot": "band", "selector": "castBy", "args": { "role": "fellowBand", "local": true, "allowNew": false, "loyalty": [0.6, 1] } } ],
+      "consequences": [ { "meet": { "person": "band" } }, { "warmth": { "person": "band", "by": 0.1 } }, { "digest": {} } ],
+      "variants": [
+        {
+          "id": "amp",
+          "lines": [
+            "{band} comes to the rescue when your equipment gives up. You owe them a drink and probably a favour.",
+            "Your gear develops a problem before soundcheck. Someone from {band} produces a working alternative from the back of their car.",
+            "{band} lends your band some kit at short notice. The evening continues with remarkably little administrative fuss."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "promoter-saw-the-set",
+      "name": "I Saw Her Standing There",
+      "note": "W12, world part 1: a local promoter watches a good gig. They remember the band (sets up band nights).",
+      "category": "industry",
+      "areas": ["industry", "relationships"],
+      "source": "simulation",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 120,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "castMember": { "role": "promoter", "local": true } },
+          { "triggerGig": { "minReaction": 0.3, "fromOffer": false } },
+          { "chance": { "p": 0.35 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "promoter", "selector": "castBy", "args": { "role": "promoter", "local": true, "allowNew": false } },
+        { "slot": "venue", "selector": "triggerVenue" }
+      ],
+      "consequences": [ { "meet": { "person": "promoter" } }, { "warmth": { "person": "promoter", "by": 0.15 } }, { "digest": {} } ],
+      "variants": [
+        {
+          "id": "by-the-bar",
+          "lines": [
+            "{promoter} was by the bar at {venue} for your whole set. They took your number.",
+            "Someone said {promoter} was in tonight at {venue}. They clapped. Promoters don't usually clap.",
+            "{promoter} caught your set at {venue} and said to keep in touch."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blogger-at-the-gig",
+      "name": "Dear Prudence",
+      "note": "W13, world part 1: the local blogger writes up a gig.",
+      "category": "media",
+      "areas": ["media", "live"],
+      "source": "simulation",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "positive",
+      "specificity": "broad",
+      "cooldownDays": 120,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "gigsPlayed": { "min": 3 } },
+          { "castMember": { "role": "critic", "local": true } },
+          { "triggerGig": { "minReaction": 0.2 } },
+          { "chance": { "p": 0.25 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "critic", "selector": "castBy", "args": { "role": "critic", "local": true, "allowNew": false } },
+        { "slot": "venue", "selector": "triggerVenue" }
+      ],
+      "consequences": [ { "meet": { "person": "critic" } }, { "digest": {} } ],
+      "variants": [
+        {
+          "id": "write-up",
+          "lines": [
+            "Your set at {venue} gets a mixed but thoughtful review. {critic} reckons your band is worth keeping an eye on.",
+            "A review of your show at {venue} is broadly encouraging, though {critic} thinks there's work to be done.",
+            "{critic} wrote up your gig at {venue}. Mostly nice. They didn't like the drummer's hat.",
+            "Your set at {venue} got a paragraph on {critic}'s blog. 'One to watch', it says.",
+            "{critic} was at {venue}. The blog post is short and friendly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet-night",
+      "name": "Mr. Lonely",
+      "note": "W14, world part 1: a flat gig, and a local band is kind about it.",
+      "category": "setbacks",
+      "areas": ["live", "setbacks", "relationships"],
+      "source": "simulation",
+      "format": "news",
+      "band": "detail",
+      "importance": 1,
+      "tone": "negative",
+      "specificity": "broad",
+      "cooldownDays": 120,
+      "conditions": {
+        "all": [
+          { "trigger": { "kind": "gig" } },
+          { "castMember": { "role": "fellowBand", "local": true } },
+          { "triggerGig": { "maxReaction": -0.2 } },
+          { "chance": { "p": 0.4 } }
+        ]
+      },
+      "subjects": [
+        { "slot": "band", "selector": "castBy", "args": { "role": "fellowBand", "local": true, "allowNew": false } },
+        { "slot": "venue", "selector": "triggerVenue" }
+      ],
+      "consequences": [ { "meet": { "person": "band" } }, { "warmth": { "person": "band", "by": 0.05 } }, { "digest": {} } ],
+      "variants": [
+        {
+          "id": "kind-words",
+          "lines": [
+            "Quiet one at {venue}. {band} said they've had worse, and bought the first round.",
+            "Not your night at {venue}. {band} told you about the time nobody came at all.",
+            "{venue} was flat tonight. {band} said every band gets those. They'd know."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recognised-in-town",
+      "name": "Somebody That I Used to Know",
+      "note": "W15, world part 1: someone recognises a band member out and about.",
+      "category": "fans",
+      "areas": ["fans"],
+      "source": "world",
+      "format": "news",
+      "band": "detail",
+      "importance": 2,
+      "tone": "positive",
+      "specificity": "broad",
+      "oneTime": true,
+      "conditions": {
+        "all": [
+          { "gigsPlayed": { "min": 5 } },
+          { "fansAtLeast": { "count": 60, "where": "home" } }
+        ]
+      },
+      "subjects": [ { "slot": "venue", "selector": "firstVenue" } ],
+      "consequences": [ { "post": {} } ],
+      "variants": [
+        {
+          "id": "at-the-shop",
+          "lines": [
+            "Someone at the corner shop asked if you were in that band from {venue}. You said yes. You've been smiling since.",
+            "On the bus today a stranger said 'you're the band from {venue}'. Not a question.",
+            "Someone recognised you in the queue for coffee. They'd seen you at {venue}."
           ]
         }
       ]

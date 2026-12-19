@@ -68,8 +68,27 @@ namespace BandCareer.Sim
         public Billing BillingOf(CareerState state, GameDate date) => BillingFor(Before(state, date, null));
 
         /// <summary>The other bands on that night, the main one last. Empty for the band's own show. Names only.</summary>
-        public System.Collections.Generic.List<string> AlsoOn(CareerState state, string venueId, GameDate date, Billing billing) =>
-            Letters.Bill(state.Seed, venueId, date, billing == Billing.Opening ? 2 : billing == Billing.Support ? 1 : 0);
+        public System.Collections.Generic.List<string> AlsoOn(CareerState state, string venueId, GameDate date, Billing billing)
+        {
+            var bill = Letters.Bill(state.Seed, venueId, date, billing == Billing.Opening ? 2 : billing == Billing.Support ? 1 : 0);
+            // S4 world part 1: a local band that invited the band to play is on that night's bill, as the main band when the band
+            // opens or supports, before it when the band is the main one.
+            var host = HostBand(state, venueId, date);
+            if (host == null) return bill;
+            if (billing == Billing.Own) return new System.Collections.Generic.List<string> { host };
+            bill[bill.Count - 1] = host;
+            return bill;
+        }
+
+        /// <summary>The name of the local band whose invitation the booked gig there that night came from, or null.</summary>
+        private static string HostBand(CareerState state, string venueId, GameDate date)
+        {
+            if (state.Offers.Count == 0) return null;
+            var b = state.Bookings.FirstOrDefault(x => x.Status != BookingStatus.Cancelled && x.VenueId == venueId && x.Date == date);
+            var o = b == null ? null : state.Offers.FirstOrDefault(x => x != null && x.BookingId == b.Id);
+            var p = o?.PersonId == null ? null : state.Cast.FirstOrDefault(c => c != null && c.Id == o.PersonId.Value);
+            return p != null && p.Role == "fellowBand" ? p.Name : null;
+        }
 
         /// <summary>Gigs played, and booked before that one.</summary>
         private static int Before(CareerState state, GameDate date, int? bookingId) =>

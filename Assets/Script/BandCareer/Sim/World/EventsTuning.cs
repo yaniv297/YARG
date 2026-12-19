@@ -9,8 +9,7 @@ namespace BandCareer.Sim
     public sealed class EventsTuning
     {
         /// <summary>
-        /// The switch. Off = S1-S3 behaviour exactly: the engine never runs and the S4 state stays empty. Off by default until the
-        /// engine (T57) exists; tests use the code default.
+        /// The switch. Off = S1-S3 behaviour exactly: the engine never runs and the S4 state stays empty. Off in code (tests use this default); tuning.json switches it on.
         /// </summary>
         public bool Enabled = false;
         /// <summary>Each frequency band's rhythm: a daily chance of about 1/meanDays times activity, with a minimum gap.</summary>
@@ -55,6 +54,13 @@ namespace BandCareer.Sim
             ["interview"] = new[] { 5, 14 },
             ["releaseIdea"] = new[] { 14, 28 },
             ["decision"] = new[] { 7, 14 },
+            // World part 1, the local scene: ordinary gigs offered by local bands and promoters ("gig": "normal"). At least 8 days,
+            // so an offer that arrives during a week's Continue is still open when it stops.
+            ["localSupport"] = new[] { 10, 24 },
+            ["bandNight"] = new[] { 10, 24 },
+            ["battleOfBands"] = new[] { 14, 28 },
+            ["promoterBack"] = new[] { 14, 35 },
+            ["gigSwap"] = new[] { 8, 12 },
         };
         /// <summary>Spark size words from the spark's own size draw (its quantile): small below Medium, then medium, large, huge.</summary>
         public SparkMagnitudesTuning SparkMagnitudes = new SparkMagnitudesTuning();

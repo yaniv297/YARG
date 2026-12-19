@@ -107,6 +107,7 @@ namespace BandCareer.Sim
             ["deliverSpark"] = DeliverSpark,
             ["holdSpark"] = HoldSpark,
             ["dropSpark"] = DropSpark,
+            ["exposure"] = Exposure,
             // money
             ["cost"] = Cost,
             ["fee"] = Fee,
@@ -292,6 +293,32 @@ namespace BandCareer.Sim
         {
             foreach (var held in HeldFor(fx).ToList()) fx.State.HeldSparks.Remove(held);
         };
+
+        /// <summary>
+        /// A few new people hear a released recording (a local radio play, a blog post): min to max contacts, drawn once, go to its
+        /// pending exposure in one scene and are counted next Monday like word of mouth. The scene is the person's (a presenter's
+        /// or blogger's), else the trigger's, else where the band has most fans. Small numbers: the local scene, not a spark.
+        /// </summary>
+        private static ConsequenceFn Exposure(DataArgs a, CompileScope s)
+        {
+            var r = Amount(a);
+            var recSlot = s.Slot(a, "recording", SubjectKind.Recording, SubjectKind.Song);
+            var personSlot = s.Slot(a, "person", SubjectKind.Person);
+            return fx =>
+            {
+                var x = fx.SlotOr(recSlot, SubjectKind.Recording, SubjectKind.Song);
+                // A song: its released recording people have heard most (a demo of it may come first by id).
+                var rec = x != null && x.Is(SubjectKind.Song)
+                    ? fx.State.Recordings.Where(r => r.SongKey == x.Id && r.IsOut(fx.Today)).OrderByDescending(r => r.TotalListens).ThenBy(r => r.Id).FirstOrDefault()
+                    : fx.Recording(x);
+                if (rec == null || !rec.IsOut(fx.Today)) return;
+                var scene = fx.Person(fx.SlotOr(personSlot, SubjectKind.Person))?.Scene ?? fx.Trigger?.SceneId
+                            ?? fx.State.Fans.Where(kv => kv.Value != null).OrderByDescending(kv => kv.Value.Total).ThenBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => kv.Key).FirstOrDefault()
+                            ?? fx.World.Scenes.FirstOrDefault()?.Id;
+                if (scene == null) return;
+                rec.In(scene).Pending += Draw(fx, "exposure", r);
+            };
+        }
 
         private static IEnumerable<HeldSpark> HeldFor(EventEffects fx) => fx.State.HeldSparks.Where(h => h.EventId == fx.Event.Id);
 

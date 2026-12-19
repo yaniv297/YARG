@@ -179,6 +179,7 @@ namespace BandCareer.Sim
             }
 
             booking.Status = BookingStatus.Cancelled;
+            EventLetDowns.BookingCancelled(next, booking.Id); // S4 T64-lite: a gig from an offer, cancelled, is a let-down with whoever offered it
             var rel = next.VenueWith(booking.VenueId);
             var until = next.Today.AddDays(cooldown);
             if (!rel.RefuseUntil.HasValue || until > rel.RefuseUntil.Value) rel.RefuseUntil = until;

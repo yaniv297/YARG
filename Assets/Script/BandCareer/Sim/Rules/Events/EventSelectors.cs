@@ -32,7 +32,10 @@ namespace BandCareer.Sim
             ["firstVenue"] = (SubjectKind.Venue, FirstVenue),
             ["venue"] = (SubjectKind.Venue, VenueSel),
             ["place"] = (SubjectKind.Place, PlaceSel),
+            ["castVenue"] = (SubjectKind.Venue, CastVenue),
+            ["triggerVenue"] = (SubjectKind.Venue, TriggerVenue),
             ["castBy"] = (SubjectKind.Person, CastBy),
+            ["triggerPerson"] = (SubjectKind.Person, TriggerPerson),
             ["artistAny"] = (SubjectKind.Artist, ArtistAny),
             ["artistFor"] = (SubjectKind.Artist, ArtistFor),
             ["scene"] = (SubjectKind.Scene, SceneSel),
@@ -305,6 +308,30 @@ namespace BandCareer.Sim
             };
         }
 
+        /// <summary>The home venue of a person picked for an earlier slot (`of`): a local band's usual haunt, a promoter's night. Open only.</summary>
+        private static SelectorFn CastVenue(DataArgs a, CompileScope s)
+        {
+            var of = s.Slot(a, "of", SubjectKind.Person) ?? throw a.Fail("needs of (a person slot)");
+            return (ctx, chosen) =>
+            {
+                if (!chosen.TryGetValue(of, out var x) || !int.TryParse(x.Id, out var id)) return Enumerable.Empty<SubjectCandidate>();
+                var p = ctx.State.Cast.FirstOrDefault(c => c != null && c.Id == id);
+                if (p == null || p.LinkedKind != "venue" || p.LinkedId == null) return Enumerable.Empty<SubjectCandidate>();
+                return ctx.World.City.Venues.Any(v => v.Id == p.LinkedId) && ctx.VenueOpen(p.LinkedId)
+                    ? new[] { C(SubjectKind.Venue, p.LinkedId, 1) }
+                    : Enumerable.Empty<SubjectCandidate>();
+            };
+        }
+
+        /// <summary>The venue of the gig that triggered the event (gig-driven archetypes), when it's still open.</summary>
+        private static SelectorFn TriggerVenue(DataArgs a, CompileScope s) => (ctx, chosen) =>
+        {
+            var gig = ctx.TriggerGig;
+            return gig?.VenueId != null && ctx.World.City.Venues.Any(v => v.Id == gig.VenueId) && ctx.VenueOpen(gig.VenueId)
+                ? new[] { C(SubjectKind.Venue, gig.VenueId, 1) }
+                : Enumerable.Empty<SubjectCandidate>();
+        };
+
         /// <summary>A place from the city's places list (record shop, gallery, church...), of one of the kinds when given.</summary>
         private static SelectorFn PlaceSel(DataArgs a, CompileScope s)
         {
@@ -316,8 +343,8 @@ namespace BandCareer.Sim
         // ---- people ----
 
         /// <summary>
-        /// The filter behind castBy and the castMember condition: role, warmth, career step, known (has history with the band) and
-        /// personality ranges (curiosity: [0.6, 1]...). People away from the scene never match.
+        /// The filter behind castBy and the castMember condition: role, warmth, career step, known (has history with the band), local
+        /// (one of the city's local scene, cast.json "locals") and personality ranges (curiosity: [0.6, 1]...). People away from the scene never match.
         /// </summary>
         internal static Func<EventContext, CastMember, bool> CastFilter(DataArgs a, CompileScope s)
         {
@@ -326,11 +353,13 @@ namespace BandCareer.Sim
             var maxWarmth = a.Double("maxWarmth");
             var minStep = a.Int("minStep");
             var known = a.Bool("known");
+            var local = a.Bool("local");
             var ranges = CastTraits.All.Select(t => (t, r: a.Range(t))).Where(x => x.r != null).ToList();
             return (ctx, p) =>
                 (role == null || p.Role == role) && (!p.AwayUntil.HasValue || p.AwayUntil.Value <= ctx.Today) &&
                 (!minWarmth.HasValue || p.Warmth >= minWarmth.Value) && (!maxWarmth.HasValue || p.Warmth <= maxWarmth.Value) &&
                 (!minStep.HasValue || p.Step >= minStep.Value) && (known == null || (p.Events.Count > 0) == known) &&
+                (local == null || (p.Key != null) == local) &&
                 ranges.All(x => p.Personality != null && p.Personality.Trait(x.t) >= x.r[0] && p.Personality.Trait(x.t) <= x.r[1]);
         }
 
@@ -343,14 +372,28 @@ namespace BandCareer.Sim
             var role = s.Role(a, "role", required: true);
             var match = CastFilter(a, s);
             bool allowNew = a.Bool("allowNew", true);
+            bool preferFans = a.Bool("preferFans", false);
             return (ctx, chosen) =>
             {
+                double fans = preferFans ? ctx.State.Fans.Values.Where(f => f != null).Sum(f => (double) f.Total) : 0;
+                // preferFans: people of the scenes where the band's fans are (a local band of the same sound) are likelier.
+                double Fit(CastMember p) => !preferFans || fans <= 0 || p.Scene == null ? 1
+                    : 1 + 2 * (ctx.State.Fans.TryGetValue(p.Scene, out var f) && f != null ? f.Total / fans : 0);
                 var found = ctx.State.Cast.Where(p => p != null && match(ctx, p)).OrderBy(p => p.Id)
-                    .Select(p => C(SubjectKind.Person, p.Id.ToString(), Math.Max(0.1, 1 + p.Warmth))).ToList();
+                    .Select(p => C(SubjectKind.Person, p.Id.ToString(), Math.Max(0.1, 1 + p.Warmth) * Fit(p))).ToList();
                 if (found.Count == 0 && allowNew) found.Add(C(SubjectKind.Person, NewPerson + role, 1));
                 return found;
             };
         }
+
+        /// <summary>The person whose offer the triggering gig came from (the local band that invited the band, the promoter of the night).</summary>
+        private static SelectorFn TriggerPerson(DataArgs a, CompileScope s) => (ctx, chosen) =>
+        {
+            var id = ctx.TriggerOffer?.PersonId;
+            return id.HasValue && ctx.State.Cast.Any(c => c != null && c.Id == id.Value)
+                ? new[] { C(SubjectKind.Person, id.Value.ToString(), 1) }
+                : Enumerable.Empty<SubjectCandidate>();
+        };
 
         // ---- real artists: the active roster only ----
 

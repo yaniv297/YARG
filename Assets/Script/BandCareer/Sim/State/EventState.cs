@@ -231,6 +231,8 @@ namespace BandCareer.Sim
     public sealed class CastMember
     {
         public int Id;
+        /// <summary>A local scene person's cast.json key (they were there from the start); null for someone met through an event.</summary>
+        public string Key;
         /// <summary>A cast.json role id.</summary>
         public string Role;
         public string Name;
@@ -258,7 +260,7 @@ namespace BandCareer.Sim
 
         internal CastMember Copy() => new CastMember
         {
-            Id = Id, Role = Role, Name = Name, Personality = Personality?.Copy(), Step = Step, Career = StateCopy.List(Career, x => x?.Copy()),
+            Id = Id, Key = Key, Role = Role, Name = Name, Personality = Personality?.Copy(), Step = Step, Career = StateCopy.List(Career, x => x?.Copy()),
             LinkedKind = LinkedKind, LinkedId = LinkedId, Scene = Scene, Size = Size, MetOn = MetOn, StepDay = StepDay, AwayUntil = AwayUntil,
             Events = StateCopy.List(Events, x => x), Warmth = Warmth, LetDowns = LetDowns,
         };

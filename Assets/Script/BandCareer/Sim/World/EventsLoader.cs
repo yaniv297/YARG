@@ -101,6 +101,7 @@ namespace BandCareer.Sim
             arch.OneTime = a.Bool("oneTime", false);
             arch.Rare = a.Bool("rare", false);
             arch.Note = a.String("note");
+            arch.Draft = a.Bool("draft", false);
             arch.Family = a.String("family");
             if (arch.Family != null && data.Families.All(f => f.Id != arch.Family)) throw a.Fail("unknown family '" + arch.Family + "'");
             if (arch.Dilemma && arch.Format != EventFormat.Decision) throw a.Fail("a dilemma is a decision");
@@ -139,6 +140,7 @@ namespace BandCareer.Sim
             if (offer != null) arch.Offer = Offer(offer, scope);
             if (arch.Format == EventFormat.Opportunity && arch.Offer == null) throw a.Fail("an opportunity needs an offer");
             if (arch.Format != EventFormat.Opportunity && arch.Offer != null) throw a.Fail("only an opportunity has an offer");
+            if (arch.Offer != null && arch.Offer.Normal && arch.Offer.Venue == null) throw a.Fail("a normal gig offer needs a venue slot");
 
             foreach (var ot in a.Array("options"))
             {
@@ -185,7 +187,7 @@ namespace BandCareer.Sim
 
         private static OfferSpec Offer(DataArgs o, CompileScope scope)
         {
-            var spec = new OfferSpec { Kind = o.Required("kind") };
+            var spec = new OfferSpec { Kind = o.Required("kind"), Normal = o.OneOf("gig", new[] { "normal", "special" }, "special") == "normal" };
             if (!scope.Tuning.Events.Windows.ContainsKey(spec.Kind)) throw o.Fail("offer kind '" + spec.Kind + "' has no window in events.windows");
             spec.Venue = scope.Slot(o, "venue", SubjectKind.Venue);
             spec.Place = scope.Slot(o, "place", SubjectKind.Place);
@@ -250,6 +252,7 @@ namespace BandCareer.Sim
             var root = new DataArgs(JObject.Parse(json), "cast.json");
             root.Int("format");
             root.String("note");
+            root.String("localsNote");
             var data = new CastData();
             foreach (var t in root.Array("roles"))
             {
@@ -289,6 +292,38 @@ namespace BandCareer.Sim
             var n = root.Object("names") ?? throw root.Fail("needs names");
             data.Names = new CastNames { First = n.Strings("first"), Last = n.Strings("last"), BandWords = n.Strings("bandWords"), BandNouns = n.Strings("bandNouns") };
             n.Done();
+            foreach (var t in root.Array("locals"))
+            {
+                var key = (t as JObject)?["key"]?.Type == JTokenType.String ? (string) t["key"] : "(no key)";
+                var l = new DataArgs(t, "cast.json local " + key);
+                var local = new CastLocalDef
+                {
+                    Key = l.Required("key"), City = l.Required("city"), Role = l.Required("role"), Name = l.Required("name"), Scene = l.String("scene"),
+                    Size = l.Int("size", 0), Venue = l.String("venue"), Step = l.Int("step", 0), About = l.String("about"),
+                };
+                if (data.Locals.Any(x => x.Key == local.Key)) throw l.Fail("key used twice");
+                if (data.Locals.Any(x => x.City == local.City && x.Name == local.Name)) throw l.Fail("name used twice in " + local.City);
+                var role = data.Roles.FirstOrDefault(r => r.Id == local.Role) ?? throw l.Fail("unknown role '" + local.Role + "'");
+                if (local.Step < 0 || local.Step >= role.Ladder.Count) throw l.Fail("step " + local.Step + " isn't on the " + role.Id + " ladder");
+                var p = l.Object("personality");
+                if (p != null)
+                {
+                    foreach (var trait in CastTraits.All)
+                    {
+                        var v = p.Double(trait);
+                        if (!v.HasValue) continue;
+                        if (v < 0 || v > 1) throw p.Fail(trait + " isn't within 0-1");
+                        local.Personality[trait] = v.Value;
+                    }
+
+                    p.Done();
+                }
+
+                l.String("note");
+                l.Done();
+                data.Locals.Add(local);
+            }
+
             if (data.Names.First.Count == 0 || data.Names.Last.Count == 0 || data.Names.BandWords.Count == 0 || data.Names.BandNouns.Count == 0)
                 throw n.Fail("every name list needs names");
             root.Done();

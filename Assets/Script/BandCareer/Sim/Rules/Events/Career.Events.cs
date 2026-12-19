@@ -24,6 +24,9 @@ namespace BandCareer.Sim
         public List<Offer> OpenOffers(CareerState state) =>
             state.Offers.Where(o => o != null && o.IsOpen).OrderBy(o => o.Closes.Day).ThenBy(o => o.Id).ToList();
 
+        /// <summary>The deal a normal gig offer at this venue would be booked on if it were accepted today.</summary>
+        public VenueDeal OfferDeal(CareerState state, VenueDef venue) => Deals.Promoted(World, state, venue) ?? Deals.For(World, state, venue);
+
         /// <summary>
         /// Answers an open offer: "accept" or "decline" for an opportunity (accepting a special gig books it on its date, refused with
         /// a plain message when the day has a gig or studio days), or one of a decision's option ids (its consequences run). Declining
@@ -75,6 +78,13 @@ namespace BandCareer.Sim
                 if (InStudio(next, day))
                 {
                     result.Refusal = "You're in the studio on " + day.Spoken(state.Today) + ".";
+                    return new Outcome<OfferAnswer>(state.Clone(), result);
+                }
+
+                var where = offer.Circumstances?.VenueId;
+                if (where != null && VenueClosures.ClosedOn(next, where, day))
+                {
+                    result.Refusal = "The venue is closed on " + day.Spoken(state.Today) + ".";
                     return new Outcome<OfferAnswer>(state.Clone(), result);
                 }
             }

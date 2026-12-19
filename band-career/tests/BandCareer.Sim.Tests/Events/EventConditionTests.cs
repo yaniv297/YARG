@@ -121,6 +121,26 @@ namespace BandCareer.Sim.Tests
                 s => new EventTrigger { Kind = "spark", Size = "small" }, s => new EventTrigger { Kind = "radio" });
             yield return C("sparkSize", "{ \"min\": \"large\" }",
                 s => new EventTrigger { Kind = "spark", Size = "huge" }, s => new EventTrigger { Kind = "spark", Size = "medium" });
+            // world part 1: a good night that came from a support offer, against the same night booked by the band itself
+            yield return C("triggerGig", "{ \"minReaction\": 0.2, \"offerKind\": \"supportSlot\" }",
+                s => OfferGig(s, "supportSlot"), s => OfferGig(s, null));
+            yield return C("chance", "{ \"p\": 0.5 }", s => None(() => s.Today = ChanceDay(s, true)), s => None(() => s.Today = ChanceDay(s, false)));
+        }
+
+        private static EventTrigger OfferGig(CareerState s, string offerKind)
+        {
+            var g = EventWorld.Gig(s, "punk-pub", Day(10));
+            g.Reaction = 0.5;
+            g.BookingId = s.TakeId();
+            if (offerKind != null) s.Offers.Add(new Offer { Id = s.TakeId(), Kind = offerKind, Status = OfferStatus.Accepted, BookingId = g.BookingId });
+            return new EventTrigger { Kind = "gig", GigId = g.Id };
+        }
+
+        /// <summary>The first day from day 1000 whose seeded chance roll (no archetype, no trigger) passes p = 0.5, or fails it.</summary>
+        private static GameDate ChanceDay(CareerState s, bool pass)
+        {
+            for (int d = 1000; ; d++)
+                if (Rng.For(s.Seed, "event", "chance", "", "day", 0, d).NextDouble() < 0.5 == pass) return Day(d);
         }
 
         private static void Single(CareerState s, long aListens, long bListens)

@@ -33,8 +33,9 @@ namespace BandCareer.Game.UI
         {
             item.TitleColor = message.Read ? CareerTheme.Muted : CareerTheme.Amber;
             item.RightColor = message.Read ? CareerTheme.Muted : CareerTheme.Amber;
-            item.Tag = message.Read ? null : "NEW";
-            item.TagColor = message.Read ? (Color?)null : CareerTheme.Amber;
+            bool waiting = OfferScreen.About(message) != null;
+            item.Tag = waiting ? "ANSWER" : message.Read ? null : "NEW";
+            item.TagColor = item.Tag == null ? (Color?)null : CareerTheme.Amber;
         }
 
         private Message Selected => _list?.Selected?.Data as Message;
@@ -59,6 +60,8 @@ namespace BandCareer.Game.UI
                 items.Add(item);
             }
 
+            // An offer that's waiting on an answer is where the inbox opens.
+            _selected ??= items.FirstOrDefault(i => OfferScreen.About(i.Data as Message) != null)?.Key;
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Open;
@@ -78,7 +81,8 @@ namespace BandCareer.Game.UI
 
         public override IEnumerable<CareerButton> Buttons()
         {
-            if (Gig(Selected) != null) yield return new CareerButton(MenuAction.Green, "GigReport", Open);
+            if (OfferScreen.About(Selected) != null) yield return new CareerButton(MenuAction.Green, "AnswerOffer", Open);
+            else if (Gig(Selected) != null) yield return new CareerButton(MenuAction.Green, "GigReport", Open);
             else if (Album(Selected) != null) yield return new CareerButton(MenuAction.Green, "AlbumPage", Open);
             else if (Record(Selected) != null) yield return new CareerButton(MenuAction.Green, "SongPage", Open);
             else if (Venue(Selected) != null) yield return new CareerButton(MenuAction.Green, "SeeVenue", Open);
@@ -127,7 +131,8 @@ namespace BandCareer.Game.UI
         private void Open()
         {
             Read();
-            if (Gig(Selected) is GigRecord gig) LiveScreen.OpenReport(Host, gig);
+            if (OfferScreen.About(Selected) is Offer offer) Host.Go(new OfferScreen(offer.Id));
+            else if (Gig(Selected) is GigRecord gig) LiveScreen.OpenReport(Host, gig);
             else if (Album(Selected) is Release album) Host.Go(new AlbumPageScreen(album.Id));
             else if (Record(Selected) is Recording record) Host.Go(new SongPageScreen(record.Id));
             else if (Venue(Selected) is VenueDef venue) Host.ShowVenue(venue.Id);
@@ -148,6 +153,8 @@ namespace BandCareer.Game.UI
 
             stack.Eyebrow(CareerApp.LongDate(message.Date) + ", Year " + message.Date.Year).Title(message.Title).Space(6f);
             stack.Body(message.Body, CareerTheme.Title);
+            if (OfferScreen.About(message) is Offer offer)
+                stack.Space(16f).Body((offer.GigDate is GameDate day ? "For " + CareerApp.LongDate(day) + ". " : "") + "Answer by " + CareerApp.LongDate(offer.Closes) + ".", CareerTheme.Amber);
         }
     }
 }

@@ -280,7 +280,7 @@ namespace BandCareer.Game.UI
             var state = CareerApp.State;
             float inner = width - 2f * Pad, y = 22f;
             int unread = state.Inbox.Count(m => !m.Read);
-            Ui.Text(panel, "Eyebrow", "Inbox" + (unread > 0 ? " · " + CareerText.Number(unread) + " new" : ""), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
+            Ui.Text(panel, "Eyebrow", "Inbox" + (OfferScreen.Waiting.Count is int w && w > 0 ? " · " + w + " to answer" : unread > 0 ? " · " + CareerText.Number(unread) + " new" : ""), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
                 .rectTransform.Place(Pad, y, inner, 30f);
             y += 42f;
             if (state.Inbox.Count == 0)

@@ -402,7 +402,7 @@ namespace BandCareer.Sim.Tests
             }
 
             var t = WorldLoader.Tuning(Live("tuning.json"));
-            Assert.That(t.Events.Enabled, Is.False, "events stay off until the engine (T57)");
+            Assert.That(t.Events.Enabled, Is.True, "the live file has events on (world part 1); the code default stays off for tests");
             Assert.That(new Tuning().Events.Enabled, Is.False);
             Assert.That(t.Events.MaxOpenOffers, Is.EqualTo(2));
             Assert.That(t.Events.Windows["lastMinute"], Is.EqualTo(new[] { 1, 2 }));
@@ -439,6 +439,26 @@ namespace BandCareer.Sim.Tests
             Assert.That(old.EventLog, Is.Empty);
             Assert.That(old.Roster, Is.Empty);
             Assert.That(old.ClosedOutlets, Is.Empty);
+        }
+
+        [Test]
+        public void LondonsLocalSceneJoinsTheCastOnceWithHomeVenuesThatExist()
+        {
+            var world = LiveWorld(null);
+            var locals = world.Cast.LocalsIn("london").ToList();
+            Assert.That(locals.Count(l => l.Role == "fellowBand"), Is.InRange(5, 8));
+            Assert.That(locals.Count(l => l.Role == "promoter"), Is.EqualTo(3));
+            Assert.That(locals.Count(l => l.Role == "presenter"), Is.EqualTo(1));
+            Assert.That(locals.Count(l => l.Role == "critic"), Is.EqualTo(1));
+            foreach (var l in locals.Where(l => l.Venue != null))
+                Assert.That(world.City.Venues.Any(v => v.Id == l.Venue), l.Key + ": no venue " + l.Venue);
+
+            var s = new CareerState { Seed = 7 };
+            EventCast.EnsureLocals(world, s);
+            EventCast.EnsureLocals(world, s);
+            Assert.That(s.Cast.Count, Is.EqualTo(locals.Count), "added once");
+            Assert.That(s.Cast.Select(p => p.Key), Is.EquivalentTo(locals.Select(l => l.Key)));
+            Assert.That(s.Cast.Where(p => p.Role == "promoter").All(p => p.LinkedKind == "venue" && p.LinkedId != null), Is.True);
         }
 
         [Test]

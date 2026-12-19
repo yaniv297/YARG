@@ -53,6 +53,8 @@ namespace BandCareer.Sim
             // what triggered a simulation-driven event
             ["trigger"] = TriggerIs,
             ["sparkSize"] = SparkSize,
+            ["triggerGig"] = TriggerGig,
+            ["chance"] = Chance,
         };
 
         public static IReadOnlyCollection<string> Names => Registry.Keys;
@@ -370,6 +372,44 @@ namespace BandCareer.Sim
         {
             var kind = a.OneOf("kind", EventTrigger.Kinds) ?? throw a.Fail("needs kind");
             return ctx => ctx.Trigger?.Kind == kind;
+        }
+
+        /// <summary>
+        /// The gig that triggered the event: its crowd's reaction (minReaction, maxReaction, -1..1), how full it was (minFill, 0-1),
+        /// played to the end (default), and whether it came from an offer (fromOffer) of a kind (offerKind).
+        /// </summary>
+        private static Func<EventContext, bool> TriggerGig(DataArgs a, CompileScope s)
+        {
+            var minReaction = a.Double("minReaction");
+            var maxReaction = a.Double("maxReaction");
+            var minFill = a.Double("minFill");
+            var fromOffer = a.Bool("fromOffer");
+            var kind = a.String("offerKind");
+            if (kind != null && !s.Tuning.Events.Windows.ContainsKey(kind)) throw a.Fail("unknown offer kind '" + kind + "'");
+            return ctx =>
+            {
+                var gig = ctx.TriggerGig;
+                if (gig == null || gig.CutShort) return false;
+                if (minReaction.HasValue && gig.Reaction < minReaction.Value) return false;
+                if (maxReaction.HasValue && gig.Reaction > maxReaction.Value) return false;
+                if (minFill.HasValue && (gig.Capacity <= 0 || gig.Attendance < minFill.Value * gig.Capacity)) return false;
+                if (fromOffer == null && kind == null) return true;
+                var offer = ctx.TriggerOffer;
+                if (fromOffer.HasValue && (offer != null) != fromOffer.Value) return false;
+                return kind == null || offer?.Kind == kind;
+            };
+        }
+
+        /// <summary>A seeded roll that passes p of the time (0-1): the same answer for the same archetype, day and trigger.</summary>
+        private static Func<EventContext, bool> Chance(DataArgs a, CompileScope s)
+        {
+            double p = a.Double("p") ?? throw a.Fail("needs p");
+            if (p <= 0 || p >= 1) throw a.Fail("p " + p + " must be between 0 and 1");
+            return ctx =>
+            {
+                var rng = Rng.For(ctx.State.Seed, "event", "chance", ctx.Archetype?.Id ?? "", ctx.Trigger?.Kind ?? "day", ctx.Trigger?.GigId ?? 0, ctx.Today.Day);
+                return rng.NextDouble() < p;
+            };
         }
 
         /// <summary>The triggering spark's size is between min and max (small, medium, large, huge).</summary>

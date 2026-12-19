@@ -137,6 +137,36 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void ALocalBandsInvitationBooksAnOrdinaryGigWithThemOnTheBillAndCancellingIsALetDown()
+        {
+            var c = One(Arch("invite", "[ { \"offer\": {} } ]", "[" + VenueSlot + ", " + PersonSlot + " ]", a =>
+            {
+                a["format"] = "opportunity";
+                a["offer"] = JObject.Parse("{ \"kind\": \"localSupport\", \"gig\": \"normal\", \"venue\": \"venue\", \"person\": \"person\" }");
+            }));
+            var s = Band(c);
+            var host = Person(s, "promoter");
+            host.Role = "fellowBand";
+            host.Name = "The Test Locals";
+            Fire(c, s, "invite", Subjects(("venue", S(SubjectKind.Venue, "punk-pub")), ("person", S(SubjectKind.Person, host.Id))));
+            var o = s.Offers.Single();
+            Assert.That(o.Special, Is.Null, "a normal gig offer has no special spec");
+            Assert.That(o.PersonId, Is.EqualTo(host.Id));
+
+            var ok = c.AnswerOffer(s, o.Id, Career.Accept);
+            var b = ok.State.Bookings.Single(x => x.Id == ok.Value.BookingId);
+            Assert.That(b.Special, Is.Null);
+            Assert.That(b.Deal, Is.Not.Null, "an ordinary gig carries the venue's usual deal");
+            Assert.That(c.AlsoOn(ok.State, b.VenueId, b.Date, Billing.Support), Does.Contain("The Test Locals"));
+
+            var cancelled = c.CancelBooking(ok.State, b.Id).State;
+            Assert.That(cancelled.Offers.Single().Status, Is.EqualTo(OfferStatus.Cancelled));
+            var p = cancelled.Cast.Single(x => x.Id == host.Id);
+            Assert.That(p.LetDowns, Is.EqualTo(1));
+            Assert.That(p.Warmth, Is.LessThan(0));
+        }
+
+        [Test]
         public void DecliningChangesNothingButTheLog()
         {
             var c = One(SupportSlot());
@@ -552,6 +582,7 @@ namespace BandCareer.Sim.Tests
             ["deliverSpark"] = (null, null),
             ["holdSpark"] = (null, null),
             ["dropSpark"] = (null, null),
+            ["exposure"] = ("{ \"exposure\": { \"min\": 10, \"max\": 30 } }", RecordingSlot),
             ["cost"] = ("{ \"cost\": { \"amount\": 5000 } }", ""),
             ["fee"] = ("{ \"fee\": { \"amount\": 50 } }", ""),
             ["turnout"] = ("{ \"turnout\": { \"factor\": 0.2, \"days\": 30 } }", ""),

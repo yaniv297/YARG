@@ -1097,6 +1097,7 @@ namespace YARG.Gameplay
 
             var customSlots = new HashSet<VenueCharacter.CharacterType>();
             var bundlePrefabCache = new Dictionary<string, GameObject>();
+            _careerVenue = venueRoot.GetComponentsInChildren<Transform>(true).Any(t => t.name == "CareerSign");
 
             // Snapshot before we start mutating the hierarchy
             var slots = venueRoot.GetComponentsInChildren<VenueCharacter>(false).ToList();
@@ -1145,6 +1146,24 @@ namespace YARG.Gameplay
             }
 
             return customSlots;
+        }
+
+        private bool _careerVenue;
+
+        /// <summary>
+        /// The official characters as one band: the same faces at every gig, except that a woman singing takes the mic
+        /// and the usual singer takes her guitar. There are four of them, so the keyboard player is the drummer's double.
+        /// </summary>
+        private static string CareerBandmate(VenueCharacter.CharacterType slotType, VocalGender singer)
+        {
+            const string guitarist = "Character/Guitarist", amy = "Character/AmySinger";
+            return slotType switch
+            {
+                VenueCharacter.CharacterType.Vocals => singer == VocalGender.Female ? amy : guitarist,
+                VenueCharacter.CharacterType.Guitar => singer == VocalGender.Female ? guitarist : amy,
+                VenueCharacter.CharacterType.Bass => "Character/YMMSTeto",
+                _ => "Character/Yui",
+            };
         }
 
         /// <summary>
@@ -1239,6 +1258,12 @@ namespace YARG.Gameplay
                 {
                     return (characterPrefab, characterInfo);
                 }
+            }
+
+            // Band Career's own venues only hold stand-in musicians: everybody nobody chose gets a character
+            if (_careerVenue && await GetAddressableCharacter(CareerBandmate(slotType, vocalGender)) is { } bandmate)
+            {
+                return (bandmate, null);
             }
 
             // Only a singer has a gender to fall back to

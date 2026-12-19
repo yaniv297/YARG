@@ -10,6 +10,8 @@ namespace BandCareer.Game.UI
     public sealed class TimePassedScreen : CareerScreen
     {
         private const float DayTime = 0.22f, BoxWidth = 212f, BoxHeight = 190f, Gap = 14f;
+        private const float ListensWidth = 820f, RowHeight = 40f;
+        private const int RowsPerColumn = 9;
 
         private readonly CareerState _before;
         private readonly ContinueResult _result;
@@ -50,7 +52,11 @@ namespace BandCareer.Game.UI
                 Ui.Text(box, "Month", calendar.ToString("MMMM", culture), CareerTheme.Small, ink, TMPro.TextAlignmentOptions.Center).rectTransform.Place(0f, 140f, BoxWidth, 34f);
             }
 
-            if (Done) BuildNews(Ui.Panel(body, "News").Column(0f, width, BoxHeight + 40f), width);
+            if (!Done) return;
+            var songs = Listens();
+            float newsWidth = songs.Count > 0 ? width - ListensWidth - Gap : width;
+            BuildNews(Ui.Panel(body, "News").Column(0f, newsWidth, BoxHeight + 40f), newsWidth);
+            if (songs.Count > 0) BuildListens(Ui.Panel(body, "Listens").Column(newsWidth + Gap, ListensWidth, BoxHeight + 40f), songs);
         }
 
         private void BuildNews(RectTransform panel, float width)
@@ -70,9 +76,44 @@ namespace BandCareer.Game.UI
                 money > 0 ? CareerTheme.Green : (Color?) null);
             stack.Fact("Fans", CareerFans.Count(CareerFans.Total(state)) + (fans == 0 ? "" : fans > 0 ? ", " + fans + " more" : ", " + -fans + " fewer"),
                 fans > 0 ? CareerTheme.Green : (Color?) null);
-            int listens = state.Recordings.Where(CareerRecords.IsOut).Sum(r => r.LastListens);
-            if (listens > 0) stack.Fact("Listens this week", CareerText.Number(listens));
             if (!state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date >= state.Today)) stack.Fact("Gigs", "None booked");
+        }
+
+        /// <summary>Every song that's out and its plays in the last weekly count, on its own and as part of a record; most played first.</summary>
+        private static List<(string Title, long Plays)> Listens()
+        {
+            var state = CareerApp.State;
+            return state.Recordings.Where(CareerRecords.IsOut).GroupBy(r => r.SongKey)
+                .Select(g => (Title: CareerRecords.Song(g.First()).Title, Plays: g.Sum(r => CareerApp.Career.SongPlays(state, r.Id, 1))))
+                .OrderByDescending(s => s.Plays).ThenBy(s => s.Title).ToList();
+        }
+
+        /// <summary>The total, then a line a song, in two columns when one won't hold them.</summary>
+        private void BuildListens(RectTransform panel, List<(string Title, long Plays)> songs)
+        {
+            // Listens are counted on Mondays: without one in these days the numbers are still the week before's.
+            bool counted = Enumerable.Range(1, _result.DaysAdvanced).Any(i => _before.Today.AddDays(i).Calendar.DayOfWeek == System.DayOfWeek.Monday);
+            float width = ListensWidth - 84f;
+            var stack = new CareerStack(panel, 42f, 32f, width);
+            stack.Eyebrow(counted ? "Listens this week" : "Listens last week", CareerTheme.Pink).Title(CareerText.Number((int) songs.Sum(s => s.Plays)));
+
+            bool two = songs.Count > RowsPerColumn;
+            float columnWidth = two ? (width - 40f) / 2f : width;
+            int room = two ? RowsPerColumn * 2 : RowsPerColumn;
+            int shown = songs.Count > room ? room - 1 : songs.Count; // the last place says how many more there are
+            for (int i = 0; i < shown; i++)
+            {
+                float x = 42f + i / RowsPerColumn * (columnWidth + 40f), y = stack.Y + i % RowsPerColumn * RowHeight;
+                var title = Ui.Text(panel, "Song", songs[i].Title, CareerTheme.Body, CareerTheme.Text);
+                title.overflowMode = TMPro.TextOverflowModes.Ellipsis;
+                title.rectTransform.Place(x, y, columnWidth - 110f, 36f);
+                Ui.Text(panel, "Plays", CareerText.Number((int) songs[i].Plays), CareerTheme.Body, CareerTheme.Bright, TMPro.TextAlignmentOptions.TopRight)
+                    .rectTransform.Place(x + columnWidth - 100f, y, 100f, 36f);
+            }
+
+            if (shown < songs.Count)
+                Ui.Text(panel, "More", "and " + (songs.Count - shown) + " more songs", CareerTheme.Small, CareerTheme.Muted)
+                    .rectTransform.Place(42f + columnWidth + 40f, stack.Y + (RowsPerColumn - 1) * RowHeight, columnWidth, 36f);
         }
 
         /// <summary>The messages that came in on those days, newest first.</summary>

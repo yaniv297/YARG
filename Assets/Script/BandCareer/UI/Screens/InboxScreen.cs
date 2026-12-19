@@ -11,7 +11,7 @@ namespace BandCareer.Game.UI
     public sealed class InboxScreen : CareerScreen
     {
         /// <summary>How long a message is on screen before it counts as read, so going past it doesn't.</summary>
-        private const float ReadAfter = 1.5f;
+        private const float ReadAfter = 0.3f;
 
         private string _selected;
         private CareerList _list;

@@ -22,6 +22,8 @@ namespace BandCareer.Game.UI
             public Dictionary<int, List<SlotPlan>> Sets = new Dictionary<int, List<SlotPlan>>();
             /// <summary>Project id -> song keys.</summary>
             public Dictionary<int, List<string>> ToRecord = new Dictionary<int, List<string>>();
+            /// <summary>Nudge id -> the day it was last shown.</summary>
+            public Dictionary<string, int> Nudged = new Dictionary<string, int>();
         }
 
         private static Plans _plans;
@@ -32,6 +34,9 @@ namespace BandCareer.Game.UI
 
         /// <summary>The songs still to record for a record in the works, to be changed in place.</summary>
         public static List<string> ToRecord(int projectId) => For(Current.ToRecord, projectId);
+
+        /// <summary>When each nudge was last shown, to be changed in place.</summary>
+        public static Dictionary<string, int> Nudged => Current.Nudged;
 
         private static List<T> For<T>(Dictionary<int, List<T>> all, int id)
         {
@@ -69,6 +74,7 @@ namespace BandCareer.Game.UI
             _plans ??= new Plans();
             _plans.Sets ??= new Dictionary<int, List<SlotPlan>>();
             _plans.ToRecord ??= new Dictionary<int, List<string>>();
+            _plans.Nudged ??= new Dictionary<string, int>();
             // Only songs the band still plays: everything that uses a set counts on it.
             var songs = CareerApp.State.Repertoire;
             foreach (int id in _plans.Sets.Keys.ToList())
@@ -88,6 +94,7 @@ namespace BandCareer.Game.UI
             {
                 Sets = _plans.Sets.Where(x => x.Value.Count > 0 && booked.Contains(x.Key)).ToDictionary(x => x.Key, x => x.Value),
                 ToRecord = _plans.ToRecord.Where(x => x.Value.Count > 0 && works.Contains(x.Key)).ToDictionary(x => x.Key, x => x.Value),
+                Nudged = _plans.Nudged,
             };
             string text = JsonConvert.SerializeObject(kept);
             if (text == _written) return;
@@ -95,7 +102,7 @@ namespace BandCareer.Game.UI
             try
             {
                 string path = PathOf(_band);
-                if (kept.Sets.Count == 0 && kept.ToRecord.Count == 0 && !File.Exists(path)) return;
+                if (kept.Sets.Count == 0 && kept.ToRecord.Count == 0 && kept.Nudged.Count == 0 && !File.Exists(path)) return;
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 File.WriteAllText(path + ".tmp", text);
                 if (File.Exists(path)) File.Delete(path);

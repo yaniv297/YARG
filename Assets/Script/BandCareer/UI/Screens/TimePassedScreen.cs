@@ -16,6 +16,7 @@ namespace BandCareer.Game.UI
         private readonly CareerState _before;
         private readonly ContinueResult _result;
         private readonly BigStory _story;
+        private readonly Nudge _nudge;
         private float _startedAt = -1f;
         private int _shown = -1;
 
@@ -27,6 +28,8 @@ namespace BandCareer.Game.UI
             _before = before;
             _result = result;
             _story = CareerBigNews.Since(before);
+            // Not on the night of a gig: the gig is the thing to do.
+            _nudge = result.BookingId == null ? CareerNudges.Pick() : null;
         }
 
         private bool Done => _shown >= _result.DaysAdvanced;
@@ -67,8 +70,9 @@ namespace BandCareer.Game.UI
             if (gig != null) stack.Eyebrow("Tonight", CareerTheme.Pink).Title(CareerText.WhereName(gig));
             else stack.Eyebrow(CareerApp.LongDate(state.Today), CareerTheme.Pink).Title(News.Count > 0 ? "What happened" : "Nothing much happened");
 
-            foreach (var m in News.Take(4)) stack.Heading(m.Title);
-            if (News.Count > 4) stack.Small("and " + (News.Count - 4) + " more in the inbox");
+            int room = _nudge == null ? 4 : 2; // the idea takes two headlines' room
+            foreach (var m in News.Take(room)) stack.Heading(m.Title);
+            if (News.Count > room) stack.Small("and " + (News.Count - room) + " more in the inbox");
             stack.Space(10f);
 
             int money = state.Funds - _before.Funds, fans = CareerFans.Total(state) - CareerFans.Total(_before);
@@ -77,6 +81,10 @@ namespace BandCareer.Game.UI
             stack.Fact("Fans", CareerFans.Count(CareerFans.Total(state)) + (fans == 0 ? "" : fans > 0 ? ", " + fans + " more" : ", " + -fans + " fewer"),
                 fans > 0 ? CareerTheme.Green : (Color?) null);
             if (!state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date >= state.Today)) stack.Fact("Gigs", "None booked");
+
+            if (_nudge == null) return;
+            stack.Space(14f).Eyebrow("An idea", CareerTheme.Pink).Body(_nudge.Text, CareerTheme.Bright);
+            CareerNudges.Said(_nudge);
         }
 
         /// <summary>Every song that's out and its plays in the last weekly count, on its own and as part of a record; most played first.</summary>
@@ -133,6 +141,7 @@ namespace BandCareer.Game.UI
             yield return new CareerButton(MenuAction.Green, "CarryOn", Leave);
             if (Out is Release r)
                 yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Replace(CareerAlbums.IsAlbum(r) ? PromoteScreen.ForRecord(r.Id) : new PromoteScreen(r.ASide)));
+            if (_nudge != null) yield return new CareerButton(MenuAction.Orange, _nudge.ButtonKey, () => { Host.Back(); _nudge.Open(Host); });
             if (News.Count > 0) yield return new CareerButton(MenuAction.Yellow, "ReadInbox", () => Host.Replace(new InboxScreen()));
             if (_result.Reason == StopReason.WeekPassed) yield return new CareerButton(MenuAction.Start, "AnotherWeek", Host.ContinueTime);
         }

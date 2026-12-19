@@ -125,6 +125,7 @@
     "wRecog": 0.03,
     "wAttach": 0.25,
     "wEarned": 0.2,
+    "goodFitLift": 1.5,
     "luckFadePlays": 4,
     "devotedWarmth": 0.05,
     "establishedWarmth": 0.025,

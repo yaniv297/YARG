@@ -131,6 +131,7 @@ namespace BandCareer.Sim
 
                 double noise = Rng.For(state.Seed, "reaction", crowd.VenueId, state.Today.Day, perf.SongKey, i).Signed(t.ReactionNoise);
                 double fitTerm = t.WFit * Saturate(fit, t.FitKnee);
+                if (fitTerm > 0 && execution >= 0) fitTerm *= t.GoodFitLift; // rough playing earns no lift
                 double earned = t.WEarned * done * (0.5 + 0.5 * Math.Max(0, Math.Min(1, fit / 0.4)));
                 double baseReaction = fitTerm + earned + resonance + execution + newMaterial + noise + warmth + atmosphere;
                 double total = Clamp(baseReaction + familiar + devotedWarmth + recentAlbum);

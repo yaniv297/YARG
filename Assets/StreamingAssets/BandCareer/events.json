@@ -760,7 +760,7 @@
     },
     {
       "id": "gig-swap",
-      "name": "Swap Meet",
+      "name": "A Night in Return",
       "note": "W5, world part 1: after a good support night, the local band returns the favour at their usual venue. A normal gig.",
       "category": "live",
       "areas": ["live", "relationships"],
@@ -790,7 +790,7 @@
           "id": "return-favour",
           "lines": [
             "{band} enjoyed that. They want to do it again at {venue}, with the bill the other way round if it fits.",
-            "Gig swap? {band} will share their night at {venue} with you.",
+            "An extra gig for you: {band} will share their night at {venue}. You give nothing up.",
             "{band} say you were a good fit. Another night together, this time at {venue}."
           ]
         }

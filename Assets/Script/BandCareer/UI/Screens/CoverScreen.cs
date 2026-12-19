@@ -30,7 +30,10 @@ namespace BandCareer.Game.UI
         {
             _projectId = projectId;
             _single = single;
+            // Pictures only; a design is used just where there are no pictures to offer.
             _artwork = Current ?? CareerCover.Default(DrawId);
+            var first = CoverPictures.Categories.FirstOrDefault();
+            if (first != null && !CareerCover.IsPhoto(_artwork) && Current == null) _artwork = CareerCover.Photo(first.Pictures[0].Id);
             _selected = CareerCover.TryDesign(_artwork, out int style, out _palette, out _number) ? StyleKey(style)
                 : CareerCover.IsPhoto(_artwork) && CoverPictures.Find(CareerCover.PhotoId(_artwork)) is { } picture ? CategoryKey(picture.Category)
                 : _artwork;
@@ -56,10 +59,14 @@ namespace BandCareer.Game.UI
         {
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
             _detail = Ui.DetailPanel(body);
-            var items = new List<ListItem> { ListItem.Heading("Designs", "Colours") };
-            for (int i = 0; i < CareerCover.Styles.Length; i++)
-                items.Add(new ListItem { Key = StyleKey(i), Data = i, Title = CareerCover.Styles[i], Right = CareerCover.ColourName(_palette) });
+            var items = new List<ListItem>();
             var categories = CoverPictures.Categories;
+            if (categories.Count == 0)
+            {
+                items.Add(ListItem.Heading("Designs", "Colours"));
+                for (int i = 0; i < CareerCover.Styles.Length; i++)
+                    items.Add(new ListItem { Key = StyleKey(i), Data = i, Title = CareerCover.Styles[i], Right = CareerCover.ColourName(_palette) });
+            }
             if (categories.Count > 0)
             {
                 items.Add(ListItem.Heading("Pictures", CareerText.Number(categories.Sum(c => c.Pictures.Count))));

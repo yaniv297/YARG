@@ -95,6 +95,35 @@ namespace BandCareer.Game.UI
             return rounded == 0 ? "about even" : "about " + CareerApp.Money(Math.Abs(rounded)) + (rounded > 0 ? " up" : " down");
         }
 
+        /// <summary>
+        /// What to do about the deal on offer, for a band that draws what this one does: take it, go through the promoter, or
+        /// leave the room for later. Reads the estimate's own figures and changes nothing.
+        /// </summary>
+        public static string Advice(GigEstimate estimate, VenueDef venue)
+        {
+            var own = estimate.Deal;
+            var promoted = estimate.Promoter;
+            if (own.Kind == DealKinds.Flat)
+                return estimate.Expected >= 0 ? "A fair deal for a band your size: a set fee, and nothing to gamble." : null;
+
+            // How many through the door pay for the night, merch included at the expected crowd's rate a head.
+            int expected = estimate.ExpectedAttendance;
+            double merchAHead = expected <= 0 ? 0 : (estimate.Expected + own.Costs - own.Pays(expected)) / (double) expected;
+            int needed = 0;
+            while (needed <= venue.Capacity && own.Pays(needed) + merchAHead * needed < own.Costs) needed++;
+            string breakEven = needed > venue.Capacity
+                ? "On your own this can't pay for itself, even full."
+                : "On your own you need about " + Number(needed) + " in to break even; expect about " + Number(expected) + ".";
+
+            bool canRisk = estimate.Affordable && estimate.Expected >= 0;
+            if (promoted == null) return canRisk ? "A fair deal for your size. " + breakEven : "Too big for the band yet. " + breakEven;
+            if (!canRisk) return "Go through the promoter. " + breakEven;
+            // Carrying the risk has to be worth something: a fifth of what's at stake, and never under £20.
+            return estimate.Expected - promoted.Expected < Math.Max(20, estimate.MaxLoss / 5)
+                ? "Go through the promoter: on your own you'd risk " + CareerApp.Money(estimate.MaxLoss) + " to make little more."
+                : "Worth taking on yourselves. " + breakEven;
+        }
+
         /// <summary>The figures a gig is decided on: the deal, the crowd and the money.</summary>
         public static void Estimate(CareerStack stack, GigEstimate estimate, VenueDef venue)
         {

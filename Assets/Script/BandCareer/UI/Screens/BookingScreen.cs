@@ -130,6 +130,7 @@ namespace BandCareer.Game.UI
 
             stack.Eyebrow(CareerText.Room(_venue)).Title(CareerApp.LongDate(night.Date));
             if (_refusal != null && _refusalKey == _selected) stack.Heading("Not yet", CareerTheme.Amber).Quote(_refusal).Space(8f);
+            else if (CareerText.Advice(night.Estimate, _venue) is string advice) stack.Body(advice, CareerTheme.Bright).Space(4f);
             CareerText.Estimate(stack, night.Estimate, _venue);
             int slot = Slot(night), chosen = Chosen(night);
             stack.Fact("Set length", chosen < slot ? chosen + " minutes of a " + slot + "-minute slot" : slot + " minutes");

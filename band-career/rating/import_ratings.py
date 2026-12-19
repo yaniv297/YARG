@@ -56,7 +56,7 @@ def main():
     rated = {}
 
     aliases = {"sing_along_potential": "sing_along", "recording_note": "note"}
-    extras = {"artist", "title", "confidence", "note", DEMANDS}
+    extras = {"artist", "title", "confidence", "note", DEMANDS, "tags", "tags_confidence"}
     for path in sorted(REPLIES.glob("*.csv"), key=lambda p: (p.stem.endswith(ADD_ON_SUFFIXES), p.name)):
         table = read_reply(path)
         head = [aliases.get(h.strip(), h.strip()) for h in table[0]] if table else []

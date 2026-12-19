@@ -7,7 +7,7 @@ namespace BandCareer.Sim
     /// <summary>How crowds take songs (S1-rules 4.6). Pure: never changes the state or the crowd it is given.</summary>
     public static class Reception
     {
-        public static SongReaction React(World world, CareerState state, Crowd crowd, SongPerformance perf, double minutes)
+        public static SongReaction React(World world, CareerState state, Crowd crowd, SongPerformance perf, double minutes, bool closer = false)
         {
             if (perf.Outcome == SlotOutcome.NotReached)
                 throw new InvalidOperationException("A song that was not reached has no reaction.");
@@ -37,7 +37,7 @@ namespace BandCareer.Sim
             var library = entry != null ? entry.Song : world.Songs.Song(perf.SongKey);
             var profile = library != null ? world.Songs.Profile(library) : world.Songs.Profile(perf.SongKey);
 
-            double resonance = Resonance.LiveNow(state.Seed, perf.SongKey, entry?.TimesPlayed ?? 0, t);
+            double resonance = Resonance.LiveNow(state.Seed, perf.SongKey, (entry?.TimesPlayed ?? 0) + (entry?.TimesSimulated ?? 0), t);
             double execution = ExecutionOf(t.Execution, perf);
             double boost = NewBandBoost(t.Execution, state.Gigs.Count);
             if (execution > 0 && boost > 0)
@@ -56,7 +56,7 @@ namespace BandCareer.Sim
             if (atmosphere != 0) bd.Add("atmosphere", atmosphere, "how full the room is");
             double expects = StrangersExpect(world, crowd); // T139
             // What the band has done with the song: playing it, pushing it, playing it well.
-            double plays = Math.Min(1, (entry?.TimesPlayed ?? 0) / 8.0);
+            double plays = Math.Min(1, ((entry?.TimesPlayed ?? 0) + (entry?.TimesSimulated ?? 0)) / 8.0);
             double pushed = released == null ? 0 : Math.Min(1, released.Popularity / 100);
             double well = entry == null || entry.Recent.Count == 0 ? 0.5 : Math.Max(0, Math.Min(1, (entry.Recent.Average(x => x.Percent) - 0.8) / 0.2));
             double done = (plays + pushed) / 2 * (0.5 + 0.5 * well);
@@ -127,13 +127,15 @@ namespace BandCareer.Sim
 
                 // A big song (epic, intense, wide in its dynamics) isn't a bad fit just for standing out: on the night it wins
                 // over any room that has nothing real against it.
-                if (big > 0 && fit > -0.1 && fit < BigFit) fit += (BigFit - fit) * big;
+                // A crowd that already likes it loves it for being big.
+                double reach = BigFit + BigFitLoved * Math.Max(0, Math.Min(1, fit / BigFit));
+                if (big > 0 && fit > -0.1 && fit < reach) fit += (reach - fit) * big;
 
                 double noise = Rng.For(state.Seed, "reaction", crowd.VenueId, state.Today.Day, perf.SongKey, i).Signed(t.ReactionNoise);
                 double fitTerm = t.WFit * Saturate(fit, t.FitKnee);
                 if (fitTerm > 0 && execution >= 0) fitTerm *= t.GoodFitLift; // rough playing earns no lift
                 double earned = t.WEarned * done * (0.5 + 0.5 * Math.Max(0, Math.Min(1, fit / 0.4)));
-                double baseReaction = fitTerm + earned + resonance + execution + newMaterial + noise + warmth + atmosphere;
+                double baseReaction = (closer && fit > -0.1 ? BigCloser * big : 0) + fitTerm + earned + resonance + execution + newMaterial + noise + warmth + atmosphere;
                 double total = Clamp(baseReaction + familiar + devotedWarmth + recentAlbum);
 
                 result.Segments.Add(new SegmentReaction { Segment = seg, Base = baseReaction, Familiar = familiar, Total = total });
@@ -163,7 +165,7 @@ namespace BandCareer.Sim
         }
 
         /// <summary>The fit a thoroughly big song gets at the least, in a room with nothing against it.</summary>
-        private const double BigFit = 0.35;
+        private const double BigFit = 0.35, BigFitLoved = 0.4, BigCloser = 0.1;
 
         /// <summary>
         /// The new-band boost on good playing for a band that has played <paramref name="gigsBefore"/> gigs: full for the first

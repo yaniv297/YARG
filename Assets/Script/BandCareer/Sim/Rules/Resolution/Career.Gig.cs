@@ -188,7 +188,7 @@ namespace BandCareer.Sim
                 }
                 else
                 {
-                    line.Reaction = Reception.React(World, state, crowd, line.Performance, SongMinutes(entry));
+                    line.Reaction = Reception.React(World, state, crowd, line.Performance, SongMinutes(entry), i == plan.Slots.Count - 1);
                     var p = slotsPart.Add("#" + line.Position + " " + entry.Song.Title, line.Reaction.Reaction,
                         line.Performance.Outcome + (slot.Mode == SlotMode.Sim ? " (sim)" : ""));
                     p.Parts.Add(line.Reaction.Breakdown);

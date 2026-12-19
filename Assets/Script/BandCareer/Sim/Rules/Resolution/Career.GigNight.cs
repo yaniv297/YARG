@@ -37,7 +37,7 @@ namespace BandCareer.Sim
                     SongKey = slot.SongKey,
                     Title = entry?.Song.Title ?? slot.SongKey,
                     Mode = slot.Mode,
-                    Tonight = slot.Mode == SlotMode.Sim ? HowItWillGoDown(state, plan.BookingId, slot.SongKey) : null,
+                    Tonight = slot.Mode == SlotMode.Sim ? HowItWillGoDown(state, plan.BookingId, slot.SongKey, i == plan.Slots.Count - 1) : null,
                 });
             }
 
@@ -49,7 +49,7 @@ namespace BandCareer.Sim
         /// is seeded by the state, the song and the day, so it's the same take). Null when it can't be told: no gig at a
         /// venue today, or the song can't be simulated.
         /// </summary>
-        public SongTonight HowItWillGoDown(CareerState state, int bookingId, string songKey)
+        public SongTonight HowItWillGoDown(CareerState state, int bookingId, string songKey, bool closer = false)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
             if (songKey == null || !state.Repertoire.TryGetValue(songKey, out var entry)) return null;
@@ -61,10 +61,11 @@ namespace BandCareer.Sim
 
             var perf = Reception.Simulate(World, state, entry);
             var crowd = Attendance.Compute(World, state, venue, state.Today, false);
-            var reaction = Reception.React(World, state, crowd, perf, SongMinutes(entry));
+            var reaction = Reception.React(World, state, crowd, perf, SongMinutes(entry), closer);
             return new SongTonight
             {
                 SongKey = songKey,
+                FansKnow = FansKnow(state, songKey, reaction.Reaction),
                 Outcome = perf.Outcome,
                 Reaction = reaction.Reaction,
                 Band = Words.ReactionBandOf(Tuning.Words, reaction.Reaction),
@@ -101,11 +102,12 @@ namespace BandCareer.Sim
         /// The vibe after one more song with this reaction, by the gig's own mood rule. <paramref name="heardBefore"/> counts
         /// the songs already told (0 = the opener). A null reaction (a song nobody could tell) leaves the vibe where it was.
         /// </summary>
-        public static double After(SetOrderTuning t, double vibe, int heardBefore, double? reaction)
+        public static double After(SetOrderTuning t, double vibe, int heardBefore, double? reaction, bool fansKnow = false)
         {
             if (reaction == null) return vibe;
             double mood = SetOrder.MoodAfter(t, vibe - Start + t.MoodStart, reaction.Value, heardBefore == 0);
-            return Math.Max(0, Math.Min(1, Start + mood - t.MoodStart));
+            double after = Math.Max(0, Math.Min(1, Start + mood - t.MoodStart));
+            return fansKnow ? Math.Max(vibe, after) : after;
         }
 
         /// <summary>

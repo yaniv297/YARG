@@ -30,6 +30,8 @@ namespace BandCareer.Game.UI
         private readonly List<string> _ideas;
         private readonly Action<string> _picked;
         private int _page;
+        /// <summary>For an idea out of the lyrics, the song it's sung in.</summary>
+        private readonly Dictionary<string, string> _from = new();
         private string _selected;
         private CareerList _list;
 
@@ -46,14 +48,18 @@ namespace BandCareer.Game.UI
         }
 
         /// <param name="picked">Called with the name, after this screen has closed.</param>
-        public static NameScreen ForRecord(string eyebrow, Action<string> picked)
+        public static NameScreen ForRecord(string eyebrow, Action<string> picked, IEnumerable<string> songKeys = null)
         {
             var state = CareerApp.State;
             var taken = new HashSet<string>(state.Projects.Where(p => p.HasName()).Select(p => p.Title), StringComparer.OrdinalIgnoreCase);
             // The same band sees them in the same order, and another band in another.
             var random = new System.Random((int) (state.Seed % int.MaxValue));
             var ideas = Titles.OrderBy(_ => random.Next()).ToList().Prepend(state.BandName).Where(t => !taken.Contains(t));
-            return new NameScreen("What's it called?", eyebrow, "What's the record called?", ideas, picked);
+            var sung = CareerLyricNames.From(songKeys ?? Enumerable.Empty<string>(), random.Next()).Where(x => !taken.Contains(x.Name)).ToList();
+            var screen = new NameScreen("What's it called?", eyebrow, "What's the record called?",
+                sung.Select(x => x.Name).Concat(ideas), picked);
+            foreach (var x in sung) screen._from[x.Name] = "From " + x.Song;
+            return screen;
         }
 
         public static NameScreen ForEra(IEnumerable<string> records, Action<string> picked)
@@ -72,7 +78,7 @@ namespace BandCareer.Game.UI
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
             var items = new List<ListItem> { new ListItem { Key = TypeKey, Title = "Type it in", TitleColor = CareerTheme.Green }, ListItem.Heading("Or one of these") };
             items.AddRange(Enumerable.Range(0, Math.Min(PageSize, _ideas.Count)).Select(i => _ideas[(_page * PageSize + i) % _ideas.Count])
-                .Select(name => new ListItem { Key = "idea:" + name, Title = char.ToUpperInvariant(name[0]) + name.Substring(1), Data = name }));
+                .Select(name => new ListItem { Key = "idea:" + name, Title = char.ToUpperInvariant(name[0]) + name.Substring(1), Data = name, Sub = _from.TryGetValue(name, out var song) ? song : null }));
             _list.SetItems(items, _selected ?? items[items.Count > 2 ? 2 : 0].Key);
             _list.SelectionChanged += () => _selected = _list.Selected?.Key;
             _list.Confirmed += Confirm;

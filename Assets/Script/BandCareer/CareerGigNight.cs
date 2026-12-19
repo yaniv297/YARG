@@ -97,7 +97,7 @@ namespace BandCareer.Game
             if (!HalfwayTold) Say(GigNightWords.During(Before, BookingId, song.SongKey, band, _used));
             HalfwayTold = true;
             if (GigNightWords.End(Before, BookingId, song.SongKey, band, _used) is string end) Say(end);
-            Vibe = GigVibe.After(global::BandCareer.Game.UI.CareerApp.World.Tuning.Reception.SetOrder, Vibe, Heard.Count(b => b != null), song.Tonight?.Reaction);
+            Vibe = GigVibe.After(global::BandCareer.Game.UI.CareerApp.World.Tuning.Reception.SetOrder, Vibe, Heard.Count(b => b != null), song.Tonight?.Reaction, song.Tonight?.FansKnow == true);
             Heard.Add(band);
             Phase = NightPhase.Reveal;
         }

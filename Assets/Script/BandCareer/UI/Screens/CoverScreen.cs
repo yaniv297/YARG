@@ -5,6 +5,7 @@ using BandCareer.Sim;
 using UnityEngine;
 using YARG.Core.Input;
 using YARG.Helpers;
+using YARG.Menu.Persistent;
 
 namespace BandCareer.Game.UI
 {
@@ -97,6 +98,13 @@ namespace BandCareer.Game.UI
         }
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
+
+        // A single doesn't go out bare: no leaving until it has a cover.
+        public override void Back()
+        {
+            if (_single && Single.Artwork == null) ToastManager.ToastWarning("Choose a cover for the single first.");
+            else base.Back();
+        }
         public override void Tick() => _list?.Tick();
 
         private void Change(int palette, int number)

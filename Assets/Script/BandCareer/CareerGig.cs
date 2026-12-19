@@ -186,7 +186,7 @@ namespace BandCareer.Game
                     SongTonight tonight = null;
                     try
                     {
-                        tonight = CareerApp.Career.HowItWentDown(night.Before, night.BookingId, take);
+                        tonight = CareerApp.Career.HowItWentDown(night.Before, night.BookingId, take, night.At == night.Songs.Count - 1);
                     }
                     catch (Exception e)
                     {
@@ -302,7 +302,7 @@ namespace BandCareer.Game
             {
                 info.AnyHuman = take.AnyHuman;
                 info.Mastery = RepertoireRules.Projected(state, take, CareerApp.World.Tuning, true);
-                var tonight = CareerApp.Career.HowItWentDown(state, _bookingId, take);
+                var tonight = CareerApp.Career.HowItWentDown(state, _bookingId, take, position + 1 == count);
                 info.Crowd = tonight != null ? info.Title + " " + tonight.Words + "." : null;
             }
 

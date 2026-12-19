@@ -97,6 +97,7 @@ namespace BandCareer.Game.UI
             string more = _offer != null ? CareerText.Room(_offer.Venue) + " · " + CareerText.Audience(_offer.Venue)
                 : Next == null && gigs.Count == 0 && CareerText.IsShort(songs, CareerText.FirstSetMinutes * 60.0)
                 ? "All its songs together last " + CareerApp.Count((int) Math.Round(songs / 60.0), "minute") + ". A first gig is " + CareerText.FirstSetMinutes + "."
+                : RecordStep() is string record ? record
                 : Next == null && NextStep() is string step ? step
                 : _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
                 : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + (_diary[1].Gig == null ? " comes out" : " is") + " the same day.";
@@ -126,6 +127,15 @@ namespace BandCareer.Game.UI
             var answer = CareerApp.Save.Run("book", s => CareerApp.Career.RequestBooking(s, _offer.Venue.Id, _offer.FirstDate.Value)).Value;
             if (!answer.Accepted) Host.GoTab(CareerTab.Live);
             else Redraw();
+        }
+
+        /// <summary>A record in the works that's big enough to finish, and the one thing to do about it.</summary>
+        private static string RecordStep()
+        {
+            var p = CareerApp.State.Projects.FirstOrDefault(x => x.Status == ProjectStatus.InDevelopment && x.Tracks.Count > 0 && CareerAlbums.WhyNotFinished(x) == null);
+            if (p == null) return null;
+            string size = CareerApp.Count(p.Tracks.Count, "song");
+            return p.HasName() ? p.Title + " has " + size + ": enough to finish. Pick its date." : "Your record has " + size + ": enough to finish. Name it and pick a date.";
         }
 
         /// <summary>With nothing in the diary: where the band has got to, so it's clear what's open to it now. Null once it's past the first steps.</summary>

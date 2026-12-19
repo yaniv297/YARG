@@ -81,7 +81,8 @@ namespace BandCareer.Game.UI
 
             // It comes out with a name: asked for now, and saved with the date in one go.
             Host.Go(NameScreen.ForRecord("Records · " + Project.DisplayName(), name => Done(CareerApp.Save.Run("finish record", s =>
-                CareerApp.Career.FinalizeProject(CareerApp.Career.RenameProject(s, _projectId, name).State, _projectId, date)).Value, date)));
+                CareerApp.Career.FinalizeProject(CareerApp.Career.RenameProject(s, _projectId, name).State, _projectId, date)).Value, date),
+                Project.Tracks.Select(id => CareerRecords.Recording(id).SongKey).ToList()));
         }
 
         private void Done(Release release, GameDate date)

@@ -256,7 +256,7 @@ namespace BandCareer.Game.UI
                     {
                         CareerApp.Save.Run("name record", s => CareerApp.Career.RenameProject(s, _projectId, name));
                         Redraw();
-                    }));
+                    }, Project.Tracks.Select(id => CareerRecords.Recording(id).SongKey).ToList()));
                     break;
                 case FormatKey:
                     var other = Project.Format == ReleaseKind.EP ? ReleaseKind.Album : ReleaseKind.EP;

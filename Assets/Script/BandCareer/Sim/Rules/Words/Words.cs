@@ -30,6 +30,8 @@ namespace BandCareer.Sim
         public string Headline;
         /// <summary>One short paragraph.</summary>
         public string Body;
+        /// <summary>The same night in fifteen to twenty-five words, for the glance view and the inbox.</summary>
+        public string Short;
         public List<SongCrowdLine> Songs = new List<SongCrowdLine>();
     }
 
@@ -165,6 +167,7 @@ namespace BandCareer.Sim
             if (r.CutShort) parts.Add(Say(WordTemplates.CutShort));
 
             text.Body = string.Join(" ", parts);
+            text.Short = ShortReport(state, r, band, t);
 
             var tonight = new List<string>();
             foreach (var slot in r.Slots)
@@ -177,6 +180,25 @@ namespace BandCareer.Sim
             }
 
             return text;
+        }
+
+        private static readonly string[] ShortNights =
+        {
+            "They went wild from the first chorus and wouldn't let you leave.",
+            "The crowd was on your side and stayed there all night.",
+            "A solid night, with plenty of heads nodding and a few people dancing.",
+            "They listened politely, clapped when they should and never quite got going.",
+            "It was hard work out there, and the bar got more attention.",
+            "Nobody was having it tonight, not even your mates at the back.",
+        };
+
+        /// <summary>The night in fifteen to twenty-five words: how the crowd took it and the song they liked best.</summary>
+        private static string ShortReport(CareerState state, GigResult r, ReactionBand band, WordsTuning t)
+        {
+            var best = r.Slots.Where(s => s.Reaction != null && s.Performance.Outcome != SlotOutcome.Skipped)
+                .OrderByDescending(s => s.Reaction.Reaction).ThenBy(s => s.Position).FirstOrDefault();
+            if (best == null) return "Nothing got played tonight, so there's not much to tell. Best to make the next one count.";
+            return ShortNights[(int) band] + " " + TitleOf(state, best.SongKey) + (best.Reaction.Reaction >= t.ReactionFine ? " got the biggest cheer." : " came off best.");
         }
 
         /// <summary>

@@ -73,7 +73,7 @@ namespace BandCareer.Game.UI
             if (made != null)
             {
                 var news = CareerAnnouncements.News(made);
-                stack.Eyebrow("Announced " + CareerText.DateAndYear(made.Date), CareerTheme.Cyan).Title(news?.Title).Quote(news?.Body).Space(10f);
+                stack.Eyebrow("Announced " + CareerText.DateAndYear(made.Date), CareerTheme.Cyan).Title(news?.Title).Quote(news?.Body).Names(news?.Body).Space(10f);
                 stack.Fact("People will wait until", CareerText.DateAndYear(made.ExpiresOn));
                 return;
             }

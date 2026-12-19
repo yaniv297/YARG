@@ -78,8 +78,8 @@ namespace BandCareer.Sim
 
     public sealed class EventBandsTuning
     {
-        public EventBandTuning Detail = new EventBandTuning { MeanDays = 21, MinGapDays = 10 };
-        public EventBandTuning Meaningful = new EventBandTuning { MeanDays = 42, MinGapDays = 21 };
+        public EventBandTuning Detail = new EventBandTuning { MeanDays = 14, MinGapDays = 7 };
+        public EventBandTuning Meaningful = new EventBandTuning { MeanDays = 18, MinGapDays = 10 };
         public EventBandTuning Major = new EventBandTuning { MeanDays = 365, MinGapDays = 150 };
         public EventBandTuning Extraordinary = new EventBandTuning { MeanDays = 3650, MinGapDays = 730 };
 

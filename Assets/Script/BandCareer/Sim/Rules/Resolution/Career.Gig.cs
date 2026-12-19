@@ -506,8 +506,8 @@ namespace BandCareer.Sim
             var extra = new List<string>();
             if (result.SungBackSong != null) extra.Add(LiveReleaseWords.SungBackLine(next, record.Id, result.SungBackSong));
             foreach (var key in result.CaughtOnDebuts) extra.Add(LiveReleaseWords.FirstPlayCaughtOnLine(next, record.Id, key));
-            if (extra.Count > 0) report.Body = string.Join(" ", new[] { report.Body }.Concat(extra));
-            Post(next, "gig", report.Headline, report.Body, record.Id);
+            if (extra.Count > 0) report.Short = string.Join(" ", new[] { report.Short }.Concat(extra));
+            Post(next, "gig", report.Headline, report.Short, record.Id);
             if (repNewlyDamaged)
             {
                 var msg = Words.RepDamaged(World, next, record.Id);

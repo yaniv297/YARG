@@ -147,12 +147,19 @@ namespace BandCareer.Game.UI
             var colour = CareerWho.Genre(guest.Scene);
             Ui.Text(panel, "Eyebrow", "On first", CareerTheme.EyebrowStyle, CareerTheme.Pink).rectTransform.Place(pad, 36f, inner, 30f);
             Ui.Text(panel, "Title", guest.Name, CareerTheme.PanelTitle, colour).rectTransform.Place(pad, 76f, inner, 66f);
-            new CareerStack(panel, pad, 156f, inner).Chips(panel, pad, inner, new[] { (guest.Scene + " band", colour), ("About " + guest.Fans + " of theirs in", CareerTheme.Muted) });
-            var track = Ui.Box(panel, "Track", CareerTheme.Row, 4f).rectTransform.Place(pad, 226f, inner, 8f);
-            _progress = Ui.Box(track, "Fill", colour, 4f).rectTransform.Place(0f, 0f, _guestTold ? inner : 0f, 8f);
+            var scene = CareerApp.World.Scenes.FirstOrDefault(x => x.Id == guest.Scene);
+            var stack = new CareerStack(panel, pad, 148f, inner);
+            stack.Chips(new[] { (guest.Scene + " band", colour), ("About " + guest.Fans + " of theirs in", CareerTheme.Muted) });
+            if (scene != null) stack.Small("Sounds: " + scene.Name.ToLowerInvariant(), colour);
+            stack.Small(CareerApp.World.Cast.Locals.FirstOrDefault(l => l.Name == guest.Name)?.About, CareerTheme.Text).Space(8f);
+            Ui.Text(panel, "Playing", _guestTold ? "How they did" : "Playing now", CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(pad, stack.Y, inner, 28f);
+            stack.Space(34f);
+            // The bar fills as they play, then stands for how well it went.
+            var track = Ui.Box(panel, "Track", CareerTheme.Row, 8f).rectTransform.Place(pad, stack.Y, inner, 16f);
+            _progress = Ui.Box(track, "Fill", colour, 8f).rectTransform.Place(0f, 0f, _guestTold ? inner * (float) guest.Reaction : 0f, 16f);
             _progressWidth = inner;
-            if (_guestTold)
-                Ui.Text(panel, "Verdict", "They " + guest.Words + ".", CareerTheme.Quote, CareerTheme.Title).rectTransform.Place(pad, 260f, inner, 44f);
+            stack.Space(28f);
+            if (_guestTold) stack.Heading("They " + guest.Words + ".");
         }
 
         private static void BuildFeed(RectTransform panel, CareerGigNight night, float width)
@@ -273,8 +280,10 @@ namespace BandCareer.Game.UI
             {
                 if (_guestAt < 0f) _guestAt = now;
                 float share = Mathf.Clamp01((now - _guestAt) / GuestTime);
-                if (_progress != null) _progress.sizeDelta = new Vector2(_progressWidth * share, _progress.sizeDelta.y);
-                if (share >= 1f && !_guestTold) { _guestTold = true; Redraw(); }
+                if (_progress != null && !_guestTold) _progress.sizeDelta = new Vector2(_progressWidth * share, _progress.sizeDelta.y);
+                if (share >= 1f && !_guestTold) { _guestTold = true; night.GuestPlayed(); Redraw(); }
+                _shownVibe = Mathf.MoveTowards(_shownVibe, (float) night.Vibe, VibeSpeed * Time.unscaledDeltaTime);
+                UpdateBars();
                 return;
             }
 
@@ -312,7 +321,7 @@ namespace BandCareer.Game.UI
         private void UpdateBars()
         {
             var night = Night;
-            if (_progress != null && night != null && night.Phase == NightPhase.Song)
+            if (_progress != null && night != null && !night.GuestOn && night.Phase == NightPhase.Song)
             {
                 float t = _snippetOf == night.At ? Mathf.Clamp01((Time.unscaledTime - _snippetAt) / Snippet) : 0f;
                 _progress.sizeDelta = new Vector2(_progressWidth * t, _progress.sizeDelta.y);

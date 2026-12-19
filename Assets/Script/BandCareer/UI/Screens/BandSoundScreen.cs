@@ -16,11 +16,15 @@ namespace BandCareer.Game.UI
             var reading = CareerBandSound.Read();
             float width = CareerTheme.Width - 2f * CareerTheme.Margin, pad = CareerTheme.PanelPadding;
             var top = Ui.Panel(body, "Press");
-            top.Place(0f, 0f, width, 210f);
-            new CareerStack(top, pad, 32f, width - 2f * pad).Quote(reading?.Press ?? "Nothing to say yet.");
+            var press = new CareerStack(top, pad, 32f, width - 2f * pad).Quote(reading?.Press ?? "Nothing to say yet.");
+            // The number of fans, under what's said about the band.
+            Ui.Text(top, "Fans", CareerFans.Count(CareerFans.Total(CareerApp.State)), new TextStyle("Barlow-Bold", 64f), CareerTheme.Title)
+                .rectTransform.Place(pad, press.Y, width - 2f * pad, 78f);
+            float tall = Mathf.Max(210f, press.Y + 98f);
+            top.Place(0f, 0f, width, tall);
             if (reading == null || reading.Styles.Count + reading.Roles.Count == 0) return;
 
-            float half = (width - CareerTheme.Gap) / 2f, y = 210f + CareerTheme.Gap;
+            float half = (width - CareerTheme.Gap) / 2f, y = tall + CareerTheme.Gap;
             var left = Ui.Panel(body, "Styles");
             left.Place(0f, y, half, 460f);
             var stack = new CareerStack(left, pad, 30f, half - 2f * pad);

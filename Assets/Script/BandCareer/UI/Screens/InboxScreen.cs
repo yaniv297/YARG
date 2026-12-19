@@ -155,8 +155,14 @@ namespace BandCareer.Game.UI
             // The week's digest is several items: one to a line.
             if (message.Kind == "digest")
                 foreach (var item in System.Text.RegularExpressions.Regex.Split(message.Body, "(?<=[.!?]) +(?=\\p{Lu})")) stack.Body("•  " + item, CareerTheme.Title);
+            else if (message.Kind == "gig" && CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId) is GigRecord gig)
+            {
+                // Bars say it. Reports written before they were cut down run to a paragraph, which the bars replace.
+                if (message.Body.Length <= 220) stack.Body(message.Body, CareerTheme.Title).Space(12f);
+                stack.Night(gig);
+            }
             else stack.Body(message.Body, CareerTheme.Title);
-            stack.Space(8f).Chips(_detail, CareerTheme.PanelPadding, CareerTheme.DetailTextWidth, CareerWho.In(message.Title + " " + message.Body));
+            stack.Space(8f).Names(message.Title + " " + message.Body);
             if (OfferScreen.About(message) is Offer offer)
                 stack.Space(16f).Body((offer.GigDate is GameDate day ? "For " + CareerApp.LongDate(day) + ". " : "") + "Answer by " + CareerApp.LongDate(offer.Closes) + ".", CareerTheme.Amber);
         }

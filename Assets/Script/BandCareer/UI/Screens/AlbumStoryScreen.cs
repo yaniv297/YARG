@@ -156,7 +156,7 @@ namespace BandCareer.Game.UI
             var messages = CareerApp.State.Inbox.Where(m => m.ReleaseId == _releaseId).OrderByDescending(m => m.Date).ThenByDescending(m => m.Id).ToList();
             if (messages.Count == 0) return;
             stack.Eyebrow("From the inbox", CareerTheme.Pink);
-            foreach (var m in messages) stack.Small(Short(m.Date)).Heading(m.Title).Body(m.Body).Space(8f);
+            foreach (var m in messages) stack.Small(Short(m.Date)).Heading(m.Title).Body(m.Body).Names(m.Title + " " + m.Body).Space(8f);
         }
 
         private static string Short(GameDate date) =>

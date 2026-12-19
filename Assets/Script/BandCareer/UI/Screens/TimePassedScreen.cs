@@ -72,7 +72,7 @@ namespace BandCareer.Game.UI
             else stack.Eyebrow(CareerApp.LongDate(state.Today), CareerTheme.Pink).Title(News.Count > 0 ? "What happened" : "Nothing much happened");
 
             int room = _nudge == null ? 4 : 2; // the idea takes two headlines' room
-            foreach (var m in News.Take(room)) stack.Heading(m.Title).Chips(panel, 42f, width - 84f, CareerWho.In(m.Title));
+            foreach (var m in News.Take(room)) stack.Heading(m.Title).Names(m.Title);
             if (News.Count > room) stack.Small("and " + (News.Count - room) + " more in the inbox");
             stack.Space(10f);
 
@@ -163,6 +163,9 @@ namespace BandCareer.Game.UI
         private void Leave()
         {
             if (_story != null) Host.Replace(new BigNewsScreen(_story));
+            // What needs an answer comes up by itself; otherwise the inbox, when anything came in.
+            else if (OfferScreen.Waiting.FirstOrDefault() is Offer waiting) Host.Replace(new OfferScreen(waiting.Id));
+            else if (News.Count > 0) Host.Replace(new InboxScreen());
             else Host.Back();
         }
 

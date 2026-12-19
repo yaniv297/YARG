@@ -79,10 +79,11 @@ namespace BandCareer.Game.UI
                 return;
             }
 
-            stack.Eyebrow(SizeWords(band)).Title(band.Name).Chips(_detail, CareerTheme.PanelPadding, CareerTheme.DetailTextWidth, new[] { (CareerWho.Role(band), CareerWho.Genre(band.Scene)) });
+            stack.Eyebrow(SizeWords(band)).Title(band.Name).Chips(new[] { (CareerWho.Role(band), CareerWho.Genre(band.Scene)) });
             if (_answer != null && _answerKey == _selected) stack.Quote(_answer).Space(8f);
             var about = CareerApp.World.Cast.Locals.FirstOrDefault(l => l.Key == band.Key)?.About;
             if (!string.IsNullOrEmpty(about)) stack.Body(about);
+            stack.Fact("Sounds", CareerApp.World.Scenes.FirstOrDefault(x => x.Id == band.Scene)?.Name, CareerWho.Genre(band.Scene));
             var venue = CareerApp.World.City.Venues.FirstOrDefault(v => v.Id == band.LinkedId);
             if (venue != null) stack.Fact("Usually at", venue.Name, CareerTheme.Cyan);
             stack.Fact("With you", band.Warmth > 0.25 ? "Good mates" : band.Warmth > 0.05 ? "Friendly" : band.Warmth < -0.15 ? "A bit frosty" : "Nodding terms");

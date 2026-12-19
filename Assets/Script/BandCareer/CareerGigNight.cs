@@ -46,6 +46,9 @@ namespace BandCareer.Game
         /// <summary>The other band on the bill, and whether their set is still on stage.</summary>
         public readonly GuestSet Guest;
         public bool GuestOn;
+
+        /// <summary>The other band's set is over: the crowd is left how they left it. For show only.</summary>
+        public void GuestPlayed() => Vibe = (Vibe + Guest.Reaction) / 2.0;
         public readonly List<FeedLine> Feed = new List<FeedLine>();
 
         /// <summary>The meter's level, nought to one: the crowd's running mood, as the gig's momentum counts it.</summary>

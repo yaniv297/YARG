@@ -109,7 +109,7 @@ namespace BandCareer.Game.UI
             }
             else if (Gig is Booking b)
             {
-                stack.Eyebrow(CareerApp.LongDate(b.Date)).Title(CareerText.WhereName(b));
+                stack.Eyebrow(CareerApp.LongDate(b.Date)).Place(CareerText.WhereName(b));
                 stack.Body("Posters and flyers, so more people turn up on the night.");
                 stack.Space(8f).Fact("Holds", CareerText.Number(CareerText.Where(b).Capacity));
             }

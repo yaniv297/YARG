@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -63,6 +64,58 @@ namespace BandCareer.Game.UI
             float height = CareerSound.Draw(_parent, _x, Y, _width, profile, compact);
             if (height > 0f) Y += height + 12f;
             return this;
+        }
+
+        /// <summary>A label and its number over a bar.</summary>
+        public CareerStack Bar(string label, string value, float share, Color color)
+        {
+            Ui.Text(_parent, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(_x, Y + 6f, _width * 0.6f, 28f);
+            Ui.Text(_parent, "Value", value, CareerTheme.Heading, color, TextAlignmentOptions.TopRight).rectTransform.Place(_x + _width * 0.4f, Y, _width * 0.6f, 38f);
+            Y += 44f;
+            return Meter(share, color).Space(12f);
+        }
+
+        /// <summary>A gig in bars: how full it was, how it went down, the fans it won and what it made.</summary>
+        public CareerStack Night(BandCareer.Sim.GigRecord gig)
+        {
+            int made = gig.Fee + gig.Merch - gig.Costs;
+            var mood = gig.Reaction >= 0.3 ? CareerTheme.Green : gig.Reaction >= 0.1 ? CareerTheme.Cyan : CareerTheme.Amber;
+            Bar("Crowd", CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity), gig.Capacity <= 0 ? 0f : gig.Attendance / (float) gig.Capacity, CareerTheme.Cyan);
+            Bar("How it went", gig.Reaction >= 0.55 ? "A storm" : gig.Reaction >= 0.3 ? "Warm" : gig.Reaction >= 0.1 ? "Decent" : gig.Reaction >= -0.1 ? "Flat" : "Cold", 0.5f + (float) gig.Reaction / 2f, mood);
+            Bar("New fans", "+" + CareerText.Number(gig.NewFans), gig.Attendance <= 0 ? 0f : gig.NewFans / (float) gig.Attendance, CareerTheme.Pink);
+            return Fact("The night made", CareerApp.Money(made), made < 0 ? CareerTheme.Amber : CareerTheme.Green);
+        }
+
+        /// <summary>Pills side by side, wrapping.</summary>
+        public CareerStack Chips(System.Collections.Generic.IEnumerable<(string Text, Color Color)> chips)
+        {
+            float at = 0f, y = Y;
+            bool any = false;
+            foreach (var (text, color) in chips)
+            {
+                var box = Ui.Outline(_parent, "Chip", color, 8f).rectTransform;
+                var label = Ui.Text(box, "Text", text, CareerTheme.Small, color, TextAlignmentOptions.Center);
+                label.rectTransform.Fill();
+                float w = Mathf.Min(_width, Ui.WidthOf(label) + 28f);
+                if (at > 0f && at + w > _width) { at = 0f; y += 46f; }
+                box.Place(_x + at, y, w, 38f);
+                at += w + 10f;
+                any = true;
+            }
+
+            if (any) Y = y + 52f;
+            return this;
+        }
+
+        /// <summary>A pill for everyone and everywhere the text names.</summary>
+        public CareerStack Names(string text) => Chips(CareerWho.In(text));
+
+        /// <summary>A venue's name as a panel title, in the venues' own colour.</summary>
+        public CareerStack Place(string venue)
+        {
+            Add(venue, CareerTheme.PanelTitle, CareerTheme.Cyan, 4f);
+            var known = CareerApp.World.City.Venues.FirstOrDefault(v => v.Name == venue);
+            return known == null ? this : Small(CareerWho.Kind(known), CareerTheme.Cyan);
         }
 
         private CareerStack Add(string text, TextStyle style, Color color, float after)

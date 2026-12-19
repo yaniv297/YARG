@@ -137,7 +137,7 @@ namespace BandCareer.Game.UI
 
         private List<(string, System.Action)> RowActions(string songKey)
         {
-            var actions = new List<(string, System.Action)> { ("Fix rating", () => { _media?.Stop(); Host.Go(new FixRatingScreen(songKey)); }) };
+            var actions = new List<(string, System.Action)>();
             if (BandCareer.Sim.Career.Untouched(CareerApp.State, songKey)) actions.Add(("Let it go", () => LetGo(songKey)));
             return actions;
         }

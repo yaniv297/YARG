@@ -44,13 +44,14 @@ namespace BandCareer.Game.UI
 
             var ev = CareerApp.State.EventLog.FirstOrDefault(e => e.Id == offer.EventId);
             stack.Eyebrow("Answer by " + CareerApp.LongDate(offer.Closes), CareerTheme.Pink).Title(Archetype(offer)?.Name ?? "An offer");
-            stack.Body(ev?.Line ?? "", CareerTheme.Bright).Space(16f);
+            stack.Body(ev?.Line ?? "", CareerTheme.Bright).Names(ev?.Line).Space(16f);
 
             var venue = offer.Circumstances?.VenueId == null ? null : CareerApp.World.City.Venues.FirstOrDefault(v => v.Id == offer.Circumstances.VenueId);
             if (offer.GigDate is GameDate date && venue != null)
             {
                 stack.Fact("When", CareerApp.LongDate(date));
-                stack.Fact("Where", venue.Name + ", " + CareerText.Room(venue));
+                stack.Fact("Where", venue.Name + ", " + CareerText.Room(venue), CareerTheme.Cyan);
+                stack.Fact("Kind", CareerWho.Kind(venue), CareerTheme.Cyan);
                 var billing = CareerApp.Career.BillingOf(CareerApp.State, date);
                 stack.Fact("Set", (CareerText.Bill(billing) is string bill ? bill + ", " : "") + CareerApp.Career.SlotMinutes(CareerApp.State, venue, date) + " minutes");
                 var deal = CareerApp.Career.OfferDeal(CareerApp.State, venue);

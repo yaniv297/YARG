@@ -163,7 +163,7 @@ namespace BandCareer.Game.UI
         {
             var venue = CareerText.Where(gig);
             stack.Eyebrow(CareerApp.LongDate(gig.Date) + " · " + CareerText.DaysAway(gig.Date.DaysSince(CareerApp.State.Today)), CareerTheme.Pink);
-            stack.Title(CareerText.WhereName(gig));
+            stack.Place(CareerText.WhereName(gig));
             if (_answer != null) stack.Quote(_answer).Space(6f);
             if (venue == null) return;
             stack.Fact("Where", CareerText.Room(venue)).Fact("Who comes", CareerText.WhoComes(venue)).Fact("The bill", CareerText.Bill(CareerApp.Career.BillingOf(CareerApp.State, gig)))
@@ -180,7 +180,7 @@ namespace BandCareer.Game.UI
         private static void ShowPlayed(CareerStack stack, GigRecord gig)
         {
             var venue = CareerApp.World.City.Venue(gig.VenueId);
-            stack.Eyebrow(CareerText.DateAndYear(gig.Date), CareerTheme.Pink).Title(venue?.Name ?? "A gig");
+            stack.Eyebrow(CareerText.DateAndYear(gig.Date), CareerTheme.Pink).Place(venue?.Name ?? "A gig");
             stack.Fact("Attendance", CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity) + (gig.SoldOut ? " · sold out" : ""));
             stack.Fact("Money", CareerApp.Money(gig.Fee + gig.Merch - gig.Costs));
             if (gig.CutShort) stack.Fact("How it ended", "Cut short");
@@ -202,7 +202,7 @@ namespace BandCareer.Game.UI
         private static void ShowVenue(CareerStack stack, VenueOutlook outlook)
         {
             var venue = outlook.Venue;
-            stack.Eyebrow(CareerText.Room(venue)).Title(venue.Name);
+            stack.Eyebrow(CareerText.Room(venue)).Place(venue.Name);
             if (outlook.Answer != null && !outlook.Accepts)
             {
                 stack.Heading(outlook.TooExpensive ? "Costs more than the band has" : "Not yet", CareerTheme.Amber);

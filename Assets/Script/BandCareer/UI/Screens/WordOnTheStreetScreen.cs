@@ -55,7 +55,7 @@ namespace BandCareer.Game.UI
             }
 
             stack.Eyebrow(CareerText.DateAndYear(m.Date)).Title(m.Title).Quote(m.Body)
-                .Chips(_detail, CareerTheme.PanelPadding, CareerTheme.DetailTextWidth, CareerWho.In(m.Title + " " + m.Body));
+                .Names(m.Title + " " + m.Body);
         }
     }
 }

@@ -177,8 +177,9 @@ namespace BandCareer.Sim
             var turnout = forecast ? null : state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venue.Id && b.Date == date && b.Turnout.HasValue);
             if (turnout != null)
             {
-                noise *= turnout.Turnout.Value;
-                bd.Add("event turnout", turnout.Turnout.Value);
+                double factor = turnout.Turnout.Value / (guest == null ? 1 : Career.OldGuestTurnout(turnout));
+                noise *= factor;
+                bd.Add("event turnout", factor);
             }
 
             // ---- whole people ----

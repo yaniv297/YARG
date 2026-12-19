@@ -114,26 +114,27 @@ namespace BandCareer.Game.UI
             if (best != null)
             {
                 var band = Words.ReactionBandOf(CareerApp.World.Tuning.Words, _gig.Reaction);
-                var (word, line, color) = band == ReactionBand.Storm ? ("A storm", "The room went off and stayed there until the last note.", CareerTheme.Green)
-                    : band == ReactionBand.Warm ? ("Warm", "The crowd was with you for most of the night.", CareerTheme.Green)
-                    : band == ReactionBand.Fine ? ("Decent", "A solid night, with the room coming and going.", CareerTheme.Cyan)
-                    : band == ReactionBand.Flat ? ("Flat", "People listened, but the night never really got going.", CareerTheme.Amber)
-                    : ("Cold", "The room never warmed to it. Another night will.", CareerTheme.Red);
-                stack.Eyebrow("The crowd").Heading(word, color).Meter((float) (0.5 + _gig.Reaction / 2.0), color).Space(8f);
-                stack.Body(line, CareerTheme.Title).Space(14f);
+                var (word, color) = band == ReactionBand.Storm ? ("A storm", CareerTheme.Green)
+                    : band == ReactionBand.Warm ? ("Warm", CareerTheme.Green)
+                    : band == ReactionBand.Fine ? ("Decent", CareerTheme.Cyan)
+                    : band == ReactionBand.Flat ? ("Flat", CareerTheme.Amber)
+                    : ("Cold", CareerTheme.Red);
+                stack.Bar("How it went", word, (float) (0.5 + _gig.Reaction / 2.0), color);
+                stack.Bar("How full", CareerText.Number(_gig.Crowd.Attendance) + " of " + CareerText.Number(_gig.Record.Capacity), _gig.Record.Capacity <= 0 ? 0f : _gig.Crowd.Attendance / (float) _gig.Record.Capacity, CareerTheme.Cyan);
+                stack.Body(_text.Short, CareerTheme.Title).Space(14f);
                 stack.Eyebrow("Best song", CareerTheme.Green).Title(_text.Songs[_gig.Slots.IndexOf(best)].Title);
             }
-            else stack.Body(_text.Body, CareerTheme.Title);
+            else stack.Body(_text.Short, CareerTheme.Title);
 
             if (_gig.FirstSellOut) stack.Heading(Words.FirstSellOut(CareerApp.World, CareerApp.State, _gig).Title, CareerTheme.Pink);
             if (_gig.Guest is GuestSet guest)
             {
                 var colour = CareerWho.Genre(guest.Scene);
                 stack.Space(14f).Eyebrow(guest.Opens ? "On first" : "On after you").Heading(guest.Name, colour);
-                stack.Chips(panel, pad, inner, new[] { (guest.Scene + " band", colour), ("They " + guest.Words, CareerTheme.Muted), ("+" + guest.Won + " of theirs won over", guest.Won > 0 ? CareerTheme.Green : CareerTheme.Muted) });
+                stack.Chips(new[] { (guest.Scene + " band", colour), ("They " + guest.Words, CareerTheme.Muted), ("+" + guest.Won + " of theirs won over", guest.Won > 0 ? CareerTheme.Green : CareerTheme.Muted) });
             }
 
-            stack.Chips(panel, pad, inner, new[] { (Venue.Name + " · venue", CareerTheme.Cyan) });
+            stack.Chips(new[] { (Venue.Name + " · " + CareerWho.Kind(Venue), CareerTheme.Cyan) });
         }
 
         /// <summary>Why the selected song went down the way it did: who took to it, and what about it did it.</summary>

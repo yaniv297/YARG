@@ -120,7 +120,7 @@ namespace BandCareer.Sim.Tests
             var msg = o.State.Inbox.Last(m => m.Kind == "gig");
             var report = Words.GigReport(World, o.State, o.Value);
             Assert.That(msg.Title, Is.EqualTo(report.Headline));
-            Assert.That(msg.Body, Is.EqualTo(report.Body));
+            Assert.That(msg.Body, Is.EqualTo(report.Short));
             Assert.That(msg.GigId, Is.EqualTo(o.Value.Record.Id));
             Assert.That(msg.Body, Does.Not.Match(@"\d+\.\d+"));
             Assert.That(msg.Body, Does.Not.Contain("came. Fee"), "the placeholder text is gone");

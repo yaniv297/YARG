@@ -985,3 +985,4 @@ Guiding principle, Yaniv's words: "rewarding musical intelligence, not optimizat
 - **Solos:** a performance lift for the player's own instrument only, weighted by the solo's length, notes and difficulty; short solos barely count. Other instruments' solos are part of the song's character.
 - **Encores:** yes, and special: only at fitting venues and own shows, only when the crowd is enthusiastic, never guaranteed; the player chooses whether to go back on and which song, not one already played that night.
 - **Big rock endings:** a small lift. **Star power:** no part in the career.
+- **A song's fame in real life counts for nothing** (Yaniv, 19 Dec): the game is an alternate reality where different songs become hits. A song's standing comes from its own qualities and what happens to it in the save, never from how well known it really is.

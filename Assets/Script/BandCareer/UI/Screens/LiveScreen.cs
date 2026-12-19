@@ -26,6 +26,8 @@ namespace BandCareer.Game.UI
         /// <summary>Where the selected gig was played, when there's a free date there.</summary>
         private VenueOutlook Again => Played == null ? null : CareerVenues.All.FirstOrDefault(v => v.Venue.Id == Played.VenueId && v.FirstDate != null);
         private VenueOutlook Venue => _list?.Selected?.Data as VenueOutlook;
+        private const string BandsKey = "local-bands";
+        private bool OnBands => _list?.Selected?.Key == BandsKey;
 
         protected override void Build(RectTransform body)
         {
@@ -33,6 +35,8 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var items = new List<ListItem>();
             var today = CareerApp.State.Today;
+            int known = CareerApp.Career.LocalBands(CareerApp.State).Count;
+            if (known > 0) items.Add(new ListItem { Key = BandsKey, Title = "Local bands", Sub = "Ask to support, share a night or have one open", Right = CareerText.Number(known) });
 
             var upcoming = CareerApp.State.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= today).OrderBy(b => b.Date).ToList();
             if (upcoming.Count > 0) items.Add(ListItem.Heading("Upcoming · " + upcoming.Count));
@@ -100,6 +104,7 @@ namespace BandCareer.Game.UI
             if (Gig != null && Gig.VenueId != null) yield return new CareerButton(MenuAction.Yellow, "CancelGig", () => Host.Go(new CancelGigScreen(Gig)));
             if (Gig != null && Gig.VenueId != null && Gig.Special == null) yield return new CareerButton(MenuAction.Blue, "PromoteGig", () => Host.Go(new PromoteShowScreen(Gig)));
             yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
+            if (OnBands) yield return new CareerButton(MenuAction.Green, "LocalBands", Choose);
         }
 
         public override Breakdown Numbers() => Venue?.FirstDate == null ? null : DesignerScreen.Booking(Venue.Venue, Venue.FirstDate.Value);
@@ -110,6 +115,7 @@ namespace BandCareer.Game.UI
 
         private void Choose()
         {
+            if (OnBands) Host.Go(new LocalBandsScreen());
             if (Gig != null) Host.Go(new SetlistScreen(Gig));
             if (Played != null) OpenReport(Host, Played);
             if (Venue?.FirstDate != null) AskFor(Venue.Venue);
@@ -146,7 +152,8 @@ namespace BandCareer.Game.UI
             if (_selected != _answerKey) _answer = _answerKey = null;
             Ui.Clear(_detail);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
-            if (Gig != null) ShowGig(stack, Gig);
+            if (OnBands) stack.Title("Local bands").Body("The other bands around town. Get to know them and there are nights to share.");
+            else if (Gig != null) ShowGig(stack, Gig);
             else if (Played != null) ShowPlayed(stack, Played);
             else if (Venue != null) ShowVenue(stack, Venue);
             else stack.Title("No venues here");

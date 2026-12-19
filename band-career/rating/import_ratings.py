@@ -157,6 +157,10 @@ def main():
         ],
     }
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    # The style tags, keyed "artist|title", for the band-sound page.
+    with (HERE / "style_tags.csv").open(encoding="utf-8-sig", newline="") as f:
+        tags = {f"{r['artist']}|{r['title']}": [t.strip() for t in r["tags"].split(";") if t.strip()] for r in csv.DictReader(f)}
+    OUT.with_name("song_tags.json").write_text(json.dumps(tags, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(out['songs'])} songs written to {OUT.relative_to(REPO)}")
     if unrated:
         print(f"not rated yet ({len(unrated)}): {', '.join(unrated)}")

@@ -296,6 +296,8 @@ namespace BandCareer.Sim
         public double? Turnout;
         /// <summary>MONEY T128: the deal agreed at booking. Null on bookings from older saves and special gigs: the venue's deal on the night.</summary>
         public VenueDeal Deal;
+        /// <summary>The other local band on the bill, when the player arranged it. Null = none.</summary>
+        public string Guest;
         /// <summary>MONEY T145: pounds the band has spent on promoting this show.</summary>
         public int PromoSpend;
         /// <summary>The set length the band asked for when booking, shorter than the slot. Null = the slot the venue offers.</summary>
@@ -304,7 +306,7 @@ namespace BandCareer.Sim
         internal Booking Copy() => new Booking
         {
             Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(), PromoSpend = PromoSpend,
-            SetMinutes = SetMinutes,
+            SetMinutes = SetMinutes, Guest = Guest,
         };
     }
 

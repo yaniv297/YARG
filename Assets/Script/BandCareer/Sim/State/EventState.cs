@@ -257,12 +257,14 @@ namespace BandCareer.Sim
         public double Warmth;
         /// <summary>Accepted offers the band cancelled.</summary>
         public int LetDowns;
+        /// <summary>When the player last asked them something (the local bands page).</summary>
+        public GameDate? AskedOn;
 
         internal CastMember Copy() => new CastMember
         {
             Id = Id, Key = Key, Role = Role, Name = Name, Personality = Personality?.Copy(), Step = Step, Career = StateCopy.List(Career, x => x?.Copy()),
             LinkedKind = LinkedKind, LinkedId = LinkedId, Scene = Scene, Size = Size, MetOn = MetOn, StepDay = StepDay, AwayUntil = AwayUntil,
-            Events = StateCopy.List(Events, x => x), Warmth = Warmth, LetDowns = LetDowns,
+            Events = StateCopy.List(Events, x => x), Warmth = Warmth, LetDowns = LetDowns, AskedOn = AskedOn,
         };
     }
 

@@ -1,0 +1,1180 @@
+{
+  "tags": {
+    "alternative rock": {
+      "place": [
+        "guitar-driven alternative rock",
+        "left-of-centre alternative rock"
+      ],
+      "noun": "alternative rock",
+      "gap": "A jagged guitar song could put a nice dent in the set."
+    },
+    "indie rock": {
+      "place": [
+        "shambling indie rock",
+        "the stranger corners of indie rock"
+      ],
+      "noun": "indie rock",
+      "gap": "Try something with a battered guitar and a chorus nobody saw coming."
+    },
+    "classic rock": {
+      "place": [
+        "big-hearted classic rock",
+        "the old school of riff-driven rock"
+      ],
+      "noun": "classic rock",
+      "gap": "Try a little Let It Bleed swagger, with loose guitars and a proper break."
+    },
+    "singer-songwriter": {
+      "place": [
+        "the personal tales of singer-songwriter music",
+        "storytelling singer-songwriter music"
+      ],
+      "noun": "singer-songwriter music",
+      "gap": "Try a song that would survive with just a voice and guitar."
+    },
+    "power pop": {
+      "place": [
+        "bright, crunchy power pop",
+        "guitars-and-harmonies power pop"
+      ],
+      "noun": "power pop",
+      "gap": "A little Shake Some Action would be no bad thing."
+    },
+    "hard rock": {
+      "place": [
+        "full-throttle hard rock",
+        "the big riffs of hard rock"
+      ],
+      "noun": "hard rock",
+      "gap": "Try a riff with the swagger of Whole Lotta Love."
+    },
+    "art rock": {
+      "place": [
+        "the angular world of art rock",
+        "the crooked world of art rock"
+      ],
+      "noun": "art rock",
+      "gap": "Give yourselves a song that takes a few unexpected turns."
+    },
+    "soft rock": {
+      "place": [
+        "mellow soft rock",
+        "warm, easy-going soft rock"
+      ],
+      "noun": "soft rock",
+      "gap": "Try a softer song with a gently swaying chorus."
+    },
+    "folk rock": {
+      "place": [
+        "earthy folk rock",
+        "the storytelling end of folk rock"
+      ],
+      "noun": "folk rock",
+      "gap": "Some Mr Tambourine Man-style jangle might suit the acoustic guitar."
+    },
+    "art pop": {
+      "place": [
+        "off-kilter art pop",
+        "the more adventurous end of pop"
+      ],
+      "noun": "art pop",
+      "gap": "Try a pop song with something decidedly odd going on underneath."
+    },
+    "punk": {
+      "place": [
+        "three-chord punk",
+        "the spit and swagger of punk"
+      ],
+      "noun": "punk",
+      "gap": "A little Blitzkrieg Bop spirit could shake up the set."
+    },
+    "new wave": {
+      "place": [
+        "bright, twitchy new wave",
+        "the angular pop of new wave"
+      ],
+      "noun": "new wave",
+      "gap": "Try a bassline with the restless bounce of Once in a Lifetime."
+    },
+    "post-punk": {
+      "place": [
+        "angular post-punk",
+        "the darker recesses of post-punk"
+      ],
+      "noun": "post-punk",
+      "gap": "Try a wiry bassline and a guitar that sounds slightly annoyed."
+    },
+    "blues rock": {
+      "place": [
+        "gritty blues rock",
+        "the swaggering tradition of blues rock"
+      ],
+      "noun": "blues rock",
+      "gap": "Leave space for a bit of call and response between voice and guitar."
+    },
+    "indie pop": {
+      "place": [
+        "scruffy alternative pop",
+        "sunny indie pop"
+      ],
+      "noun": "indie pop",
+      "gap": "Try a deceptively simple pop song with a lovely little melody."
+    },
+    "mainstream pop": {
+      "place": [
+        "big-chorus pop",
+        "the bright lights of mainstream pop"
+      ],
+      "noun": "mainstream pop",
+      "gap": "There's nothing wrong with trying your hand at a shameless pop chorus."
+    },
+    "roots rock": {
+      "place": [
+        "earthy roots rock",
+        "the backroads of roots rock"
+      ],
+      "noun": "roots rock",
+      "gap": "A loose, lived-in guitar song might bring a different feel to the set."
+    },
+    "jangle pop": {
+      "place": [
+        "ringing jangle pop",
+        "the bright guitar chime of jangle pop"
+      ],
+      "noun": "jangle pop",
+      "gap": "A chiming guitar part could brighten up the set rather nicely."
+    },
+    "psychedelic": {
+      "place": [
+        "swirling psychedelic music",
+        "the hazier corners of psychedelia"
+      ],
+      "noun": "psychedelic music",
+      "gap": "Try something a little Tomorrow Never Knows, where the sound gets strange."
+    },
+    "soul": {
+      "place": [
+        "warm, expressive soul",
+        "the deep grooves of soul music"
+      ],
+      "noun": "soul",
+      "gap": "Try a touch of Respect, with strong vocals and a groove to match."
+    },
+    "funk": {
+      "place": [
+        "tight, bass-led funk",
+        "the deep pocket of funk"
+      ],
+      "noun": "funk",
+      "gap": "A bit of Super Freak might give the bass a chance to shine."
+    },
+    "anthemic": {
+      "place": [
+        "arms-in-the-air rock",
+        "the big-chorus tradition"
+      ],
+      "noun": "anthemic music",
+      "gap": "Try a song built for the back row to join in."
+    },
+    "prog": {
+      "place": [
+        "twisting, turning prog",
+        "the sprawling world of progressive rock"
+      ],
+      "noun": "prog",
+      "gap": "Take a tune close to the edge with a few unexpected twists."
+    },
+    "garage rock": {
+      "place": [
+        "scuffed-up garage rock",
+        "the rough edges of garage rock"
+      ],
+      "noun": "garage rock",
+      "gap": "A gloriously ragged riff might be all you need for the next song."
+    },
+    "folk": {
+      "place": [
+        "bare-bones folk",
+        "the old storytelling tradition of folk"
+      ],
+      "noun": "folk",
+      "gap": "Try stripping everything back to a good story and a tune."
+    },
+    "metal": {
+      "place": [
+        "the great riff traditions of metal",
+        "the thunderous world of metal"
+      ],
+      "noun": "metal",
+      "gap": "Try a song with a bit of Ace of Spades in its riffs."
+    },
+    "electronic": {
+      "place": [
+        "beat-driven electronic music",
+        "the synthetic textures of electronic music"
+      ],
+      "noun": "electronic music",
+      "gap": "Try a song where the machines get a say too."
+    },
+    "heartland rock": {
+      "place": [
+        "American heartland rock",
+        "the highways of heartland rock"
+      ],
+      "noun": "heartland rock",
+      "gap": "Try a big, broad-shouldered rock song with a story worth telling."
+    },
+    "baroque pop": {
+      "place": [
+        "ornate baroque pop",
+        "the chamber-like arrangements of baroque pop"
+      ],
+      "noun": "baroque pop",
+      "gap": "Try a touch of God Only Knows, with harmonies taking centre stage."
+    },
+    "synth-pop": {
+      "place": [
+        "bright, shimmering synth-pop",
+        "the cool glow of synth-pop"
+      ],
+      "noun": "synth-pop",
+      "gap": "Try a synth tune with a touch of Sweet Dreams about it."
+    },
+    "jazz": {
+      "place": [
+        "the loose swing of jazz",
+        "the more harmonically adventurous side of jazz"
+      ],
+      "noun": "jazz",
+      "gap": "Try a little Take Five, where the instruments get to stretch out."
+    },
+    "country": {
+      "place": [
+        "straight-talking country music",
+        "the twang and storytelling of country"
+      ],
+      "noun": "country",
+      "gap": "Try a bit of Folsom Prison Blues, with twang and a tale."
+    },
+    "glam rock": {
+      "place": [
+        "strutting glam rock",
+        "the glitter and stomp of glam rock"
+      ],
+      "noun": "glam rock",
+      "gap": "Try a great stomping beat with a little Ballroom Blitz swagger."
+    },
+    "britpop": {
+      "place": [
+        "guitar-led Britpop",
+        "the cheeky pop tradition of Britpop"
+      ],
+      "noun": "Britpop",
+      "gap": "Try a Parklife-style guitar tune with sharp words and a pub chorus."
+    },
+    "chamber pop": {
+      "place": [
+        "delicately arranged chamber pop",
+        "the intimate world of chamber pop"
+      ],
+      "noun": "chamber pop",
+      "gap": "A little more care with the quieter instruments could make a lovely change."
+    },
+    "dance-pop": {
+      "place": [
+        "dancefloor-ready pop",
+        "the brighter end of dance-pop"
+      ],
+      "noun": "dance-pop",
+      "gap": "Try something with a beat the crowd can follow before hearing the words."
+    },
+    "r&b": {
+      "place": [
+        "smooth, beat-led R&B",
+        "the soulful melodies of R&B"
+      ],
+      "noun": "R&B",
+      "gap": "Try a supple beat and some No Scrubs-style vocal interplay."
+    },
+    "dream pop": {
+      "place": [
+        "hazy dream pop",
+        "the soft-focus sound of dream pop"
+      ],
+      "noun": "dream pop",
+      "gap": "Let a pretty melody drift out of a wash of sound."
+    },
+    "noise rock": {
+      "place": [
+        "abrasive noise rock",
+        "the glorious racket of noise rock"
+      ],
+      "noun": "noise rock",
+      "gap": "Try making a bit of deliberate noise instead of chasing a clean guitar sound."
+    },
+    "slacker rock": {
+      "place": [
+        "shambling slacker rock",
+        "the crooked charm of slacker rock"
+      ],
+      "noun": "slacker rock",
+      "gap": "A loose, slightly wonky guitar song could be great fun."
+    },
+    "lo-fi": {
+      "place": [
+        "home-recorded lo-fi",
+        "the fuzzy edges of lo-fi music"
+      ],
+      "noun": "lo-fi music",
+      "gap": "Try something that sounds happier on a cheap tape machine than in a studio."
+    },
+    "pop punk": {
+      "place": [
+        "fast, hooky pop punk",
+        "the sugar rush of pop punk"
+      ],
+      "noun": "pop punk",
+      "gap": "A quick dash of pop punk could get the whole crowd singing."
+    },
+    "alt-country": {
+      "place": [
+        "weathered alt-country",
+        "the less travelled roads of country rock"
+      ],
+      "noun": "alt-country",
+      "gap": "Put a bit of country twang alongside the more unruly guitars."
+    },
+    "rockabilly": {
+      "place": [
+        "the bounce of rockabilly",
+        "the original rock and roll swing of rockabilly"
+      ],
+      "noun": "rockabilly",
+      "gap": "Try shaking the set up with some Whole Lotta Shakin' Goin' On."
+    },
+    "hip hop": {
+      "place": [
+        "beat-led hip hop",
+        "the beats and wordplay of hip hop"
+      ],
+      "noun": "hip hop",
+      "gap": "Try a beat-led tune with a little Rapper's Delight."
+    },
+    "shoegaze": {
+      "place": [
+        "swirling shoegaze",
+        "the great wash of shoegaze guitars"
+      ],
+      "noun": "shoegaze",
+      "gap": "Try a wash of guitars with a little Only Shallow in it."
+    },
+    "americana": {
+      "place": [
+        "earthy Americana",
+        "the back-porch sounds of Americana"
+      ],
+      "noun": "Americana",
+      "gap": "A song with acoustic textures and a tale to tell could fit nicely."
+    },
+    "disco": {
+      "place": [
+        "bass-led disco",
+        "the glittering world of disco"
+      ],
+      "noun": "disco",
+      "gap": "Give the bass a disco groove that keeps the dancefloor stayin' alive."
+    },
+    "college rock": {
+      "place": [
+        "the college rock underground",
+        "the wonky guitars of American college rock"
+      ],
+      "noun": "college rock",
+      "gap": "A scrappy guitar tune with clever words could fit right in."
+    },
+    "cabaret": {
+      "place": [
+        "the theatrical world of cabaret",
+        "darkly witty cabaret music"
+      ],
+      "noun": "cabaret",
+      "gap": "A little All That Jazz might give the singer a part to play."
+    },
+    "grunge": {
+      "place": [
+        "gritty grunge",
+        "the fuzz and feedback of grunge"
+      ],
+      "noun": "grunge",
+      "gap": "A weary verse and a great crashing chorus could be worth trying."
+    },
+    "emo": {
+      "place": [
+        "yearning emo",
+        "the yearning guitars of emo"
+      ],
+      "noun": "emo",
+      "gap": "Try putting a particularly awkward feeling into a big, unguarded song."
+    },
+    "surf": {
+      "place": [
+        "twangy surf rock",
+        "the spring reverb and tremolo of surf music"
+      ],
+      "noun": "surf rock",
+      "gap": "A brisk, ringing instrumental might be a lovely change."
+    },
+    "blues": {
+      "place": [
+        "the old blues tradition",
+        "slow-burning blues"
+      ],
+      "noun": "blues",
+      "gap": "Try a simple blues number and see how much feeling you can wring out."
+    },
+    "gospel": {
+      "place": [
+        "the joy and harmony of gospel",
+        "the rich harmonies of gospel music"
+      ],
+      "noun": "gospel",
+      "gap": "Try an Oh Happy Day-style chorus where the whole band sings."
+    },
+    "ska": {
+      "place": [
+        "bouncy ska",
+        "the offbeat rhythms of ska"
+      ],
+      "noun": "ska",
+      "gap": "Try a little One Step Beyond, with an offbeat and plenty of bounce."
+    },
+    "yacht rock": {
+      "place": [
+        "smooth yacht rock",
+        "the immaculate grooves of yacht rock"
+      ],
+      "noun": "yacht rock",
+      "gap": "Try a silky chorus and a bassline with a mind of its own."
+    },
+    "southern rock": {
+      "place": [
+        "gritty Southern rock",
+        "the twin-guitar traditions of Southern rock"
+      ],
+      "noun": "Southern rock",
+      "gap": "Give yourselves an excuse for a long, swaggering guitar break."
+    },
+    "reggae": {
+      "place": [
+        "the easy sway of reggae",
+        "deep-bass reggae"
+      ],
+      "noun": "reggae",
+      "gap": "Try a little Stir It Up, with the bass doing most of the talking."
+    },
+    "novelty": {
+      "place": [
+        "the sillier side of pop",
+        "tongue-in-cheek novelty music"
+      ],
+      "noun": "novelty music",
+      "gap": "Try a song that gets a laugh without needing a spoken introduction."
+    },
+    "math rock": {
+      "place": [
+        "the angular world of math rock",
+        "the tightly wound rhythms of math rock"
+      ],
+      "noun": "math rock",
+      "gap": "Try a rhythm that keeps changing just as everyone's found it."
+    },
+    "hardcore": {
+      "place": [
+        "the ferocity of hardcore punk",
+        "short, sharp hardcore"
+      ],
+      "noun": "hardcore",
+      "gap": "Try a brief, furious song with absolutely no wasted notes."
+    },
+    "musical theatre": {
+      "place": [
+        "the storytelling world of musical theatre",
+        "the big melodies of musical theatre"
+      ],
+      "noun": "musical theatre",
+      "gap": "A song with a character, a plot and a showstopper could be fun."
+    }
+  },
+  "attributes": {
+    "catchiness": {
+      "lead": [
+        "hook-driven",
+        "catchy"
+      ],
+      "trait": [
+        "catchy without being predictable",
+        "memorable without being obvious",
+        "hooky without being repetitive"
+      ],
+      "closer": [
+        "rather good at planting tunes in people's heads",
+        "fond of a riff that follows you home",
+        "never far from a hook worth nicking"
+      ],
+      "tie": [
+        "Even the little bits between the choruses tend to stick.",
+        "The hooks come in all shapes, but they keep turning up."
+      ],
+      "missing": [
+        "Try giving a tune a little hook that keeps coming back.",
+        "The next song might have a riff people remember before they know the title."
+      ],
+      "role": [
+        "The earworm",
+        "The one that sticks"
+      ]
+    },
+    "sing_along": {
+      "lead": [
+        "singalong-friendly",
+        "chorus-loving"
+      ],
+      "trait": [
+        "rousing without being preachy",
+        "communal without being sentimental",
+        "anthemic without being pompous"
+      ],
+      "closer": [
+        "fond of a chorus that needs more than one microphone",
+        "happy to let the crowd do the singing",
+        "always up for a few na-na-nas at the end"
+      ],
+      "tie": [
+        "There's usually a bit the crowd can join in on.",
+        "These songs give people something to sing together, even between the words."
+      ],
+      "missing": [
+        "Try a chorus the crowd could pick up by its second outing.",
+        "A few well-placed la-la-las might do the trick."
+      ],
+      "role": [
+        "The big singalong",
+        "The shoutalong"
+      ]
+    },
+    "danceability": {
+      "lead": [
+        "danceable",
+        "foot-tapping"
+      ],
+      "trait": [
+        "danceable without being disposable",
+        "bouncy without being frivolous",
+        "sprightly without being breathless"
+      ],
+      "closer": [
+        "quite capable of getting people off their chairs",
+        "not above a bit of Dancing in the Dark",
+        "best heard with space for a little dancing in the moonlight"
+      ],
+      "tie": [
+        "There's something to move to even when the mood changes.",
+        "These songs tend to make much more sense in motion."
+      ],
+      "missing": [
+        "Try a tune that gets people dancing before they've got the words.",
+        "A more regular beat might give the crowd something to move to."
+      ],
+      "role": [
+        "The dancefloor one",
+        "The floor-filler"
+      ]
+    },
+    "heaviness": {
+      "lead": [
+        "heavy",
+        "riff-heavy"
+      ],
+      "trait": [
+        "heavy without being lumbering",
+        "weighty without being muddy",
+        "crushing without being clumsy"
+      ],
+      "closer": [
+        "fond of a riff that could shift furniture",
+        "fond of giving the bass every chance to shake the floor",
+        "partial to the sound of a very unhappy amp"
+      ],
+      "tie": [
+        "There's real weight behind the guitars and drums, whatever the tempo.",
+        "The bottom end does a fair bit of the talking."
+      ],
+      "missing": [
+        "Try a heavier riff and give it some space to breathe.",
+        "A touch more distortion might be fun against your usual sound."
+      ],
+      "role": [
+        "The heavy one",
+        "The big riff"
+      ]
+    },
+    "energy": {
+      "lead": [
+        "high-energy",
+        "hard-charging"
+      ],
+      "trait": [
+        "lively without being frantic",
+        "driven without being relentless",
+        "forceful without being rushed"
+      ],
+      "closer": [
+        "fond of keeping the foot on the accelerator",
+        "rather fond of hitting the ground running",
+        "not in the habit of standing about"
+      ],
+      "tie": [
+        "The songs keep pushing forward even when the tempo eases.",
+        "There's a sense of motion from the first note to the last."
+      ],
+      "missing": [
+        "Try a tune that gets straight to the point and keeps moving.",
+        "A bit more pace in the set might make the slower songs count for more."
+      ],
+      "role": [
+        "The charge",
+        "The one at full tilt"
+      ]
+    },
+    "aggression": {
+      "lead": [
+        "ferocious",
+        "combative"
+      ],
+      "trait": [
+        "angry without being spiteful",
+        "fierce without being mindless",
+        "confrontational without being humourless"
+      ],
+      "closer": [
+        "quite willing to pick a musical fight",
+        "fond of a riff with its teeth showing",
+        "not afraid to sound properly fed up"
+      ],
+      "tie": [
+        "There's a bite to the playing that keeps coming through.",
+        "Even the quieter passages sound as if they've got a grievance."
+      ],
+      "missing": [
+        "Try something with a little more snarl in the playing.",
+        "A song that sounds a bit fed up could be an interesting change."
+      ],
+      "role": [
+        "The snarler",
+        "The one with teeth"
+      ]
+    },
+    "groove": {
+      "lead": [
+        "groove-led",
+        "rhythmic"
+      ],
+      "trait": [
+        "funky without being flashy",
+        "rhythmic without being rigid",
+        "loose without being sloppy"
+      ],
+      "closer": [
+        "particularly good at locking bass and drums together",
+        "happy to let a good rhythm do the talking",
+        "quite happy to let the rhythm section get on the good foot"
+      ],
+      "tie": [
+        "The rhythm section gives even the very different songs a familiar feel.",
+        "A lot of the character is in how the instruments sit together."
+      ],
+      "missing": [
+        "Try building the next tune around bass and drums rather than a melody.",
+        "Leave a few gaps for the rhythm section to make its own."
+      ],
+      "role": [
+        "The deep pocket",
+        "The head-nodder"
+      ]
+    },
+    "rawness": {
+      "lead": [
+        "rough-edged",
+        "ragged"
+      ],
+      "trait": [
+        "ragged without being careless",
+        "raw without being amateurish",
+        "unpolished without being half-hearted"
+      ],
+      "closer": [
+        "happy to leave the odd rattle in the take",
+        "happy to let it bleed a little between the instruments",
+        "not bothered if you can hear the strings squeak"
+      ],
+      "tie": [
+        "You can hear fingers, sticks and the rough edges of actual playing.",
+        "Even the quieter songs have that straight-to-tape feel."
+      ],
+      "missing": [
+        "Try leaving a take a little rough around the edges.",
+        "A song with fewer overdubs might show another side of your playing."
+      ],
+      "role": [
+        "The rough cut",
+        "The bare-knuckle take"
+      ]
+    },
+    "atmosphere": {
+      "lead": [
+        "moody",
+        "textural"
+      ],
+      "trait": [
+        "hazy without being shapeless",
+        "absorbing without being smothering",
+        "dreamy without being sleepy"
+      ],
+      "closer": [
+        "fond of letting the last note hang about",
+        "good at making a little sound go a long way",
+        "just as interested in what's behind the melody"
+      ],
+      "tie": [
+        "The spaces, tones and layers matter almost as much as the notes.",
+        "There's a familiar sense of place in the sound, even as the songs change."
+      ],
+      "missing": [
+        "Try letting a few sounds linger instead of filling every gap.",
+        "A wash of unusual guitar or keyboard textures could colour the next song."
+      ],
+      "role": [
+        "The soundscape",
+        "The slow drift"
+      ]
+    },
+    "melancholy": {
+      "lead": [
+        "wistful",
+        "melancholy"
+      ],
+      "trait": [
+        "sad without being maudlin",
+        "wistful without being defeated",
+        "downcast without being drab"
+      ],
+      "closer": [
+        "drawn to the bittersweet side of a good tune",
+        "fond of a tune for a rainy night in Soho",
+        "not in any hurry to dry its eyes"
+      ],
+      "tie": [
+        "That little ache keeps showing up, even in the brighter songs.",
+        "There's a streak of longing running beneath the different sounds."
+      ],
+      "missing": [
+        "Try a quieter tune with a bit of sadness in it.",
+        "A touch of the bittersweet could make the happier songs shine."
+      ],
+      "role": [
+        "The heartbreaker",
+        "The Sunday evening one"
+      ]
+    },
+    "emotional_intensity": {
+      "lead": [
+        "passionate",
+        "heart-on-sleeve"
+      ],
+      "trait": [
+        "intense without being overwrought",
+        "earnest without being solemn",
+        "impassioned without being melodramatic"
+      ],
+      "closer": [
+        "not much given to doing feelings by halves",
+        "prepared to put its heart on the line",
+        "quite happy to feel everything at once"
+      ],
+      "tie": [
+        "Whatever the feeling, these songs seldom feel it halfway.",
+        "The playing has a conviction that holds even very different songs together."
+      ],
+      "missing": [
+        "Try a song that really throws itself into a feeling.",
+        "Give the band something to play as if it means the world."
+      ],
+      "role": [
+        "The gut punch",
+        "The emotional high point"
+      ]
+    },
+    "intimacy": {
+      "lead": [
+        "tender",
+        "confessional"
+      ],
+      "trait": [
+        "personal without being intrusive",
+        "vulnerable without being frail",
+        "quiet without being meek"
+      ],
+      "closer": [
+        "good at making songs feel like a private conversation",
+        "quite willing to lower its voice",
+        "fond of songs best heard close up"
+      ],
+      "tie": [
+        "The songs often sound as though they're meant for just one listener.",
+        "There's a closeness to the singing and playing, even when things get louder."
+      ],
+      "missing": [
+        "Try a song sung to one person rather than the whole crowd.",
+        "A small arrangement could give the gentler details some space."
+      ],
+      "role": [
+        "The quiet confession",
+        "The close-up"
+      ]
+    },
+    "playfulness": {
+      "lead": [
+        "playful",
+        "mischievous"
+      ],
+      "trait": [
+        "clever without being precious",
+        "funny without being flippant",
+        "cheeky without being smug"
+      ],
+      "closer": [
+        "happy to sneak in the odd daft idea",
+        "not averse to a little musical mischief",
+        "happy to let a little nonsense into the proceedings"
+      ],
+      "tie": [
+        "A little mischief tends to sneak into the words, the playing or both.",
+        "There's a sense of humour even when the music gets serious."
+      ],
+      "missing": [
+        "Try a song that lets the band have a bit of a laugh.",
+        "A daft musical idea might turn into a rather good tune."
+      ],
+      "role": [
+        "The cheeky one",
+        "The one with a wink"
+      ]
+    },
+    "complexity": {
+      "lead": [
+        "musically intricate",
+        "complex"
+      ],
+      "trait": [
+        "intricate without being cluttered",
+        "harmonically rich without being fussy",
+        "twisty without being bewildering"
+      ],
+      "closer": [
+        "fond of a chord that takes the scenic route",
+        "quite happy to take five instead of sticking to the usual time signature",
+        "not in any rush to get back to the verse"
+      ],
+      "tie": [
+        "The songs reward a second listen for the little turns in chords and rhythms.",
+        "Even the simpler tunes have something going on under the bonnet."
+      ],
+      "missing": [
+        "Try a tune that takes an unexpected turn halfway through.",
+        "An odd chord or an unusual rhythm might give the next song a new shape."
+      ],
+      "role": [
+        "The intricate one",
+        "The counting lesson"
+      ]
+    },
+    "experimentalism": {
+      "lead": [
+        "restless",
+        "left-field"
+      ],
+      "trait": [
+        "strange without being wilful",
+        "adventurous without being self-indulgent",
+        "unconventional without being contrived"
+      ],
+      "closer": [
+        "fond of asking what happens if you do it backwards",
+        "not afraid to make an odd noise on purpose",
+        "happy to see where the road to nowhere goes"
+      ],
+      "tie": [
+        "The songs seldom take quite the same route as others in their style.",
+        "There's a willingness to try a sound just to see what happens."
+      ],
+      "missing": [
+        "Try an unfamiliar sound or a form you wouldn't normally go near.",
+        "See what happens if you write the next tune back to front."
+      ],
+      "role": [
+        "The wild card",
+        "The odd one out"
+      ]
+    },
+    "technical_musicianship": {
+      "lead": [
+        "skilful",
+        "virtuosic"
+      ],
+      "trait": [
+        "precise without being stiff",
+        "deft without being flashy",
+        "nimble without being showy"
+      ],
+      "closer": [
+        "rather handy with the fiddly bits",
+        "quite happy to give the instruments the starring parts",
+        "capable of making the difficult stuff sound easy"
+      ],
+      "tie": [
+        "The playing itself is a big part of what these songs have in common.",
+        "The instrumental parts tend to demand a bit more than the basics."
+      ],
+      "missing": [
+        "Try a song with a proper instrumental break for someone to stretch out in.",
+        "Give the band a tune with a little more to get its fingers round."
+      ],
+      "role": [
+        "The showcase",
+        "The finger-twister"
+      ]
+    },
+    "lyrical_emphasis": {
+      "lead": [
+        "word-led",
+        "lyric-driven"
+      ],
+      "trait": [
+        "wordy without being verbose",
+        "direct without being dry",
+        "talkative without being long-winded"
+      ],
+      "closer": [
+        "quite keen for you to catch every word",
+        "happy to let the words steer the music",
+        "more than happy to give the verses their due"
+      ],
+      "tie": [
+        "The words tend to lead the way, with the music built around them.",
+        "Following the stories and words is a big part of listening to these songs."
+      ],
+      "missing": [
+        "Try a song where the words, rather than the riff, are the main attraction.",
+        "Give the next verse a melody that leaves the listener time to follow the words."
+      ],
+      "role": [
+        "The one with the words",
+        "The verse to listen to"
+      ]
+    },
+    "lyrical_depth": {
+      "lead": [
+        "thoughtful",
+        "literary"
+      ],
+      "trait": [
+        "perceptive without being preachy",
+        "poetic without being obscure",
+        "reflective without being ponderous"
+      ],
+      "closer": [
+        "fond of a line that means more the next time round",
+        "not afraid to leave a few questions unanswered",
+        "rather good at saying a lot with very little"
+      ],
+      "tie": [
+        "Different as they sound, the songs often carry a second meaning beneath the words.",
+        "There's usually a line worth going back to when the song finishes."
+      ],
+      "missing": [
+        "Try a song with a story that isn't quite what it first appears.",
+        "A little ambiguity or an unusual image might give the words another layer."
+      ],
+      "role": [
+        "The one to read twice",
+        "The hidden meaning"
+      ]
+    },
+    "euphoria": {
+      "lead": [
+        "soaring",
+        "joyful"
+      ],
+      "trait": [
+        "joyous without being sugary",
+        "triumphant without being smug",
+        "exultant without being grandiose"
+      ],
+      "closer": [
+        "particularly fond of throwing the windows open",
+        "quite capable of making people forget it's raining",
+        "quite happy to take things higher and higher"
+      ],
+      "tie": [
+        "The songs have a knack for lifting the spirits as they open up.",
+        "There's a sense of release that runs through even the less cheerful tunes."
+      ],
+      "missing": [
+        "Try a chorus that feels like the clouds have finally cleared.",
+        "Something with a real lift at the end might make a fine addition."
+      ],
+      "role": [
+        "The big lift",
+        "The arms-in-the-air one"
+      ]
+    },
+    "melodicism": {
+      "lead": [
+        "melodic",
+        "tuneful"
+      ],
+      "trait": [
+        "tuneful without being twee",
+        "sweet without being cloying",
+        "graceful without being dainty"
+      ],
+      "closer": [
+        "rather fond of a beautifully shaped tune",
+        "good at finding a melody for almost any instrument",
+        "never inclined to let a lovely melody go to waste"
+      ],
+      "tie": [
+        "Strong, shapely tunes run through the songs, whether sung or played.",
+        "However different the arrangements, the melodies have a character of their own."
+      ],
+      "missing": [
+        "Try writing a tune you could hum without the accompaniment.",
+        "A little more movement in the melody could bring out a different side."
+      ],
+      "role": [
+        "The one you hum",
+        "The one with the lovely melody"
+      ]
+    },
+    "dynamics": {
+      "lead": [
+        "wide-ranging",
+        "dramatic"
+      ],
+      "trait": [
+        "dramatic without being overblown",
+        "unpredictable without being abrupt",
+        "expressive without being exaggerated"
+      ],
+      "closer": [
+        "quite happy to turn down before turning back up",
+        "fond of a good quiet bit before the racket",
+        "not afraid to leave a little silence"
+      ],
+      "tie": [
+        "There's a real ebb and flow between the loud and quiet bits.",
+        "Several songs get their character from the way they swell and shrink."
+      ],
+      "missing": [
+        "Try letting the band drop right down before the next big chorus.",
+        "A tune with a gentler beginning could make its louder parts hit harder."
+      ],
+      "role": [
+        "The quiet-loud one",
+        "The big crescendo"
+      ]
+    },
+    "epicness": {
+      "lead": [
+        "sweeping",
+        "large-scale"
+      ],
+      "trait": [
+        "expansive without being bloated",
+        "grand without being pompous",
+        "ambitious without being excessive"
+      ],
+      "closer": [
+        "quite happy to take the long and winding road to the finish",
+        "rather good at making the last chorus feel earned",
+        "always up for a song with a proper finale"
+      ],
+      "tie": [
+        "The songs tend to feel like journeys, not just verses strung together.",
+        "There's often a sense that the music is heading somewhere worth getting to."
+      ],
+      "missing": [
+        "Try building a tune towards a grand finale instead of returning to the chorus.",
+        "Give a song somewhere unexpected to go before the last note."
+      ],
+      "role": [
+        "The big finale",
+        "The long way home"
+      ]
+    },
+    "romantic": {
+      "lead": [
+        "romantic",
+        "love-struck"
+      ],
+      "trait": [
+        "romantic without being syrupy",
+        "tender without being saccharine",
+        "lovelorn without being self-pitying"
+      ],
+      "closer": [
+        "not afraid of a few silly love songs",
+        "rather fond of a tune for two",
+        "still inclined to believe in the power of a love song"
+      ],
+      "tie": [
+        "Love, longing and the things people do for each other keep cropping up.",
+        "There's a romantic streak in the songs, even when the story doesn't end happily."
+      ],
+      "missing": [
+        "Try a song about somebody the singer can't get out of their head.",
+        "A straightforward love song might make a lovely change of pace."
+      ],
+      "role": [
+        "The love song",
+        "The one for someone special"
+      ]
+    }
+  },
+  "openings": {
+    "two_styles": [
+      "A {lead} band with one foot in {placeA} and the other in {placeB}.",
+      "A {lead} band taking its cues from {placeA} and {placeB}.",
+      "A {lead} band mixing the sounds of {placeA} and {placeB}.",
+      "A {lead} band that keeps finding its way between {placeA} and {placeB}."
+    ],
+    "one_style": [
+      "A {lead} band rooted in {placeA}.",
+      "A {lead} band that sounds most at home in {placeA}.",
+      "A {lead} band drawing mostly on {placeA}.",
+      "A {lead} band that keeps coming back to {placeA}."
+    ],
+    "wide_mix": [
+      "A {lead} band with more than one record collection to draw from.",
+      "A {lead} band that seems quite happy hopping between styles.",
+      "A {lead} band that would give the folks at the record shop a filing problem.",
+      "A {lead} band with a taste for a bit of everything."
+    ],
+    "too_early": [
+      "A couple more songs and there might be a better idea of what you're about.",
+      "You're still finding your sound. No need to pick a label just yet.",
+      "Not much of a catalogue yet, but everyone's got to start somewhere.",
+      "It's a bit early to tell. Let's hear what comes next."
+    ]
+  }
+}

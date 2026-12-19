@@ -98,7 +98,7 @@ namespace BandCareer.Sim
             }
 
             if (slot.Performance.Percent < 0.9 && !slot.Performance.FullCombo) parts.Add("A few wrong notes didn't help.");
-            double live = Resonance.Live(state.Seed, slot.SongKey, t.Reception.Resonance);
+            double live = Resonance.LiveNow(state.Seed, slot.SongKey, state.Repertoire.TryGetValue(slot.SongKey, out var played) ? played.TimesPlayed : 0, t.Reception);
             // Only once it has been played a few times: a song's luck on stage is something a band finds out.
             if (entry.TimesPlayed + entry.TimesSimulated >= 3)
             {

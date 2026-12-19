@@ -15,6 +15,10 @@ namespace BandCareer.Sim
             return Draw(ref rng, t);
         }
 
+        /// <summary>A song's luck is only a head start: it wears off as the band plays it, and what they do with it takes over.</summary>
+        public static double LiveNow(ulong seed, string songKey, int plays, ReceptionTuning t) =>
+            Live(seed, songKey, t.Resonance) * t.LuckFadePlays / (t.LuckFadePlays + plays);
+
         /// <summary>
         /// ρ × live + √(1−ρ²) × an independent draw from the same spread. Great live songs are more likely than not
         /// to be good records, never certain to be.

@@ -37,7 +37,7 @@ namespace BandCareer.Sim
             var library = entry != null ? entry.Song : world.Songs.Song(perf.SongKey);
             var profile = library != null ? world.Songs.Profile(library) : world.Songs.Profile(perf.SongKey);
 
-            double resonance = Resonance.Live(state.Seed, perf.SongKey, t.Resonance);
+            double resonance = Resonance.LiveNow(state.Seed, perf.SongKey, entry?.TimesPlayed ?? 0, t);
             double execution = ExecutionOf(t.Execution, perf);
             double boost = NewBandBoost(t.Execution, state.Gigs.Count);
             if (execution > 0 && boost > 0)
@@ -55,6 +55,12 @@ namespace BandCareer.Sim
             double atmosphere = world.Tuning.Atmosphere.Reaction * Atmosphere.Of(world, crowd); // PACKED T97
             if (atmosphere != 0) bd.Add("atmosphere", atmosphere, "how full the room is");
             double expects = StrangersExpect(world, crowd); // T139
+            // What the band has done with the song: playing it, pushing it, playing it well.
+            double plays = Math.Min(1, (entry?.TimesPlayed ?? 0) / 8.0);
+            double pushed = released == null ? 0 : Math.Min(1, released.Popularity / 100);
+            double well = entry == null || entry.Recent.Count == 0 ? 0.5 : Math.Max(0, Math.Min(1, (entry.Recent.Average(x => x.Percent) - 0.8) / 0.2));
+            double done = (plays + pushed) / 2 * (0.5 + 0.5 * well);
+            double big = profile == null ? 0 : Math.Max(0, Math.Min(1, ((profile["epicness"] + profile["emotional_intensity"] + profile["dynamics"]) / 3 - 7) / 2));
             double sum = 0;
             int people = 0;
             for (int i = 0; i < crowd.Segments.Count; i++)
@@ -119,9 +125,14 @@ namespace BandCareer.Sim
                     if (seg.IsFan) recentAlbum = ChangeModel.RecentLive(world, state, perf.SongKey, scene);
                 }
 
+                // A big song (epic, intense, wide in its dynamics) isn't a bad fit just for standing out: on the night it wins
+                // over any room that has nothing real against it.
+                if (big > 0 && fit > -0.1 && fit < BigFit) fit += (BigFit - fit) * big;
+
                 double noise = Rng.For(state.Seed, "reaction", crowd.VenueId, state.Today.Day, perf.SongKey, i).Signed(t.ReactionNoise);
                 double fitTerm = t.WFit * Saturate(fit, t.FitKnee);
-                double baseReaction = fitTerm + resonance + execution + newMaterial + noise + warmth + atmosphere;
+                double earned = t.WEarned * done * (0.5 + 0.5 * Math.Max(0, Math.Min(1, fit / 0.4)));
+                double baseReaction = fitTerm + earned + resonance + execution + newMaterial + noise + warmth + atmosphere;
                 double total = Clamp(baseReaction + familiar + devotedWarmth + recentAlbum);
 
                 result.Segments.Add(new SegmentReaction { Segment = seg, Base = baseReaction, Familiar = familiar, Total = total });
@@ -131,6 +142,7 @@ namespace BandCareer.Sim
                 var part = bd.Add("segment " + (scene ?? "friends") + " " + seg.Group, total, seg.Count + " people");
                 part.Add("fit", fit);
                 part.Add("wFit x fit (saturated)", fitTerm);
+                if (earned != 0) part.Add("earned", earned, "played, pushed and played well");
                 part.Add("newMaterial", newMaterial);
                 part.Add("noise", noise);
                 part.Add("warmth", warmth + devotedWarmth);
@@ -148,6 +160,9 @@ namespace BandCareer.Sim
             bd.Value = result.Reaction;
             return result;
         }
+
+        /// <summary>The fit a thoroughly big song gets at the least, in a room with nothing against it.</summary>
+        private const double BigFit = 0.35;
 
         /// <summary>
         /// The new-band boost on good playing for a band that has played <paramref name="gigsBefore"/> gigs: full for the first

@@ -378,7 +378,7 @@ namespace BandCareer.Game.UI
         /// <summary>The song's hidden live pull, said in words once the band has played it enough to know.</summary>
         private static string LandsLive(string key)
         {
-            double r = Resonance.Live(CareerApp.State.Seed, key, CareerApp.World.Tuning.Reception.Resonance);
+            double r = Resonance.LiveNow(CareerApp.State.Seed, key, CareerApp.State.Repertoire.TryGetValue(key, out var played) ? played.TimesPlayed : 0, CareerApp.World.Tuning.Reception);
             return r >= 0.08 ? "Live, this one goes down far better than its style suggests." : r >= 0.035 ? "Live, crowds like it a bit more than you'd expect."
                 : r <= -0.08 ? "Live, it keeps falling flatter than it should." : r <= -0.035 ? "Live, it lands a bit softer than you'd expect." : null;
         }

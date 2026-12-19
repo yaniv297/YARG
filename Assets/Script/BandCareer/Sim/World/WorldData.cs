@@ -332,6 +332,10 @@ namespace BandCareer.Sim
         public double[] StrangersExpect = { 0.3, 0.5, 0.75, 1.0, 1.0 };
         public double WRecog = 0.03;
         public double WAttach = 0.25;
+        /// <summary>The most a song can earn by being played, pushed, played well and fitting the crowd.</summary>
+        public double WEarned = 0.2;
+        /// <summary>Plays after which a song's first luck is half gone.</summary>
+        public double LuckFadePlays = 4;
         public double DevotedWarmth = 0.05;
         /// <summary>FANS T88: established fans' warmth toward the band, half the devoted's.</summary>
         public double EstablishedWarmth = 0.025;

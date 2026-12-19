@@ -124,6 +124,8 @@
     "strangersExpect": [0.3, 0.5, 0.75, 1.0, 1.0],
     "wRecog": 0.03,
     "wAttach": 0.25,
+    "wEarned": 0.2,
+    "luckFadePlays": 4,
     "devotedWarmth": 0.05,
     "establishedWarmth": 0.025,
     "reactionNoise": 0.05,

@@ -165,7 +165,7 @@ namespace BandCareer.Sim
         }
 
         /// <summary>The fit a thoroughly big song gets at the least, in a room with nothing against it.</summary>
-        private const double BigFit = 0.35, BigFitLoved = 0.4, BigCloser = 0.1;
+        private const double BigFit = 0.35, BigFitLoved = 0.2, BigCloser = 0.06;
 
         /// <summary>
         /// The new-band boost on good playing for a band that has played <paramref name="gigsBefore"/> gigs: full for the first

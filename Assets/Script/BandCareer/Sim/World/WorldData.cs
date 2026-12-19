@@ -333,9 +333,9 @@ namespace BandCareer.Sim
         public double WRecog = 0.03;
         public double WAttach = 0.25;
         /// <summary>The most a song can earn by being played, pushed, played well and fitting the crowd.</summary>
-        public double WEarned = 0.2;
+        public double WEarned = 0.12;
         /// <summary>A song that suits the crowd is worth this many times its fit; one that doesn't costs what it always did.</summary>
-        public double GoodFitLift = 1.5;
+        public double GoodFitLift = 1.2;
         /// <summary>Plays after which a song's first luck is half gone.</summary>
         public double LuckFadePlays = 4;
         public double DevotedWarmth = 0.05;

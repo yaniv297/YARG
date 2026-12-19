@@ -150,8 +150,8 @@ namespace BandCareer.Sim
             var s = fx.State;
             var venue = o.Circumstances?.VenueId == null ? null : w.City.Venues.FirstOrDefault(v => v.Id == o.Circumstances.VenueId);
             if (venue == null) return null;
-            var deal = Deals.Promoted(w, s, venue) ?? Deals.For(w, s, venue);
-            var b = new Booking { Id = s.TakeEventId(), VenueId = venue.Id, Date = o.GigDate.Value, BookedOn = fx.Today, Status = BookingStatus.Booked, Deal = deal };
+            var deal = Deals.Offered(w, s, venue);
+            var b = new Booking { Id = s.TakeEventId(), VenueId = venue.Id, Date = o.GigDate.Value, BookedOn = fx.Today, Status = BookingStatus.Booked, Deal = deal, Turnout = w.Tuning.Events.OfferTurnout };
             s.Bookings.Add(b);
             int reserve = Math.Min(deal.Costs, Math.Max(0, Money.Available(s)));
             if (reserve > 0) Money.Reserve(s, LedgerKinds.GigCosts, reserve, booking: b.Id); // MONEY T127: the gig's costs, set aside

@@ -20,6 +20,10 @@ namespace BandCareer.Sim
         public double ActivityFull = 4;
         /// <summary>A release counts as having listeners while its recordings' last weekly listens add up to at least this.</summary>
         public int ActivityListens = 100;
+        /// <summary>A normal-gig offer is promoter-backed, but pays at least this share of the ticket money.</summary>
+        public double OfferShare = 0.25;
+        /// <summary>Whoever invites the band brings their own people: the crowd on the night, times this.</summary>
+        public double OfferTurnout = 1.25;
         /// <summary>At most this many unanswered offers at once.</summary>
         public int MaxOpenOffers = 2;
         /// <summary>An event with this importance (0-3) or more posts its own message; smaller ones go to the Monday digest.</summary>

@@ -62,6 +62,17 @@ namespace BandCareer.Sim
             return new VenueDeal { Kind = DealKinds.Promoter, Ticket = own.Ticket, Share = PromoterShare(world, s, venue), Costs = 0 };
         }
 
+        /// <summary>
+        /// The deal on a gig somebody invites the band to: nothing to lose, and worth saying yes to. A pub pays its usual fee.
+        /// </summary>
+        public static VenueDeal Offered(World world, CareerState s, VenueDef venue)
+        {
+            var deal = Promoted(world, s, venue);
+            if (deal == null) return For(world, s, venue);
+            deal.Share = Math.Max(deal.Share, world.Tuning.Events.OfferShare);
+            return deal;
+        }
+
         /// <summary>T143: the band's share of the ticket money on a promoter-backed night. Today the tuning; a booking agent and a promoter's memory of the band improve it later (S6).</summary>
         public static double PromoterShare(World world, CareerState s, VenueDef venue) => world.Tuning.Money.PromoterShare;
 

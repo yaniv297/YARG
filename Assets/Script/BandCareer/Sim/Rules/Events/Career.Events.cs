@@ -25,7 +25,7 @@ namespace BandCareer.Sim
             state.Offers.Where(o => o != null && o.IsOpen).OrderBy(o => o.Closes.Day).ThenBy(o => o.Id).ToList();
 
         /// <summary>The deal a normal gig offer at this venue would be booked on if it were accepted today.</summary>
-        public VenueDeal OfferDeal(CareerState state, VenueDef venue) => Deals.Promoted(World, state, venue) ?? Deals.For(World, state, venue);
+        public VenueDeal OfferDeal(CareerState state, VenueDef venue) => Deals.Offered(World, state, venue);
 
         /// <summary>
         /// Answers an open offer: "accept" or "decline" for an opportunity (accepting a special gig books it on its date, refused with

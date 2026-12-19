@@ -18,6 +18,7 @@ namespace BandCareer.Game.UI
         private const float TopHeight = 84f, BottomHeight = 92f;
         private const string LibraryKey = "+library", ArrangeKey = "+arrange";
         private const int Lately = 3;
+        private const int RestedAfter = 4;
 
         private static readonly Arrangement<RepertoireEntry> _arrangement = RepertoireScreen.NewArrangement("Mastered and best known");
 
@@ -178,7 +179,7 @@ namespace BandCareer.Game.UI
                 {
                     Key = entry.Song.Key, Title = i + 1 + ".  " + entry.Song.Title, Sub = entry.Song.Artist + " · " + CareerApp.Length(entry.Song.LengthSeconds),
                     Right = play ? "Play" : "Simulate", RightColor = play ? CareerTheme.Cyan : CareerTheme.Amber,
-                    Tag = entry.Debuted ? null : "Live debut", TagColor = CareerTheme.Pink, Data = entry,
+                    Tag = entry.Debuted ? Rested(entry) : "Live debut", TagColor = entry.Debuted ? CareerTheme.Amber : CareerTheme.Pink, Data = entry,
                     RightClicked = () => On(key, ToggleMode),
                     Actions = new List<(string, System.Action)> { ("Up", () => On(key, MoveUp)), ("Down", () => On(key, MoveDown)), ("Remove", () => On(key, Remove)) },
                 });
@@ -220,10 +221,21 @@ namespace BandCareer.Game.UI
         /// <summary>The band's last few gigs, latest first.</summary>
         private static List<GigRecord> LastGigs() => Enumerable.Reverse(CareerApp.State.Gigs).Take(Lately).ToList();
 
+        /// <summary>"Not in 5 shows", for a song that has been left out of the last few, or null.</summary>
+        private static string Rested(RepertoireEntry e)
+        {
+            var gigs = CareerApp.State.Gigs;
+            int since = 0;
+            while (since < gigs.Count && !CareerRecords.WasPlayed(gigs[gigs.Count - 1 - since], e.Song.Key)) since++;
+            // Never in a gig at all is another matter: that one says so itself.
+            return since >= RestedAfter && since < gigs.Count ? "Not in " + since + " shows" : null;
+        }
+
         /// <summary>The one thing worth knowing about a song when it might go in the set. Never how well it would go.</summary>
         private static (string text, Color color) Context(RepertoireEntry e, List<GigRecord> gigs)
         {
             if (!e.Debuted) return ("Not played live", CareerTheme.Amber);
+            if (Rested(e) is string rested) return (rested, CareerTheme.Amber);
             var standing = CareerApp.Career.Standing(CareerApp.State, e.Song.Key);
             if (standing == SongStanding.BelovedClassic) return ("Classic", CareerTheme.Pink);
             if (standing == SongStanding.FanFavourite || standing == SongStanding.EmergingFavourite) return ("Fan favourite", CareerTheme.Pink);

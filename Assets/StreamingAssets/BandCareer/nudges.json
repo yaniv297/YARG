@@ -6,10 +6,10 @@
    "urgency": "medium",
    "cooldownWeeks": 3,
    "texts": [
-    "You've got nothing in the diary. Fancy a gig?",
+    "Diary's empty. Fancy a gig?",
     "Your calendar's looking rather empty.",
     "You could get something booked.",
-    "You're free for a gig. Might be worth looking.",
+    "You're free for a gig. Worth a look.",
     "You've got time to get back out there."
    ]
   },
@@ -19,10 +19,10 @@
    "cooldownWeeks": 4,
    "texts": [
     "You've got a gap before your next gig.",
-    "You could fit a gig in before your next booking.",
-    "Your next gig is a while off. Fancy something sooner?",
-    "You've got room in the diary for another date.",
-    "You don't have to wait until your next booking."
+    "You could gig again before your next booking.",
+    "Next gig's ages away. Fancy something sooner?",
+    "Your diary could take another gig.",
+    "You needn't wait for your next booking."
    ]
   },
   {
@@ -31,10 +31,10 @@
    "cooldownWeeks": 2,
    "texts": [
     "{promoter} has a date going spare. Fancy it?",
-    "You could get a gig with {promoter} on {day}.",
+    "You could play for {promoter} on {day}.",
     "{promoter} has room for your band on {day}.",
     "You're free on {day}. So is {promoter}.",
-    "There's a gap in {promoter}'s diary you could fill."
+    "{promoter}'s got a free date you could fill."
    ]
   },
   {
@@ -42,11 +42,11 @@
    "urgency": "high",
    "cooldownWeeks": 2,
    "texts": [
-    "{promoter} needs a band at short notice. You're free.",
-    "A slot's opened up at {venue}. Can you make it?",
+    "{promoter} needs a band sharpish. You're free.",
+    "Slot's opened at {venue}. Can you make it?",
     "You could fill in at {venue} on {day}.",
     "{promoter} is looking for a replacement. Fancy it?",
-    "There's a last-minute slot at {venue} if you want it."
+    "Last-minute slot at {venue}. Fancy it?"
    ]
   },
   {
@@ -54,10 +54,10 @@
    "urgency": "high",
    "cooldownWeeks": 1,
    "texts": [
-    "You've still got an offer from {promoter}. It's about to close.",
+    "Your offer from {promoter} is nearly up.",
     "{promoter} needs an answer from your band soon.",
-    "Your offer at {venue} won't be open much longer.",
-    "Worth checking your offer from {promoter} before it goes.",
+    "Your {venue} offer won't last much longer.",
+    "Worth checking {promoter}'s offer before it goes.",
     "You've not replied about {venue}. Now's the time."
    ]
   },
@@ -66,8 +66,8 @@
    "urgency": "high",
    "cooldownWeeks": 1,
    "texts": [
-    "Your chance to open for {localBand} is about to go.",
-    "You've still got time to take the {localBand} support slot.",
+    "Time's running out to support {localBand}.",
+    "You can still take the {localBand} support slot.",
     "{promoter} needs an answer about your support slot.",
     "You're wanted on the {localBand} bill. Decision time.",
     "Your support offer at {venue} is nearly up."
@@ -78,9 +78,9 @@
    "urgency": "medium",
    "cooldownWeeks": 4,
    "texts": [
-    "{song} is out, but hardly anyone's heard it. You could give it a push.",
-    "You've got a single out. Worth telling people about it.",
-    "{song} could do with a bit more attention from you.",
+    "{song}'s out, barely heard. Give it a push.",
+    "Your single's out. Worth spreading the word.",
+    "{song} could use a bit more plugging.",
     "You could remind people that {song} exists.",
     "Have you done much to get {song} heard?"
    ]
@@ -93,7 +93,7 @@
     "You've not sent {song} to radio yet.",
     "You could try getting {song} played on air.",
     "Fancy sending {song} to a radio show?",
-    "{song} is ready to send to your local radio stations.",
+    "{song}'s ready to send to local radio.",
     "You might get {song} on someone's show."
    ]
   },
@@ -102,10 +102,10 @@
    "urgency": "low",
    "cooldownWeeks": 4,
    "texts": [
-    "{blogger} might be into {song}. You could send it over.",
-    "You've got a single out. Worth dropping {blogger} a line.",
-    "You could ask {blogger} to give {song} a listen.",
-    "{song} might suit what {blogger} covers. Worth a try.",
+    "{blogger} might like {song}. Send it over?",
+    "Single's out. Worth dropping {blogger} a line.",
+    "You could ask {blogger} to try {song}.",
+    "{song} might suit {blogger}. Worth a punt.",
     "Fancy putting {song} in front of {blogger}?"
    ]
   },
@@ -117,7 +117,7 @@
     "{presenter} played your stuff before. Fancy sending {song}?",
     "You've got a new single for {presenter}.",
     "You could send {presenter} your latest release.",
-    "Worth keeping {presenter} up to date with your band.",
+    "Worth keeping {presenter} posted on your band.",
     "{song} might suit {presenter}'s show."
    ]
   },
@@ -128,9 +128,9 @@
    "texts": [
     "{song} is sounding ready. Fancy recording it?",
     "You could get {song} on tape.",
-    "You've got {song} down. Might be time for the studio.",
-    "{song} doesn't need much more rehearsal. You could record it.",
-    "You've put the work into {song}. Worth getting it recorded."
+    "You've got {song} down. Fancy the studio?",
+    "{song}'s nearly there. You could record it.",
+    "You've nailed {song}. Worth getting it recorded."
    ]
   },
   {
@@ -138,11 +138,11 @@
    "urgency": "medium",
    "cooldownWeeks": 5,
    "texts": [
-    "You've got a fair bit of material ready to record.",
-    "Your rehearsed songs could make a decent studio session.",
-    "You've got enough material to spend some time recording.",
+    "You've got plenty of material ready to record.",
+    "Those rehearsed songs could fill a studio session.",
+    "You've got enough material for some studio time.",
     "Fancy taking your current set into the studio?",
-    "You could start getting those unreleased songs on tape."
+    "You could get those unreleased songs on tape."
    ]
   },
   {
@@ -150,11 +150,11 @@
    "urgency": "medium",
    "cooldownWeeks": 3,
    "texts": [
-    "You've recorded {song}. When are you putting it out?",
-    "{song} is finished and waiting for a release date.",
-    "You could decide what to do with your recording of {song}.",
-    "Fancy getting a release date in the diary for {song}?",
-    "You've got {song} ready to go whenever you are."
+    "{song}'s recorded. When's it coming out?",
+    "{song}'s finished. Just needs a release date.",
+    "You could make plans for your {song} recording.",
+    "Fancy pencilling in a release date for {song}?",
+    "{song}'s ready whenever you are."
    ]
   },
   {
@@ -162,11 +162,11 @@
    "urgency": "medium",
    "cooldownWeeks": 3,
    "texts": [
-    "{song} is out soon. You could give people a heads-up.",
-    "You've got a release coming up. Worth telling people.",
+    "{song}'s out soon. Give people a heads-up?",
+    "Release coming up. Worth telling a few people.",
     "Fancy letting people know when {song} is out?",
-    "You could do some promo before {song} comes out.",
-    "Your next release is coming round. Time to get the word out."
+    "You could plug {song} before it's out.",
+    "Release coming up. Time to spread the word."
    ]
   },
   {
@@ -174,11 +174,11 @@
    "urgency": "medium",
    "cooldownWeeks": 2,
    "texts": [
-    "Your next gig needs a longer set. Fancy adding some songs?",
+    "Next gig needs a longer set. More songs?",
     "You could do with more material for {venue}.",
-    "Your set's a little short for the slot you've booked.",
-    "You've got time to get more songs ready for {venue}.",
-    "Worth adding to your repertoire before your next gig."
+    "Your set's a bit short for this booking.",
+    "Still time to learn more songs for {venue}.",
+    "Worth learning more songs before your next gig."
    ]
   },
   {
@@ -186,11 +186,11 @@
    "urgency": "medium",
    "cooldownWeeks": 3,
    "texts": [
-    "You could headline more gigs with a bit more material.",
-    "Your repertoire could use some extra songs for headline sets.",
+    "More songs could mean more headline gigs.",
+    "You could use more songs for headline sets.",
     "Fancy getting a longer set together?",
-    "You've got the chance to headline. Worth learning more songs.",
-    "You could prepare more material for a proper headline slot."
+    "Chance to headline. Worth learning a few more.",
+    "You could prepare more material for headlining."
    ]
   },
   {
@@ -198,11 +198,11 @@
    "urgency": "low",
    "cooldownWeeks": 3,
    "texts": [
-    "You've been playing much the same set lately. Fancy a change?",
+    "Same set lately. Fancy mixing it up?",
     "You could give some other songs a turn.",
-    "Worth a look at what's been missing from your set.",
+    "Worth checking what's been missing from your set.",
     "Fancy moving things around for your next gig?",
-    "You've got other songs ready if you want a change."
+    "You've got other songs ready. Fancy a change?"
    ]
   },
   {
@@ -211,10 +211,10 @@
    "cooldownWeeks": 3,
    "texts": [
     "{song} is ready. Fancy playing it live?",
-    "You've rehearsed {song}. Worth finding it a place in the set.",
+    "You've rehearsed {song}. Worth adding to the set.",
     "You could try {song} at your next gig.",
     "Fancy giving {song} a live debut?",
-    "You've got {song} ready if you want to change the set."
+    "{song}'s ready if you fancy changing the set."
    ]
   },
   {
@@ -225,7 +225,7 @@
     "You've not played {town} in a while.",
     "Fancy a gig back in {town}?",
     "You could get something booked back home.",
-    "It's been quiet on the home front. Fancy a local gig?",
+    "Been quiet locally. Fancy a gig nearby?",
     "Worth seeing what's available in {town} again."
    ]
   },
@@ -234,11 +234,11 @@
    "urgency": "low",
    "cooldownWeeks": 6,
    "texts": [
-    "You went down well at {venue}. Fancy going back?",
-    "You've not been back to {venue} for a while.",
-    "Worth seeing if {venue} has room for you again.",
-    "You've played {venue} before. You could try another date.",
-    "{venue} has dates available if you fancy a return."
+    "{venue} went well. Fancy going back?",
+    "You've not played {venue} in a while.",
+    "Worth asking if {venue} can book you again.",
+    "You've played {venue}. Could try another date.",
+    "{venue}'s got free dates if you fancy returning."
    ]
   },
   {
@@ -246,9 +246,9 @@
    "urgency": "medium",
    "cooldownWeeks": 3,
    "texts": [
-    "{localBand} are playing {venue}. You could ask to open.",
+    "{localBand} play {venue}. You could ask to support.",
     "Fancy supporting {localBand} at {venue}?",
-    "You've played {venue} before. Worth asking about the {localBand} gig.",
+    "Played {venue} before. Worth asking about {localBand}.",
     "You could get on the bill with {localBand}.",
     "{localBand} still need support. Fancy putting yourself forward?"
    ]
@@ -258,11 +258,11 @@
    "urgency": "medium",
    "cooldownWeeks": 3,
    "texts": [
-    "{localBand} have a gig near you. Worth asking about support.",
-    "You could open for {localBand} if they're still looking.",
+    "{localBand} play nearby. Worth asking about support.",
+    "You could support {localBand} if they're still looking.",
     "Fancy trying for the {localBand} bill?",
-    "{localBand} have room for support at {venue}. You could ask.",
-    "There's a support slot with {localBand} that might suit you."
+    "{localBand} need support at {venue}. Worth asking.",
+    "A support slot with {localBand} might suit you."
    ]
   },
   {
@@ -270,8 +270,8 @@
    "urgency": "medium",
    "cooldownWeeks": 4,
    "texts": [
-    "{localBand} might be a good fit to open for you.",
-    "You've got a headline date. Fancy having {localBand} on the bill?",
+    "{localBand} might go down well opening for you.",
+    "You're headlining. Fancy {localBand} on the bill?",
     "You could ask {localBand} to open at {venue}.",
     "Worth seeing if {localBand} fancy supporting you.",
     "You still need an opener. How about {localBand}?"
@@ -282,11 +282,11 @@
    "urgency": "medium",
    "cooldownWeeks": 4,
    "texts": [
-    "{promoter} seemed pleased with your gig. Worth asking for another.",
-    "You went down well at {venue}. Fancy asking for a return date?",
-    "You could drop {promoter} a line about another gig.",
+    "{promoter} seemed pleased. Worth asking for another gig.",
+    "You went down well at {venue}. Fancy returning?",
+    "You could ask {promoter} about another gig.",
     "{promoter} might have you back after that show.",
-    "Worth keeping in touch with {promoter} after your last gig."
+    "Worth contacting {promoter} after that last gig."
    ]
   },
   {
@@ -294,7 +294,7 @@
    "urgency": "low",
    "cooldownWeeks": 6,
    "texts": [
-    "You've not heard from {promoter} for a while. Fancy getting in touch?",
+    "Not heard from {promoter} lately. Fancy a chat?",
     "Worth checking what {promoter} has coming up.",
     "You could see if {promoter} needs bands again.",
     "{promoter} has dates available. You know them already.",
@@ -307,7 +307,7 @@
    "cooldownWeeks": 3,
    "texts": [
     "You've sold out of some merch. Fancy restocking?",
-    "People have been buying your merch. You're out of stock.",
+    "Your merch went quickly. You're out of stock.",
     "You could replenish what you've sold.",
     "Worth replacing the merch that's gone.",
     "Your merch table could do with a restock."
@@ -318,11 +318,11 @@
    "urgency": "medium",
    "cooldownWeeks": 3,
    "texts": [
-    "You've got a gig coming up and not much merch left.",
+    "Gig coming up. Not much merch left.",
     "Worth checking the merch box before {venue}.",
-    "You could top up your merch before the next gig.",
+    "You could restock before your next gig.",
     "Fancy getting more merch ready for {venue}?",
-    "Your next gig's coming up. Have you got enough merch?"
+    "Gig coming up. Got enough merch?"
    ]
   },
   {
@@ -331,10 +331,10 @@
    "cooldownWeeks": 3,
    "texts": [
     "Money's a bit tight. Fancy something local?",
-    "You could look for gigs that won't cost much to play.",
-    "Worth finding a gig without much travel or expense.",
-    "Your band could do with a paying gig close to home.",
-    "You could book something that won't drain the band fund."
+    "You could find gigs that cost less.",
+    "Worth finding a gig that's cheap and nearby.",
+    "Your band could use a paying gig nearby.",
+    "You could book something kinder on band funds."
    ]
   },
   {
@@ -342,11 +342,11 @@
    "urgency": "medium",
    "cooldownWeeks": 4,
    "texts": [
-    "Money's tight. You could take your merch to the gig.",
-    "Worth seeing what you've got to sell at {venue}.",
-    "You've got merch you could shift at your next show.",
+    "Money's tight. Take some merch to the gig.",
+    "Worth checking what you can sell at {venue}.",
+    "You could shift some merch at your gig.",
     "Fancy putting your merch table to work?",
-    "You could bring some merch along and help cover the gig costs."
+    "You could shift merch to help cover costs."
    ]
   },
   {
@@ -356,9 +356,9 @@
    "texts": [
     "You've got enough put aside for studio time.",
     "Your band fund could cover a recording session.",
-    "Fancy putting some of that gig money towards recording?",
-    "You could afford to get back in the studio.",
-    "You've got a bit of room in the budget for recording."
+    "Fancy spending some gig money on recording?",
+    "You could afford another studio session.",
+    "You've got some money spare for recording."
    ]
   },
   {
@@ -370,7 +370,7 @@
     "{song} could use a little more rehearsal.",
     "Fancy giving {song} another run-through?",
     "You're sounding close on {song}. Worth another go.",
-    "You could polish up {song} before the next gig."
+    "You could polish {song} before the next gig."
    ]
   },
   {
@@ -378,9 +378,9 @@
    "urgency": "low",
    "cooldownWeeks": 4,
    "texts": [
-    "You've had a bit of time off. Fancy a rehearsal?",
-    "You could get the band together and run through the set.",
-    "It's been a while since you played. Worth a practice.",
+    "You've had a break. Fancy a rehearsal?",
+    "You could get together and run the set.",
+    "You've not played lately. Worth a rehearsal.",
     "Fancy dusting off the set?",
     "You could get back into the rehearsal room."
    ]
@@ -390,11 +390,11 @@
    "urgency": "low",
    "cooldownWeeks": 6,
    "texts": [
-    "You're picking up fans outside your usual crowd. Fancy trying something different?",
-    "Your audience is broadening. You could try some new material.",
-    "People from a different scene are finding your band. Worth exploring their music.",
-    "You could learn something for the new crowd that's finding you.",
-    "You've picked up some new listeners. Fancy widening the set a little?"
+    "Fans from other scenes. Fancy trying something different?",
+    "Broader crowd now. You could try new songs.",
+    "Another scene's finding you. Worth exploring their music.",
+    "You could learn something for your new crowd.",
+    "New listeners. Fancy widening the set a little?"
    ]
   },
   {
@@ -402,11 +402,11 @@
    "urgency": "medium",
    "cooldownWeeks": 5,
    "texts": [
-    "You're picking up listeners in {town}. Fancy playing there?",
-    "You've got people listening in {town}. Worth booking a date.",
-    "You could try a gig in {town} while there's interest.",
-    "{town} seems to be taking to your band. You could visit.",
-    "Fancy playing for the people finding you in {town}?"
+    "You're gaining fans in {town}. Fancy playing there?",
+    "Listeners in {town}. Worth booking a date.",
+    "You could gig in {town} while interest's there.",
+    "{town}'s warming to you. You could visit.",
+    "Fancy playing for your new fans in {town}?"
    ]
   },
   {
@@ -414,11 +414,11 @@
    "urgency": "low",
    "cooldownWeeks": 5,
    "texts": [
-    "You could book a gig, learn something new or record a song.",
-    "It's a quiet spell. Fancy rehearsing, gigging or working on a release?",
-    "You could get a rehearsal in, find a date or visit the studio.",
-    "Fancy changing the set, booking a gig or getting a song recorded?",
-    "You've got time to practise, find a gig or get something out."
+    "You could book, learn new songs or record.",
+    "Quiet spell. Fancy rehearsing, gigging or releasing something?",
+    "You could rehearse, book gigs or record.",
+    "Fancy a new set, gig or recording?",
+    "Time to practise, gig or put something out."
    ]
   },
   {
@@ -426,10 +426,10 @@
    "urgency": "medium",
    "cooldownWeeks": 5,
    "texts": [
-    "{song} keeps going down well live. Fancy recording it?",
-    "You could give people a recording of {song} to take home.",
-    "People seem to like {song} at gigs. Worth getting it recorded.",
-    "You've got a live favourite in {song}. You could put it on tape.",
+    "{song}'s going down well live. Fancy recording it?",
+    "You could give fans a recording of {song}.",
+    "{song}'s popular live. Worth getting it recorded.",
+    "You could get live favourite {song} on tape.",
     "Fancy getting {song} out beyond your gigs?"
    ]
   },
@@ -438,11 +438,11 @@
    "urgency": "low",
    "cooldownWeeks": 52,
    "texts": [
-    "It's the anniversary of your debut gig. Fancy going back to {venue}?",
-    "Your live debut was at {venue}. Worth marking the occasion?",
+    "Debut gig anniversary. Fancy going back to {venue}?",
+    "Your debut was at {venue}. Fancy celebrating?",
     "It's your gig anniversary. You could revisit {venue}.",
-    "You've come a fair way since your debut at {venue}. Fancy another date?",
-    "Today marks your live debut. Fancy a return to {venue}?"
+    "Come far since your {venue} debut. Fancy returning?",
+    "Debut's anniversary. Fancy another gig at {venue}?"
    ]
   },
   {
@@ -450,11 +450,11 @@
    "urgency": "low",
    "cooldownWeeks": 26,
    "texts": [
-    "Your next gig marks a milestone. Fancy a special set?",
-    "You've been gigging a fair while. Worth revisiting some old favourites?",
-    "Your upcoming gig is a landmark for the band. You could change up the set.",
-    "Fancy marking the occasion with something different in your set?",
-    "You've reached a milestone. You could bring some old songs back for it."
+    "Milestone gig coming up. Fancy a special set?",
+    "You've gigged a while. Fancy some old favourites?",
+    "Big gig milestone. You could change the set.",
+    "Fancy marking the occasion with a different set?",
+    "Milestone gig. You could bring back old songs."
    ]
   },
   {
@@ -462,11 +462,11 @@
    "urgency": "low",
    "cooldownWeeks": 52,
    "texts": [
-    "It's the anniversary of your debut release. Fancy giving {song} another outing?",
-    "You've had {song} out for a fair while. Worth reminding people of it today?",
-    "Today marks your debut release. You could put {song} back in people's ears.",
-    "It's a good day to revisit {song}. Fancy sharing it again?",
-    "Your debut release has an anniversary today. You could give it a mention."
+    "Debut release anniversary. Fancy another outing for {song}?",
+    "Another year for {song}. Worth plugging it again?",
+    "Debut release anniversary. You could plug {song} again.",
+    "Good day for {song}. Fancy sharing it again?",
+    "Debut release anniversary today. You could mention it."
    ]
   },
   {
@@ -474,11 +474,11 @@
    "urgency": "medium",
    "cooldownWeeks": 12,
    "texts": [
-    "Your headline debut is booked. Fancy putting a set together?",
-    "You've got a headline gig coming up. Worth planning the set.",
-    "You're topping the bill at {venue}. What do you want to play?",
+    "Headline debut's booked. Fancy planning the set?",
+    "Headline gig coming up. Worth planning the set.",
+    "You're headlining {venue}. What are you playing?",
     "Fancy sorting out your headline set before {venue}?",
-    "You've got the longer slot this time. You could plan how to use it."
+    "Longer slot this time. You could plan it."
    ]
   }
  ]

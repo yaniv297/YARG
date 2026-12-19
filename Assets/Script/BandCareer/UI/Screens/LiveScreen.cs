@@ -65,6 +65,8 @@ namespace BandCareer.Game.UI
                 items.AddRange(played.Skip(1));
             }
 
+            if (CareerApp.State.Gigs.Count > 0)
+                items.Add(new ListItem { Key = "history", Data = "history", Title = "Setlist history", Right = CareerApp.Count(CareerApp.State.Gigs.Count, "gig") });
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Choose;
@@ -105,6 +107,7 @@ namespace BandCareer.Game.UI
             if (Gig != null && Gig.VenueId != null && Gig.Special == null) yield return new CareerButton(MenuAction.Blue, "PromoteGig", () => Host.Go(new PromoteShowScreen(Gig)));
             yield return new CareerButton(MenuAction.Orange, "Filter", Filter);
             if (OnBands) yield return new CareerButton(MenuAction.Green, "LocalBands", Choose);
+            if (_list?.Selected?.Data as string == "history") yield return new CareerButton(MenuAction.Green, "Open", Choose);
         }
 
         public override Breakdown Numbers() => Venue?.FirstDate == null ? null : DesignerScreen.Booking(Venue.Venue, Venue.FirstDate.Value);
@@ -115,6 +118,7 @@ namespace BandCareer.Game.UI
 
         private void Choose()
         {
+            if (_list.Selected?.Data as string == "history") Host.Go(new SetHistoryScreen());
             if (OnBands) Host.Go(new LocalBandsScreen());
             if (Gig != null) Host.Go(new SetlistScreen(Gig));
             if (Played != null) OpenReport(Host, Played);

@@ -173,6 +173,7 @@ namespace BandCareer.Sim
             cs.VenueId = fx.First(SubjectKind.Venue)?.Id;
             cs.PlaceId = fx.First(SubjectKind.Place)?.Id;
             ev.Line = variant.Lines.Count == 0 ? null : EventText.Fill(c.World, s, variant.Lines[vr.Int(0, variant.Lines.Count)], ev.Subjects);
+            ReviewQuotes.ForEvent(c.World, s, c, ev, fx);
             if (a.Format == EventFormat.Decision) fx.Offer = EventOffers.OpenDecision(fx);
             EventConsequences.Run(a.Consequences, fx);
             return fx;

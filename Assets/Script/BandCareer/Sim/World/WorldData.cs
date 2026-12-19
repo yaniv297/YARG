@@ -618,6 +618,8 @@ namespace BandCareer.Sim
         public SongCatalog Songs;
         /// <summary>The press (publications.json, S3). Empty in worlds without it.</summary>
         public IReadOnlyList<PublicationDef> Publications;
+        /// <summary>Reviewers' own words (review_quotes.json), by set and verdict. Null in worlds without it.</summary>
+        public Dictionary<string, Dictionary<string, List<string>>> Quotes;
         /// <summary>S4: the event archetypes and the media list (events.json). Empty in worlds without it.</summary>
         public EventsData Events;
         /// <summary>S4: the cast roles and name parts (cast.json). Empty in worlds without it.</summary>

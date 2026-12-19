@@ -58,7 +58,7 @@ namespace BandCareer.Sim
         /// </summary>
         public static World Load(string attributesJson, string scenesJson, string cityJson, string tuningJson,
             string songAttributesJson, IEnumerable<LibrarySong> library, string publicationsJson = null, string eventsJson = null,
-            string castJson = null, string realArtistsJson = null)
+            string castJson = null, string realArtistsJson = null, string quotesJson = null)
         {
             var attributes = Attributes(attributesJson);
             var rated = string.IsNullOrEmpty(songAttributesJson) ? new List<RatedSong>() : RatedSongs(songAttributesJson);
@@ -67,8 +67,10 @@ namespace BandCareer.Sim
             var tuning = Tuning(tuningJson);
             var cast = EventsLoader.Cast(castJson);
             var events = EventsLoader.Events(eventsJson, EventsLoader.ScopeFor(scenes, attributes, tuning, cast));
-            return new World(attributes, scenes, City(cityJson), tuning, catalog, Publications(publicationsJson), events, cast,
+            var world = new World(attributes, scenes, City(cityJson), tuning, catalog, Publications(publicationsJson), events, cast,
                 EventsLoader.RealArtists(realArtistsJson));
+            if (!string.IsNullOrEmpty(quotesJson)) world.Quotes = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, List<string>>>>(quotesJson);
+            return world;
         }
     }
 }

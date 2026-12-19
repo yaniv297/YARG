@@ -41,6 +41,7 @@ namespace BandCareer.Game.UI
 
         private void Keep(string artwork)
         {
+            artwork = CareerCover.WithLabels(artwork, CareerCover.Labels(_single ? CareerAlbums.Release(_projectId).Artwork : CareerAlbums.Project(_projectId).Artwork));
             if (_single) CareerApp.Save.Run("cover", x => CareerApp.Career.SetSingleArtwork(x, _projectId, artwork));
             else CareerApp.Save.Run("cover", x => CareerApp.Career.SetArtwork(x, _projectId, artwork));
         }

@@ -67,9 +67,19 @@ namespace BandCareer.Sim
                 var culture = System.Globalization.CultureInfo.InvariantCulture;
                 string span = p.Weeks == 0 ? "" : ", " + p.Start.Calendar.ToString("d MMM", culture) + " to " + p.Start.AddDays(7 * length).Calendar.ToString("d MMM", culture);
                 string over = p.Weeks == 0 || length == 2 ? "its two weeks" : length == 1 ? "its week" : "those " + length + " weeks";
+                string seen = "";
+                if (p.Kind == PromotionKind.Video && World.Publications.Count > 0)
+                {
+                    var rng = Rng.For(s.Seed, "video-review", p.Id);
+                    var pub = World.Publications[rng.Int(0, World.Publications.Count)];
+                    string quote = ReviewQuotes.Pick(World, s, rng.NextULong(), "video",
+                        verdict == "Money well spent." ? "rave" : verdict == "It helped a bit." ? "warm" : "mixed", null, name);
+                    if (quote != null) seen = " " + pub.Name + " on the video: " + quote;
+                }
+
                 Post(s, "release", "How the push for " + name + " went",
                     "£" + p.Cost.ToString("N0", culture) + " on " + ChannelName(p.Kind) + span + ". " + during.ToString("N0", culture) + " listens in " + over
-                    + (before > 0 ? ", against " + before.ToString("N0", culture) + " before. " : ". ") + verdict,
+                    + (before > 0 ? ", against " + before.ToString("N0", culture) + " before. " : ". ") + verdict + seen,
                     recordingId: song, id: -(3000000 + p.Id));
             }
         }

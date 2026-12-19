@@ -48,7 +48,7 @@ namespace BandCareer.Sim
         public const double FitWeight = 0.8;
         public const int BatchSize = 7;
         /// <summary>How many batches' worth of the best songs a visit shuffles among.</summary>
-        public const int ShuffledBatches = 12;
+        public const int ShuffledBatches = 40;
 
         public sealed class Suggestion
         {

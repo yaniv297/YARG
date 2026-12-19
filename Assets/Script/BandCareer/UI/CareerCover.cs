@@ -17,7 +17,7 @@ namespace BandCareer.Game.UI
     /// "design:style:colours:number" for one of the designs drawn here, "file:name" for a picture in the covers folder, or
     /// "photo:id" for one of the free pictures that come with the game (see CoverPictures).
     /// </summary>
-    public static class CareerCover
+    public static partial class CareerCover
     {
         private const string DesignPrefix = "design:", FilePrefix = "file:", PhotoPrefix = "photo:", ThumbPrefix = "thumb:";
         private const int Size = 384, Kept = 64, LargestFile = 30 * 1024 * 1024;
@@ -84,7 +84,7 @@ namespace BandCareer.Game.UI
         public static bool IsPhoto(string artwork) => artwork != null && artwork.StartsWith(PhotoPrefix, StringComparison.Ordinal);
 
         /// <summary>The id of one of the game's free pictures, or null.</summary>
-        public static string PhotoId(string artwork) => IsPhoto(artwork) ? artwork.Substring(PhotoPrefix.Length) : null;
+        public static string PhotoId(string artwork) => IsPhoto(artwork) ? Picture(artwork).Substring(PhotoPrefix.Length) : null;
 
         /// <summary>A square thumbnail of one of the game's free pictures, for browsing. Null if it isn't there.</summary>
         public static Texture2D Thumbnail(string id) => Texture(ThumbPrefix + id);
@@ -101,7 +101,7 @@ namespace BandCareer.Game.UI
         }
 
         public static string NameOf(string artwork) =>
-            IsFile(artwork) ? Path.GetFileNameWithoutExtension(artwork.Substring(FilePrefix.Length))
+            IsFile(artwork) ? Path.GetFileNameWithoutExtension(Picture(artwork).Substring(FilePrefix.Length))
             : IsPhoto(artwork) ? (CoverPictures.Find(PhotoId(artwork)) is { } picture ? CoverPictures.CategoryName(picture) : "")
             : TryDesign(artwork, out int style, out int palette, out _) ? Styles[style] + ", " + Palettes[palette].Name.ToLowerInvariant() : "";
 
@@ -135,6 +135,8 @@ namespace BandCareer.Game.UI
         public static RawImage Draw(RectTransform parent, float x, float y, float size, string artwork, int id, string title, CareerState of)
         {
             string band = of.BandName;
+            string worded = artwork;
+            artwork = Picture(artwork);
             var texture = IsFile(artwork) || IsPhoto(artwork) ? Texture(artwork) : null;
             if (texture == null && !TryDesign(artwork, out _, out _, out _)) artwork = Default(id, of);
             TryDesign(artwork, out int style, out int colours, out int number);
@@ -145,6 +147,7 @@ namespace BandCareer.Game.UI
             image.raycastTarget = false;
             image.texture = texture;
             image.rectTransform.Place(x, y, size, size);
+            if (!design) DrawLabels(image.rectTransform, size, worded, title, band);
             if (!design || size < 60f) return image;
 
             // The words sit on a band of the cover's own back colour, so they can be read over any pattern.

@@ -32,7 +32,7 @@ namespace BandCareer.Game.UI
             _projectId = projectId;
             _single = single;
             // Pictures only; a design is used just where there are no pictures to offer.
-            _artwork = Current ?? CareerCover.Default(DrawId);
+            _artwork = CareerCover.Picture(Current) ?? CareerCover.Default(DrawId);
             var first = CoverPictures.Categories.FirstOrDefault();
             if (first != null && !CareerCover.IsPhoto(_artwork) && Current == null) _artwork = CareerCover.Photo(first.Pictures[0].Id);
             _selected = CareerCover.TryDesign(_artwork, out int style, out _palette, out _number) ? StyleKey(style)
@@ -52,6 +52,7 @@ namespace BandCareer.Game.UI
 
         private void Keep(string artwork)
         {
+            artwork = CareerCover.WithLabels(artwork, CareerCover.Labels(Current));
             if (_single) CareerApp.Save.Run("cover", x => CareerApp.Career.SetSingleArtwork(x, _projectId, artwork));
             else CareerApp.Save.Run("cover", x => CareerApp.Career.SetArtwork(x, _projectId, artwork));
         }
@@ -91,6 +92,8 @@ namespace BandCareer.Game.UI
             if (OnCategory != null) yield return new CareerButton(MenuAction.Green, "SeePictures", Use);
             else yield return new CareerButton(MenuAction.Green, "UseCover", Use);
             yield return new CareerButton(MenuAction.Yellow, "CoversFolder", () => FileExplorerHelper.OpenFolder(CareerCover.Folder));
+            if (CareerCover.IsPhoto(Current) || CareerCover.IsFile(Current))
+                yield return new CareerButton(MenuAction.Orange, "CoverText", () => Host.Go(new CoverTextScreen(_projectId, _single)));
             if (!OnDesign) yield break;
             yield return new CareerButton(MenuAction.Blue, "AnotherLikeIt", () => Change(0, 1));
             yield return new CareerButton(MenuAction.Left, "Colours", () => Change(-1, 0));

@@ -68,6 +68,57 @@ namespace BandCareer.Game.UI
             ShowDetail();
         }
 
+        /// <summary>What a message is about, as bars: the push that ran, the song or record, and who's talking.</summary>
+        private static void Figures(CareerStack stack, Message message)
+        {
+            var state = CareerApp.State;
+            var record = Record(message);
+            var weeks = record?.WeeklyListens ?? Album(message)?.Album?.WeeklyListens;
+            bool report = message.Id <= -3000000 && message.Id > -4000000;
+            var push = report ? state.Promotions.FirstOrDefault(p => p.Id == -3000000 - message.Id) : null;
+            if (push != null && weeks != null)
+            {
+                // The same weeks the news counted, however long ago that was.
+                int length = push.Weeks > 0 ? push.Weeks : 2, since = (message.Date.DaysSince(push.Start) + 6) / 7;
+                int first = weeks.Count - (state.Today.DaysSince(message.Date) / 7) - since;
+                if (first >= 0)
+                {
+                    int during = weeks.Skip(first).Take(length).Sum();
+                    int before = weeks.Skip(System.Math.Max(0, first - length)).Take(System.Math.Min(length, first)).Sum();
+                    float most = Mathf.Max(1, during, before);
+                    stack.Space(12f).Bar("Listens before", CareerText.Number(before), before / most, CareerTheme.Muted);
+                    stack.Bar("Listens during the push", CareerText.Number(during), during / most, CareerTheme.Green);
+                    stack.Fact("Spent", CareerApp.Money(push.Cost));
+                }
+            }
+            else if (record != null && record.WeeklyListens.Count > 1)
+            {
+                int now = record.WeeklyListens[record.WeeklyListens.Count - 1], was = record.WeeklyListens[record.WeeklyListens.Count - 2];
+                float most = Mathf.Max(1, now, was);
+                stack.Space(12f).Bar("The week before", CareerText.Number(was), was / most, CareerTheme.Muted);
+                stack.Bar("This week", CareerText.Number(now), now / most, now >= was ? CareerTheme.Green : CareerTheme.Amber);
+            }
+
+            if (record != null && record.ReleasedOn != null)
+            {
+                double popularity = CareerApp.Career.Popularity(state, record.SongKey);
+                stack.Bar("The song's popularity", Mathf.RoundToInt((float) popularity) + " of 100", (float) popularity / 100f, CareerTheme.Cyan);
+                int stations = CareerRecords.Airplay(record).Count(a => a.OnAir);
+                if (stations > 0) stack.Bar("Stations playing it", CareerText.Number(stations), stations / (float) Mathf.Max(1, CareerApp.World.Scenes.Count), CareerTheme.Pink);
+            }
+
+            var person = message.PersonId == null ? null : state.Cast.FirstOrDefault(c => c.Id == message.PersonId.Value);
+            if (person == null) return;
+            stack.Space(12f).Eyebrow(person.Name, CareerTheme.Pink);
+            if (person.Size > 0) stack.Bar("How big they are", CareerApp.Count(person.Size, "step") + " of 5", person.Size / 5f, CareerTheme.Amber);
+            var paper = person.LinkedKind == "publication" ? CareerApp.World.Publications.FirstOrDefault(p => p.Id == person.LinkedId) : null;
+            if (paper != null)
+            {
+                float read = paper.Reach.Count == 0 ? 0f : (float) paper.Reach.Values.Max();
+                stack.Fact("Writes for", paper.Name).Bar("How widely it's read", Mathf.RoundToInt(read * 100f) + "%", read, CareerTheme.Amber);
+            }
+        }
+
         private static GigRecord Gig(Message message) =>
             message?.GigId == null ? null : CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId);
 
@@ -162,6 +213,7 @@ namespace BandCareer.Game.UI
                 stack.Night(gig);
             }
             else stack.Body(message.Body, CareerTheme.Title);
+            Figures(stack, message);
             stack.Space(8f).Names(message.Title + " " + message.Body);
             if (OfferScreen.About(message) is Offer offer)
                 stack.Space(16f).Body((offer.GigDate is GameDate day ? "For " + CareerApp.LongDate(day) + ". " : "") + "Answer by " + CareerApp.LongDate(offer.Closes) + ".", CareerTheme.Amber);

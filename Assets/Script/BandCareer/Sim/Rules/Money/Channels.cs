@@ -9,6 +9,18 @@ namespace BandCareer.Sim
     {
         public static bool Is(PromotionKind k) => k == PromotionKind.Local || k == PromotionKind.Press || k == PromotionKind.Radio || k == PromotionKind.National;
 
+        /// <summary>The lengths a push can be bought for.</summary>
+        public static readonly int[] Lengths = { 1, 2, 4 };
+
+        /// <summary>What a length costs, as a multiple of one week: longer is a little cheaper a week.</summary>
+        public static double LengthPrice(int weeks) => weeks >= 4 ? 3.2 : weeks >= 2 ? 1.8 : 1;
+
+        /// <summary>A week's worth of what was paid: a channel push holds this strength for as long as it was bought.</summary>
+        public static double Weekly(Promotion p) => p.Cost / LengthPrice(p.Weeks);
+
+        /// <summary>Weeks of fading so far: none while it's still being paid for.</summary>
+        public static int Faded(Promotion p, int week) => Is(p.Kind) ? Math.Max(0, week - Math.Max(0, p.Weeks - 1)) : week;
+
         /// <summary>People a campaign reaches in its first week. <paramref name="recent"/> = pounds lately spent in the same channel.</summary>
         public static double WeekOne(MoneyTuning t, PromotionKind kind, double pounds, double recent = 0)
         {
@@ -50,19 +62,23 @@ namespace BandCareer.Sim
     public sealed partial class Career
     {
         /// <summary>MONEY T131: promotes a released or scheduled song through one channel with this much money.</summary>
-        public Outcome<Promotion> Promote(CareerState state, int recordingId, PromotionKind channel, int pounds)
+        public Outcome<Promotion> Promote(CareerState state, int recordingId, PromotionKind channel, int pounds, int weeks = 0)
         {
             if (!Channels.Is(channel) && channel != PromotionKind.Video) throw new ArgumentException("not a channel with a budget", nameof(channel));
             if (pounds <= 0) throw new ArgumentOutOfRangeException(nameof(pounds));
-            return Promote(state, recordingId, channel, (int?) pounds);
+            var made = Promote(state, recordingId, channel, (int?) pounds);
+            made.Value.Weeks = weeks;
+            return made;
         }
 
         /// <summary>MONEY T131: promotes an EP or album as a whole through one channel. Radio plays songs: plug one of its tracks instead.</summary>
-        public Outcome<Promotion> PromoteAlbum(CareerState state, int releaseId, PromotionKind channel, int pounds)
+        public Outcome<Promotion> PromoteAlbum(CareerState state, int releaseId, PromotionKind channel, int pounds, int weeks = 0)
         {
             if (!Channels.Is(channel) || channel == PromotionKind.Radio) throw new ArgumentException("not a channel for a whole record", nameof(channel));
             if (pounds <= 0) throw new ArgumentOutOfRangeException(nameof(pounds));
-            return PushAlbum(state, releaseId, channel, pounds);
+            var made = PushAlbum(state, releaseId, channel, pounds);
+            made.Value.Weeks = weeks;
+            return made;
         }
 
         /// <summary>

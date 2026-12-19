@@ -411,8 +411,8 @@ namespace BandCareer.Sim
                 int week = (s.Today.Day - p.Start.Day) / 7;
                 if (week >= rt.PromotionWeeks) continue;
                 bool channel = Channels.Is(p.Kind); // T131
-                double reach = (channel ? Channels.WeekOne(world.Tuning.Money, p.Kind, p.Cost, Channels.Recent(world.Tuning.Money, s, p))
-                    : p.Kind == PromotionKind.CampaignBig ? t.CampaignBigReach : t.CampaignSmallReach) * Math.Pow(rt.CampaignDecay, week);
+                double reach = (channel ? Channels.WeekOne(world.Tuning.Money, p.Kind, Channels.Weekly(p), Channels.Recent(world.Tuning.Money, s, p))
+                    : p.Kind == PromotionKind.CampaignBig ? t.CampaignBigReach : t.CampaignSmallReach) * Math.Pow(rt.CampaignDecay, Channels.Faded(p, week));
                 if (reach < 1) continue;
                 double follow = channel ? Channels.Split(world.Tuning.Money, p.Kind)[0] : rt.CampaignFollowing;
                 double compatible = channel ? Channels.Split(world.Tuning.Money, p.Kind)[1] : rt.CampaignCompatible;

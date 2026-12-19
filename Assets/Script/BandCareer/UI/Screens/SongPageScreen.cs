@@ -247,7 +247,7 @@ namespace BandCareer.Game.UI
             foreach (var p in promotions)
             {
                 string when = r.ReleasedOn == null ? "waiting for a date" : p.Start > CareerApp.State.Today ? "from " + Short(p.Start)
-                    : CareerRecords.IsRunning(p) ? CareerRecords.WeekOfRun(p) : Short(p.Start);
+                    : CareerRecords.IsRunning(p) ? "until " + Short(CareerRecords.EndsOn(p)) : Short(p.Start);
                 stack.Fact(CareerRecords.Channel(p.Kind) + ", " + when, CareerApp.Money(p.Cost));
             }
 

@@ -25,6 +25,8 @@ namespace BandCareer.Sim
             if (booking.Special != null && booking.Special.SetMinutes > 0) return booking.Special.SetMinutes;
             var venue = booking.VenueId != null ? World.City.Venue(booking.VenueId) : World.City.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
             if (venue == null) return 0;
+            // A release show is the band's own night, and longer than usual.
+            if (booking.ReleaseShowFor.HasValue) return (int) System.Math.Round(World.SlotMinutes(venue) * ReleaseShowLength / 5) * 5;
             int slot = Minutes(state, venue, BillingOf(state, booking));
             // The band asked for a shorter set when it booked: that is the slot now, and what the crowd holds it to.
             return booking.SetMinutes.HasValue && booking.SetMinutes.Value > 0 ? System.Math.Min(slot, booking.SetMinutes.Value) : slot;
@@ -62,7 +64,7 @@ namespace BandCareer.Sim
         }
 
         public Billing BillingOf(CareerState state, Booking booking) =>
-            booking.Special != null ? Billing.Own : BillingFor(Before(state, booking.Date, booking.Id));
+            booking.Special != null || booking.ReleaseShowFor.HasValue ? Billing.Own : BillingFor(Before(state, booking.Date, booking.Id));
 
         /// <summary>The bill a booking made now for this date would be on.</summary>
         public Billing BillingOf(CareerState state, GameDate date) => BillingFor(Before(state, date, null));

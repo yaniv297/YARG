@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace BandCareer.Sim
@@ -31,23 +33,44 @@ namespace BandCareer.Sim
                     recordingId: rec.Id, id: -(2000000 + rec.Id * 1000 + rec.WeeklyListens.Count));
             }
 
-            foreach (var p in s.Promotions.Where(p => p.RecordingId != 0 && !p.ReleaseId.HasValue && p.Start <= s.Today
-                                                      && s.Today.DaysSince(p.Start) >= 14 && s.Today.DaysSince(p.Start) < 21))
+            foreach (var p in s.Promotions)
             {
-                var rec = s.Recordings.FirstOrDefault(r => r.Id == p.RecordingId);
-                if (rec == null || !s.Repertoire.TryGetValue(rec.SongKey, out var entry)) continue;
-                // One count a week: "since" of them have had the push in them. The two weeks are the first two of those,
-                // set against the two just before it, however late in the fortnight the news is.
-                var weeks = rec.WeeklyListens;
-                int since = (s.Today.DaysSince(p.Start) + 6) / 7, first = weeks.Count - since;
-                if (first < 0 || since < 2) continue;
-                int during = weeks[first] + weeks[first + 1], before = (first >= 1 ? weeks[first - 1] : 0) + (first >= 2 ? weeks[first - 2] : 0);
-                string verdict = during >= 2 * before + 100 ? "Money well spent." : during > before + 20 ? "It helped a bit." : "It barely moved.";
+                // Told once, the Monday after it ends. A push from before lengths were chosen is told after two weeks.
+                int length = p.Weeks > 0 ? p.Weeks : 2, days = s.Today.DaysSince(p.Start);
+                if (p.Start > s.Today || days < 7 * length || days >= 7 * length + 7) continue;
+                List<int> weeks;
+                string name;
+                int? song = null;
+                if (p.ReleaseId.HasValue)
+                {
+                    var release = s.Releases.FirstOrDefault(r => r.Id == p.ReleaseId.Value);
+                    if (p.Weeks == 0 || release?.Album == null) continue;
+                    weeks = release.Album.WeeklyListens;
+                    name = release.Title;
+                }
+                else
+                {
+                    var rec = s.Recordings.FirstOrDefault(r => r.Id == p.RecordingId);
+                    if (rec == null || !s.Repertoire.TryGetValue(rec.SongKey, out var entry)) continue;
+                    weeks = rec.WeeklyListens;
+                    name = entry.Song.Title;
+                    song = rec.Id;
+                }
+
+                // One count a week: "since" of them have had the push in them. The weeks it ran are the first of those,
+                // set against as many just before it.
+                int since = (days + 6) / 7, first = weeks.Count - since;
+                if (first < 0 || since < length) continue;
+                int during = weeks.Skip(first).Take(length).Sum();
+                int before = weeks.Skip(Math.Max(0, first - length)).Take(Math.Min(length, first)).Sum();
+                string verdict = during >= 2 * before + 50 * length ? "Money well spent." : during > before + 10 * length ? "It helped a bit." : "It barely moved.";
                 var culture = System.Globalization.CultureInfo.InvariantCulture;
-                Post(s, "release", "How the push for " + entry.Song.Title + " went",
-                    "£" + p.Cost.ToString("N0", culture) + " on " + ChannelName(p.Kind) + ". " + during.ToString("N0", culture) + " listens in its two weeks"
+                string span = p.Weeks == 0 ? "" : ", " + p.Start.Calendar.ToString("d MMM", culture) + " to " + p.Start.AddDays(7 * length).Calendar.ToString("d MMM", culture);
+                string over = p.Weeks == 0 || length == 2 ? "its two weeks" : length == 1 ? "its week" : "those " + length + " weeks";
+                Post(s, "release", "How the push for " + name + " went",
+                    "£" + p.Cost.ToString("N0", culture) + " on " + ChannelName(p.Kind) + span + ". " + during.ToString("N0", culture) + " listens in " + over
                     + (before > 0 ? ", against " + before.ToString("N0", culture) + " before. " : ". ") + verdict,
-                    recordingId: rec.Id, id: -(3000000 + p.Id));
+                    recordingId: song, id: -(3000000 + p.Id));
             }
         }
 

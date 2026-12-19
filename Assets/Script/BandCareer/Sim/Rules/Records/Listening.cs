@@ -410,7 +410,7 @@ namespace BandCareer.Sim
                     case PromotionKind.Local:
                     case PromotionKind.Press:
                     case PromotionKind.National: // T131
-                        reach = Channels.WeekOne(world.Tuning.Money, p.Kind, p.Cost, Channels.Recent(world.Tuning.Money, s, p)) * Math.Pow(t.CampaignDecay, week);
+                        reach = Channels.WeekOne(world.Tuning.Money, p.Kind, Channels.Weekly(p), Channels.Recent(world.Tuning.Money, s, p)) * Math.Pow(t.CampaignDecay, Channels.Faded(p, week));
                         follow = Channels.Split(world.Tuning.Money, p.Kind)[0];
                         compatible = Channels.Split(world.Tuning.Money, p.Kind)[1];
                         break;

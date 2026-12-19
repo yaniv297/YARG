@@ -16,6 +16,8 @@ namespace BandCareer.Game.UI
         public string ButtonLabel;
         public Action<CareerMenu> Open;
         public Booking Gig;
+        /// <summary>For "Lilacs comes out the same day".</summary>
+        public string Verb = " is";
     }
 
     /// <summary>The best thing that's happened to the band lately.</summary>
@@ -46,7 +48,25 @@ namespace BandCareer.Game.UI
             foreach (var b in State.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= today)) list.Add(Of(b));
             foreach (var s in State.StudioSessions.Where(s => s != null && s.Last >= today)) list.Add(Of(s));
             foreach (var r in State.Releases.Where(r => r.Date >= today)) list.Add(Of(r));
+            // Pushes still running: when each one ends is when the band hears how it went.
+            foreach (var p in State.Promotions.Where(p => p.Weeks > 0 && p.Start <= today && today < CareerRecords.EndsOn(p))) list.Add(Of(p));
             return list.OrderBy(u => u.Date < today ? today : u.Date).ThenBy(u => u.Gig == null).ToList();
+        }
+
+        private static Upcoming Of(Promotion p)
+        {
+            var end = CareerRecords.EndsOn(p);
+            var song = p.ReleaseId.HasValue ? null : CareerRecords.Recording(p.RecordingId);
+            string name = song != null ? CareerRecords.Song(song).Title : CareerAlbums.Release(p.ReleaseId.Value)?.Title;
+            return new Upcoming
+            {
+                Date = end, Title = "The push for " + name, Verb = " ends",
+                Eyebrow = "In " + CareerApp.Count(end.DaysSince(State.Today), "day") + " · " + CareerApp.LongDate(end),
+                Line = CareerRecords.Channel(p.Kind) + ", " + CareerApp.Money(p.Cost) + ". You'll hear how it went then.",
+                Short = "the push for " + name + " ends on " + CareerApp.LongDate(end),
+                ButtonLabel = song != null ? "SongPage" : "AlbumPage",
+                Open = host => host.Go(song != null ? new SongPageScreen(song.Id) : (CareerScreen) new AlbumPageScreen(p.ReleaseId.Value)),
+            };
         }
 
         private static Upcoming Of(Booking gig)
@@ -54,7 +74,7 @@ namespace BandCareer.Game.UI
             var venue = CareerText.Where(gig);
             return new Upcoming
             {
-                Date = gig.Date, Gig = gig, Title = CareerText.WhereName(gig),
+                Date = gig.Date, Gig = gig, Title = (gig.ReleaseShowFor.HasValue ? "Release show: " : "") + CareerText.WhereName(gig),
                 Eyebrow = CareerText.DaysAway(gig.Date.DaysSince(State.Today)) + " · " + CareerApp.LongDate(gig.Date),
                 Line = (CareerApp.Career.GuestSetOf(State, gig) is GuestSet g ? "With " + g.Name + " (" + g.Scene + (g.Opens ? ", on first) · " : ", on after you) · ") : "") + CareerText.Room(venue) + " · " + (CareerText.Bill(CareerApp.Career.BillingOf(State, gig)) is string bill ? bill + ", " + CareerText.SetMinutes(gig) + " minutes · " : CareerText.SetMinutes(gig) + "-minute set · ") + CareerText.Deal(gig.Deal),
                 More = CareerText.Audience(venue), Short = CareerText.WhereName(gig) + " is on " + CareerApp.LongDate(gig.Date),
@@ -91,7 +111,7 @@ namespace BandCareer.Game.UI
             var other = release.BSide == null ? null : CareerRecords.Recording(release.BSide.Value);
             return new Upcoming
             {
-                Date = release.Date, Title = title,
+                Date = release.Date, Title = title, Verb = " comes out",
                 Eyebrow = (days == 0 ? "Out today" : days == 1 ? "Out tomorrow" : "Out in " + days + " days") + " · " + CareerApp.LongDate(release.Date),
                 Line = album ? CareerAlbums.Kind(release.Kind) + " · " + CareerAlbums.Size(release.Tracks.Count, CareerAlbums.Minutes(release))
                     : "Single" + (other == null ? "" : ", with " + CareerRecords.Song(other).Title + " on the B-side"),

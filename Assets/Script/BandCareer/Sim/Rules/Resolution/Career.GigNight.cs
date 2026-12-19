@@ -65,7 +65,7 @@ namespace BandCareer.Sim
             return new SongTonight
             {
                 SongKey = songKey,
-                FansKnow = FansKnow(state, songKey, reaction.Reaction),
+                FansKnow = OnTheNewRecord(state, booking, songKey) && reaction.Reaction >= 0 || FansKnow(state, songKey, reaction.Reaction),
                 Outcome = perf.Outcome,
                 Reaction = reaction.Reaction,
                 Band = Words.ReactionBandOf(Tuning.Words, reaction.Reaction),

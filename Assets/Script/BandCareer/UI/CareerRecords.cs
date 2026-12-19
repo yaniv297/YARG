@@ -173,10 +173,14 @@ namespace BandCareer.Game.UI
         public static int WeeksOf(PromotionKind kind) =>
             kind == PromotionKind.Video ? Tuning.PromotionWeeks : kind == PromotionKind.Radio || kind == PromotionKind.RadioPitch ? Tuning.RadioPitchWeeks : CampaignWeeks;
 
-        public static bool IsRunning(Promotion p) => p.Start <= State.Today && State.Today.DaysSince(p.Start) < 7 * WeeksOf(p.Kind);
+        public static int WeeksOf(Promotion p) => p.Weeks > 0 ? p.Weeks : WeeksOf(p.Kind);
+
+        public static GameDate EndsOn(Promotion p) => p.Start.AddDays(7 * WeeksOf(p));
+
+        public static bool IsRunning(Promotion p) => p.Start <= State.Today && State.Today < EndsOn(p);
 
         /// <summary>"week 2 of 4"</summary>
-        public static string WeekOfRun(Promotion p) => "week " + (State.Today.DaysSince(p.Start) / 7 + 1) + " of " + WeeksOf(p.Kind);
+        public static string WeekOfRun(Promotion p) => "week " + (State.Today.DaysSince(p.Start) / 7 + 1) + " of " + WeeksOf(p);
 
         /// <summary>One word or two on where a record stands, or null. Facts, never a verdict on the song.</summary>
         public static (string text, Color color)? Status(Recording r)

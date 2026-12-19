@@ -25,7 +25,7 @@ namespace BandCareer.Game.UI
 
         public override string Title => _text.Headline;
         public override CareerMood Mood => CareerTheme.Stage;
-        public override string Eyebrow => "Gig report · " + CareerApp.LongDate(_gig.Record.Date) + ", Year " + _gig.Record.Date.Year + " · " + Venue.Name + ", " + Venue.Area;
+        public override string Eyebrow => (CareerApp.State.Bookings.Any(b => b.Id == _gig.Record.BookingId && b.ReleaseShowFor.HasValue) ? "The release show · " : "Gig report · ") + CareerApp.LongDate(_gig.Record.Date) + ", Year " + _gig.Record.Date.Year + " · " + Venue.Name + ", " + Venue.Area;
 
         private VenueDef Venue => CareerApp.World.City.Venue(_gig.Record.VenueId);
 

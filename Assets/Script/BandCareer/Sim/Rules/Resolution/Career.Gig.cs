@@ -327,7 +327,8 @@ namespace BandCareer.Sim
 
                     if (wantNew > 0)
                     {
-                        wantNew *= t.Resolution.ConvLocal * room * coverage * (1 + t.Atmosphere.Conversion * Atmosphere.Of(World, crowd)); // PACKED T97
+                        wantNew *= t.Resolution.ConvLocal * room * coverage * (1 + t.Atmosphere.Conversion * Atmosphere.Of(World, crowd)) // PACKED T97
+                            * (booking.ReleaseShowFor.HasValue ? ReleaseShowFans : 1);
                         change.NewCasual = Whole(wantNew, ref rng);
                         part.Add("new faces -> casual", change.NewCasual, Num(wantNew) + " expected from " + Num(change.Newcomers) + " new faces"
                                                                           + (rLocal.HasValue ? ", regulars at r " + Num(rLocal.Value) : ""));

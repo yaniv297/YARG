@@ -125,6 +125,8 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             if (Track != null) yield return new CareerButton(MenuAction.Green, "SongPage", Open);
+            else if (CareerApp.Career.CanHaveReleaseShow(CareerApp.State, _releaseId))
+                yield return new CareerButton(MenuAction.Green, "ReleaseShow", () => Host.Go(new ReleaseShowScreen(_releaseId)));
             if (IsOut) yield return new CareerButton(MenuAction.Yellow, "AlbumStory", OpenStory);
             yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(PromoteScreen.ForRecord(_releaseId)));
             if (Track != null)

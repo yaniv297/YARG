@@ -221,8 +221,10 @@ namespace BandCareer.Sim
         /// <summary>The first day it works: the booking day, or the release day if that's later.</summary>
         public GameDate Start;
         public int Cost;
+        /// <summary>How long it was bought to run. 0 = from before lengths were chosen: one burst that fades.</summary>
+        public int Weeks;
 
-        internal Promotion Copy() => new Promotion { Id = Id, RecordingId = RecordingId, ReleaseId = ReleaseId, Kind = Kind, Start = Start, Cost = Cost };
+        internal Promotion Copy() => new Promotion { Id = Id, RecordingId = RecordingId, ReleaseId = ReleaseId, Kind = Kind, Start = Start, Cost = Cost, Weeks = Weeks };
     }
 
     /// <summary>A recording on a scene station's playlist.</summary>

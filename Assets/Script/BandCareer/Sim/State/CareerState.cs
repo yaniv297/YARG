@@ -304,11 +304,13 @@ namespace BandCareer.Sim
         public int PromoSpend;
         /// <summary>The set length the band asked for when booking, shorter than the slot. Null = the slot the venue offers.</summary>
         public int? SetMinutes;
+        /// <summary>The EP or album this gig is the release show for. Null on any other gig.</summary>
+        public int? ReleaseShowFor;
 
         internal Booking Copy() => new Booking
         {
             Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(), PromoSpend = PromoSpend,
-            SetMinutes = SetMinutes, Guest = Guest, With = With,
+            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor,
         };
     }
 

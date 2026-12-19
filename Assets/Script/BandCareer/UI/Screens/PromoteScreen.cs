@@ -21,6 +21,7 @@ namespace BandCareer.Game.UI
         /// <summary>The EP or album being promoted, or null for a song.</summary>
         private int? _releaseId;
         private readonly Dictionary<PromotionKind, int> _budget = new Dictionary<PromotionKind, int>();
+        private int _length;
         private string _selected;
         private CareerList _list;
         private RectTransform _detail;
@@ -37,8 +38,15 @@ namespace BandCareer.Game.UI
         private PromotionKind? Selected => _list?.Selected?.Data as PromotionKind?;
         private static int Free => Money.Available(CareerApp.State);
 
-        private int Cost(PromotionKind kind) =>
-            Budgets[At(kind)];
+        /// <summary>A week's worth: what the slider chooses.</summary>
+        private int Weekly(PromotionKind kind) => Budgets[At(kind)];
+
+        private static bool HasLength(PromotionKind kind) => Channels.Is(kind) && kind != PromotionKind.Radio;
+
+        /// <summary>How long it runs. Radio and videos have their own length.</summary>
+        private int Weeks(PromotionKind kind) => HasLength(kind) ? Channels.Lengths[_length] : CareerRecords.WeeksOf(kind);
+
+        private int Cost(PromotionKind kind) => HasLength(kind) ? Mathf.RoundToInt((float) (Weekly(kind) * Channels.LengthPrice(Weeks(kind)))) : Weekly(kind);
 
         private int At(PromotionKind kind) => _budget.TryGetValue(kind, out int at) ? at : kind == PromotionKind.Video ? VideoBudget : FirstBudget;
 
@@ -82,7 +90,7 @@ namespace BandCareer.Game.UI
         {
             if (kind == PromotionKind.Radio) return "Every station gets asked";
             if (kind == PromotionKind.Video) return "Slow at first, and it keeps going. More money, bigger video";
-            string people = CareerText.Roughly(CareerApp.Career.ChannelForecast(CareerApp.State, kind, Cost(kind)));
+            string people = CareerText.Roughly(CareerApp.Career.ChannelForecast(CareerApp.State, kind, Weekly(kind)));
             return char.ToUpperInvariant(people[0]) + people.Substring(1) + (people.StartsWith("a ") ? " of people" : " people") + " in its first week";
         }
 
@@ -94,6 +102,7 @@ namespace BandCareer.Game.UI
             if (Problem(Selected.Value) == null) yield return new CareerButton(MenuAction.Green, "PayPromotion", Pay);
             yield return new CareerButton(MenuAction.Left, "Budget", () => ChangeBudget(-1));
             yield return new CareerButton(MenuAction.Right, "Budget", () => ChangeBudget(1));
+            if (HasLength(Selected.Value)) yield return new CareerButton(MenuAction.Yellow, "PushLength", () => { _length = (_length + 1) % Channels.Lengths.Length; Redraw(); });
         }
 
         public override void Move(int step, bool repeat) => _list.Move(step, repeat);
@@ -104,7 +113,7 @@ namespace BandCareer.Game.UI
             var kind = Selected.Value;
             int at = At(kind) + step;
             // It stops at the first one the band can't afford.
-            if (at < 0 || at >= Budgets.Length || step > 0 && Budgets[at - 1] > Free) return;
+            if (at < 0 || at >= Budgets.Length || step > 0 && Cost(kind) > Free) return;
             _budget[kind] = at;
             Redraw();
         }
@@ -113,10 +122,11 @@ namespace BandCareer.Game.UI
         {
             if (!(Selected is PromotionKind kind) || Problem(kind) != null) return;
             int cost = Cost(kind);
-            var promotion = CareerApp.Save.Run("promote", s => _releaseId != null ? CareerApp.Career.PromoteAlbum(s, _releaseId.Value, kind, cost)
-                : CareerApp.Career.Promote(s, _recordingId, kind, cost)).Value;
+            int weeks = Weeks(kind);
+            var promotion = CareerApp.Save.Run("promote", s => _releaseId != null ? CareerApp.Career.PromoteAlbum(s, _releaseId.Value, kind, cost, weeks)
+                : CareerApp.Career.Promote(s, _recordingId, kind, cost, weeks)).Value;
             ToastManager.ToastSuccess(CareerRecords.Channel(kind) + " for " + Name + ", starting "
-                + (promotion.Start <= CareerApp.State.Today ? "today." : CareerApp.LongDate(promotion.Start) + "."));
+                + (promotion.Start <= CareerApp.State.Today ? "today" : CareerApp.LongDate(promotion.Start)) + ", until " + CareerApp.ShortDate(promotion.Start.AddDays(7 * weeks)) + ".");
             Host.Back();
         }
 
@@ -134,13 +144,18 @@ namespace BandCareer.Game.UI
             stack.Space(8f);
             int cost = Cost(kind);
             // The slider: left and right move it, and what the money buys is said under it.
-            stack.Bar("Spend (left and right)", CareerApp.Money(cost), (At(kind) + 1f) / Budgets.Length, CareerTheme.Cyan);
+            stack.Bar(HasLength(kind) ? "A week's push (left and right)" : "Spend (left and right)", CareerApp.Money(Weekly(kind)), (At(kind) + 1f) / Budgets.Length, CareerTheme.Cyan);
+            if (HasLength(kind))
+            {
+                stack.Bar("How long", CareerApp.Count(Weeks(kind), "week"), (_length + 1f) / Channels.Lengths.Length, CareerTheme.Pink);
+                stack.Fact("Costs", CareerApp.Money(cost));
+            }
             stack.Body(kind == PromotionKind.Radio ? "More money, harder plugging."
                 : kind == PromotionKind.Video ? "More money, a bigger video that more people find." : Reach(kind) + ".", CareerTheme.Title);
             if (cost <= Free) stack.Fact("Left to spend", CareerApp.Money(Free - cost));
             var comesOut = _releaseId != null ? Album.Date : CareerRecords.Single(Recording)?.Date ?? Recording.ReleasedOn.Value;
             stack.Fact("Starts", comesOut <= CareerApp.State.Today ? "today" : "when it comes out, " + CareerApp.ShortDate(comesOut));
-            stack.Fact("Runs for", CareerRecords.WeeksOf(kind) + " weeks");
+            stack.Fact("Runs for", CareerApp.Count(Weeks(kind), "week"));
             stack.Space(8f).Small("It brings people to the " + (_releaseId != null ? "record. Whether they like it is up to the record." : "song. Whether they like it is up to the song."));
 
             var past = (_releaseId != null ? CareerAlbums.Promotions(Album) : CareerRecords.Promotions(Recording)).OrderByDescending(p => p.Start).Take(PastShown).ToList();

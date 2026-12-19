@@ -100,7 +100,7 @@ namespace BandCareer.Game.UI
                 : RecordStep() is string record ? record
                 : Next == null && NextStep() is string step ? step
                 : _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
-                : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + (_diary[1].Gig == null ? " comes out" : " is") + " the same day.";
+                : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + _diary[1].Verb + " the same day.";
             float inner = width - 2f * (Pad + 6f);
             Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(Pad + 6f, 32f, inner, 30f);
             Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(Pad + 6f, 60f, inner, 64f);

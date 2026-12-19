@@ -78,6 +78,8 @@ namespace BandCareer.Game.UI
         {
             if (_page < Pages - 1) yield return new CareerButton(MenuAction.Green, _page == 0 && Story.Reviews.Count > 0 ? "ReadReviews" : "NextPage", Next);
             else yield return new CareerButton(MenuAction.Green, "CarryOn", () => Host.Back());
+            if (_page == Pages - 1 && CareerApp.Career.CanHaveReleaseShow(CareerApp.State, _releaseId))
+                yield return new CareerButton(MenuAction.Yellow, "ReleaseShow", () => Host.Replace(new ReleaseShowScreen(_releaseId)));
             yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Replace(PromoteScreen.ForRecord(_releaseId)));
         }
 

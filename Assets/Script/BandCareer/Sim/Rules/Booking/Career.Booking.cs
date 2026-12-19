@@ -70,7 +70,8 @@ namespace BandCareer.Sim
         /// money can still play; the venue's answer is the same either way.
         /// </summary>
         /// <param name="setMinutes">A shorter set than the slot, asked for at booking (one of <see cref="SetLengths"/>). Null = the full slot.</param>
-        public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date, bool promoterBacked = false, int? setMinutes = null)
+        public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date, bool promoterBacked = false, int? setMinutes = null,
+            int? releaseShowFor = null)
         {
             var venue = Venue(venueId);
             if (promoterBacked && World.DealKind(venue) == DealKinds.Flat) throw new ArgumentException("a pub pays a flat fee: no promoter needed", nameof(promoterBacked));
@@ -116,7 +117,8 @@ namespace BandCareer.Sim
                 answer.Breakdown.Add("wary penalty", penalty - repPenalty);
                 answer.Breakdown.Add("live reputation penalty", repPenalty);
                 answer.Breakdown.Add("people needed", need);
-                if (forecast.Attendance >= need)
+                double expected = releaseShowFor.HasValue ? forecast.Attendance * ReleaseShowTurnout : forecast.Attendance;
+                if (expected >= need)
                 {
                     answer.Accepted = true;
                 }
@@ -138,6 +140,12 @@ namespace BandCareer.Sim
             if (answer.Accepted)
             {
                 var booking = new Booking { Id = next.TakeId(), VenueId = venueId, Date = date, BookedOn = next.Today, Status = BookingStatus.Booked, Deal = answer.Estimate.Deal };
+                if (releaseShowFor.HasValue)
+                {
+                    booking.ReleaseShowFor = releaseShowFor;
+                    booking.Turnout = ReleaseShowTurnout;
+                }
+
                 int slot = SlotMinutes(next, venue, date);
                 if (setMinutes.HasValue && setMinutes.Value > 0 && setMinutes.Value < slot) booking.SetMinutes = setMinutes.Value;
                 next.Bookings.Add(booking);

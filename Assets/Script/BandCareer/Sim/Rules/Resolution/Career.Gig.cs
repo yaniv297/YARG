@@ -128,7 +128,7 @@ namespace BandCareer.Sim
             if (plan.Slots.Count == 0) throw new ArgumentException("a gig needs at least one slot", nameof(plan));
             if (plan.Slots.Select(s => s.SongKey).Distinct().Count() != plan.Slots.Count)
                 throw new ArgumentException("a song can only be in the set once", nameof(plan));
-            int needManual = ManualSlotsNeeded(Tuning, plan.Slots.Count);
+            int needManual = ManualSlotsNeeded(Tuning, state, plan.Slots.Select(s => s.SongKey));
             if (plan.Slots.Count(sl => sl.Mode == SlotMode.Play) < needManual)
                 throw new ArgumentException("at least " + needManual + " songs must be played for real", nameof(plan));
 
@@ -210,6 +210,10 @@ namespace BandCareer.Sim
 
             var outcomes = result.Slots.Select(s => s.Performance.Outcome).ToList();
             result.GatePassed = PerformanceRules.RewardGate(outcomes, cutShort);
+            // A whole-gig simulation (FullSimulation: only allowed once the band has earned it) pays and grows the band exactly
+            // as a played gig does; the gate otherwise wants at least one song played for real.
+            if (!result.GatePassed && !cutShort && !plan.Slots.Any(sl => sl.Mode == SlotMode.Play) && outcomes.Contains(SlotOutcome.Simulated))
+                result.GatePassed = true;
             result.BadGig = reactions.Count > 0 && result.Reaction < t.Resolution.BadGig;
 
             // ---- 3. money ----
@@ -441,6 +445,7 @@ namespace BandCareer.Sim
             booking = next.Bookings.First(b => b.Id == plan.BookingId);
             booking.Status = BookingStatus.Played;
             next.LastGigDate = today;
+            next.SimulatedInARow = plan.Slots.Any(s => s.Mode == SlotMode.Play) ? 0 : next.SimulatedInARow + 1;
             next.FriendsGigs++;
 
             if (crowd.SoldOut && !next.FirstSellOutDone)
@@ -698,6 +703,20 @@ namespace BandCareer.Sim
             if (songs <= 0) return 0;
             int need = (int) Math.Ceiling(songs * tuning.Resolution.ManualShare - 1e-9);
             return Math.Min(songs, Math.Max(1, need));
+        }
+
+        /// <summary>
+        /// How many songs of this set must be played for real tonight: the usual share, or none when the band has earned a
+        /// whole-gig simulation (FullSimulation), or just one when it has but already simulated MaxInARow gigs in a row.
+        /// </summary>
+        public static int ManualSlotsNeeded(Tuning tuning, CareerState state, IEnumerable<string> songKeys)
+        {
+            var keys = songKeys?.ToList() ?? new List<string>();
+            int usual = ManualSlotsNeeded(tuning, keys.Count);
+            if (keys.Count == 0) return 0;
+            var check = FullSimulation.Check(tuning, state, keys);
+            if (!check.Earned) return usual;
+            return check.InARowOk ? 0 : Math.Min(1, usual);
         }
 
         internal static double SongMinutes(RepertoireEntry entry) => entry.Song.LengthSeconds > 0 ? entry.Song.Minutes : 4.0;

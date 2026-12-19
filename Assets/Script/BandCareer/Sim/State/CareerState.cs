@@ -20,6 +20,8 @@ namespace BandCareer.Sim
         public int Funds;
         /// <summary>Short-term heat, 0..1. Fades weekly. Brings curious locals.</summary>
         public double Buzz;
+        /// <summary>Whole gigs simulated one after another, with no song played for real. Any gig with a played song resets it.</summary>
+        public int SimulatedInARow;
         /// <summary>Gigs that friends and family have come to so far (their turnout fades after a few).</summary>
         public int FriendsGigs;
         /// <summary>When the band had T-shirts made, or null when it has none to sell.</summary>

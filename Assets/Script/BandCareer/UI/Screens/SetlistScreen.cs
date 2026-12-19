@@ -63,7 +63,7 @@ namespace BandCareer.Game.UI
                 slot.Mode = canSim && !_manualPlay.Contains(slot.SongKey) ? SlotMode.Sim : SlotMode.Play;
             }
 
-            int need = CareerSets.MustPlay(_set.Count) - Played;
+            int need = MustPlay - Played;
             foreach (var slot in _set)
             {
                 if (need <= 0) break;
@@ -72,6 +72,20 @@ namespace BandCareer.Game.UI
                 need--;
             }
         }
+        private int MustPlay => CareerSets.MustPlay(_set.Select(s => s.SongKey));
+
+        /// <summary>One short line on whole-gig simulation: that it's open, or the first thing still missing. Null for an empty set.</summary>
+        private (string text, Color color)? FullSimulationLine()
+        {
+            if (_set.Count == 0) return null;
+            var c = FullSimulation.Check(CareerApp.World.Tuning, CareerApp.State, _set.Select(s => s.SongKey));
+            if (c.Available) return ("You can simulate this whole gig", CareerTheme.Green);
+            if (!c.GigsOk) return ("Whole gigs can be simulated after " + c.GigsNeeded + " gigs (" + c.Gigs + " so far)", CareerTheme.Muted);
+            if (!c.SetOk) return ("Whole gig: " + c.SetReady + " of " + c.SetSongs + " songs mastered and played live", CareerTheme.Muted);
+            if (!c.SeasonedOk) return ("Whole gig: " + Mathf.RoundToInt((float) (c.Seasoned * 100)) + "% of the set played twice, " + Mathf.RoundToInt((float) (c.SeasonedNeeded * 100)) + "% needed", CareerTheme.Muted);
+            return ("Simulated " + c.InARow + " gigs in a row: play at least one song tonight", CareerTheme.Amber);
+        }
+
         private CareerList Active => _onSongs ? _songList : _setList;
 
         private static RepertoireEntry Entry(string key) => key != null && CareerApp.State.Repertoire.TryGetValue(key, out var entry) ? entry : null;
@@ -123,8 +137,9 @@ namespace BandCareer.Game.UI
             string problem = Problem() ?? (brief ? "That's short for a " + Math.Round(slot / 60.0) + "-minute slot. The crowd will notice." : null);
             // V4 set order: otherwise at most one short line about the order, in words.
             string hint = problem == null ? Words.SetOrderHint(CareerApp.World, CareerApp.State, Booking, _set.Select(s => s.SongKey).ToList()) : null;
-            if (problem != null || hint != null)
-                Ui.Text(body, "Problem", problem ?? hint, CareerTheme.Body, problem != null ? CareerTheme.Amber : CareerTheme.Muted, TextAlignmentOptions.TopRight).rectTransform.Place(width * 0.5f, 4f, width * 0.5f - 24f, 38f);
+            var freedom = problem == null && hint == null ? FullSimulationLine() : null;
+            if (problem != null || hint != null || freedom != null)
+                Ui.Text(body, "Problem", problem ?? hint ?? freedom.Value.text, CareerTheme.Body, problem != null ? CareerTheme.Amber : hint != null ? CareerTheme.Muted : freedom.Value.color, TextAlignmentOptions.TopRight).rectTransform.Place(width * 0.5f, 4f, width * 0.5f - 24f, 38f);
             Ui.Box(body, "Bar", CareerTheme.PanelEdge, 5f).rectTransform.Place(0f, 52f, width, 12f);
             float fill = Mathf.Clamp01((float) (seconds / slot)) * width;
             if (fill > 0f) Ui.Box(body, "BarFill", brief ? CareerTheme.Amber : CareerTheme.Pink, 5f).rectTransform.Place(0f, 52f, Mathf.Max(12f, fill), 12f);
@@ -226,7 +241,7 @@ namespace BandCareer.Game.UI
         private string Problem()
         {
             if (_set.Count == 0) return "Nothing in the set yet";
-            int needed = CareerSets.MustPlay(_set.Count);
+            int needed = MustPlay;
             if (Played >= needed) return null;
             return needed == 1 ? "One song has to be played for real" : needed == 2 ? "Two songs have to be played for real" : needed + " songs have to be played for real";
         }
@@ -370,9 +385,9 @@ namespace BandCareer.Game.UI
         {
             var slot = _set.FirstOrDefault(s => s.SongKey == _setKey);
             if (slot == null) return;
-            if (slot.Mode == SlotMode.Play && Played - 1 < CareerSets.MustPlay(_set.Count))
+            if (slot.Mode == SlotMode.Play && Played - 1 < MustPlay)
             {
-                int needed = CareerSets.MustPlay(_set.Count);
+                int needed = MustPlay;
                 ToastManager.ToastInformation(needed == 1 ? "At least one song has to be played for real." : "At least " + needed + " songs have to be played for real.");
                 return;
             }

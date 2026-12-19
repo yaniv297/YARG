@@ -192,6 +192,7 @@
     }
   },
   "resolution": {
+    "fullSimulation": { "minGigs": 3, "seasonedShare": 0.75, "seasonedPlays": 2, "maxInARow": 2 },
     "convLocal": 1.0,
     "convCasual": 1.0,
     "convEstablished": 0.6,

@@ -19,6 +19,7 @@ namespace BandCareer.Sim
             Today = Today,
             Funds = Funds,
             Buzz = Buzz,
+            SimulatedInARow = SimulatedInARow,
             FriendsGigs = FriendsGigs,
             ShirtsMadeOn = ShirtsMadeOn,
             LastGigDate = LastGigDate,

@@ -451,6 +451,19 @@ namespace BandCareer.Sim
         public int FcNeedsOfWindow = 2;
     }
 
+    /// <summary>
+    /// The band has become a live act that can play a familiar set without its player: at least MinGigs gigs played, every
+    /// song of the set mastered and played live, SeasonedShare of the set's running time in songs played for real at least
+    /// SeasonedPlays times, and fewer than MaxInARow whole gigs simulated in a row.
+    /// </summary>
+    public sealed class FullSimulationTuning
+    {
+        public int MinGigs = 3;
+        public double SeasonedShare = 0.75;
+        public int SeasonedPlays = 2;
+        public int MaxInARow = 2;
+    }
+
     public sealed class ResolutionTuning
     {
         /// <summary>
@@ -492,6 +505,8 @@ namespace BandCareer.Sim
         /// (Career.ManualSlotsNeeded: 2-4 songs one, 5-8 two, 9-12 three). The rest may be simulated.
         /// </summary>
         public double ManualShare = 0.25;
+        /// <summary>When a whole gig may be simulated, with no song played for real (FullSimulation.cs).</summary>
+        public FullSimulationTuning FullSimulation = new FullSimulationTuning();
         /// <summary>One extraordinary song wins people: conversion uses mean + standout × (best song − mean).</summary>
         public double StandoutWeight = 0.5;
         /// <summary>Share of a venue's regulars replaced each week (new people who haven't seen you yet).</summary>

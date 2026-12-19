@@ -412,6 +412,7 @@ namespace BandCareer.Game.UI
             else if (CanChangeDate(r)) yield return new CareerButton(MenuAction.Yellow, "ChangeDate", () => Host.Go(ReleaseDateScreen.ToMove(CareerRecords.Single(r))));
             else if (CareerRecords.Single(r) == null) yield return new CareerButton(MenuAction.Yellow, "AsSingle", () => Host.Go(ReleaseDateScreen.ForRecording(r.Id)));
             else if (r.WeeklyListens.Count > RecentWeeks) yield return new CareerButton(MenuAction.Yellow, _recent ? "WholeLife" : "LastWeeks", ChangeRange);
+            if (CareerRecords.Single(r) is Release own) yield return new CareerButton(MenuAction.Start, "ChangeCover", () => Host.Go(CoverScreen.ForSingle(own.Id)));
             if (r.ReleasedOn != null) yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(new PromoteScreen(r.Id)));
             yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(r.SongKey)));
         }

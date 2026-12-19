@@ -99,6 +99,15 @@ namespace BandCareer.Sim
         }
 
         /// <summary>The artwork is the player's; it has no effect on anything.</summary>
+        /// <summary>A single's cover. It changes nothing but the look.</summary>
+        public Outcome<Release> SetSingleArtwork(CareerState state, int releaseId, string artwork)
+        {
+            var next = state.Clone();
+            var release = next.Releases.First(r => r.Id == releaseId && r.Kind == ReleaseKind.Single);
+            release.Artwork = artwork;
+            return new Outcome<Release>(next, release);
+        }
+
         public Outcome<AlbumProject> SetArtwork(CareerState state, int projectId, string artwork)
         {
             var next = state.Clone();

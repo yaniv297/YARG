@@ -83,7 +83,9 @@ namespace BandCareer.Game.UI
             if (_answer != null && _answerKey == _selected) stack.Quote(_answer).Space(8f);
             var about = CareerApp.World.Cast.Locals.FirstOrDefault(l => l.Key == band.Key)?.About;
             if (!string.IsNullOrEmpty(about)) stack.Body(about);
-            stack.Fact("Sounds", CareerApp.World.Scenes.FirstOrDefault(x => x.Id == band.Scene)?.Name, CareerWho.Genre(band.Scene));
+            var theirs = CareerBandSongs.Of(band.Key);
+            stack.Fact("Sounds", theirs?.sound ?? CareerApp.World.Scenes.FirstOrDefault(x => x.Id == band.Scene)?.Name, CareerWho.Genre(band.Scene));
+            if (theirs != null) stack.Fact("Their songs", string.Join("\n", theirs.songs));
             var venue = CareerApp.World.City.Venues.FirstOrDefault(v => v.Id == band.LinkedId);
             if (venue != null) stack.Fact("Usually at", venue.Name, CareerTheme.Cyan);
             stack.Fact("With you", band.Warmth > 0.25 ? "Good mates" : band.Warmth > 0.05 ? "Friendly" : band.Warmth < -0.15 ? "A bit frosty" : "Nodding terms");

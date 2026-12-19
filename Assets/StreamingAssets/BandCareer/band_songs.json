@@ -1,0 +1,204 @@
+[
+ {
+  "key": "the-spare-rooms",
+  "sound": "Jangly guitars, dry wit and scruffy harmonies",
+  "songs": [
+   "Bin Day Valentine",
+   "Half a Good Idea",
+   "Your Awful New Coat",
+   "Practising the Wrong Chord"
+  ]
+ },
+ {
+  "key": "rent-strike-choir",
+  "sound": "Furious punk with shouted choruses and pounding drums",
+  "songs": [
+   "Deposit Not Returned",
+   "Your Dad Owns Half",
+   "Evict the Bassist",
+   "No Heating Again"
+  ]
+ },
+ {
+  "key": "the-borrowed-lanterns",
+  "sound": "Gentle acoustic folk with close three-part harmonies",
+  "songs": [
+   "The Last Dry Match",
+   "Blackberries by the Bypass",
+   "Leave a Light Upstairs",
+   "Borrowed Sunday Best"
+  ]
+ },
+ {
+  "key": "ash-cathedral",
+  "sound": "Crushingly slow metal with mournful, enormous riffs",
+  "songs": [
+   "Beneath the Cinder Throne",
+   "Funeral for the Sun",
+   "Worms Inherit the Crown",
+   "The Bell of Ruin"
+  ]
+ },
+ {
+  "key": "the-midnight-mechanics",
+  "sound": "Bluesy pub rock with greasy riffs",
+  "songs": [
+   "Pay Me on Friday",
+   "Cracked Leather Boots",
+   "Bad Clutch Boogie",
+   "Two Pints in Arrears"
+  ]
+ },
+ {
+  "key": "saturday-static",
+  "sound": "Bright synth pop with bouncy basslines",
+  "songs": [
+   "Blush on the Bakerloo",
+   "Second Hand Summer",
+   "Heart on Aeroplane Mode",
+   "Glitter in Your Pocket"
+  ]
+ },
+ {
+  "key": "a-minor-detour",
+  "sound": "Twisting progressive rock with intricate instrumental sections",
+  "songs": [
+   "The Unreliable Compass",
+   "A Disagreement in Seven",
+   "Please Consult the Diagram",
+   "The Fourth False Ending"
+  ]
+ },
+ {
+  "key": "the-damp-squibs",
+  "sound": "Wonky indie rock with fuzzy little hooks",
+  "scene": "indie",
+  "songs": [
+   "Apologies to the Neighbours",
+   "Drizzle at the Disco",
+   "My Excellent Excuse",
+   "Slightly Below Average"
+  ]
+ },
+ {
+  "key": "night-bus-home",
+  "sound": "Quiet storytelling folk with fingerpicked guitars",
+  "scene": "folk",
+  "songs": [
+   "Last Seat Upstairs",
+   "Your Scarf on Tuesday",
+   "Foxes Past the Offie",
+   "Three Stops Too Far"
+  ]
+ },
+ {
+  "key": "margate-riviera",
+  "sound": "Glossy seaside pop with breezy melodies",
+  "scene": "pop",
+  "songs": [
+   "Sunburn Through the Clouds",
+   "Seagulls Ate My Lunch",
+   "Cheap Sunglasses Forever",
+   "Champagne from a Canteen"
+  ]
+ },
+ {
+  "key": "plastic-geoffrey",
+  "sound": "Oddball progressive rock with twitchy keyboards",
+  "scene": "prog",
+  "songs": [
+   "Geoffrey Requires Rebooting",
+   "The Municipal Brain",
+   "An Inconvenient Time Signature",
+   "Department of Unnecessary Machines"
+  ]
+ },
+ {
+  "key": "the-wrong-trousers",
+  "sound": "Fast, daft punk with big gang choruses",
+  "scene": "punk",
+  "songs": [
+   "No Pockets No Future",
+   "Suit Yourself Mate",
+   "Banned from Sports Direct",
+   "Zip It Keith"
+  ]
+ },
+ {
+  "key": "cold-chips",
+  "sound": "Short, snarling punk with blunt bass riffs",
+  "scene": "punk",
+  "songs": [
+   "Vinegar in My Veins",
+   "Council Issue Ketchup",
+   "Chuck Him in the Bin",
+   "The Soggy End"
+  ]
+ },
+ {
+  "key": "saint-pancreas",
+  "sound": "Heavy metal with thunderous riffs and growls",
+  "scene": "metal",
+  "songs": [
+   "Sacrament of Bile",
+   "The Gallstone Prophecy",
+   "Pilgrims of the Pit",
+   "Abdominal Dominion"
+  ]
+ },
+ {
+  "key": "the-other-dave",
+  "sound": "Unfussy guitar rock with loud bluesy solos",
+  "scene": "rock",
+  "songs": [
+   "Ask Dave Again",
+   "Borrow My Socket Set",
+   "Licence to Overtake",
+   "Bald Tyre Blues"
+  ]
+ },
+ {
+  "key": "velvet-underpass",
+  "sound": "Dreamy synth pop with smoky vocals",
+  "scene": "pop",
+  "songs": [
+   "Lipstick on the Handrail",
+   "Midnight Oyster Card",
+   "Silk Against Concrete",
+   "Your Secret Shortcut"
+  ]
+ },
+ {
+  "key": "kebab-moon",
+  "sound": "Spacey progressive rock with winding basslines",
+  "scene": "prog",
+  "songs": [
+   "Orbit of the Donner",
+   "Garlic Sauce Eclipse",
+   "The Ninth Skewer",
+   "Return to the Counter"
+  ]
+ },
+ {
+  "key": "the-soft-furnishings",
+  "sound": "Delicate folk with plucked strings and harmonies",
+  "scene": "folk",
+  "songs": [
+   "Crooked Little Hem",
+   "Your Mother's Good China",
+   "Buttons in a Biscuit Tin",
+   "A Patch for Winter"
+  ]
+ },
+ {
+  "key": "big-yellow-skip",
+  "sound": "Sludgy metal with brutal, dragging riffs",
+  "scene": "metal",
+  "songs": [
+   "Crushed Under Plaster",
+   "Maximum Fill Line",
+   "Rust Eats Everything",
+   "Load Bearing Skull"
+  ]
+ }
+]

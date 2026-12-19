@@ -414,7 +414,7 @@ namespace BandCareer.Sim
                         follow = Channels.Split(world.Tuning.Money, p.Kind)[0];
                         compatible = Channels.Split(world.Tuning.Money, p.Kind)[1];
                         break;
-                    default: reach = t.VideoReach * Math.Pow(t.VideoDecay, week); follow = 0.1; compatible = t.VideoCompatible; break;
+                    default: reach = t.VideoReach * Math.Pow(p.Cost / (double) t.VideoCost, world.Tuning.Money.ChannelPower) * Math.Pow(t.VideoDecay, week); follow = 0.1; compatible = t.VideoCompatible; break;
                 }
 
                 if (reach < 1) continue;

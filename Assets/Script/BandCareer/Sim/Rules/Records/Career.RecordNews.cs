@@ -1,0 +1,54 @@
+using System.Linq;
+
+namespace BandCareer.Sim
+{
+    public sealed partial class Career
+    {
+        /// <summary>A week's listens this many times the week before, and at least so many, is news.</summary>
+        private const int JumpTimes = 3, JumpLeast = 200;
+
+        /// <summary>
+        /// Monday's news about the band's records: a song whose listens jumped, with what likely did it, and how a
+        /// promotion went once it has had two weeks. Ids count down from their own places, so no other id moves.
+        /// </summary>
+        internal void RecordNews(CareerState s)
+        {
+            foreach (var rec in s.Recordings.Where(r => r.WeeklyListens.Count >= 2))
+            {
+                int now = rec.WeeklyListens[rec.WeeklyListens.Count - 1], was = rec.WeeklyListens[rec.WeeklyListens.Count - 2];
+                if (now < JumpLeast || now < JumpTimes * was || !s.Repertoire.TryGetValue(rec.SongKey, out var entry)) continue;
+                var paid = s.Promotions.Where(p => p.RecordingId == rec.Id && p.Start <= s.Today && s.Today.DaysSince(p.Start) < 14)
+                    .OrderByDescending(p => p.Cost).FirstOrDefault();
+                var moment = rec.Moments.LastOrDefault(m => s.Today.DaysSince(m.Date) < 8 && (m.Kind == RecordingMomentKind.RadioAdded || m.Kind == RecordingMomentKind.Spark));
+                string why = paid != null ? "That's the " + ChannelName(paid.Kind) + " you paid for."
+                    : moment?.Kind == RecordingMomentKind.RadioAdded ? "A station has started playing it."
+                    : moment != null ? "Somebody passed it on, and it spread."
+                    : "Word is getting round.";
+                Post(s, "release", entry.Song.Title + " is taking off",
+                    now.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " listens this week, up from "
+                    + was.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + ". " + why,
+                    recordingId: rec.Id, id: -(2000000 + rec.Id * 1000 + rec.WeeklyListens.Count));
+            }
+
+            foreach (var p in s.Promotions.Where(p => p.RecordingId != 0 && !p.ReleaseId.HasValue && p.Start <= s.Today
+                                                      && s.Today.DaysSince(p.Start) >= 14 && s.Today.DaysSince(p.Start) < 21))
+            {
+                var rec = s.Recordings.FirstOrDefault(r => r.Id == p.RecordingId);
+                if (rec == null || rec.WeeklyListens.Count < 2 || !s.Repertoire.TryGetValue(rec.SongKey, out var entry)) continue;
+                int n = rec.WeeklyListens.Count;
+                int during = rec.WeeklyListens[n - 1] + rec.WeeklyListens[n - 2], before = n >= 4 ? rec.WeeklyListens[n - 3] + rec.WeeklyListens[n - 4] : 0;
+                string verdict = during >= 2 * before + 100 ? "Money well spent." : during > before + 20 ? "It helped a bit." : "It barely moved.";
+                var culture = System.Globalization.CultureInfo.InvariantCulture;
+                Post(s, "release", "How the push for " + entry.Song.Title + " went",
+                    "£" + p.Cost.ToString("N0", culture) + " on " + ChannelName(p.Kind) + ". " + during.ToString("N0", culture) + " listens in its two weeks"
+                    + (before > 0 ? ", against " + before.ToString("N0", culture) + " before. " : ". ") + verdict,
+                    recordingId: rec.Id, id: -(3000000 + p.Id));
+            }
+        }
+
+        private static string ChannelName(PromotionKind kind) =>
+            kind == PromotionKind.Local ? "local push" : kind == PromotionKind.Press ? "music press"
+            : kind == PromotionKind.Radio || kind == PromotionKind.RadioPitch ? "radio plugging"
+            : kind == PromotionKind.National ? "national publicity" : kind == PromotionKind.Video ? "music video" : "campaign";
+    }
+}

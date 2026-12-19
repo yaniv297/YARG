@@ -15,7 +15,7 @@ namespace BandCareer.Game.UI
             { PromotionKind.Local, PromotionKind.Press, PromotionKind.Radio, PromotionKind.National, PromotionKind.Video };
         /// <summary>The ways a whole record can be pushed. Stations play songs, and so do videos.</summary>
         private static readonly PromotionKind[] RecordKinds = { PromotionKind.Local, PromotionKind.Press, PromotionKind.National };
-        private const int FirstBudget = 2, PastShown = 5;
+        private const int FirstBudget = 2, VideoBudget = 6, PastShown = 5;
 
         private readonly int _recordingId;
         /// <summary>The EP or album being promoted, or null for a song.</summary>
@@ -38,8 +38,9 @@ namespace BandCareer.Game.UI
         private static int Free => Money.Available(CareerApp.State);
 
         private int Cost(PromotionKind kind) =>
-            kind == PromotionKind.Video ? Career.PromotionCost(CareerApp.World.Tuning.Release, kind)
-            : Budgets[_budget.TryGetValue(kind, out int at) ? at : FirstBudget];
+            Budgets[At(kind)];
+
+        private int At(PromotionKind kind) => _budget.TryGetValue(kind, out int at) ? at : kind == PromotionKind.Video ? VideoBudget : FirstBudget;
 
         /// <summary>Why this one can't be bought now, or null.</summary>
         private string Problem(PromotionKind kind)
@@ -59,7 +60,7 @@ namespace BandCareer.Game.UI
         {
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
             _detail = Ui.DetailPanel(body);
-            var items = new List<ListItem> { ListItem.Heading("Ways to get it heard", "Price") };
+            var items = new List<ListItem> { ListItem.Heading("Ways to get it heard", "Spend") };
             foreach (var kind in _releaseId != null ? RecordKinds : Kinds)
             {
                 bool possible = Problem(kind) == null;
@@ -80,7 +81,7 @@ namespace BandCareer.Game.UI
         private string Reach(PromotionKind kind)
         {
             if (kind == PromotionKind.Radio) return "Every station gets asked";
-            if (kind == PromotionKind.Video) return "Slow at first, and it keeps going";
+            if (kind == PromotionKind.Video) return "Slow at first, and it keeps going. More money, bigger video";
             string people = CareerText.Roughly(CareerApp.Career.ChannelForecast(CareerApp.State, kind, Cost(kind)));
             return char.ToUpperInvariant(people[0]) + people.Substring(1) + (people.StartsWith("a ") ? " of people" : " people") + " in its first week";
         }
@@ -91,7 +92,6 @@ namespace BandCareer.Game.UI
         {
             if (Selected == null) yield break;
             if (Problem(Selected.Value) == null) yield return new CareerButton(MenuAction.Green, "PayPromotion", Pay);
-            if (Selected == PromotionKind.Video) yield break;
             yield return new CareerButton(MenuAction.Left, "Budget", () => ChangeBudget(-1));
             yield return new CareerButton(MenuAction.Right, "Budget", () => ChangeBudget(1));
         }
@@ -102,7 +102,7 @@ namespace BandCareer.Game.UI
         private void ChangeBudget(int step)
         {
             var kind = Selected.Value;
-            int at = (_budget.TryGetValue(kind, out int now) ? now : FirstBudget) + step;
+            int at = At(kind) + step;
             // It stops at the first one the band can't afford.
             if (at < 0 || at >= Budgets.Length || step > 0 && Budgets[at - 1] > Free) return;
             _budget[kind] = at;
@@ -114,8 +114,6 @@ namespace BandCareer.Game.UI
             if (!(Selected is PromotionKind kind) || Problem(kind) != null) return;
             int cost = Cost(kind);
             var promotion = CareerApp.Save.Run("promote", s => _releaseId != null ? CareerApp.Career.PromoteAlbum(s, _releaseId.Value, kind, cost)
-                : kind == PromotionKind.Video
-                ? CareerApp.Career.Promote(s, _recordingId, kind)
                 : CareerApp.Career.Promote(s, _recordingId, kind, cost)).Value;
             ToastManager.ToastSuccess(CareerRecords.Channel(kind) + " for " + Name + ", starting "
                 + (promotion.Start <= CareerApp.State.Today ? "today." : CareerApp.LongDate(promotion.Start) + "."));
@@ -135,7 +133,10 @@ namespace BandCareer.Game.UI
             if (Problem(kind) is string problem) stack.Body(problem, CareerTheme.Amber);
             stack.Space(8f);
             int cost = Cost(kind);
-            stack.Fact("Price", CareerApp.Money(cost), CareerTheme.Bright);
+            // The slider: left and right move it, and what the money buys is said under it.
+            stack.Bar("Spend (left and right)", CareerApp.Money(cost), (At(kind) + 1f) / Budgets.Length, CareerTheme.Cyan);
+            stack.Body(kind == PromotionKind.Radio ? "More money, harder plugging."
+                : kind == PromotionKind.Video ? "More money, a bigger video that more people find." : Reach(kind) + ".", CareerTheme.Title);
             if (cost <= Free) stack.Fact("Left to spend", CareerApp.Money(Free - cost));
             var comesOut = _releaseId != null ? Album.Date : CareerRecords.Single(Recording)?.Date ?? Recording.ReleasedOn.Value;
             stack.Fact("Starts", comesOut <= CareerApp.State.Today ? "today" : "when it comes out, " + CareerApp.ShortDate(comesOut));

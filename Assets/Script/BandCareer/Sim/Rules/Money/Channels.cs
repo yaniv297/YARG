@@ -52,7 +52,7 @@ namespace BandCareer.Sim
         /// <summary>MONEY T131: promotes a released or scheduled song through one channel with this much money.</summary>
         public Outcome<Promotion> Promote(CareerState state, int recordingId, PromotionKind channel, int pounds)
         {
-            if (!Channels.Is(channel)) throw new ArgumentException("not a channel with a budget", nameof(channel));
+            if (!Channels.Is(channel) && channel != PromotionKind.Video) throw new ArgumentException("not a channel with a budget", nameof(channel));
             if (pounds <= 0) throw new ArgumentOutOfRangeException(nameof(pounds));
             return Promote(state, recordingId, channel, (int?) pounds);
         }

@@ -17,20 +17,33 @@ namespace BandCareer.Game.UI
         private readonly int _projectId;
         private int _category, _index;
 
-        public CoverPicturesScreen(int projectId, int category, string selectedId = null)
+        public CoverPicturesScreen(int projectId, int category, string selectedId = null, bool single = false)
         {
+            _single = single;
             _projectId = projectId;
             _category = Mathf.Clamp(category, 0, Math.Max(0, CoverPictures.Categories.Count - 1));
             _index = Math.Max(0, Pictures.FindIndex(p => p.Id == selectedId));
         }
 
         public override string Title => Category?.Name ?? "Pictures";
-        public override string Eyebrow => Project.DisplayName() + " · The cover";
+        public override string Eyebrow => RecordName + " · The cover";
 
-        private AlbumProject Project => CareerAlbums.Project(_projectId);
+        private readonly bool _single;
+        private Release Single => CareerAlbums.Release(_projectId);
+        private AlbumProject Project => _single ? null : CareerAlbums.Project(_projectId);
         private CoverPictures.Category Category => CoverPictures.Categories.Count == 0 ? null : CoverPictures.Categories[_category];
         private List<CoverPictures.Picture> Pictures => Category?.Pictures ?? new List<CoverPictures.Picture>();
         private CoverPictures.Picture Selected => _index < Pictures.Count ? Pictures[_index] : null;
+        private string Current => _single ? Single.Artwork : Project.Artwork;
+        private string RecordName => _single ? Single.Title : Project.DisplayName();
+        private string Words => _single ? Single.Title : Project.Title ?? "";
+        private int DrawId => _single ? _projectId + 5 : _projectId;
+
+        private void Keep(string artwork)
+        {
+            if (_single) CareerApp.Save.Run("cover", x => CareerApp.Career.SetSingleArtwork(x, _projectId, artwork));
+            else CareerApp.Save.Run("cover", x => CareerApp.Career.SetArtwork(x, _projectId, artwork));
+        }
 
         protected override void Build(RectTransform body)
         {
@@ -57,7 +70,7 @@ namespace BandCareer.Game.UI
             }
 
             const float size = 600f;
-            CareerCover.Draw(detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, CareerCover.Photo(picture.Id), _projectId, Project.Title ?? "", CareerApp.State);
+            CareerCover.Draw(detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, CareerCover.Photo(picture.Id), DrawId, Words, CareerApp.State);
             var stack = new CareerStack(detail, CareerTheme.PanelPadding, CareerTheme.PanelPadding + size + 24f, CareerTheme.DetailTextWidth);
             string about = string.Join(", ", picture.About.Concat(picture.Colours).Distinct().Take(4));
             stack.Small((_index + 1) + " of " + pictures.Count + (about.Length > 0 ? " · " + about : ""));
@@ -94,7 +107,7 @@ namespace BandCareer.Game.UI
         {
             var picture = Selected;
             if (picture == null) return;
-            CareerApp.Save.Run("cover", s => CareerApp.Career.SetArtwork(s, _projectId, CareerCover.Photo(picture.Id)));
+            Keep(CareerCover.Photo(picture.Id));
             Host.Back();
             Host.Back();
         }

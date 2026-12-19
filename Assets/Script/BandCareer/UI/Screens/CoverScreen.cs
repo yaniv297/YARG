@@ -19,20 +19,38 @@ namespace BandCareer.Game.UI
         private RectTransform _detail;
 
         public override string Title => "The cover";
-        public override string Eyebrow => Project.DisplayName();
+        public override string Eyebrow => RecordName;
 
-        public CoverScreen(int projectId)
+        /// <summary>The cover of a single: its release, not a record project.</summary>
+        public static CoverScreen ForSingle(int releaseId) => new CoverScreen(releaseId, true);
+
+        public CoverScreen(int projectId) : this(projectId, false) { }
+
+        private CoverScreen(int projectId, bool single)
         {
             _projectId = projectId;
-            _artwork = Project.Artwork ?? CareerCover.Default(projectId);
+            _single = single;
+            _artwork = Current ?? CareerCover.Default(DrawId);
             _selected = CareerCover.TryDesign(_artwork, out int style, out _palette, out _number) ? StyleKey(style)
                 : CareerCover.IsPhoto(_artwork) && CoverPictures.Find(CareerCover.PhotoId(_artwork)) is { } picture ? CategoryKey(picture.Category)
                 : _artwork;
         }
 
-        private AlbumProject Project => CareerAlbums.Project(_projectId);
+        private readonly bool _single;
+        private Release Single => CareerAlbums.Release(_projectId);
+        private AlbumProject Project => _single ? null : CareerAlbums.Project(_projectId);
         private static string StyleKey(int style) => "style:" + style;
         private static string CategoryKey(string category) => "pictures:" + category;
+        private string Current => _single ? Single.Artwork : Project.Artwork;
+        private string RecordName => _single ? Single.Title : Project.DisplayName();
+        private string Words => _single ? Single.Title : Project.Title ?? "";
+        private int DrawId => _single ? _projectId + 5 : _projectId;
+
+        private void Keep(string artwork)
+        {
+            if (_single) CareerApp.Save.Run("cover", x => CareerApp.Career.SetSingleArtwork(x, _projectId, artwork));
+            else CareerApp.Save.Run("cover", x => CareerApp.Career.SetArtwork(x, _projectId, artwork));
+        }
 
         protected override void Build(RectTransform body)
         {
@@ -85,12 +103,12 @@ namespace BandCareer.Game.UI
         {
             if (OnCategory is { } category)
             {
-                string current = CareerCover.PhotoId(Project.Artwork);
-                Host.Go(new CoverPicturesScreen(_projectId, CoverPictures.Categories.IndexOf(category), current));
+                string current = CareerCover.PhotoId(Current);
+                Host.Go(new CoverPicturesScreen(_projectId, CoverPictures.Categories.IndexOf(category), current, _single));
                 return;
             }
 
-            CareerApp.Save.Run("cover", s => CareerApp.Career.SetArtwork(s, _projectId, _artwork));
+            Keep(_artwork);
             Host.Back();
         }
 
@@ -99,12 +117,12 @@ namespace BandCareer.Game.UI
             _selected = _list.Selected?.Key;
             var category = OnCategory;
             _artwork = _list.Selected?.Data is int style ? CareerCover.Design(style, _palette, _number)
-                : category != null ? (CareerCover.IsPhoto(Project.Artwork) && CoverPictures.Find(CareerCover.PhotoId(Project.Artwork))?.Category == category.Id
-                    ? Project.Artwork : CareerCover.Photo(category.Pictures[0].Id))
+                : category != null ? (CareerCover.IsPhoto(Current) && CoverPictures.Find(CareerCover.PhotoId(Current))?.Category == category.Id
+                    ? Current : CareerCover.Photo(category.Pictures[0].Id))
                 : _selected;
             Ui.Clear(_detail);
             const float size = 600f;
-            CareerCover.Draw(_detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, _artwork, _projectId, Project.Title ?? "", CareerApp.State);
+            CareerCover.Draw(_detail, (CareerTheme.DetailWidth - size) / 2f, CareerTheme.PanelPadding, size, _artwork, DrawId, Words, CareerApp.State);
             new CareerStack(_detail, CareerTheme.PanelPadding, CareerTheme.PanelPadding + size + 24f, CareerTheme.DetailTextWidth)
                 .Small(category != null ? CareerText.Number(category.Pictures.Count) + " free pictures, cut square. They carry no words."
                     : OnDesign ? "Pictures of your own go in the covers folder, JPG or PNG. Square ones fit best." : "A picture of your own, cut square from the middle.");

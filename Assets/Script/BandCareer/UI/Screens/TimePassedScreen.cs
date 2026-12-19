@@ -18,6 +18,10 @@ namespace BandCareer.Game.UI
         private readonly BigStory _story;
         private readonly Nudge _nudge;
         private float _startedAt = -1f;
+        /// <summary>How long the days and their numbers stay up before what came in opens by itself.</summary>
+        private const float PopAfter = 3f;
+        private float _doneAt = -1f;
+        private bool _popped;
         private int _shown = -1;
 
         public override string Title => _result.DaysAdvanced == 1 ? "A day goes by" : _result.DaysAdvanced + " days go by";
@@ -173,7 +177,19 @@ namespace BandCareer.Game.UI
         {
             if (_startedAt == -1f) return;
             int day = Mathf.Min(_result.DaysAdvanced, Mathf.FloorToInt((Time.unscaledTime - _startedAt) / DayTime));
-            if (day == _shown) return;
+            if (day == _shown)
+            {
+                if (!Done || _popped || (News.Count == 0 && OfferScreen.Waiting.Count == 0)) return;
+                if (_doneAt < 0f) _doneAt = Time.unscaledTime;
+                else if (Time.unscaledTime - _doneAt >= PopAfter)
+                {
+                    _popped = true;
+                    Leave();
+                }
+
+                return;
+            }
+
             _shown = day;
             Redraw();
         }

@@ -537,7 +537,7 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
-        public void ASecondWaveIsANewPeakMomentButNoMessage()
+        public void ASecondWaveIsANewPeakMomentAndOneMessage()
         {
             var c = Quiet();
             var (s, a, _) = Released(c, Band(c, fans: 3000), "loud");
@@ -555,7 +555,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(rec.Moments.Single().Kind, Is.EqualTo(RecordingMomentKind.NewPeak));
             Assert.That(rec.Moments.Single().Week, Is.EqualTo(rec.PeakWeek));
             Assert.That(o.Value.Events.Any(e => e.Kind == ListeningEventKind.NewPeak), Is.True);
-            Assert.That(o.State.Inbox.Count, Is.EqualTo(before), "a growing song doesn't spam the inbox");
+            Assert.That(o.State.Inbox.Count, Is.EqualTo(before + 1), "a jump is news, once");
         }
 
         [Test]

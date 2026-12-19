@@ -119,6 +119,7 @@ namespace BandCareer.Game.UI
         {
             if (_list.Selected == null) return;
             var date = Selected;
+            var had = CareerApp.State.Releases.Select(r => r.Id).ToHashSet();
             int show = _aSide;
             string song;
             if (_session != null)
@@ -146,6 +147,9 @@ namespace BandCareer.Game.UI
             }
 
             Host.ShowRecords(show);
+            // A new single: its cover is the next thing to choose.
+            if (CareerApp.State.Releases.FirstOrDefault(r => r.Kind == ReleaseKind.Single && !had.Contains(r.Id)) is Release single)
+                Host.Go(CoverScreen.ForSingle(single.Id));
         }
 
         // ---- Detail ----

@@ -150,7 +150,8 @@ namespace BandCareer.Game.UI
             var scene = CareerApp.World.Scenes.FirstOrDefault(x => x.Id == guest.Scene);
             var stack = new CareerStack(panel, pad, 148f, inner);
             stack.Chips(new[] { (guest.Scene + " band", colour), ("About " + guest.Fans + " of theirs in", CareerTheme.Muted) });
-            if (scene != null) stack.Small("Sounds: " + scene.Name.ToLowerInvariant(), colour);
+            var theirs = CareerBandSongs.Of(CareerApp.State.Cast.FirstOrDefault(c => c != null && c.Name == guest.Name)?.Key);
+            if (scene != null) stack.Small("Sounds: " + (theirs?.sound ?? scene.Name).ToLowerInvariant(), colour);
             stack.Small(CareerApp.World.Cast.Locals.FirstOrDefault(l => l.Name == guest.Name)?.About, CareerTheme.Text).Space(8f);
             Ui.Text(panel, "Playing", _guestTold ? "How they did" : "Playing now", CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(pad, stack.Y, inner, 28f);
             stack.Space(34f);
@@ -160,6 +161,7 @@ namespace BandCareer.Game.UI
             _progressWidth = inner;
             stack.Space(28f);
             if (_guestTold) stack.Heading("They " + guest.Words + ".");
+            if (_guestTold && theirs?.songs.Count > 0) stack.Small("Best of theirs tonight: " + theirs.songs[0], colour);
         }
 
         private static void BuildFeed(RectTransform panel, CareerGigNight night, float width)

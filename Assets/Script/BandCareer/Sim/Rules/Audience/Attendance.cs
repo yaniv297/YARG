@@ -144,18 +144,23 @@ namespace BandCareer.Sim
 
             // ---- word of mouth (T136): friends of fans and curious newcomers. They follow the band, not the venue. ----
             var talkPart = bd.Add("Word of mouth", 0);
+            // The other band on the bill brings their own people: new faces, of their scene.
+            var shared = state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venue.Id && b.Date == date && b.Guest != null);
+            var guest = Career.GuestSetOf(world, state, shared);
             foreach (var scene in world.Scenes)
             {
+                double theirs = guest != null && guest.Scene == scene.Id ? guest.Fans : 0;
                 double come = WordOfMouth.ComeShare(world, venue, scene.Id);
                 double brought = come * WordOfMouth.Expected(world, state, state.TalkFriends, scene.Id, date, forecast);
                 double curious = come * repFactor * WordOfMouth.Expected(world, state, state.TalkCurious, scene.Id, date, forecast);
                 promoted.TryGetValue(scene.Id, out var heard);
                 heard *= repFactor * (a.CasFloor + (1 - a.CasFloor) * venue.Affinity(scene.Id));
-                curious += heard;
+                curious += heard + theirs;
                 if (brought + curious <= 0) continue;
                 var p = talkPart.Add(scene.Id, brought + curious);
                 p.Add("friends of fans", brought);
-                p.Add("curious newcomers", curious - heard);
+                p.Add("curious newcomers", curious - heard - theirs);
+                if (theirs > 0) p.Add("there for " + guest.Name, theirs);
                 if (heard > 0) p.Add("show promotion", heard, show.PromoSpend + " pounds");
                 talkPart.Value += brought + curious;
                 demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Brought });

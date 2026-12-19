@@ -43,6 +43,9 @@ namespace BandCareer.Game
         /// <summary>The state before the gig, which every reaction is told against.</summary>
         public readonly CareerState Before;
         public readonly List<GigNightSong> Songs;
+        /// <summary>The other band on the bill, and whether their set is still on stage.</summary>
+        public readonly GuestSet Guest;
+        public bool GuestOn;
         public readonly List<FeedLine> Feed = new List<FeedLine>();
 
         /// <summary>The meter's level, nought to one: the crowd's running mood, as the gig's momentum counts it.</summary>
@@ -64,6 +67,8 @@ namespace BandCareer.Game
             Before = before;
             BookingId = bookingId;
             Songs = songs;
+            Guest = global::BandCareer.Game.UI.CareerApp.Career.GuestSetOf(before, before.Bookings.FirstOrDefault(b => b.Id == bookingId));
+            GuestOn = Guest?.Opens == true;
             Begin();
         }
 

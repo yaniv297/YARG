@@ -26,6 +26,10 @@ namespace BandCareer.Game.UI
 
         private CareerMedia _media;
         private int _snippetOf = -1, _revealOf = -1;
+        /// <summary>How long the other band's set plays before how it went shows.</summary>
+        private const float GuestTime = 6f;
+        private float _guestAt = -1f;
+        private bool _guestTold;
         private float _snippetAt, _revealAt;
         private float _shownVibe = (float) GigVibe.Start;
         private bool _endArmed;
@@ -90,6 +94,12 @@ namespace BandCareer.Game.UI
         private void BuildNow(RectTransform panel, CareerGigNight night, float width)
         {
             float pad = CareerTheme.PanelPadding, inner = width - 2f * pad;
+            if (night.GuestOn)
+            {
+                BuildGuest(panel, night.Guest, pad, inner);
+                return;
+            }
+
             var song = night.Current;
             string eyebrow;
             switch (night.Phase)
@@ -130,6 +140,19 @@ namespace BandCareer.Game.UI
             if (line != null)
                 Ui.Text(panel, "Verdict", line, CareerTheme.Quote, night.Phase == NightPhase.Reveal && song.Tonight != null ? BandColour(song.Tonight.Band) : CareerTheme.Text,
                     TextAlignmentOptions.TopLeft, true).rectTransform.Place(pad, 250f, inner, 140f);
+        }
+
+        private void BuildGuest(RectTransform panel, GuestSet guest, float pad, float inner)
+        {
+            var colour = CareerWho.Genre(guest.Scene);
+            Ui.Text(panel, "Eyebrow", "On first", CareerTheme.EyebrowStyle, CareerTheme.Pink).rectTransform.Place(pad, 36f, inner, 30f);
+            Ui.Text(panel, "Title", guest.Name, CareerTheme.PanelTitle, colour).rectTransform.Place(pad, 76f, inner, 66f);
+            new CareerStack(panel, pad, 156f, inner).Chips(panel, pad, inner, new[] { (guest.Scene + " band", colour), ("About " + guest.Fans + " of theirs in", CareerTheme.Muted) });
+            var track = Ui.Box(panel, "Track", CareerTheme.Row, 4f).rectTransform.Place(pad, 226f, inner, 8f);
+            _progress = Ui.Box(track, "Fill", colour, 4f).rectTransform.Place(0f, 0f, _guestTold ? inner : 0f, 8f);
+            _progressWidth = inner;
+            if (_guestTold)
+                Ui.Text(panel, "Verdict", "They " + guest.Words + ".", CareerTheme.Quote, CareerTheme.Title).rectTransform.Place(pad, 260f, inner, 44f);
         }
 
         private static void BuildFeed(RectTransform panel, CareerGigNight night, float width)
@@ -181,6 +204,12 @@ namespace BandCareer.Game.UI
             {
                 yield return new CareerButton(MenuAction.Green, "KeepPlaying", () => { _endArmed = false; Redraw(); });
                 yield return new CareerButton(MenuAction.Yellow, "EndGigSure", EndNight);
+                yield break;
+            }
+
+            if (night.GuestOn)
+            {
+                yield return new CareerButton(MenuAction.Green, "OurSet", () => { night.GuestOn = false; Redraw(); });
                 yield break;
             }
 
@@ -239,6 +268,15 @@ namespace BandCareer.Game.UI
             }
 
             float now = Time.unscaledTime;
+
+            if (night.GuestOn)
+            {
+                if (_guestAt < 0f) _guestAt = now;
+                float share = Mathf.Clamp01((now - _guestAt) / GuestTime);
+                if (_progress != null) _progress.sizeDelta = new Vector2(_progressWidth * share, _progress.sizeDelta.y);
+                if (share >= 1f && !_guestTold) { _guestTold = true; Redraw(); }
+                return;
+            }
 
             if (night.Phase == NightPhase.Song)
             {

@@ -11,7 +11,9 @@ namespace BandCareer.Game.UI
     /// <summary>How a gig went: who came, what it made, and how each song went down.</summary>
     public sealed class GigReportScreen : CareerScreen
     {
-        private const float TopHeight = 100f, WhyHeight = 138f;
+        private const float TopHeight = 132f, WhyHeight = 138f;
+        private bool _more;
+        private string _selected;
 
         private readonly GigResult _gig;
         private readonly GigReportText _text;
@@ -45,26 +47,38 @@ namespace BandCareer.Game.UI
             // The reason for the selected song sits under the night's story, or under the songs when the story is a long one.
             float full = 1080f - CareerTheme.TitleHeaderHeight - CareerTheme.BodyTop - CareerTheme.HelpBarHeight;
             var panel = Ui.Panel(body, "Night");
-            float story = BuildNight(panel);
-            panel.Place(CareerTheme.DetailX, TopHeight, CareerTheme.DetailWidth, story);
-            bool under = TopHeight + story + 16f + WhyHeight <= full;
-            float bottom = under ? 0f : WhyHeight + 14f;
-            _whyWidth = under ? CareerTheme.DetailWidth : CareerTheme.ListWidth;
-            _why = Ui.Panel(body, "Why").Place(under ? CareerTheme.DetailX : 0f, under ? TopHeight + story + 16f : full - WhyHeight, _whyWidth, WhyHeight);
+            float bottom = 0f;
+            _why = null;
+            if (!_more)
+            {
+                panel.Place(CareerTheme.DetailX, TopHeight, CareerTheme.DetailWidth, full - TopHeight);
+                BuildGlance(panel);
+            }
+            else
+            {
+                float story = BuildNight(panel);
+                panel.Place(CareerTheme.DetailX, TopHeight, CareerTheme.DetailWidth, story);
+                bool under = TopHeight + story + 16f + WhyHeight <= full;
+                bottom = under ? 0f : WhyHeight + 14f;
+                _whyWidth = under ? CareerTheme.DetailWidth : CareerTheme.ListWidth;
+                _why = Ui.Panel(body, "Why").Place(under ? CareerTheme.DetailX : 0f, under ? TopHeight + story + 16f : full - WhyHeight, _whyWidth, WhyHeight);
+            }
 
             _list = new CareerList(Ui.Rect(body, "Songs").Column(0f, CareerTheme.ListWidth, TopHeight, bottom));
             var items = new List<ListItem> { ListItem.Heading("The set", "How it went down") };
             for (int i = 0; i < _gig.Slots.Count; i++)
             {
                 var slot = _gig.Slots[i];
+                bool best = slot == Best;
                 items.Add(new ListItem
                 {
                     Key = slot.SongKey, Title = slot.Position + ".  " + _text.Songs[i].Title, Sub = Performance(slot), Right = Sentence(_text.Songs[i].Words),
                     RightColor = slot.Reaction == null ? CareerTheme.Muted : CareerTheme.Text,
+                    Tag = best ? "Best" : null, TagColor = CareerTheme.Green,
                 });
             }
 
-            _list.SetItems(items);
+            _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowWhy;
             ShowWhy();
 
@@ -88,9 +102,45 @@ namespace BandCareer.Game.UI
             return stack.Y + 24f;
         }
 
+        private GigSlotResult Best => _gig.Slots.Where(s => s.Reaction != null).OrderByDescending(s => s.Reaction.Reaction).FirstOrDefault();
+
+        /// <summary>The night at a glance: how the crowd took it, two lines, the best song and who else was on.</summary>
+        private void BuildGlance(RectTransform panel)
+        {
+            float pad = CareerTheme.PanelPadding, inner = CareerTheme.DetailTextWidth;
+            var stack = new CareerStack(panel, pad, 36f, inner);
+            var best = Best;
+            if (_recovered) stack.Small("The game closed mid-gig, so it ended there.", CareerTheme.Amber);
+            if (best != null)
+            {
+                var band = Words.ReactionBandOf(CareerApp.World.Tuning.Words, _gig.Reaction);
+                var (word, line, color) = band == ReactionBand.Storm ? ("A storm", "The room went off and stayed there until the last note.", CareerTheme.Green)
+                    : band == ReactionBand.Warm ? ("Warm", "The crowd was with you for most of the night.", CareerTheme.Green)
+                    : band == ReactionBand.Fine ? ("Decent", "A solid night, with the room coming and going.", CareerTheme.Cyan)
+                    : band == ReactionBand.Flat ? ("Flat", "People listened, but the night never really got going.", CareerTheme.Amber)
+                    : ("Cold", "The room never warmed to it. Another night will.", CareerTheme.Red);
+                stack.Eyebrow("The crowd").Heading(word, color).Meter((float) (0.5 + _gig.Reaction / 2.0), color).Space(8f);
+                stack.Body(line, CareerTheme.Title).Space(14f);
+                stack.Eyebrow("Best song", CareerTheme.Green).Title(_text.Songs[_gig.Slots.IndexOf(best)].Title);
+            }
+            else stack.Body(_text.Body, CareerTheme.Title);
+
+            if (_gig.FirstSellOut) stack.Heading(Words.FirstSellOut(CareerApp.World, CareerApp.State, _gig).Title, CareerTheme.Pink);
+            if (_gig.Guest is GuestSet guest)
+            {
+                var colour = CareerWho.Genre(guest.Scene);
+                stack.Space(14f).Eyebrow(guest.Opens ? "On first" : "On after you").Heading(guest.Name, colour);
+                stack.Chips(panel, pad, inner, new[] { (guest.Scene + " band", colour), ("They " + guest.Words, CareerTheme.Muted), ("+" + guest.Won + " of theirs won over", guest.Won > 0 ? CareerTheme.Green : CareerTheme.Muted) });
+            }
+
+            stack.Chips(panel, pad, inner, new[] { (Venue.Name + " · venue", CareerTheme.Cyan) });
+        }
+
         /// <summary>Why the selected song went down the way it did: who took to it, and what about it did it.</summary>
         private void ShowWhy()
         {
+            _selected = _list.Selected?.Key;
+            if (_why == null) return;
             Ui.Clear(_why);
             var slot = _gig.Slots.FirstOrDefault(s => s.SongKey == _list.Selected?.Key);
             string why = slot == null ? null : Words.WhySong(CareerApp.World, CareerApp.State, _gig, slot);
@@ -105,9 +155,9 @@ namespace BandCareer.Game.UI
             void Figure(string label, string value, Color color)
             {
                 Ui.Text(body, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(x, 0f, 400f, 28f);
-                var text = Ui.Text(body, "Value", value, CareerTheme.PanelTitle, color);
+                var text = Ui.Text(body, "Value", value, new TextStyle("Barlow-Bold", 80f), color);
                 float width = Ui.WidthOf(text) + 8f;
-                text.rectTransform.Place(x, 24f, width, 68f);
+                text.rectTransform.Place(x, 24f, width, 96f);
                 x += Mathf.Max(width, 190f) + 60f;
             }
 
@@ -159,6 +209,7 @@ namespace BandCareer.Game.UI
         {
             yield return new CareerButton(MenuAction.Green, "Done", Back);
             if (_justPlayed) yield return new CareerButton(MenuAction.Yellow, "BookNext", () => Host.ShowVenue(_gig.Record.VenueId));
+            yield return new CareerButton(MenuAction.Orange, _more ? "Less" : "More", () => { _more = !_more; Redraw(); });
             if (_story != null) yield return new CareerButton(MenuAction.Blue, "SeeHighlight", () => Host.Go(new BigNewsScreen(_story)));
         }
 

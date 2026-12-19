@@ -96,7 +96,7 @@ namespace BandCareer.Sim
             {
                 gig = next.Bookings.First(b => b.Id == gig.Id);
                 gig.Guest = band.Name;
-                gig.Turnout = (gig.Turnout ?? 1) * 1.1;
+                gig.With = BandAsk.Invite;
                 answer.Booking = gig;
                 return No(band.Name + " are in. They'll open the night on " + gig.Date.Spoken(next.Today) + ".", true);
             }
@@ -105,7 +105,7 @@ namespace BandCareer.Sim
             var booking = new Booking
             {
                 Id = next.TakeEventId(), VenueId = venue.Id, Date = date, BookedOn = next.Today, Status = BookingStatus.Booked, Deal = deal, Guest = band.Name,
-                Turnout = ask == BandAsk.Support ? 1.35 : 1.25,
+                With = ask,
             };
             next.Bookings.Add(booking);
             int reserve = Math.Min(deal.Costs, Math.Max(0, Money.Available(next)));

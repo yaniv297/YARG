@@ -25,7 +25,7 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var bands = CareerApp.Career.LocalBands(CareerApp.State);
             var items = new List<ListItem> { ListItem.Heading(bands.Count == 0 ? "Nobody you know yet" : "Bands around town") };
-            items.AddRange(bands.Select(b => new ListItem { Key = b.Id.ToString(), Data = b, Title = b.Name, Sub = SizeWords(b), Tag = Genre(b), TagColor = CareerTheme.Cyan }));
+            items.AddRange(bands.Select(b => new ListItem { Key = b.Id.ToString(), Data = b, Title = b.Name, Sub = SizeWords(b), Tag = Genre(b), TagColor = CareerWho.Genre(b.Scene) }));
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
             ShowDetail();
@@ -79,12 +79,12 @@ namespace BandCareer.Game.UI
                 return;
             }
 
-            stack.Eyebrow(SizeWords(band)).Title(band.Name);
+            stack.Eyebrow(SizeWords(band)).Title(band.Name).Chips(_detail, CareerTheme.PanelPadding, CareerTheme.DetailTextWidth, new[] { (CareerWho.Role(band), CareerWho.Genre(band.Scene)) });
             if (_answer != null && _answerKey == _selected) stack.Quote(_answer).Space(8f);
             var about = CareerApp.World.Cast.Locals.FirstOrDefault(l => l.Key == band.Key)?.About;
             if (!string.IsNullOrEmpty(about)) stack.Body(about);
             var venue = CareerApp.World.City.Venues.FirstOrDefault(v => v.Id == band.LinkedId);
-            if (venue != null) stack.Fact("Usually at", venue.Name);
+            if (venue != null) stack.Fact("Usually at", venue.Name, CareerTheme.Cyan);
             stack.Fact("With you", band.Warmth > 0.25 ? "Good mates" : band.Warmth > 0.05 ? "Friendly" : band.Warmth < -0.15 ? "A bit frosty" : "Nodding terms");
             if (CareerApp.Career.AsksFor(CareerApp.State, band).Contains(BandAsk.Invite))
                 stack.Small(CareerApp.Career.GigWithoutGuest(CareerApp.State) is Booking gig

@@ -152,7 +152,11 @@ namespace BandCareer.Game.UI
             }
 
             stack.Eyebrow(CareerApp.LongDate(message.Date) + ", Year " + message.Date.Year).Title(message.Title).Space(6f);
-            stack.Body(message.Body, CareerTheme.Title);
+            // The week's digest is several items: one to a line.
+            if (message.Kind == "digest")
+                foreach (var item in System.Text.RegularExpressions.Regex.Split(message.Body, "(?<=[.!?]) +(?=\\p{Lu})")) stack.Body("•  " + item, CareerTheme.Title);
+            else stack.Body(message.Body, CareerTheme.Title);
+            stack.Space(8f).Chips(_detail, CareerTheme.PanelPadding, CareerTheme.DetailTextWidth, CareerWho.In(message.Title + " " + message.Body));
             if (OfferScreen.About(message) is Offer offer)
                 stack.Space(16f).Body((offer.GigDate is GameDate day ? "For " + CareerApp.LongDate(day) + ". " : "") + "Answer by " + CareerApp.LongDate(offer.Closes) + ".", CareerTheme.Amber);
         }

@@ -72,20 +72,29 @@ namespace BandCareer.Game.UI
             else stack.Eyebrow(CareerApp.LongDate(state.Today), CareerTheme.Pink).Title(News.Count > 0 ? "What happened" : "Nothing much happened");
 
             int room = _nudge == null ? 4 : 2; // the idea takes two headlines' room
-            foreach (var m in News.Take(room)) stack.Heading(m.Title);
+            foreach (var m in News.Take(room)) stack.Heading(m.Title).Chips(panel, 42f, width - 84f, CareerWho.In(m.Title));
             if (News.Count > room) stack.Small("and " + (News.Count - room) + " more in the inbox");
             stack.Space(10f);
 
             int money = state.Funds - _before.Funds, fans = CareerFans.Total(state) - CareerFans.Total(_before);
-            stack.Fact("Money", money == 0 ? CareerApp.Money(state.Funds) + ", no change" : CareerApp.Money(state.Funds) + ", " + CareerMoney.Signed(money),
-                money > 0 ? CareerTheme.Green : (Color?) null);
-            stack.Fact("Fans", CareerFans.Count(CareerFans.Total(state)) + (fans == 0 ? "" : fans > 0 ? ", " + fans + " more" : ", " + -fans + " fewer"),
-                fans > 0 ? CareerTheme.Green : (Color?) null);
+            Big(panel, 42f, stack.Y, "Money", CareerApp.Money(state.Funds), money == 0 ? null : CareerMoney.Signed(money), money > 0);
+            Big(panel, 42f + (width - 84f) / 2f, stack.Y, "Fans", CareerFans.Count(CareerFans.Total(state)), fans == 0 ? null : (fans > 0 ? "+" : "") + fans, fans > 0);
+            stack.Space(130f);
             if (!state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date >= state.Today)) stack.Fact("Gigs", "None booked");
 
             if (_nudge == null) return;
             stack.Space(14f).Eyebrow("An idea", CareerTheme.Pink).Body(_nudge.Text, CareerTheme.Bright);
             CareerNudges.Said(_nudge);
+        }
+
+        private static void Big(RectTransform panel, float x, float y, string label, string value, string change, bool up)
+        {
+            Ui.Text(panel, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(x, y, 300f, 28f);
+            var text = Ui.Text(panel, "Value", value, new TextStyle("Barlow-Bold", 64f), CareerTheme.Title);
+            float width = Ui.WidthOf(text) + 8f;
+            text.rectTransform.Place(x, y + 28f, width, 78f);
+            if (change != null)
+                Ui.Text(panel, "Change", change, CareerTheme.Heading, up ? CareerTheme.Green : CareerTheme.Amber).rectTransform.Place(x + width + 12f, y + 62f, 200f, 40f);
         }
 
         /// <summary>Every song that's out and its plays in the last weekly count, on its own and as part of a record; most played first.</summary>

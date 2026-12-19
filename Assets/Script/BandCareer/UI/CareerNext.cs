@@ -56,7 +56,7 @@ namespace BandCareer.Game.UI
             {
                 Date = gig.Date, Gig = gig, Title = CareerText.WhereName(gig),
                 Eyebrow = CareerText.DaysAway(gig.Date.DaysSince(State.Today)) + " · " + CareerApp.LongDate(gig.Date),
-                Line = (gig.Guest == null ? "" : "With " + gig.Guest + " · ") + CareerText.Room(venue) + " · " + (CareerText.Bill(CareerApp.Career.BillingOf(State, gig)) is string bill ? bill + ", " + CareerText.SetMinutes(gig) + " minutes · " : CareerText.SetMinutes(gig) + "-minute set · ") + CareerText.Deal(gig.Deal),
+                Line = (CareerApp.Career.GuestSetOf(State, gig) is GuestSet g ? "With " + g.Name + " (" + g.Scene + (g.Opens ? ", on first) · " : ", on after you) · ") : "") + CareerText.Room(venue) + " · " + (CareerText.Bill(CareerApp.Career.BillingOf(State, gig)) is string bill ? bill + ", " + CareerText.SetMinutes(gig) + " minutes · " : CareerText.SetMinutes(gig) + "-minute set · ") + CareerText.Deal(gig.Deal),
                 More = CareerText.Audience(venue), Short = CareerText.WhereName(gig) + " is on " + CareerApp.LongDate(gig.Date),
                 ButtonLabel = "Setlist", Open = host => host.Go(new SetlistScreen(gig)),
             };

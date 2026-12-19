@@ -46,8 +46,6 @@ namespace BandCareer.Game.UI
         private Booking Booking => CareerApp.State.Bookings.First(b => b.Id == _bookingId);
         private bool IsTonight => Booking.Date == CareerApp.State.Today;
         private double SlotSeconds => CareerText.SetMinutes(Booking) * 60.0;
-        /// <summary>A set may run a little over its slot: the venue lets it slide, and a last song doesn't have to fit to the second.</summary>
-        private const double OverrunSeconds = 150.0;
         private int Played => _set.Count(s => s.Mode == SlotMode.Play);
 
         /// <summary>Songs the player switched to Play by hand. Every other song that may be simulated is simulated.</summary>
@@ -234,11 +232,14 @@ namespace BandCareer.Game.UI
             _songKey = _songList.Selected?.Key ?? _songKey;
             Ui.Clear(_bottom);
             var entry = Active.Selected?.Data as RepertoireEntry;
+            if (CareerWho.Hint(Booking) is string hint)
+                Ui.Text(_bottom, "Guest", hint, CareerTheme.Small, CareerTheme.Pink, TMPro.TextAlignmentOptions.TopRight)
+                    .rectTransform.Place(CareerTheme.Width - 2f * CareerTheme.Margin - 924f, 54f, 900f, 34f);
             if (entry == null) return;
             Ui.Text(_bottom, "Song", entry.Song.Title + ": " + Words.SongDescription(CareerApp.World, CareerApp.State, entry.Song.Key), CareerTheme.Quote, CareerTheme.Title)
                 .rectTransform.Place(24f, 14f, CareerTheme.Width - 2f * CareerTheme.Margin - 48f, 40f);
             if (PlayedBefore(entry) is string before)
-                Ui.Text(_bottom, "Before", before, CareerTheme.Small, CareerTheme.Text).rectTransform.Place(24f, 54f, CareerTheme.Width - 2f * CareerTheme.Margin - 48f, 34f);
+                Ui.Text(_bottom, "Before", before, CareerTheme.Small, CareerTheme.Text).rectTransform.Place(24f, 54f, CareerTheme.Width - 2f * CareerTheme.Margin - (CareerWho.Hint(Booking) == null ? 48f : 960f), 34f);
         }
 
         // ---- Rules of a set ----
@@ -259,7 +260,10 @@ namespace BandCareer.Game.UI
             var song = Active?.Selected?.Data as RepertoireEntry;
             if (_onSongs)
             {
-                if (Active?.Selected != null) yield return new CareerButton(MenuAction.Green, Active.Selected.Key == ArrangeKey ? "SortOrFilter" : Active.Selected.Key == LibraryKey ? "AddSong" : "AddToSet", Confirm);
+                // A song that no longer fits can't be added, so with a playable set tonight green plays it instead of refusing.
+                if (IsTonight && Problem() == null && song != null && CareerSets.Seconds(_set) + song.Song.LengthSeconds > SlotSeconds)
+                    yield return new CareerButton(MenuAction.Green, "PlaySet", Play);
+                else if (Active?.Selected != null) yield return new CareerButton(MenuAction.Green, Active.Selected.Key == ArrangeKey ? "SortOrFilter" : Active.Selected.Key == LibraryKey ? "AddSong" : "AddToSet", Confirm);
                 if (CareerApp.State.Gigs.Count > 0) yield return new CareerButton(MenuAction.Yellow, "LastSet", () => Use(CareerSets.FromLastGig(SlotSeconds)));
                 if (CareerSets.Earlier().Skip(1).Any()) yield return new CareerButton(MenuAction.Blue, "EarlierSet", () => Host.Go(new EarlierSetScreen(SlotSeconds, Use)));
                 if (song != null) yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(song.Song.Key)));
@@ -338,7 +342,7 @@ namespace BandCareer.Game.UI
             var entry = Entry(key);
             if (entry == null) return false;
             double seconds = CareerSets.Seconds(_set) + entry.Song.LengthSeconds;
-            if (seconds > SlotSeconds + OverrunSeconds)
+            if (seconds > SlotSeconds)
             {
                 ToastManager.ToastInformation("That would make " + CareerApp.Length(seconds) + ", and the set is " + CareerText.SetMinutes(Booking) + " minutes.");
                 return false;
@@ -435,7 +439,7 @@ namespace BandCareer.Game.UI
 
         private void Play()
         {
-            if (!IsTonight || Problem() != null || CareerSets.Seconds(_set) > SlotSeconds + OverrunSeconds) return;
+            if (!IsTonight || Problem() != null || CareerSets.Seconds(_set) > SlotSeconds) return;
             _media.Stop();
             CareerGig.Start(new GigPlan
             {

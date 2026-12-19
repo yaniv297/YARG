@@ -104,6 +104,8 @@ namespace BandCareer.Sim
         public RemarkableSingAlong SingAlongStory;
         /// <summary>S2: released songs that had caught on and were played live tonight for the first time.</summary>
         public List<string> CaughtOnDebuts = new List<string>();
+        /// <summary>The other band on the bill and how they did. Null = the band's own night.</summary>
+        public GuestSet Guest;
         public Breakdown Breakdown;
     }
 
@@ -387,6 +389,10 @@ namespace BandCareer.Sim
 
                 if (change.NewCasual + change.Promoted + change.DriftedAway > 0 || oldTotal > 0) result.Fans.Add(change);
             }
+
+            result.Guest = GuestSetOf(World, state, state.Bookings.First(b => b.Id == plan.BookingId));
+            if (result.Guest != null && result.Fans.FirstOrDefault(f => f.SceneId == result.Guest.Scene) is SceneFanChange theirs && theirs.Newcomers > 0)
+                result.Guest.Won = (int) Math.Round(theirs.NewCasual * Math.Min(1, result.Guest.Fans / theirs.Newcomers));
 
             // ---- 5a. word of mouth (T136) ----
             WordOfMouth.AfterGig(World, state, next, venue, crowd, result, (sc, g) => fanReaction.TryGetValue((sc, g), out var fr) ? fr.mean : (double?) null, bd);

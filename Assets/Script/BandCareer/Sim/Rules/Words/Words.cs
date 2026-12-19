@@ -192,13 +192,14 @@ namespace BandCareer.Sim
             "Nobody was having it tonight, not even your mates at the back.",
         };
 
-        /// <summary>The night in fifteen to twenty-five words: how the crowd took it and the song they liked best.</summary>
+        /// <summary>The night in a sentence: how the crowd took it.</summary>
         private static string ShortReport(CareerState state, GigResult r, ReactionBand band, WordsTuning t)
         {
             var best = r.Slots.Where(s => s.Reaction != null && s.Performance.Outcome != SlotOutcome.Skipped)
                 .OrderByDescending(s => s.Reaction.Reaction).ThenBy(s => s.Position).FirstOrDefault();
             if (best == null) return "Nothing got played tonight, so there's not much to tell. Best to make the next one count.";
-            return ShortNights[(int) band] + " " + TitleOf(state, best.SongKey) + (best.Reaction.Reaction >= t.ReactionFine ? " got the biggest cheer." : " came off best.");
+            // The best song is shown under its own heading, not said in the sentence.
+            return ShortNights[(int) band];
         }
 
         /// <summary>

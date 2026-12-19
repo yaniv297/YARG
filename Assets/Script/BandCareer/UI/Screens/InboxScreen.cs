@@ -118,6 +118,13 @@ namespace BandCareer.Game.UI
             }
         }
 
+        private static string BestSong(GigRecord gig)
+        {
+            var row = CareerApp.Save.Gigs().LastOrDefault(g => g.GigRecordId == gig.Id);
+            var best = row == null ? null : CareerApp.Save.LoadGigResult(row.Id)?.Slots.Where(s => s.Reaction != null).OrderByDescending(s => s.Reaction.Reaction).FirstOrDefault();
+            return best != null && CareerApp.State.Repertoire.TryGetValue(best.SongKey, out var entry) ? entry.Song.Title : null;
+        }
+
         private static GigRecord Gig(Message message) =>
             message?.GigId == null ? null : CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId);
 
@@ -208,8 +215,11 @@ namespace BandCareer.Game.UI
             else if (message.Kind == "gig" && CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId) is GigRecord gig)
             {
                 // Bars say it. Reports written before they were cut down run to a paragraph, which the bars replace.
-                if (message.Body.Length <= 220) stack.Body(message.Body, CareerTheme.Title).Space(12f);
+                // Older messages name the best song in the sentence; it has its own heading now.
+                string body = System.Text.RegularExpressions.Regex.Replace(message.Body, @"(?<=\.) .+? (got the biggest cheer|came off best)\.", "");
+                if (body.Length <= 220) stack.Body(body, CareerTheme.Title).Space(12f);
                 stack.Night(gig);
+                if (BestSong(gig) is string song) stack.Space(10f).Eyebrow("Best song of the night", CareerTheme.Green).Title(song);
             }
             else stack.Body(message.Body, CareerTheme.Title);
             Figures(stack, message);

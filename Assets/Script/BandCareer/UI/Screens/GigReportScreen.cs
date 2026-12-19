@@ -125,7 +125,7 @@ namespace BandCareer.Game.UI
                 stack.Bar("How it went", word, (float) (0.5 + _gig.Reaction / 2.0), color);
                 stack.Bar("How full", CareerText.Number(_gig.Crowd.Attendance) + " of " + CareerText.Number(_gig.Record.Capacity), _gig.Record.Capacity <= 0 ? 0f : _gig.Crowd.Attendance / (float) _gig.Record.Capacity, CareerTheme.Cyan);
                 stack.Body(_text.Short, CareerTheme.Title).Space(14f);
-                stack.Eyebrow("Best song", CareerTheme.Green).Title(_text.Songs[_gig.Slots.IndexOf(best)].Title);
+                stack.Eyebrow("Best song of the night", CareerTheme.Green).Title(_text.Songs[_gig.Slots.IndexOf(best)].Title);
             }
             else stack.Body(_text.Short, CareerTheme.Title);
 

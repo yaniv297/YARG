@@ -166,7 +166,9 @@ namespace BandCareer.Game.UI
 
         private void Leave()
         {
-            if (_story != null) Host.Replace(new BigNewsScreen(_story));
+            // A new record comes first: it's the occasion.
+            if (ReleaseDayScreen.After(_before, CareerApp.State) is int record) Host.Replace(new ReleaseDayScreen(record));
+            else if (_story != null) Host.Replace(new BigNewsScreen(_story));
             // What needs an answer comes up by itself; otherwise the inbox, when anything came in.
             else if (OfferScreen.Waiting.FirstOrDefault() is Offer waiting) Host.Replace(new OfferScreen(waiting.Id));
             else if (News.Count > 0) Host.Replace(new InboxScreen());

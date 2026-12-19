@@ -36,6 +36,8 @@ namespace BandCareer.Game.UI
             var items = new List<ListItem>();
             void Add(string key, string title, string sub, Action run) => items.Add(new ListItem { Key = key, Title = title, Sub = sub, Data = run });
 
+            if (at > 0) Add("up", "Move it up", "To track " + at, () => MoveTo(at - 1));
+            if (at >= 0 && at < last) Add("down", "Move it down", "To track " + (at + 2), () => MoveTo(at + 1));
             if (at > 0) Add("first", "Open the record with it", "It's track " + (at + 1) + " now", () => MoveTo(0));
             if (at >= 0 && at < last) Add("last", "Close the record with it", "It's track " + (at + 1) + " now", () => MoveTo(last));
             if (CareerRecords.Single(r) == null) Add("single", "Put it out as a single", "It can be on the record as well", () => Host.Replace(ReleaseDateScreen.ForRecording(r.Id)));

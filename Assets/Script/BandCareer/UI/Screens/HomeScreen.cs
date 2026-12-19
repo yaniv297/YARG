@@ -239,13 +239,6 @@ namespace BandCareer.Game.UI
             var month = CareerMoney.ThisMonth();
             Ui.Text(panel, "Eyebrow", "Money · " + state.Today.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + " so far", CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
                 .rectTransform.Place(Pad, y, inner, 30f);
-            int aside = state.Funds - BandCareer.Sim.Money.Available(state);
-            if (aside != 0)
-            {
-                Ui.Text(panel, "Aside", CareerApp.Money(aside) + " set aside for booked gigs", CareerTheme.Small, soft, TextAlignmentOptions.TopRight)
-                    .rectTransform.Place(Pad, y - 3f, inner, 32f);
-            }
-
             y += 42f;
             if (month == null)
             {

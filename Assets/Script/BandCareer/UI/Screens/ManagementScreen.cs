@@ -55,7 +55,7 @@ namespace BandCareer.Game.UI
             });
 
             items.Add(ListItem.Heading("The money"));
-            items.Add(new ListItem { Key = MoneyKey, Title = "Month by month", Right = CareerApp.Money(state.Funds) });
+            items.Add(new ListItem { Key = MoneyKey, Title = "Month by month", Right = CareerApp.Money(Money.Available(state)) });
 
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
@@ -130,10 +130,8 @@ namespace BandCareer.Game.UI
             }
             else
             {
-                stack.Eyebrow("The money").Title(CareerApp.Money(state.Funds));
+                stack.Eyebrow("The money").Title(CareerApp.Money(Money.Available(state)));
                 var m = CareerMoney.ThisMonth();
-                int aside = state.Funds - Money.Available(state);
-                if (aside > 0) stack.Fact("Set aside for gigs", CareerApp.Money(aside));
                 stack.Fact("In this month", CareerApp.Money(m.In.Where(k => k.Key != LedgerKinds.Start).Sum(k => k.Value)), CareerTheme.Green);
                 stack.Fact("Out this month", CareerApp.Money(m.Out.Sum(k => k.Value)));
             }

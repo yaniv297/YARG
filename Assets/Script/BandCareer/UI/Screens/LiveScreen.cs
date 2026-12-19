@@ -172,7 +172,7 @@ namespace BandCareer.Game.UI
             if (gig.VenueId == null || gig.Special != null) return;
             var estimate = CareerApp.Career.EstimateGig(CareerApp.State, gig.VenueId, gig.Date);
             CareerText.Estimate(stack, estimate, venue);
-            if (estimate.Reserved > 0) stack.Fact("Set aside for it", CareerApp.Money(estimate.Reserved));
+            if (estimate.Reserved > 0) stack.Fact("Already paid for it", CareerApp.Money(estimate.Reserved));
             if (gig.PromoSpend > 0) stack.Fact("Spent promoting it", CareerApp.Money(gig.PromoSpend));
             History(stack, venue);
         }

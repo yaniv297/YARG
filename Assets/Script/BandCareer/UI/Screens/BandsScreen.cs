@@ -164,7 +164,7 @@ namespace BandCareer.Game.UI
             if (state.Releases.Count > 0) stack.Fact("Releases", CareerApp.Count(state.Releases.Count(r => r.Date <= state.Today), "record"));
             int mastered = state.Repertoire.Values.Count(e => RepertoireRules.IsMastered(e, career.World.Tuning));
             stack.Fact("Repertoire", CareerApp.Count(state.Repertoire.Count, "song") + (mastered > 0 ? " · " + mastered + " mastered" : ""));
-            stack.Fact("Cash", CareerApp.Money(state.Funds), state.Funds < 0 ? CareerTheme.Red : (Color?) null);
+            stack.Fact("Cash", CareerApp.Money(BandCareer.Sim.Money.Available(state)), state.Funds < 0 ? CareerTheme.Red : (Color?) null);
             var next = state.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= state.Today).OrderBy(b => b.Date).FirstOrDefault();
             if (next != null) stack.Fact("Next gig", CareerText.WhereName(next) + ", " + CareerApp.ShortDate(next.Date));
             ShowCovers(stack, state);

@@ -82,13 +82,12 @@ namespace BandCareer.Game.UI
             }
 
             var off = Arranged(state.Recordings.Where(r => !Project.Tracks.Contains(r.Id)).OrderByDescending(r => r.RecordedOn).ThenBy(r => r.Id), r => r.SongKey).ToList();
-            Section("Recorded already", Column(null), off.Where(r => !CareerAlbums.RecordsWith(r).Any()).Select(Row).Select(Shown));
-            if (_arrangement.IsPlain) Section("Might suit it, if that's any help", null, career.SuggestTracks(state, _projectId).Select(Row));
             var songs = state.Repertoire.Values.Where(e => CareerRecords.RecordingOf(e.Song.Key) == null).ToList();
             Section("Ready to record", Column("Basic studio"), Arranged(songs.Where(e => CareerAlbums.IsMastered(e.Song.Key))
-                .OrderByDescending(e => career.Popularity(state, e.Song.Key)).ThenBy(e => e.Song.Title), e => e.Song.Key).Select(Row).Select(Shown));
+                .OrderByDescending(e => e.Debuted).ThenByDescending(e => career.Popularity(state, e.Song.Key)).ThenBy(e => e.Song.Title), e => e.Song.Key).Select(Row).Select(Shown));
             Section("Still learning", Column("Mastery"), Arranged(songs.Where(e => !CareerAlbums.IsMastered(e.Song.Key))
-                .OrderByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title), e => e.Song.Key).Select(Row).Select(Shown));
+                .OrderByDescending(e => e.Debuted).ThenByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title), e => e.Song.Key).Select(Row).Select(Shown));
+            Section("Recorded already", Column(null), off.Where(r => !CareerAlbums.RecordsWith(r).Any()).Select(Row).Select(Shown));
             Section("On another record", Column(null), off.Where(r => CareerAlbums.RecordsWith(r).Any()).Select(Row).Select(Shown));
 
             // It opens on a song, with the sorting a step above.

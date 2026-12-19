@@ -57,21 +57,14 @@ namespace BandCareer.Game.UI
             Ui.OnClick(button, host.ContinueTime);
 
             // Money, then the date, right-aligned against it.
-            int free = BandCareer.Sim.Money.Available(state);
-            var money = Ui.Text(root, "Money", CareerApp.Money(state.Funds), CareerTheme.HeaderFact,
-                state.Funds < 0 ? CareerTheme.Red : CareerTheme.Title, TextAlignmentOptions.Right);
+            // Money already promised is money spent: one number, what's left.
+            int funds = BandCareer.Sim.Money.Available(state);
+            var money = Ui.Text(root, "Money", CareerApp.Money(funds), CareerTheme.HeaderFact,
+                funds < 0 ? CareerTheme.Red : CareerTheme.Title, TextAlignmentOptions.Right);
             float moneyWidth = Ui.WidthOf(money) + 4f;
             float right = CareerTheme.Width - FactsRight;
-            money.rectTransform.Place(right - moneyWidth, free == state.Funds ? 26f : 14f, moneyWidth, 44f);
+            money.rectTransform.Place(right - moneyWidth, 26f, moneyWidth, 44f);
             float block = moneyWidth;
-            if (free != state.Funds)
-            {
-                var spare = Ui.Text(root, "Free", CareerApp.Money(free) + " free", new TextStyle("Barlow-Medium", 22f), CareerTheme.Muted,
-                    TextAlignmentOptions.Right);
-                float spareWidth = Ui.WidthOf(spare) + 4f;
-                spare.rectTransform.Place(right - spareWidth, 53f, spareWidth, 30f);
-                block = Mathf.Max(block, spareWidth);
-            }
 
             var fans = Ui.Text(root, "Fans", CareerFans.Count(CareerFans.Total(state)), CareerTheme.HeaderFact, CareerTheme.Title, TextAlignmentOptions.Right);
             float fansWidth = Ui.WidthOf(fans) + 4f;

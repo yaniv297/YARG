@@ -30,7 +30,9 @@ namespace BandCareer.Game.UI
         public override string Eyebrow => "Records · " + SongTitle(_session != null ? _session.ASide : CareerRecords.Recording(_aSide).SongKey);
 
         public static ReleaseDateScreen ForSession(StudioSession session) => new ReleaseDateScreen { _session = session };
-        public static ReleaseDateScreen ForRecording(int recordingId) => new ReleaseDateScreen { _aSide = recordingId };
+        public static ReleaseDateScreen ForRecording(int recordingId) => new ReleaseDateScreen { _aSide = recordingId, _askBSide = true };
+        /// <summary>A new single of something already recorded: the B-side is asked for before the date.</summary>
+        private bool _askBSide;
         public static ReleaseDateScreen ToMove(Release release) =>
             new ReleaseDateScreen { _aSide = release.ASide, _bSide = release.BSide, _moving = release, _selected = release.Date.Day.ToString() };
 
@@ -47,6 +49,12 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var career = CareerApp.Career;
             var state = CareerApp.State;
+
+            if (_askBSide)
+            {
+                AskBSide();
+                return;
+            }
 
             // A session that isn't recorded yet is recorded on a copy to ask the rules for its dates.
             IReadOnlyList<GameDate> days;
@@ -81,6 +89,18 @@ namespace BandCareer.Game.UI
             ShowDetail();
         }
 
+        private void AskBSide()
+        {
+            var sides = OtherRecordings(_aSide)
+                .Select(id => new ListItem { Key = id.ToString(), Title = CareerRecords.Song(CareerRecords.Recording(id)).Title, Data = (int?) id }).ToList();
+            sides.Add(new ListItem { Key = "none", Title = "No B-side", Sub = "It comes out on its own" });
+            _list.SetItems(sides, sides[0].Key);
+            _list.Confirmed += Confirm;
+            var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
+            stack.Eyebrow("New single").Title(CareerRecords.Song(CareerRecords.Recording(_aSide)).Title).Space(4f);
+            stack.Body(sides.Count > 1 ? "What goes on the B-side?" : "Nothing else is recorded and waiting. Record another song first if you want a B-side.");
+        }
+
         /// <summary>One thing worth knowing about the week: a gig, or the band's last record still being new.</summary>
         public static string Note(GameDate date, int? movingId)
         {
@@ -99,6 +119,12 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             if (_list?.Selected == null) yield break;
+            if (_askBSide)
+            {
+                yield return new CareerButton(MenuAction.Green, _list.Selected.Data == null ? "NoBSide" : "PickSong", Confirm);
+                yield break;
+            }
+
             string label = _session != null ? "PayAndRecord" : _moving == null ? "SetDate" : _list.Selected.Key == CancelKey ? "TakeOff" : "MoveDate";
             if (_moving == null || Selected != _moving.Date) yield return new CareerButton(MenuAction.Green, label, Confirm);
             if (_session == null && _moving == null && OtherRecordings(_aSide).Count > 0) yield return new CareerButton(MenuAction.Blue, "ChangeBSide", NextBSide);
@@ -118,6 +144,14 @@ namespace BandCareer.Game.UI
         private void Confirm()
         {
             if (_list.Selected == null) return;
+            if (_askBSide)
+            {
+                _bSide = _list.Selected.Data as int?;
+                _askBSide = false;
+                Redraw();
+                return;
+            }
+
             var date = Selected;
             var had = CareerApp.State.Releases.Select(r => r.Id).ToHashSet();
             int show = _aSide;

@@ -36,7 +36,7 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var items = new List<ListItem>();
             string month = null;
-            int funds = CareerApp.State.Funds;
+            int funds = BandCareer.Sim.Money.Available(CareerApp.State);
             foreach (var e in Newest())
             {
                 string next = e.Date.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + ", Year " + e.Date.Year;

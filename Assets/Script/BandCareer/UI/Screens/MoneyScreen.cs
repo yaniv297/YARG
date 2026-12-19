@@ -33,7 +33,7 @@ namespace BandCareer.Game.UI
             var aside = CareerApp.State.Commitments.Where(c => c.Amount > 0).ToList();
             if (aside.Count > 0)
             {
-                items.Add(ListItem.Heading("Set aside", CareerApp.Money(aside.Sum(c => c.Amount))));
+                items.Add(ListItem.Heading("Paid in advance", CareerApp.Money(aside.Sum(c => c.Amount))));
                 foreach (var c in aside)
                 {
                     var gig = CareerApp.State.Bookings.FirstOrDefault(b => b.Id == c.BookingId);
@@ -113,9 +113,9 @@ namespace BandCareer.Game.UI
         private void ShowAside(CareerStack stack, Commitment c)
         {
             var gig = AsideFor;
-            stack.Eyebrow("Set aside", CareerTheme.Pink).Title(gig == null ? CareerMoney.Kind(c.Kind) : CareerText.WhereName(gig));
+            stack.Eyebrow("Paid in advance", CareerTheme.Pink).Title(gig == null ? CareerMoney.Kind(c.Kind) : CareerText.WhereName(gig));
             if (gig != null) stack.Fact("The gig", CareerApp.LongDate(gig.Date));
-            stack.Fact("Set aside", CareerApp.Money(c.Amount), CareerTheme.Bright);
+            stack.Fact("Paid in advance", CareerApp.Money(c.Amount), CareerTheme.Bright);
             stack.Fact("Since", CareerText.DateAndYear(c.Date)).Space(6f);
             stack.Small("It's for what the night costs. It's still the band's money until then, and it can't go on anything else.");
         }

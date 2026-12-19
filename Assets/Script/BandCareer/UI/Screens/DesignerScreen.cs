@@ -100,7 +100,7 @@ namespace BandCareer.Game.UI
             var money = numbers.Add("Money", estimate.Expected, "expected");
             money.Add("sold out", estimate.SoldOut);
             money.Add("most it can cost", estimate.MaxLoss);
-            money.Add("set aside", estimate.Reserved);
+            money.Add("paid ahead", estimate.Reserved);
             if (estimate.Promoter != null) money.Add("with a promoter", estimate.Promoter.Expected, "expected");
 
             if (state.Venues.TryGetValue(venue.Id, out var relation))

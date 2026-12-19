@@ -9,6 +9,7 @@ namespace BandCareer.Sim
         /// the set is longer; the new songs count as known; and it wins more new fans.
         /// </summary>
         public const double ReleaseShowTurnout = 1.35, ReleaseShowLength = 1.5, ReleaseShowFans = 1.5;
+        public const int ReleaseShowPlayed = 3;
 
         public bool CanHaveReleaseShow(CareerState state, int releaseId) =>
             state.Releases.Any(r => r.Id == releaseId && r.Kind != ReleaseKind.Single && r.Date <= state.Today)

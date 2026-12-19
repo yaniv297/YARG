@@ -44,7 +44,7 @@ namespace BandCareer.Game.UI
         public static double Seconds(IEnumerable<SlotPlan> set) => set.Sum(s => CareerApp.State.Repertoire[s.SongKey].Song.LengthSeconds);
 
         /// <summary>How many songs of this set have to be played for real tonight (none, once the band has earned a whole-gig simulation).</summary>
-        public static int MustPlay(IEnumerable<string> songKeys) =>
-            global::BandCareer.Sim.Career.ManualSlotsNeeded(CareerApp.World.Tuning, CareerApp.State, songKeys);
+        public static int MustPlay(IEnumerable<string> songKeys, bool releaseShow = false) =>
+            global::BandCareer.Sim.Career.ManualSlotsNeeded(CareerApp.World.Tuning, CareerApp.State, songKeys, releaseShow);
     }
 }

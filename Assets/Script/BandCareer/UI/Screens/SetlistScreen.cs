@@ -88,12 +88,13 @@ namespace BandCareer.Game.UI
                 need--;
             }
         }
-        private int MustPlay => CareerSets.MustPlay(_set.Select(s => s.SongKey));
+        private int MustPlay => CareerSets.MustPlay(_set.Select(s => s.SongKey), Booking.ReleaseShowFor.HasValue);
 
         /// <summary>One short line on whole-gig simulation: that it's open, or the first thing still missing. Null for an empty set.</summary>
         private (string text, Color color)? FullSimulationLine()
         {
             if (_set.Count == 0) return null;
+            if (Booking.ReleaseShowFor.HasValue) return ("A release show: at least " + System.Math.Min(Career.ReleaseShowPlayed, _set.Count) + " songs are played for real", CareerTheme.Pink);
             var c = FullSimulation.Check(CareerApp.World.Tuning, CareerApp.State, _set.Select(s => s.SongKey));
             if (c.Available) return ("You can simulate this whole gig", CareerTheme.Green);
             if (!c.GigsOk) return ("Whole gigs can be simulated after " + c.GigsNeeded + " gigs (" + c.Gigs + " so far)", CareerTheme.Muted);

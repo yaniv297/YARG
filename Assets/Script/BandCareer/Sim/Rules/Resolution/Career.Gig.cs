@@ -130,7 +130,7 @@ namespace BandCareer.Sim
             if (plan.Slots.Count == 0) throw new ArgumentException("a gig needs at least one slot", nameof(plan));
             if (plan.Slots.Select(s => s.SongKey).Distinct().Count() != plan.Slots.Count)
                 throw new ArgumentException("a song can only be in the set once", nameof(plan));
-            int needManual = ManualSlotsNeeded(Tuning, state, plan.Slots.Select(s => s.SongKey));
+            int needManual = ManualSlotsNeeded(Tuning, state, plan.Slots.Select(s => s.SongKey), booking.ReleaseShowFor.HasValue);
             if (plan.Slots.Count(sl => sl.Mode == SlotMode.Play) < needManual)
                 throw new ArgumentException("at least " + needManual + " songs must be played for real", nameof(plan));
 
@@ -716,6 +716,14 @@ namespace BandCareer.Sim
         /// How many songs of this set must be played for real tonight: the usual share, or none when the band has earned a
         /// whole-gig simulation (FullSimulation), or just one when it has but already simulated MaxInARow gigs in a row.
         /// </summary>
+        public static int ManualSlotsNeeded(Tuning tuning, CareerState state, IEnumerable<string> songKeys, bool releaseShow)
+        {
+            var set = songKeys?.ToList() ?? new List<string>();
+            int needed = ManualSlotsNeeded(tuning, state, set);
+            // A release show can't be simulated: some of it is played, however well the band knows the songs.
+            return releaseShow ? Math.Max(needed, Math.Min(ReleaseShowPlayed, set.Count)) : needed;
+        }
+
         public static int ManualSlotsNeeded(Tuning tuning, CareerState state, IEnumerable<string> songKeys)
         {
             var keys = songKeys?.ToList() ?? new List<string>();

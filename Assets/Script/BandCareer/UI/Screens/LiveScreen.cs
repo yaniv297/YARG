@@ -38,6 +38,9 @@ namespace BandCareer.Game.UI
             int known = CareerApp.Career.LocalBands(CareerApp.State).Count;
             if (known > 0) items.Add(new ListItem { Key = BandsKey, Title = "Local bands", Sub = "Ask to support, share a night or have one open", Right = CareerText.Number(known) });
 
+            if (CareerApp.State.Gigs.Count > 0)
+                items.Add(new ListItem { Key = "history", Data = "history", Title = "Setlist history", Sub = "Past sets, and how often each song was played", Right = CareerApp.Count(CareerApp.State.Gigs.Count, "gig") });
+
             var upcoming = CareerApp.State.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= today).OrderBy(b => b.Date).ToList();
             if (upcoming.Count > 0) items.Add(ListItem.Heading("Upcoming · " + upcoming.Count));
             items.AddRange(upcoming.Select(b => new ListItem
@@ -65,8 +68,6 @@ namespace BandCareer.Game.UI
                 items.AddRange(played.Skip(1));
             }
 
-            if (CareerApp.State.Gigs.Count > 0)
-                items.Add(new ListItem { Key = "history", Data = "history", Title = "Setlist history", Right = CareerApp.Count(CareerApp.State.Gigs.Count, "gig") });
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Choose;

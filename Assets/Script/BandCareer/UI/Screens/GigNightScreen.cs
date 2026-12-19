@@ -177,12 +177,19 @@ namespace BandCareer.Game.UI
                 yield break;
             }
 
+            if (_endArmed && night.Phase != NightPhase.Over)
+            {
+                yield return new CareerButton(MenuAction.Green, "KeepPlaying", () => { _endArmed = false; Redraw(); });
+                yield return new CareerButton(MenuAction.Yellow, "EndGigSure", EndNight);
+                yield break;
+            }
+
             switch (night.Phase)
             {
                 case NightPhase.Song:
                     // "StopPreview" also keeps YARG's menu music quiet while the set plays.
                     yield return new CareerButton(MenuAction.Blue, "StopPreview", RevealNow);
-                    yield return new CareerButton(MenuAction.Yellow, "SkipAhead", RevealNow);
+                    yield return new CareerButton(MenuAction.Green, "SkipAhead", RevealNow);
                     break;
                 case NightPhase.Reveal:
                     yield return new CareerButton(MenuAction.Green, "CarryOn", NextSong);
@@ -197,7 +204,8 @@ namespace BandCareer.Game.UI
                     yield break;
             }
 
-            yield return new CareerButton(MenuAction.Red, _endArmed ? "EndGigSure" : "EndGig", Back);
+            // Ending a gig mid-set takes two deliberate presses on buttons that are never the Back key (Orange, then Yellow).
+            yield return new CareerButton(MenuAction.Orange, "EndGigAsk", () => { _endArmed = true; Redraw(); });
         }
 
         /// <summary>Red: ends the gig here, after asking once. Like quitting a song, it's cut short (or dropped if nothing was played yet).</summary>
@@ -210,10 +218,10 @@ namespace BandCareer.Game.UI
                 return;
             }
 
-            if (night.Phase != NightPhase.Over && !_endArmed)
+            if (night.Phase != NightPhase.Over)
             {
-                _endArmed = true;
-                Redraw();
+                // Back never ends a gig mid-set; it only takes back a pending "end the gig".
+                if (_endArmed) { _endArmed = false; Redraw(); }
                 return;
             }
 

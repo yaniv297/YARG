@@ -44,6 +44,7 @@ namespace BandCareer.Sim
             var demand = new List<CrowdSegment>();
             var friendsPart = bd.Add("Friends and family", 0);
             double fade = Math.Pow(t.Start.FriendsFade, Math.Max(0, friendsGigs - t.Start.FriendsFadeAfterGigs));
+            if (venue.Capacity >= t.Start.FriendsBigRoom) fade = Math.Max(fade, t.Start.FriendsBigRoomFloor); // a big night: they come
             double friends = t.Start.Friends * t.Start.PFriends * fade;
             friendsPart.Add("friends", t.Start.Friends);
             friendsPart.Add("pFriends", t.Start.PFriends);

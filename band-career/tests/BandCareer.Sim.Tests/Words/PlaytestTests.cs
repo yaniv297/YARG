@@ -25,9 +25,9 @@ namespace BandCareer.Sim.Tests
             var c = TestWorld.Career();
             var s = TestWorld.NewBand(c, 7).Clone();
             Assert.That(c.FriendsNow(s), Is.EqualTo(c.Tuning.Start.Friends));
-            int before = c.FriendsNow(s);
+            // They stay fans for good: only their turnout fades (Attendance), so the count doesn't move.
             s.FriendsGigs = c.Tuning.Start.FriendsFadeAfterGigs + 3;
-            Assert.That(c.FriendsNow(s), Is.LessThan(before));
+            Assert.That(c.FriendsNow(s), Is.EqualTo(c.Tuning.Start.Friends));
         }
 
         [Test]

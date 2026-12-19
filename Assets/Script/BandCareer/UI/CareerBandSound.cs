@@ -126,7 +126,10 @@ namespace BandCareer.Game.UI
             var given = new HashSet<string>();
             foreach (var a in lean.Where(a => a.Value > 0))
             {
-                var best = songs.OrderByDescending(s => s.Profile[a.Id]).First();
+                // Only songs the crowd has heard (played live or out on a record), and a song that goes down well counts for more.
+                var heard = songs.Where(s => s.Weight > 1.0).ToList();
+                var pool = heard.Count >= 4 ? heard : songs;
+                var best = pool.OrderByDescending(s => s.Profile[a.Id] + (state.Reputation.TryGetValue(s.Entry.Song.Key, out var rep) ? Math.Max(0, rep.BestReaction) : 0)).First();
                 if (!given.Add(best.Entry.Song.Key)) continue;
                 reading.Roles.Add((From(_phrases.Attributes[a.Id].Role), best.Entry.Song.Title));
                 if (reading.Roles.Count == 4) break;

@@ -83,7 +83,9 @@
     "pFriends": 0.7,
     "friendsFade": 0.8,
     "friendsFadeAfterGigs": 3,
-    "friendsWarmth": 0.15
+    "friendsWarmth": 0.15,
+    "friendsBigRoom": 150,
+    "friendsBigRoomFloor": 0.7
   },
   "attendance": {
     "pDevoted": 0.6,
@@ -192,7 +194,7 @@
     }
   },
   "resolution": {
-    "fullSimulation": { "minGigs": 3, "seasonedShare": 0.75, "seasonedPlays": 2, "maxInARow": 2 },
+    "fullSimulation": { "minGigs": 3, "seasonedShare": 0.0, "seasonedPlays": 2, "maxInARow": 2 },
     "convLocal": 1.0,
     "convCasual": 1.0,
     "convEstablished": 0.6,

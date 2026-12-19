@@ -25,16 +25,25 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var bands = CareerApp.Career.LocalBands(CareerApp.State);
             var items = new List<ListItem> { ListItem.Heading(bands.Count == 0 ? "Nobody you know yet" : "Bands around town") };
-            items.AddRange(bands.Select(b => new ListItem { Key = b.Id.ToString(), Data = b, Title = b.Name, Sub = SizeWords(b) }));
+            items.AddRange(bands.Select(b => new ListItem { Key = b.Id.ToString(), Data = b, Title = b.Name, Sub = SizeWords(b), Tag = Genre(b), TagColor = CareerTheme.Cyan }));
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
             ShowDetail();
         }
 
+        private static string Room(CastMember band)
+        {
+            var v = CareerApp.World.City.Venues.FirstOrDefault(x => x.Id == band.LinkedId);
+            return v == null ? "smaller rooms" : "rooms like " + v.Name;
+        }
+
+        private static string Genre(CastMember band) =>
+            string.IsNullOrEmpty(band.Scene) ? null : char.ToUpperInvariant(band.Scene[0]) + band.Scene.Substring(1);
+
         private static string SizeWords(CastMember band)
         {
             int gap = band.Size - CareerApp.Career.BandSize(CareerApp.State);
-            return gap > 1 ? "Much bigger than you" : gap == 1 ? "A bit bigger than you" : gap == 0 ? "About your size" : "Smaller than you";
+            return gap > 1 ? "Much bigger than you" : gap == 1 ? "A bit bigger than you" : gap == 0 ? "About your size" : "Smaller than you, they play " + Room(band);
         }
 
         public override IEnumerable<CareerButton> Buttons()

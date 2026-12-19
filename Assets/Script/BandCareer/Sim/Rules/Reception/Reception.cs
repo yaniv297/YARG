@@ -79,6 +79,23 @@ namespace BandCareer.Sim
                         recognition = Math.Min(1, memory.Known / fans.Total);
                         attachment = memory.Attachment;
                         familiar = recognition * (t.WRecog + t.WAttach * attachment);
+                        // The record counts for fans too: people listen to the band before a gig. A song that's out and
+                        // heard widely is at least as familiar to the fans as the record makes it (Yaniv, 19 Dec).
+                        if (released != null)
+                        {
+                            double online = LocalRecognition(world, released, scene);
+                            if (online > 0)
+                            {
+                                double onlineLiking = LocalLiking(world, state, released, scene);
+                                double fromRecord = online * (t.WRecog + t.WAttach * onlineLiking);
+                                if (fromRecord > familiar)
+                                {
+                                    recognition = Math.Max(recognition, online);
+                                    attachment = Math.Max(attachment, onlineLiking);
+                                    familiar = fromRecord;
+                                }
+                            }
+                        }
                     }
                     else if (seg.IsStranger && released != null)
                     {

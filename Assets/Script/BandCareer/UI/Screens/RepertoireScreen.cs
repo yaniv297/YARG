@@ -102,6 +102,7 @@ namespace BandCareer.Game.UI
             else if (_list?.Selected?.Key == ArrangeKey) yield return new CareerButton(MenuAction.Green, "SortOrFilter", Arrange);
             yield return new CareerButton(MenuAction.Yellow, "AddMaterial", Add);
             if (Selected != null) yield return new CareerButton(MenuAction.Blue, "Rehearse", Rehearse);
+            if (Selected != null && BandCareer.Sim.Career.Untouched(CareerApp.State, Selected.Song.Key)) yield return new CareerButton(MenuAction.Red, "LetItGo", LetGo);
             if (Selected != null)
                 yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(Selected.Song.Key)));
         }
@@ -130,6 +131,20 @@ namespace BandCareer.Game.UI
         {
             _selected = null;
             _arrangement.Choose(Host, "Repertoire", CareerApp.State.Repertoire.Values, "Songs");
+        }
+
+        /// <summary>Puts a song the band never touched back in the library, as if it had never been added.</summary>
+        private void LetGo()
+        {
+            var key = Selected?.Song.Key;
+            if (key == null) return;
+            _media.Stop();
+            var items = _list.Items;
+            int at = items.ToList().FindIndex(i => i.Key == key);
+            var next = items.Skip(at + 1).Concat(items.Take(at).Reverse()).FirstOrDefault(i => i.Data != null);
+            _selected = next?.Key;
+            CareerApp.Save.Run("drop", st => CareerApp.Career.Drop(st, key));
+            Redraw();
         }
 
         private void Rehearse()

@@ -74,8 +74,9 @@ namespace BandCareer.Sim.Tests
             notLive.Repertoire[Keys(good)[0]].DebutOn = null;
             Assert.That(FullSimulation.Check(t, notLive, Keys(good)).Available, Is.False);
 
+            // Seasoning is switched off (SeasonedShare 0): songs played only once still count.
             var thin = Seasoned(good, 3, plays: 1);
-            Assert.That(FullSimulation.Check(t, thin, Keys(good)).SeasonedOk, Is.False, "nothing played twice");
+            Assert.That(FullSimulation.Check(t, thin, Keys(good)).SeasonedOk, Is.True);
         }
 
         [Test]

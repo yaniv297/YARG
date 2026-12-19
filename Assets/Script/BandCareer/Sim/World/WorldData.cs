@@ -269,6 +269,10 @@ namespace BandCareer.Sim
         public double FriendsFade = 0.8;
         public int FriendsFadeAfterGigs = 3;
         public double FriendsWarmth = 0.15;
+        /// <summary>Friends and family stay fans; they just stop coming to every small gig. In a room this big or bigger they turn out again...</summary>
+        public int FriendsBigRoom = 150;
+        /// <summary>...at least this share of the way back (the fade never goes below it there).</summary>
+        public double FriendsBigRoomFloor = 0.7;
     }
 
     public sealed class AttendanceTuning
@@ -459,7 +463,8 @@ namespace BandCareer.Sim
     public sealed class FullSimulationTuning
     {
         public int MinGigs = 3;
-        public double SeasonedShare = 0.75;
+        /// <summary>0 = off: a mastered, debuted set can be simulated whole (Yaniv, 19 Dec: "if it's mastered, it's mastered").</summary>
+        public double SeasonedShare = 0.0;
         public int SeasonedPlays = 2;
         public int MaxInARow = 2;
     }

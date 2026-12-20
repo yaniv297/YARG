@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "cardiff",
+  "name": "Cardiff",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 51.48,
+  "lon": -3.18,
+  "sceneAudience": { "indie": 8500, "rock": 10000, "pop": 13000, "punk": 3300, "metal": 4100, "folk": 2800, "prog": 1300 },
+  "venues": [
+    { "id": "norwegian-church-cardiff", "name": "Norwegian Church Arts Centre", "area": "Cardiff Bay", "capacity": 80, "scenes": { "folk": 0.7, "indie": 0.2, "rock": 0.1 } },
+    { "id": "tiny-rebel-cardiff", "name": "Tiny Rebel Cardiff", "area": "Westgate Street", "capacity": 85, "scenes": { "indie": 0.4, "rock": 0.3, "punk": 0.2, "folk": 0.1 } },
+    { "id": "earl-haig-club", "name": "Earl Haig Club", "area": "Whitchurch", "capacity": 100, "scenes": { "rock": 0.6, "folk": 0.2, "pop": 0.1, "prog": 0.1 } },
+    { "id": "chapter-cardiff", "name": "Chapter Arts Centre", "area": "Canton", "capacity": 120, "scenes": { "indie": 0.4, "folk": 0.3, "prog": 0.2, "rock": 0.1 } },
+    { "id": "moon-cardiff", "name": "The Moon", "area": "Womanby Street", "capacity": 130, "scenes": { "indie": 0.4, "punk": 0.3, "rock": 0.2, "metal": 0.1 }, "status": "closed, historic" },
+    { "id": "fuel-rock-club", "name": "Fuel Rock Club", "area": "Womanby Street", "capacity": 160, "scenes": { "metal": 0.6, "punk": 0.2, "rock": 0.2 } },
+    { "id": "canton-liberal-club", "name": "Canton Liberal Club", "area": "Canton", "capacity": 200, "scenes": { "rock": 0.4, "indie": 0.3, "punk": 0.2, "folk": 0.1 } },
+    { "id": "gate-cardiff", "name": "The Gate Arts Centre", "area": "Roath", "capacity": 350, "scenes": { "folk": 0.4, "indie": 0.3, "rock": 0.1, "pop": 0.1, "prog": 0.1 } },
+    { "id": "globe-cardiff", "name": "The Globe", "area": "Roath", "capacity": 350, "scenes": { "rock": 0.3, "indie": 0.3, "metal": 0.2, "punk": 0.1, "pop": 0.1 } },
+    { "id": "clwb-ifor-bach", "name": "Clwb Ifor Bach", "area": "Womanby Street", "capacity": 380, "scenes": { "indie": 0.5, "rock": 0.2, "punk": 0.2, "pop": 0.1 } },
+    { "id": "glee-club-cardiff", "name": "The Glee Club Cardiff", "area": "Mermaid Quay", "capacity": 450, "scenes": { "folk": 0.4, "indie": 0.3, "pop": 0.2, "rock": 0.1 } },
+    { "id": "tramshed-cardiff", "name": "Tramshed", "area": "Grangetown", "capacity": 1000, "scenes": { "indie": 0.3, "rock": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } },
+    { "id": "new-theatre-cardiff", "name": "New Theatre", "area": "Park Place", "capacity": 1144, "scenes": { "pop": 0.4, "rock": 0.3, "folk": 0.2, "prog": 0.1 } },
+    { "id": "great-hall-cardiff", "name": "Great Hall", "area": "Cardiff University Students' Union", "capacity": 1500, "scenes": { "rock": 0.3, "indie": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } },
+    { "id": "depot-cardiff", "name": "DEPOT", "area": "Curran Road", "capacity": 2000, "scenes": { "pop": 0.4, "indie": 0.3, "rock": 0.2, "punk": 0.1 } }
+  ]
+}

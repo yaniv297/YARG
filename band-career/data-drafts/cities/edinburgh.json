@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "edinburgh",
+  "name": "Edinburgh",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 55.95,
+  "lon": -3.19,
+  "sceneAudience": { "indie": 10000, "rock": 11500, "pop": 14000, "punk": 3000, "metal": 3300, "folk": 5000, "prog": 1800 },
+  "venues": [
+    { "id": "waverley-bar-edinburgh", "name": "The Waverley Bar", "area": "Old Town", "capacity": 60, "scenes": { "folk": 0.7, "indie": 0.2, "rock": 0.1 } },
+    { "id": "leith-depot", "name": "Leith Depot", "area": "Leith Walk", "capacity": 65, "scenes": { "indie": 0.5, "folk": 0.2, "punk": 0.2, "rock": 0.1 } },
+    { "id": "sneaky-petes", "name": "Sneaky Pete's", "area": "Cowgate", "capacity": 100, "scenes": { "indie": 0.6, "punk": 0.2, "pop": 0.1, "rock": 0.1 } },
+    { "id": "jazz-bar-edinburgh", "name": "The Jazz Bar", "area": "Chambers Street", "capacity": 140, "scenes": { "prog": 0.4, "folk": 0.3, "rock": 0.2, "indie": 0.1 } },
+    { "id": "bannermans", "name": "Bannermans", "area": "Cowgate", "capacity": 175, "scenes": { "metal": 0.4, "rock": 0.3, "punk": 0.3 } },
+    { "id": "voodoo-rooms-edinburgh", "name": "The Voodoo Rooms", "area": "West Register Street", "capacity": 200, "scenes": { "folk": 0.3, "rock": 0.3, "indie": 0.3, "prog": 0.1 } },
+    { "id": "wee-red-bar", "name": "The Wee Red Bar", "area": "Lauriston Place", "capacity": 200, "scenes": { "indie": 0.4, "punk": 0.4, "rock": 0.1, "prog": 0.1 } },
+    { "id": "cabaret-voltaire", "name": "Cabaret Voltaire", "area": "Blair Street", "capacity": 230, "scenes": { "indie": 0.4, "pop": 0.3, "punk": 0.2, "rock": 0.1 } },
+    { "id": "mash-house", "name": "The Mash House", "area": "Cowgate", "capacity": 250, "scenes": { "indie": 0.4, "punk": 0.3, "pop": 0.2, "rock": 0.1 } },
+    { "id": "bongo-club", "name": "The Bongo Club", "area": "Cowgate", "capacity": 300, "scenes": { "indie": 0.3, "punk": 0.2, "pop": 0.3, "prog": 0.1, "rock": 0.1 } },
+    { "id": "summerhall-edinburgh", "name": "Summerhall", "area": "Southside", "capacity": 450, "scenes": { "indie": 0.5, "folk": 0.2, "prog": 0.2, "punk": 0.1 } },
+    { "id": "la-belle-angele", "name": "La Belle Angele", "area": "Cowgate", "capacity": 600, "scenes": { "indie": 0.3, "rock": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } },
+    { "id": "liquid-room-edinburgh", "name": "The Liquid Room", "area": "Victoria Street", "capacity": 650, "scenes": { "rock": 0.3, "indie": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } },
+    { "id": "stramash-edinburgh", "name": "Stramash", "area": "Cowgate", "capacity": 700, "scenes": { "rock": 0.4, "folk": 0.3, "pop": 0.2, "indie": 0.1 } },
+    { "id": "queens-hall-edinburgh", "name": "The Queen's Hall", "area": "Southside", "capacity": 800, "scenes": { "folk": 0.4, "rock": 0.2, "indie": 0.2, "pop": 0.1, "prog": 0.1 } },
+    { "id": "usher-hall", "name": "Usher Hall", "area": "Lothian Road", "capacity": 2200, "scenes": { "rock": 0.3, "pop": 0.3, "folk": 0.3, "prog": 0.1 } },
+    { "id": "corn-exchange-edinburgh", "name": "Edinburgh Corn Exchange", "area": "Slateford", "capacity": 3000, "scenes": { "rock": 0.3, "pop": 0.3, "indie": 0.2, "metal": 0.1, "punk": 0.1 } }
+  ]
+}

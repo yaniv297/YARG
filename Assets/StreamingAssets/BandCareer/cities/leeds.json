@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "leeds",
+  "name": "Leeds",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.8,
+  "lon": -1.55,
+  "sceneAudience": { "indie": 15000, "rock": 14000, "pop": 18000, "punk": 4500, "metal": 5000, "folk": 3500, "prog": 1800 },
+  "venues": [
+    { "id": "packhorse-leeds", "name": "The Pack Horse", "area": "Woodhouse", "capacity": 90, "scenes": { "indie": 0.4, "punk": 0.3, "rock": 0.2, "metal": 0.1 } },
+    { "id": "oporto-leeds", "name": "Oporto", "area": "Call Lane", "capacity": 120, "scenes": { "indie": 0.6, "rock": 0.2, "folk": 0.1, "pop": 0.1 } },
+    { "id": "wharf-chambers", "name": "Wharf Chambers", "area": "Wharf Street", "capacity": 150, "scenes": { "indie": 0.4, "punk": 0.4, "metal": 0.1, "prog": 0.1 } },
+    { "id": "hyde-park-book-club", "name": "Hyde Park Book Club", "area": "Hyde Park", "capacity": 150, "scenes": { "indie": 0.6, "folk": 0.2, "punk": 0.1, "prog": 0.1 } },
+    { "id": "headrow-house", "name": "Headrow House", "area": "The Headrow", "capacity": 150, "scenes": { "indie": 0.6, "pop": 0.2, "rock": 0.1, "punk": 0.1 } },
+    { "id": "lending-room-leeds", "name": "The Lending Room", "area": "Woodhouse Lane", "capacity": 200, "scenes": { "indie": 0.4, "rock": 0.3, "punk": 0.2, "pop": 0.1 } },
+    { "id": "canalside-leeds", "name": "Canalside Community Music", "area": "Canal Road", "capacity": 200, "scenes": { "punk": 0.4, "metal": 0.3, "rock": 0.2, "indie": 0.1 } },
+    { "id": "key-club-leeds", "name": "The Key Club", "area": "Merrion Centre", "capacity": 300, "scenes": { "punk": 0.4, "metal": 0.3, "rock": 0.2, "indie": 0.1 } },
+    { "id": "belgrave-music-hall", "name": "Belgrave Music Hall & Canteen", "area": "Northern Quarter", "capacity": 300, "scenes": { "indie": 0.6, "pop": 0.2, "rock": 0.1, "folk": 0.1 } },
+    { "id": "brudenell-social-club", "name": "Brudenell Social Club", "area": "Hyde Park", "capacity": 400, "scenes": { "indie": 0.5, "rock": 0.2, "folk": 0.1, "punk": 0.1, "prog": 0.1 } },
+    { "id": "city-varieties-leeds", "name": "City Varieties Music Hall", "area": "Swan Street", "capacity": 467, "scenes": { "folk": 0.4, "rock": 0.3, "pop": 0.2, "prog": 0.1 } },
+    { "id": "leeds-irish-centre", "name": "Leeds Irish Centre", "area": "York Road", "capacity": 800, "scenes": { "rock": 0.3, "folk": 0.3, "indie": 0.2, "punk": 0.1, "pop": 0.1 } },
+    { "id": "project-house-leeds", "name": "Project House", "area": "Armley Road", "capacity": 1000, "scenes": { "indie": 0.5, "pop": 0.2, "rock": 0.2, "punk": 0.1 } },
+    { "id": "stylus-leeds", "name": "Stylus", "area": "University of Leeds", "capacity": 1000, "scenes": { "indie": 0.3, "rock": 0.2, "pop": 0.2, "metal": 0.2, "punk": 0.1 } },
+    { "id": "academy-leeds", "name": "O2 Academy Leeds", "area": "Cookridge Street", "capacity": 2300, "scenes": { "indie": 0.3, "rock": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } }
+  ]
+}

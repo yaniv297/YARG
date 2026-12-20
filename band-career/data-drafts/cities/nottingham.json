@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "nottingham",
+  "name": "Nottingham",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 52.95,
+  "lon": -1.15,
+  "sceneAudience": { "indie": 10000, "rock": 11000, "pop": 13000, "punk": 3200, "metal": 4500, "folk": 2200, "prog": 1400 },
+  "venues": [
+    { "id": "jt-soar", "name": "JT Soar", "area": "Sneinton", "capacity": 60, "scenes": { "indie": 0.4, "punk": 0.4, "prog": 0.1, "metal": 0.1 } },
+    { "id": "chapel-nottingham", "name": "The Chapel at The Angel Microbrewery", "area": "Hockley", "capacity": 110, "scenes": { "indie": 0.4, "punk": 0.3, "rock": 0.2, "folk": 0.1 } },
+    { "id": "chameleon-nottingham", "name": "The Chameleon", "area": "Angel Row", "capacity": 120, "scenes": { "indie": 0.4, "punk": 0.4, "rock": 0.1, "metal": 0.1 }, "status": "closed, historic" },
+    { "id": "old-bus-depot-nottingham", "name": "The Old Bus Depot", "area": "Sneinton Market", "capacity": 120, "scenes": { "indie": 0.4, "punk": 0.2, "rock": 0.2, "folk": 0.1, "prog": 0.1 } },
+    { "id": "rough-trade-nottingham", "name": "Rough Trade Nottingham", "area": "Broad Street", "capacity": 150, "scenes": { "indie": 0.6, "rock": 0.2, "pop": 0.1, "folk": 0.1 } },
+    { "id": "maze-nottingham", "name": "The Maze", "area": "Mansfield Road", "capacity": 200, "scenes": { "indie": 0.3, "punk": 0.3, "rock": 0.2, "folk": 0.1, "metal": 0.1 }, "status": "closed, historic" },
+    { "id": "bodega-nottingham", "name": "The Bodega", "area": "Pelham Street", "capacity": 220, "scenes": { "indie": 0.6, "rock": 0.2, "pop": 0.1, "punk": 0.1 } },
+    { "id": "billy-bootleggers-nottingham", "name": "Billy Bootleggers", "area": "Lace Market", "capacity": 250, "scenes": { "rock": 0.5, "folk": 0.3, "indie": 0.1, "punk": 0.1 } },
+    { "id": "malt-cross", "name": "Malt Cross", "area": "St James's Street", "capacity": 250, "scenes": { "folk": 0.4, "indie": 0.3, "rock": 0.2, "pop": 0.1 } },
+    { "id": "nottingham-contemporary", "name": "Nottingham Contemporary", "area": "Lace Market", "capacity": 360, "scenes": { "indie": 0.4, "prog": 0.3, "folk": 0.2, "pop": 0.1 } },
+    { "id": "metronome-nottingham", "name": "Metronome", "area": "Huntingdon Street", "capacity": 400, "scenes": { "indie": 0.4, "rock": 0.2, "folk": 0.2, "pop": 0.1, "prog": 0.1 } },
+    { "id": "rescue-rooms", "name": "Rescue Rooms", "area": "Goldsmith Street", "capacity": 450, "scenes": { "indie": 0.4, "rock": 0.3, "punk": 0.1, "metal": 0.1, "pop": 0.1 } },
+    { "id": "albert-hall-nottingham", "name": "Albert Hall Nottingham", "area": "North Circus Street", "capacity": 700, "scenes": { "folk": 0.4, "rock": 0.3, "pop": 0.2, "prog": 0.1 } },
+    { "id": "level-nottingham", "name": "The Level", "area": "Nottingham Trent University", "capacity": 1200, "scenes": { "indie": 0.3, "rock": 0.2, "pop": 0.3, "metal": 0.1, "punk": 0.1 } },
+    { "id": "rock-city-nottingham", "name": "Rock City", "area": "Talbot Street", "capacity": 2000, "scenes": { "rock": 0.3, "metal": 0.3, "indie": 0.2, "punk": 0.2 } },
+    { "id": "royal-concert-hall-nottingham", "name": "Royal Concert Hall", "area": "Theatre Square", "capacity": 2257, "scenes": { "pop": 0.4, "rock": 0.3, "folk": 0.2, "prog": 0.1 } }
+  ]
+}

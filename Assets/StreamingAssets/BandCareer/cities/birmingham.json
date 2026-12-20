@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "birmingham",
+  "name": "Birmingham",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 52.48,
+  "lon": -1.9,
+  "sceneAudience": { "indie": 17000, "rock": 24000, "pop": 30000, "punk": 5500, "metal": 15000, "folk": 4500, "prog": 4000 },
+  "venues": [
+    { "id": "victoria-birmingham", "name": "The Victoria", "area": "John Bright Street", "capacity": 100, "scenes": { "indie": 0.4, "rock": 0.3, "pop": 0.1, "punk": 0.2 } },
+    { "id": "kitchen-garden-cafe", "name": "Kitchen Garden Cafe", "area": "Kings Heath", "capacity": 120, "scenes": { "folk": 0.7, "indie": 0.2, "rock": 0.1 } },
+    { "id": "dead-wax-digbeth", "name": "Dead Wax Digbeth", "area": "Digbeth", "capacity": 120, "scenes": { "indie": 0.3, "rock": 0.3, "punk": 0.3, "metal": 0.1 } },
+    { "id": "sunflower-lounge", "name": "The Sunflower Lounge", "area": "Smallbrook Queensway", "capacity": 150, "scenes": { "indie": 0.6, "rock": 0.2, "punk": 0.1, "pop": 0.1 } },
+    { "id": "actress-and-bishop", "name": "The Actress & Bishop", "area": "Jewellery Quarter", "capacity": 175, "scenes": { "indie": 0.3, "rock": 0.5, "punk": 0.1, "folk": 0.1 } },
+    { "id": "flapper-birmingham", "name": "The Flapper", "area": "Canal Quarter", "capacity": 200, "scenes": { "rock": 0.3, "metal": 0.4, "punk": 0.2, "indie": 0.1 } },
+    { "id": "rainbow-pub-birmingham", "name": "The Rainbow Pub", "area": "Digbeth", "capacity": 200, "scenes": { "indie": 0.3, "punk": 0.3, "rock": 0.2, "metal": 0.1, "pop": 0.1 } },
+    { "id": "hare-and-hounds-birmingham", "name": "Hare & Hounds", "area": "Kings Heath", "capacity": 250, "scenes": { "indie": 0.4, "rock": 0.2, "pop": 0.2, "folk": 0.1, "punk": 0.1 } },
+    { "id": "night-owl-birmingham", "name": "The Night Owl", "area": "Digbeth", "capacity": 250, "scenes": { "rock": 0.4, "indie": 0.3, "pop": 0.2, "punk": 0.1 } },
+    { "id": "castle-and-falcon", "name": "The Castle & Falcon", "area": "Balsall Heath", "capacity": 400, "scenes": { "indie": 0.3, "rock": 0.3, "punk": 0.2, "metal": 0.1, "pop": 0.1 } },
+    { "id": "asylum-birmingham", "name": "The Asylum", "area": "Jewellery Quarter", "capacity": 420, "scenes": { "metal": 0.5, "punk": 0.3, "rock": 0.2 } },
+    { "id": "nortons-digbeth", "name": "Nortons Digbeth", "area": "Digbeth", "capacity": 500, "scenes": { "folk": 0.6, "rock": 0.2, "indie": 0.1, "pop": 0.1 } },
+    { "id": "crossing-digbeth", "name": "The Crossing", "area": "Digbeth", "capacity": 600, "scenes": { "indie": 0.3, "rock": 0.3, "metal": 0.2, "punk": 0.1, "pop": 0.1 } },
+    { "id": "town-hall-birmingham", "name": "Birmingham Town Hall", "area": "Victoria Square", "capacity": 880, "scenes": { "folk": 0.3, "rock": 0.3, "pop": 0.2, "prog": 0.2 } },
+    { "id": "institute-birmingham", "name": "O2 Institute Birmingham", "area": "Digbeth", "capacity": 1500, "scenes": { "indie": 0.3, "rock": 0.3, "metal": 0.2, "pop": 0.1, "punk": 0.1 } },
+    { "id": "symphony-hall-birmingham", "name": "Symphony Hall", "area": "Broad Street", "capacity": 1900, "scenes": { "pop": 0.3, "rock": 0.3, "folk": 0.2, "prog": 0.2 } },
+    { "id": "academy-birmingham", "name": "O2 Academy Birmingham", "area": "Horsefair", "capacity": 3009, "scenes": { "rock": 0.3, "indie": 0.2, "metal": 0.2, "pop": 0.2, "punk": 0.1 } }
+  ]
+}

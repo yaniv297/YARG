@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "oxford",
+  "name": "Oxford",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 51.75,
+  "lon": -1.26,
+  "sceneAudience": { "indie": 4000, "rock": 3000, "pop": 4200, "punk": 1000, "metal": 800, "folk": 1900, "prog": 800 },
+  "venues": [
+    { "id": "library-pub-oxford", "name": "The Library", "area": "Cowley Road", "capacity": 45, "scenes": { "indie": 0.4, "punk": 0.4, "rock": 0.2 } },
+    { "id": "isis-farmhouse", "name": "The Isis Farmhouse", "area": "Iffley Lock", "capacity": 80, "scenes": { "folk": 0.6, "indie": 0.2, "rock": 0.1, "prog": 0.1 } },
+    { "id": "florence-park-community-centre", "name": "Florence Park Community Centre", "area": "Florence Park", "capacity": 100, "scenes": { "indie": 0.4, "folk": 0.4, "punk": 0.1, "rock": 0.1 } },
+    { "id": "modern-art-oxford", "name": "Modern Art Oxford", "area": "Pembroke Street", "capacity": 100, "scenes": { "indie": 0.5, "prog": 0.3, "folk": 0.2 } },
+    { "id": "common-ground-oxford", "name": "Common Ground", "area": "Little Clarendon Street", "capacity": 120, "scenes": { "indie": 0.5, "folk": 0.3, "punk": 0.1, "prog": 0.1 } },
+    { "id": "old-fire-station-oxford", "name": "Old Fire Station", "area": "George Street", "capacity": 124, "scenes": { "folk": 0.4, "indie": 0.3, "rock": 0.1, "pop": 0.1, "prog": 0.1 } },
+    { "id": "wheatsheaf-oxford", "name": "The Wheatsheaf", "area": "High Street", "capacity": 150, "scenes": { "indie": 0.4, "rock": 0.3, "punk": 0.2, "metal": 0.1 }, "status": "closed, historic" },
+    { "id": "cellar-oxford", "name": "The Cellar", "area": "Frewin Court", "capacity": 150, "scenes": { "indie": 0.4, "punk": 0.3, "rock": 0.2, "pop": 0.1 }, "status": "closed, historic" },
+    { "id": "jericho-tavern", "name": "Jericho Tavern", "area": "Jericho", "capacity": 150, "scenes": { "indie": 0.5, "rock": 0.3, "folk": 0.1, "punk": 0.1 } },
+    { "id": "tap-social-oxford", "name": "Tap Social Movement Taproom", "area": "Botley", "capacity": 170, "scenes": { "indie": 0.4, "rock": 0.3, "folk": 0.2, "punk": 0.1 } },
+    { "id": "north-wall-oxford", "name": "The North Wall Arts Centre", "area": "Summertown", "capacity": 200, "scenes": { "folk": 0.4, "indie": 0.3, "prog": 0.2, "rock": 0.1 } },
+    { "id": "bullingdon-oxford", "name": "The Bullingdon", "area": "Cowley Road", "capacity": 310, "scenes": { "indie": 0.4, "rock": 0.3, "punk": 0.2, "metal": 0.1 } },
+    { "id": "playhouse-oxford", "name": "Oxford Playhouse", "area": "Beaumont Street", "capacity": 663, "scenes": { "folk": 0.4, "pop": 0.3, "rock": 0.2, "prog": 0.1 } },
+    { "id": "town-hall-oxford", "name": "Oxford Town Hall", "area": "St Aldate's", "capacity": 742, "scenes": { "folk": 0.4, "rock": 0.3, "pop": 0.2, "prog": 0.1 } },
+    { "id": "academy-oxford", "name": "O2 Academy Oxford", "area": "Cowley Road", "capacity": 1026, "scenes": { "indie": 0.4, "rock": 0.3, "pop": 0.1, "punk": 0.1, "metal": 0.1 } },
+    { "id": "new-theatre-oxford", "name": "New Theatre Oxford", "area": "George Street", "capacity": 1785, "scenes": { "pop": 0.4, "rock": 0.3, "folk": 0.2, "prog": 0.1 } }
+  ]
+}

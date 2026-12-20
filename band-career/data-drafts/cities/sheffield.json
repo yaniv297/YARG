@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "sheffield",
+  "name": "Sheffield",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.38,
+  "lon": -1.47,
+  "sceneAudience": { "indie": 12500, "rock": 11000, "pop": 12000, "punk": 3500, "metal": 5500, "folk": 2800, "prog": 1800 },
+  "venues": [
+    { "id": "dorothy-pax", "name": "The Dorothy Pax", "area": "Victoria Quays", "capacity": 70, "scenes": { "folk": 0.4, "indie": 0.3, "rock": 0.2, "prog": 0.1 }, "status": "closed, historic" },
+    { "id": "lantern-theatre-sheffield", "name": "The Lantern Theatre", "area": "Nether Edge", "capacity": 85, "scenes": { "folk": 0.7, "indie": 0.2, "rock": 0.1 } },
+    { "id": "cafe-totem", "name": "Cafe Totem", "area": "Furnival Gate", "capacity": 100, "scenes": { "indie": 0.4, "punk": 0.4, "rock": 0.2 }, "status": "closed, historic" },
+    { "id": "hallamshire-hotel", "name": "The Hallamshire Hotel", "area": "West Street", "capacity": 100, "scenes": { "indie": 0.5, "rock": 0.3, "punk": 0.2 } },
+    { "id": "lescar-sheffield", "name": "The Lescar", "area": "Sharrow Vale", "capacity": 100, "scenes": { "folk": 0.4, "indie": 0.3, "prog": 0.2, "rock": 0.1 } },
+    { "id": "greystones-sheffield", "name": "The Greystones", "area": "Greystones", "capacity": 150, "scenes": { "folk": 0.5, "rock": 0.3, "indie": 0.1, "prog": 0.1 } },
+    { "id": "record-junkee", "name": "Record Junkee", "area": "Earl Street", "capacity": 150, "scenes": { "indie": 0.4, "punk": 0.3, "metal": 0.2, "rock": 0.1 }, "status": "closed, historic" },
+    { "id": "church-house-sheffield", "name": "The Church House", "area": "St James Street", "capacity": 160, "scenes": { "rock": 0.6, "metal": 0.2, "punk": 0.1, "indie": 0.1 } },
+    { "id": "yellow-arch-studios", "name": "Yellow Arch Studios", "area": "Neepsend", "capacity": 180, "scenes": { "indie": 0.4, "rock": 0.2, "folk": 0.2, "punk": 0.1, "prog": 0.1 } },
+    { "id": "lughole-sheffield", "name": "The Lughole", "area": "Kelham Island", "capacity": 220, "scenes": { "punk": 0.6, "metal": 0.3, "indie": 0.1 } },
+    { "id": "sidney-and-matilda", "name": "Sidney & Matilda", "area": "Cultural Industries Quarter", "capacity": 300, "scenes": { "indie": 0.5, "punk": 0.3, "rock": 0.1, "prog": 0.1 } },
+    { "id": "corporation-sheffield", "name": "Corporation", "area": "Devonshire Quarter", "capacity": 700, "scenes": { "metal": 0.5, "punk": 0.3, "rock": 0.2 } },
+    { "id": "network-sheffield", "name": "Network", "area": "Matilda Street", "capacity": 1000, "scenes": { "indie": 0.3, "rock": 0.3, "metal": 0.2, "punk": 0.1, "pop": 0.1 } },
+    { "id": "electric-studios-sheffield", "name": "Electric Studios", "area": "Leadmill Road", "capacity": 1050, "scenes": { "indie": 0.4, "rock": 0.3, "pop": 0.2, "punk": 0.1 } },
+    { "id": "foundry-sheffield", "name": "Foundry", "area": "University of Sheffield", "capacity": 1065, "scenes": { "indie": 0.3, "rock": 0.3, "metal": 0.2, "punk": 0.1, "pop": 0.1 } },
+    { "id": "octagon-centre", "name": "Octagon Centre", "area": "University of Sheffield", "capacity": 1800, "scenes": { "rock": 0.3, "indie": 0.3, "pop": 0.3, "metal": 0.1 } },
+    { "id": "city-hall-sheffield", "name": "Sheffield City Hall", "area": "Barker's Pool", "capacity": 2271, "scenes": { "rock": 0.4, "pop": 0.3, "folk": 0.2, "prog": 0.1 } }
+  ]
+}

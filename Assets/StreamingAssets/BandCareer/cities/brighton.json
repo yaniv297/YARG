@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "brighton",
+  "name": "Brighton",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 50.82,
+  "lon": -0.14,
+  "sceneAudience": { "indie": 12500, "rock": 7500, "pop": 10000, "punk": 3200, "metal": 2300, "folk": 4800, "prog": 1200 },
+  "venues": [
+    { "id": "rossi-bar", "name": "The Rossi Bar", "area": "Queens Road", "capacity": 60, "scenes": { "indie": 0.5, "punk": 0.3, "rock": 0.2 } },
+    { "id": "pipeline-brighton", "name": "The Pipeline", "area": "Little East Street", "capacity": 60, "scenes": { "punk": 0.4, "metal": 0.3, "rock": 0.2, "indie": 0.1 } },
+    { "id": "waterbear-musicbar", "name": "WaterBear MusicBar", "area": "Manchester Street", "capacity": 100, "scenes": { "indie": 0.4, "folk": 0.3, "rock": 0.2, "pop": 0.1 } },
+    { "id": "prince-albert-brighton", "name": "The Prince Albert", "area": "Trafalgar Street", "capacity": 105, "scenes": { "indie": 0.4, "punk": 0.3, "rock": 0.2, "folk": 0.1 } },
+    { "id": "brunswick-hove", "name": "The Brunswick", "area": "Hove", "capacity": 130, "scenes": { "folk": 0.4, "rock": 0.3, "indie": 0.2, "prog": 0.1 } },
+    { "id": "hope-and-ruin", "name": "The Hope & Ruin", "area": "Queens Road", "capacity": 150, "scenes": { "indie": 0.5, "punk": 0.3, "rock": 0.2 } },
+    { "id": "daltons-brighton", "name": "Daltons", "area": "Madeira Drive", "capacity": 170, "scenes": { "indie": 0.4, "punk": 0.3, "rock": 0.2, "pop": 0.1 } },
+    { "id": "green-door-store", "name": "Green Door Store", "area": "Trafalgar Arches", "capacity": 170, "scenes": { "indie": 0.5, "punk": 0.3, "rock": 0.2 } },
+    { "id": "patterns-brighton", "name": "Patterns", "area": "Marine Parade", "capacity": 250, "scenes": { "indie": 0.5, "pop": 0.3, "rock": 0.2 } },
+    { "id": "komedia-brighton", "name": "Komedia Brighton", "area": "North Laine", "capacity": 415, "scenes": { "indie": 0.4, "folk": 0.3, "pop": 0.2, "rock": 0.1 } },
+    { "id": "quarters-brighton", "name": "Quarters", "area": "Seafront", "capacity": 450, "scenes": { "indie": 0.4, "pop": 0.4, "rock": 0.2 } },
+    { "id": "old-market-hove", "name": "The Old Market", "area": "Hove", "capacity": 500, "scenes": { "indie": 0.3, "folk": 0.3, "rock": 0.2, "pop": 0.1, "prog": 0.1 } },
+    { "id": "concorde-2", "name": "Concorde 2", "area": "Madeira Drive", "capacity": 600, "scenes": { "indie": 0.4, "rock": 0.3, "pop": 0.1, "punk": 0.1, "metal": 0.1 } },
+    { "id": "dome-brighton", "name": "Brighton Dome", "area": "Royal Pavilion Estate", "capacity": 1700, "scenes": { "pop": 0.3, "indie": 0.3, "rock": 0.2, "folk": 0.2 } },
+    { "id": "brighton-centre", "name": "Brighton Centre", "area": "Seafront", "capacity": 4450, "scenes": { "pop": 0.5, "rock": 0.3, "indie": 0.1, "metal": 0.1 } }
+  ]
+}

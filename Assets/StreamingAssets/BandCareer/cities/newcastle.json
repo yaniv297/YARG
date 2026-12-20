@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "newcastle",
+  "name": "Newcastle",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 54.97,
+  "lon": -1.61,
+  "sceneAudience": { "indie": 9500, "rock": 11500, "pop": 13000, "punk": 3500, "metal": 4500, "folk": 3500, "prog": 1700 },
+  "venues": [
+    { "id": "little-buildings", "name": "Little Buildings", "area": "Ouseburn", "capacity": 60, "scenes": { "indie": 0.4, "punk": 0.4, "rock": 0.1, "metal": 0.1 } },
+    { "id": "bobiks-newcastle", "name": "Bobiks", "area": "Jesmond", "capacity": 60, "scenes": { "indie": 0.5, "folk": 0.2, "rock": 0.2, "punk": 0.1 }, "status": "closed, historic" },
+    { "id": "cumberland-arms-newcastle", "name": "The Cumberland Arms", "area": "Ouseburn", "capacity": 80, "scenes": { "folk": 0.5, "indie": 0.3, "rock": 0.1, "punk": 0.1 } },
+    { "id": "globe-newcastle", "name": "The Globe", "area": "Railway Street", "capacity": 120, "scenes": { "folk": 0.3, "indie": 0.3, "prog": 0.2, "rock": 0.2 } },
+    { "id": "lubber-fiend", "name": "The Lubber Fiend", "area": "Blandford Street", "capacity": 140, "scenes": { "punk": 0.4, "indie": 0.3, "metal": 0.2, "prog": 0.1 } },
+    { "id": "zerox-newcastle", "name": "Zerox", "area": "Quayside", "capacity": 150, "scenes": { "indie": 0.4, "punk": 0.4, "rock": 0.2 } },
+    { "id": "star-and-shadow", "name": "Star and Shadow Cinema", "area": "Shieldfield", "capacity": 200, "scenes": { "indie": 0.4, "punk": 0.3, "folk": 0.2, "prog": 0.1 } },
+    { "id": "cobalt-studios", "name": "Cobalt Studios", "area": "Ouseburn", "capacity": 220, "scenes": { "indie": 0.4, "folk": 0.2, "prog": 0.2, "punk": 0.1, "pop": 0.1 } },
+    { "id": "think-tank-newcastle", "name": "Think Tank?", "area": "Times Square", "capacity": 250, "scenes": { "indie": 0.5, "rock": 0.3, "punk": 0.1, "pop": 0.1 } },
+    { "id": "cluny-newcastle", "name": "The Cluny", "area": "Ouseburn", "capacity": 300, "scenes": { "indie": 0.4, "rock": 0.3, "folk": 0.2, "punk": 0.1 } },
+    { "id": "grove-newcastle", "name": "The Grove", "area": "Byker", "capacity": 350, "scenes": { "indie": 0.4, "rock": 0.3, "pop": 0.2, "punk": 0.1 } },
+    { "id": "boiler-shop", "name": "Boiler Shop", "area": "Stephenson Quarter", "capacity": 1000, "scenes": { "indie": 0.3, "rock": 0.3, "pop": 0.3, "prog": 0.1 } },
+    { "id": "riverside-newcastle", "name": "Riverside", "area": "Quayside", "capacity": 1000, "scenes": { "indie": 0.3, "rock": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 }, "status": "closed, historic" },
+    { "id": "nusu-newcastle", "name": "Newcastle University Students' Union", "area": "University campus", "capacity": 1200, "scenes": { "indie": 0.3, "rock": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } },
+    { "id": "nx-newcastle", "name": "NX Newcastle", "area": "Westgate Road", "capacity": 2000, "scenes": { "rock": 0.3, "indie": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } },
+    { "id": "city-hall-newcastle", "name": "O2 City Hall Newcastle", "area": "Northumberland Road", "capacity": 2000, "scenes": { "rock": 0.4, "pop": 0.3, "folk": 0.2, "prog": 0.1 } }
+  ]
+}

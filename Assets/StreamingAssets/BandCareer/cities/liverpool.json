@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "liverpool",
+  "name": "Liverpool",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.41,
+  "lon": -2.98,
+  "sceneAudience": { "indie": 15000, "rock": 17500, "pop": 21000, "punk": 4000, "metal": 4000, "folk": 3500, "prog": 1500 },
+  "venues": [
+    { "id": "jacaranda-liverpool", "name": "The Jacaranda", "area": "Slater Street", "capacity": 80, "scenes": { "indie": 0.5, "rock": 0.3, "folk": 0.1, "punk": 0.1 } },
+    { "id": "kazimier-stockroom", "name": "Kazimier Stockroom", "area": "Seel Street", "capacity": 100, "scenes": { "indie": 0.6, "punk": 0.2, "prog": 0.1, "rock": 0.1 } },
+    { "id": "shipping-forecast-liverpool", "name": "The Shipping Forecast", "area": "Slater Street", "capacity": 150, "scenes": { "indie": 0.5, "rock": 0.2, "punk": 0.2, "pop": 0.1 } },
+    { "id": "ebgbs-liverpool", "name": "EBGBS", "area": "Seel Street", "capacity": 200, "scenes": { "indie": 0.4, "punk": 0.3, "rock": 0.2, "metal": 0.1 } },
+    { "id": "district-liverpool", "name": "District", "area": "Baltic Triangle", "capacity": 275, "scenes": { "indie": 0.4, "punk": 0.2, "rock": 0.2, "pop": 0.1, "metal": 0.1 } },
+    { "id": "zanzibar-liverpool", "name": "The Zanzibar Club", "area": "Seel Street", "capacity": 300, "scenes": { "rock": 0.4, "indie": 0.4, "punk": 0.1, "metal": 0.1 } },
+    { "id": "cavern-club", "name": "The Cavern Club", "area": "Mathew Street", "capacity": 350, "scenes": { "rock": 0.6, "pop": 0.2, "indie": 0.1, "folk": 0.1 } },
+    { "id": "jacaranda-baltic", "name": "Jacaranda Baltic", "area": "Baltic Triangle", "capacity": 400, "scenes": { "indie": 0.5, "rock": 0.3, "pop": 0.1, "folk": 0.1 } },
+    { "id": "24-kitchen-street", "name": "24 Kitchen Street", "area": "Baltic Triangle", "capacity": 400, "scenes": { "indie": 0.4, "pop": 0.3, "punk": 0.2, "rock": 0.1 } },
+    { "id": "arts-club-liverpool", "name": "Arts Club", "area": "Seel Street", "capacity": 520, "scenes": { "indie": 0.4, "rock": 0.3, "pop": 0.2, "punk": 0.1 } },
+    { "id": "academy-liverpool", "name": "O2 Academy Liverpool", "area": "Hotham Street", "capacity": 1200, "scenes": { "rock": 0.3, "indie": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } },
+    { "id": "invisible-wind-factory", "name": "Invisible Wind Factory", "area": "Ten Streets", "capacity": 1300, "scenes": { "indie": 0.4, "pop": 0.3, "rock": 0.1, "punk": 0.1, "prog": 0.1 } },
+    { "id": "philharmonic-hall-liverpool", "name": "Royal Liverpool Philharmonic Hall", "area": "Hope Street", "capacity": 1700, "scenes": { "rock": 0.3, "pop": 0.3, "folk": 0.3, "prog": 0.1 } },
+    { "id": "olympia-liverpool", "name": "Liverpool Olympia", "area": "West Derby Road", "capacity": 1900, "scenes": { "rock": 0.4, "indie": 0.3, "pop": 0.2, "metal": 0.1 } },
+    { "id": "mountford-hall", "name": "Mountford Hall", "area": "University of Liverpool", "capacity": 2300, "scenes": { "indie": 0.3, "rock": 0.3, "pop": 0.2, "metal": 0.1, "punk": 0.1 } }
+  ]
+}

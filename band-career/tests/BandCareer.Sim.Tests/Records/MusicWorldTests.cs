@@ -32,7 +32,7 @@ namespace BandCareer.Sim.Tests
             var news = s.MusicWorld.News.GroupBy(n => n.Kind).ToDictionary(g => g.Key, g => g.Count());
             TestContext.WriteLine("active " + artists + ", releases " + s.MusicWorld.Releases.Count + ", news " + string.Join(", ", news.Select(kv => kv.Key + " " + kv.Value))
                 + ", top " + chart[0].Listens + " " + chart[0].ArtistName + " - " + chart[0].Title + ", 40th " + chart[39].Listens);
-            Assert.That(artists, Is.InRange(150, 300));
+            Assert.That(artists, Is.InRange(150, 400));
             Assert.That(s.MusicWorld.Releases.Select(r => r.ArtistKey + "|" + r.Title).Distinct().Count(), Is.EqualTo(s.MusicWorld.Releases.Count));
             Assert.That(chart.Select(e => e.Place), Is.EqualTo(Enumerable.Range(1, chart.Count)));
             Assert.That(chart.Any(e => Career.IsChristmas(e.Title)), Is.False, "no Christmas songs in late February");

@@ -107,7 +107,8 @@
     "billie eilish",
     "the who",
     "neil young",
-    "pulp"
+    "pulp",
+    "stormzy"
    ],
    "fitPool": [
     "fontaines d c",
@@ -233,7 +234,8 @@
     "sleep token",
     "the last dinner party",
     "bob vylan",
-    "wet leg"
+    "wet leg",
+    "holly humberstone"
    ],
    "years": [
     [
@@ -331,6 +333,7 @@
     "enter shikari",
     "bob vylan",
     "english teacher",
+    "holly humberstone",
     "turnstile"
    ],
    "years": [
@@ -433,6 +436,7 @@
     "mastodon",
     "enter shikari",
     "halestorm",
+    "alter bridge",
     "electric callboy",
     "bad omens",
     "royal blood",
@@ -484,10 +488,12 @@
    ],
    "headlinerPool": [
     "ac dc",
+    "status quo",
     "zz top",
     "ozzy osbourne",
     "bon jovi",
     "iron maiden",
+    "whitesnake",
     "aerosmith",
     "metallica",
     "kiss",
@@ -585,6 +591,7 @@
     "parkway drive",
     "scorpions",
     "meshuggah",
+    "killswitch engage",
     "architects",
     "mercyful fate",
     "saxon",
@@ -597,6 +604,7 @@
     "arch enemy",
     "testament",
     "electric callboy",
+    "orange goblin",
     "powerwolf",
     "bloodywood",
     "lorna shore",
@@ -784,10 +792,12 @@
     "suede",
     "bon iver",
     "elbow",
+    "paul weller",
     "bloc party",
     "kraftwerk",
     "foals",
     "lily allen",
+    "damon albarn",
     "the black keys",
     "alt j",
     "portishead",
@@ -877,12 +887,14 @@
    "headlinerPool": [
     "patti smith",
     "beach house",
+    "grizzly bear",
     "the flaming lips"
    ],
    "fitPool": [
     "big thief",
     "fontaines d c",
     "wilco",
+    "angel olsen",
     "bill callahan",
     "sharon van etten",
     "kurt vile",
@@ -962,11 +974,13 @@
     "pj harvey",
     "fleet foxes",
     "the war on drugs",
+    "stereolab",
     "idles",
     "wolf alice",
     "shame"
    ],
    "fitPool": [
+    "super furry animals",
     "big thief",
     "fontaines d c",
     "michael kiwanuka",
@@ -1041,9 +1055,11 @@
    ],
    "headlinerPool": [
     "biffy clyro",
+    "idlewild",
     "the lemonheads",
     "supergrass",
-    "teenage fanclub"
+    "teenage fanclub",
+    "mew"
    ],
    "fitPool": [
     "foals",
@@ -1126,6 +1142,7 @@
     "deafheaven",
     "cult of luna",
     "meshuggah",
+    "tesseract",
     "opeth",
     "converge",
     "heilung",
@@ -1214,7 +1231,8 @@
    ],
    "headlinerPool": [
     "buzzcocks",
-    "the damned"
+    "the damned",
+    "the exploited"
    ],
    "fitPool": [
     "rancid",
@@ -1224,7 +1242,8 @@
     "dropkick murphys",
     "bob vylan",
     "amyl and the sniffers",
-    "the chats"
+    "the chats",
+    "cock sparrer"
    ],
    "years": [
     [
@@ -1286,6 +1305,10 @@
    "headlinerPool": [
     "joan baez",
     "emmylou harris",
+    "seth lakeman",
+    "kate rusby",
+    "the unthanks",
+    "levellers",
     "frank turner",
     "mumford sons"
    ],
@@ -1293,7 +1316,10 @@
     "lankum",
     "first aid kit",
     "richard thompson",
-    "bellowhead"
+    "show of hands",
+    "bellowhead",
+    "karine polwart",
+    "daoiri farrell"
    ],
    "years": [
     [
@@ -1371,6 +1397,7 @@
     }
    ],
    "headlinerPool": [
+    "karine polwart",
     "capercaillie"
    ],
    "fitPool": [
@@ -1441,9 +1468,11 @@
     "the killers",
     "arctic monkeys",
     "liam gallagher",
+    "stormzy",
     "paolo nutini",
     "sam fender",
-    "pulp"
+    "pulp",
+    "gerry cinnamon"
    ],
    "fitPool": [
     "the snuts",
@@ -1524,6 +1553,7 @@
     "r e m",
     "coldplay",
     "rage against the machine",
+    "the verve",
     "muse",
     "eminem",
     "kasabian",
@@ -1535,12 +1565,15 @@
     "biffy clyro",
     "the libertines",
     "noel gallagher s high flying birds",
-    "red hot chili peppers"
+    "red hot chili peppers",
+    "the chemical brothers"
    ],
    "fitPool": [
     "oasis",
+    "travis",
     "snow patrol",
     "franz ferdinand",
+    "idlewild",
     "primal scream",
     "paolo nutini",
     "stereophonics",
@@ -1594,9 +1627,14 @@
    "headlinerPool": [
     "fairport convention",
     "richard thompson",
-    "steeleye span"
+    "steeleye span",
+    "show of hands",
+    "levellers"
    ],
    "fitPool": [
+    "seth lakeman",
+    "kate rusby",
+    "the unthanks",
     "bellowhead"
    ],
    "years": [
@@ -1665,10 +1703,12 @@
     "camel",
     "steve hackett",
     "europe",
+    "blackberry smoke",
     "rival sons",
     "big big train",
     "haken",
-    "joe bonamassa"
+    "joe bonamassa",
+    "the darkness"
    ],
    "years": [
     [
@@ -1805,6 +1845,7 @@
     "blur",
     "green day",
     "the killers",
+    "roger waters",
     "eric clapton",
     "pearl jam",
     "elton john",
@@ -1878,6 +1919,7 @@
     "the xx",
     "lcd soundsystem",
     "the strokes",
+    "the chemical brothers",
     "gorillaz",
     "massive attack"
    ],
@@ -1972,7 +2014,8 @@
     "cmat",
     "getdown services",
     "chalk",
-    "kneecap"
+    "kneecap",
+    "big special"
    ],
    "years": [
     [
@@ -2038,8 +2081,12 @@
     }
    ],
    "headlinerPool": [
+    "british sea power",
+    "super furry animals",
     "blondie",
     "primal scream",
+    "the charlatans",
+    "james",
     "the libertines",
     "catfish and the bottlemen",
     "manic street preachers",
@@ -2212,6 +2259,8 @@
    ],
    "headlinerPool": [
     "frank turner",
+    "british sea power",
+    "alkaline trio",
     "refused",
     "enter shikari",
     "jimmy eat world",
@@ -2286,6 +2335,7 @@
    "headlinerPool": [
     "the reytons",
     "two door cinema club",
+    "the streets",
     "the libertines"
    ],
    "fitPool": [
@@ -2362,11 +2412,13 @@
     }
    ],
    "headlinerPool": [
+    "orange goblin",
     "electric wizard"
    ],
    "fitPool": [
     "kadavar",
     "elder",
+    "all them witches",
     "earthless",
     "pallbearer",
     "graveyard",
@@ -2434,6 +2486,7 @@
     "converge",
     "napalm death",
     "at the gates",
+    "bolt thrower",
     "cannibal corpse",
     "paradise lost",
     "cult of luna",
@@ -2447,7 +2500,8 @@
     "mayhem",
     "amenra",
     "svalbard",
-    "pallbearer"
+    "pallbearer",
+    "bloodbath"
    ],
    "years": [
     [
@@ -2546,6 +2600,7 @@
     "the mary wallopers",
     "wolf alice",
     "snow patrol",
+    "gerry cinnamon",
     "paolo nutini"
    ],
    "years": [
@@ -2618,6 +2673,7 @@
     "snow patrol",
     "rage against the machine",
     "r e m",
+    "the verve",
     "blur",
     "arcade fire",
     "coldplay",
@@ -2759,6 +2815,7 @@
     }
    ],
    "headlinerPool": [
+    "amy winehouse",
     "hozier",
     "damien rice"
    ],
@@ -2971,6 +3028,7 @@
     "queens of the stone age",
     "turnstile",
     "lukas graham",
+    "mew",
     "the war on drugs"
    ],
    "years": [
@@ -3043,9 +3101,11 @@
    ],
    "fitPool": [
     "lukas graham",
+    "d a d",
     "volbeat",
     "kings of leon",
-    "mumford sons"
+    "mumford sons",
+    "bryan adams"
    ],
    "years": [
     [
@@ -3130,6 +3190,7 @@
     "guns n roses",
     "def leppard",
     "gojira",
+    "d a d",
     "bring me the horizon",
     "volbeat"
    ],
@@ -3140,6 +3201,7 @@
     "heilung",
     "amon amarth",
     "electric callboy",
+    "baroness",
     "sleep token",
     "spiritbox",
     "turnstile",
@@ -3204,7 +3266,10 @@
    "headlinerPool": [
     "john prine",
     "emmylou harris",
+    "steve earle",
+    "jason isbell",
     "sturgill simpson",
+    "runrig",
     "the chieftains",
     "arlo guthrie",
     "capercaillie",
@@ -3317,12 +3382,14 @@
     "lily allen"
    ],
    "fitPool": [
+    "hakan hellstrom",
     "first aid kit",
     "phoebe bridgers",
     "fontaines d c",
     "robyn",
     "bon iver",
     "mitski",
+    "lykke li",
     "the hives",
     "haim"
    ],
@@ -3402,10 +3469,13 @@
     "alice cooper",
     "amon amarth",
     "arch enemy",
+    "alter bridge",
     "airbourne",
     "accept",
     "anthrax",
     "avantasia",
+    "apocalyptica",
+    "bad company",
     "black label society",
     "amorphis"
    ],
@@ -3416,6 +3486,8 @@
     "def leppard",
     "ghost",
     "sabaton",
+    "the hellacopters",
+    "blackberry smoke",
     "thunder",
     "volbeat"
    ],
@@ -3473,6 +3545,8 @@
    ],
    "fitPool": [
     "the hives",
+    "the cardigans",
+    "hakan hellstrom",
     "refused",
     "radiohead",
     "blur",
@@ -3571,6 +3645,7 @@
     "lana del rey",
     "the cure",
     "robyn",
+    "motorpsycho",
     "gorillaz",
     "nick cave the bad seeds",
     "aurora",
@@ -3692,7 +3767,8 @@
     "parkway drive",
     "wardruna",
     "electric callboy",
-    "spiritbox"
+    "spiritbox",
+    "madrugada"
    ],
    "years": [
     [
@@ -3745,6 +3821,7 @@
    ],
    "headlinerPool": [
     "emmylou harris",
+    "jason isbell",
     "patti smith",
     "billy talent",
     "turbonegro",
@@ -3761,6 +3838,7 @@
     "pet shop boys",
     "queens of the stone age",
     "bon iver",
+    "madrugada",
     "iggy pop",
     "fontaines d c",
     "pj harvey",
@@ -3775,6 +3853,7 @@
     "kvelertak",
     "the war on drugs",
     "wilco",
+    "ane brun",
     "highasakite",
     "big thief",
     "jason isbell and the 400 unit"
@@ -3833,7 +3912,8 @@
    "headlinerPool": [
     "emperor",
     "mayhem",
-    "enslaved"
+    "enslaved",
+    "satyricon"
    ],
    "fitPool": [
     "dimmu borgir",
@@ -3891,6 +3971,7 @@
    "headlinerPool": [],
    "fitPool": [
     "kings of convenience",
+    "ane brun",
     "highasakite",
     "susanne sundfor",
     "aurora",
@@ -3970,9 +4051,11 @@
     "vampire weekend",
     "nick cave the bad seeds",
     "kendrick lamar",
+    "outkast",
     "the national",
     "iggy pop",
     "lana del rey",
+    "frank ocean",
     "patti smith",
     "arctic monkeys",
     "the cure",
@@ -4053,6 +4136,7 @@
    "headlinerPool": [
     "the kinks",
     "fairport convention",
+    "status quo",
     "thin lizzy",
     "the clash",
     "the jam",
@@ -4081,6 +4165,7 @@
    "fitPool": [
     "haloo helsinki",
     "nightwish",
+    "him",
     "arctic monkeys",
     "imagine dragons",
     "foo fighters",
@@ -4153,6 +4238,7 @@
     "avenged sevenfold"
    ],
    "fitPool": [
+    "apulanta",
     "stam1na",
     "haloo helsinki",
     "volbeat",
@@ -4238,6 +4324,7 @@
     "king diamond",
     "alice cooper",
     "ghost",
+    "him",
     "mastodon",
     "gojira",
     "parkway drive",
@@ -4251,6 +4338,7 @@
    "fitPool": [
     "amorphis",
     "insomnium",
+    "beast in black",
     "stam1na",
     "heilung",
     "architects",
@@ -4336,6 +4424,7 @@
     "architects"
    ],
    "fitPool": [
+    "apulanta",
     "stam1na",
     "amorphis",
     "turnstile",
@@ -4437,7 +4526,8 @@
     "iron maiden",
     "placebo",
     "queens of the stone age",
-    "snow patrol"
+    "snow patrol",
+    "deus"
    ],
    "fitPool": [
     "arctic monkeys",
@@ -4549,12 +4639,14 @@
    "fitPool": [
     "editors",
     "balthazar",
+    "deus",
     "fontaines d c",
     "florence and the machine",
     "idles",
     "royal blood",
     "the national",
     "sam fender",
+    "greta van fleet",
     "bring me the horizon"
    ],
    "years": [
@@ -4636,6 +4728,7 @@
     "megadeth",
     "alice cooper",
     "black sabbath",
+    "manowar",
     "judas priest",
     "system of a down",
     "slipknot",
@@ -4776,6 +4869,7 @@
     "wet leg",
     "turnstile",
     "phoebe bridgers",
+    "froukje",
     "goldband",
     "balthazar",
     "royal blood",
@@ -4872,6 +4966,7 @@
    ],
    "fitPool": [
     "within temptation",
+    "golden earring",
     "editors",
     "franz ferdinand",
     "royal blood",
@@ -4955,6 +5050,7 @@
     "franz ferdinand",
     "interpol",
     "pixies",
+    "lykke li",
     "the libertines",
     "noel gallagher s high flying birds",
     "alt j",
@@ -5042,6 +5138,7 @@
     }
    ],
    "headlinerPool": [
+    "damon albarn",
     "the black keys",
     "foals",
     "damien rice",
@@ -5142,6 +5239,7 @@
     "converge",
     "enslaved",
     "amenra",
+    "wolves in the throne room",
     "sleep"
    ],
    "fitPool": [
@@ -5216,6 +5314,7 @@
     "fleet foxes",
     "bill callahan",
     "aldous harding",
+    "agnes obel",
     "sharon van etten"
    ],
    "years": [
@@ -5280,6 +5379,7 @@
    ],
    "headlinerPool": [],
    "fitPool": [
+    "froukje",
     "goldband",
     "sprints",
     "fat dog",
@@ -5421,9 +5521,11 @@
    "headlinerPool": [
     "within temptation",
     "kreator",
+    "the darkness",
     "dropkick murphys"
    ],
    "fitPool": [
+    "golden earring",
     "volbeat",
     "airbourne",
     "parkway drive",
@@ -5479,6 +5581,7 @@
     "testament",
     "anthrax",
     "mercyful fate",
+    "danzig",
     "type o negative",
     "machine head",
     "paradise lost",
@@ -5497,6 +5600,7 @@
    ],
    "fitPool": [
     "sepultura",
+    "biohazard",
     "sick of it all",
     "megadeth"
    ],
@@ -5824,6 +5928,7 @@
    "fitPool": [
     "kraftklub",
     "annenmaykantereit",
+    "casper",
     "biffy clyro",
     "the national",
     "idles",
@@ -5932,6 +6037,7 @@
    "fitPool": [
     "kraftklub",
     "annenmaykantereit",
+    "casper",
     "biffy clyro",
     "the national",
     "idles",
@@ -6064,7 +6170,8 @@
     "kreator",
     "arch enemy",
     "trivium",
-    "bloodywood"
+    "bloodywood",
+    "beast in black"
    ],
    "years": [
     [
@@ -6135,6 +6242,8 @@
     "architects",
     "trivium",
     "lorna shore",
+    "bury tomorrow",
+    "caliban",
     "behemoth",
     "dimmu borgir",
     "kreator",
@@ -6203,22 +6312,28 @@
    ],
    "headlinerPool": [
     "muse",
+    "paul weller",
     "belle and sebastian",
+    "bright eyes",
     "patti smith",
     "mumford sons",
     "bon iver",
     "beach house",
     "fleet foxes",
+    "agnes obel",
+    "sam smith",
     "idles",
     "wet leg",
     "black midi",
-    "black country new road"
+    "black country new road",
+    "the notwist"
    ],
    "fitPool": [
     "big thief",
     "fontaines d c",
     "michael kiwanuka",
     "sharon van etten",
+    "fat white family",
     "arlo parks",
     "sophie hunger",
     "aldous harding",
@@ -6274,6 +6389,7 @@
     }
    ],
    "headlinerPool": [
+    "bolt thrower",
     "carcass",
     "at the gates",
     "behemoth"
@@ -6282,7 +6398,8 @@
     "kreator",
     "dark funeral",
     "obituary",
-    "vader"
+    "vader",
+    "bloodbath"
    ],
    "years": [
     [
@@ -6338,9 +6455,13 @@
     "parkway drive"
    ],
    "fitPool": [
+    "agnostic front",
     "sick of it all",
+    "comeback kid",
     "architects",
+    "bury tomorrow",
     "knocked loose",
+    "caliban",
     "lorna shore",
     "kreator"
    ],
@@ -6474,9 +6595,12 @@
      "capacity": 2000
     }
    ],
-   "headlinerPool": [],
+   "headlinerPool": [
+    "motorpsycho"
+   ],
    "fitPool": [
     "hawkwind",
+    "gong",
     "kadavar",
     "elder",
     "king gizzard the lizard wizard",
@@ -6554,6 +6678,7 @@
     "the mary wallopers",
     "wardruna",
     "sophie hunger",
+    "daoiri farrell",
     "bellowhead"
    ],
    "years": [
@@ -6636,7 +6761,8 @@
     "fat dog",
     "sprints",
     "lambrini girls",
-    "chalk"
+    "chalk",
+    "big special"
    ],
    "years": [
     [
@@ -6700,6 +6826,7 @@
     "bloc party",
     "franz ferdinand",
     "florence and the machine",
+    "moderat",
     "kraftklub",
     "jungle",
     "robyn"
@@ -6749,9 +6876,12 @@
     }
    ],
    "headlinerPool": [
+    "fish",
     "spock s beard",
     "hawkwind",
+    "yes",
     "steve hackett",
+    "renaissance",
     "leprous"
    ],
    "fitPool": [
@@ -7139,6 +7269,7 @@
     "queens of the stone age"
    ],
    "fitPool": [
+    "gotthard",
     "phoenix",
     "indochine",
     "shaka ponk",
@@ -7381,6 +7512,7 @@
     "limp bizkit"
    ],
    "fitPool": [
+    "gotthard",
     "parkway drive",
     "bring me the horizon",
     "architects",
@@ -7454,7 +7586,9 @@
     }
    ],
    "headlinerPool": [
+    "nina simone",
     "marvin gaye",
+    "miles davis",
     "prince",
     "deep purple",
     "bob dylan",
@@ -7466,6 +7600,7 @@
     "jack white",
     "khruangbin",
     "black pumas",
+    "norah jones",
     "steven wilson",
     "nick cave the bad seeds",
     "sophie hunger",
@@ -7535,6 +7670,7 @@
     "squid",
     "big thief",
     "iceage",
+    "the notwist",
     "sophie hunger",
     "lankum",
     "fontaines d c",
@@ -7917,6 +8053,7 @@
     "iron maiden",
     "the black keys",
     "muse",
+    "lenny kravitz",
     "system of a down",
     "queens of the stone age",
     "depeche mode",
@@ -8284,7 +8421,8 @@
     "mastodon",
     "behemoth",
     "alcest",
-    "katatonia"
+    "katatonia",
+    "the ocean"
    ],
    "years": [
     [
@@ -8497,10 +8635,14 @@
    ],
    "headlinerPool": [
     "indochine",
+    "christine and the queens",
     "stromae",
-    "louise attaque"
+    "orelsan",
+    "louise attaque",
+    "m"
    ],
    "fitPool": [
+    "feu chatterton",
     "pomme",
     "fontaines d c",
     "shaka ponk",
@@ -8570,14 +8712,17 @@
    "headlinerPool": [
     "nirvana",
     "portishead",
+    "lenny kravitz",
     "björk"
    ],
    "fitPool": [
     "black country new road",
     "squid",
     "shame",
+    "fat white family",
     "altın gün",
     "black midi",
+    "dry cleaning",
     "viagra boys"
    ],
    "years": [
@@ -8635,6 +8780,7 @@
     "patti smith",
     "nick cave the bad seeds",
     "pj harvey",
+    "ben harper",
     "iggy pop"
    ],
    "fitPool": [
@@ -8703,11 +8849,16 @@
    ],
    "headlinerPool": [
     "indochine",
+    "m",
     "stromae",
+    "christine and the queens",
+    "orelsan",
     "louise attaque"
    ],
    "fitPool": [
     "pomme",
+    "feu chatterton",
+    "hoshi",
     "tryo",
     "matmatah"
    ],
@@ -8775,6 +8926,7 @@
     "two door cinema club",
     "kaiser chiefs",
     "louise attaque",
+    "hoshi",
     "måneskin"
    ],
    "years": [
@@ -9066,6 +9218,7 @@
     "pixies",
     "nick cave the bad seeds",
     "lorde",
+    "david byrne",
     "arctic monkeys",
     "green day"
    ],
@@ -9276,7 +9429,9 @@
     "liam gallagher",
     "the vaccines",
     "sam fender",
-    "kaiser chiefs"
+    "kaiser chiefs",
+    "love of lesbian",
+    "izal"
    ],
    "years": [
     [
@@ -9336,10 +9491,13 @@
    ],
    "headlinerPool": [
     "vetusta morla",
+    "love of lesbian",
+    "izal",
     "los planetas"
    ],
    "fitPool": [
-    "kaiser chiefs"
+    "kaiser chiefs",
+    "the charlatans"
    ],
    "years": [
     [
@@ -9432,7 +9590,8 @@
     "knocked loose",
     "amon amarth",
     "electric callboy",
-    "hatebreed"
+    "hatebreed",
+    "biohazard"
    ],
    "years": [
     [
@@ -9508,6 +9667,7 @@
     "scorpions",
     "zz top",
     "television",
+    "the hellacopters",
     "cheap trick",
     "mudhoney"
    ],
@@ -9518,6 +9678,7 @@
     "rival sons",
     "clutch",
     "the gaslight anthem",
+    "drive by truckers",
     "graveyard",
     "black pistol fire",
     "patti smith"
@@ -9589,6 +9750,7 @@
     "the prodigy",
     "beck",
     "sonic youth",
+    "morcheeba",
     "los planetas",
     "pearl jam"
    ],
@@ -10159,7 +10321,8 @@
     "the rolling stones",
     "muse",
     "linkin park",
-    "bon jovi"
+    "bon jovi",
+    "ed sheeran"
    ],
    "fitPool": [
     "imagine dragons",
@@ -10298,10 +10461,13 @@
     "napalm death",
     "mgła",
     "rotting christ",
+    "wolves in the throne room",
     "converge",
     "primordial",
     "dark funeral",
-    "moonspell"
+    "moonspell",
+    "brutal truth",
+    "terrorizer"
    ],
    "years": [
     [
@@ -10366,9 +10532,12 @@
     "ride",
     "dinosaur jr",
     "editors",
+    "moderat",
     "mudhoney",
     "slowdive",
+    "cigarettes after sex",
     "the national",
+    "dry cleaning",
     "black country new road"
    ],
    "fitPool": [
@@ -10451,7 +10620,8 @@
     "kings of leon",
     "queens of the stone age",
     "florence and the machine",
-    "coldplay"
+    "coldplay",
+    "vasco rossi"
    ],
    "years": [
     [
@@ -10511,6 +10681,7 @@
     "iron maiden",
     "ozzy osbourne",
     "tool",
+    "ed sheeran",
     "the cure",
     "the smashing pumpkins",
     "pearl jam"
@@ -10580,6 +10751,7 @@
    "headlinerPool": [
     "linkin park",
     "sex pistols",
+    "vasco rossi",
     "the police",
     "aerosmith",
     "thirty seconds to mars",
@@ -10644,6 +10816,7 @@
    "headlinerPool": [
     "iron maiden",
     "judas priest",
+    "manowar",
     "slayer",
     "motörhead",
     "megadeth",
@@ -10846,7 +11019,8 @@
     "rival sons",
     "larkin poe",
     "jack white",
-    "tedeschi trucks band"
+    "tedeschi trucks band",
+    "ben harper"
    ],
    "years": [
     [
@@ -10918,7 +11092,8 @@
     "sabaton",
     "gojira",
     "ghost",
-    "opeth"
+    "opeth",
+    "whitesnake"
    ],
    "years": [
     [
@@ -10973,7 +11148,8 @@
     "dream theater",
     "fontaines d c",
     "gorillaz",
-    "the flaming lips"
+    "the flaming lips",
+    "moby"
    ],
    "fitPool": [
     "placebo",
@@ -11077,6 +11253,7 @@
     "foals",
     "royal blood",
     "kasabian",
+    "hladno pivo",
     "wolf alice",
     "suede",
     "the hives"
@@ -11156,6 +11333,7 @@
     "garbage",
     "slayer",
     "franz ferdinand",
+    "billy idol",
     "beastie boys",
     "sex pistols",
     "primal scream",
@@ -11183,6 +11361,7 @@
     "bring me the horizon",
     "the hives",
     "editors",
+    "bajaga",
     "thirty seconds to mars",
     "kasabian"
    ],
@@ -11245,7 +11424,10 @@
     "gogol bordello",
     "yngwie malmsteen",
     "massive attack",
+    "faithless",
     "michael kiwanuka",
+    "bajaga",
+    "the cardigans",
     "paradise lost"
    ],
    "fitPool": [
@@ -11254,7 +11436,8 @@
     "skunk anansie",
     "placebo",
     "interpol",
-    "asian dub foundation"
+    "asian dub foundation",
+    "hladno pivo"
    ],
    "years": [
     [
@@ -11420,6 +11603,7 @@
    ],
    "fitPool": [
     "quimby",
+    "kiscsillag",
     "bastille",
     "imagine dragons",
     "placebo",
@@ -11479,10 +11663,12 @@
     }
    ],
    "headlinerPool": [
-    "quimby"
+    "quimby",
+    "kiscsillag"
    ],
    "fitPool": [
-    "quimby"
+    "quimby",
+    "kiscsillag"
    ],
    "years": [
     [
@@ -11549,6 +11735,8 @@
    "headlinerPool": [
     "slayer",
     "amon amarth",
+    "satyricon",
+    "venom",
     "bring me the horizon",
     "devin townsend",
     "architects",
@@ -11556,6 +11744,8 @@
     "emperor",
     "testament",
     "carcass",
+    "baroness",
+    "laibach",
     "hatebreed"
    ],
    "fitPool": [
@@ -11569,6 +11759,7 @@
     "converge",
     "jinjer",
     "spiritbox",
+    "dying fetus",
     "leprous"
    ],
    "years": [
@@ -11648,6 +11839,7 @@
     "mumford sons",
     "bon iver",
     "hozier",
+    "of monsters and men",
     "sting",
     "the lumineers",
     "kings of leon",
@@ -11812,6 +12004,7 @@
     "within temptation",
     "accept",
     "saxon",
+    "doro",
     "avantasia",
     "blind guardian",
     "kreator",
@@ -11863,10 +12056,14 @@
     }
    ],
    "headlinerPool": [
-    "napalm death"
+    "napalm death",
+    "brutal truth",
+    "terrorizer"
    ],
    "fitPool": [
-    "napalm death"
+    "napalm death",
+    "pig destroyer",
+    "dying fetus"
    ],
    "years": [
     [
@@ -11924,6 +12121,7 @@
     "skunk anansie",
     "asian dub foundation",
     "dropkick murphys",
+    "levellers",
     "patti smith"
    ],
    "years": [
@@ -12010,6 +12208,7 @@
     "pj harvey",
     "sigur rós",
     "alt j",
+    "st vincent",
     "liam gallagher",
     "the 1975",
     "the libertines"
@@ -12212,6 +12411,7 @@
     "machine head",
     "papa roach",
     "kult",
+    "acid drinkers",
     "hey"
    ],
    "years": [
@@ -12367,6 +12567,7 @@
     "amon amarth",
     "vader",
     "riverside",
+    "batushka",
     "mgła",
     "leprous",
     "cult of luna"
@@ -12427,7 +12628,9 @@
    "fitPool": [
     "kult",
     "hey",
-    "bad religion"
+    "acid drinkers",
+    "bad religion",
+    "the exploited"
    ],
    "years": [
     [
@@ -12487,6 +12690,7 @@
    ],
    "headlinerPool": [
     "stereophonics",
+    "james",
     "muse",
     "editors",
     "keane",
@@ -12504,7 +12708,8 @@
     "the prodigy",
     "nick cave the bad seeds",
     "the 1975",
-    "royal blood"
+    "royal blood",
+    "sam smith"
    ],
    "fitPool": [
     "florence and the machine",
@@ -12569,6 +12774,7 @@
    "headlinerPool": [
     "rotting christ",
     "primordial",
+    "venom",
     "amon amarth",
     "mgła"
    ],
@@ -12576,6 +12782,7 @@
     "wardruna",
     "heilung",
     "eluveitie",
+    "batushka",
     "dark funeral",
     "enslaved"
    ],
@@ -12631,6 +12838,7 @@
    "headlinerPool": [
     "amorphis",
     "primordial",
+    "witchcraft",
     "katatonia",
     "paradise lost",
     "vader"
@@ -12712,7 +12920,8 @@
     "massive attack",
     "bring me the horizon",
     "queens of the stone age",
-    "the cure"
+    "the cure",
+    "morcheeba"
    ],
    "fitPool": [
     "idles",
@@ -12778,7 +12987,8 @@
    ],
    "headlinerPool": [
     "dream theater",
-    "transatlantic"
+    "transatlantic",
+    "fish"
    ],
    "fitPool": [
     "opeth",
@@ -12940,6 +13150,7 @@
     "avenged sevenfold",
     "volbeat",
     "trivium",
+    "five finger death punch",
     "within temptation",
     "epica",
     "arch enemy",
@@ -13005,6 +13216,7 @@
     "kaiser chiefs",
     "bastille",
     "skunk anansie",
+    "faithless",
     "asian dub foundation",
     "gogol bordello"
    ],
@@ -13072,6 +13284,7 @@
     "helloween",
     "amon amarth",
     "opeth",
+    "doro",
     "motörhead",
     "slayer"
    ],
@@ -13084,7 +13297,8 @@
     "arch enemy",
     "heaven shall burn",
     "testament",
-    "insomnium"
+    "insomnium",
+    "laibach"
    ],
    "years": [
     [
@@ -13139,11 +13353,18 @@
    "headlinerPool": [
     "the prodigy",
     "nine inch nails",
+    "jane s addiction",
+    "duman",
     "motörhead",
     "limp bizkit",
-    "the kooks"
+    "travis",
+    "the kooks",
+    "moby",
+    "apocalyptica"
    ],
    "fitPool": [
+    "mor ve ötesi",
+    "pentagram mezarkabul",
     "placebo",
     "muse",
     "franz ferdinand",
@@ -13201,7 +13422,11 @@
      "capacity": 5000
     }
    ],
-   "headlinerPool": [],
+   "headlinerPool": [
+    "duman",
+    "pentagram mezarkabul",
+    "mor ve ötesi"
+   ],
    "fitPool": [
     "altın gün"
    ],
@@ -13255,7 +13480,10 @@
     "steve hackett",
     "camel",
     "haken",
-    "pain of salvation"
+    "pain of salvation",
+    "the pineapple thief",
+    "tesseract",
+    "the ocean"
    ],
    "fitPool": [
     "leprous",
@@ -13316,16 +13544,19 @@
     }
    ],
    "headlinerPool": [
+    "pendragon",
     "pain of salvation",
     "ozric tentacles",
     "big big train",
     "pure reason revolution"
    ],
    "fitPool": [
+    "le orme",
     "marillion",
     "iq",
     "the flower kings",
     "riverside",
+    "the pineapple thief",
     "steve hackett"
    ],
    "years": [
@@ -13382,10 +13613,14 @@
     "nofx",
     "bad religion",
     "descendents",
-    "sick of it all"
+    "sick of it all",
+    "reel big fish",
+    "agnostic front"
    ],
    "fitPool": [
     "pennywise",
+    "lagwagon",
+    "comeback kid",
     "frank turner",
     "the bouncing souls",
     "rise against"
@@ -13446,9 +13681,14 @@
      "capacity": 500
     }
    ],
-   "headlinerPool": [],
+   "headlinerPool": [
+    "carlos núñez",
+    "dervish"
+   ],
    "fitPool": [
+    "altan",
     "capercaillie",
+    "runrig",
     "lúnasa",
     "dropkick murphys",
     "flogging molly",
@@ -13505,9 +13745,12 @@
     }
    ],
    "headlinerPool": [
-    "capercaillie"
+    "capercaillie",
+    "dervish",
+    "carlos núñez"
    ],
    "fitPool": [
+    "altan",
     "lúnasa",
     "talisk",
     "dropkick murphys",

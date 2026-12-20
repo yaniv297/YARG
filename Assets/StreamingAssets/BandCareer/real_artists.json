@@ -45910,6 +45910,8757 @@
    "confidence": "high",
    "notes": "Reunited briefly in 1991 before resuming in 1995.",
    "source": "batch-02"
+  },
+  {
+   "key": "agnes obel",
+   "name": "Agnes Obel",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "modern indie folk",
+    "chamber folk",
+    "shoegaze & dream pop"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "late_night",
+    "chilled"
+   ],
+   "knownIn": [
+    "dk",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 2009,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "agnostic front",
+   "name": "Agnostic Front",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 2,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "us underground",
+    "77 punk",
+    "groove & sludge"
+   ],
+   "soundLeaning": 8,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy"
+   ],
+   "knownIn": [
+    "us",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1980,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1992,
+      "return": 1996
+     }
+    ],
+    "reunions": [
+     1996
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "alkaline trio",
+   "name": "Alkaline Trio",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "pop punk",
+    "college & modern punk",
+    "alternative rock"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "rowdy"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1996,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "alter bridge",
+   "name": "Alter Bridge",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "modern riff rock",
+    "classic hard rock",
+    "prog metal"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 2,
+    "prog": 2
+   },
+   "crossScene": [
+    "metal",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong"
+   ],
+   "knownIn": [
+    "us",
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2004,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "amy winehouse",
+   "name": "Amy Winehouse",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "soul & motown pop",
+    "big ballads",
+    "wry storytellers"
+   ],
+   "soundLeaning": 7,
+   "stature": 5,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "mainstream",
+    "connoisseur",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2002,
+    "activeTo": 2011,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Soul pop is her core despite jazz and songwriter crossover.",
+   "source": "batch-03"
+  },
+  {
+   "key": "apocalyptica",
+   "name": "Apocalyptica",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "prog metal",
+    "extreme & progressive",
+    "symphonic prog"
+   ],
+   "soundLeaning": 5,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 2,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "experimental"
+   ],
+   "knownIn": [
+    "fi",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1993,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "bad company",
+   "name": "Bad Company",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "southern & boogie",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 9,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "metal",
+    "folk"
+   ],
+   "openness": 0,
+   "vibes": [
+    "heritage",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1973,
+    "activeTo": 2019,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 1982,
+      "return": 1986
+     },
+     {
+      "split": 1999,
+      "return": 2001
+     },
+     {
+      "split": 2002,
+      "return": 2008
+     }
+    ],
+    "reunions": [
+     1986,
+     2001,
+     2008
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "bajaga",
+   "name": "Bajaga",
+   "aliases": [
+    "bajaga i instruktori"
+   ],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic rock songwriting",
+    "arena anthems",
+    "troubadours"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heritage",
+    "singalong"
+   ],
+   "knownIn": [
+    "rs",
+    "hr",
+    "ba"
+   ],
+   "era": {
+    "activeFrom": 1984,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1994,
+      "return": 1996
+     }
+    ],
+    "reunions": [
+     1996
+    ]
+   },
+   "confidence": "medium",
+   "notes": "SAME AS: Bajaga i Instruktori.",
+   "source": "batch-03"
+  },
+  {
+   "key": "baroness",
+   "name": "Baroness",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "groove & sludge",
+    "extreme & progressive",
+    "prog metal"
+   ],
+   "soundLeaning": 4,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2003,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "ben harper",
+   "name": "Ben Harper",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "country & americana",
+    "troubadours",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 1,
+    "punk": 0,
+    "metal": 1,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "chilled"
+   ],
+   "knownIn": [
+    "us",
+    "fr",
+    "au"
+   ],
+   "era": {
+    "activeFrom": 1992,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "billy idol",
+   "name": "Billy Idol",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 2,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "glam",
+    "77 punk",
+    "synth pop"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 1,
+    "punk": 2,
+    "metal": 2,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heritage",
+    "singalong",
+    "party"
+   ],
+   "knownIn": [
+    "gb",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1981,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "bolt thrower",
+   "name": "Bolt Thrower",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "extreme & progressive",
+    "thrash & speed"
+   ],
+   "soundLeaning": 6,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 0,
+   "vibes": [
+    "heavy",
+    "heritage"
+   ],
+   "knownIn": [
+    "gb",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1986,
+    "activeTo": 2016,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "bright eyes",
+   "name": "Bright Eyes",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "lo-fi songwriting",
+    "melancholic indie",
+    "modern indie folk"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "late_night",
+    "singalong"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2011,
+      "return": 2020
+     }
+    ],
+    "reunions": [
+     2020
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "british sea power",
+   "name": "British Sea Power",
+   "aliases": [
+    "sea power"
+   ],
+   "scene": "indie",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "art rock",
+    "epics & slow builds",
+    "alternative rock"
+   ],
+   "soundLeaning": 4,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 1,
+    "folk": 0,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "singalong",
+    "experimental"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "SAME AS: Sea Power, renamed in 2021.",
+   "source": "batch-03"
+  },
+  {
+   "key": "brutal truth",
+   "name": "Brutal Truth",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "extreme & progressive",
+    "us underground",
+    "thrash & speed"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "crossScene": [
+    "punk",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "experimental"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1990,
+    "activeTo": 2014,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 1998,
+      "return": 2006
+     }
+    ],
+    "reunions": [
+     2006
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "carlos núñez",
+   "name": "Carlos Núñez",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "branches": [
+    "chamber folk",
+    "avant & fusion"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "roots",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "es",
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 1986,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Galician Celtic instrumentalist and cross-cultural collaborator.",
+   "source": "batch-03"
+  },
+  {
+   "key": "christine and the queens",
+   "name": "Christine and the Queens",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "synth pop",
+    "art rock"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "late_night",
+    "experimental"
+   ],
+   "knownIn": [
+    "fr",
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2010,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Later also performed as Rahim Redcar.",
+   "source": "batch-03"
+  },
+  {
+   "key": "cigarettes after sex",
+   "name": "Cigarettes After Sex",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "shoegaze & dream pop",
+    "melancholic indie",
+    "jangle & indie pop"
+   ],
+   "soundLeaning": 7,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "late_night",
+    "chilled",
+    "singalong"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2008,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "d a d",
+   "name": "D-A-D",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "southern & boogie",
+    "arena anthems"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "dk"
+   ],
+   "era": {
+    "activeFrom": 1982,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "damon albarn",
+   "name": "Damon Albarn",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "branches": [
+    "art rock",
+    "britpop",
+    "synth pop"
+   ],
+   "soundLeaning": 3,
+   "stature": 4,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "mainstream"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2003,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Solo and collaborative work rather than Blur alone.",
+   "source": "batch-03"
+  },
+  {
+   "key": "danzig",
+   "name": "Danzig",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic heavy metal",
+    "proto-punk & garage",
+    "goth & post-punk"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 1,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "heritage"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1987,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "david byrne",
+   "name": "David Byrne",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 1,
+    "metal": 0,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "art rock",
+    "synth pop",
+    "funk pop"
+   ],
+   "soundLeaning": 2,
+   "stature": 4,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 2,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "punk",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "party"
+   ],
+   "knownIn": [
+    "us",
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1981,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "dervish",
+   "name": "Dervish",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "troubadours"
+   ],
+   "soundLeaning": 7,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "ie"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Traditional Irish folk; closest available branches.",
+   "source": "batch-03"
+  },
+  {
+   "key": "deus",
+   "name": "dEUS",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "alternative rock",
+    "art rock",
+    "epics & slow builds"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 0,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "experimental"
+   ],
+   "knownIn": [
+    "be",
+    "nl"
+   ],
+   "era": {
+    "activeFrom": 1991,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "doro",
+   "name": "Doro",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic heavy metal",
+    "arena anthems"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "heritage",
+    "singalong"
+   ],
+   "knownIn": [
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Solo career after Warlock.",
+   "source": "batch-03"
+  },
+  {
+   "key": "drive by truckers",
+   "name": "Drive-By Truckers",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "country & americana",
+    "southern & boogie",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "singalong"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1996,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "dry cleaning",
+   "name": "Dry Cleaning",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 0,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "post-punk",
+    "slacker & lo-fi",
+    "art rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "buzz"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2017,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "duman",
+   "name": "Duman",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "grunge & 90s rock",
+    "alternative rock",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "heavy"
+   ],
+   "knownIn": [
+    "tr"
+   ],
+   "era": {
+    "activeFrom": 1999,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "ed sheeran",
+   "name": "Ed Sheeran",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "big ballads",
+    "troubadours"
+   ],
+   "soundLeaning": 9,
+   "stature": 5,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "mainstream",
+    "singalong",
+    "family"
+   ],
+   "knownIn": [
+    "worldwide"
+   ],
+   "era": {
+    "activeFrom": 2004,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "ester rada",
+   "name": "Ester Rada",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "branches": [
+    "soul & motown pop",
+    "funk pop",
+    "avant & fusion"
+   ],
+   "soundLeaning": 4,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "connoisseur",
+    "chilled"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 2012,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Soul and Ethio-jazz exceed the genre taxonomy.",
+   "source": "batch-03"
+  },
+  {
+   "key": "faithless",
+   "name": "Faithless",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "disco & dance",
+    "synth pop"
+   ],
+   "soundLeaning": 5,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "party",
+    "late_night",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb",
+    "nl"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2011,
+      "return": 2015
+     }
+    ],
+    "reunions": [
+     2015
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "fish",
+   "name": "Fish",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 3
+   },
+   "branches": [
+    "symphonic prog",
+    "prog rock",
+    "dark 70s prog"
+   ],
+   "soundLeaning": 5,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 2,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "metal",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heritage",
+    "connoisseur",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1988,
+    "activeTo": 2025,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Solo career after Marillion; retired from touring in 2025.",
+   "source": "batch-03"
+  },
+  {
+   "key": "frank ocean",
+   "name": "Frank Ocean",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "soul & motown pop",
+    "art rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 4,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "late_night",
+    "connoisseur",
+    "mainstream"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2009,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "gerry cinnamon",
+   "name": "Gerry Cinnamon",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "troubadours",
+    "heartland",
+    "arena anthems"
+   ],
+   "soundLeaning": 9,
+   "stature": 3,
+   "acclaim": 0,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "party",
+    "roots"
+   ],
+   "knownIn": [
+    "gb",
+    "ie"
+   ],
+   "era": {
+    "activeFrom": 2010,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "gong",
+   "name": "Gong",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 3
+   },
+   "branches": [
+    "space rock",
+    "avant & fusion",
+    "dark 70s prog"
+   ],
+   "soundLeaning": 1,
+   "stature": 2,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "metal",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "experimental",
+    "connoisseur",
+    "heritage"
+   ],
+   "knownIn": [
+    "gb",
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 1967,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1981,
+      "return": 1990
+     }
+    ],
+    "reunions": [
+     1990
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "grizzly bear",
+   "name": "Grizzly Bear",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 2
+   },
+   "branches": [
+    "art rock",
+    "chamber folk",
+    "melancholic indie"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "folk",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "late_night",
+    "experimental"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2002,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2018,
+      "return": 2025
+     }
+    ],
+    "reunions": [
+     2025
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "him",
+   "name": "HIM",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "nu & alt metal",
+    "goth & post-punk",
+    "classic hard rock"
+   ],
+   "soundLeaning": 7,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 1,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "fi",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1991,
+    "activeTo": 2017,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 1993,
+      "return": 1995
+     }
+    ],
+    "reunions": [
+     1995
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "idlewild",
+   "name": "Idlewild",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "alternative rock",
+    "college & modern punk",
+    "melancholic indie"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 1,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "punk",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "singalong",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2010,
+      "return": 2014
+     }
+    ],
+    "reunions": [
+     2014
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "izal",
+   "name": "Izal",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "jangle & indie pop",
+    "alternative rock",
+    "britpop"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "mainstream"
+   ],
+   "knownIn": [
+    "es"
+   ],
+   "era": {
+    "activeFrom": 2010,
+    "activeTo": 2022,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "james",
+   "name": "James",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "jangle & indie pop",
+    "britpop",
+    "alternative rock"
+   ],
+   "soundLeaning": 7,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 2,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 2,
+   "vibes": [
+    "singalong",
+    "heritage",
+    "mainstream"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1982,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2001,
+      "return": 2007
+     }
+    ],
+    "reunions": [
+     2007
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "jane bordeaux",
+   "name": "Jane Bordeaux",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "modern indie folk",
+    "country & americana",
+    "jangle & indie pop"
+   ],
+   "soundLeaning": 8,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "roots",
+    "chilled",
+    "singalong"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 2012,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "jane s addiction",
+   "name": "Jane's Addiction",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 2,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "alternative rock",
+    "grunge & 90s rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 4,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 2,
+    "punk": 2,
+    "metal": 3,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "punk",
+    "metal",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "heavy",
+    "experimental",
+    "heritage"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1985,
+    "activeTo": 2025,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 1991,
+      "return": 1997
+     },
+     {
+      "split": 1997,
+      "return": 2001
+     },
+     {
+      "split": 2004,
+      "return": 2008
+     }
+    ],
+    "reunions": [
+     1997,
+     2001,
+     2008
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "jason isbell",
+   "name": "Jason Isbell",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "country & americana",
+    "troubadours",
+    "heartland"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "singalong"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2007,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "karine polwart",
+   "name": "Karine Polwart",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "troubadours",
+    "modern indie folk"
+   ],
+   "soundLeaning": 5,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "chilled"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2003,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "kate rusby",
+   "name": "Kate Rusby",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "troubadours"
+   ],
+   "soundLeaning": 8,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "roots",
+    "family",
+    "chilled"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1990,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "killswitch engage",
+   "name": "Killswitch Engage",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "modern heavy",
+    "nu & alt metal",
+    "us underground"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "punk",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "rowdy"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1999,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "kiscsillag",
+   "name": "Kiscsillag",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "alternative rock",
+    "jangle & indie pop",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 7,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "party"
+   ],
+   "knownIn": [
+    "hu"
+   ],
+   "era": {
+    "activeFrom": 2005,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "low",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "lagwagon",
+   "name": "Lagwagon",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "pop punk",
+    "college & modern punk",
+    "us underground"
+   ],
+   "soundLeaning": 7,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "rowdy",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "us",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "laibach",
+   "name": "Laibach",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 1,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "weird metal",
+    "art rock",
+    "avant & fusion"
+   ],
+   "soundLeaning": 1,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "punk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "experimental",
+    "late_night",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "si",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1980,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Industrial and conceptual art; metal is the closest heavy scene.",
+   "source": "batch-03"
+  },
+  {
+   "key": "le orme",
+   "name": "Le Orme",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 3
+   },
+   "branches": [
+    "symphonic prog",
+    "prog rock",
+    "dark 70s prog"
+   ],
+   "soundLeaning": 3,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heritage",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "it"
+   ],
+   "era": {
+    "activeFrom": 1966,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1982,
+      "return": 1986
+     }
+    ],
+    "reunions": [
+     1986
+    ]
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "lenny kravitz",
+   "name": "Lenny Kravitz",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "funk pop",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 2,
+    "punk": 0,
+    "metal": 2,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "metal",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "party",
+    "mainstream",
+    "singalong"
+   ],
+   "knownIn": [
+    "us",
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "levellers",
+   "name": "Levellers",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "college & modern punk",
+    "chamber folk",
+    "troubadours"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "punk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "singalong",
+    "rowdy"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1988,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Folk punk links grassroots and alternative crowds.",
+   "source": "batch-03"
+  },
+  {
+   "key": "love of lesbian",
+   "name": "Love of Lesbian",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "jangle & indie pop",
+    "melancholic indie",
+    "alternative rock"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "late_night"
+   ],
+   "knownIn": [
+    "es",
+    "mx"
+   ],
+   "era": {
+    "activeFrom": 1997,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "lykke li",
+   "name": "Lykke Li",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "jangle & indie pop",
+    "melancholic indie",
+    "synth pop"
+   ],
+   "soundLeaning": 5,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "late_night",
+    "connoisseur",
+    "chilled"
+   ],
+   "knownIn": [
+    "se",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2007,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "m",
+   "name": "-M-",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "branches": [
+    "funk pop",
+    "modern pop",
+    "art rock"
+   ],
+   "soundLeaning": 4,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "singalong",
+    "experimental"
+   ],
+   "knownIn": [
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 1997,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Matthieu Chedid, eclectic French solo performer.",
+   "source": "batch-03"
+  },
+  {
+   "key": "madrugada",
+   "name": "Madrugada",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "melancholic indie",
+    "classic rock songwriting",
+    "dark songwriters"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "late_night",
+    "connoisseur",
+    "singalong"
+   ],
+   "knownIn": [
+    "no",
+    "gr"
+   ],
+   "era": {
+    "activeFrom": 1993,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2008,
+      "return": 2018
+     }
+    ],
+    "reunions": [
+     2018
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "manowar",
+   "name": "Manowar",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "classic heavy metal",
+    "thrash & speed",
+    "prog metal"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 1,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 0,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "de",
+    "gr",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1980,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "mew",
+   "name": "Mew",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 2
+   },
+   "branches": [
+    "shoegaze & dream pop",
+    "epics & slow builds",
+    "prog rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "late_night",
+    "connoisseur",
+    "experimental"
+   ],
+   "knownIn": [
+    "dk"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": 2026,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Final farewell show in 2026.",
+   "source": "batch-03"
+  },
+  {
+   "key": "miles davis",
+   "name": "Miles Davis",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 2
+   },
+   "branches": [
+    "avant & fusion",
+    "space rock"
+   ],
+   "soundLeaning": 1,
+   "stature": 5,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 2,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "pop",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "heritage"
+   ],
+   "knownIn": [
+    "us",
+    "fr",
+    "jp"
+   ],
+   "era": {
+    "activeFrom": 1944,
+    "activeTo": 1991,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Jazz outside taxonomy; fusion makes prog the nearest scene.",
+   "source": "batch-03"
+  },
+  {
+   "key": "moby",
+   "name": "Moby",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "disco & dance",
+    "synth pop",
+    "art rock"
+   ],
+   "soundLeaning": 4,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "late_night",
+    "mainstream"
+   ],
+   "knownIn": [
+    "us",
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "moderat",
+   "name": "Moderat",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "disco & dance",
+    "synth pop",
+    "art rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "late_night",
+    "party",
+    "experimental"
+   ],
+   "knownIn": [
+    "de"
+   ],
+   "era": {
+    "activeFrom": 2002,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2017,
+      "return": 2022
+     }
+    ],
+    "reunions": [
+     2022
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "mor ve ötesi",
+   "name": "Mor ve Ötesi",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "alternative rock",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 1,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "heavy"
+   ],
+   "knownIn": [
+    "tr"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "morcheeba",
+   "name": "Morcheeba",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "disco & dance",
+    "soul & motown pop",
+    "shoegaze & dream pop"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "chilled",
+    "late_night",
+    "party"
+   ],
+   "knownIn": [
+    "gb",
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Trip-hop is not explicitly represented in taxonomy.",
+   "source": "batch-03"
+  },
+  {
+   "key": "motorpsycho",
+   "name": "Motorpsycho",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "branches": [
+    "epics & long jams",
+    "space rock",
+    "prog rock"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "metal",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "heavy"
+   ],
+   "knownIn": [
+    "no",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "nina simone",
+   "name": "Nina Simone",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "branches": [
+    "soul & motown pop",
+    "big ballads",
+    "troubadours"
+   ],
+   "soundLeaning": 3,
+   "stature": 5,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "connoisseur",
+    "heritage",
+    "late_night"
+   ],
+   "knownIn": [
+    "us",
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 1954,
+    "activeTo": 2003,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Jazz and blues outside taxonomy; soul is the closest branch.",
+   "source": "batch-03"
+  },
+  {
+   "key": "noga erez",
+   "name": "Noga Erez",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "synth pop",
+    "art rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock"
+   ],
+   "openness": 2,
+   "vibes": [
+    "party",
+    "buzz",
+    "experimental"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 2015,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "norah jones",
+   "name": "Norah Jones",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "soul & motown pop",
+    "troubadours",
+    "country & americana"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "chilled",
+    "mainstream",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "worldwide"
+   ],
+   "era": {
+    "activeFrom": 1999,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "of monsters and men",
+   "name": "Of Monsters and Men",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "modern indie folk",
+    "jangle & indie pop",
+    "epics & slow builds"
+   ],
+   "soundLeaning": 7,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "singalong",
+    "chilled",
+    "mainstream"
+   ],
+   "knownIn": [
+    "is",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2010,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "orange goblin",
+   "name": "Orange Goblin",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "groove & sludge",
+    "classic heavy metal",
+    "classic hard rock"
+   ],
+   "soundLeaning": 6,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "heritage"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": 2025,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "orelsan",
+   "name": "Orelsan",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "synth pop"
+   ],
+   "soundLeaning": 6,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "punk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "mainstream",
+    "party",
+    "singalong"
+   ],
+   "knownIn": [
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 2002,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "French rap artist; pop is the closest available scene.",
+   "source": "batch-03"
+  },
+  {
+   "key": "outkast",
+   "name": "OutKast",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "funk pop",
+    "disco & dance",
+    "art rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 5,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "mainstream",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1992,
+    "activeTo": 2014,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 2007,
+      "return": 2014
+     }
+    ],
+    "reunions": [
+     2014
+    ]
+   },
+   "confidence": "high",
+   "notes": "Hip-hop missing from taxonomy; southern funk and pop crossover.",
+   "source": "batch-03"
+  },
+  {
+   "key": "paul weller",
+   "name": "Paul Weller",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 1,
+    "punk": 2,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "classic rock songwriting",
+    "britpop",
+    "power pop"
+   ],
+   "soundLeaning": 6,
+   "stature": 4,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 3,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "pop",
+    "punk",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "heritage",
+    "connoisseur",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1991,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Solo mod-rooted career; not the Jam's dates.",
+   "source": "batch-03"
+  },
+  {
+   "key": "pendragon",
+   "name": "Pendragon",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 3
+   },
+   "branches": [
+    "symphonic prog",
+    "prog rock"
+   ],
+   "soundLeaning": 6,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "metal",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "connoisseur",
+    "heritage"
+   ],
+   "knownIn": [
+    "gb",
+    "de",
+    "pl"
+   ],
+   "era": {
+    "activeFrom": 1978,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "pentagram mezarkabul",
+   "name": "Pentagram (Mezarkabul)",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "classic heavy metal",
+    "thrash & speed",
+    "prog metal"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "heritage",
+    "singalong"
+   ],
+   "knownIn": [
+    "tr"
+   ],
+   "era": {
+    "activeFrom": 1986,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "pig destroyer",
+   "name": "Pig Destroyer",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "extreme & progressive",
+    "us underground",
+    "groove & sludge"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "punk",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "experimental"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1997,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "reel big fish",
+   "name": "Reel Big Fish",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 2,
+    "punk": 3,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "pop punk",
+    "college & modern punk",
+    "77 punk"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 2,
+    "punk": 3,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "pop"
+   ],
+   "openness": 2,
+   "vibes": [
+    "party",
+    "rowdy",
+    "singalong"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1991,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Ska punk without a dedicated ska branch.",
+   "source": "batch-03"
+  },
+  {
+   "key": "renaissance",
+   "name": "Renaissance",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "branches": [
+    "symphonic prog",
+    "chamber folk",
+    "prog rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heritage",
+    "connoisseur",
+    "experimental"
+   ],
+   "knownIn": [
+    "gb",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1969,
+    "activeTo": 2024,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 1987,
+      "return": 1998
+     },
+     {
+      "split": 2002,
+      "return": 2009
+     }
+    ],
+    "reunions": [
+     1998,
+     2009
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "roger waters",
+   "name": "Roger Waters",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "branches": [
+    "prog rock",
+    "dark 70s prog",
+    "epics & long jams"
+   ],
+   "soundLeaning": 4,
+   "stature": 5,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heritage",
+    "connoisseur",
+    "singalong"
+   ],
+   "knownIn": [
+    "worldwide"
+   ],
+   "era": {
+    "activeFrom": 1984,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Solo stature includes iconic Pink Floyd repertoire.",
+   "source": "batch-03"
+  },
+  {
+   "key": "runrig",
+   "name": "Runrig",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "heartland",
+    "arena anthems"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 1,
+   "vibes": [
+    "roots",
+    "heritage",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb",
+    "de",
+    "dk"
+   ],
+   "era": {
+    "activeFrom": 1973,
+    "activeTo": 2018,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "sam smith",
+   "name": "Sam Smith",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "big ballads",
+    "soul & motown pop",
+    "modern pop"
+   ],
+   "soundLeaning": 9,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "mainstream",
+    "singalong",
+    "late_night"
+   ],
+   "knownIn": [
+    "gb",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2012,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "satyricon",
+   "name": "Satyricon",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "extreme & progressive",
+    "groove & sludge"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 3,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "late_night"
+   ],
+   "knownIn": [
+    "no",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1991,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "seth lakeman",
+   "name": "Seth Lakeman",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "troubadours"
+   ],
+   "soundLeaning": 6,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "rock"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "family"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1994,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "shalom hanoch",
+   "name": "Shalom Hanoch",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "classic rock songwriting",
+    "troubadours",
+    "heartland"
+   ],
+   "soundLeaning": 6,
+   "stature": 4,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "pop",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heritage",
+    "singalong",
+    "roots"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 1967,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "shotei hanevuah",
+   "name": "Shotei Hanevuah",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "funk pop",
+    "disco & dance",
+    "modern indie folk"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "party",
+    "chilled",
+    "singalong"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 1998,
+    "activeTo": 2007,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Reggae and world fusion lack dedicated branches.",
+   "source": "batch-03"
+  },
+  {
+   "key": "show of hands",
+   "name": "Show of Hands",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "troubadours",
+    "country & americana"
+   ],
+   "soundLeaning": 7,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "heritage",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1986,
+    "activeTo": 2024,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "solstafir",
+   "name": "Solstafir",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "extreme & progressive",
+    "groove & sludge",
+    "epics & slow builds"
+   ],
+   "soundLeaning": 3,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "late_night",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "is",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1995,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "st vincent",
+   "name": "St. Vincent",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "art rock",
+    "alternative rock",
+    "synth pop"
+   ],
+   "soundLeaning": 2,
+   "stature": 3,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 2,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "experimental",
+    "connoisseur",
+    "party"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2006,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "status quo",
+   "name": "Status Quo",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "southern & boogie",
+    "classic hard rock",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 10,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "punk",
+    "metal"
+   ],
+   "openness": 0,
+   "vibes": [
+    "heritage",
+    "singalong",
+    "party"
+   ],
+   "knownIn": [
+    "gb",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1962,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "stereolab",
+   "name": "Stereolab",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 2
+   },
+   "branches": [
+    "art rock",
+    "shoegaze & dream pop",
+    "avant & fusion"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 1,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "pop",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "chilled"
+   ],
+   "knownIn": [
+    "gb",
+    "fr",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1990,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2009,
+      "return": 2019
+     }
+    ],
+    "reunions": [
+     2019
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "steve earle",
+   "name": "Steve Earle",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "country & americana",
+    "troubadours",
+    "heartland"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 2,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "punk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "roots",
+    "heritage",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1974,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "stormzy",
+   "name": "Stormzy",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "funk pop"
+   ],
+   "soundLeaning": 6,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "punk",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "mainstream",
+    "rowdy"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2010,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Grime and rap outside taxonomy; pop crossover.",
+   "source": "batch-03"
+  },
+  {
+   "key": "super furry animals",
+   "name": "Super Furry Animals",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 2
+   },
+   "branches": [
+    "art rock",
+    "jangle & indie pop",
+    "britpop"
+   ],
+   "soundLeaning": 3,
+   "stature": 3,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 2,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "experimental",
+    "party",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1993,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2010,
+      "return": 2015
+     },
+     {
+      "split": 2016,
+      "return": 2026
+     }
+    ],
+    "reunions": [
+     2015,
+     2026
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "terrorizer",
+   "name": "Terrorizer",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "extreme & progressive",
+    "us underground",
+    "thrash & speed"
+   ],
+   "soundLeaning": 4,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "heritage"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1987,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1989,
+      "return": 2005
+     },
+     {
+      "split": 2006,
+      "return": 2009
+     }
+    ],
+    "reunions": [
+     2005,
+     2009
+    ]
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "tesseract",
+   "name": "TesseracT",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 3
+   },
+   "branches": [
+    "prog metal",
+    "extreme & progressive",
+    "prog rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "experimental",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2003,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the cardigans",
+   "name": "The Cardigans",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "jangle & indie pop",
+    "power pop",
+    "synth pop"
+   ],
+   "soundLeaning": 6,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "singalong",
+    "chilled",
+    "mainstream"
+   ],
+   "knownIn": [
+    "se",
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1992,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2006,
+      "return": 2012
+     }
+    ],
+    "reunions": [
+     2012
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the charlatans",
+   "name": "The Charlatans",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "britpop",
+    "alternative rock",
+    "jangle & indie pop"
+   ],
+   "soundLeaning": 6,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 2,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heritage",
+    "party",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1988,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the chemical brothers",
+   "name": "The Chemical Brothers",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "disco & dance",
+    "synth pop",
+    "art rock"
+   ],
+   "soundLeaning": 3,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "late_night",
+    "experimental"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1992,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the darkness",
+   "name": "The Darkness",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "glam",
+    "arena anthems"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "party",
+    "heavy"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2006,
+      "return": 2011
+     }
+    ],
+    "reunions": [
+     2011
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the exploited",
+   "name": "The Exploited",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "77 punk",
+    "modern uk punk",
+    "thrash & speed"
+   ],
+   "soundLeaning": 8,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "metal"
+   ],
+   "openness": 0,
+   "vibes": [
+    "rowdy",
+    "heavy",
+    "heritage"
+   ],
+   "knownIn": [
+    "gb",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1979,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the hellacopters",
+   "name": "The Hellacopters",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "garage revival",
+    "classic hard rock",
+    "proto-punk & garage"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 3,
+    "metal": 1,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "punk",
+    "metal"
+   ],
+   "openness": 2,
+   "vibes": [
+    "rowdy",
+    "heavy",
+    "heritage"
+   ],
+   "knownIn": [
+    "se"
+   ],
+   "era": {
+    "activeFrom": 1994,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2008,
+      "return": 2016
+     }
+    ],
+    "reunions": [
+     2016
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the notwist",
+   "name": "The Notwist",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 1
+   },
+   "branches": [
+    "art rock",
+    "slacker & lo-fi",
+    "shoegaze & dream pop"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "pop",
+    "folk",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "experimental",
+    "late_night",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1989,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the ocean",
+   "name": "The Ocean",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 3
+   },
+   "branches": [
+    "prog metal",
+    "groove & sludge",
+    "epics & slow builds"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 3,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "experimental",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "de"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the pineapple thief",
+   "name": "The Pineapple Thief",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "branches": [
+    "prog rock",
+    "dark 70s prog",
+    "melancholic indie"
+   ],
+   "soundLeaning": 4,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "late_night"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1999,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the streets",
+   "name": "The Streets",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "disco & dance",
+    "art rock"
+   ],
+   "soundLeaning": 4,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 3,
+    "punk": 2,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "punk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "party",
+    "singalong",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1994,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2011,
+      "return": 2017
+     }
+    ],
+    "reunions": [
+     2017
+    ]
+   },
+   "confidence": "high",
+   "notes": "UK garage and rap; pop is closest available scene.",
+   "source": "batch-03"
+  },
+  {
+   "key": "the unthanks",
+   "name": "The Unthanks",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "branches": [
+    "chamber folk",
+    "modern indie folk",
+    "dark songwriters"
+   ],
+   "soundLeaning": 3,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "late_night"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2004,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "the verve",
+   "name": "The Verve",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "britpop",
+    "shoegaze & dream pop",
+    "epics & slow builds"
+   ],
+   "soundLeaning": 5,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 1,
+    "metal": 0,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heritage",
+    "singalong",
+    "late_night"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1990,
+    "activeTo": 2009,
+    "stillActive": false,
+    "breaks": [
+     {
+      "split": 1995,
+      "return": 1996
+     },
+     {
+      "split": 1999,
+      "return": 2007
+     }
+    ],
+    "reunions": [
+     1996,
+     2007
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "travis",
+   "name": "Travis",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "britpop",
+    "jangle & indie pop",
+    "melancholic indie"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "singalong",
+    "chilled",
+    "mainstream"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1990,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "vasco rossi",
+   "name": "Vasco Rossi",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "classic rock songwriting",
+    "arena anthems",
+    "heartland"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "mainstream",
+    "heritage",
+    "singalong"
+   ],
+   "knownIn": [
+    "it"
+   ],
+   "era": {
+    "activeFrom": 1977,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "venom",
+   "name": "Venom",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic heavy metal",
+    "thrash & speed",
+    "extreme & progressive"
+   ],
+   "soundLeaning": 5,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "heritage",
+    "rowdy"
+   ],
+   "knownIn": [
+    "gb",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1978,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1992,
+      "return": 1995
+     }
+    ],
+    "reunions": [
+     1995
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "whitesnake",
+   "name": "Whitesnake",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "glam",
+    "arena anthems"
+   ],
+   "soundLeaning": 9,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heritage",
+    "heavy",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1978,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1990,
+      "return": 1994
+     },
+     {
+      "split": 1997,
+      "return": 2003
+     }
+    ],
+    "reunions": [
+     1994,
+     2003
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "witchcraft",
+   "name": "Witchcraft",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "groove & sludge",
+    "classic heavy metal",
+    "classic hard rock"
+   ],
+   "soundLeaning": 6,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "se",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "wolves in the throne room",
+   "name": "Wolves in the Throne Room",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "extreme & progressive",
+    "groove & sludge",
+    "epics & slow builds"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "folk",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "late_night",
+    "experimental"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2003,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "yes",
+   "name": "Yes",
+   "aliases": [],
+   "scene": "prog",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 3
+   },
+   "branches": [
+    "symphonic prog",
+    "prog rock",
+    "prog pop"
+   ],
+   "soundLeaning": 2,
+   "stature": 5,
+   "acclaim": 3,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 1,
+    "metal": 0,
+    "folk": 3,
+    "prog": 3
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "pop",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "heritage",
+    "connoisseur",
+    "experimental"
+   ],
+   "knownIn": [
+    "gb",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1968,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1981,
+      "return": 1983
+     },
+     {
+      "split": 2004,
+      "return": 2008
+     }
+    ],
+    "reunions": [
+     1983,
+     2008
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "acid drinkers",
+   "name": "Acid Drinkers",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "thrash & speed",
+    "groove & sludge",
+    "us underground"
+   ],
+   "soundLeaning": 6,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "heritage"
+   ],
+   "knownIn": [
+    "pl"
+   ],
+   "era": {
+    "activeFrom": 1986,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2020,
+      "return": 2024
+     }
+    ],
+    "reunions": [
+     2024
+    ]
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "all them witches",
+   "name": "All Them Witches",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "epics & long jams",
+    "groove & sludge",
+    "space rock"
+   ],
+   "soundLeaning": 4,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "metal",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "late_night",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2012,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "altan",
+   "name": "Altan",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "troubadours"
+   ],
+   "soundLeaning": 7,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "heritage"
+   ],
+   "knownIn": [
+    "ie"
+   ],
+   "era": {
+    "activeFrom": 1987,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Traditional Irish folk; closest available branches.",
+   "source": "batch-03"
+  },
+  {
+   "key": "ane brun",
+   "name": "Ane Brun",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "modern indie folk",
+    "chamber folk",
+    "dark songwriters"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "crossScene": [
+    "indie",
+    "pop",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "late_night",
+    "connoisseur",
+    "chilled"
+   ],
+   "knownIn": [
+    "no",
+    "se"
+   ],
+   "era": {
+    "activeFrom": 2003,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "angel olsen",
+   "name": "Angel Olsen",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "modern indie folk",
+    "melancholic indie",
+    "dark songwriters"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "late_night",
+    "roots"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2009,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "apulanta",
+   "name": "Apulanta",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 3,
+    "pop": 0,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "alternative rock",
+    "grunge & 90s rock",
+    "pop punk"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "punk",
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "fi"
+   ],
+   "era": {
+    "activeFrom": 1991,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "arallu",
+   "name": "Arallu",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "extreme & progressive",
+    "weird metal"
+   ],
+   "soundLeaning": 3,
+   "stature": 1,
+   "acclaim": 0,
+   "credibility": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "punk",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "experimental"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 1997,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "asaf avidan",
+   "name": "Asaf Avidan",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "troubadours",
+    "dark songwriters",
+    "modern indie folk"
+   ],
+   "soundLeaning": 5,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 1,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "pop"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "late_night",
+    "roots"
+   ],
+   "knownIn": [
+    "il",
+    "fr",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 2006,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "batushka",
+   "name": "Batushka",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "extreme & progressive",
+    "weird metal"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 2,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "experimental",
+    "late_night"
+   ],
+   "knownIn": [
+    "pl"
+   ],
+   "era": {
+    "activeFrom": 2015,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Original Drabikowski project; rival incarnation became Patriarkh.",
+   "source": "batch-03"
+  },
+  {
+   "key": "beast in black",
+   "name": "Beast in Black",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "classic heavy metal",
+    "prog metal",
+    "arena anthems"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "party"
+   ],
+   "knownIn": [
+    "fi",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 2015,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "betzefer",
+   "name": "Betzefer",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "groove & sludge",
+    "modern heavy",
+    "us underground"
+   ],
+   "soundLeaning": 7,
+   "stature": 1,
+   "acclaim": 0,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 2,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 1998,
+    "activeTo": 2023,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "big special",
+   "name": "Big Special",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "smaller_independent",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 0,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "post-punk",
+    "college & modern punk",
+    "art rock"
+   ],
+   "soundLeaning": 4,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "rowdy",
+    "buzz",
+    "experimental"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2020,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "biohazard",
+   "name": "Biohazard",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "us underground",
+    "groove & sludge",
+    "nu & alt metal"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "heritage"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1987,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 2006,
+      "return": 2008
+     }
+    ],
+    "reunions": [
+     2008
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "blackberry smoke",
+   "name": "Blackberry Smoke",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "southern & boogie",
+    "country & americana",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "metal",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "roots",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "bloodbath",
+   "name": "Bloodbath",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "extreme & progressive",
+    "groove & sludge"
+   ],
+   "soundLeaning": 5,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 1,
+    "metal": 3,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "heritage"
+   ],
+   "knownIn": [
+    "se",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1998,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "bryan adams",
+   "name": "Bryan Adams",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "legendary",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "arena anthems",
+    "big ballads",
+    "classic rock songwriting"
+   ],
+   "soundLeaning": 9,
+   "stature": 5,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "mainstream",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "ca",
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 1975,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "bury tomorrow",
+   "name": "Bury Tomorrow",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "modern heavy",
+    "nu & alt metal",
+    "us underground"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2006,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "caliban",
+   "name": "Caliban",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "modern heavy",
+    "us underground",
+    "extreme & progressive"
+   ],
+   "soundLeaning": 6,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "punk",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy"
+   ],
+   "knownIn": [
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1997,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "casper",
+   "name": "Casper",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 1,
+    "rock": 0,
+    "pop": 2,
+    "punk": 1,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "alternative rock",
+    "art rock"
+   ],
+   "soundLeaning": 5,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 3,
+    "punk": 2,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock",
+    "punk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "singalong",
+    "party",
+    "rowdy"
+   ],
+   "knownIn": [
+    "de"
+   ],
+   "era": {
+    "activeFrom": 2006,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "German rapper with indie and hardcore crossover.",
+   "source": "batch-03"
+  },
+  {
+   "key": "cock sparrer",
+   "name": "Cock Sparrer",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "77 punk",
+    "us underground",
+    "pop punk"
+   ],
+   "soundLeaning": 8,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "rowdy",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "gb",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1972,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [
+     {
+      "split": 1984,
+      "return": 1992
+     }
+    ],
+    "reunions": [
+     1992
+    ]
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "comeback kid",
+   "name": "Comeback Kid",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 3,
+    "metal": 2,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "us underground",
+    "college & modern punk",
+    "modern heavy"
+   ],
+   "soundLeaning": 6,
+   "stature": 2,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "metal"
+   ],
+   "openness": 2,
+   "vibes": [
+    "heavy",
+    "rowdy"
+   ],
+   "knownIn": [
+    "ca",
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "daoiri farrell",
+   "name": "Daoiri Farrell",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "branches": [
+    "chamber folk",
+    "troubadours"
+   ],
+   "soundLeaning": 8,
+   "stature": 1,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "chilled"
+   ],
+   "knownIn": [
+    "ie"
+   ],
+   "era": {
+    "activeFrom": 2016,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Established solo live career began in 2016.",
+   "source": "batch-03"
+  },
+  {
+   "key": "desert",
+   "name": "Desert",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "classic heavy metal",
+    "prog metal"
+   ],
+   "soundLeaning": 7,
+   "stature": 1,
+   "acclaim": 0,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 2002,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "Israeli power metal band.",
+   "source": "batch-03"
+  },
+  {
+   "key": "dying fetus",
+   "name": "Dying Fetus",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 1,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "branches": [
+    "extreme & progressive",
+    "groove & sludge",
+    "thrash & speed"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 2
+   },
+   "crossScene": [
+    "punk",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "experimental"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 1991,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "fat white family",
+   "name": "Fat White Family",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "respected_cult",
+   "affinities": {
+    "indie": 3,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "post-punk",
+    "slacker & lo-fi",
+    "garage revival"
+   ],
+   "soundLeaning": 2,
+   "stature": 2,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 0,
+    "punk": 2,
+    "metal": 1,
+    "folk": 0,
+    "prog": 1
+   },
+   "crossScene": [
+    "rock",
+    "punk",
+    "folk"
+   ],
+   "openness": 3,
+   "vibes": [
+    "rowdy",
+    "experimental",
+    "connoisseur"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2011,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "feu chatterton",
+   "name": "Feu! Chatterton",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 1
+   },
+   "branches": [
+    "art rock",
+    "jangle & indie pop",
+    "dark songwriters"
+   ],
+   "soundLeaning": 4,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 2,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "rock",
+    "folk",
+    "prog"
+   ],
+   "openness": 2,
+   "vibes": [
+    "connoisseur",
+    "late_night",
+    "singalong"
+   ],
+   "knownIn": [
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 2011,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "five finger death punch",
+   "name": "Five Finger Death Punch",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 2,
+    "pop": 0,
+    "punk": 0,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "nu & alt metal",
+    "groove & sludge",
+    "classic heavy metal"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 0,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 0,
+    "punk": 1,
+    "metal": 3,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "mainstream"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2005,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "froukje",
+   "name": "Froukje",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 1,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "synth pop",
+    "jangle & indie pop"
+   ],
+   "soundLeaning": 5,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "party",
+    "buzz",
+    "singalong"
+   ],
+   "knownIn": [
+    "nl",
+    "be"
+   ],
+   "era": {
+    "activeFrom": 2020,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "golden earring",
+   "name": "Golden Earring",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 0,
+    "folk": 0,
+    "prog": 1
+   },
+   "branches": [
+    "classic hard rock",
+    "classic rock songwriting",
+    "arena anthems"
+   ],
+   "soundLeaning": 7,
+   "stature": 4,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 2,
+    "prog": 1
+   },
+   "crossScene": [
+    "pop",
+    "metal",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heritage",
+    "singalong",
+    "heavy"
+   ],
+   "knownIn": [
+    "nl"
+   ],
+   "era": {
+    "activeFrom": 1961,
+    "activeTo": 2021,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "gotthard",
+   "name": "Gotthard",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "arena anthems",
+    "glam"
+   ],
+   "soundLeaning": 9,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 1,
+    "prog": 0
+   },
+   "crossScene": [
+    "pop",
+    "metal"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heritage",
+    "heavy",
+    "singalong"
+   ],
+   "knownIn": [
+    "ch",
+    "de"
+   ],
+   "era": {
+    "activeFrom": 1992,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "greta van fleet",
+   "name": "Greta Van Fleet",
+   "aliases": [],
+   "scene": "rock",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 0,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "classic hard rock",
+    "epics & long jams",
+    "southern & boogie"
+   ],
+   "soundLeaning": 8,
+   "stature": 4,
+   "acclaim": 0,
+   "credibility": {
+    "indie": 1,
+    "rock": 3,
+    "pop": 0,
+    "punk": 0,
+    "metal": 2,
+    "folk": 1,
+    "prog": 1
+   },
+   "crossScene": [
+    "metal",
+    "prog"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "singalong",
+    "mainstream"
+   ],
+   "knownIn": [
+    "us"
+   ],
+   "era": {
+    "activeFrom": 2012,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "hakan hellstrom",
+   "name": "Hakan Hellstrom",
+   "aliases": [],
+   "scene": "indie",
+   "tier": "major_international",
+   "affinities": {
+    "indie": 3,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "jangle & indie pop",
+    "alternative rock",
+    "britpop"
+   ],
+   "soundLeaning": 6,
+   "stature": 4,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 3,
+    "rock": 3,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "pop",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "singalong",
+    "party",
+    "mainstream"
+   ],
+   "knownIn": [
+    "se"
+   ],
+   "era": {
+    "activeFrom": 2000,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "hammercult",
+   "name": "Hammercult",
+   "aliases": [],
+   "scene": "metal",
+   "tier": "specialist",
+   "affinities": {
+    "indie": 0,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 3,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "thrash & speed",
+    "extreme & progressive",
+    "us underground"
+   ],
+   "soundLeaning": 6,
+   "stature": 1,
+   "acclaim": 0,
+   "credibility": {
+    "indie": 1,
+    "rock": 1,
+    "pop": 0,
+    "punk": 2,
+    "metal": 2,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "rock",
+    "punk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "heavy",
+    "rowdy"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 2010,
+    "activeTo": 2018,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "One-off reunion show in 2026.",
+   "source": "batch-03"
+  },
+  {
+   "key": "hladno pivo",
+   "name": "Hladno Pivo",
+   "aliases": [],
+   "scene": "punk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 0,
+    "folk": 0,
+    "prog": 0
+   },
+   "branches": [
+    "77 punk",
+    "college & modern punk",
+    "alternative rock"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 0,
+    "punk": 3,
+    "metal": 1,
+    "folk": 0,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "rock"
+   ],
+   "openness": 1,
+   "vibes": [
+    "rowdy",
+    "singalong",
+    "heritage"
+   ],
+   "knownIn": [
+    "hr",
+    "rs",
+    "ba"
+   ],
+   "era": {
+    "activeFrom": 1987,
+    "activeTo": 2022,
+    "stillActive": false,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "holly humberstone",
+   "name": "Holly Humberstone",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 2,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "modern indie folk",
+    "melancholic indie"
+   ],
+   "soundLeaning": 7,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 2,
+    "rock": 2,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "folk"
+   ],
+   "openness": 2,
+   "vibes": [
+    "late_night",
+    "buzz",
+    "singalong"
+   ],
+   "knownIn": [
+    "gb"
+   ],
+   "era": {
+    "activeFrom": 2019,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "hoshi",
+   "name": "Hoshi",
+   "aliases": [],
+   "scene": "pop",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "branches": [
+    "modern pop",
+    "big ballads",
+    "troubadours"
+   ],
+   "soundLeaning": 8,
+   "stature": 3,
+   "acclaim": 1,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 2,
+    "prog": 0
+   },
+   "crossScene": [
+    "indie",
+    "folk"
+   ],
+   "openness": 1,
+   "vibes": [
+    "mainstream",
+    "singalong"
+   ],
+   "knownIn": [
+    "fr"
+   ],
+   "era": {
+    "activeFrom": 2014,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "medium",
+   "notes": "",
+   "source": "batch-03"
+  },
+  {
+   "key": "idan raichel project",
+   "name": "Idan Raichel Project",
+   "aliases": [],
+   "scene": "folk",
+   "tier": "established_alternative",
+   "affinities": {
+    "indie": 0,
+    "rock": 0,
+    "pop": 2,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 1
+   },
+   "branches": [
+    "funk pop",
+    "chamber folk",
+    "avant & fusion"
+   ],
+   "soundLeaning": 5,
+   "stature": 3,
+   "acclaim": 2,
+   "credibility": {
+    "indie": 1,
+    "rock": 2,
+    "pop": 3,
+    "punk": 0,
+    "metal": 0,
+    "folk": 3,
+    "prog": 2
+   },
+   "crossScene": [
+    "indie",
+    "pop",
+    "prog"
+   ],
+   "openness": 3,
+   "vibes": [
+    "roots",
+    "chilled",
+    "singalong"
+   ],
+   "knownIn": [
+    "il"
+   ],
+   "era": {
+    "activeFrom": 2002,
+    "activeTo": null,
+    "stillActive": true,
+    "breaks": [],
+    "reunions": []
+   },
+   "confidence": "high",
+   "notes": "Global folk fusion and Hebrew mainstream pop.",
+   "source": "batch-03"
   }
  ]
 }

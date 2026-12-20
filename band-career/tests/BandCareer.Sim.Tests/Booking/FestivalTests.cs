@@ -77,6 +77,36 @@ namespace BandCareer.Sim.Tests
             Assert.That(c.Poster(s, f.Id, 2003).Days.SelectMany(d => d.Stages).SelectMany(st => st.Keys), Does.Not.Contain(main.Keys[0]), "inactive acts never play");
         }
 
+        [Test]
+        public void NoActPlaysTwoFestivalsOnTheSameDate()
+        {
+            var (w, c, s) = Band();
+            int shared = 0;
+            for (int year = 2003; year <= 2004; year++)
+            {
+                var seen = new System.Collections.Generic.Dictionary<(string, int), string>();
+                foreach (var f in w.Festivals)
+                    foreach (var day in c.Poster(s, f.Id, year).Days)
+                        foreach (var key in day.Stages.SelectMany(st => st.Keys).Where(k => k != null).Distinct())
+                        {
+                            Assert.That(seen.TryGetValue((key, day.Date.Day), out var other), Is.False, key + " at " + f.Id + " and " + other + " on " + day.Date);
+                            seen[(key, day.Date.Day)] = f.Id;
+                        }
+
+                var byAct = seen.Keys.GroupBy(k => k.Item1);
+                shared += byAct.Count(g => g.Select(k => seen[k]).Distinct().Count() > 1);
+            }
+
+            Assert.That(shared, Is.GreaterThan(0), "acts still play more than one festival a summer, on different dates");
+
+            // An act on tour with the band that night isn't on a festival bill.
+            var f2 = w.Festival("download");
+            var e = c.NextEdition(s, f2.Id);
+            var top = c.Poster(s, f2.Id, e.Year).Days[0].Stages[0].Keys[0];
+            s.Bookings.Add(new Booking { Id = s.TakeId(), VenueId = w.City.Venues[0].Id, Date = e.First, Status = BookingStatus.Booked, Supporting = top });
+            Assert.That(c.Poster(s, f2.Id, e.Year).Days[0].Stages.SelectMany(st => st.Keys), Does.Not.Contain(top));
+        }
+
         private static string JsonOf(object o) => Newtonsoft.Json.JsonConvert.SerializeObject(o);
 
         [Test]

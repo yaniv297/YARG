@@ -75,8 +75,37 @@ namespace BandCareer.Sim
         /// The bigger stages bill real acts active that year; the club and discovery stages, and any slot left over, are local
         /// bands. The band appears where it is booked.
         /// </summary>
-        public FestivalPoster Poster(CareerState state, string festivalId, int year)
+        public FestivalPoster Poster(CareerState state, string festivalId, int year) => Poster(state, festivalId, year, new Dictionary<string, FestivalPoster>());
+
+        /// <summary>Which festival picks its acts first when two share a date: the bigger, then by id.</summary>
+        private static bool PicksFirst(FestivalDef a, FestivalDef b) =>
+            a.DailyAttendance != b.DailyAttendance ? a.DailyAttendance > b.DailyAttendance : string.CompareOrdinal(a.Id, b.Id) < 0;
+
+        /// <summary>
+        /// Acts that can't play this edition on a date (2026-12-20: one festival per act on the same date): billed that day
+        /// at a festival that picks first, or on a tour date with the band.
+        /// </summary>
+        private HashSet<(string key, int day)> Elsewhere(CareerState state, FestivalEdition e, Dictionary<string, FestivalPoster> memo)
         {
+            var busy = new HashSet<(string, int)>();
+            var days = new HashSet<int>(e.Dates.Select(d => d.Day));
+            foreach (var b in state.Bookings.Where(b => b.Supporting != null && b.Status != BookingStatus.Cancelled && days.Contains(b.Date.Day)))
+                busy.Add((b.Supporting, b.Date.Day));
+            foreach (var g in World.Festivals.Where(g => g.Id != e.Festival.Id && PicksFirst(g, e.Festival)))
+            {
+                var ge = Edition(state, g.Id, e.Year);
+                if (!ge.Dates.Any(d => days.Contains(d.Day))) continue;
+                foreach (var day in Poster(state, g.Id, e.Year, memo).Days.Where(d => days.Contains(d.Date.Day)))
+                    foreach (var key in day.Stages.SelectMany(s => s.Keys).Where(k => k != null))
+                        busy.Add((key, day.Date.Day));
+            }
+
+            return busy;
+        }
+
+        private FestivalPoster Poster(CareerState state, string festivalId, int year, Dictionary<string, FestivalPoster> memo)
+        {
+            if (memo.TryGetValue(festivalId, out var known)) return known;
             var e = Edition(state, festivalId, year);
             var f = e.Festival;
             var rng = Rng.For(state.Seed, "festival-poster", festivalId, year);
@@ -94,7 +123,12 @@ namespace BandCareer.Sim
                     acts.Add((kv.Key, def, fit));
                 }
 
-            var chosen = acts.OrderByDescending(a => a.power).Take(realSlots)
+            // Acts billed elsewhere on every day of this one are out; for each one busy on some days, one more is drawn.
+            var busy = Elsewhere(state, e, memo);
+            var busyDays = busy.GroupBy(b => b.key).ToDictionary(g => g.Key, g => g.Count());
+            var ordered = acts.OrderByDescending(a => a.power).Where(a => !busyDays.TryGetValue(a.key, out int n) || n < e.Days).ToList();
+            int extra = ordered.Take(realSlots).Count(a => busyDays.ContainsKey(a.key));
+            var chosen = ordered.Take(realSlots + extra)
                 .Select(a => (a.key, a.def, power: (state.MusicWorld.Artists[a.key].Heat * 0.7 + a.def.Stature / 3.0 * 0.3)))
                 .OrderByDescending(a => a.power).ThenBy(a => a.key, StringComparer.Ordinal).ToList();
 
@@ -107,7 +141,8 @@ namespace BandCareer.Sim
                 });
 
             // The biggest acts go to the top lines first: every day's main stage headliner, then every day's second stage, and so on.
-            int next = 0;
+            // An act billed elsewhere that day goes to another of this festival's days, or makes way for the next one down.
+            var left = chosen.ToList();
             int lines = stages.Max(s => ActsOn(s.Kind));
             for (int line = 0; line < lines; line++)
                 for (int st = 0; st < stages.Count; st++)
@@ -115,10 +150,11 @@ namespace BandCareer.Sim
                     if (!RealActs(stages[st].Kind) || line >= ActsOn(stages[st].Kind)) continue;
                     foreach (var day in poster.Days)
                     {
-                        if (next >= chosen.Count) break;
-                        day.Stages[st].Acts[line] = chosen[next].def.Name;
-                        day.Stages[st].Keys[line] = chosen[next].key;
-                        next++;
+                        int k = left.FindIndex(a => !busy.Contains((a.key, day.Date.Day)));
+                        if (k < 0) continue;
+                        day.Stages[st].Acts[line] = left[k].def.Name;
+                        day.Stages[st].Keys[line] = left[k].key;
+                        left.RemoveAt(k);
                     }
                 }
 
@@ -146,6 +182,7 @@ namespace BandCareer.Sim
                 ps.Keys[ps.Band] = null;
             }
 
+            memo[festivalId] = poster;
             return poster;
         }
 

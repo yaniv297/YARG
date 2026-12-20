@@ -93,6 +93,7 @@ namespace BandCareer.Sim
                     VideoWeek(next);
                     RecordNews(next);
                     ChartWeek(next);
+                    RoadWeek(next);
                     YearEnd(next);
                     Letters.Week(this, next);
                     if (events) EventEngine.Monday(this, next, week, bd?.Add("events", 0));

@@ -23,6 +23,7 @@ namespace BandCareer.Sim
         public int SlotMinutes(CareerState state, Booking booking)
         {
             if (booking.Special != null && booking.Special.SetMinutes > 0) return booking.Special.SetMinutes;
+            if (booking.Supporting != null) return SupportTourMinutes; // the road: opening for a bigger act
             var venue = booking.VenueId != null ? World.City.Venue(booking.VenueId) : World.City.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
             if (venue == null) return 0;
             // A release show is the band's own night, and longer than usual.
@@ -64,7 +65,7 @@ namespace BandCareer.Sim
         }
 
         public Billing BillingOf(CareerState state, Booking booking) =>
-            booking.Special != null || booking.ReleaseShowFor.HasValue ? Billing.Own : BillingFor(Before(state, booking.Date, booking.Id));
+            booking.Supporting != null ? Billing.Support : booking.Special != null || booking.ReleaseShowFor.HasValue ? Billing.Own : BillingFor(Before(state, booking.Date, booking.Id));
 
         /// <summary>The bill a booking made now for this date would be on.</summary>
         public Billing BillingOf(CareerState state, GameDate date) => BillingFor(Before(state, date, null));
@@ -72,6 +73,9 @@ namespace BandCareer.Sim
         /// <summary>The other bands on that night, the main one last. Empty for the band's own show. Names only.</summary>
         public System.Collections.Generic.List<string> AlsoOn(CareerState state, string venueId, GameDate date, Billing billing)
         {
+            // The road: on a support date the act whose tour it is plays last.
+            var touring = state.Bookings.FirstOrDefault(b => b.Status != BookingStatus.Cancelled && b.VenueId == venueId && b.Date == date && b.Supporting != null);
+            if (touring != null) return new System.Collections.Generic.List<string> { ActName(touring.Supporting) };
             var bill = Letters.Bill(state.Seed, venueId, date, billing == Billing.Opening ? 2 : billing == Billing.Support ? 1 : 0);
             // S4 world part 1: a local band that invited the band to play is on that night's bill, as the main band when the band
             // opens or supports, before it when the band is the main one.

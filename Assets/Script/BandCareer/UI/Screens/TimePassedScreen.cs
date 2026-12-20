@@ -34,7 +34,7 @@ namespace BandCareer.Game.UI
             _story = CareerBigNews.Since(before);
             // Not on the night of a gig: the gig is the thing to do.
             // Nor when somebody's waiting on an answer: that's the thing to do.
-            _nudge = result.BookingId == null && OfferScreen.Waiting.Count == 0 ? CareerNudges.Pick() : null;
+            _nudge = result.BookingId == null && OfferScreen.Waiting.Count == 0 && RoadOfferScreen.Waiting.Count == 0 ? CareerNudges.Pick() : null;
         }
 
         private bool Done => _shown >= _result.DaysAdvanced;
@@ -157,6 +157,8 @@ namespace BandCareer.Game.UI
                 yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Replace(CareerAlbums.IsAlbum(r) ? PromoteScreen.ForRecord(r.Id) : new PromoteScreen(r.ASide)));
             if (OfferScreen.Waiting.FirstOrDefault() is Offer waiting)
                 yield return new CareerButton(MenuAction.Orange, "AnswerOffer", () => { Host.Back(); Host.Go(new OfferScreen(waiting.Id)); });
+            else if (RoadOfferScreen.Waiting.FirstOrDefault() is RoadOffer road)
+                yield return new CareerButton(MenuAction.Orange, "AnswerOffer", () => { Host.Back(); Host.Go(new RoadOfferScreen(road.Id)); });
             else if (_nudge != null) yield return new CareerButton(MenuAction.Orange, _nudge.ButtonKey, () => { Host.Back(); _nudge.Open(Host); });
             if (News.Count > 0) yield return new CareerButton(MenuAction.Yellow, "ReadInbox", () => Host.Replace(new InboxScreen()));
             if (_result.Reason == StopReason.WeekPassed) yield return new CareerButton(MenuAction.Start, "AnotherWeek", Host.ContinueTime);
@@ -171,6 +173,7 @@ namespace BandCareer.Game.UI
             else if (_story != null) Host.Replace(new BigNewsScreen(_story));
             // What needs an answer comes up by itself; otherwise the inbox, when anything came in.
             else if (OfferScreen.Waiting.FirstOrDefault() is Offer waiting) Host.Replace(new OfferScreen(waiting.Id));
+            else if (RoadOfferScreen.Waiting.FirstOrDefault() is RoadOffer road) Host.Replace(new RoadOfferScreen(road.Id));
             else if (News.Count > 0) Host.Replace(new InboxScreen());
             else Host.Back();
         }

@@ -208,6 +208,18 @@ namespace BandCareer.Sim
                 raw.Add(curious);
             }
 
+            // ---- the road: opening for a bigger act, its crowd fills the place. New to the band, all of them. ----
+            var supporting = state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venue.Id && b.Date == date && b.Supporting != null);
+            if (supporting != null)
+            {
+                var act = world.RealArtist(supporting.Supporting);
+                string sceneId = act?.Scene != null && world.Scenes.Any(x => x.Id == act.Scene) ? act.Scene : world.Scenes[0].Id;
+                double theirs = Math.Max(0, venue.Capacity * Career.HeadlinerFill - raw.Sum());
+                bd.Add("there for " + (act?.Name ?? "the main act"), theirs);
+                demand.Add(new CrowdSegment { SceneId = sceneId, Group = CrowdGroup.Curious });
+                raw.Add(theirs);
+            }
+
             // ---- noise ----
             double noise = 1;
             if (!forecast) noise = 1 + Rng.For(state.Seed, "attendance", venue.Id, date.Day).Signed(a.AttendanceNoise);

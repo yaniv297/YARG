@@ -84,6 +84,8 @@ namespace BandCareer.Sim
         public List<StudioSession> StudioSessions = new List<StudioSession>();
         /// <summary>The road: tours the band has booked, as a whole (its dates are ordinary bookings carrying the tour's id).</summary>
         public List<Tour> Tours = new List<Tour>();
+        /// <summary>The road: invitations from promoters in other cities and support slots on bigger acts' tours.</summary>
+        public List<RoadOffer> RoadOffers = new List<RoadOffer>();
         /// <summary>
         /// song key -> the band's usual take, drawn before a studio session and fixed (no reroll on reload or on a later
         /// session). Dropped once the song is recorded.
@@ -315,11 +317,13 @@ namespace BandCareer.Sim
         public int? ReleaseShowFor;
         /// <summary>The tour this date is part of. Null on any other gig.</summary>
         public int? TourId;
+        /// <summary>The act the band is opening for on its tour (the act's key). Null on any other gig.</summary>
+        public string Supporting;
 
         internal Booking Copy() => new Booking
         {
             Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(), PromoSpend = PromoSpend,
-            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor, TourId = TourId,
+            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor, TourId = TourId, Supporting = Supporting,
         };
     }
 
@@ -393,17 +397,60 @@ namespace BandCareer.Sim
         public int? ReleaseId;
         /// <summary>S4: the event, the person (cast id) and the venue a message is about, so the inbox can open their histories.</summary>
         public int? EventId;
+        /// <summary>The road offer it is about, if any.</summary>
+        public int? RoadOfferId;
         public int? PersonId;
         public string VenueId;
 
         internal Message Copy() => new Message
         {
             Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId, RecordingId = RecordingId, ReleaseId = ReleaseId,
-            EventId = EventId, PersonId = PersonId, VenueId = VenueId,
+            EventId = EventId, PersonId = PersonId, VenueId = VenueId, RoadOfferId = RoadOfferId,
         };
     }
 
     /// <summary>The days of one studio session (S2 singles: today and tomorrow; S3: about a day per track).</summary>
+    public static class RoadOfferKinds
+    {
+        /// <summary>A promoter in another city asks the band to headline one night there.</summary>
+        public const string Invite = "invite";
+        /// <summary>A bigger act asks the band to open on its tour.</summary>
+        public const string Support = "support";
+    }
+
+    /// <summary>An offer from the road, waiting for an answer (the road, step three).</summary>
+    public sealed class RoadOffer
+    {
+        public int Id;
+        public string Kind;
+        /// <summary>The act whose tour it is (support), else null.</summary>
+        public string ArtistKey;
+        public List<RoadOfferDate> Dates = new List<RoadOfferDate>();
+        public GameDate Offered;
+        public GameDate Closes;
+        public OfferStatus Status;
+        public int? TourId;
+
+        public bool IsOpen => Status == OfferStatus.Open;
+
+        internal RoadOffer Copy() => new RoadOffer
+        {
+            Id = Id, Kind = Kind, ArtistKey = ArtistKey, Dates = StateCopy.List(Dates, d => d?.Copy()), Offered = Offered, Closes = Closes, Status = Status, TourId = TourId,
+        };
+    }
+
+    public sealed class RoadOfferDate
+    {
+        public GameDate Date;
+        public string VenueId;
+        /// <summary>What the band pays to get there (the drive and a bed), in the deal's costs.</summary>
+        public int Travel;
+        /// <summary>What the band is paid for the night (support), else 0.</summary>
+        public int Fee;
+
+        internal RoadOfferDate Copy() => (RoadOfferDate) MemberwiseClone();
+    }
+
     /// <summary>A run of away dates booked together. The band is away from its first date to its last, rest days included.</summary>
     public sealed class Tour
     {

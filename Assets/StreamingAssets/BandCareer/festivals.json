@@ -1,0 +1,2568 @@
+{
+ "format": 1,
+ "festivals": [
+  {
+   "id": "glastonbury",
+   "name": "Glastonbury Festival",
+   "country": "GB",
+   "region": "Somerset, South West England",
+   "place": "Pilton",
+   "lat": 51.155,
+   "lon": -2.587,
+   "months": [
+    6
+   ],
+   "days": 5,
+   "dailyAttendance": 210000,
+   "identity": "The biggest greenfield festival in the world, on a dairy farm. Everyone goes, from pop fans to folk lifers, and a Pyramid Stage set can define a career.",
+   "vibes": [
+    "connoisseur",
+    "mainstream",
+    "party",
+    "late_night"
+   ],
+   "sceneMix": {
+    "pop": 0.23,
+    "rock": 0.21,
+    "indie": 0.27,
+    "folk": 0.15,
+    "punk": 0.06,
+    "metal": 0.02,
+    "prog": 0.06
+   },
+   "stages": [
+    {
+     "id": "pyramid-stage",
+     "name": "Pyramid Stage",
+     "kind": "main",
+     "capacity": 100000
+    },
+    {
+     "id": "other-stage",
+     "name": "Other Stage",
+     "kind": "second",
+     "capacity": 50000
+    },
+    {
+     "id": "west-holts",
+     "name": "West Holts",
+     "kind": "specialist",
+     "capacity": 25000
+    },
+    {
+     "id": "woodsies",
+     "name": "Woodsies",
+     "kind": "tent",
+     "capacity": 15000
+    },
+    {
+     "id": "the-park-stage",
+     "name": "The Park Stage",
+     "kind": "specialist",
+     "capacity": 15000
+    },
+    {
+     "id": "acoustic-stage",
+     "name": "Acoustic Stage",
+     "kind": "specialist",
+     "capacity": 5000
+    },
+    {
+     "id": "avalon",
+     "name": "Avalon",
+     "kind": "tent",
+     "capacity": 5000
+    },
+    {
+     "id": "bbc-music-introducing-stage",
+     "name": "BBC Music Introducing Stage",
+     "kind": "discovery",
+     "capacity": 2000
+    },
+    {
+     "id": "left-field",
+     "name": "Left Field",
+     "kind": "club",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "coldplay",
+    "radiohead",
+    "oasis",
+    "arctic monkeys",
+    "muse",
+    "the killers",
+    "foo fighters",
+    "florence and the machine",
+    "the cure",
+    "paul mccartney",
+    "david bowie",
+    "the rolling stones",
+    "u2",
+    "bruce springsteen",
+    "blur",
+    "elton john",
+    "dua lipa",
+    "billie eilish",
+    "the who",
+    "neil young",
+    "pulp"
+   ],
+   "fitPool": [
+    "fontaines d c",
+    "idles",
+    "wet leg",
+    "sam fender",
+    "wolf alice",
+    "the national",
+    "elbow",
+    "lana del rey",
+    "haim",
+    "bon iver",
+    "michael kiwanuka",
+    "the last dinner party",
+    "noah kahan",
+    "kings of leon",
+    "self esteem"
+   ]
+  },
+  {
+   "id": "reading",
+   "name": "Reading Festival",
+   "country": "GB",
+   "region": "Berkshire, South East England",
+   "place": "Reading",
+   "lat": 51.464,
+   "lon": -0.986,
+   "months": [
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 87000,
+   "identity": "The late-August rite of passage for teenagers who just finished exams, twinned with Leeds on the same weekend. Rock and indie roots, now a loud mix of rock, pop-punk, pop and rap.",
+   "vibes": [
+    "party",
+    "rowdy",
+    "buzz",
+    "mainstream"
+   ],
+   "sceneMix": {
+    "pop": 0.2,
+    "rock": 0.26,
+    "indie": 0.24,
+    "folk": 0.02,
+    "punk": 0.16,
+    "metal": 0.08,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 90000
+    },
+    {
+     "id": "radio-1-nme-stage",
+     "name": "Radio 1 / NME Stage",
+     "kind": "second",
+     "capacity": 20000
+    },
+    {
+     "id": "festival-republic-stage",
+     "name": "Festival Republic Stage",
+     "kind": "tent",
+     "capacity": 8000
+    },
+    {
+     "id": "the-pit-lock-up-stage",
+     "name": "The Pit / Lock Up Stage",
+     "kind": "specialist",
+     "capacity": 5000
+    },
+    {
+     "id": "bbc-music-introducing-stage",
+     "name": "BBC Music Introducing Stage",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "nirvana",
+    "metallica",
+    "red hot chili peppers",
+    "foo fighters",
+    "arctic monkeys",
+    "muse",
+    "green day",
+    "blur",
+    "oasis",
+    "radiohead",
+    "the cure",
+    "rage against the machine",
+    "biffy clyro",
+    "kings of leon",
+    "the strokes",
+    "blink 182",
+    "fall out boy",
+    "the 1975",
+    "billie eilish",
+    "liam gallagher",
+    "bring me the horizon",
+    "sam fender",
+    "the smashing pumpkins",
+    "florence and the machine",
+    "fontaines d c"
+   ],
+   "fitPool": [
+    "royal blood",
+    "wolf alice",
+    "idles",
+    "yungblud",
+    "twenty one pilots",
+    "enter shikari",
+    "paramore",
+    "turnstile",
+    "sleep token",
+    "the last dinner party",
+    "bob vylan",
+    "wet leg"
+   ]
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds Festival",
+   "country": "GB",
+   "region": "West Yorkshire, Northern England",
+   "place": "Wetherby",
+   "lat": 53.873,
+   "lon": -1.394,
+   "months": [
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 75000,
+   "identity": "Reading's northern twin at Bramham Park, with the same bill on the same weekend in reverse order. A slightly rowdier campsite crowd.",
+   "vibes": [
+    "party",
+    "rowdy",
+    "buzz",
+    "mainstream"
+   ],
+   "sceneMix": {
+    "pop": 0.2,
+    "rock": 0.26,
+    "indie": 0.24,
+    "folk": 0.02,
+    "punk": 0.16,
+    "metal": 0.08,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 75000
+    },
+    {
+     "id": "radio-1-nme-stage",
+     "name": "Radio 1 / NME Stage",
+     "kind": "second",
+     "capacity": 18000
+    },
+    {
+     "id": "festival-republic-stage",
+     "name": "Festival Republic Stage",
+     "kind": "tent",
+     "capacity": 7000
+    },
+    {
+     "id": "the-pit-lock-up-stage",
+     "name": "The Pit / Lock Up Stage",
+     "kind": "specialist",
+     "capacity": 4000
+    },
+    {
+     "id": "bbc-music-introducing-stage",
+     "name": "BBC Music Introducing Stage",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "metallica",
+    "foo fighters",
+    "arctic monkeys",
+    "muse",
+    "green day",
+    "blur",
+    "radiohead",
+    "the cure",
+    "rage against the machine",
+    "biffy clyro",
+    "kings of leon",
+    "blink 182",
+    "the 1975",
+    "liam gallagher",
+    "guns n roses",
+    "bring me the horizon",
+    "florence and the machine"
+   ],
+   "fitPool": [
+    "royal blood",
+    "wolf alice",
+    "the reytons",
+    "courteeners",
+    "yungblud",
+    "enter shikari",
+    "bob vylan",
+    "english teacher",
+    "turnstile"
+   ]
+  },
+  {
+   "id": "download",
+   "name": "Download Festival",
+   "country": "GB",
+   "region": "Leicestershire, East Midlands",
+   "place": "Castle Donington",
+   "lat": 52.83,
+   "lon": -1.375,
+   "months": [
+    6
+   ],
+   "days": 4,
+   "dailyAttendance": 80000,
+   "identity": "Britain's home of rock and metal, on the old Monsters of Rock racetrack site. Black T-shirts, mud and a crowd that knows every word.",
+   "vibes": [
+    "heavy",
+    "singalong",
+    "heritage",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.02,
+    "rock": 0.3,
+    "indie": 0.03,
+    "folk": 0.0,
+    "punk": 0.15,
+    "metal": 0.45,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "apex",
+     "name": "Apex",
+     "kind": "main",
+     "capacity": 80000
+    },
+    {
+     "id": "opus",
+     "name": "Opus",
+     "kind": "second",
+     "capacity": 25000
+    },
+    {
+     "id": "avalanche",
+     "name": "Avalanche",
+     "kind": "tent",
+     "capacity": 8000
+    },
+    {
+     "id": "dogtooth",
+     "name": "Dogtooth",
+     "kind": "specialist",
+     "capacity": 4000
+    }
+   ],
+   "headlinerPool": [
+    "iron maiden",
+    "metallica",
+    "linkin park",
+    "black sabbath",
+    "system of a down",
+    "tool",
+    "guns n roses",
+    "my chemical romance",
+    "kiss",
+    "slipknot",
+    "def leppard",
+    "ac dc",
+    "rage against the machine",
+    "aerosmith",
+    "rammstein",
+    "avenged sevenfold",
+    "muse",
+    "biffy clyro",
+    "ozzy osbourne",
+    "bring me the horizon",
+    "queens of the stone age",
+    "fall out boy",
+    "green day",
+    "korn",
+    "sleep token"
+   ],
+   "fitPool": [
+    "ghost",
+    "gojira",
+    "architects",
+    "bullet for my valentine",
+    "parkway drive",
+    "trivium",
+    "spiritbox",
+    "mastodon",
+    "enter shikari",
+    "halestorm",
+    "electric callboy",
+    "bad omens",
+    "royal blood",
+    "volbeat"
+   ]
+  },
+  {
+   "id": "monsters-of-rock",
+   "name": "Monsters of Rock",
+   "country": "GB",
+   "region": "Leicestershire, East Midlands",
+   "place": "Castle Donington",
+   "lat": 52.83,
+   "lon": -1.375,
+   "months": [
+    8
+   ],
+   "days": 1,
+   "dailyAttendance": 70000,
+   "identity": "The original one-day hard rock and metal pilgrimage at Donington Park, a single stage and a field of denim. Download took over the site in 2003.",
+   "vibes": [
+    "heavy",
+    "heritage",
+    "singalong",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.5,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.0,
+    "metal": 0.45,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 100000
+    }
+   ],
+   "headlinerPool": [
+    "ac dc",
+    "zz top",
+    "ozzy osbourne",
+    "bon jovi",
+    "iron maiden",
+    "aerosmith",
+    "metallica",
+    "kiss",
+    "van halen",
+    "def leppard"
+   ],
+   "fitPool": [
+    "judas priest",
+    "saxon",
+    "motorhead",
+    "scorpions",
+    "thin lizzy",
+    "rush",
+    "deep purple",
+    "megadeth",
+    "guns n roses",
+    "thunder"
+   ]
+  },
+  {
+   "id": "bloodstock",
+   "name": "Bloodstock Open Air",
+   "country": "GB",
+   "region": "Derbyshire, East Midlands",
+   "place": "Walton-on-Trent",
+   "lat": 52.745,
+   "lon": -1.672,
+   "months": [
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 20000,
+   "identity": "The UK's independent metal festival, run by metal fans in a Derbyshire park. Friendly, heavy, and famous for giving unsigned bands a stage.",
+   "vibes": [
+    "heavy",
+    "connoisseur",
+    "rowdy"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.06,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.04,
+    "metal": 0.82,
+    "prog": 0.08
+   },
+   "stages": [
+    {
+     "id": "ronnie-james-dio-stage",
+     "name": "Ronnie James Dio Stage",
+     "kind": "main",
+     "capacity": 20000
+    },
+    {
+     "id": "sophie-lancaster-stage",
+     "name": "Sophie Lancaster Stage",
+     "kind": "tent",
+     "capacity": 3000
+    },
+    {
+     "id": "jagermeister-stage",
+     "name": "Jagermeister Stage",
+     "kind": "club",
+     "capacity": 800
+    },
+    {
+     "id": "new-blood-stage",
+     "name": "New Blood Stage",
+     "kind": "discovery",
+     "capacity": 600
+    }
+   ],
+   "headlinerPool": [
+    "judas priest",
+    "megadeth",
+    "slayer",
+    "behemoth",
+    "machine head",
+    "lamb of god",
+    "gojira",
+    "amon amarth",
+    "opeth",
+    "nightwish",
+    "trivium",
+    "mastodon",
+    "ghost",
+    "sabaton",
+    "parkway drive",
+    "scorpions",
+    "meshuggah",
+    "architects",
+    "mercyful fate",
+    "saxon",
+    "devin townsend",
+    "kreator",
+    "alice cooper"
+   ],
+   "fitPool": [
+    "heaven shall burn",
+    "arch enemy",
+    "testament",
+    "electric callboy",
+    "powerwolf",
+    "bloodywood",
+    "lorna shore",
+    "jinjer",
+    "dimmu borgir",
+    "wardruna"
+   ]
+  },
+  {
+   "id": "isle-of-wight",
+   "name": "Isle of Wight Festival",
+   "country": "GB",
+   "region": "Isle of Wight, South East England",
+   "place": "Newport",
+   "lat": 50.705,
+   "lon": -1.284,
+   "months": [
+    6
+   ],
+   "days": 4,
+   "dailyAttendance": 60000,
+   "identity": "An island festival with a famous 1970 past and a crowd that crosses on the ferry. Today it leans on big classic and pop-rock names with a nostalgic, sing-along feel.",
+   "vibes": [
+    "heritage",
+    "singalong",
+    "mainstream",
+    "family"
+   ],
+   "sceneMix": {
+    "pop": 0.3,
+    "rock": 0.34,
+    "indie": 0.22,
+    "folk": 0.05,
+    "punk": 0.05,
+    "metal": 0.01,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 60000
+    },
+    {
+     "id": "big-top",
+     "name": "Big Top",
+     "kind": "tent",
+     "capacity": 10000
+    },
+    {
+     "id": "this-feeling-stage",
+     "name": "This Feeling Stage",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "jimi hendrix",
+    "the who",
+    "the doors",
+    "bob dylan",
+    "david bowie",
+    "r e m",
+    "coldplay",
+    "foo fighters",
+    "the rolling stones",
+    "the police",
+    "neil young",
+    "paul mccartney",
+    "kings of leon",
+    "pearl jam",
+    "bruce springsteen",
+    "the stone roses",
+    "the killers",
+    "red hot chili peppers",
+    "fleetwood mac",
+    "blur",
+    "depeche mode",
+    "muse",
+    "pulp",
+    "green day",
+    "the cure"
+   ],
+   "fitPool": [
+    "stereophonics",
+    "snow patrol",
+    "kasabian",
+    "noel gallagher s high flying birds",
+    "the kooks",
+    "courteeners",
+    "keane",
+    "paolo nutini",
+    "madness",
+    "blossoms",
+    "wet leg"
+   ]
+  },
+  {
+   "id": "latitude",
+   "name": "Latitude Festival",
+   "country": "GB",
+   "region": "Suffolk, East of England",
+   "place": "Southwold",
+   "lat": 52.338,
+   "lon": 1.597,
+   "months": [
+    7
+   ],
+   "days": 4,
+   "dailyAttendance": 40000,
+   "identity": "A grown-up, middle-class weekend in a Suffolk park with pink sheep, comedy and theatre. Indie and pop on the music side, families on the lawns.",
+   "vibes": [
+    "family",
+    "connoisseur",
+    "chilled"
+   ],
+   "sceneMix": {
+    "pop": 0.26,
+    "rock": 0.1,
+    "indie": 0.42,
+    "folk": 0.14,
+    "punk": 0.03,
+    "metal": 0.0,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "obelisk-arena",
+     "name": "Obelisk Arena",
+     "kind": "main",
+     "capacity": 35000
+    },
+    {
+     "id": "bbc-radio-6-music-stage",
+     "name": "BBC Radio 6 Music Stage",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "sunrise-arena",
+     "name": "Sunrise Arena",
+     "kind": "tent",
+     "capacity": 3000
+    },
+    {
+     "id": "the-alcove",
+     "name": "The Alcove",
+     "kind": "discovery",
+     "capacity": 1500
+    },
+    {
+     "id": "lake-stage",
+     "name": "Lake Stage",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "franz ferdinand",
+    "sigur ros",
+    "interpol",
+    "pet shop boys",
+    "nick cave the bad seeds",
+    "florence and the machine",
+    "belle and sebastian",
+    "vampire weekend",
+    "the national",
+    "suede",
+    "bon iver",
+    "elbow",
+    "bloc party",
+    "kraftwerk",
+    "foals",
+    "lily allen",
+    "the black keys",
+    "alt j",
+    "portishead",
+    "noel gallagher s high flying birds",
+    "new order"
+   ],
+   "fitPool": [
+    "wet leg",
+    "wolf alice",
+    "haim",
+    "self esteem",
+    "the last dinner party",
+    "bombay bicycle club",
+    "arlo parks",
+    "keane",
+    "two door cinema club"
+   ]
+  },
+  {
+   "id": "end-of-the-road",
+   "name": "End of the Road",
+   "country": "GB",
+   "region": "Dorset / Wiltshire border, South West England",
+   "place": "Tollard Royal",
+   "lat": 50.952,
+   "lon": -2.077,
+   "months": [
+    8,
+    9
+   ],
+   "days": 4,
+   "dailyAttendance": 15000,
+   "identity": "A small, devoted festival for record-shop people in the Larmer Tree Gardens, with peacocks and a piano in the woods. Indie, folk and Americana, no big pop.",
+   "vibes": [
+    "connoisseur",
+    "roots",
+    "intimate",
+    "buzz"
+   ],
+   "sceneMix": {
+    "pop": 0.04,
+    "rock": 0.12,
+    "indie": 0.48,
+    "folk": 0.26,
+    "punk": 0.04,
+    "metal": 0.0,
+    "prog": 0.06
+   },
+   "stages": [
+    {
+     "id": "woods-stage",
+     "name": "Woods Stage",
+     "kind": "main",
+     "capacity": 10000
+    },
+    {
+     "id": "garden-stage",
+     "name": "Garden Stage",
+     "kind": "second",
+     "capacity": 5000
+    },
+    {
+     "id": "big-top",
+     "name": "Big Top",
+     "kind": "tent",
+     "capacity": 3000
+    },
+    {
+     "id": "talking-heads",
+     "name": "Talking Heads",
+     "kind": "discovery",
+     "capacity": 500
+    },
+    {
+     "id": "the-folly",
+     "name": "The Folly",
+     "kind": "club",
+     "capacity": 400
+    }
+   ],
+   "headlinerPool": [
+    "patti smith",
+    "beach house",
+    "the flaming lips"
+   ],
+   "fitPool": [
+    "big thief",
+    "fontaines d c",
+    "wilco",
+    "bill callahan",
+    "sharon van etten",
+    "kurt vile",
+    "black country new road",
+    "fleet foxes",
+    "aldous harding",
+    "the war on drugs",
+    "cate le bon",
+    "pixies"
+   ]
+  },
+  {
+   "id": "green-man",
+   "name": "Green Man",
+   "country": "GB",
+   "region": "Powys, Wales",
+   "place": "Crickhowell",
+   "lat": 51.86,
+   "lon": -3.18,
+   "months": [
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 25000,
+   "identity": "An independent Welsh festival in the Brecon Beacons, ending with the burning of a giant wicker Green Man. Indie, folk and psych, loved by serious fans and families alike.",
+   "vibes": [
+    "connoisseur",
+    "roots",
+    "family",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.06,
+    "rock": 0.12,
+    "indie": 0.44,
+    "folk": 0.26,
+    "punk": 0.05,
+    "metal": 0.0,
+    "prog": 0.07
+   },
+   "stages": [
+    {
+     "id": "mountain-stage",
+     "name": "Mountain Stage",
+     "kind": "main",
+     "capacity": 15000
+    },
+    {
+     "id": "far-out",
+     "name": "Far Out",
+     "kind": "tent",
+     "capacity": 5000
+    },
+    {
+     "id": "walled-garden",
+     "name": "Walled Garden",
+     "kind": "second",
+     "capacity": 4000
+    },
+    {
+     "id": "rising",
+     "name": "Rising",
+     "kind": "discovery",
+     "capacity": 1000
+    }
+   ],
+   "headlinerPool": [
+    "mogwai",
+    "van morrison",
+    "feist",
+    "pj harvey",
+    "fleet foxes",
+    "the war on drugs",
+    "idles",
+    "wolf alice",
+    "shame"
+   ],
+   "fitPool": [
+    "big thief",
+    "fontaines d c",
+    "michael kiwanuka",
+    "self esteem",
+    "kurt vile",
+    "khruangbin",
+    "cate le bon",
+    "black country new road",
+    "lankum",
+    "bonny light horseman"
+   ]
+  },
+  {
+   "id": "truck",
+   "name": "Truck Festival",
+   "country": "GB",
+   "region": "Oxfordshire, South East England",
+   "place": "Steventon",
+   "lat": 51.615,
+   "lon": -1.32,
+   "months": [
+    7
+   ],
+   "days": 4,
+   "dailyAttendance": 15000,
+   "identity": "A farm festival near Oxford that started with a stage on a truck trailer. Indie guitar bands, a young crowd and a cowshed stage.",
+   "vibes": [
+    "buzz",
+    "singalong",
+    "party"
+   ],
+   "sceneMix": {
+    "pop": 0.12,
+    "rock": 0.18,
+    "indie": 0.52,
+    "folk": 0.06,
+    "punk": 0.1,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "truck-stage",
+     "name": "Truck Stage",
+     "kind": "main",
+     "capacity": 12000
+    },
+    {
+     "id": "market-stage",
+     "name": "Market Stage",
+     "kind": "second",
+     "capacity": 4000
+    },
+    {
+     "id": "the-barn",
+     "name": "The Barn",
+     "kind": "club",
+     "capacity": 600
+    },
+    {
+     "id": "new-bands-tent-name-varies",
+     "name": "New bands tent (name varies)",
+     "kind": "discovery",
+     "capacity": 500
+    }
+   ],
+   "headlinerPool": [
+    "biffy clyro",
+    "the lemonheads",
+    "supergrass",
+    "teenage fanclub"
+   ],
+   "fitPool": [
+    "foals",
+    "blossoms",
+    "wolf alice",
+    "bombay bicycle club",
+    "two door cinema club",
+    "the vaccines",
+    "english teacher"
+   ]
+  },
+  {
+   "id": "arctangent",
+   "name": "ArcTanGent",
+   "country": "GB",
+   "region": "Somerset, South West England",
+   "place": "Compton Martin",
+   "lat": 51.322,
+   "lon": -2.682,
+   "months": [
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 6000,
+   "identity": "The festival for post-rock, math-rock and progressive metal, run by fans. No pop, no filler, and a crowd that watches every band.",
+   "vibes": [
+    "experimental",
+    "connoisseur",
+    "heavy",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.08,
+    "indie": 0.12,
+    "folk": 0.0,
+    "punk": 0.06,
+    "metal": 0.3,
+    "prog": 0.44
+   },
+   "stages": [
+    {
+     "id": "main-arc",
+     "name": "Main (Arc)",
+     "kind": "main",
+     "capacity": 6000
+    },
+    {
+     "id": "yohkai",
+     "name": "Yohkai",
+     "kind": "tent",
+     "capacity": 2500
+    },
+    {
+     "id": "bixler",
+     "name": "Bixler",
+     "kind": "tent",
+     "capacity": 1500
+    },
+    {
+     "id": "px3",
+     "name": "PX3",
+     "kind": "tent",
+     "capacity": 1000
+    },
+    {
+     "id": "bar-room",
+     "name": "Bar Room",
+     "kind": "club",
+     "capacity": 300
+    }
+   ],
+   "headlinerPool": [
+    "deafheaven",
+    "cult of luna",
+    "meshuggah",
+    "opeth",
+    "converge",
+    "heilung",
+    "devin townsend",
+    "explosions in the sky",
+    "mogwai",
+    "godspeed you black emperor",
+    "wardruna",
+    "primus",
+    "chelsea wolfe"
+   ],
+   "fitPool": [
+    "leprous",
+    "covet",
+    "sleep token",
+    "animals as leaders",
+    "alcest",
+    "mono"
+   ]
+  },
+  {
+   "id": "rebellion",
+   "name": "Rebellion Festival",
+   "country": "GB",
+   "region": "Lancashire, North West England",
+   "place": "Blackpool",
+   "lat": 53.816,
+   "lon": -3.05,
+   "months": [
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 7000,
+   "identity": "The world's biggest punk gathering, indoors at Blackpool's Victorian Winter Gardens. Mohicans, old punks and their kids, from 1977 legends to new bands.",
+   "vibes": [
+    "rowdy",
+    "heritage",
+    "connoisseur"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.08,
+    "indie": 0.04,
+    "folk": 0.04,
+    "punk": 0.8,
+    "metal": 0.04,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "empress-ballroom",
+     "name": "Empress Ballroom",
+     "kind": "main",
+     "capacity": 3000
+    },
+    {
+     "id": "opera-house",
+     "name": "Opera House",
+     "kind": "second",
+     "capacity": 2500
+    },
+    {
+     "id": "club-casbah",
+     "name": "Club Casbah",
+     "kind": "club",
+     "capacity": 600
+    },
+    {
+     "id": "almost-acoustic",
+     "name": "Almost Acoustic",
+     "kind": "specialist",
+     "capacity": 300
+    },
+    {
+     "id": "introducing-stage",
+     "name": "Introducing Stage",
+     "kind": "discovery",
+     "capacity": 300
+    }
+   ],
+   "headlinerPool": [
+    "buzzcocks",
+    "the damned"
+   ],
+   "fitPool": [
+    "rancid",
+    "bad religion",
+    "the interrupters",
+    "pennywise",
+    "dropkick murphys",
+    "bob vylan",
+    "amyl and the sniffers",
+    "the chats"
+   ]
+  },
+  {
+   "id": "cambridge-folk",
+   "name": "Cambridge Folk Festival",
+   "country": "GB",
+   "region": "Cambridgeshire, East of England",
+   "place": "Cambridge",
+   "lat": 52.187,
+   "lon": 0.166,
+   "months": [
+    7,
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 10000,
+   "identity": "One of the oldest folk festivals anywhere, in the grounds of Cherry Hinton Hall. A gentle, devoted crowd for folk, roots and singer-songwriters.",
+   "vibes": [
+    "roots",
+    "heritage",
+    "family",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.05,
+    "rock": 0.06,
+    "indie": 0.1,
+    "folk": 0.75,
+    "punk": 0.02,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "stage-1",
+     "name": "Stage 1",
+     "kind": "main",
+     "capacity": 8000
+    },
+    {
+     "id": "stage-2",
+     "name": "Stage 2",
+     "kind": "second",
+     "capacity": 2500
+    },
+    {
+     "id": "club-tent",
+     "name": "Club Tent",
+     "kind": "tent",
+     "capacity": 800
+    }
+   ],
+   "headlinerPool": [
+    "joan baez",
+    "emmylou harris",
+    "frank turner",
+    "mumford sons"
+   ],
+   "fitPool": [
+    "lankum",
+    "first aid kit",
+    "richard thompson",
+    "bellowhead"
+   ]
+  },
+  {
+   "id": "celtic-connections",
+   "name": "Celtic Connections",
+   "country": "GB",
+   "region": "Scotland",
+   "place": "Glasgow",
+   "lat": 55.865,
+   "lon": -4.252,
+   "months": [
+    1,
+    2
+   ],
+   "days": 18,
+   "dailyAttendance": 6000,
+   "identity": "Glasgow's winter festival of folk, roots and Celtic music across the city's concert halls and ballrooms. It brings the warmth in the darkest weeks of the year.",
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "heritage",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.04,
+    "rock": 0.04,
+    "indie": 0.08,
+    "folk": 0.82,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "glasgow-royal-concert-hall",
+     "name": "Glasgow Royal Concert Hall",
+     "kind": "main",
+     "capacity": 2400
+    },
+    {
+     "id": "barrowland-ballroom",
+     "name": "Barrowland Ballroom",
+     "kind": "club",
+     "capacity": 1900
+    },
+    {
+     "id": "old-fruitmarket",
+     "name": "Old Fruitmarket",
+     "kind": "second",
+     "capacity": 1000
+    },
+    {
+     "id": "city-halls",
+     "name": "City Halls",
+     "kind": "specialist",
+     "capacity": 1000
+    },
+    {
+     "id": "oran-mor",
+     "name": "Oran Mor",
+     "kind": "club",
+     "capacity": 300
+    },
+    {
+     "id": "danny-kyle-open-stage",
+     "name": "Danny Kyle Open Stage",
+     "kind": "discovery",
+     "capacity": 200
+    }
+   ],
+   "headlinerPool": [
+    "capercaillie"
+   ],
+   "fitPool": [
+    "lankum",
+    "talisk",
+    "the mary wallopers"
+   ]
+  },
+  {
+   "id": "trnsmt",
+   "name": "TRNSMT",
+   "country": "GB",
+   "region": "Scotland",
+   "place": "Glasgow",
+   "lat": 55.85,
+   "lon": -4.236,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 50000,
+   "identity": "A city-centre festival on Glasgow Green that replaced T in the Park as Scotland's big summer show. Massive Scottish singalongs for indie and pop.",
+   "vibes": [
+    "singalong",
+    "party",
+    "mainstream",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.34,
+    "rock": 0.22,
+    "indie": 0.36,
+    "folk": 0.04,
+    "punk": 0.04,
+    "metal": 0.0,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 50000
+    },
+    {
+     "id": "river-stage",
+     "name": "River Stage",
+     "kind": "second",
+     "capacity": 8000
+    },
+    {
+     "id": "king-tut-s-stage",
+     "name": "King Tut's Stage",
+     "kind": "tent",
+     "capacity": 3000
+    }
+   ],
+   "headlinerPool": [
+    "radiohead",
+    "kasabian",
+    "biffy clyro",
+    "the killers",
+    "arctic monkeys",
+    "liam gallagher",
+    "paolo nutini",
+    "sam fender",
+    "pulp"
+   ],
+   "fitPool": [
+    "the snuts",
+    "courteeners",
+    "the reytons",
+    "fontaines d c",
+    "wolf alice",
+    "blossoms",
+    "catfish and the bottlemen",
+    "twin atlantic",
+    "the kooks"
+   ]
+  },
+  {
+   "id": "t-in-the-park",
+   "name": "T in the Park",
+   "country": "GB",
+   "region": "Perth and Kinross, Scotland",
+   "place": "Kinross",
+   "lat": 56.207,
+   "lon": -3.46,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 70000,
+   "identity": "Scotland's giant camping festival on a disused airfield, loud, wet and famous for its crowds. It ended in 2016 after moving to Strathallan Castle.",
+   "vibes": [
+    "party",
+    "singalong",
+    "mainstream",
+    "rowdy"
+   ],
+   "sceneMix": {
+    "pop": 0.26,
+    "rock": 0.28,
+    "indie": 0.32,
+    "folk": 0.02,
+    "punk": 0.08,
+    "metal": 0.02,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 70000
+    },
+    {
+     "id": "radio-1-nme-stage",
+     "name": "Radio 1 / NME Stage",
+     "kind": "second",
+     "capacity": 20000
+    },
+    {
+     "id": "king-tut-s-wah-wah-tent",
+     "name": "King Tut's Wah Wah Tent",
+     "kind": "tent",
+     "capacity": 8000
+    },
+    {
+     "id": "t-break",
+     "name": "T Break",
+     "kind": "discovery",
+     "capacity": 1000
+    }
+   ],
+   "headlinerPool": [
+    "radiohead",
+    "pulp",
+    "r e m",
+    "coldplay",
+    "rage against the machine",
+    "muse",
+    "eminem",
+    "kasabian",
+    "arctic monkeys",
+    "foo fighters",
+    "the stone roses",
+    "the killers",
+    "mumford sons",
+    "biffy clyro",
+    "the libertines",
+    "noel gallagher s high flying birds",
+    "red hot chili peppers"
+   ],
+   "fitPool": [
+    "oasis",
+    "snow patrol",
+    "franz ferdinand",
+    "primal scream",
+    "paolo nutini",
+    "stereophonics",
+    "twin atlantic",
+    "manic street preachers"
+   ]
+  },
+  {
+   "id": "cropredy",
+   "name": "Fairport's Cropredy Convention",
+   "country": "GB",
+   "region": "Oxfordshire, South East England",
+   "place": "Cropredy",
+   "lat": 52.115,
+   "lon": -1.312,
+   "months": [
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 20000,
+   "identity": "Fairport Convention's own annual gathering in a sloping field by a canal. One stage, folk-rock veterans and a loyal crowd with camping chairs.",
+   "vibes": [
+    "roots",
+    "heritage",
+    "family",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.06,
+    "rock": 0.28,
+    "indie": 0.04,
+    "folk": 0.56,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.06
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 20000
+    }
+   ],
+   "headlinerPool": [
+    "fairport convention",
+    "richard thompson",
+    "steeleye span"
+   ],
+   "fitPool": [
+    "bellowhead"
+   ]
+  },
+  {
+   "id": "ramblin-man",
+   "name": "Ramblin' Man Fair",
+   "country": "GB",
+   "region": "Kent, South East England",
+   "place": "Maidstone",
+   "lat": 51.267,
+   "lon": 0.541,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 15000,
+   "identity": "A classic rock, prog, blues and outlaw country weekend in Mote Park, made with Classic Rock and Prog magazines. Older crowd, long solos.",
+   "vibes": [
+    "heritage",
+    "roots",
+    "virtuoso",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.56,
+    "indie": 0.0,
+    "folk": 0.06,
+    "punk": 0.0,
+    "metal": 0.08,
+    "prog": 0.3
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 15000
+    },
+    {
+     "id": "prog-in-the-park",
+     "name": "Prog in the Park",
+     "kind": "specialist",
+     "capacity": 3000
+    },
+    {
+     "id": "rising-stage",
+     "name": "Rising Stage",
+     "kind": "discovery",
+     "capacity": 1000
+    }
+   ],
+   "headlinerPool": [
+    "foreigner",
+    "airbourne"
+   ],
+   "fitPool": [
+    "thunder",
+    "marillion",
+    "camel",
+    "steve hackett",
+    "europe",
+    "rival sons",
+    "big big train",
+    "haken",
+    "joe bonamassa"
+   ]
+  },
+  {
+   "id": "sonisphere-uk",
+   "name": "Sonisphere UK",
+   "country": "GB",
+   "region": "Hertfordshire, East of England",
+   "place": "Knebworth",
+   "lat": 51.872,
+   "lon": -0.216,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 60000,
+   "identity": "A touring metal festival that brought the Big Four to Knebworth Park in 2011. Short-lived but big.",
+   "vibes": [
+    "heavy",
+    "singalong",
+    "heritage",
+    "theatrical"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.25,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.05,
+    "metal": 0.65,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "apollo-stage",
+     "name": "Apollo Stage",
+     "kind": "main",
+     "capacity": 60000
+    },
+    {
+     "id": "saturn-stage",
+     "name": "Saturn Stage",
+     "kind": "second",
+     "capacity": 15000
+    }
+   ],
+   "headlinerPool": [
+    "metallica",
+    "linkin park",
+    "iron maiden",
+    "rammstein",
+    "slipknot",
+    "biffy clyro",
+    "slayer",
+    "megadeth",
+    "anthrax"
+   ],
+   "fitPool": [
+    "mastodon",
+    "gojira",
+    "avenged sevenfold",
+    "bullet for my valentine",
+    "machine head",
+    "alice cooper",
+    "limp bizkit",
+    "korn",
+    "trivium",
+    "opeth"
+   ]
+  },
+  {
+   "id": "bst-hyde-park",
+   "name": "BST Hyde Park",
+   "country": "GB",
+   "region": "Greater London",
+   "place": "London",
+   "lat": 51.507,
+   "lon": -0.165,
+   "months": [
+    6,
+    7
+   ],
+   "days": 1,
+   "dailyAttendance": 65000,
+   "identity": "A run of one-day stadium-size shows in Hyde Park, each built around one giant headliner. Every day has its own crowd.",
+   "vibes": [
+    "mainstream",
+    "singalong",
+    "heritage"
+   ],
+   "sceneMix": {
+    "pop": 0.4,
+    "rock": 0.38,
+    "indie": 0.16,
+    "folk": 0.04,
+    "punk": 0.02,
+    "metal": 0.0,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "great-oak-stage",
+     "name": "Great Oak Stage",
+     "kind": "main",
+     "capacity": 65000
+    },
+    {
+     "id": "second-stage-name-varies-by-year",
+     "name": "Second stage (name varies by year)",
+     "kind": "second",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [
+    "the rolling stones",
+    "black sabbath",
+    "neil young",
+    "the who",
+    "blur",
+    "green day",
+    "the killers",
+    "eric clapton",
+    "pearl jam",
+    "elton john",
+    "guns n roses",
+    "bruce springsteen",
+    "stevie nicks"
+   ],
+   "fitPool": [
+    "foo fighters",
+    "coldplay",
+    "kings of leon",
+    "florence and the machine",
+    "mumford sons",
+    "noah kahan",
+    "stereophonics",
+    "paul mccartney",
+    "olivia rodrigo",
+    "sam fender"
+   ]
+  },
+  {
+   "id": "all-points-east",
+   "name": "All Points East",
+   "country": "GB",
+   "region": "Greater London",
+   "place": "London",
+   "lat": 51.536,
+   "lon": -0.039,
+   "months": [
+    5,
+    8
+   ],
+   "days": 6,
+   "dailyAttendance": 40000,
+   "identity": "A run of one-day shows in Victoria Park, east London, with indie, alternative and electronic headliners. A cool city crowd, no camping.",
+   "vibes": [
+    "connoisseur",
+    "buzz",
+    "party"
+   ],
+   "sceneMix": {
+    "pop": 0.2,
+    "rock": 0.12,
+    "indie": 0.52,
+    "folk": 0.06,
+    "punk": 0.06,
+    "metal": 0.0,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "east-stage",
+     "name": "East Stage",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "west-stage",
+     "name": "West Stage",
+     "kind": "second",
+     "capacity": 8000
+    }
+   ],
+   "headlinerPool": [
+    "the xx",
+    "lcd soundsystem",
+    "the strokes",
+    "gorillaz",
+    "massive attack"
+   ],
+   "fitPool": [
+    "fontaines d c",
+    "idles",
+    "the national",
+    "bloc party",
+    "interpol",
+    "wet leg",
+    "bombay bicycle club",
+    "haim",
+    "arlo parks",
+    "jungle",
+    "wolf alice",
+    "black midi"
+   ]
+  },
+  {
+   "id": "great-escape",
+   "name": "The Great Escape",
+   "country": "GB",
+   "region": "East Sussex, South East England",
+   "place": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 20000,
+   "identity": "The UK's big new-music showcase: hundreds of new bands in Brighton's clubs, pubs and churches, watched by fans and industry scouts. Everyone is a discovery act.",
+   "vibes": [
+    "buzz",
+    "connoisseur"
+   ],
+   "sceneMix": {
+    "pop": 0.26,
+    "rock": 0.1,
+    "indie": 0.44,
+    "folk": 0.08,
+    "punk": 0.1,
+    "metal": 0.01,
+    "prog": 0.01
+   },
+   "stages": [
+    {
+     "id": "concorde-2",
+     "name": "Concorde 2",
+     "kind": "club",
+     "capacity": 600
+    },
+    {
+     "id": "chalk",
+     "name": "Chalk",
+     "kind": "club",
+     "capacity": 800
+    },
+    {
+     "id": "komedia",
+     "name": "Komedia",
+     "kind": "club",
+     "capacity": 400
+    },
+    {
+     "id": "the-old-market",
+     "name": "The Old Market",
+     "kind": "club",
+     "capacity": 500
+    },
+    {
+     "id": "beach-stage-free",
+     "name": "Beach stage (free)",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "english teacher",
+    "the last dinner party",
+    "wet leg",
+    "sprints",
+    "fat dog",
+    "lambrini girls",
+    "cmat",
+    "getdown services",
+    "chalk",
+    "kneecap"
+   ]
+  },
+  {
+   "id": "kendal-calling",
+   "name": "Kendal Calling",
+   "country": "GB",
+   "region": "Cumbria, North West England",
+   "place": "Penrith",
+   "lat": 54.625,
+   "lon": -2.735,
+   "months": [
+    7,
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 35000,
+   "identity": "A Lake District festival in Lowther Deer Park, fancy dress and northern indie anthems. Big on Britpop and Madchester heroes.",
+   "vibes": [
+    "singalong",
+    "party",
+    "family",
+    "heritage"
+   ],
+   "sceneMix": {
+    "pop": 0.26,
+    "rock": 0.22,
+    "indie": 0.42,
+    "folk": 0.04,
+    "punk": 0.04,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 35000
+    },
+    {
+     "id": "calling-out",
+     "name": "Calling Out",
+     "kind": "second",
+     "capacity": 6000
+    },
+    {
+     "id": "tim-peaks-diner",
+     "name": "Tim Peaks Diner",
+     "kind": "club",
+     "capacity": 500
+    },
+    {
+     "id": "woodlands",
+     "name": "Woodlands",
+     "kind": "discovery",
+     "capacity": 1000
+    }
+   ],
+   "headlinerPool": [
+    "blondie",
+    "primal scream",
+    "the libertines",
+    "catfish and the bottlemen",
+    "manic street preachers",
+    "courteeners",
+    "stereophonics",
+    "supergrass",
+    "kasabian",
+    "royal blood",
+    "blossoms",
+    "noel gallagher s high flying birds",
+    "paolo nutini",
+    "kaiser chiefs",
+    "biffy clyro",
+    "wolf alice",
+    "two door cinema club",
+    "the kooks"
+   ],
+   "fitPool": [
+    "the reytons",
+    "the lathums",
+    "the snuts",
+    "sea girls",
+    "elbow",
+    "fontaines d c"
+   ]
+  },
+  {
+   "id": "tramlines",
+   "name": "Tramlines",
+   "country": "GB",
+   "region": "South Yorkshire, Northern England",
+   "place": "Sheffield",
+   "lat": 53.405,
+   "lon": -1.502,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 40000,
+   "identity": "Sheffield's city festival in Hillsborough Park, proud of the city's bands. Indie anthems and a home-town crowd.",
+   "vibes": [
+    "singalong",
+    "party",
+    "heritage"
+   ],
+   "sceneMix": {
+    "pop": 0.26,
+    "rock": 0.22,
+    "indie": 0.42,
+    "folk": 0.05,
+    "punk": 0.05,
+    "metal": 0.0,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "t-other-stage",
+     "name": "T'Other Stage",
+     "kind": "second",
+     "capacity": 6000
+    },
+    {
+     "id": "library-stage",
+     "name": "Library Stage",
+     "kind": "discovery",
+     "capacity": 800
+    }
+   ],
+   "headlinerPool": [
+    "echo the bunnymen",
+    "the libertines",
+    "primal scream",
+    "stereophonics",
+    "noel gallagher s high flying birds",
+    "two door cinema club",
+    "courteeners",
+    "royal blood",
+    "supergrass",
+    "sam fender",
+    "kasabian",
+    "paolo nutini",
+    "snow patrol",
+    "pulp",
+    "the reytons",
+    "wolf alice"
+   ],
+   "fitPool": [
+    "arctic monkeys",
+    "self esteem",
+    "the lathums",
+    "blossoms",
+    "the snuts",
+    "sea girls",
+    "kaiser chiefs",
+    "bombay bicycle club"
+   ]
+  },
+  {
+   "id": "2000trees",
+   "name": "2000trees",
+   "country": "GB",
+   "region": "Gloucestershire, South West England",
+   "place": "Withington",
+   "lat": 51.845,
+   "lon": -1.955,
+   "months": [
+    7
+   ],
+   "days": 4,
+   "dailyAttendance": 15000,
+   "identity": "An independent festival in the Cotswolds for alternative rock, punk and post-hardcore, started by six friends. Friendly, sweaty and loyal.",
+   "vibes": [
+    "rowdy",
+    "buzz",
+    "heavy",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.02,
+    "rock": 0.3,
+    "indie": 0.22,
+    "folk": 0.06,
+    "punk": 0.26,
+    "metal": 0.1,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 15000
+    },
+    {
+     "id": "the-axiom",
+     "name": "The Axiom",
+     "kind": "tent",
+     "capacity": 4000
+    },
+    {
+     "id": "the-cave",
+     "name": "The Cave",
+     "kind": "tent",
+     "capacity": 2500
+    },
+    {
+     "id": "the-forest",
+     "name": "The Forest",
+     "kind": "specialist",
+     "capacity": 800
+    }
+   ],
+   "headlinerPool": [
+    "frank turner",
+    "refused",
+    "enter shikari",
+    "jimmy eat world",
+    "turnstile",
+    "idles",
+    "thrice",
+    "bullet for my valentine",
+    "the gaslight anthem",
+    "kneecap"
+   ],
+   "fitPool": [
+    "biffy clyro",
+    "twin atlantic",
+    "thursday"
+   ]
+  },
+  {
+   "id": "y-not",
+   "name": "Y Not Festival",
+   "country": "GB",
+   "region": "Derbyshire, East Midlands",
+   "place": "Pikehall",
+   "lat": 53.105,
+   "lon": -1.71,
+   "months": [
+    7,
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 30000,
+   "identity": "A Peak District festival that grew from a party in a back garden. Indie and guitar anthems for a young Midlands crowd.",
+   "vibes": [
+    "party",
+    "singalong",
+    "buzz"
+   ],
+   "sceneMix": {
+    "pop": 0.22,
+    "rock": 0.24,
+    "indie": 0.44,
+    "folk": 0.02,
+    "punk": 0.08,
+    "metal": 0.0,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "the-quarry",
+     "name": "The Quarry",
+     "kind": "second",
+     "capacity": 6000
+    },
+    {
+     "id": "giant-squid",
+     "name": "Giant Squid",
+     "kind": "tent",
+     "capacity": 2500
+    }
+   ],
+   "headlinerPool": [
+    "the reytons",
+    "two door cinema club",
+    "the libertines"
+   ],
+   "fitPool": [
+    "kasabian",
+    "courteeners",
+    "blossoms",
+    "the kooks",
+    "royal blood",
+    "the snuts",
+    "the lathums",
+    "sea girls",
+    "the vaccines"
+   ]
+  },
+  {
+   "id": "desertfest-london",
+   "name": "Desertfest London",
+   "country": "GB",
+   "region": "Greater London",
+   "place": "London",
+   "lat": 51.541,
+   "lon": -0.143,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 5000,
+   "identity": "Camden's weekend of stoner, doom and psych rock, spread over its old rock venues. Fuzz pedals, beards and long riffs.",
+   "vibes": [
+    "heavy",
+    "connoisseur",
+    "experimental",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.4,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.04,
+    "metal": 0.4,
+    "prog": 0.16
+   },
+   "stages": [
+    {
+     "id": "roundhouse",
+     "name": "Roundhouse",
+     "kind": "main",
+     "capacity": 3100
+    },
+    {
+     "id": "electric-ballroom",
+     "name": "Electric Ballroom",
+     "kind": "second",
+     "capacity": 1500
+    },
+    {
+     "id": "the-underworld",
+     "name": "The Underworld",
+     "kind": "club",
+     "capacity": 500
+    },
+    {
+     "id": "the-black-heart",
+     "name": "The Black Heart",
+     "kind": "club",
+     "capacity": 200
+    }
+   ],
+   "headlinerPool": [
+    "electric wizard"
+   ],
+   "fitPool": [
+    "kadavar",
+    "elder",
+    "earthless",
+    "pallbearer",
+    "graveyard",
+    "green lung"
+   ]
+  },
+  {
+   "id": "damnation",
+   "name": "Damnation Festival",
+   "country": "GB",
+   "region": "Greater Manchester, North West England",
+   "place": "Manchester",
+   "lat": 53.465,
+   "lon": -2.278,
+   "months": [
+    11
+   ],
+   "days": 2,
+   "dailyAttendance": 6000,
+   "identity": "The UK's autumn festival for extreme, doom and post-metal, indoors in a big exhibition hall. Dark, heavy and very knowledgeable.",
+   "vibes": [
+    "heavy",
+    "connoisseur",
+    "experimental"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.04,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.06,
+    "metal": 0.78,
+    "prog": 0.12
+   },
+   "stages": [
+    {
+     "id": "main-stage-sponsor-name-varies",
+     "name": "Main stage (sponsor name varies)",
+     "kind": "main",
+     "capacity": 6000
+    },
+    {
+     "id": "second-stage-sponsor-name-varies",
+     "name": "Second stage (sponsor name varies)",
+     "kind": "second",
+     "capacity": 2000
+    },
+    {
+     "id": "third-stage-sponsor-name-varies",
+     "name": "Third stage (sponsor name varies)",
+     "kind": "tent",
+     "capacity": 800
+    }
+   ],
+   "headlinerPool": [
+    "carcass",
+    "electric wizard",
+    "opeth",
+    "converge",
+    "napalm death",
+    "at the gates",
+    "cannibal corpse",
+    "paradise lost",
+    "cult of luna",
+    "enslaved",
+    "kreator"
+   ],
+   "fitPool": [
+    "gojira",
+    "behemoth",
+    "primordial",
+    "mayhem",
+    "amenra",
+    "svalbard",
+    "pallbearer"
+   ]
+  },
+  {
+   "id": "electric-picnic",
+   "name": "Electric Picnic",
+   "country": "IE",
+   "region": "County Laois, Leinster",
+   "place": "Stradbally",
+   "lat": 53.01,
+   "lon": -7.152,
+   "months": [
+    8,
+    9
+   ],
+   "days": 3,
+   "dailyAttendance": 80000,
+   "identity": "Ireland's biggest festival, in the grounds of Stradbally Hall. A grown-up mix of indie, pop and rock, with a wild woodland and big Irish singalongs.",
+   "vibes": [
+    "party",
+    "singalong",
+    "late_night",
+    "mainstream"
+   ],
+   "sceneMix": {
+    "pop": 0.3,
+    "rock": 0.18,
+    "indie": 0.36,
+    "folk": 0.1,
+    "punk": 0.04,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 80000
+    },
+    {
+     "id": "electric-arena",
+     "name": "Electric Arena",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "rankin-s-wood",
+     "name": "Rankin's Wood",
+     "kind": "tent",
+     "capacity": 3000
+    },
+    {
+     "id": "body-soul-main-stage",
+     "name": "Body & Soul Main Stage",
+     "kind": "specialist",
+     "capacity": 4000
+    }
+   ],
+   "headlinerPool": [
+    "arcade fire",
+    "nick cave the bad seeds",
+    "bjork",
+    "sigur ros",
+    "my bloody valentine",
+    "the cure",
+    "the killers",
+    "elbow",
+    "pj harvey",
+    "pulp",
+    "arctic monkeys",
+    "robert plant",
+    "florence and the machine",
+    "blur",
+    "lana del rey",
+    "the xx",
+    "the strokes",
+    "hozier",
+    "the 1975",
+    "billie eilish",
+    "noah kahan",
+    "kings of leon",
+    "sam fender",
+    "fontaines d c",
+    "gorillaz"
+   ],
+   "fitPool": [
+    "cmat",
+    "kneecap",
+    "lankum",
+    "the mary wallopers",
+    "wolf alice",
+    "snow patrol",
+    "paolo nutini"
+   ]
+  },
+  {
+   "id": "oxegen",
+   "name": "Oxegen",
+   "country": "IE",
+   "region": "County Kildare, Leinster",
+   "place": "Naas",
+   "lat": 53.188,
+   "lon": -6.64,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 60000,
+   "identity": "Ireland's big rock and indie camping festival of the 2000s, at Punchestown racecourse. Wet, wild and huge for its time.",
+   "vibes": [
+    "party",
+    "singalong",
+    "rowdy",
+    "mainstream"
+   ],
+   "sceneMix": {
+    "pop": 0.24,
+    "rock": 0.34,
+    "indie": 0.32,
+    "folk": 0.0,
+    "punk": 0.06,
+    "metal": 0.02,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 60000
+    },
+    {
+     "id": "green-room",
+     "name": "Green Room",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "pet-sounds-arena",
+     "name": "Pet Sounds Arena",
+     "kind": "tent",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [
+    "the cure",
+    "the strokes",
+    "kings of leon",
+    "muse",
+    "green day",
+    "foo fighters",
+    "the killers",
+    "the who",
+    "red hot chili peppers",
+    "arctic monkeys",
+    "snow patrol",
+    "rage against the machine",
+    "r e m",
+    "blur",
+    "arcade fire",
+    "coldplay",
+    "kasabian"
+   ],
+   "fitPool": [
+    "franz ferdinand",
+    "kaiser chiefs",
+    "bloc party",
+    "two door cinema club",
+    "biffy clyro",
+    "editors",
+    "interpol"
+   ]
+  },
+  {
+   "id": "slane-castle",
+   "name": "Slane Castle Concert",
+   "country": "IE",
+   "region": "County Meath, Leinster",
+   "place": "Slane",
+   "lat": 53.712,
+   "lon": -6.562,
+   "months": [
+    5,
+    6,
+    8
+   ],
+   "days": 1,
+   "dailyAttendance": 80000,
+   "identity": "A one-day concert in a natural amphitheatre below an Irish castle, by the River Boyne. Only the very biggest acts get the call.",
+   "vibes": [
+    "mainstream",
+    "singalong",
+    "heritage"
+   ],
+   "sceneMix": {
+    "pop": 0.26,
+    "rock": 0.6,
+    "indie": 0.1,
+    "folk": 0.0,
+    "punk": 0.02,
+    "metal": 0.02,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 80000
+    }
+   ],
+   "headlinerPool": [
+    "thin lizzy",
+    "the rolling stones",
+    "bob dylan",
+    "bruce springsteen",
+    "queen",
+    "david bowie",
+    "guns n roses",
+    "r e m",
+    "u2",
+    "red hot chili peppers",
+    "oasis",
+    "kings of leon",
+    "eminem",
+    "foo fighters",
+    "metallica"
+   ],
+   "fitPool": [
+    "coldplay",
+    "the killers",
+    "hozier",
+    "pearl jam",
+    "bon jovi",
+    "florence and the machine",
+    "muse",
+    "arctic monkeys"
+   ]
+  },
+  {
+   "id": "other-voices",
+   "name": "Other Voices",
+   "country": "IE",
+   "region": "County Kerry, Munster",
+   "place": "Dingle",
+   "lat": 52.14,
+   "lon": -10.27,
+   "months": [
+    12
+   ],
+   "days": 3,
+   "dailyAttendance": 2000,
+   "identity": "A tiny televised festival in an 80-seat church on the Dingle peninsula, with a music trail through the town's pubs. Intimate, magic and hard to get into.",
+   "vibes": [
+    "intimate",
+    "connoisseur",
+    "buzz",
+    "roots"
+   ],
+   "sceneMix": {
+    "pop": 0.12,
+    "rock": 0.06,
+    "indie": 0.44,
+    "folk": 0.36,
+    "punk": 0.02,
+    "metal": 0.0,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "st-james-church",
+     "name": "St. James' Church",
+     "kind": "specialist",
+     "capacity": 80
+    },
+    {
+     "id": "music-trail-pubs",
+     "name": "Music Trail pubs",
+     "kind": "club",
+     "capacity": 150
+    }
+   ],
+   "headlinerPool": [
+    "hozier",
+    "damien rice"
+   ],
+   "fitPool": [
+    "cmat",
+    "lankum",
+    "fontaines d c"
+   ]
+  }
+ ]
+}

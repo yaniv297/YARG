@@ -12,7 +12,7 @@ namespace BandCareer.Game.UI
     {
         private static VenueFilter _filter = VenueFilter.Everything;
 
-        private const string Good = "cat:good", Small = "cat:small", Big = "cat:big", Earlier = "cat:earlier", Cities = "cat:cities";
+        private const string Good = "cat:good", Small = "cat:small", Big = "cat:big", Earlier = "cat:earlier", Cities = "cat:cities", Festivals = "cat:festivals";
 
         /// <summary>Another city's venues, or null for home.</summary>
         private readonly string _city;
@@ -106,6 +106,8 @@ namespace BandCareer.Game.UI
                 if (played.Count > 1) Category(items, Earlier, "Earlier gigs", "Every report", played.Count);
                 if (CareerApp.World.City.Elsewhere.Count > 0)
                     items.Add(new ListItem { Key = Cities, Data = Cities, Title = "Gigs in other cities", Sub = "Get out of " + CareerApp.World.City.Name, Right = CareerText.Number(CareerApp.World.City.Elsewhere.Count) });
+                if (CareerApp.World.Festivals.Count > 0)
+                    items.Add(new ListItem { Key = Festivals, Data = Festivals, Title = "Festivals", Sub = "Apply to the small ones", Right = CareerText.Number(CareerApp.World.Festivals.Count) });
             }
 
             _list.SetItems(items, _selected);
@@ -207,6 +209,7 @@ namespace BandCareer.Game.UI
         {
             if (_list.Selected?.Data as string == "history") Host.Go(new SetHistoryScreen());
             else if (_list.Selected?.Data as string == Cities) Host.Go(new CitiesScreen());
+            else if (_list.Selected?.Data as string == Festivals) Host.Go(new FestivalsScreen());
             else if (_list.Selected?.Data is string category)
             {
                 _section = category;

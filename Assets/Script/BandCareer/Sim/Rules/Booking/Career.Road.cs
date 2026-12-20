@@ -37,6 +37,7 @@ namespace BandCareer.Sim
         {
             foreach (var o in next.RoadOffers.Where(o => o.IsOpen && o.Closes < next.Today)) o.Status = OfferStatus.Expired;
             var rng = Rng.For(next.Seed, "road", next.Today.Day);
+            FestivalWeek(next);
             TryInvite(next, ref rng);
             TrySupport(next, ref rng);
         }

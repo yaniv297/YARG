@@ -136,6 +136,10 @@ namespace BandCareer.Sim
         /// <summary>Really closed in real life: it can hold a farewell night and then close for good in a save (unless iconic).</summary>
         /// <summary>The city it's in (set by World).</summary>
         [Newtonsoft.Json.JsonIgnore] public string CityId;
+        /// <summary>A festival stage: the festival's id (set by World). Null for a venue.</summary>
+        [Newtonsoft.Json.JsonIgnore] public string FestivalId;
+        /// <summary>A festival stage's kind (main, second, specialist, tent, club, discovery).</summary>
+        [Newtonsoft.Json.JsonIgnore] public string StageKind;
         [Newtonsoft.Json.JsonIgnore] public bool Historic => Status != null && Status.Split(',').Any(w => w.Trim() == "historic");
 
         /// <summary>Booking weight of a scene, normalized so the venue's top scene is 1.</summary>
@@ -171,7 +175,11 @@ namespace BandCareer.Sim
 
         /// <summary>A venue here or in any other city, or null.</summary>
         public VenueDef Find(string id) =>
-            id == null ? null : Venues.FirstOrDefault(v => v.Id == id) ?? Elsewhere.SelectMany(c => c.Venues).FirstOrDefault(v => v.Id == id);
+            id == null ? null : Venues.FirstOrDefault(v => v.Id == id) ?? Elsewhere.SelectMany(c => c.Venues).FirstOrDefault(v => v.Id == id)
+                ?? (Stages.TryGetValue(id, out var stage) ? stage : null);
+
+        /// <summary>Festival stages by venue id, for a home city (set by World). Never in a city's venue list: not bookable.</summary>
+        [Newtonsoft.Json.JsonIgnore] public Dictionary<string, VenueDef> Stages = new Dictionary<string, VenueDef>();
 
         public VenueDef Venue(string id) => Find(id) ?? throw new KeyNotFoundException("venue " + id);
 
@@ -637,6 +645,33 @@ namespace BandCareer.Sim
         public CastData Cast;
         /// <summary>S4: the real artists (real_artists.json). Empty without the file: events about real artists then aren't eligible.</summary>
         public IReadOnlyList<RealArtistDef> RealArtists;
+
+        /// <summary>The festivals the band can reach (festivals.json). Empty until <see cref="SetFestivals"/>.</summary>
+        public IReadOnlyList<FestivalDef> Festivals { get; private set; } = new List<FestivalDef>();
+
+        public FestivalDef Festival(string id) => Festivals.FirstOrDefault(f => f.Id == id);
+
+        /// <summary>Puts the festivals in the world: each one's nearest city, and each stage as a place to play.</summary>
+        public void SetFestivals(IEnumerable<FestivalDef> festivals)
+        {
+            Festivals = (festivals ?? Enumerable.Empty<FestivalDef>()).ToList();
+            City.Stages.Clear();
+            foreach (var f in Festivals)
+            {
+                var near = new CityDef { Lat = f.Lat, Lon = f.Lon };
+                f.CityId = AllCities.OrderBy(c => RoadKm(near, c)).First().Id;
+                foreach (var s in f.Stages)
+                {
+                    s.Venue = new VenueDef
+                    {
+                        Id = "fest-" + f.Id + "-" + s.Id, Name = s.Name + ", " + f.Name, Area = f.Place, Capacity = s.Capacity,
+                        Scenes = new Dictionary<string, double>(f.SceneMix), Tier = Tuning.Tiers.TierFor(s.Capacity), CityId = f.CityId,
+                        FestivalId = f.Id, StageKind = s.Kind, Regulars = 0, Deal = DealKinds.Flat,
+                    };
+                    City.Stages[s.Venue.Id] = s.Venue;
+                }
+            }
+        }
         /// <summary>The words for road offers; null = the plain built-in lines.</summary>
         public RoadOfferLines RoadLines;
         /// <summary>Real songs the real artists can put out (world_songs.json), less every song in the library. Empty without the file.</summary>

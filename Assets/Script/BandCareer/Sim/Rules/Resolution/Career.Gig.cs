@@ -519,6 +519,7 @@ namespace BandCareer.Sim
             if (extra.Count > 0) report.Short = string.Join(" ", new[] { report.Short }.Concat(extra));
             Post(next, "gig", report.Headline, report.Short, record.Id);
             TourEnds(next);
+            FestivalPlayed(next, booking, record);
             if (repNewlyDamaged)
             {
                 var msg = Words.RepDamaged(World, next, record.Id);

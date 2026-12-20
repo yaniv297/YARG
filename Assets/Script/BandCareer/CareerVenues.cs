@@ -52,10 +52,10 @@ namespace BandCareer.Game
                 var city = CareerApp.World?.City;
                 if (city == null) return;
                 var def = booking.VenueId != null
-                    ? city.Venues.FirstOrDefault(v => v.Id == booking.VenueId)
+                    ? city.Find(booking.VenueId)
                     : booking.Special?.PlaceId != null ? city.Places?.FirstOrDefault(v => v.Id == booking.Special.PlaceId) : null;
                 if (def == null) return;
-                var entry = Pick(def.Id, def.Capacity, def.Scenes, festival: booking.VenueId == null && def.Capacity >= 2000);
+                var entry = Pick(def.Id, def.Capacity, def.Scenes, festival: def.FestivalId != null || (booking.VenueId == null && def.Capacity >= 2000));
                 if (entry == null) return;
                 string path = Path.Combine(Folder, entry.FileName);
                 if (System.IO.File.Exists(path)) File = path;

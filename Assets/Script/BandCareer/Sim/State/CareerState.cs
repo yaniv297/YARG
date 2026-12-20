@@ -86,6 +86,9 @@ namespace BandCareer.Sim
         public List<Tour> Tours = new List<Tour>();
         /// <summary>The road: invitations from promoters in other cities and support slots on bigger acts' tours.</summary>
         public List<RoadOffer> RoadOffers = new List<RoadOffer>();
+        /// <summary>Festivals: the band's applications, and every appearance (kept for good, with the poster as it was).</summary>
+        public List<FestivalApplication> FestivalApplications = new List<FestivalApplication>();
+        public List<FestivalAppearance> FestivalHistory = new List<FestivalAppearance>();
         /// <summary>
         /// song key -> the band's usual take, drawn before a studio session and fixed (no reroll on reload or on a later
         /// session). Dropped once the song is recorded.
@@ -319,11 +322,13 @@ namespace BandCareer.Sim
         public int? TourId;
         /// <summary>The act the band is opening for on its tour (the act's key). Null on any other gig.</summary>
         public string Supporting;
+        /// <summary>The festival this is a set at (its id; the venue is the stage). Null on any other gig.</summary>
+        public string Festival;
 
         internal Booking Copy() => new Booking
         {
             Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(), PromoSpend = PromoSpend,
-            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor, TourId = TourId, Supporting = Supporting,
+            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor, TourId = TourId, Supporting = Supporting, Festival = Festival,
         };
     }
 
@@ -410,6 +415,84 @@ namespace BandCareer.Sim
     }
 
     /// <summary>The days of one studio session (S2 singles: today and tomorrow; S3: about a day per track).</summary>
+    public enum ApplicationStatus
+    {
+        Pending,
+        Accepted,
+        Declined,
+    }
+
+    /// <summary>An application to play a small festival's edition.</summary>
+    public sealed class FestivalApplication
+    {
+        public int Id;
+        public string FestivalId;
+        /// <summary>The edition's calendar year.</summary>
+        public int Year;
+        public GameDate AppliedOn;
+        public GameDate AnswerOn;
+        public ApplicationStatus Status;
+        /// <summary>Why not, in words, when declined.</summary>
+        public string Reason;
+        public int? BookingId;
+
+        internal FestivalApplication Copy() => (FestivalApplication) MemberwiseClone();
+    }
+
+    /// <summary>One set at a festival, kept for good.</summary>
+    public sealed class FestivalAppearance
+    {
+        public string FestivalId;
+        public int Year;
+        public string StageId;
+        public GameDate Date;
+        public int GigId;
+        public int Attendance;
+        public int Capacity;
+        public double Reaction;
+        public int NewFans;
+        /// <summary>The edition's poster as it was that year (never made again).</summary>
+        public FestivalPoster Poster;
+
+        internal FestivalAppearance Copy()
+        {
+            var c = (FestivalAppearance) MemberwiseClone();
+            c.Poster = Poster?.Copy();
+            return c;
+        }
+    }
+
+    /// <summary>A festival edition's lineup: each day, each stage, its acts with the top of the bill first.</summary>
+    public sealed class FestivalPoster
+    {
+        public string FestivalId;
+        public int Year;
+        public List<PosterDay> Days = new List<PosterDay>();
+
+        internal FestivalPoster Copy() => new FestivalPoster { FestivalId = FestivalId, Year = Year, Days = StateCopy.List(Days, d => d?.Copy()) };
+    }
+
+    public sealed class PosterDay
+    {
+        public GameDate Date;
+        public List<PosterStage> Stages = new List<PosterStage>();
+
+        internal PosterDay Copy() => new PosterDay { Date = Date, Stages = StateCopy.List(Stages, s => s?.Copy()) };
+    }
+
+    public sealed class PosterStage
+    {
+        public string StageId;
+        /// <summary>The acts' names, top of the bill first.</summary>
+        public List<string> Acts = new List<string>();
+        /// <summary>Each act's real-artist key, or null for a made-up band (and the player's band).</summary>
+        public List<string> Keys = new List<string>();
+        /// <summary>The player's band's line on this stage, or -1.</summary>
+        public int Band = -1;
+
+        internal PosterStage Copy() => new PosterStage { StageId = StageId, Acts = new List<string>(Acts), Keys = new List<string>(Keys), Band = Band };
+    }
+
     public static class RoadOfferKinds
     {
         /// <summary>A promoter in another city asks the band to headline one night there.</summary>

@@ -220,6 +220,20 @@ namespace BandCareer.Sim
                 raw.Add(theirs);
             }
 
+            // ---- a festival stage: festival-goers wander over, early in the day a thin crowd, mostly new to the band ----
+            var festival = venue.FestivalId == null ? null : world.Festival(venue.FestivalId);
+            if (festival != null)
+            {
+                double people = venue.Capacity * Career.SlotFill(venue.StageKind);
+                double mix = Math.Max(1e-9, festival.SceneMix.Values.Sum());
+                bd.Add("festival-goers", people, festival.Name);
+                foreach (var kv in festival.SceneMix.Where(kv => world.Scenes.Any(x => x.Id == kv.Key)).OrderBy(kv => kv.Key, StringComparer.Ordinal))
+                {
+                    demand.Add(new CrowdSegment { SceneId = kv.Key, Group = CrowdGroup.Curious });
+                    raw.Add(people * kv.Value / mix);
+                }
+            }
+
             // ---- noise ----
             double noise = 1;
             if (!forecast) noise = 1 + Rng.For(state.Seed, "attendance", venue.Id, date.Day).Signed(a.AttendanceNoise);

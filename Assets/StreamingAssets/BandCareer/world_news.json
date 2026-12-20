@@ -1,0 +1,86 @@
+{
+ "single": [
+  "{artist} have a new single out, and it's called {song}.",
+  "{artist} return with a fresh single titled {song}.",
+  "{artist} have released {song}, their latest single.",
+  "{artist} are adding to their catalogue with a new single, {song}.",
+  "{song} is the latest single from {artist}, out now.",
+  "{artist} have unveiled their new single, {song}.",
+  "{artist} kick off a new chapter with their single {song}.",
+  "{artist} have put out another single, this time called {song}.",
+  "New music from {artist}: their single {song} is out now.",
+  "{artist} are back in the release schedule with {song}, their new single."
+ ],
+ "hit": [
+  "{song} by {artist} is turning out to be quite the surprise hit.",
+  "{artist} have an unexpected hit on their hands with {song}.",
+  "{song} by {artist} is doing rather better than anyone predicted.",
+  "{artist} are enjoying a bigger than expected success with {song}.",
+  "Few saw it coming, but {song} by {artist} is tearing up the charts.",
+  "{artist} have caught the public's ear with their surprise hit {song}.",
+  "{song} by {artist} is proving considerably more popular than first expected.",
+  "{artist} are giving the chart pundits something to rethink with the runaway success of {song}.",
+  "{song} by {artist} has gone from modest prospect to genuine hit.",
+  "{artist} are having a surprisingly good week thanks to the success of {song}."
+ ],
+ "numberOne": [
+  "{artist} have bagged the new number one with {song}.",
+  "{song} by {artist} has taken the top spot in the singles chart.",
+  "{artist} are top of the charts this week with {song}.",
+  "The singles chart has a new leader: {song} by {artist}.",
+  "{artist} have made it all the way to number one with {song}.",
+  "{song} by {artist} is officially the country's new number one.",
+  "{artist} are sitting pretty at number one with {song}.",
+  "There's a change at the top of the charts, courtesy of {song} by {artist}.",
+  "{artist} are the new chart toppers with {song}.",
+  "{song} has taken {artist} to the summit of the singles chart."
+ ],
+ "break": [
+  "{artist} are putting music on hold for the foreseeable future.",
+  "{artist} are taking some time away from making music.",
+  "{artist} have announced a break, with no return date pencilled in.",
+  "{artist} are stepping away from music for a while.",
+  "{artist} are having a breather before getting back to making music.",
+  "{artist} have called time on their musical activities for now.",
+  "{artist} are taking an extended break from the business of making music.",
+  "{artist} have decided to take a bit of time off from music.",
+  "{artist} are going quiet for a while, having announced a hiatus.",
+  "{artist} are taking a break from recording and performing."
+ ],
+ "comeback": [
+  "{artist} have ended their hiatus and are back in business.",
+  "{artist} are making music again after some time away.",
+  "{artist} have dusted off their plans for a return to music.",
+  "{artist} are back after a lengthy spell away from music.",
+  "{artist} have decided their break from music is over.",
+  "{artist} are getting back to work after taking time off.",
+  "{artist} have announced their return to music following a hiatus.",
+  "{artist} have had their breather and are back making music.",
+  "{artist} are picking up where they left off after a break.",
+  "{artist} have returned from their time away, to the relief of patient fans."
+ ],
+ "split": [
+  "{artist} have announced that they're going their separate ways.",
+  "{artist} have called it quits for good.",
+  "{artist} have confirmed that the split is official.",
+  "{artist} are no more, having announced their split today.",
+  "{artist} have decided to bring their time together to an end.",
+  "{artist} are parting ways after calling an end to their run.",
+  "{artist} have bowed out, confirming that they've split up.",
+  "{artist} are calling it a day, with no reunion on the cards.",
+  "{artist} have made their split public and are moving on.",
+  "{artist} have confirmed that they're done, though the records will be sticking around."
+ ],
+ "scandal": [
+  "{artist} are getting a bit of stick in the press over a rather awkward interview.",
+  "{artist} have caused a minor fuss with some ill judged remarks.",
+  "{artist} are fielding complaints after calling off a show.",
+  "{artist} have found themselves on the wrong side of a very public row.",
+  "{artist} are attracting some unflattering headlines over a daft comment.",
+  "{artist} have annoyed a few fans, and the music papers have noticed.",
+  "{artist} are facing a bit of a backlash over a cancelled appearance.",
+  "{artist} have given the gossip columns something to write about after a petty disagreement.",
+  "{artist} are having to explain themselves following an awkward exchange with the press.",
+  "{artist} have managed to turn a fairly ordinary interview into a minor controversy."
+ ]
+}

@@ -82,6 +82,8 @@ namespace BandCareer.Sim
         public List<Announcement> Announcements = new List<Announcement>();
         /// <summary>Studio sessions that recorded something, singles and album sessions: their days (the header strip's STUDIO).</summary>
         public List<StudioSession> StudioSessions = new List<StudioSession>();
+        /// <summary>The road: tours the band has booked, as a whole (its dates are ordinary bookings carrying the tour's id).</summary>
+        public List<Tour> Tours = new List<Tour>();
         /// <summary>
         /// song key -> the band's usual take, drawn before a studio session and fixed (no reroll on reload or on a later
         /// session). Dropped once the song is recorded.
@@ -311,11 +313,13 @@ namespace BandCareer.Sim
         public int? SetMinutes;
         /// <summary>The EP or album this gig is the release show for. Null on any other gig.</summary>
         public int? ReleaseShowFor;
+        /// <summary>The tour this date is part of. Null on any other gig.</summary>
+        public int? TourId;
 
         internal Booking Copy() => new Booking
         {
             Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(), PromoSpend = PromoSpend,
-            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor,
+            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor, TourId = TourId,
         };
     }
 
@@ -400,6 +404,23 @@ namespace BandCareer.Sim
     }
 
     /// <summary>The days of one studio session (S2 singles: today and tomorrow; S3: about a day per track).</summary>
+    /// <summary>A run of away dates booked together. The band is away from its first date to its last, rest days included.</summary>
+    public sealed class Tour
+    {
+        public int Id;
+        public string Name;
+        public GameDate First;
+        public GameDate Last;
+        public GameDate BookedOn;
+        public List<int> BookingIds = new List<int>();
+        /// <summary>The end-of-tour message has been posted.</summary>
+        public bool Summed;
+
+        public bool Covers(GameDate d) => d >= First && d <= Last;
+
+        internal Tour Copy() => new Tour { Id = Id, Name = Name, First = First, Last = Last, BookedOn = BookedOn, BookingIds = new List<int>(BookingIds), Summed = Summed };
+    }
+
     public sealed class StudioSession
     {
         public GameDate First;

@@ -105,6 +105,7 @@ namespace BandCareer.Sim
                     if (ebd != null) result.Breakdowns.Add(ebd);
                 }
 
+                TourEnds(next);
                 var gig = GigToday(next);
                 if (gig != null)
                 {

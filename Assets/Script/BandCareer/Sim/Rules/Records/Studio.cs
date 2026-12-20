@@ -26,7 +26,11 @@ namespace BandCareer.Sim
         public static StudioDays Check(CareerState s, int days)
         {
             days = Math.Max(1, days);
-            var gigs = s.Bookings.Where(b => b != null && b.Status == BookingStatus.Booked).Select(b => b.Date).OrderBy(d => d).ToList();
+            var gigs = s.Bookings.Where(b => b != null && b.Status == BookingStatus.Booked).Select(b => b.Date)
+                // the road: a booked tour's days off are days away too
+                .Concat(s.Tours.Where(t => t != null && s.Bookings.Any(b => b.TourId == t.Id && b.Status == BookingStatus.Booked))
+                    .SelectMany(t => Enumerable.Range(t.First.Day, t.Last.Day - t.First.Day + 1).Select(d => new GameDate(d))))
+                .Distinct().OrderBy(d => d).ToList();
             GameDate? Clash(GameDate from)
             {
                 foreach (var g in gigs)

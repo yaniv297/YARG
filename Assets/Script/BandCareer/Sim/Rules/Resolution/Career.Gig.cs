@@ -518,6 +518,7 @@ namespace BandCareer.Sim
             foreach (var key in result.CaughtOnDebuts) extra.Add(LiveReleaseWords.FirstPlayCaughtOnLine(next, record.Id, key));
             if (extra.Count > 0) report.Short = string.Join(" ", new[] { report.Short }.Concat(extra));
             Post(next, "gig", report.Headline, report.Short, record.Id);
+            TourEnds(next);
             if (repNewlyDamaged)
             {
                 var msg = Words.RepDamaged(World, next, record.Id);

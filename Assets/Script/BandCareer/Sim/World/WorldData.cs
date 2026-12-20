@@ -705,11 +705,16 @@ namespace BandCareer.Sim
         public IEnumerable<CityDef> AllCities => new[] { City }.Concat(City.Elsewhere);
 
         /// <summary>Road kilometres from home: the straight line, a quarter longer.</summary>
-        public double RoadKm(CityDef c)
+        public double RoadKm(CityDef c) => RoadKm(City, c);
+
+        /// <summary>Road kilometres between two cities.</summary>
+        public double RoadKm(CityDef a, CityDef c)
         {
-            if (c == null || c == City) return 0;
+            a = a ?? City;
+            c = c ?? City;
+            if (a == c) return 0;
             const double r = 6371;
-            double la1 = City.Lat * Math.PI / 180, la2 = c.Lat * Math.PI / 180, dl = (c.Lon - City.Lon) * Math.PI / 180;
+            double la1 = a.Lat * Math.PI / 180, la2 = c.Lat * Math.PI / 180, dl = (c.Lon - a.Lon) * Math.PI / 180;
             double h = Math.Pow(Math.Sin((la2 - la1) / 2), 2) + Math.Cos(la1) * Math.Cos(la2) * Math.Pow(Math.Sin(dl / 2), 2);
             return RoadFactor * 2 * r * Math.Asin(Math.Sqrt(h));
         }
@@ -723,6 +728,26 @@ namespace BandCareer.Sim
             double cost = 2 * km * PoundsPerKm + (km > SameDayKm ? Night : 0) + (c.Country != null && c.Country != (City.Country ?? "GB") ? Crossing : 0);
             return (int) Math.Round(cost / 5) * 5;
         }
+
+        /// <summary>A tour drive further than this takes the next day off.</summary>
+        public const double LongDriveKm = 450;
+
+        /// <summary>A bed on tour: cheap rooms and friends' floors, less than a night away for a single date.</summary>
+        public const double TourBed = 70;
+
+        /// <summary>
+        /// One tour date's travel: the drive from the last city, a bed for every night since the last date, a crossing when the
+        /// country changes, and on the last date the drive home.
+        /// </summary>
+        public int TourLeg(CityDef from, CityDef to, int nights, bool last)
+        {
+            from = from ?? City;
+            double cost = RoadKm(from, to) * PoundsPerKm + TourBed * Math.Max(0, nights) + (CountryOf(from) != CountryOf(to) ? Crossing : 0);
+            if (last) cost += RoadKm(to, City) * PoundsPerKm + (CountryOf(to) != CountryOf(City) ? Crossing : 0);
+            return (int) Math.Round(cost / 5) * 5;
+        }
+
+        private string CountryOf(CityDef c) => c?.Country ?? City.Country ?? "GB";
         public double AcceptShare(VenueDef v) => Tuning.Tiers.AcceptShare[v.Tier - 1];
         public int SceneAudience(string sceneId) => City.SceneAudience.TryGetValue(sceneId, out var n) ? n : 0;
     }

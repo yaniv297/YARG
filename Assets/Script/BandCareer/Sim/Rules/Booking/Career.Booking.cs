@@ -52,16 +52,25 @@ namespace BandCareer.Sim
             int from = state.Today.Day + World.LeadDaysMin(venue);
             int to = state.Today.Day + World.LeadDaysMax(venue);
             for (int day = from; day <= to; day++)
-            {
-                if (Rng.For(state.Seed, "busy", venueId, day).NextDouble() < busy) continue;
-                if (state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date.Day == day)) continue;
-                if (InStudio(state, new GameDate(day))) continue;
-                if (state.VenueClosures.Count > 0 && VenueClosures.ClosedOn(state, venueId, new GameDate(day))) continue;
-                result.Add(new GameDate(day));
-            }
+                if (DateFree(state, venueId, busy, day)) result.Add(new GameDate(day));
 
             return result;
         }
+
+        /// <summary>Free for the venue and for the band: not a busy night there, no gig, no studio, not closed, not away on tour.</summary>
+        private bool DateFree(CareerState state, string venueId, double busy, int day)
+        {
+            if (Rng.For(state.Seed, "busy", venueId, day).NextDouble() < busy) return false;
+            if (state.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date.Day == day)) return false;
+            if (InStudio(state, new GameDate(day))) return false;
+            if (state.VenueClosures.Count > 0 && VenueClosures.ClosedOn(state, venueId, new GameDate(day))) return false;
+            if (OnTour(state, new GameDate(day))) return false;
+            return true;
+        }
+
+        /// <summary>True on a day the band is away on a booked tour (its dates, the days off between them).</summary>
+        public bool OnTour(CareerState state, GameDate date) =>
+            state.Tours.Count > 0 && state.Tours.Any(t => t.Covers(date) && state.Bookings.Any(b => b.TourId == t.Id && b.Status == BookingStatus.Booked));
 
         /// <summary>
         /// Asks a venue for a date. Studio days are refused before anyone is asked ("You're in the studio."), with no inbox
@@ -72,62 +81,17 @@ namespace BandCareer.Sim
         /// <param name="setMinutes">A shorter set than the slot, asked for at booking (one of <see cref="SetLengths"/>). Null = the full slot.</param>
         public Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date, bool promoterBacked = false, int? setMinutes = null,
             int? releaseShowFor = null)
+            => RequestBooking(state, venueId, date, promoterBacked, setMinutes, releaseShowFor, null);
+
+        /// <param name="tour">A tour date: any free date (no lead window), its own travel, and no message of its own.</param>
+        private Outcome<BookingAnswer> RequestBooking(CareerState state, string venueId, GameDate date, bool promoterBacked, int? setMinutes,
+            int? releaseShowFor, TourDate tour)
         {
             var venue = Venue(venueId);
             if (promoterBacked && World.DealKind(venue) == DealKinds.Flat) throw new ArgumentException("a pub pays a flat fee: no promoter needed", nameof(promoterBacked));
             var next = state.Clone();
-            var answer = new BookingAnswer { Breakdown = new Breakdown("Booking request", 0, venueId + " on day " + date.Day) };
-            if (InStudio(next, date))
-            {
-                answer.Reason = BookingRefusal.InTheStudio;
-                answer.Breakdown.Add("studio day", 1);
-                return new Outcome<BookingAnswer>(next, answer);
-            }
-
-            var rel = next.Venues.TryGetValue(venueId, out var r) ? r : null;
-
-            if (rel != null && rel.RefuseUntil.HasValue && rel.RefuseUntil.Value > next.Today)
-            {
-                answer.Reason = BookingRefusal.CancelledOnUs;
-                answer.Breakdown.Add("refusing until", rel.RefuseUntil.Value.Day);
-            }
-            else if (!BookingDates(state, venueId).Contains(date))
-            {
-                answer.Reason = BookingRefusal.DateUnavailable;
-            }
-            else
-            {
-                double share = World.AcceptShare(venue);
-                // PACKED T97: a promoter whose room the band sold out asks for a little less next time.
-                if (rel != null && rel.SoldOuts > 0) share = Math.Max(0, share - Math.Min(Tuning.Atmosphere.SoldOutAcceptCap, Tuning.Atmosphere.SoldOutAcceptBonus * rel.SoldOuts));
-                bool wary = rel != null && rel.WaryUntil.HasValue && rel.WaryUntil.Value > next.Today;
-                bool damaged = next.LiveRepDamagedUntil.HasValue && date < next.LiveRepDamagedUntil.Value;
-                double repPenalty = damaged ? Tuning.Resolution.RepAcceptPenalty : 0;
-                double penalty = (wary ? Tuning.Resolution.BadGigAcceptPenalty : 0) + repPenalty;
-                var forecast = Attendance.Compute(World, state, venue, date, true);
-                answer.Forecast = forecast;
-                answer.Estimate = Deals.Estimate(World, next, promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), forecast);
-                // T143: the promoter-backed figures beside the band's own, so a refusal for money shows the way it can still happen.
-                if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, Deals.Promoted(World, next, venue), forecast);
-                double baseNeed = share * venue.Capacity;
-                double need = (share + penalty) * venue.Capacity;
-                answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);
-                answer.Breakdown.Add("forecast attendance", forecast.Attendance);
-                answer.Breakdown.Add("accept share", share);
-                answer.Breakdown.Add("wary penalty", penalty - repPenalty);
-                answer.Breakdown.Add("live reputation penalty", repPenalty);
-                answer.Breakdown.Add("people needed", need);
-                double expected = releaseShowFor.HasValue ? forecast.Attendance * ReleaseShowTurnout : forecast.Attendance;
-                if (expected >= need)
-                {
-                    answer.Accepted = true;
-                }
-                else
-                {
-                    if (forecast.Attendance >= baseNeed) answer.Reason = wary ? BookingRefusal.BadLastShow : BookingRefusal.BadReputation;
-                    else answer.Reason = BookingRefusal.NotEnoughDraw;
-                }
-            }
+            var answer = Judge(next, venue, date, promoterBacked, releaseShowFor, tour);
+            if (answer.Reason == BookingRefusal.InTheStudio) return new Outcome<BookingAnswer>(next, answer);
 
             if (answer.Accepted && !answer.Estimate.Affordable)
             {
@@ -154,8 +118,11 @@ namespace BandCareer.Sim
             }
 
             answer.Breakdown.Value = answer.Accepted ? 1 : 0;
-            var reply = Words.BookingAnswer(World, next, venue, date, answer);
-            Post(next, "booking", reply.Title, reply.Body);
+            if (tour == null)
+            {
+                var reply = Words.BookingAnswer(World, next, venue, date, answer);
+                Post(next, "booking", reply.Title, reply.Body);
+            }
 
             var copy = new BookingAnswer
             {
@@ -163,6 +130,80 @@ namespace BandCareer.Sim
                 Forecast = answer.Forecast, PeopleNeeded = answer.PeopleNeeded, Breakdown = answer.Breakdown, Estimate = answer.Estimate,
             };
             return new Outcome<BookingAnswer>(next, copy);
+        }
+
+        /// <summary>What a tour date brings to a booking request.</summary>
+        private sealed class TourDate
+        {
+            public int Travel;
+        }
+
+        /// <summary>The venue's answer to a request, without booking anything or changing <paramref name="state"/>.</summary>
+        private BookingAnswer Judge(CareerState state, VenueDef venue, GameDate date, bool promoterBacked, int? releaseShowFor, TourDate tour)
+        {
+            string venueId = venue.Id;
+            var next = state;
+            var answer = new BookingAnswer { Breakdown = new Breakdown("Booking request", 0, venueId + " on day " + date.Day) };
+            if (InStudio(next, date))
+            {
+                answer.Reason = BookingRefusal.InTheStudio;
+                answer.Breakdown.Add("studio day", 1);
+                return answer;
+            }
+
+            var rel = next.Venues.TryGetValue(venueId, out var r) ? r : null;
+
+            if (rel != null && rel.RefuseUntil.HasValue && rel.RefuseUntil.Value > next.Today)
+            {
+                answer.Reason = BookingRefusal.CancelledOnUs;
+                answer.Breakdown.Add("refusing until", rel.RefuseUntil.Value.Day);
+            }
+            else if (tour != null ? !DateFree(state, venueId, Tuning.Tiers.BusyNightChance[venue.Tier - 1], date.Day) : !BookingDates(state, venueId).Contains(date))
+            {
+                answer.Reason = BookingRefusal.DateUnavailable;
+            }
+            else
+            {
+                double share = World.AcceptShare(venue);
+                // PACKED T97: a promoter whose room the band sold out asks for a little less next time.
+                if (rel != null && rel.SoldOuts > 0) share = Math.Max(0, share - Math.Min(Tuning.Atmosphere.SoldOutAcceptCap, Tuning.Atmosphere.SoldOutAcceptBonus * rel.SoldOuts));
+                bool wary = rel != null && rel.WaryUntil.HasValue && rel.WaryUntil.Value > next.Today;
+                bool damaged = next.LiveRepDamagedUntil.HasValue && date < next.LiveRepDamagedUntil.Value;
+                double repPenalty = damaged ? Tuning.Resolution.RepAcceptPenalty : 0;
+                double penalty = (wary ? Tuning.Resolution.BadGigAcceptPenalty : 0) + repPenalty;
+                var forecast = Attendance.Compute(World, state, venue, date, true);
+                answer.Forecast = forecast;
+                answer.Estimate = Deals.Estimate(World, next, OnTheRoad(promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), venue, tour), forecast);
+                // T143: the promoter-backed figures beside the band's own, so a refusal for money shows the way it can still happen.
+                if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, OnTheRoad(Deals.Promoted(World, next, venue), venue, tour), forecast);
+                double baseNeed = share * venue.Capacity;
+                double need = (share + penalty) * venue.Capacity;
+                answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);
+                answer.Breakdown.Add("forecast attendance", forecast.Attendance);
+                answer.Breakdown.Add("accept share", share);
+                answer.Breakdown.Add("wary penalty", penalty - repPenalty);
+                answer.Breakdown.Add("live reputation penalty", repPenalty);
+                answer.Breakdown.Add("people needed", need);
+                double expected = releaseShowFor.HasValue ? forecast.Attendance * ReleaseShowTurnout : forecast.Attendance;
+                if (expected >= need)
+                {
+                    answer.Accepted = true;
+                }
+                else
+                {
+                    if (forecast.Attendance >= baseNeed) answer.Reason = wary ? BookingRefusal.BadLastShow : BookingRefusal.BadReputation;
+                    else answer.Reason = BookingRefusal.NotEnoughDraw;
+                }
+            }
+
+            return answer;
+        }
+
+        /// <summary>A tour date's deal carries that date's own travel in place of a there-and-back trip.</summary>
+        private VenueDeal OnTheRoad(VenueDeal deal, VenueDef venue, TourDate tour)
+        {
+            if (tour != null && deal != null) deal.Costs += tour.Travel - World.TravelCost(venue);
+            return deal;
         }
 
         public Outcome<CancelResult> CancelBooking(CareerState state, int bookingId)

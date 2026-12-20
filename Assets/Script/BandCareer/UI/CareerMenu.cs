@@ -290,8 +290,11 @@ namespace BandCareer.Game.UI
             if (screen.Tab != CareerTab.None)
             {
                 buttons.Add(new CareerButton(MenuAction.Start, "Continue", ContinueTime));
-                buttons.Add(new CareerButton(MenuAction.Left, "Sections", () => StepTab(-1)));
-                buttons.Add(new CareerButton(MenuAction.Right, "Sections", () => StepTab(1)));
+                if (buttons.All(b => b.Action != MenuAction.Left && b.Action != MenuAction.Right))
+                {
+                    buttons.Add(new CareerButton(MenuAction.Left, "Sections", () => StepTab(-1)));
+                    buttons.Add(new CareerButton(MenuAction.Right, "Sections", () => StepTab(1)));
+                }
                 buttons.Add(new CareerButton(MenuAction.Select, "NextSection", () => StepTab(1)));
             }
 

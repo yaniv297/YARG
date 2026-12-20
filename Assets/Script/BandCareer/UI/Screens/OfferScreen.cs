@@ -46,7 +46,7 @@ namespace BandCareer.Game.UI
             stack.Eyebrow("Answer by " + CareerApp.LongDate(offer.Closes), CareerTheme.Pink).Title(Archetype(offer)?.Name ?? "An offer");
             stack.Body(ev?.Line ?? "", CareerTheme.Bright).Names(ev?.Line).Space(16f);
 
-            var venue = offer.Circumstances?.VenueId == null ? null : CareerApp.World.City.Venues.FirstOrDefault(v => v.Id == offer.Circumstances.VenueId);
+            var venue = offer.Circumstances?.VenueId == null ? null : CareerApp.World.City.Find(offer.Circumstances.VenueId);
             if (offer.GigDate is GameDate date && venue != null)
             {
                 stack.Fact("When", CareerApp.LongDate(date));

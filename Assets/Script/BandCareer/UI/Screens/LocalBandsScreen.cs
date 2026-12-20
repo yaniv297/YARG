@@ -33,7 +33,7 @@ namespace BandCareer.Game.UI
 
         private static string Room(CastMember band)
         {
-            var v = CareerApp.World.City.Venues.FirstOrDefault(x => x.Id == band.LinkedId);
+            var v = CareerApp.World.City.Find(band.LinkedId);
             return v == null ? "smaller rooms" : "rooms like " + v.Name;
         }
 
@@ -86,7 +86,7 @@ namespace BandCareer.Game.UI
             var theirs = CareerBandSongs.Of(band.Key);
             stack.Fact("Sounds", theirs?.sound ?? CareerApp.World.Scenes.FirstOrDefault(x => x.Id == band.Scene)?.Name, CareerWho.Genre(band.Scene));
             if (theirs != null) stack.Fact("Their songs", string.Join("\n", theirs.songs));
-            var venue = CareerApp.World.City.Venues.FirstOrDefault(v => v.Id == band.LinkedId);
+            var venue = CareerApp.World.City.Find(band.LinkedId);
             if (venue != null) stack.Fact("Usually at", venue.Name, CareerTheme.Cyan);
             stack.Fact("With you", band.Warmth > 0.25 ? "Good mates" : band.Warmth > 0.05 ? "Friendly" : band.Warmth < -0.15 ? "A bit frosty" : "Nodding terms");
             if (CareerApp.Career.AsksFor(CareerApp.State, band).Contains(BandAsk.Invite))

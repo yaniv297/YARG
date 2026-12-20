@@ -56,7 +56,7 @@ namespace BandCareer.Sim
             if (!RepertoireRules.IsEligible(entry, Tuning)) return null;
             var booking = state.Bookings.FirstOrDefault(b => b.Id == bookingId);
             if (booking == null || booking.Status != BookingStatus.Booked || booking.Date != state.Today || booking.VenueId == null) return null;
-            var venue = World.City.Venues.FirstOrDefault(v => v.Id == booking.VenueId);
+            var venue = World.City.Find(booking.VenueId);
             if (venue == null) return null;
 
             var perf = Reception.Simulate(World, state, entry);

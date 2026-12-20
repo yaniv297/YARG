@@ -61,6 +61,8 @@ namespace BandCareer.Sim
         /// <summary>The band's music videos, one to a song at most. A video stays for good.</summary>
         public List<MusicVideo> Videos = new List<MusicVideo>();
         public MusicWorldState MusicWorld = new MusicWorldState();
+        /// <summary>City id, then scene id: how many of the band's fans live in that city, not at home. Part of Fans, not on top.</summary>
+        public Dictionary<string, Dictionary<string, double>> FansAway = new Dictionary<string, Dictionary<string, double>>();
         public List<Airplay> Airplay = new List<Airplay>();
         /// <summary>EP and album projects, in progress or done (S3).</summary>
         public List<AlbumProject> Projects = new List<AlbumProject>();

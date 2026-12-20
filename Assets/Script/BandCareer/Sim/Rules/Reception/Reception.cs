@@ -194,7 +194,7 @@ namespace BandCareer.Sim
         private static double StrangersExpect(World world, Crowd crowd)
         {
             var byTier = world.Tuning.Reception.StrangersExpect;
-            var venue = crowd.VenueId == null ? null : world.City.Venues.FirstOrDefault(v => v.Id == crowd.VenueId);
+            var venue = crowd.VenueId == null ? null : world.City.Find(crowd.VenueId);
             return venue == null || byTier == null || byTier.Length == 0 ? 1 : byTier[Math.Max(0, Math.Min(byTier.Length, venue.Tier) - 1)];
         }
 

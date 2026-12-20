@@ -79,6 +79,13 @@ namespace BandCareer.Sim
 
         internal VenueDef Venue(string id) => World.City.Venue(id);
 
+        /// <summary>Fans of this scene who live in other cities.</summary>
+        public static double AwayFans(CareerState s, string sceneId) =>
+            s.FansAway?.Values.Sum(d => d != null && d.TryGetValue(sceneId, out var n) ? n : 0) ?? 0;
+
+        public static double FansIn(CareerState s, string cityId, string sceneId) =>
+            s.FansAway != null && s.FansAway.TryGetValue(cityId, out var d) && d.TryGetValue(sceneId, out var n) ? n : 0;
+
         internal SongProfile Profile(CareerState state, string songKey)
         {
             if (state.Repertoire.TryGetValue(songKey, out var entry)) return World.Songs.Profile(entry.Song);

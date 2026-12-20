@@ -12,7 +12,14 @@ namespace BandCareer.Game.UI
     {
         private static VenueFilter _filter = VenueFilter.Everything;
 
-        private const string Good = "cat:good", Small = "cat:small", Big = "cat:big", Earlier = "cat:earlier";
+        private const string Good = "cat:good", Small = "cat:small", Big = "cat:big", Earlier = "cat:earlier", Cities = "cat:cities";
+
+        /// <summary>Another city's venues, or null for home.</summary>
+        private readonly string _city;
+
+        public LiveScreen(string cityId = null) => _city = cityId;
+
+        private CityDef City => _city == null ? null : CareerApp.World.AllCities.FirstOrDefault(c => c.Id == _city);
 
         /// <summary>The category being looked through, or null on the front page.</summary>
         private string _section;
@@ -23,7 +30,7 @@ namespace BandCareer.Game.UI
         private RectTransform _detail;
 
         public override CareerTab Tab => CareerTab.Live;
-        public override string Eyebrow => "Live";
+        public override string Eyebrow => City == null ? "Live" : "Live · " + City.Name;
 
         private Booking Gig => _list?.Selected?.Data as Booking;
         private GigRecord Played => _list?.Selected?.Data as GigRecord;
@@ -39,6 +46,12 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var items = new List<ListItem>();
             var today = CareerApp.State.Today;
+            if (City != null)
+            {
+                BuildCity(items);
+                return;
+            }
+
             int known = CareerApp.Career.LocalBands(CareerApp.State).Count;
             if (known > 0) items.Add(new ListItem { Key = BandsKey, Title = "Local bands", Sub = "Ask to support, share a night or have one open", Right = CareerText.Number(known) });
 
@@ -91,6 +104,8 @@ namespace BandCareer.Game.UI
                 Category(items, Small, "Small for you now", "They'd have you, but you'd more than fill them", venues.Count(v => v.Accepts && !Fits(v)));
                 Category(items, Big, "Bigger venues", "Not ready for you yet, or no free date", venues.Count(v => !v.Accepts));
                 if (played.Count > 1) Category(items, Earlier, "Earlier gigs", "Every report", played.Count);
+                if (CareerApp.World.City.Elsewhere.Count > 0)
+                    items.Add(new ListItem { Key = Cities, Data = Cities, Title = "Gigs in other cities", Sub = "Get out of " + CareerApp.World.City.Name, Right = CareerText.Number(CareerApp.World.City.Elsewhere.Count) });
             }
 
             _list.SetItems(items, _selected);
@@ -100,6 +115,33 @@ namespace BandCareer.Game.UI
         }
 
         /// <summary>The row to be on when the screen is next drawn.</summary>
+        /// <summary>A city's venues: the same three kinds as at home, without the band's own history there.</summary>
+        private void BuildCity(List<ListItem> items)
+        {
+            var venues = CareerVenues.In(_city).OrderBy(v => v.Venue.Capacity).ThenBy(v => v.Venue.Name).ToList();
+            if (_section == Good || _section == Small)
+                Section(items, _section == Good ? "Would book you, your size" : "Would book you, small for you now",
+                    AtTheBandsLevel(venues.Where(v => v.Accepts && Fits(v) == (_section == Good))));
+            else if (_section == Big)
+            {
+                Section(items, "Costs more than the band has", venues.Where(v => v.TooExpensive));
+                Section(items, "Not yet", venues.Where(v => v.Answer != null && !v.Accepts && !v.TooExpensive));
+                Section(items, "No free dates", venues.Where(v => v.Answer == null));
+            }
+            else
+            {
+                items.Add(ListItem.Heading("Venues in " + City.Name, "How many"));
+                Category(items, Good, "Would book you", "Places your size", venues.Count(v => v.Accepts && Fits(v)));
+                Category(items, Small, "Small for you now", "They'd have you, but you'd more than fill them", venues.Count(v => v.Accepts && !Fits(v)));
+                Category(items, Big, "Bigger venues", "Not ready for you yet, or no free date", venues.Count(v => !v.Accepts));
+            }
+
+            _list.SetItems(items, _selected);
+            _list.SelectionChanged += ShowDetail;
+            _list.Confirmed += Choose;
+            ShowDetail();
+        }
+
         public void Select(string venueId) => (_section, _selected) = (null, venueId);
 
         private static ListItem PlayedRow(GigRecord gig) => new ListItem
@@ -151,7 +193,8 @@ namespace BandCareer.Game.UI
         {
             if (_section == null)
             {
-                Host.GoTab(CareerTab.Home);
+                if (City != null) Host.Back();
+                else Host.GoTab(CareerTab.Home);
                 return;
             }
 
@@ -163,6 +206,7 @@ namespace BandCareer.Game.UI
         private void Choose()
         {
             if (_list.Selected?.Data as string == "history") Host.Go(new SetHistoryScreen());
+            else if (_list.Selected?.Data as string == Cities) Host.Go(new CitiesScreen());
             else if (_list.Selected?.Data is string category)
             {
                 _section = category;
@@ -282,6 +326,7 @@ namespace BandCareer.Game.UI
             stack.Fact("Who comes", CareerText.WhoComes(venue))
                 .Fact("The bill", CareerText.Bill(billing) ?? "Your own show").Fact("Also on", others.Count == 0 ? null : CareerText.List(others))
                 .Fact("Set length", CareerApp.Career.SlotMinutes(CareerApp.State, venue, outlook.FirstDate ?? CareerApp.State.Today) + " minutes");
+            if (CareerApp.World.IsAway(venue)) stack.Fact("Getting there", CareerApp.Money(CareerApp.World.TravelCost(venue)) + " there and back, in the costs");
             stack.Fact("First free date", outlook.FirstDate == null ? "None the band could play" : CareerApp.LongDate(outlook.FirstDate.Value));
             if (outlook.Estimate != null) CareerText.Estimate(stack, outlook.Estimate, venue);
             History(stack, venue);

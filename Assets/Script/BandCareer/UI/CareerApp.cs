@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using BandCareer.Save;
 using BandCareer.Sim;
 using UnityEngine;
@@ -68,7 +69,8 @@ namespace BandCareer.Game.UI
             var world = WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("cities", "london.json"),
                 Read("tuning.json"), Read("song_attributes.json"), library, Read("publications.json"),
                 ReadIfThere("events.json"), ReadIfThere("cast.json"), ReadIfThere("real_artists.json"), ReadIfThere("review_quotes.json"),
-                ReadIfThere("world_songs.json"));
+                ReadIfThere("world_songs.json"),
+                Directory.GetFiles(Path.Combine(folder, "cities"), "*.json").Where(f => Path.GetFileName(f) != "london.json").OrderBy(f => f).Select(File.ReadAllText));
             CareerRatingFixes.Load(world);
             _career = new Career(world);
             _libraryRevision = revision;

@@ -15,6 +15,10 @@ namespace BandCareer.Sim
 
             var t = world.Tuning;
             var a = t.Attendance;
+            // Away (the road, first step): a few keen fans travel, fans who live there come, people who know the records are
+            // curious, and the venue's regulars as anywhere. Friends and family, the London talk and London's fatigue stay home.
+            bool away = world.IsAway(venue);
+            var city = world.CityOf(venue);
             var bd = new Breakdown("Attendance", 0, (forecast ? "forecast" : "actual") + " at " + venue.Id + " on day " + date.Day);
 
             // ---- the band's history as of the gig date ----
@@ -45,7 +49,7 @@ namespace BandCareer.Sim
             var friendsPart = bd.Add("Friends and family", 0);
             double fade = Math.Pow(t.Start.FriendsFade, Math.Max(0, friendsGigs - t.Start.FriendsFadeAfterGigs));
             if (venue.Capacity >= t.Start.FriendsBigRoom) fade = Math.Max(fade, t.Start.FriendsBigRoomFloor); // a big night: they come
-            double friends = t.Start.Friends * t.Start.PFriends * fade;
+            double friends = away ? 0 : t.Start.Friends * t.Start.PFriends * fade;
             friendsPart.Add("friends", t.Start.Friends);
             friendsPart.Add("pFriends", t.Start.PFriends);
             friendsPart.Add("fade", fade, friendsGigs + " gigs with friends");
@@ -58,7 +62,7 @@ namespace BandCareer.Sim
             double casFatigue = 1, devFatigue = 1, estFatigue = 1;
             int? daysSinceGig = lastGig.HasValue ? date.DaysSince(lastGig.Value) : (int?) null;
             double load = GigLoad(world, state, date, forecast, out bool launch, out double headline); // T138: how much London has seen of them lately
-            if (load > 0)
+            if (load > 0 && !away)
             {
                 casFatigue = 1 / (1 + a.FanFatigue.Casual * load);
                 estFatigue = 1 / (1 + a.FanFatigue.Established * load);
@@ -77,10 +81,28 @@ namespace BandCareer.Sim
                 if (!state.Fans.TryGetValue(scene.Id, out var fans) || fans.Total <= 0) continue;
                 double aff = venue.Affinity(scene.Id);
                 double pDev = Math.Min(1, a.PDevoted * scene.LiveCommitment), pCas = Math.Min(1, a.PCasual * scene.LiveCommitment);
+                double livesAway = Career.AwayFans(state, scene.Id);
+                if (away)
+                {
+                    double there = Career.FansIn(state, city.Id, scene.Id);
+                    double travel = (fans.Devoted * TravelDevoted + fans.Established * TravelEstablished + Math.Max(0, fans.Casual - livesAway) * TravelCasual)
+                                    * scene.LiveCommitment * (a.DevFloor + (1 - a.DevFloor) * aff);
+                    double locals = there * pCas * (a.CasFloor + (1 - a.CasFloor) * aff);
+                    fansTotal += travel + locals;
+                    var ap = fanPart.Add(scene.Id, travel + locals, "away: " + city.Name);
+                    ap.Add("travel from home", travel);
+                    ap.Add("fans who live here", locals);
+                    demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Devoted });
+                    raw.Add(travel);
+                    demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Casual });
+                    raw.Add(locals);
+                    continue;
+                }
+
                 double dormantShare = world.Tuning.Fans.DormantAttendance; // FANS T89: dormant fans come rarely
                 double tour = 1 + Announcements.TourDemand(world, state); // FANS T92: an announced comeback tour
                 double dev = (fans.Devoted + fans.DevotedDormant * dormantShare) * pDev * (a.DevFloor + (1 - a.DevFloor) * aff) * devFatigue;
-                double cas = (fans.Casual + fans.CasualDormant * dormantShare) * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
+                double cas = (Math.Max(0, fans.Casual - livesAway) + fans.CasualDormant * dormantShare) * pCas * (a.CasFloor + (1 - a.CasFloor) * aff) * casFatigue;
                 // T137: newly won fans come far more readily than long-time casual ones, and don't tire of it yet.
                 double keen = WordOfMouth.Keen(world, state, scene.Id, date);
                 if (keen > 0)
@@ -133,7 +155,7 @@ namespace BandCareer.Sim
                 var scene = world.Scenes.FirstOrDefault(s => s.Id == kv.Key);
                 if (scene == null) continue;
                 double idFit = IdentityFit(world, state, scene);
-                double n = regulars * venue.Share(kv.Key) * (a.LocalBase + buzz * a.LocalBuzz + idFit * a.LocalFit) * venueFatigue * repFactor;
+                double n = regulars * venue.Share(kv.Key) * (a.LocalBase + (away ? buzz * AwayBuzz : buzz) * a.LocalBuzz + idFit * a.LocalFit) * venueFatigue * repFactor;
                 var p = localPart.Add(kv.Key, n, "identity fit " + idFit.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
                 localTotal += n;
                 demand.Add(new CrowdSegment { SceneId = kv.Key, Group = CrowdGroup.Local });
@@ -147,7 +169,24 @@ namespace BandCareer.Sim
             // The other band on the bill brings their own people: new faces, of their scene.
             var shared = state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venue.Id && b.Date == date && b.Guest != null);
             var guest = Career.GuestSetOf(world, state, shared);
-            foreach (var scene in world.Scenes)
+            if (away)
+            {
+                // People there who have heard the records: their share of the scene's listeners, by the city's size.
+                foreach (var scene in world.Scenes)
+                {
+                    double aware = state.Recordings.Sum(r => r.Scenes.TryGetValue(scene.Id, out var x) ? x.PublicAware + x.FansHeard : 0);
+                    double size = Math.Max(1, Listening.WorldSize(t.Release, scene.Id));
+                    double cityShare = (city.SceneAudience.TryGetValue(scene.Id, out var aud) ? aud : 0) / size;
+                    double n = aware * cityShare * RecordsCome * (a.CasFloor + (1 - a.CasFloor) * venue.Affinity(scene.Id));
+                    if (n <= 0) continue;
+                    talkPart.Add(scene.Id, n, "know the records");
+                    talkPart.Value += n;
+                    demand.Add(new CrowdSegment { SceneId = scene.Id, Group = CrowdGroup.Curious });
+                    raw.Add(n);
+                }
+            }
+
+            foreach (var scene in away ? Enumerable.Empty<SceneDef>() : world.Scenes)
             {
                 double theirs = guest != null && guest.Scene == scene.Id ? guest.Fans : 0;
                 double come = WordOfMouth.ComeShare(world, venue, scene.Id);
@@ -222,24 +261,28 @@ namespace BandCareer.Sim
         /// T138: the band's gigs in the last fatigue window before <paramref name="date"/>, recent ones weighing most, plus T144:
         /// the big shows (<paramref name="headline"/>, included). Halved around a release.
         /// </summary>
+        /// <summary>The road: shares of home fans who travel to an away gig, the buzz that reaches another city, and the share of people there who know the records who come.</summary>
+        private const double TravelDevoted = 0.04, TravelEstablished = 0.015, TravelCasual = 0.003, AwayBuzz = 0.5, RecordsCome = 0.05;
+
         private static double GigLoad(World world, CareerState state, GameDate date, bool forecast, out bool launch, out double headline)
         {
             var t = world.Tuning.Attendance.FanFatigue;
-            var days = new HashSet<int>(state.Gigs.Select(g => g.Date.Day));
+            // Only gigs at home tire the fans at home.
+            var days = new HashSet<int>(state.Gigs.Where(g => !world.IsAway(world.City.Find(g.VenueId))).Select(g => g.Date.Day));
             if (state.LastGigDate.HasValue) days.Add(state.LastGigDate.Value.Day);
-            if (forecast) days.UnionWith(state.Bookings.Where(b => b.Status == BookingStatus.Booked).Select(b => b.Date.Day));
+            if (forecast) days.UnionWith(state.Bookings.Where(b => b.Status == BookingStatus.Booked && !world.IsAway(world.City.Find(b.VenueId))).Select(b => b.Date.Day));
             double load = days.Where(d => d < date.Day && d > date.Day - t.WindowDays).Sum(d => 1 - (date.Day - d) / t.WindowDays);
 
             double fans = Math.Max(1, state.Fans.Values.Sum(f => f.Casual + f.Established + f.Devoted));
             double Show(string venueId, int day, int crowd)
             {
                 if (day >= date.Day || day <= date.Day - t.HeadlineDays) return 0;
-                var venue = world.City.Venues.FirstOrDefault(v => v.Id == venueId);
+                var venue = world.City.Find(venueId);
                 return venue == null ? 0 : t.Headline[venue.Tier - 1] * Math.Min(1, crowd / fans) * (1 - (date.Day - day) / t.HeadlineDays);
             }
 
             headline = state.Gigs.Sum(g => Show(g.VenueId, g.Date.Day, g.Attendance));
-            if (forecast) headline += state.Bookings.Where(b => b.Status == BookingStatus.Booked).Sum(b => Show(b.VenueId, b.Date.Day, world.City.Venues.FirstOrDefault(v => v.Id == b.VenueId)?.Capacity ?? 0));
+            if (forecast) headline += state.Bookings.Where(b => b.Status == BookingStatus.Booked).Sum(b => Show(b.VenueId, b.Date.Day, world.City.Find(b.VenueId)?.Capacity ?? 0));
 
             launch = state.Recordings.Any(r => r.ReleasedOn.HasValue && r.ReleasedOn.Value.Day <= date.Day && r.ReleasedOn.Value.Day > date.Day - t.LaunchDays);
             if (launch) headline *= t.LaunchLoad;

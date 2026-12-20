@@ -292,7 +292,7 @@ namespace BandCareer.Sim
             int minTimes = a.Int("minTimes", 0);
             return (ctx, chosen) =>
             {
-                int best = ctx.State.Gigs.Where(g => !g.CutShort).Select(g => ctx.World.City.Venues.FirstOrDefault(v => v.Id == g.VenueId)?.Tier ?? 0)
+                int best = ctx.State.Gigs.Where(g => !g.CutShort).Select(g => ctx.World.City.Find(g.VenueId)?.Tier ?? 0)
                     .DefaultIfEmpty(0).Max();
                 return ctx.World.City.Venues.Where(v => ctx.VenueOpen(v.Id))
                     .Where(v => (!minTier.HasValue || v.Tier >= minTier.Value) && (!maxTier.HasValue || v.Tier <= maxTier.Value))

@@ -37,7 +37,7 @@ namespace BandCareer.Sim
         /// <summary>How big the band is, on the same scale as venues: the biggest tier it has at least half filled.</summary>
         public int BandSize(CareerState state) => state.Gigs
             .Where(g => g.Capacity > 0 && g.Attendance >= g.Capacity / 2)
-            .Select(g => World.City.Venues.FirstOrDefault(v => v.Id == g.VenueId)?.Tier ?? 1)
+            .Select(g => World.City.Find(g.VenueId)?.Tier ?? 1)
             .DefaultIfEmpty(1).Max();
 
         /// <summary>What makes sense to ask this band, given the two sizes.</summary>
@@ -74,7 +74,7 @@ namespace BandCareer.Sim
 
             var gig = ask == BandAsk.Invite ? GigWithoutGuest(next) : null;
             if (ask == BandAsk.Invite && gig == null) return No("Book a gig first, then ask them along.", false);
-            var venue = ask == BandAsk.Invite ? null : World.City.Venues.FirstOrDefault(v => v.Id == band.LinkedId);
+            var venue = ask == BandAsk.Invite ? null : World.City.Find(band.LinkedId);
             var date = default(GameDate);
             if (ask != BandAsk.Invite)
             {

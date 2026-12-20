@@ -40,6 +40,26 @@ namespace BandCareer.Game.UI
             }
         }
 
+        private static readonly Dictionary<string, List<VenueOutlook>> _cities = new Dictionary<string, List<VenueOutlook>>();
+        private static CareerState _citiesState;
+
+        /// <summary>Another city's venues, the same way. Null or the home city's id gives <see cref="All"/>.</summary>
+        public static IReadOnlyList<VenueOutlook> In(string cityId)
+        {
+            var world = CareerApp.World;
+            if (cityId == null || cityId == world.City.Id) return All;
+            var state = CareerApp.State;
+            if (!ReferenceEquals(_citiesState, state))
+            {
+                _cities.Clear();
+                _citiesState = state;
+            }
+
+            if (!_cities.TryGetValue(cityId, out var list))
+                _cities[cityId] = list = (world.AllCities.FirstOrDefault(c => c.Id == cityId)?.Venues ?? new List<VenueDef>()).Select(v => Ask(state, v)).ToList();
+            return list;
+        }
+
         private static VenueOutlook Ask(CareerState state, VenueDef venue)
         {
             var career = CareerApp.Career;

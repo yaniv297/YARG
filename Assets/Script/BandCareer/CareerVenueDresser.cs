@@ -26,7 +26,6 @@ namespace BandCareer.Game
         private const string SourceVenueKey = "Venue/Festival";
         private const string CrowdPath = "Stage/Crowd";
         private const string KitPath = "Stage/Band/drumpos/drums";
-        private const string DrummerPath = "Stage/Band/drumpos/drummer";
 
         /// <summary>How full the room is, 0 to 1. Set by career code before the gig; 1 = every crowd group.</summary>
         public static float CrowdFill = 1f;
@@ -146,28 +145,26 @@ namespace BandCareer.Game
         public static bool Kit(Transform source, Transform marker)
         {
             if (marker == null) return false;
-            var template = source.Find(KitPath);
+            // Copy Festival's whole drumpos (drummer + kit) in one Instantiate, as YARG's venues have it: the drummer's
+            // IK hands/feet and the kit's hit animator reference each other, and only references inside one copied
+            // tree are remapped to the copy (copied apart, the drummer reached for Festival's unplaced kit).
+            var template = source.Find(KitPath)?.parent;
             if (template == null) return false;
-            var kit = Object.Instantiate(template.gameObject, marker.parent, false);
-            kit.name = "drums";
-            kit.transform.SetLocalPositionAndRotation(marker.localPosition, marker.localRotation);
-            kit.transform.localScale = marker.localScale;
-            SetLayer(kit, marker.gameObject.layer);
+            var drumpos = marker.parent;
+            foreach (var v in drumpos.GetComponentsInChildren<YARG.Venue.Characters.VenueCharacter>(true)
+                         .Where(v => v.Type == YARG.Venue.Characters.VenueCharacter.CharacterType.Drums).ToList())
+            {
+                v.gameObject.SetActive(false);
+                Object.DestroyImmediate(v.gameObject);
+            }
             marker.gameObject.SetActive(false);
 
-            var drummer = source.Find(DrummerPath);
-            var slot = marker.parent.GetComponentsInChildren<YARG.Venue.Characters.VenueCharacter>(true)
-                .FirstOrDefault(v => v.Type == YARG.Venue.Characters.VenueCharacter.CharacterType.Drums);
-            if (drummer != null && slot != null)
-            {
-                var copy = Object.Instantiate(drummer.gameObject, slot.transform.parent, false);
-                copy.name = "drummer";
-                copy.transform.SetLocalPositionAndRotation(slot.transform.localPosition, slot.transform.localRotation);
-                copy.transform.localScale = drummer.localScale;
-                SetLayer(copy, marker.gameObject.layer);
-                slot.gameObject.SetActive(false);
-                Object.DestroyImmediate(slot.gameObject);
-            }
+            // Festival's drumpos children sit at the same local offsets as our slot and marker
+            var copy = Object.Instantiate(template.gameObject, drumpos, false);
+            copy.name = "FestivalDrums";
+            copy.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            copy.transform.localScale = Vector3.one;
+            SetLayer(copy, marker.gameObject.layer);
 
             return true;
         }

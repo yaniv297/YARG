@@ -38,7 +38,7 @@ namespace BandCareer.Sim
             var t = world.Tuning.Money;
             int i = venue.Tier - 1;
             string kind = world.DealKind(venue);
-            var deal = new VenueDeal { Kind = kind, Costs = world.GigCost(venue) };
+            var deal = new VenueDeal { Kind = kind, Costs = world.GigCost(venue) + world.TravelCost(venue) };
             if (kind == DealKinds.Flat)
             {
                 deal.Fee = world.Fee(venue);
@@ -59,7 +59,7 @@ namespace BandCareer.Sim
         {
             var own = For(world, s, venue);
             if (own.Kind == DealKinds.Flat) return null;
-            return new VenueDeal { Kind = DealKinds.Promoter, Ticket = own.Ticket, Share = PromoterShare(world, s, venue), Costs = 0 };
+            return new VenueDeal { Kind = DealKinds.Promoter, Ticket = own.Ticket, Share = PromoterShare(world, s, venue), Costs = world.TravelCost(venue) };
         }
 
         /// <summary>

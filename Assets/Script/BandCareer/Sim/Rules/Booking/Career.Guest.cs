@@ -38,7 +38,7 @@ namespace BandCareer.Sim
         {
             if (booking?.Guest == null) return null;
             var band = state.Cast.FirstOrDefault(c => c != null && c.Role == "fellowBand" && c.Name == booking.Guest);
-            var venue = world.City.Venues.FirstOrDefault(v => v.Id == booking.VenueId);
+            var venue = world.City.Find(booking.VenueId);
             if (band == null || venue == null) return null;
             var with = WithOf(booking);
             double share = with == BandAsk.Support ? 0.35 : with == BandAsk.CoHeadline ? 0.25 : 0.12;

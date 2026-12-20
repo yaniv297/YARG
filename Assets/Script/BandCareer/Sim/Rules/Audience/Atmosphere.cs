@@ -12,7 +12,7 @@ namespace BandCareer.Sim
             var t = world.Tuning.Atmosphere;
             double fill = crowd.Demand > crowd.Capacity ? 1.0 : crowd.Attendance / (double) crowd.Capacity;
             double a = fill >= t.Mid ? Smooth((fill - t.Mid) / Math.Max(1e-9, t.High - t.Mid)) : -Smooth((t.Mid - fill) / Math.Max(1e-9, t.Mid - t.Low));
-            var venue = crowd.VenueId == null ? null : world.City.Venues.FirstOrDefault(v => v.Id == crowd.VenueId);
+            var venue = crowd.VenueId == null ? null : world.City.Find(crowd.VenueId);
             int tier = venue == null ? 1 : Math.Max(1, Math.Min(t.SensitivityByTier.Length, venue.Tier));
             return a * t.SensitivityByTier[tier - 1];
         }

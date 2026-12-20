@@ -17,7 +17,7 @@ namespace BandCareer.Sim
         public static string SetOrderHint(World world, CareerState state, Booking booking, IReadOnlyList<string> songKeys)
         {
             if (booking?.VenueId == null || songKeys == null || songKeys.Count < 3) return null;
-            var venue = world.City.Venues.FirstOrDefault(v => v.Id == booking.VenueId);
+            var venue = world.City.Find(booking.VenueId);
             var t = world.Tuning.Reception.SetOrder;
             var scenes = SetOrder.Shares(venue).Where(kv => kv.Value >= HintSceneShare).OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key, StringComparer.Ordinal)
                 .Select(kv => world.Scenes.FirstOrDefault(s => s.Id == kv.Key)).Where(s => s?.Pacing != null).ToList();

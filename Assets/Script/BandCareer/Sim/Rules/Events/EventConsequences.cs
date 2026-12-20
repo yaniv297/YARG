@@ -570,7 +570,7 @@ namespace BandCareer.Sim
             return fx =>
             {
                 var id = fx.SlotOr(slot, SubjectKind.Venue)?.Id;
-                var venue = id == null ? null : fx.World.City.Venues.FirstOrDefault(v => v.Id == id);
+                var venue = id == null ? null : fx.World.City.Find(id);
                 if (venue == null) return;
                 if (kind == ClosureKind.Temporary)
                 {

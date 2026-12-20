@@ -392,6 +392,15 @@ namespace BandCareer.Sim
             }
 
             result.Guest = GuestSetOf(World, state, state.Bookings.First(b => b.Id == plan.BookingId));
+            // Away, the new fans live there: still the band's fans, counted where they live.
+            var awayCity = World.IsAway(venue) ? World.CityOf(venue) : null;
+            if (awayCity != null)
+            {
+                if (!next.FansAway.TryGetValue(awayCity.Id, out var livesThere)) next.FansAway[awayCity.Id] = livesThere = new Dictionary<string, double>();
+                foreach (var change in result.Fans.Where(f => f.NewCasual > 0))
+                    livesThere[change.SceneId] = (livesThere.TryGetValue(change.SceneId, out var n) ? n : 0) + change.NewCasual;
+            }
+
             if (result.Guest != null && result.Fans.FirstOrDefault(f => f.SceneId == result.Guest.Scene) is SceneFanChange theirs && theirs.Newcomers > 0)
                 result.Guest.Won = (int) Math.Round(theirs.NewCasual * Math.Min(1, result.Guest.Fans / theirs.Newcomers));
 

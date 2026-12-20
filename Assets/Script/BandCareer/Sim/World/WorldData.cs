@@ -134,6 +134,8 @@ namespace BandCareer.Sim
         public string Kind;
 
         /// <summary>Really closed in real life: it can hold a farewell night and then close for good in a save (unless iconic).</summary>
+        /// <summary>The city it's in (set by World).</summary>
+        [Newtonsoft.Json.JsonIgnore] public string CityId;
         [Newtonsoft.Json.JsonIgnore] public bool Historic => Status != null && Status.Split(',').Any(w => w.Trim() == "historic");
 
         /// <summary>Booking weight of a scene, normalized so the venue's top scene is 1.</summary>
@@ -161,8 +163,17 @@ namespace BandCareer.Sim
         /// </summary>
         public List<VenueDef> Places = new List<VenueDef>();
 
-        public VenueDef Venue(string id) =>
-            Venues.FirstOrDefault(v => v.Id == id) ?? throw new KeyNotFoundException("venue " + id);
+        public string Country;
+        public double Lat, Lon;
+
+        /// <summary>The other cities, for a home city (set by World). A venue anywhere can be found from home.</summary>
+        [Newtonsoft.Json.JsonIgnore] public List<CityDef> Elsewhere = new List<CityDef>();
+
+        /// <summary>A venue here or in any other city, or null.</summary>
+        public VenueDef Find(string id) =>
+            id == null ? null : Venues.FirstOrDefault(v => v.Id == id) ?? Elsewhere.SelectMany(c => c.Venues).FirstOrDefault(v => v.Id == id);
+
+        public VenueDef Venue(string id) => Find(id) ?? throw new KeyNotFoundException("venue " + id);
 
         public VenueDef Place(string id) =>
             Places.FirstOrDefault(v => v.Id == id) ?? throw new KeyNotFoundException("place " + id);
@@ -632,7 +643,7 @@ namespace BandCareer.Sim
 
         public World(IReadOnlyList<AttributeDef> attributes, IReadOnlyList<SceneDef> scenes, CityDef city, Tuning tuning, SongCatalog songs,
             IReadOnlyList<PublicationDef> publications = null, EventsData events = null, CastData cast = null,
-            IReadOnlyList<RealArtistDef> realArtists = null)
+            IReadOnlyList<RealArtistDef> realArtists = null, IReadOnlyList<CityDef> elsewhere = null)
         {
             Attributes = attributes;
             Publications = publications ?? new List<PublicationDef>();
@@ -646,6 +657,15 @@ namespace BandCareer.Sim
             Tuning = tuning;
             Songs = songs;
             foreach (var v in city.Venues) v.Tier = tuning.Tiers.TierFor(v.Capacity);
+            foreach (var v in city.Venues) v.CityId = city.Id;
+            if (city.Lat == 0 && city.Lon == 0) (city.Lat, city.Lon) = (51.51, -0.13);
+            city.Elsewhere = (elsewhere ?? new List<CityDef>()).Where(c => c.Id != city.Id).ToList();
+            foreach (var c in city.Elsewhere)
+            foreach (var v in c.Venues)
+            {
+                v.Tier = tuning.Tiers.TierFor(v.Capacity);
+                v.CityId = c.Id;
+            }
             foreach (var v in city.Places ?? new List<VenueDef>()) v.Tier = tuning.Tiers.TierFor(v.Capacity);
             MissingReferences = SceneTaste.CompileAll(this);
         }
@@ -669,8 +689,40 @@ namespace BandCareer.Sim
                                           + (DealKind(v) == DealKinds.Door ? (int) Math.Round(Tuning.Money.DoorCostPerPlaceByTier[v.Tier - 1] * v.Capacity, MidpointRounding.AwayFromZero) : 0);
         public int SlotMinutes(VenueDef v) => v.SlotMinutes ?? Tuning.Tiers.SlotMinutes[v.Tier - 1];
         public int Regulars(VenueDef v) => v.Regulars ?? (int) Math.Round(v.Capacity * Tuning.Tiers.RegularsShare[v.Tier - 1]);
-        public int LeadDaysMin(VenueDef v) => Tuning.Tiers.LeadDaysMin[v.Tier - 1];
-        public int LeadDaysMax(VenueDef v) => Tuning.Tiers.LeadDaysMax[v.Tier - 1];
+        public int LeadDaysMin(VenueDef v) => Tuning.Tiers.LeadDaysMin[v.Tier - 1] + (IsAway(v) ? AwayLeadDays : 0);
+        public int LeadDaysMax(VenueDef v) => Tuning.Tiers.LeadDaysMax[v.Tier - 1] + (IsAway(v) ? AwayLeadDays : 0);
+
+        // ---- the road (2026-12-20, first step: gigs in other cities) ----
+
+        /// <summary>Away dates are booked further ahead.</summary>
+        public const int AwayLeadDays = 14;
+        private const double RoadFactor = 1.25, PoundsPerKm = 0.25, SameDayKm = 300, Night = 120, Crossing = 200;
+
+        public bool IsAway(VenueDef v) => v?.CityId != null && v.CityId != City.Id;
+
+        public CityDef CityOf(VenueDef v) => v?.CityId == null || v.CityId == City.Id ? City : City.Elsewhere.FirstOrDefault(c => c.Id == v.CityId);
+
+        public IEnumerable<CityDef> AllCities => new[] { City }.Concat(City.Elsewhere);
+
+        /// <summary>Road kilometres from home: the straight line, a quarter longer.</summary>
+        public double RoadKm(CityDef c)
+        {
+            if (c == null || c == City) return 0;
+            const double r = 6371;
+            double la1 = City.Lat * Math.PI / 180, la2 = c.Lat * Math.PI / 180, dl = (c.Lon - City.Lon) * Math.PI / 180;
+            double h = Math.Pow(Math.Sin((la2 - la1) / 2), 2) + Math.Cos(la1) * Math.Cos(la2) * Math.Pow(Math.Sin(dl / 2), 2);
+            return RoadFactor * 2 * r * Math.Asin(Math.Sqrt(h));
+        }
+
+        /// <summary>There and back for one gig: fuel for the van, a night away when it's far, and a crossing to another country.</summary>
+        public int TravelCost(VenueDef v)
+        {
+            if (!IsAway(v)) return 0;
+            var c = CityOf(v);
+            double km = RoadKm(c);
+            double cost = 2 * km * PoundsPerKm + (km > SameDayKm ? Night : 0) + (c.Country != null && c.Country != (City.Country ?? "GB") ? Crossing : 0);
+            return (int) Math.Round(cost / 5) * 5;
+        }
         public double AcceptShare(VenueDef v) => Tuning.Tiers.AcceptShare[v.Tier - 1];
         public int SceneAudience(string sceneId) => City.SceneAudience.TryGetValue(sceneId, out var n) ? n : 0;
     }

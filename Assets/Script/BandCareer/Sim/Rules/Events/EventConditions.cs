@@ -141,7 +141,7 @@ namespace BandCareer.Sim
         private static Func<EventContext, bool> PlayedTierAtLeast(DataArgs a, CompileScope s)
         {
             int tier = a.Int("tier") ?? throw a.Fail("needs tier");
-            return ctx => ctx.State.Gigs.Any(g => !g.CutShort && (ctx.World.City.Venues.FirstOrDefault(v => v.Id == g.VenueId)?.Tier ?? 0) >= tier);
+            return ctx => ctx.State.Gigs.Any(g => !g.CutShort && (ctx.World.City.Find(g.VenueId)?.Tier ?? 0) >= tier);
         }
 
         /// <summary>Fans in one scene or all; at home (who can come to gigs) or everywhere (default).</summary>

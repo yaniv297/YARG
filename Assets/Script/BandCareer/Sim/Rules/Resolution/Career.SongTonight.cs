@@ -38,7 +38,7 @@ namespace BandCareer.Sim
             if (raw == null || raw.SongKey == null || !state.Repertoire.TryGetValue(raw.SongKey, out var entry)) return null;
             var booking = state.Bookings.FirstOrDefault(b => b.Id == bookingId);
             if (booking == null || booking.Status != BookingStatus.Booked || booking.Date != state.Today || booking.VenueId == null) return null;
-            var venue = World.City.Venues.FirstOrDefault(v => v.Id == booking.VenueId);
+            var venue = World.City.Find(booking.VenueId);
             if (venue == null) return null;
 
             var perf = new SongPerformance

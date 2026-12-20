@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "bristol",
+  "name": "Bristol",
+  "country": "GB",
+  "region": "UK",
+  "lat": 51.4545,
+  "lon": -2.5879,
+  "currency": "£",
+  "currencyCode": "GBP",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 5500,
+    "rock": 5500,
+    "pop": 7000,
+    "punk": 2500,
+    "metal": 3000,
+    "folk": 2000,
+    "prog": 1000
+  },
+  "venues": [
+    {
+      "id": "the-gryphon",
+      "name": "The Gryphon",
+      "area": "Colston Street",
+      "capacity": 70,
+      "scenes": {
+        "metal": 0.8,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "golden-lion-bristol",
+      "name": "The Golden Lion",
+      "area": "Gloucester Road",
+      "capacity": 100,
+      "scenes": {
+        "punk": 0.4,
+        "folk": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "the-louisiana",
+      "name": "The Louisiana",
+      "area": "Wapping Road",
+      "capacity": 120,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.2,
+        "rock": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "the-thunderbolt",
+      "name": "The Thunderbolt",
+      "area": "Totterdown",
+      "capacity": 120,
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "old-market-assembly",
+      "name": "Old Market Assembly",
+      "area": "Old Market",
+      "capacity": 150,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "rough-trade-bristol",
+      "name": "Rough Trade Bristol",
+      "area": "Nelson Street",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.6,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "the-crofters-rights",
+      "name": "The Crofters Rights",
+      "area": "Stokes Croft",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "the-exchange-bristol",
+      "name": "The Exchange",
+      "area": "Old Market",
+      "capacity": 250,
+      "scenes": {
+        "punk": 0.45,
+        "metal": 0.35,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "strange-brew",
+      "name": "Strange Brew",
+      "area": "City Centre",
+      "capacity": 300,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "fiddlers-bristol",
+      "name": "Fiddlers",
+      "area": "Bedminster",
+      "capacity": 400,
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "thekla",
+      "name": "Thekla",
+      "area": "Mud Dock",
+      "capacity": 400,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "the-fleece",
+      "name": "The Fleece",
+      "area": "Redcliffe",
+      "capacity": 450,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "st-georges-bristol",
+      "name": "St George's Bristol",
+      "area": "Brandon Hill",
+      "capacity": 560,
+      "scenes": {
+        "folk": 0.5,
+        "prog": 0.5
+      }
+    },
+    {
+      "id": "trinity-centre",
+      "name": "Trinity Centre",
+      "area": "Old Market",
+      "capacity": 600,
+      "scenes": {
+        "punk": 0.3,
+        "indie": 0.3,
+        "folk": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "swx",
+      "name": "SWX",
+      "area": "Nelson Street",
+      "capacity": 1500,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "o2-academy-bristol",
+      "name": "O2 Academy Bristol",
+      "area": "Frogmore Street",
+      "capacity": 1600,
+      "scenes": {
+        "rock": 0.35,
+        "metal": 0.25,
+        "indie": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "bristol-hippodrome",
+      "name": "Bristol Hippodrome",
+      "area": "City Centre",
+      "capacity": 1950,
+      "scenes": {
+        "pop": 0.5,
+        "prog": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "bristol-beacon",
+      "name": "Bristol Beacon",
+      "area": "Colston Street",
+      "capacity": 2500,
+      "scenes": {
+        "indie": 0.3,
+        "prog": 0.3,
+        "folk": 0.2,
+        "rock": 0.2
+      }
+    }
+  ]
+}

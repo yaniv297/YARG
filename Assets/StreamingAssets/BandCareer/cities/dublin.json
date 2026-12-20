@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "dublin",
+  "name": "Dublin",
+  "country": "IE",
+  "region": "Ireland",
+  "lat": 53.3498,
+  "lon": -6.2603,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 8500,
+    "rock": 9500,
+    "pop": 13000,
+    "punk": 2000,
+    "metal": 3000,
+    "folk": 3500,
+    "prog": 1000
+  },
+  "venues": [
+    {
+      "id": "the-cobblestone",
+      "name": "The Cobblestone",
+      "area": "Smithfield",
+      "capacity": 100,
+      "scenes": {
+        "folk": 1.0
+      }
+    },
+    {
+      "id": "whelans-upstairs",
+      "name": "Whelan's Upstairs",
+      "area": "Wexford Street",
+      "capacity": 100,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.5
+      }
+    },
+    {
+      "id": "jj-smyths",
+      "name": "JJ Smyth's",
+      "area": "Aungier Street",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "bello-bar",
+      "name": "Bello Bar",
+      "area": "Portobello",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "fibber-magees",
+      "name": "Fibber Magees",
+      "area": "Parnell Street",
+      "capacity": 150,
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "voodoo-lounge-dublin",
+      "name": "Voodoo Lounge",
+      "area": "Arran Quay",
+      "capacity": 300,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "the-workmans-club",
+      "name": "The Workman's Club",
+      "area": "Wellington Quay",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.6,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "the-sugar-club",
+      "name": "The Sugar Club",
+      "area": "Leeson Street",
+      "capacity": 350,
+      "scenes": {
+        "pop": 0.4,
+        "prog": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "liberty-hall-theatre",
+      "name": "Liberty Hall Theatre",
+      "area": "Eden Quay",
+      "capacity": 400,
+      "scenes": {
+        "folk": 0.6,
+        "prog": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-grand-social",
+      "name": "The Grand Social",
+      "area": "Liffey Street",
+      "capacity": 450,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "whelans",
+      "name": "Whelan's",
+      "area": "Wexford Street",
+      "capacity": 450,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-button-factory",
+      "name": "The Button Factory",
+      "area": "Temple Bar",
+      "capacity": 650,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "metal": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "the-academy-dublin",
+      "name": "The Academy",
+      "area": "Middle Abbey Street",
+      "capacity": 850,
+      "scenes": {
+        "rock": 0.3,
+        "metal": 0.3,
+        "punk": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "national-concert-hall",
+      "name": "National Concert Hall",
+      "area": "Earlsfort Terrace",
+      "capacity": 1200,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "the-helix",
+      "name": "The Helix",
+      "area": "Glasnevin",
+      "capacity": 1250,
+      "scenes": {
+        "pop": 0.5,
+        "prog": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "vicar-street",
+      "name": "Vicar Street",
+      "area": "Thomas Street",
+      "capacity": 1500,
+      "scenes": {
+        "rock": 0.3,
+        "folk": 0.3,
+        "indie": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "3olympia",
+      "name": "3Olympia Theatre",
+      "area": "Dame Street",
+      "capacity": 1600,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "national-stadium",
+      "name": "National Stadium",
+      "area": "South Circular Road",
+      "capacity": 2000,
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "bord-gais-theatre",
+      "name": "Bord Gáis Energy Theatre",
+      "area": "Docklands",
+      "capacity": 2100,
+      "scenes": {
+        "pop": 0.6,
+        "prog": 0.2,
+        "folk": 0.2
+      }
+    }
+  ]
+}

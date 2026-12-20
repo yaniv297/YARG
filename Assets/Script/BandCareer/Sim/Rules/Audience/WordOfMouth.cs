@@ -27,7 +27,7 @@ namespace BandCareer.Sim
             foreach (var b in s.Bookings)
             {
                 if (b.Status != BookingStatus.Booked || !(b.Date < date)) continue;
-                var v = world.City.Venues.FirstOrDefault(x => x.Id == b.VenueId);
+                var v = world.City.Find(b.VenueId);
                 if (v != null) n *= 1 - ComeShare(world, v, sceneId);
             }
 

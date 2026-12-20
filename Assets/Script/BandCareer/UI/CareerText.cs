@@ -19,7 +19,8 @@ namespace BandCareer.Game.UI
             return booking.VenueId != null ? city.Venue(booking.VenueId) : city.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
         }
 
-        public static string WhereName(Booking booking) => Where(booking)?.Name ?? "A gig";
+        public static string WhereName(Booking booking) => Where(booking) is VenueDef v
+            ? v.Name + (CareerApp.World.IsAway(v) ? ", " + CareerApp.World.CityOf(v).Name : "") : "A gig";
 
         public static int SetMinutes(Booking booking) => CareerApp.Career.SlotMinutes(CareerApp.State, booking);
 

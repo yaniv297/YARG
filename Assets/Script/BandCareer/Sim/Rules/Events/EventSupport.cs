@@ -25,7 +25,7 @@ namespace BandCareer.Sim
                     var rec = s.Recordings.FirstOrDefault(r => r.Id == n);
                     return rec == null ? x.Id : SongTitle(w, s, rec.SongKey);
                 case "album": return s.Releases.FirstOrDefault(r => r.Id == n)?.Title ?? x.Id;
-                case "venue": return w.City.Venues.FirstOrDefault(v => v.Id == x.Id)?.Name ?? x.Id;
+                case "venue": return w.City.Find(x.Id)?.Name ?? x.Id;
                 case "place": return w.City.Places?.FirstOrDefault(v => v.Id == x.Id)?.Name ?? x.Id;
                 case "person":
                     if (x.Id.StartsWith(EventSelectors.NewPerson, StringComparison.Ordinal)) return "someone";
@@ -100,7 +100,7 @@ namespace BandCareer.Sim
         {
             var list = new List<string>();
             foreach (var b in s.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date == day))
-                list.Add("a gig at " + (c.World.City.Venues.FirstOrDefault(v => v.Id == b.VenueId)?.Name ?? b.VenueId) + " that day");
+                list.Add("a gig at " + (c.World.City.Find(b.VenueId)?.Name ?? b.VenueId) + " that day");
             if (c.InStudio(s, day)) list.Add("studio days");
             if (venueId != null && VenueClosures.ClosedOn(s, venueId, day)) list.Add("the venue is closed then");
             return list;
@@ -148,7 +148,7 @@ namespace BandCareer.Sim
         {
             var w = fx.World;
             var s = fx.State;
-            var venue = o.Circumstances?.VenueId == null ? null : w.City.Venues.FirstOrDefault(v => v.Id == o.Circumstances.VenueId);
+            var venue = o.Circumstances?.VenueId == null ? null : w.City.Find(o.Circumstances.VenueId);
             if (venue == null) return null;
             var deal = Deals.Offered(w, s, venue);
             var b = new Booking { Id = s.TakeEventId(), VenueId = venue.Id, Date = o.GigDate.Value, BookedOn = fx.Today, Status = BookingStatus.Booked, Deal = deal, Turnout = w.Tuning.Events.OfferTurnout };

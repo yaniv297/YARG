@@ -292,7 +292,7 @@ namespace BandCareer.Sim
             var stage = (LastSetAt(s, f.Id) != null ? StageFor(s, f, false) : null) ?? f.Stages.OrderByDescending(x => FestivalStageDef.Rank(x.Kind)).ThenBy(x => x.Capacity).First();
             var date = free[rng.Int(0, free.Count)];
             var venue = stage.Venue;
-            var deal = new VenueDeal { Kind = DealKinds.Flat, Fee = FestivalFee(stage.Kind), Costs = World.TravelCost(venue) + World.PapersCost(venue, date) };
+            var deal = new VenueDeal { Kind = DealKinds.Flat, Fee = FestivalFee(stage.Kind), Costs = World.TravelCost(venue, s.Today) + World.PapersCost(venue, date) };
             var b = new Booking { Id = s.TakeId(), VenueId = venue.Id, Date = date, BookedOn = s.Today, Status = BookingStatus.Booked, Deal = deal, Festival = f.Id };
             s.Bookings.Add(b);
             int reserve = Math.Min(deal.Costs, Math.Max(0, Money.Available(s)));

@@ -74,6 +74,7 @@ namespace BandCareer.Game.UI
             world.RoadLines = RoadOfferLines.Parse(ReadIfThere("road_offers.json"));
             world.SetFestivals(FestivalFile.Parse(ReadIfThere("festivals.json")));
             world.Borders = BordersData.Parse(ReadIfThere("borders.json"));
+            world.Flights = FlightData.Parse(ReadIfThere("flights.json"));
             CareerRatingFixes.Load(world);
             _career = new Career(world);
             _libraryRevision = revision;

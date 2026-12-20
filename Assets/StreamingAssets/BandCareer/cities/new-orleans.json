@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "id": "new-orleans",
+  "name": "New Orleans",
+  "country": "US",
+  "region": "US South",
+  "lat": 29.9511,
+  "lon": -90.0715,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 4000,
+    "rock": 6500,
+    "pop": 8500,
+    "punk": 2000,
+    "metal": 3500,
+    "folk": 3000,
+    "prog": 3000
+  },
+  "venues": [
+    {
+      "id": "preservation-hall",
+      "name": "Preservation Hall",
+      "area": "French Quarter",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "prog": 0.8,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "snug-harbor",
+      "name": "Snug Harbor Jazz Bistro",
+      "area": "Frenchmen Street (Marigny)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "spotted-cat",
+      "name": "The Spotted Cat Music Club",
+      "area": "Frenchmen Street (Marigny)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "le-bon-temps-roule",
+      "name": "Le Bon Temps Roulé",
+      "area": "Uptown (Magazine Street)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "hi-ho-lounge",
+      "name": "Hi-Ho Lounge",
+      "area": "St. Roch (St. Claude Avenue)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "punk": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "siberia-nola",
+      "name": "Siberia",
+      "area": "St. Claude Avenue",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "chickie-wah-wah",
+      "name": "Chickie Wah Wah",
+      "area": "Mid-City",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "folk": 0.6,
+        "rock": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "maple-leaf-bar",
+      "name": "Maple Leaf Bar",
+      "area": "Carrollton (Oak Street)",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "blue-nile",
+      "name": "Blue Nile",
+      "area": "Frenchmen Street (Marigny)",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "dba-nola",
+      "name": "d.b.a.",
+      "area": "Frenchmen Street (Marigny)",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "prog": 0.4,
+        "folk": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "rock-n-bowl",
+      "name": "Rock 'n' Bowl",
+      "area": "Mid-City",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "folk": 0.7,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "republic-nola",
+      "name": "Republic NOLA",
+      "area": "Warehouse District",
+      "capacity": 800,
+      "status": "open",
+      "scenes": {
+        "pop": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "house-of-blues-nola",
+      "name": "House of Blues New Orleans",
+      "area": "French Quarter",
+      "capacity": 840,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "tipitinas",
+      "name": "Tipitina's",
+      "area": "Uptown (Napoleon Avenue)",
+      "capacity": 900,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "prog": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "howlin-wolf",
+      "name": "The Howlin' Wolf",
+      "area": "Warehouse District",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "punk": 0.3,
+        "metal": 0.3,
+        "rock": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "joy-theater",
+      "name": "The Joy Theater",
+      "area": "CBD (Canal Street)",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "indie": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "orpheum-nola",
+      "name": "Orpheum Theater",
+      "area": "CBD",
+      "capacity": 1500,
+      "status": "open",
+      "scenes": {
+        "prog": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "fillmore-new-orleans",
+      "name": "The Fillmore New Orleans",
+      "area": "CBD (Harrah's)",
+      "capacity": 2200,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "saenger-theatre",
+      "name": "Saenger Theatre",
+      "area": "CBD (Canal Street)",
+      "capacity": 2600,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "folk": 0.2
+      }
+    }
+  ]
+}

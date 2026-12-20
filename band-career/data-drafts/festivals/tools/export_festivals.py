@@ -4,10 +4,10 @@ import json, re, sys, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
 DRAFTS = os.path.join(ROOT, 'band-career', 'data-drafts', 'festivals')
 OUT = os.path.join(ROOT, 'Assets', 'StreamingAssets', 'BandCareer', 'festivals.json')
-# By the van (touring abroad, 2026-12-20): Britain, Ireland and mainland Europe. Iceland, Israel and America wait for flying.
+# Every festival the band can reach: by van in Europe (2026-12-20), by air to Iceland, Israel and America (2026-12-21).
 VAN = ['GB', 'IE', 'FR', 'BE', 'NL', 'LU', 'DE', 'DK', 'SE', 'NO', 'FI', 'AT', 'CH', 'ES', 'PT', 'IT', 'CZ', 'PL', 'SK', 'HU', 'SI',
        'HR', 'RS', 'RO', 'BG', 'GR', 'TR', 'EE', 'LV', 'LT']
-COUNTRIES = set(sys.argv[1:] or VAN)
+COUNTRIES = set(sys.argv[1:] or VAN + ['IS', 'IL', 'US'])
 MONTHS = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])}
 
 def slug(s):
@@ -38,6 +38,7 @@ def years(f):
     if f['id'] in YEARS: return YEARS[f['id']]
     status = f['status']
     if status.startswith('active'): return [[f['founded'], 0]]
+    status = status.split(';')[0]  # the years it ran come first; what follows is history (moves, cancelled years)
     out = []
     text = re.sub(r'(\d{4})\s*-\s*(\d{4})', lambda m: out.append([int(m.group(1)), int(m.group(2))]) or ' ', status)
     out += [[int(y), int(y)] for y in re.findall(r'\b(\d{4})\b', text)]

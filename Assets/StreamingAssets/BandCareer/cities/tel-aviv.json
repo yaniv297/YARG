@@ -1,0 +1,280 @@
+{
+  "format": 1,
+  "id": "tel-aviv",
+  "name": "Tel Aviv",
+  "country": "IL",
+  "region": "Eastern Mediterranean",
+  "lat": 32.0853,
+  "lon": 34.7818,
+  "currency": "₪",
+  "currencyCode": "ILS",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose; 'closed' gives the year) or 'unconfirmed' (real, but no 2025-2026 listings found). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 22000,
+    "rock": 23000,
+    "pop": 37000,
+    "punk": 5500,
+    "metal": 9000,
+    "folk": 6000,
+    "prog": 4000
+  },
+  "venues": [
+    {
+      "id": "beit-haamudim",
+      "name": "Beit HaAmudim",
+      "area": "Lev HaIr (Rambam St)",
+      "capacity": 80,
+      "status": "open",
+      "scenes": {
+        "prog": 0.8,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "rebel-bar-tlv",
+      "name": "Rebel Bar",
+      "area": "Florentin",
+      "capacity": 100,
+      "status": "unconfirmed",
+      "scenes": {
+        "metal": 0.6,
+        "rock": 0.3,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "ozen-bar",
+      "name": "Ozen Bar",
+      "area": "Lev HaIr (King George St)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "rothschild-12",
+      "name": "Rothschild 12",
+      "area": "Lev HaIr (Rothschild Blvd)",
+      "capacity": 150,
+      "status": "closed, historic",
+      "closed": "2019",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "shablul-jazz",
+      "name": "Shablul Jazz Club",
+      "area": "Lev HaIr (Carlebach St)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "prog": 0.8,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "levontin-7",
+      "name": "Levontin 7",
+      "area": "Lev HaIr (Levontin St)",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "hoodna-bar",
+      "name": "Hoodna",
+      "area": "Florentin",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "radio-epgb",
+      "name": "Radio EPGB",
+      "area": "Lev HaIr (Shadal St)",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "hateiva",
+      "name": "HaTeiva",
+      "area": "Jaffa",
+      "capacity": 250,
+      "status": "unconfirmed",
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "pasaz-tlv",
+      "name": "HaPasaz",
+      "area": "Allenby",
+      "capacity": 300,
+      "status": "closed, historic",
+      "closed": "2019",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "kuli-alma",
+      "name": "Kuli Alma",
+      "area": "Lev HaIr (Mikveh Israel St)",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.4,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "tzavta",
+      "name": "Tzavta",
+      "area": "Ibn Gabirol",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "folk": 0.6,
+        "prog": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "zappa-tel-aviv",
+      "name": "Zappa Tel Aviv",
+      "area": "Midtown (HaShalom)",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.2,
+        "folk": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "uptown-tlv",
+      "name": "UpTown",
+      "area": "Park Atidim",
+      "capacity": 900,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "gagarin",
+      "name": "Gagarin",
+      "area": "Kibbutz Galuyot Rd",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.2,
+        "indie": 0.2,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "reading-3",
+      "name": "Reading 3",
+      "area": "Tel Aviv Port",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "the-block-tlv",
+      "name": "The Block",
+      "area": "Salame Rd",
+      "capacity": 1000,
+      "status": "closed, historic",
+      "closed": "2022",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.5
+      }
+    },
+    {
+      "id": "barby",
+      "name": "Barby",
+      "area": "Jaffa Port",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "smolarz-auditorium",
+      "name": "Smolarz Auditorium",
+      "area": "Ramat Aviv (Tel Aviv University)",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "prog": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "heichal-hatarbut",
+      "name": "Heichal HaTarbut (Charles Bronfman Auditorium)",
+      "area": "Habima Square",
+      "capacity": 2400,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "prog": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "hangar-11",
+      "name": "Hangar 11",
+      "area": "Tel Aviv Port",
+      "capacity": 3500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.3,
+        "pop": 0.3,
+        "metal": 0.2,
+        "indie": 0.2
+      }
+    }
+  ]
+}

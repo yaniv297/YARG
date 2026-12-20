@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "atlanta",
+  "name": "Atlanta",
+  "country": "US",
+  "region": "US South",
+  "lat": 33.749,
+  "lon": -84.388,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 23000,
+    "rock": 28000,
+    "pop": 60000,
+    "punk": 8500,
+    "metal": 16000,
+    "folk": 6000,
+    "prog": 3500
+  },
+  "venues": [
+    {
+      "id": "northside-tavern",
+      "name": "Northside Tavern",
+      "area": "West Midtown",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.5
+      }
+    },
+    {
+      "id": "the-529",
+      "name": "529",
+      "area": "East Atlanta Village",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "eddies-attic",
+      "name": "Eddie's Attic",
+      "area": "Decatur",
+      "capacity": 185,
+      "status": "open",
+      "scenes": {
+        "folk": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "star-community-bar",
+      "name": "The Star Community Bar",
+      "area": "Little Five Points",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "smiths-olde-bar",
+      "name": "Smith's Olde Bar",
+      "area": "Morningside (Piedmont Avenue)",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "indie": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "the-earl",
+      "name": "The EARL",
+      "area": "East Atlanta Village",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "aisle-5",
+      "name": "Aisle 5",
+      "area": "Little Five Points",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "masquerade-purgatory",
+      "name": "The Masquerade (Purgatory)",
+      "area": "Underground Atlanta",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "masquerade-hell",
+      "name": "The Masquerade (Hell)",
+      "area": "Underground Atlanta",
+      "capacity": 550,
+      "status": "open",
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "terminal-west",
+      "name": "Terminal West",
+      "area": "West Midtown",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "masquerade-excelsior-mill",
+      "name": "The Masquerade (Excelsior Mill)",
+      "area": "Old Fourth Ward (North Avenue)",
+      "capacity": 1000,
+      "status": "closed, historic",
+      "closed": "2016",
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "masquerade-heaven",
+      "name": "The Masquerade (Heaven)",
+      "area": "Underground Atlanta",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "variety-playhouse",
+      "name": "Variety Playhouse",
+      "area": "Little Five Points",
+      "capacity": 1050,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "center-stage-atl",
+      "name": "Center Stage",
+      "area": "Midtown",
+      "capacity": 1050,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "buckhead-theatre",
+      "name": "Buckhead Theatre",
+      "area": "Buckhead",
+      "capacity": 1800,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "the-eastern",
+      "name": "The Eastern",
+      "area": "Reynoldstown",
+      "capacity": 2300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "tabernacle-atl",
+      "name": "The Tabernacle",
+      "area": "Downtown",
+      "capacity": 2600,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "fox-theatre-atlanta",
+      "name": "Fox Theatre",
+      "area": "Midtown",
+      "capacity": 4665,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.3
+      }
+    }
+  ]
+}

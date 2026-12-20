@@ -175,9 +175,9 @@ namespace BandCareer.Sim
                 double penalty = (wary ? Tuning.Resolution.BadGigAcceptPenalty : 0) + repPenalty;
                 var forecast = Attendance.Compute(World, state, venue, date, true);
                 answer.Forecast = forecast;
-                answer.Estimate = Deals.Estimate(World, next, OnTheRoad(promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), venue, tour, date), forecast);
+                answer.Estimate = Deals.Estimate(World, next, OnTheRoad(promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), venue, tour, date, next.Today), forecast);
                 // T143: the promoter-backed figures beside the band's own, so a refusal for money shows the way it can still happen.
-                if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, OnTheRoad(Deals.Promoted(World, next, venue), venue, tour, date), forecast);
+                if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, OnTheRoad(Deals.Promoted(World, next, venue), venue, tour, date, next.Today), forecast);
                 double baseNeed = share * venue.Capacity;
                 double need = (share + penalty) * venue.Capacity;
                 answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);
@@ -205,10 +205,10 @@ namespace BandCareer.Sim
         /// A tour date's deal carries that date's own travel in place of a there-and-back trip (and the tour's papers, worked out
         /// country by country); a single date abroad carries its papers.
         /// </summary>
-        private VenueDeal OnTheRoad(VenueDeal deal, VenueDef venue, TourDate tour, GameDate date)
+        private VenueDeal OnTheRoad(VenueDeal deal, VenueDef venue, TourDate tour, GameDate date, GameDate today)
         {
             if (deal == null) return null;
-            if (tour != null) deal.Costs += tour.Travel - World.TravelCost(venue);
+            if (tour != null) deal.Costs += tour.Travel - World.TravelCost(venue, today);
             else deal.Costs += World.PapersCost(venue, date);
             return deal;
         }

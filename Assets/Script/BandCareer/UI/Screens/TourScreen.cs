@@ -212,7 +212,14 @@ namespace BandCareer.Game.UI
 
                 stack.Eyebrow(CareerText.Room(stop.Venue));
                 stack.Fact("Venue", stop.Venue.Name + (stop.Choices.Count > 1 ? " (" + (stop.Choices.Count - 1) + " more would have you)" : ""));
-                stack.Fact("The drive", CareerText.Number((int) (stop.DriveKm / 10) * 10) + " km" + (i == _plan.Stops.Count - 1 ? ", then home" : ""));
+                var world = CareerApp.World;
+                bool last = i == _plan.Stops.Count - 1;
+                if (world.FlyBetween(i == 0 ? world.City : _plan.Stops[i - 1].City, stop.City))
+                    stack.Fact("Getting there", "A flight" + (last && world.AirLand(stop.City) ? ", and the flight home after" : last ? ", then home" : ""));
+                else
+                    stack.Fact("The drive", CareerText.Number((int) (stop.DriveKm / 10) * 10) + " km"
+                                            + (last ? world.AirLand(stop.City) ? ", then the flight home" : ", then home" : ""));
+                if (world.AirLand(stop.City)) stack.Small("Van, rooms and a hired drum kit and amps are in the travel.");
                 stack.Fact("Travel and beds", CareerApp.Money(stop.Travel));
                 if (stop.PapersRule != null) stack.Fact("Papers", CareerApp.Papers(stop.PapersRule));
                 string money = CareerApp.Exchange(stop.City.Country, stop.Date);

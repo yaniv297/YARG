@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "id": "philadelphia",
+  "name": "Philadelphia",
+  "country": "US",
+  "region": "US Northeast",
+  "lat": 39.9526,
+  "lon": -75.1652,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 28000,
+    "rock": 34000,
+    "pop": 46000,
+    "punk": 11500,
+    "metal": 12000,
+    "folk": 8500,
+    "prog": 4500
+  },
+  "venues": [
+    {
+      "id": "chris-jazz-cafe",
+      "name": "Chris' Jazz Café",
+      "area": "Center City (Sansom Street)",
+      "capacity": 125,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "ortliebs",
+      "name": "Ortlieb's",
+      "area": "Northern Liberties",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "prog": 0.4,
+        "indie": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "kung-fu-necktie",
+      "name": "Kung Fu Necktie",
+      "area": "Fishtown",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "milkboy-philly",
+      "name": "MilkBoy",
+      "area": "Center City (Chestnut Street)",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "johnny-brendas",
+      "name": "Johnny Brenda's",
+      "area": "Fishtown",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "indie": 0.6,
+        "rock": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "the-main-point",
+      "name": "The Main Point",
+      "area": "Bryn Mawr",
+      "capacity": 250,
+      "status": "closed, historic",
+      "closed": "1981",
+      "scenes": {
+        "folk": 0.7,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "first-unitarian-church",
+      "name": "First Unitarian Church (R5 shows)",
+      "area": "Rittenhouse",
+      "capacity": 350,
+      "status": "unconfirmed",
+      "scenes": {
+        "punk": 0.7,
+        "indie": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "the-foundry-philly",
+      "name": "The Foundry",
+      "area": "Fishtown (inside the Fillmore)",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "ardmore-music-hall",
+      "name": "Ardmore Music Hall",
+      "area": "Ardmore",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.4,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "underground-arts",
+      "name": "Underground Arts",
+      "area": "Callowhill",
+      "capacity": 650,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "world-cafe-live",
+      "name": "World Cafe Live (World Stage)",
+      "area": "University City",
+      "capacity": 650,
+      "status": "closed, historic",
+      "closed": "2026",
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "tla-philly",
+      "name": "Theatre of Living Arts (TLA)",
+      "area": "South Street",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "union-transfer",
+      "name": "Union Transfer",
+      "area": "Callowhill",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-trocadero",
+      "name": "The Trocadero Theatre",
+      "area": "Chinatown",
+      "capacity": 1200,
+      "status": "closed, historic",
+      "closed": "2019",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "fillmore-philadelphia",
+      "name": "The Fillmore Philadelphia",
+      "area": "Fishtown",
+      "capacity": 2500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "franklin-music-hall",
+      "name": "Franklin Music Hall (formerly Electric Factory)",
+      "area": "Callowhill (7th Street)",
+      "capacity": 3000,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "tower-theater",
+      "name": "Tower Theater",
+      "area": "Upper Darby",
+      "capacity": 3100,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "prog": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "the-met-philadelphia",
+      "name": "The Met Philadelphia",
+      "area": "North Broad Street",
+      "capacity": 3500,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "folk": 0.2
+      }
+    }
+  ]
+}

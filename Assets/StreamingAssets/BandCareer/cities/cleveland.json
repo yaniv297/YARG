@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "id": "cleveland",
+  "name": "Cleveland",
+  "country": "US",
+  "region": "US Midwest",
+  "lat": 41.4993,
+  "lon": -81.6944,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 7000,
+    "rock": 15000,
+    "pop": 14500,
+    "punk": 4500,
+    "metal": 5000,
+    "folk": 2000,
+    "prog": 1500
+  },
+  "venues": [
+    {
+      "id": "bop-stop",
+      "name": "Bop Stop",
+      "area": "Detroit Shoreway",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "happy-dog",
+      "name": "Happy Dog",
+      "area": "Gordon Square (Detroit Avenue)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "beachland-tavern",
+      "name": "Beachland Tavern",
+      "area": "Collinwood (Waterloo Road)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "mahalls",
+      "name": "Mahall's",
+      "area": "Lakewood",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "music-box-supper-club",
+      "name": "Music Box Supper Club",
+      "area": "The Flats (west bank)",
+      "capacity": 350,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.4,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "grog-shop",
+      "name": "Grog Shop",
+      "area": "Coventry (Cleveland Heights)",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "beachland-ballroom",
+      "name": "Beachland Ballroom",
+      "area": "Collinwood (Waterloo Road)",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "house-of-blues-cleveland",
+      "name": "House of Blues Cleveland",
+      "area": "Downtown (East 4th Street)",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "agora-cleveland",
+      "name": "Agora Theatre",
+      "area": "MidTown (Euclid Avenue)",
+      "capacity": 1800,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "metal": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "state-theatre-cleveland",
+      "name": "KeyBank State Theatre",
+      "area": "Playhouse Square",
+      "capacity": 3200,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "jacobs-pavilion",
+      "name": "Jacobs Pavilion at Nautica",
+      "area": "The Flats (west bank)",
+      "capacity": 4500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "pop": 0.3,
+        "metal": 0.2
+      }
+    }
+  ]
+}

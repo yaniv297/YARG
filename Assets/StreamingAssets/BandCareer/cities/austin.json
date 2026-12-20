@@ -1,0 +1,272 @@
+{
+  "format": 1,
+  "id": "austin",
+  "name": "Austin",
+  "country": "US",
+  "region": "US South",
+  "lat": 30.2672,
+  "lon": -97.7431,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 14500,
+    "rock": 19500,
+    "pop": 20000,
+    "punk": 5500,
+    "metal": 7000,
+    "folk": 5500,
+    "prog": 2000
+  },
+  "venues": [
+    {
+      "id": "elephant-room",
+      "name": "Elephant Room",
+      "area": "Downtown (Congress Avenue)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "hole-in-the-wall-atx",
+      "name": "Hole in the Wall",
+      "area": "The Drag (Guadalupe Street)",
+      "capacity": 120,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "cactus-cafe",
+      "name": "Cactus Cafe",
+      "area": "UT campus",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.9,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "white-horse-atx",
+      "name": "The White Horse",
+      "area": "East Austin",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.7,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "rauls-austin",
+      "name": "Raul's",
+      "area": "The Drag (Guadalupe Street)",
+      "capacity": 200,
+      "status": "closed, historic",
+      "closed": "1981",
+      "scenes": {
+        "punk": 0.8,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "c-boys",
+      "name": "C-Boy's Heart & Soul",
+      "area": "South Congress",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "continental-club-atx",
+      "name": "The Continental Club",
+      "area": "South Congress",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "folk": 0.4,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "hotel-vegas",
+      "name": "Hotel Vegas",
+      "area": "East 6th Street",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "lost-well",
+      "name": "The Lost Well",
+      "area": "East Austin (Airport Boulevard)",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "metal": 0.7,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "cheer-up-charlies",
+      "name": "Cheer Up Charlies",
+      "area": "Red River",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "the-parish-atx",
+      "name": "The Parish",
+      "area": "6th Street",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "antones",
+      "name": "Antone's Nightclub",
+      "area": "Downtown (5th Street)",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "folk": 0.4,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "broken-spoke",
+      "name": "Broken Spoke",
+      "area": "South Lamar",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "folk": 0.8,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "mohawk-atx",
+      "name": "Mohawk (outdoor stage)",
+      "area": "Red River",
+      "capacity": 900,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "scoot-inn",
+      "name": "Scoot Inn",
+      "area": "East Austin",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "liberty-lunch",
+      "name": "Liberty Lunch",
+      "area": "Warehouse District (2nd Street)",
+      "capacity": 1100,
+      "status": "closed, historic",
+      "closed": "1999",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "paramount-theatre-austin",
+      "name": "Paramount Theatre",
+      "area": "Congress Avenue",
+      "capacity": 1270,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "pop": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "armadillo-world-hq",
+      "name": "Armadillo World Headquarters",
+      "area": "South Austin (Barton Springs Road)",
+      "capacity": 1500,
+      "status": "closed, historic",
+      "closed": "1980",
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.4,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "emos-austin",
+      "name": "Emo's",
+      "area": "East Riverside",
+      "capacity": 1700,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "stubbs",
+      "name": "Stubb's Waller Creek Amphitheater",
+      "area": "Red River",
+      "capacity": 2200,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "acl-live-moody",
+      "name": "ACL Live at the Moody Theater",
+      "area": "2nd Street District",
+      "capacity": 2750,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "format": 1,
+  "id": "boston",
+  "name": "Boston",
+  "country": "US",
+  "region": "US Northeast",
+  "lat": 42.3601,
+  "lon": -71.0589,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 24000,
+    "rock": 29000,
+    "pop": 36000,
+    "punk": 11000,
+    "metal": 11500,
+    "folk": 8500,
+    "prog": 4500
+  },
+  "venues": [
+    {
+      "id": "wallys-cafe",
+      "name": "Wally's Café Jazz Club",
+      "area": "South End",
+      "capacity": 80,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "midway-cafe",
+      "name": "Midway Café",
+      "area": "Jamaica Plain",
+      "capacity": 99,
+      "status": "open",
+      "scenes": {
+        "punk": 0.6,
+        "rock": 0.3,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "club-passim",
+      "name": "Club Passim",
+      "area": "Harvard Square (Cambridge)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "folk": 0.9,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "lizard-lounge",
+      "name": "Lizard Lounge",
+      "area": "Cambridge (Mass Ave)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "obriens-pub",
+      "name": "O'Brien's Pub",
+      "area": "Allston",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "cantab-lounge",
+      "name": "The Cantab Lounge",
+      "area": "Central Square (Cambridge)",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.6,
+        "rock": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "middle-east-upstairs",
+      "name": "The Middle East (Upstairs)",
+      "area": "Central Square (Cambridge)",
+      "capacity": 190,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "great-scott",
+      "name": "Great Scott",
+      "area": "Allston",
+      "capacity": 240,
+      "status": "closed, historic",
+      "closed": "2020",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-rathskeller",
+      "name": "The Rathskeller (The Rat)",
+      "area": "Kenmore Square",
+      "capacity": 250,
+      "status": "closed, historic",
+      "closed": "1997",
+      "scenes": {
+        "punk": 0.7,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "brighton-music-hall",
+      "name": "Brighton Music Hall",
+      "area": "Allston",
+      "capacity": 476,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-sinclair",
+      "name": "The Sinclair",
+      "area": "Harvard Square (Cambridge)",
+      "capacity": 525,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "middle-east-downstairs",
+      "name": "The Middle East (Downstairs)",
+      "area": "Central Square (Cambridge)",
+      "capacity": 575,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "paradise-rock-club",
+      "name": "Paradise Rock Club",
+      "area": "Allston (Commonwealth Avenue)",
+      "capacity": 933,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "indie": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "royale-boston",
+      "name": "Royale",
+      "area": "Theatre District",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "berklee-performance-center",
+      "name": "Berklee Performance Center",
+      "area": "Back Bay",
+      "capacity": 1215,
+      "status": "open",
+      "scenes": {
+        "prog": 0.7,
+        "folk": 0.2,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "the-channel-boston",
+      "name": "The Channel",
+      "area": "Fort Point",
+      "capacity": 1700,
+      "status": "closed, historic",
+      "closed": "1991",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "house-of-blues-boston",
+      "name": "House of Blues Boston",
+      "area": "Fenway",
+      "capacity": 2425,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "orpheum-boston",
+      "name": "Orpheum Theatre",
+      "area": "Downtown Crossing",
+      "capacity": 2700,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "roadrunner-boston",
+      "name": "Roadrunner",
+      "area": "Brighton (Boston Landing)",
+      "capacity": 3500,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "mgm-music-hall",
+      "name": "MGM Music Hall at Fenway",
+      "area": "Fenway",
+      "capacity": 5000,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.4,
+        "metal": 0.2
+      }
+    }
+  ]
+}

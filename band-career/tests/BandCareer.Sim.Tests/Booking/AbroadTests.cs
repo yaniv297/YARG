@@ -17,6 +17,7 @@ namespace BandCareer.Sim.Tests
                 Enumerable.Empty<LibrarySong>(), Live("publications.json"), null, null, Live("real_artists.json"), null, null, others);
             w.SetFestivals(FestivalFile.Parse(Live("festivals.json")));
             w.Borders = BordersData.Parse(Live("borders.json"));
+            w.Flights = FlightData.Parse(Live("flights.json"));
             return w;
         }
 
@@ -158,6 +159,49 @@ namespace BandCareer.Sim.Tests
             var dates = c.BookingDates(s, C(w, "madrid").Venues[0].Id);
             int lead = w.Borders.Rule("ES", s.Today.Calendar).LeadDays;
             Assert.That(dates.All(d => d.DaysSince(s.Today) >= lead), "a single date abroad waits for the papers too");
+        }
+
+        [Test]
+        public void AmericaIsraelAndIcelandAreAFlightAway()
+        {
+            var w = LiveWorld();
+            var ny = C(w, "new-york");
+            Assert.That(w.AirLand(ny) && w.AirLand(C(w, "tel-aviv")), Is.True);
+            Assert.That(w.AirLand(C(w, "paris")) || w.AirLand(C(w, "dublin")), Is.False);
+            Assert.That(w.FlyBetween(w.City, ny) && !w.FlyBetween(ny, C(w, "boston")), Is.True);
+
+            int Trip(string id, int year) => w.TravelCost(C(w, id).Venues[0], On(year, 6, 1));
+            Assert.That(Trip("new-york", 2005), Is.GreaterThan(2 * Trip("madrid", 2005)), "five return flights and hired gear");
+            Assert.That(Trip("new-york", 2025), Is.GreaterThan(Trip("new-york", 2005)), "dearer flights and bag fees");
+            Assert.That(Trip("omaha", 2010), Is.GreaterThan(Trip("new-york", 2010)), "no direct flight");
+            Assert.That(Attendance.TravelShare(w, ny), Is.LessThan(Attendance.TravelShare(w, C(w, "madrid"))), "few fans fly");
+
+            var airwaves = w.Festivals.FirstOrDefault(f => f.Country == "IS");
+            Assert.That(airwaves, Is.Not.Null, "Iceland's festivals are in");
+            Assert.That(w.TravelCost(airwaves.Stages[0].Venue, On(2010, 6, 1)), Is.GreaterThan(World.FlyingParty * w.Fare(airwaves.Site, 2010)), "priced by the flights to Reykjavik");
+        }
+
+        [Test]
+        public void ATourOfAmericaFliesInAndOutAndWaitsForTheVisas()
+        {
+            var w = LiveWorld();
+            var c = new Career(w);
+            var s = c.CreateBand("Test", 3, On(2010, 1, 4), Enumerable.Empty<LibrarySong>());
+            foreach (var scene in w.Scenes) s.Fans[scene.Id] = new SceneFans { Casual = 300, Devoted = 40 };
+            string[] route = { "new-york", "philadelphia", "washington-dc", "boston" };
+            foreach (var id in route) s.FansAway[id] = w.Scenes.ToDictionary(x => x.Id, x => 300.0);
+            s.Funds = 50000;
+            int lead = w.Borders.Rule("US", s.Today.Calendar).LeadDays;
+            Assert.That(lead, Is.GreaterThan(Career.TourLeadMin));
+            Assert.That(Career.TourLeadMax, Is.GreaterThan(lead), "there's a start date after the visas");
+
+            var soon = c.PlanTour(s, s.Today.AddDays(Career.TourLeadMin + 1), route, false);
+            Assert.That(soon.Stops[0].Problem, Does.StartWith("The papers for the United States take"));
+            var plan = c.PlanTour(s, s.Today.AddDays(lead + 7), route, false);
+            Assert.That(plan.Stops[0].Papers, Is.GreaterThan(0));
+            Assert.That(plan.Stops[0].Travel, Is.GreaterThan(plan.Stops[1].Travel), "the flight in");
+            Assert.That(plan.Stops[3].Travel, Is.GreaterThan(plan.Stops[2].Travel), "the flight home");
+            Assert.That(plan.Stops.All(x => x.Venue != null), string.Join("; ", plan.Stops.Select(x => x.Problem)));
         }
 
         [Test]

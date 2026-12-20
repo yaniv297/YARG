@@ -630,7 +630,7 @@ namespace BandCareer.Sim
     }
 
     /// <summary>Everything that doesn't change during a career: attributes, scenes, the city, tuning and songs.</summary>
-    public sealed class World
+    public sealed partial class World
     {
         public IReadOnlyList<AttributeDef> Attributes;
         public IReadOnlyList<SceneDef> Scenes;
@@ -809,10 +809,11 @@ namespace BandCareer.Sim
         /// There and back for one gig: fuel for the van, a night away when it's far (more when the drive takes days), and the
         /// ferry or the tunnel for every sea on the way.
         /// </summary>
-        public int TravelCost(VenueDef v)
+        public int TravelCost(VenueDef v, GameDate? on = null)
         {
             if (!IsAway(v)) return 0;
             var c = Where(v);
+            if (AirLand(c)) return FlyingTrip(c, YearOf(on));
             double km = RoadKm(c);
             int nights = km > SameDayKm ? 1 + 2 * (int) (km / DayDriveKm) : 0;
             double cost = 2 * km * PoundsPerKm + Night * nights + Crossing * Seas(City, c);
@@ -837,6 +838,7 @@ namespace BandCareer.Sim
                 case "US":
                 case "CA": return "america";
                 case "IL": return "israel";
+                case "IS": return "iceland";
                 default: return "europe";
             }
         }
@@ -863,11 +865,27 @@ namespace BandCareer.Sim
         /// One tour date's travel: the drive from the last city, a bed for every night since the last date, a crossing when the
         /// country changes, and on the last date the drive home.
         /// </summary>
-        public int TourLeg(CityDef from, CityDef to, int nights, bool last)
+        public int TourLeg(CityDef from, CityDef to, int nights, bool last, GameDate? on = null)
         {
             from = from ?? City;
-            double cost = RoadKm(from, to) * PoundsPerKm + TourBed * Math.Max(0, nights) + Crossing * Seas(from, to);
-            if (last) cost += RoadKm(to, City) * PoundsPerKm + Crossing * Seas(to, City) + TourBed * 2 * (int) (RoadKm(to, City) / DayDriveKm);
+            int year = YearOf(on);
+            double cost;
+            if (AirLand(to))
+            {
+                // Flying (2026-12-21): the flight in, or the drive from the last city there; the van and rooms for every day
+                // since the last date (one at least); the gear hired for the show.
+                int days = Math.Max(1, nights);
+                cost = (FlyBetween(from, to) ? FlightLeg(to, year) : RoadKm(from, to) * FuelPerKm(to, year))
+                       + days * (VanDay(to, year) + RoomsPerNight * Room(to, year)) + Backline(to, year);
+                if (last) cost += FlightLeg(to, year) + VanDay(to, year);
+            }
+            else
+            {
+                cost = FlyBetween(from, to) ? FlightLeg(from, year) + TourBed * Math.Max(0, nights)
+                    : RoadKm(from, to) * PoundsPerKm + TourBed * Math.Max(0, nights) + Crossing * Seas(from, to);
+                if (last) cost += RoadKm(to, City) * PoundsPerKm + Crossing * Seas(to, City) + TourBed * 2 * (int) (RoadKm(to, City) / DayDriveKm);
+            }
+
             return (int) Math.Round(cost / 5) * 5;
         }
 

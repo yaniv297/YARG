@@ -27,7 +27,7 @@ namespace BandCareer.Game.UI
             foreach (var c in world.City.Elsewhere.OrderBy(world.RoadKm))
                 items.Add(new ListItem
                 {
-                    Key = c.Id, Data = c, Title = c.Name, Sub = Km(c) + " · about " + CareerApp.Money(world.TravelCost(c.Venues.FirstOrDefault())) + " to get there and back",
+                    Key = c.Id, Data = c, Title = c.Name, Sub = Km(c) + " · about " + CareerApp.Money(world.TravelCost(c.Venues.FirstOrDefault(), CareerApp.State.Today)) + " to get there and back",
                     Right = CareerText.Number((int) FansThere(c)),
                 });
             _list.SetItems(items, _selected);
@@ -38,7 +38,13 @@ namespace BandCareer.Game.UI
 
         private static double FansThere(CityDef c) => CareerApp.World.Scenes.Sum(x => BandCareer.Sim.Career.FansIn(CareerApp.State, c.Id, x.Id));
 
-        private static string Km(CityDef c) => CareerText.Number((int) (CareerApp.World.RoadKm(c) / 10) * 10) + " km";
+        /// <summary>"350 km" by road, or "a flight, 5,570 km" to America, Israel or Iceland (the straight line).</summary>
+        private static string Km(CityDef c)
+        {
+            var world = CareerApp.World;
+            if (world.AirLand(c)) return "a flight, " + CareerText.Number((int) (world.RoadKm(c) / 1.25 / 10) * 10) + " km";
+            return CareerText.Number((int) (world.RoadKm(c) / 10) * 10) + " km";
+        }
 
         private void ShowDetail()
         {
@@ -47,7 +53,7 @@ namespace BandCareer.Game.UI
             if (!(Selected is CityDef c)) return;
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             stack.Title(c.Name);
-            stack.Fact("By road", Km(c)).Fact("Venues", CareerText.Number(c.Venues.Count));
+            stack.Fact(CareerApp.World.AirLand(c) ? "Getting there" : "By road", Km(c)).Fact("Venues", CareerText.Number(c.Venues.Count));
             var world = CareerApp.World;
             var today = CareerApp.State.Today;
             if (world.Abroad(c))

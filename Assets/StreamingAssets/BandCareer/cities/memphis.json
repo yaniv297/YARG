@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "id": "memphis",
+  "name": "Memphis",
+  "country": "US",
+  "region": "US South",
+  "lat": 35.1495,
+  "lon": -90.049,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 4500,
+    "rock": 7500,
+    "pop": 10500,
+    "punk": 2000,
+    "metal": 2000,
+    "folk": 2500,
+    "prog": 1000
+  },
+  "venues": [
+    {
+      "id": "bar-dkdc",
+      "name": "Bar DKDC",
+      "area": "Cooper-Young",
+      "capacity": 150,
+      "status": "unconfirmed",
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "rum-boogie-cafe",
+      "name": "Rum Boogie Cafe",
+      "area": "Beale Street",
+      "capacity": 200,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "antenna-club",
+      "name": "Antenna Club",
+      "area": "Midtown (Madison Avenue)",
+      "capacity": 250,
+      "status": "closed, historic",
+      "closed": "1995",
+      "scenes": {
+        "punk": 0.8,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "hi-tone",
+      "name": "Hi-Tone",
+      "area": "Crosstown (Cleveland Street)",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "lafayettes-music-room",
+      "name": "Lafayette's Music Room",
+      "area": "Overton Square",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "growlers",
+      "name": "Growlers",
+      "area": "Midtown (Poplar Avenue)",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "bb-kings-memphis",
+      "name": "B.B. King's Blues Club",
+      "area": "Beale Street",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.5
+      }
+    },
+    {
+      "id": "minglewood-hall",
+      "name": "Minglewood Hall",
+      "area": "Midtown (Madison Avenue)",
+      "capacity": 1300,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "orpheum-memphis",
+      "name": "Orpheum Theatre",
+      "area": "Downtown (Main and Beale)",
+      "capacity": 2300,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "levitt-shell",
+      "name": "Levitt Shell",
+      "area": "Overton Park",
+      "capacity": 4000,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.3,
+        "indie": 0.3
+      }
+    }
+  ]
+}

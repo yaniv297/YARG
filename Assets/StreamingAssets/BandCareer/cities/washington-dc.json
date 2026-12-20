@@ -1,0 +1,260 @@
+{
+  "format": 1,
+  "id": "washington-dc",
+  "name": "Washington DC",
+  "country": "US",
+  "region": "US Northeast",
+  "lat": 38.9072,
+  "lon": -77.0369,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 27000,
+    "rock": 33000,
+    "pop": 49000,
+    "punk": 18500,
+    "metal": 13000,
+    "folk": 8000,
+    "prog": 5000
+  },
+  "venues": [
+    {
+      "id": "comet-ping-pong",
+      "name": "Comet Ping Pong",
+      "area": "Chevy Chase (Connecticut Avenue)",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "indie": 0.5
+      }
+    },
+    {
+      "id": "blues-alley",
+      "name": "Blues Alley",
+      "area": "Georgetown",
+      "capacity": 125,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "pie-shop",
+      "name": "Pie Shop",
+      "area": "H Street NE",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "madams-organ",
+      "name": "Madam's Organ",
+      "area": "Adams Morgan",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.5
+      }
+    },
+    {
+      "id": "dc-space",
+      "name": "d.c. space",
+      "area": "Penn Quarter (7th and E)",
+      "capacity": 150,
+      "status": "closed, historic",
+      "closed": "1991",
+      "scenes": {
+        "punk": 0.6,
+        "prog": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "old-930-club",
+      "name": "9:30 Club (930 F Street)",
+      "area": "Downtown (F Street NW)",
+      "capacity": 199,
+      "status": "closed, historic",
+      "closed": "1995",
+      "scenes": {
+        "punk": 0.6,
+        "indie": 0.3,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "dc9",
+      "name": "DC9 Nightclub",
+      "area": "U Street (Shaw)",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "songbyrd",
+      "name": "Songbyrd Music House",
+      "area": "Union Market",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "pearl-street-warehouse",
+      "name": "Pearl Street Warehouse",
+      "area": "The Wharf",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "folk": 0.6,
+        "rock": 0.4
+      }
+    },
+    {
+      "id": "union-stage",
+      "name": "Union Stage",
+      "area": "The Wharf",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "atlantis-dc",
+      "name": "The Atlantis",
+      "area": "U Street (V Street NW)",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-birchmere",
+      "name": "The Birchmere",
+      "area": "Alexandria VA",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "folk": 0.8,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "black-cat-dc",
+      "name": "Black Cat",
+      "area": "14th Street (Logan Circle)",
+      "capacity": 700,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "howard-theatre",
+      "name": "The Howard Theatre",
+      "area": "Shaw",
+      "capacity": 1100,
+      "status": "open",
+      "scenes": {
+        "pop": 0.5,
+        "prog": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "nine-thirty-club",
+      "name": "9:30 Club",
+      "area": "U Street (V Street NW)",
+      "capacity": 1200,
+      "status": "open",
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "punk": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "lincoln-theatre-dc",
+      "name": "Lincoln Theatre",
+      "area": "U Street",
+      "capacity": 1225,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "warner-theatre-dc",
+      "name": "Warner Theatre",
+      "area": "Penn Quarter",
+      "capacity": 1850,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "fillmore-silver-spring",
+      "name": "The Fillmore Silver Spring",
+      "area": "Silver Spring MD",
+      "capacity": 2000,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "echostage",
+      "name": "Echostage",
+      "area": "Ivy City",
+      "capacity": 3000,
+      "status": "open",
+      "scenes": {
+        "pop": 0.7,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "dar-constitution-hall",
+      "name": "DAR Constitution Hall",
+      "area": "Foggy Bottom",
+      "capacity": 3700,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    }
+  ]
+}

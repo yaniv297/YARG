@@ -1,0 +1,324 @@
+{
+  "format": 1,
+  "id": "san-francisco",
+  "name": "San Francisco and Oakland",
+  "country": "US",
+  "region": "US West Coast",
+  "lat": 37.7749,
+  "lon": -122.4194,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 21000,
+    "rock": 26000,
+    "pop": 35000,
+    "punk": 9500,
+    "metal": 12500,
+    "folk": 6000,
+    "prog": 4000
+  },
+  "venues": [
+    {
+      "id": "benders-bar",
+      "name": "Bender's Bar",
+      "area": "Mission",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "the-knockout",
+      "name": "The Knockout",
+      "area": "Mission",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "punk": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "hotel-utah",
+      "name": "Hotel Utah Saloon",
+      "area": "SoMa",
+      "capacity": 150,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "mabuhay-gardens",
+      "name": "Mabuhay Gardens (The Mab)",
+      "area": "North Beach (Broadway)",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "punk": 0.8,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "cafe-du-nord",
+      "name": "Café du Nord",
+      "area": "Castro (Market Street)",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "gilman-924",
+      "name": "924 Gilman Street",
+      "area": "Berkeley",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.9,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "yoshis-oakland",
+      "name": "Yoshi's",
+      "area": "Jack London Square (Oakland)",
+      "capacity": 310,
+      "status": "open",
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "bottom-of-the-hill",
+      "name": "Bottom of the Hill",
+      "area": "Potrero Hill",
+      "capacity": 350,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "rickshaw-stop",
+      "name": "Rickshaw Stop",
+      "area": "Hayes Valley",
+      "capacity": 400,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "the-chapel-sf",
+      "name": "The Chapel",
+      "area": "Mission",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "freight-and-salvage",
+      "name": "Freight & Salvage",
+      "area": "Downtown Berkeley",
+      "capacity": 450,
+      "status": "open",
+      "scenes": {
+        "folk": 0.9,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "the-independent-sf",
+      "name": "The Independent",
+      "area": "NoPa (Divisadero)",
+      "capacity": 500,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "slims-sf",
+      "name": "Slim's",
+      "area": "SoMa (11th Street)",
+      "capacity": 550,
+      "status": "closed, historic",
+      "closed": "2020",
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "great-american-music-hall",
+      "name": "Great American Music Hall",
+      "area": "Tenderloin",
+      "capacity": 600,
+      "status": "open",
+      "scenes": {
+        "folk": 0.3,
+        "indie": 0.3,
+        "prog": 0.2,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "sfjazz-center",
+      "name": "SFJAZZ Center (Miner Auditorium)",
+      "area": "Hayes Valley",
+      "capacity": 700,
+      "status": "open",
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "bimbos-365",
+      "name": "Bimbo's 365 Club",
+      "area": "North Beach",
+      "capacity": 800,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "dna-lounge",
+      "name": "DNA Lounge",
+      "area": "SoMa",
+      "capacity": 900,
+      "status": "open",
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "the-fillmore-sf",
+      "name": "The Fillmore",
+      "area": "Fillmore District",
+      "capacity": 1150,
+      "status": "open",
+      "scenes": {
+        "rock": 0.5,
+        "indie": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "regency-ballroom",
+      "name": "The Regency Ballroom",
+      "area": "Polk Gulch (Van Ness)",
+      "capacity": 1400,
+      "status": "open",
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "uc-theatre",
+      "name": "The UC Theatre",
+      "area": "Downtown Berkeley",
+      "capacity": 1400,
+      "status": "open",
+      "scenes": {
+        "punk": 0.3,
+        "rock": 0.3,
+        "indie": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "the-warfield",
+      "name": "The Warfield",
+      "area": "Tenderloin (Market Street)",
+      "capacity": 2300,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "fox-theater-oakland",
+      "name": "Fox Theater",
+      "area": "Uptown Oakland",
+      "capacity": 2800,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "fillmore-west",
+      "name": "Fillmore West (Carousel Ballroom)",
+      "area": "Market Street and South Van Ness",
+      "capacity": 3000,
+      "status": "closed, historic",
+      "closed": "1971",
+      "scenes": {
+        "rock": 0.5,
+        "prog": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "paramount-theatre-oakland",
+      "name": "Paramount Theatre",
+      "area": "Uptown Oakland",
+      "capacity": 3000,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "prog": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "winterland",
+      "name": "Winterland Ballroom",
+      "area": "Fillmore District (Post and Steiner)",
+      "capacity": 5000,
+      "status": "closed, historic",
+      "closed": "1978",
+      "scenes": {
+        "rock": 0.5,
+        "punk": 0.2,
+        "prog": 0.2,
+        "metal": 0.1
+      }
+    }
+  ]
+}

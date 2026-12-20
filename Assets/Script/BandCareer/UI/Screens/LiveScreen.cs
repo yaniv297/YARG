@@ -329,7 +329,8 @@ namespace BandCareer.Game.UI
             stack.Fact("Who comes", CareerText.WhoComes(venue))
                 .Fact("The bill", CareerText.Bill(billing) ?? "Your own show").Fact("Also on", others.Count == 0 ? null : CareerText.List(others))
                 .Fact("Set length", CareerApp.Career.SlotMinutes(CareerApp.State, venue, outlook.FirstDate ?? CareerApp.State.Today) + " minutes");
-            if (CareerApp.World.IsAway(venue)) stack.Fact("Getting there", CareerApp.Money(CareerApp.World.TravelCost(venue)) + " there and back, in the costs");
+            if (CareerApp.World.IsAway(venue)) stack.Fact("Getting there", CareerApp.Money(CareerApp.World.TravelCost(venue, CareerApp.State.Today))
+                + (CareerApp.World.AirLand(CareerApp.World.Where(venue)) ? " for flights, a van, rooms and hired gear, in the costs" : " there and back, in the costs"));
             var papers = CareerApp.World.Papers(venue, night);
             if (papers != null) stack.Fact("Papers", CareerApp.Papers(papers) + (BandCareer.Sim.World.PapersCost(papers) > 0 ? ", in the costs" : ""));
             string money = CareerApp.Exchange(CareerApp.World.CountryOf(venue), night);

@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "id": "louisville",
+  "name": "Louisville",
+  "country": "US",
+  "region": "US South",
+  "lat": 38.2527,
+  "lon": -85.7585,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 6500,
+    "rock": 8000,
+    "pop": 8500,
+    "punk": 2500,
+    "metal": 3000,
+    "folk": 2500,
+    "prog": 1000
+  },
+  "venues": [
+    {
+      "id": "highlands-tap-room",
+      "name": "Highlands Tap Room",
+      "area": "Highlands (Bardstown Road)",
+      "capacity": 100,
+      "status": "unconfirmed",
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "tewligans",
+      "name": "Tewligans",
+      "area": "Highlands (Bardstown Road)",
+      "capacity": 250,
+      "status": "closed, historic",
+      "closed": "1996",
+      "scenes": {
+        "punk": 0.6,
+        "indie": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "zanzabar",
+      "name": "Zanzabar",
+      "area": "Germantown (South Preston)",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "headliners-music-hall",
+      "name": "Headliners Music Hall",
+      "area": "Clifton (Lexington Road)",
+      "capacity": 700,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "mercury-ballroom",
+      "name": "Mercury Ballroom",
+      "area": "Downtown (4th Street Live)",
+      "capacity": 900,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "paristown-hall",
+      "name": "Old Forester's Paristown Hall",
+      "area": "Paristown",
+      "capacity": 2000,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "iroquois-amphitheater",
+      "name": "Iroquois Amphitheater",
+      "area": "Iroquois Park",
+      "capacity": 2400,
+      "status": "open",
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "louisville-palace",
+      "name": "The Louisville Palace",
+      "area": "Downtown (4th Street)",
+      "capacity": 2700,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "folk": 0.3
+      }
+    }
+  ]
+}

@@ -4443,6 +4443,139 @@
    ]
   },
   {
+   "id": "iceland-airwaves",
+   "name": "Iceland Airwaves",
+   "country": "IS",
+   "region": "Capital Region",
+   "place": "Reykjavik",
+   "lat": 64.147,
+   "lon": -21.933,
+   "months": [
+    11
+   ],
+   "days": 3,
+   "dailyAttendance": 8000,
+   "identity": "Reykjavik's November club festival of new music, from tiny bars to the Harpa concert hall. Icelandic bands next to international buzz acts, in the dark and cold.",
+   "vibes": [
+    "buzz",
+    "connoisseur",
+    "experimental",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.26,
+    "rock": 0.08,
+    "indie": 0.44,
+    "folk": 0.1,
+    "punk": 0.06,
+    "metal": 0.02,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "harpa-silfurberg-and-eldborg",
+     "name": "Harpa (Silfurberg and Eldborg)",
+     "kind": "main",
+     "capacity": 1500
+    },
+    {
+     "id": "gamla-bio",
+     "name": "Gamla Bio",
+     "kind": "second",
+     "capacity": 700
+    },
+    {
+     "id": "listasafn-reykjavikur-art-museum",
+     "name": "Listasafn Reykjavikur (Art Museum)",
+     "kind": "tent",
+     "capacity": 1000
+    },
+    {
+     "id": "idno",
+     "name": "Idno",
+     "kind": "club",
+     "capacity": 300
+    },
+    {
+     "id": "off-venue-bars",
+     "name": "Off-venue bars",
+     "kind": "discovery",
+     "capacity": 100
+    }
+   ],
+   "headlinerPool": [
+    "of monsters and men",
+    "the streets"
+   ],
+   "fitPool": [
+    "sigur ros",
+    "bjork",
+    "solstafir",
+    "wet leg",
+    "fontaines d c"
+   ],
+   "years": [
+    [
+     1999,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "eistnaflug",
+   "name": "Eistnaflug",
+   "country": "IS",
+   "region": "East Iceland",
+   "place": "Neskaupstadur",
+   "lat": 65.148,
+   "lon": -13.69,
+   "months": [
+    7
+   ],
+   "days": 4,
+   "dailyAttendance": 2000,
+   "identity": "A metal and heavy rock festival in a remote East Iceland fishing village, small and very friendly. Its one rule is roughly 'don't be an idiot'.",
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "connoisseur",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.14,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.12,
+    "metal": 0.66,
+    "prog": 0.08
+   },
+   "stages": [
+    {
+     "id": "main-hall-name-not-confirmed",
+     "name": "Main hall (name not confirmed)",
+     "kind": "main",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "solstafir"
+   ],
+   "fitPool": [
+    "enslaved",
+    "kvelertak",
+    "mono",
+    "amenra",
+    "cult of luna"
+   ],
+   "years": [
+    [
+     2005,
+     0
+    ]
+   ]
+  },
+  {
    "id": "pukkelpop",
    "name": "Pukkelpop",
    "country": "BE",
@@ -13438,6 +13571,704 @@
    ]
   },
   {
+   "id": "indnegev",
+   "name": "InDNegev",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Mitzpe Gvulot (western Negev)",
+   "lat": 31.233,
+   "lon": 34.46,
+   "months": [
+    10,
+    11
+   ],
+   "days": 3,
+   "dailyAttendance": 8000,
+   "identity": "Israel's independent music festival in the western Negev desert: three days, five stages and about a hundred acts, nearly all of them new Israeli bands. The place where a young band gets noticed.",
+   "vibes": [
+    "buzz",
+    "connoisseur",
+    "experimental",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.18,
+    "rock": 0.17,
+    "indie": 0.45,
+    "folk": 0.1,
+    "punk": 0.05,
+    "metal": 0.02,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main stage",
+     "kind": "main",
+     "capacity": 8000
+    },
+    {
+     "id": "second-stage",
+     "name": "Second stage",
+     "kind": "second",
+     "capacity": 3000
+    },
+    {
+     "id": "small-stages",
+     "name": "Small stages",
+     "kind": "tent",
+     "capacity": 800
+    },
+    {
+     "id": "discovery-stage",
+     "name": "Discovery stage",
+     "kind": "discovery",
+     "capacity": 400
+    },
+    {
+     "id": "night-dance-stage",
+     "name": "Night dance stage",
+     "kind": "club",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "jane bordeaux",
+    "lola marsh",
+    "noga erez",
+    "ester rada",
+    "bones garage"
+   ],
+   "fitPool": [
+    "rockfour",
+    "asaf avidan",
+    "khruangbin",
+    "altın gün",
+    "fontaines d c",
+    "big thief",
+    "black country new road"
+   ],
+   "years": [
+    [
+     2007,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jacobs-ladder",
+   "name": "Jacob's Ladder Festival",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Nof Ginosar (Sea of Galilee)",
+   "lat": 32.85,
+   "lon": 35.52,
+   "months": [
+    5,
+    12
+   ],
+   "days": 3,
+   "dailyAttendance": 3000,
+   "identity": "Israel's 'friendliest festival': a folk, bluegrass, Celtic and blues gathering on the shore of the Sea of Galilee, started by English-speaking immigrants. Jam sessions on the grass and whole families camping.",
+   "vibes": [
+    "roots",
+    "family",
+    "chilled",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.05,
+    "rock": 0.12,
+    "indie": 0.08,
+    "folk": 0.7,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main stage",
+     "kind": "main",
+     "capacity": 3000
+    },
+    {
+     "id": "second-stage",
+     "name": "Second stage",
+     "kind": "second",
+     "capacity": 600
+    },
+    {
+     "id": "jam-tents",
+     "name": "Jam tents",
+     "kind": "discovery",
+     "capacity": 200
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "old crow medicine show",
+    "punch brothers",
+    "billy strings",
+    "lúnasa"
+   ],
+   "years": [
+    [
+     1976,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "tamar-festival",
+   "name": "Tamar Festival",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Dead Sea / Masada",
+   "lat": 31.315,
+   "lon": 35.354,
+   "months": [
+    10
+   ],
+   "days": 4,
+   "dailyAttendance": 6000,
+   "identity": "A Sukkot festival of Israeli rock and songwriters at the foot of Masada by the Dead Sea, ending each night with sunrise sets on top of the mountain. Tribute evenings to Israeli rock legends are a fixture.",
+   "vibes": [
+    "heritage",
+    "singalong",
+    "roots",
+    "late_night"
+   ],
+   "sceneMix": {
+    "pop": 0.35,
+    "rock": 0.35,
+    "indie": 0.12,
+    "folk": 0.15,
+    "punk": 0.01,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "masada-hall-stage",
+     "name": "Masada Hall stage",
+     "kind": "main",
+     "capacity": 6000
+    },
+    {
+     "id": "desert-stages",
+     "name": "Desert stages",
+     "kind": "second",
+     "capacity": 1500
+    },
+    {
+     "id": "masada-summit-sunrise",
+     "name": "Masada summit (sunrise)",
+     "kind": "specialist",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "shalom hanoch",
+    "berry sakharof",
+    "hadag nahash",
+    "ehud banai",
+    "lola marsh",
+    "noga erez",
+    "shotei hanevuah"
+   ],
+   "fitPool": [
+    "mashina",
+    "teapacks",
+    "monica sex",
+    "aviv geffen",
+    "asaf avidan",
+    "ehud banai",
+    "tinariwen",
+    "khruangbin"
+   ],
+   "years": [
+    [
+     2010,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "red-sea-jazz",
+   "name": "Red Sea Jazz Festival",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Eilat",
+   "lat": 29.557,
+   "lon": 34.951,
+   "months": [
+    2,
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 5000,
+   "identity": "Israel's international jazz festival in the Red Sea resort of Eilat, with nine concerts a night across harbour venues. Jazz first, but open to funk, fusion and prog-leaning players.",
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "late_night",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.2,
+    "rock": 0.12,
+    "indie": 0.1,
+    "folk": 0.18,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.4
+   },
+   "stages": [
+    {
+     "id": "port-main-stage",
+     "name": "Port main stage",
+     "kind": "main",
+     "capacity": 5000
+    },
+    {
+     "id": "port-halls",
+     "name": "Port halls",
+     "kind": "second",
+     "capacity": 1200
+    },
+    {
+     "id": "jam-sessions",
+     "name": "Jam sessions",
+     "kind": "club",
+     "capacity": 300
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "snarky puppy",
+    "kamasi washington",
+    "robert glasper"
+   ],
+   "years": [
+    [
+     1987,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "arad-festival",
+   "name": "Arad Festival",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Arad",
+   "lat": 31.259,
+   "lon": 35.212,
+   "months": [
+    7,
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 20000,
+   "identity": "Israel's longest-running music festival, in a desert town above the Dead Sea. In the 1980s and early 1990s it was the summer event of Israeli rock, with all-night shows and camping in the hills.",
+   "vibes": [
+    "singalong",
+    "party",
+    "late_night"
+   ],
+   "sceneMix": {
+    "pop": 0.38,
+    "rock": 0.4,
+    "indie": 0.08,
+    "folk": 0.1,
+    "punk": 0.03,
+    "metal": 0.0,
+    "prog": 0.01
+   },
+   "stages": [
+    {
+     "id": "main-amphitheatre",
+     "name": "Main amphitheatre",
+     "kind": "main",
+     "capacity": 15000
+    },
+    {
+     "id": "town-stages",
+     "name": "Town stages",
+     "kind": "second",
+     "capacity": 3000
+    }
+   ],
+   "headlinerPool": [
+    "mashina",
+    "shalom hanoch",
+    "aviv geffen"
+   ],
+   "fitPool": [
+    "mashina",
+    "hadag nahash",
+    "berry sakharof",
+    "teapacks",
+    "monica sex",
+    "rockfour",
+    "rita",
+    "shlomo artzi",
+    "mosh ben ari"
+   ],
+   "years": [
+    [
+     1983,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "boombamela",
+   "name": "Boombamela",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Nitzanim beach (Ashdod-Ashkelon)",
+   "lat": 31.733,
+   "lon": 34.605,
+   "months": [
+    4
+   ],
+   "days": 4,
+   "dailyAttendance": 30000,
+   "identity": "A Passover beach festival modelled on India's Kumbh Mela: music, gurus, workshops, a family beach and a separate nudist beach. Hippie spirit, big Israeli bands at night.",
+   "vibes": [
+    "chilled",
+    "family",
+    "party",
+    "roots"
+   ],
+   "sceneMix": {
+    "pop": 0.35,
+    "rock": 0.25,
+    "indie": 0.1,
+    "folk": 0.2,
+    "punk": 0.03,
+    "metal": 0.0,
+    "prog": 0.07
+   },
+   "stages": [
+    {
+     "id": "main-beach-stage",
+     "name": "Main beach stage",
+     "kind": "main",
+     "capacity": 20000
+    },
+    {
+     "id": "second-stage",
+     "name": "Second stage",
+     "kind": "second",
+     "capacity": 4000
+    },
+    {
+     "id": "night-stage",
+     "name": "Night stage",
+     "kind": "club",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "hadag nahash",
+    "teapacks",
+    "idan raichel project",
+    "mosh ben ari",
+    "shotei hanevuah",
+    "gogol bordello",
+    "asian dub foundation",
+    "tinariwen"
+   ],
+   "years": [
+    [
+     1999,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ein-gev-festival",
+   "name": "Ein Gev Festival",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Kibbutz Ein Gev (Sea of Galilee)",
+   "lat": 32.782,
+   "lon": 35.64,
+   "months": [
+    4
+   ],
+   "days": 3,
+   "dailyAttendance": 2500,
+   "identity": "The 'granddaddy of Israeli music festivals', held each Passover on a kibbutz by the Sea of Galilee. Hebrew song and choirs; guitar bands are a rare guest.",
+   "vibes": [
+    "heritage",
+    "singalong",
+    "family"
+   ],
+   "sceneMix": {
+    "pop": 0.55,
+    "rock": 0.1,
+    "indie": 0.03,
+    "folk": 0.3,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "ein-gev-concert-hall",
+     "name": "Ein Gev concert hall",
+     "kind": "main",
+     "capacity": 2500
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "idan raichel project",
+    "shlomo artzi",
+    "rita",
+    "ehud banai",
+    "ester rada",
+    "lola marsh",
+    "jane bordeaux"
+   ],
+   "years": [
+    [
+     1943,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hutzot-hayotzer",
+   "name": "Hutzot Hayotzer",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Jerusalem (Sultan's Pool)",
+   "lat": 31.772,
+   "lon": 35.227,
+   "months": [
+    8
+   ],
+   "days": 12,
+   "dailyAttendance": 6000,
+   "identity": "An international arts and crafts fair in an ancient reservoir below the Old City walls, with an Israeli pop or rock concert most nights. A city-summer tradition rather than a fan festival.",
+   "vibes": [
+    "family",
+    "mainstream",
+    "singalong"
+   ],
+   "sceneMix": {
+    "pop": 0.55,
+    "rock": 0.3,
+    "indie": 0.05,
+    "folk": 0.1,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.0
+   },
+   "stages": [
+    {
+     "id": "sultan-s-pool-stage",
+     "name": "Sultan's Pool stage",
+     "kind": "main",
+     "capacity": 6000
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "mashina",
+    "hadag nahash",
+    "berry sakharof",
+    "shlomo artzi",
+    "rita",
+    "aviv geffen",
+    "teapacks",
+    "ehud banai",
+    "mosh ben ari"
+   ],
+   "years": [
+    [
+     1976,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "titans-of-metal",
+   "name": "Titans of Metal",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Tel Aviv",
+   "lat": 32.085,
+   "lon": 34.781,
+   "months": [
+    12
+   ],
+   "days": 1,
+   "dailyAttendance": 1500,
+   "identity": "A one-night all-star metal show at Tel Aviv's Theatron club: famous singers and players from big metal bands fronting a house band of Israeli musicians.",
+   "vibes": [
+    "heavy",
+    "heritage",
+    "singalong"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.25,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.0,
+    "metal": 0.7,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "theatron-club",
+     "name": "Theatron Club",
+     "kind": "club",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "orphaned land",
+    "scardust",
+    "walkways",
+    "shredhead",
+    "subterranean masquerade",
+    "dream theater",
+    "sabaton",
+    "blind guardian",
+    "testament"
+   ],
+   "years": [
+    [
+     2015,
+     2015
+    ]
+   ]
+  },
+  {
+   "id": "psycho-ward-fest",
+   "name": "Psycho Ward Fest",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Tel Aviv",
+   "lat": 32.065,
+   "lon": 34.79,
+   "months": [
+    9,
+    10
+   ],
+   "days": 1,
+   "dailyAttendance": 800,
+   "identity": "A one-day club marathon for Israel's own metal and metalcore bands, 13 to 21 acts in a single long night. Billed as the country's biggest metal festival.",
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "connoisseur"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.05,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.1,
+    "metal": 0.82,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "main-club-room",
+     "name": "Main club room",
+     "kind": "club",
+     "capacity": 800
+    }
+   ],
+   "headlinerPool": [
+    "walkways"
+   ],
+   "fitPool": [
+    "scardust",
+    "shredhead",
+    "orphaned land",
+    "subterranean masquerade",
+    "hammercult",
+    "desert",
+    "betzefer",
+    "arallu"
+   ],
+   "years": [
+    [
+     2022,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "kineret-open-air",
+   "name": "Kineret Open Air",
+   "country": "IL",
+   "region": "Eastern Mediterranean",
+   "place": "Sea of Galilee shore",
+   "lat": 32.8,
+   "lon": 35.58,
+   "months": [
+    10
+   ],
+   "days": 2,
+   "dailyAttendance": 2000,
+   "identity": "A first-of-its-kind camping weekend for Israeli rock and metal bands by the Sea of Galilee, about 20 bands from Friday morning to Saturday night.",
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "connoisseur"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.3,
+    "indie": 0.02,
+    "folk": 0.0,
+    "punk": 0.08,
+    "metal": 0.58,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main stage",
+     "kind": "main",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "walkways"
+   ],
+   "fitPool": [
+    "orphaned land",
+    "scardust",
+    "shredhead",
+    "subterranean masquerade",
+    "monica sex",
+    "rockfour",
+    "hammercult",
+    "desert",
+    "betzefer",
+    "arallu"
+   ],
+   "years": [
+    [
+     2021,
+     2021
+    ]
+   ]
+  },
+  {
    "id": "be-prog-my-friend",
    "name": "Be Prog! My Friend",
    "country": "ES",
@@ -13759,6 +14590,4919 @@
    "years": [
     [
      1978,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "coachella",
+   "name": "Coachella Valley Music and Arts Festival",
+   "country": "US",
+   "region": "California (Coachella Valley)",
+   "place": "Indio",
+   "lat": 33.6823,
+   "lon": -116.2376,
+   "months": [
+    4
+   ],
+   "days": 3,
+   "dailyAttendance": 125000,
+   "identity": "The desert festival that opens the season: two identical April weekends on a polo field, with pop stars, reunions and buzz bands on one poster. Getting on the Coachella bill is a career marker in itself.",
+   "vibes": [
+    "buzz",
+    "mainstream",
+    "party",
+    "theatrical"
+   ],
+   "sceneMix": {
+    "pop": 0.38,
+    "rock": 0.17,
+    "indie": 0.25,
+    "folk": 0.05,
+    "punk": 0.06,
+    "metal": 0.04,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "coachella-stage",
+     "name": "Coachella Stage",
+     "kind": "main",
+     "capacity": 100000
+    },
+    {
+     "id": "outdoor-theatre",
+     "name": "Outdoor Theatre",
+     "kind": "second",
+     "capacity": 40000
+    },
+    {
+     "id": "mojave",
+     "name": "Mojave",
+     "kind": "tent",
+     "capacity": 12000
+    },
+    {
+     "id": "gobi",
+     "name": "Gobi",
+     "kind": "tent",
+     "capacity": 8000
+    },
+    {
+     "id": "sonora",
+     "name": "Sonora",
+     "kind": "discovery",
+     "capacity": 3000
+    },
+    {
+     "id": "sahara",
+     "name": "Sahara",
+     "kind": "tent",
+     "capacity": 25000
+    }
+   ],
+   "headlinerPool": [
+    "beck",
+    "rage against the machine",
+    "tool",
+    "björk",
+    "radiohead",
+    "pixies",
+    "coldplay",
+    "depeche mode",
+    "red hot chili peppers",
+    "paul mccartney",
+    "the cure",
+    "arcade fire",
+    "kings of leon",
+    "the black keys",
+    "phoenix",
+    "blur",
+    "muse",
+    "ac dc",
+    "jack white",
+    "guns n roses",
+    "lcd soundsystem",
+    "tame impala",
+    "blink 182",
+    "green day",
+    "the strokes"
+   ],
+   "fitPool": [
+    "phoebe bridgers",
+    "boygenius",
+    "haim",
+    "wet leg",
+    "fontaines d c",
+    "turnstile",
+    "khruangbin",
+    "japanese breakfast",
+    "arctic monkeys",
+    "paramore",
+    "the 1975",
+    "vampire weekend",
+    "mitski",
+    "florence and the machine",
+    "interpol"
+   ],
+   "years": [
+    [
+     1999,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lollapalooza",
+   "name": "Lollapalooza",
+   "country": "US",
+   "region": "Illinois (Midwest)",
+   "place": "Chicago",
+   "lat": 41.8758,
+   "lon": -87.6189,
+   "months": [
+    7,
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 115000,
+   "identity": "Perry Farrell's touring alternative circus became a four-day giant in Grant Park, with the Chicago skyline behind the main stages. The top of the bill leans pop now, but there's always a big rock name and a long alternative tail.",
+   "vibes": [
+    "mainstream",
+    "party",
+    "buzz"
+   ],
+   "sceneMix": {
+    "pop": 0.38,
+    "rock": 0.22,
+    "indie": 0.2,
+    "folk": 0.04,
+    "punk": 0.07,
+    "metal": 0.05,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "t-mobile-stage-north-main-sponsor-names-change",
+     "name": "T-Mobile Stage (north main; sponsor names change)",
+     "kind": "main",
+     "capacity": 100000
+    },
+    {
+     "id": "bud-light-stage-south-main-sponsor-names-change",
+     "name": "Bud Light Stage (south main; sponsor names change)",
+     "kind": "main",
+     "capacity": 90000
+    },
+    {
+     "id": "tito-s-handmade-vodka-stage",
+     "name": "Tito's Handmade Vodka Stage",
+     "kind": "second",
+     "capacity": 25000
+    },
+    {
+     "id": "bmi-stage",
+     "name": "BMI Stage",
+     "kind": "discovery",
+     "capacity": 3000
+    },
+    {
+     "id": "perry-s-stage",
+     "name": "Perry's Stage",
+     "kind": "tent",
+     "capacity": 30000
+    }
+   ],
+   "headlinerPool": [
+    "jane s addiction",
+    "red hot chili peppers",
+    "pearl jam",
+    "primus",
+    "alice in chains",
+    "the smashing pumpkins",
+    "beastie boys",
+    "sonic youth",
+    "metallica",
+    "radiohead",
+    "rage against the machine",
+    "nine inch nails",
+    "green day",
+    "foo fighters",
+    "the cure",
+    "arctic monkeys",
+    "paul mccartney",
+    "billie eilish",
+    "blink 182",
+    "lorde",
+    "the xx",
+    "charli xcx"
+   ],
+   "fitPool": [
+    "turnstile",
+    "wet leg",
+    "paramore",
+    "the killers",
+    "cage the elephant",
+    "two door cinema club",
+    "royal blood",
+    "yeah yeah yeahs",
+    "fall out boy",
+    "weezer",
+    "chappell roan",
+    "olivia rodrigo",
+    "idles"
+   ],
+   "years": [
+    [
+     1991,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bonnaroo",
+   "name": "Bonnaroo Music and Arts Festival",
+   "country": "US",
+   "region": "Tennessee (South)",
+   "place": "Manchester",
+   "lat": 35.4757,
+   "lon": -86.0525,
+   "months": [
+    6
+   ],
+   "days": 4,
+   "dailyAttendance": 70000,
+   "identity": "Four days of camping on a Tennessee farm, born from the jam-band world and grown into an anything-goes bill. Late-night tent sets and the one-off Superjam are part of the tradition.",
+   "vibes": [
+    "party",
+    "late_night",
+    "roots",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.24,
+    "rock": 0.26,
+    "indie": 0.2,
+    "folk": 0.12,
+    "punk": 0.05,
+    "metal": 0.05,
+    "prog": 0.08
+   },
+   "stages": [
+    {
+     "id": "what-stage",
+     "name": "What Stage",
+     "kind": "main",
+     "capacity": 80000
+    },
+    {
+     "id": "which-stage",
+     "name": "Which Stage",
+     "kind": "second",
+     "capacity": 40000
+    },
+    {
+     "id": "this-tent",
+     "name": "This Tent",
+     "kind": "tent",
+     "capacity": 10000
+    },
+    {
+     "id": "that-tent",
+     "name": "That Tent",
+     "kind": "tent",
+     "capacity": 10000
+    },
+    {
+     "id": "the-other-tent",
+     "name": "The Other Tent",
+     "kind": "tent",
+     "capacity": 10000
+    },
+    {
+     "id": "who-stage",
+     "name": "Who Stage",
+     "kind": "discovery",
+     "capacity": 1000
+    }
+   ],
+   "headlinerPool": [
+    "bob dylan",
+    "radiohead",
+    "tom petty and the heartbreakers",
+    "the police",
+    "tool",
+    "the white stripes",
+    "metallica",
+    "pearl jam",
+    "bruce springsteen",
+    "phish",
+    "stevie wonder",
+    "arcade fire",
+    "red hot chili peppers",
+    "paul mccartney",
+    "elton john",
+    "jack white",
+    "billy joel",
+    "mumford sons",
+    "u2",
+    "muse",
+    "the killers",
+    "foo fighters",
+    "the strokes",
+    "noah kahan",
+    "turnstile"
+   ],
+   "fitPool": [
+    "my morning jacket",
+    "billy strings",
+    "khruangbin",
+    "tedeschi trucks band",
+    "the war on drugs",
+    "lake street dive",
+    "vampire weekend",
+    "king gizzard the lizard wizard",
+    "hozier",
+    "sturgill simpson",
+    "spoon"
+   ],
+   "years": [
+    [
+     2002,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "austin-city-limits",
+   "name": "Austin City Limits Music Festival",
+   "country": "US",
+   "region": "Texas (South)",
+   "place": "Austin",
+   "lat": 30.2669,
+   "lon": -97.7729,
+   "months": [
+    10
+   ],
+   "days": 3,
+   "dailyAttendance": 75000,
+   "identity": "Named after the long-running public TV concert show, ACL fills Zilker Park for two October weekends. A broad, friendly bill where Texas roots acts share the park with the year's biggest names.",
+   "vibes": [
+    "mainstream",
+    "roots",
+    "chilled",
+    "singalong"
+   ],
+   "sceneMix": {
+    "pop": 0.34,
+    "rock": 0.24,
+    "indie": 0.18,
+    "folk": 0.12,
+    "punk": 0.04,
+    "metal": 0.03,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "american-express-stage",
+     "name": "American Express Stage",
+     "kind": "main",
+     "capacity": 75000
+    },
+    {
+     "id": "honda-stage",
+     "name": "Honda Stage",
+     "kind": "main",
+     "capacity": 60000
+    },
+    {
+     "id": "miller-lite-stage",
+     "name": "Miller Lite Stage",
+     "kind": "second",
+     "capacity": 20000
+    },
+    {
+     "id": "t-mobile-stage",
+     "name": "T-Mobile Stage",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "tito-s-handmade-vodka-stage",
+     "name": "Tito's Handmade Vodka Stage",
+     "kind": "tent",
+     "capacity": 8000
+    },
+    {
+     "id": "bmi-stage",
+     "name": "BMI Stage",
+     "kind": "discovery",
+     "capacity": 3000
+    }
+   ],
+   "headlinerPool": [
+    "r e m",
+    "coldplay",
+    "tom petty and the heartbreakers",
+    "björk",
+    "foo fighters",
+    "pearl jam",
+    "muse",
+    "the strokes",
+    "red hot chili peppers",
+    "neil young",
+    "the cure",
+    "depeche mode",
+    "radiohead",
+    "paul mccartney",
+    "metallica",
+    "guns n roses",
+    "billie eilish",
+    "blink 182",
+    "kings of leon",
+    "twenty one pilots",
+    "lorde",
+    "the xx"
+   ],
+   "fitPool": [
+    "spoon",
+    "black pumas",
+    "gary clark jr",
+    "khruangbin",
+    "explosions in the sky",
+    "japanese breakfast",
+    "hozier",
+    "the head and the heart",
+    "jason isbell and the 400 unit",
+    "wet leg",
+    "arctic monkeys"
+   ],
+   "years": [
+    [
+     2002,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "governors-ball",
+   "name": "Governors Ball Music Festival",
+   "country": "US",
+   "region": "New York (Northeast)",
+   "place": "New York City",
+   "lat": 40.74,
+   "lon": -73.8407,
+   "months": [
+    6
+   ],
+   "days": 3,
+   "dailyAttendance": 50000,
+   "identity": "New York's big summer festival, now in Flushing Meadows Corona Park in Queens after years on Randall's Island. A city crowd that takes the subway in, a pop-heavy top line and a steady layer of rock and indie underneath.",
+   "vibes": [
+    "mainstream",
+    "party",
+    "buzz"
+   ],
+   "sceneMix": {
+    "pop": 0.45,
+    "rock": 0.17,
+    "indie": 0.2,
+    "folk": 0.04,
+    "punk": 0.07,
+    "metal": 0.03,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name-sponsor-names-change",
+     "name": "Main stage (generic name; sponsor names change)",
+     "kind": "main",
+     "capacity": 50000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 25000
+    },
+    {
+     "id": "tent-stage-generic-name",
+     "name": "Tent stage (generic name)",
+     "kind": "tent",
+     "capacity": 8000
+    }
+   ],
+   "headlinerPool": [
+    "kings of leon",
+    "guns n roses",
+    "the strokes",
+    "jack white",
+    "vampire weekend",
+    "the black keys",
+    "florence and the machine",
+    "tool",
+    "phoenix",
+    "olivia rodrigo",
+    "lorde"
+   ],
+   "fitPool": [
+    "yeah yeah yeahs",
+    "interpol",
+    "lcd soundsystem",
+    "paramore",
+    "mgmt",
+    "japanese breakfast",
+    "turnstile",
+    "boygenius",
+    "weezer",
+    "fontaines d c",
+    "chappell roan"
+   ],
+   "years": [
+    [
+     2011,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "outside-lands",
+   "name": "Outside Lands",
+   "country": "US",
+   "region": "California (Bay Area)",
+   "place": "San Francisco",
+   "lat": 37.768,
+   "lon": -122.493,
+   "months": [
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 75000,
+   "identity": "Golden Gate Park in the August fog, where the food and wine stalls draw almost as much talk as the music. A Bay Area bill that mixes stadium names with jam, indie and local favourites.",
+   "vibes": [
+    "chilled",
+    "mainstream",
+    "connoisseur"
+   ],
+   "sceneMix": {
+    "pop": 0.33,
+    "rock": 0.22,
+    "indie": 0.24,
+    "folk": 0.1,
+    "punk": 0.03,
+    "metal": 0.03,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "lands-end",
+     "name": "Lands End",
+     "kind": "main",
+     "capacity": 65000
+    },
+    {
+     "id": "twin-peaks",
+     "name": "Twin Peaks",
+     "kind": "second",
+     "capacity": 30000
+    },
+    {
+     "id": "sutro",
+     "name": "Sutro",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "panhandle",
+     "name": "Panhandle",
+     "kind": "discovery",
+     "capacity": 5000
+    },
+    {
+     "id": "the-dolores",
+     "name": "The Dolores",
+     "kind": "tent",
+     "capacity": 8000
+    }
+   ],
+   "headlinerPool": [
+    "radiohead",
+    "tom petty and the heartbreakers",
+    "pearl jam",
+    "dave matthews band",
+    "arcade fire",
+    "muse",
+    "phish",
+    "metallica",
+    "neil young",
+    "stevie wonder",
+    "paul mccartney",
+    "nine inch nails",
+    "the who",
+    "gorillaz",
+    "florence and the machine",
+    "twenty one pilots",
+    "the strokes",
+    "green day",
+    "foo fighters",
+    "the killers",
+    "charli xcx"
+   ],
+   "fitPool": [
+    "my morning jacket",
+    "death cab for cutie",
+    "cage the elephant",
+    "khruangbin",
+    "vampire weekend",
+    "fleet foxes",
+    "japanese breakfast",
+    "thee oh sees",
+    "geese",
+    "tame impala",
+    "turnstile"
+   ],
+   "years": [
+    [
+     2008,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "summerfest",
+   "name": "Summerfest",
+   "country": "US",
+   "region": "Wisconsin (Midwest)",
+   "place": "Milwaukee",
+   "lat": 43.028,
+   "lon": -87.897,
+   "months": [
+    6,
+    7
+   ],
+   "days": 9,
+   "dailyAttendance": 67000,
+   "identity": "A lakefront grounds with about a dozen stages over three weekends, long billed as the world's largest music festival. The side stages are a working ladder for regional bands, while the amphitheater sells separate tickets for the giants.",
+   "vibes": [
+    "mainstream",
+    "party",
+    "family",
+    "singalong"
+   ],
+   "sceneMix": {
+    "pop": 0.3,
+    "rock": 0.32,
+    "indie": 0.1,
+    "folk": 0.1,
+    "punk": 0.06,
+    "metal": 0.07,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "american-family-insurance-amphitheater",
+     "name": "American Family Insurance Amphitheater",
+     "kind": "main",
+     "capacity": 23000
+    },
+    {
+     "id": "bmo-pavilion",
+     "name": "BMO Pavilion",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "generac-power-stage",
+     "name": "Generac Power Stage",
+     "kind": "second",
+     "capacity": 8000
+    },
+    {
+     "id": "miller-lite-oasis",
+     "name": "Miller Lite Oasis",
+     "kind": "second",
+     "capacity": 8000
+    },
+    {
+     "id": "uline-warehouse",
+     "name": "Uline Warehouse",
+     "kind": "tent",
+     "capacity": 3000
+    },
+    {
+     "id": "briggs-stratton-big-backyard",
+     "name": "Briggs & Stratton Big Backyard",
+     "kind": "tent",
+     "capacity": 6000
+    },
+    {
+     "id": "aurora-pavilion",
+     "name": "Aurora Pavilion",
+     "kind": "tent",
+     "capacity": 3000
+    },
+    {
+     "id": "uscellular-connection-stage",
+     "name": "UScellular Connection Stage",
+     "kind": "discovery",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "the rolling stones",
+    "paul mccartney",
+    "metallica",
+    "johnny cash",
+    "eric clapton",
+    "aretha franklin",
+    "dolly parton"
+   ],
+   "fitPool": [
+    "weezer",
+    "cheap trick",
+    "violent femmes",
+    "garbage",
+    "halestorm",
+    "the gaslight anthem",
+    "dropkick murphys",
+    "lake street dive",
+    "death cab for cutie",
+    "cage the elephant",
+    "bon iver",
+    "greta van fleet"
+   ],
+   "years": [
+    [
+     1968,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "boston-calling",
+   "name": "Boston Calling Music Festival",
+   "country": "US",
+   "region": "Massachusetts (Northeast)",
+   "place": "Boston",
+   "lat": 42.3667,
+   "lon": -71.1244,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 40000,
+   "identity": "Memorial Day weekend on Harvard's athletic fields, started by local promoters who wanted a big festival in their own city. A rock-friendly mainstream bill with New England bands woven in.",
+   "vibes": [
+    "mainstream",
+    "singalong",
+    "buzz"
+   ],
+   "sceneMix": {
+    "pop": 0.32,
+    "rock": 0.3,
+    "indie": 0.2,
+    "folk": 0.06,
+    "punk": 0.06,
+    "metal": 0.03,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "green-stage",
+     "name": "Green Stage",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "red-stage",
+     "name": "Red Stage",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "blue-stage",
+     "name": "Blue Stage",
+     "kind": "second",
+     "capacity": 8000
+    },
+    {
+     "id": "orange-stage",
+     "name": "Orange Stage",
+     "kind": "discovery",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "the national",
+    "vampire weekend",
+    "death cab for cutie",
+    "modest mouse",
+    "the killers",
+    "jack white",
+    "tame impala",
+    "twenty one pilots",
+    "nine inch nails",
+    "metallica",
+    "foo fighters",
+    "paramore",
+    "queens of the stone age",
+    "alanis morissette",
+    "hozier",
+    "fall out boy",
+    "dave matthews band"
+   ],
+   "fitPool": [
+    "dropkick murphys",
+    "pixies",
+    "lake street dive",
+    "the lumineers",
+    "weezer",
+    "arctic monkeys",
+    "wet leg"
+   ],
+   "years": [
+    [
+     2013,
+     2019
+    ],
+    [
+     2022,
+     2025
+    ]
+   ]
+  },
+  {
+   "id": "bottlerock",
+   "name": "BottleRock Napa Valley",
+   "country": "US",
+   "region": "California (Bay Area)",
+   "place": "Napa",
+   "lat": 38.2981,
+   "lon": -122.278,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 40000,
+   "identity": "Memorial Day weekend at the Napa Valley Expo, where wine, food and celebrity chefs share the grounds with arena-sized bands. A grown-up, comfortable crowd that likes its classic and modern rock.",
+   "vibes": [
+    "heritage",
+    "mainstream",
+    "chilled"
+   ],
+   "sceneMix": {
+    "pop": 0.38,
+    "rock": 0.32,
+    "indie": 0.12,
+    "folk": 0.06,
+    "punk": 0.04,
+    "metal": 0.04,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name-sponsor-names-change",
+     "name": "Main stage (generic name; sponsor names change)",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "tent",
+     "capacity": 6000
+    }
+   ],
+   "headlinerPool": [
+    "the black crowes",
+    "the cure",
+    "weezer",
+    "robert plant",
+    "red hot chili peppers",
+    "florence and the machine",
+    "stevie wonder",
+    "tom petty and the heartbreakers",
+    "the killers",
+    "neil young",
+    "metallica",
+    "the smashing pumpkins",
+    "duran duran",
+    "pearl jam",
+    "stevie nicks",
+    "green day",
+    "cage the elephant",
+    "foo fighters",
+    "lcd soundsystem"
+   ],
+   "fitPool": [
+    "the head and the heart",
+    "dave matthews band",
+    "mumford sons",
+    "gary clark jr",
+    "alanis morissette",
+    "kings of leon",
+    "vampire weekend",
+    "spoon"
+   ],
+   "years": [
+    [
+     2013,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "kilby-block-party",
+   "name": "Kilby Block Party",
+   "country": "US",
+   "region": "Utah (Mountain West)",
+   "place": "Salt Lake City",
+   "lat": 40.7759,
+   "lon": -111.9206,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 25000,
+   "identity": "What began as a birthday party for a tiny all-ages club grew into the best-curated indie festival in the West. The bill reads like a record collector's wish list, with reunions and cult heroes high up the poster.",
+   "vibes": [
+    "connoisseur",
+    "heritage",
+    "buzz"
+   ],
+   "sceneMix": {
+    "pop": 0.12,
+    "rock": 0.15,
+    "indie": 0.5,
+    "folk": 0.05,
+    "punk": 0.12,
+    "metal": 0.02,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 25000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 12000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "tent",
+     "capacity": 5000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "death cab for cutie",
+    "phoebe bridgers",
+    "mac demarco",
+    "the strokes",
+    "pavement",
+    "yeah yeah yeahs",
+    "lcd soundsystem",
+    "vampire weekend",
+    "new order",
+    "beach house",
+    "weezer",
+    "lorde",
+    "the xx",
+    "turnstile",
+    "deftones",
+    "fontaines d c"
+   ],
+   "fitPool": [
+    "alvvays",
+    "slowdive",
+    "built to spill",
+    "snail mail",
+    "wednesday",
+    "mj lenderman",
+    "big thief",
+    "wilco",
+    "interpol",
+    "spoon",
+    "japanese breakfast",
+    "geese"
+   ],
+   "years": [
+    [
+     2019,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "shaky-knees",
+   "name": "Shaky Knees Music Festival",
+   "country": "US",
+   "region": "Georgia (South)",
+   "place": "Atlanta",
+   "lat": 33.7851,
+   "lon": -84.3738,
+   "months": [
+    9
+   ],
+   "days": 3,
+   "dailyAttendance": 40000,
+   "identity": "Atlanta's guitar festival: a rock and indie bill without much pop padding, now in Piedmont Park. Garage, post-punk and alt-rock bands get real slots, not just early ones.",
+   "vibes": [
+    "connoisseur",
+    "rowdy",
+    "buzz",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.08,
+    "rock": 0.35,
+    "indie": 0.32,
+    "folk": 0.03,
+    "punk": 0.17,
+    "metal": 0.03,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "peachtree-stage",
+     "name": "Peachtree Stage",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "piedmont-stage",
+     "name": "Piedmont Stage",
+     "kind": "main",
+     "capacity": 25000
+    },
+    {
+     "id": "ponce-de-leon-stage",
+     "name": "Ponce de Leon Stage",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "the strokes",
+    "twenty one pilots",
+    "gorillaz",
+    "lcd soundsystem",
+    "pavement",
+    "turnstile",
+    "fontaines d c",
+    "geese",
+    "pierce the veil",
+    "the prodigy"
+   ],
+   "fitPool": [
+    "the black keys",
+    "cage the elephant",
+    "spoon",
+    "interpol",
+    "queens of the stone age",
+    "pixies",
+    "idles",
+    "wet leg",
+    "wolf alice",
+    "mannequin pussy",
+    "royal blood",
+    "arctic monkeys"
+   ],
+   "years": [
+    [
+     2013,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "forecastle",
+   "name": "Forecastle Festival",
+   "country": "US",
+   "region": "Kentucky (South)",
+   "place": "Louisville",
+   "lat": 38.262,
+   "lon": -85.74,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 25000,
+   "identity": "A riverside festival on the Ohio River with a nautical theme, grown from a small neighbourhood show. Louisville's own My Morning Jacket helped shape its indie and Americana taste.",
+   "vibes": [
+    "roots",
+    "chilled",
+    "connoisseur",
+    "party"
+   ],
+   "sceneMix": {
+    "pop": 0.22,
+    "rock": 0.26,
+    "indie": 0.28,
+    "folk": 0.14,
+    "punk": 0.04,
+    "metal": 0.02,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "mast-stage",
+     "name": "Mast Stage",
+     "kind": "main",
+     "capacity": 25000
+    },
+    {
+     "id": "boom-stage",
+     "name": "Boom Stage",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "ocean-stage",
+     "name": "Ocean Stage",
+     "kind": "tent",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [
+    "devo",
+    "wilco",
+    "my morning jacket",
+    "beach house",
+    "andrew bird",
+    "arcade fire",
+    "the killers",
+    "the avett brothers",
+    "tame impala",
+    "phoebe bridgers"
+   ],
+   "fitPool": [
+    "sturgill simpson",
+    "tyler childers",
+    "band of horses",
+    "the war on drugs",
+    "spoon",
+    "modest mouse",
+    "death cab for cutie",
+    "cage the elephant"
+   ],
+   "years": [
+    [
+     2002,
+     2019
+    ],
+    [
+     2022,
+     2022
+    ]
+   ]
+  },
+  {
+   "id": "firefly",
+   "name": "Firefly Music Festival",
+   "country": "US",
+   "region": "Delaware (Mid-Atlantic)",
+   "place": "Dover",
+   "lat": 39.19,
+   "lon": -75.53,
+   "months": [
+    6
+   ],
+   "days": 4,
+   "dailyAttendance": 60000,
+   "identity": "The East Coast's camping festival in the woods beside Dover's speedway, built for a young crowd that wanted a Bonnaroo within driving distance. Big rock and pop at the top, indie in the trees.",
+   "vibes": [
+    "party",
+    "mainstream",
+    "buzz"
+   ],
+   "sceneMix": {
+    "pop": 0.36,
+    "rock": 0.26,
+    "indie": 0.22,
+    "folk": 0.06,
+    "punk": 0.05,
+    "metal": 0.02,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 60000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 20000
+    },
+    {
+     "id": "woods-stage-generic-name",
+     "name": "Woods stage (generic name)",
+     "kind": "tent",
+     "capacity": 6000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "the black keys",
+    "jack white",
+    "red hot chili peppers",
+    "tom petty and the heartbreakers",
+    "foo fighters",
+    "outkast",
+    "paul mccartney",
+    "kings of leon",
+    "mumford sons",
+    "muse",
+    "twenty one pilots"
+   ],
+   "fitPool": [
+    "the lumineers",
+    "vampire weekend",
+    "cage the elephant",
+    "the head and the heart",
+    "the killers"
+   ],
+   "years": [
+    [
+     2012,
+     2019
+    ],
+    [
+     2021,
+     2022
+    ]
+   ]
+  },
+  {
+   "id": "music-midtown",
+   "name": "Music Midtown",
+   "country": "US",
+   "region": "Georgia (South)",
+   "place": "Atlanta",
+   "lat": 33.7851,
+   "lon": -84.3738,
+   "months": [
+    9
+   ],
+   "days": 2,
+   "dailyAttendance": 50000,
+   "identity": "Atlanta's big two-day festival in Piedmont Park, a mainstream bill where arena rock and pop sit side by side. A city tradition that has gone quiet since 2023.",
+   "vibes": [
+    "mainstream",
+    "party",
+    "singalong"
+   ],
+   "sceneMix": {
+    "pop": 0.45,
+    "rock": 0.3,
+    "indie": 0.12,
+    "folk": 0.03,
+    "punk": 0.04,
+    "metal": 0.03,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 50000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 20000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "tent",
+     "capacity": 6000
+    }
+   ],
+   "headlinerPool": [
+    "billie eilish",
+    "the 1975",
+    "guns n roses"
+   ],
+   "fitPool": [
+    "foo fighters",
+    "paramore",
+    "fall out boy",
+    "twenty one pilots",
+    "panic at the disco",
+    "the black crowes",
+    "kings of leon",
+    "weezer",
+    "cage the elephant",
+    "imagine dragons"
+   ],
+   "years": [
+    [
+     1994,
+     2005
+    ],
+    [
+     2011,
+     2019
+    ],
+    [
+     2021,
+     2021
+    ],
+    [
+     2023,
+     2023
+    ]
+   ]
+  },
+  {
+   "id": "stagecoach",
+   "name": "Stagecoach: California's Country Music Festival",
+   "country": "US",
+   "region": "California (Coachella Valley)",
+   "place": "Indio",
+   "lat": 33.6823,
+   "lon": -116.2376,
+   "months": [
+    4
+   ],
+   "days": 3,
+   "dailyAttendance": 75000,
+   "identity": "Coachella's country sibling on the same polo field, with RV camping, cowboy hats and a Southern rock streak. Country headliners up top, Americana and roots bands further down.",
+   "vibes": [
+    "roots",
+    "party",
+    "singalong",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.3,
+    "rock": 0.22,
+    "indie": 0.03,
+    "folk": 0.43,
+    "punk": 0.01,
+    "metal": 0.0,
+    "prog": 0.01
+   },
+   "stages": [
+    {
+     "id": "mane-stage",
+     "name": "Mane Stage",
+     "kind": "main",
+     "capacity": 75000
+    },
+    {
+     "id": "palomino",
+     "name": "Palomino",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "tent",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "tyler childers",
+    "sturgill simpson",
+    "jason isbell and the 400 unit",
+    "margo price",
+    "brandi carlile",
+    "old crow medicine show"
+   ],
+   "years": [
+    [
+     2007,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "riot-fest",
+   "name": "Riot Fest",
+   "country": "US",
+   "region": "Illinois (Midwest)",
+   "place": "Chicago",
+   "lat": 41.8606,
+   "lon": -87.699,
+   "months": [
+    9
+   ],
+   "days": 3,
+   "dailyAttendance": 50000,
+   "identity": "Chicago's punk-rooted festival that loves reunions, full-album sets and strange pairings, with carnival rides between stages. The bill runs from first-wave punk to emo, metal and the odd pop curveball.",
+   "vibes": [
+    "rowdy",
+    "heritage",
+    "singalong",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.1,
+    "rock": 0.22,
+    "indie": 0.12,
+    "folk": 0.03,
+    "punk": 0.38,
+    "metal": 0.12,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "riot-stage",
+     "name": "Riot Stage",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "roots-stage",
+     "name": "Roots Stage",
+     "kind": "main",
+     "capacity": 35000
+    },
+    {
+     "id": "rise-stage",
+     "name": "Rise Stage",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "radical-stage",
+     "name": "Radical Stage",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "rebel-stage",
+     "name": "Rebel Stage",
+     "kind": "discovery",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [
+    "the replacements",
+    "the cure",
+    "nine inch nails",
+    "queens of the stone age",
+    "paramore",
+    "tool",
+    "twenty one pilots",
+    "pierce the veil",
+    "alanis morissette",
+    "iggy pop",
+    "pixies",
+    "rise against",
+    "alkaline trio"
+   ],
+   "fitPool": [
+    "bad religion",
+    "descendents",
+    "social distortion",
+    "dropkick murphys",
+    "the bouncing souls",
+    "thursday",
+    "taking back sunday",
+    "jimmy eat world",
+    "the gaslight anthem",
+    "turnstile",
+    "knocked loose",
+    "gogol bordello"
+   ],
+   "years": [
+    [
+     2005,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "welcome-to-rockville",
+   "name": "Welcome to Rockville",
+   "country": "US",
+   "region": "Florida (South)",
+   "place": "Daytona Beach",
+   "lat": 29.1852,
+   "lon": -81.0705,
+   "months": [
+    5
+   ],
+   "days": 4,
+   "dailyAttendance": 57000,
+   "identity": "Four days of hard rock and metal in the infield of Daytona's speedway, the biggest of the American rock weekends by attendance. Radio rock, nu-metal and metalcore on stages that alternate so nobody misses a set.",
+   "vibes": [
+    "heavy",
+    "singalong",
+    "rowdy",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.03,
+    "rock": 0.32,
+    "indie": 0.02,
+    "folk": 0.0,
+    "punk": 0.13,
+    "metal": 0.48,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage-a-generic-name",
+     "name": "Main stage A (generic name)",
+     "kind": "main",
+     "capacity": 57000
+    },
+    {
+     "id": "main-stage-b-generic-name",
+     "name": "Main stage B (generic name)",
+     "kind": "main",
+     "capacity": 45000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "fourth-stage-generic-name",
+     "name": "Fourth stage (generic name)",
+     "kind": "tent",
+     "capacity": 6000
+    },
+    {
+     "id": "fifth-stage-generic-name",
+     "name": "Fifth stage (generic name)",
+     "kind": "discovery",
+     "capacity": 2500
+    }
+   ],
+   "headlinerPool": [
+    "korn",
+    "tool",
+    "slipknot",
+    "avenged sevenfold",
+    "pantera",
+    "mötley crüe",
+    "foo fighters",
+    "green day",
+    "linkin park",
+    "alice in chains",
+    "guns n roses",
+    "my chemical romance",
+    "bring me the horizon"
+   ],
+   "fitPool": [
+    "halestorm",
+    "sevendust",
+    "bad omens",
+    "spiritbox",
+    "gojira",
+    "ghost",
+    "mastodon",
+    "papa roach",
+    "sleep token",
+    "architects",
+    "lamb of god"
+   ],
+   "years": [
+    [
+     2011,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sonic-temple",
+   "name": "Sonic Temple Art + Music Festival",
+   "country": "US",
+   "region": "Ohio (Midwest)",
+   "place": "Columbus",
+   "lat": 40.0095,
+   "lon": -82.9912,
+   "months": [
+    5
+   ],
+   "days": 4,
+   "dailyAttendance": 46000,
+   "identity": "The Midwest's big hard-rock weekend at the old Crew Stadium, carrying on from Rock on the Range. Stadium-sized rock and metal, plus an art and comedy side.",
+   "vibes": [
+    "heavy",
+    "singalong",
+    "mainstream",
+    "theatrical"
+   ],
+   "sceneMix": {
+    "pop": 0.03,
+    "rock": 0.35,
+    "indie": 0.03,
+    "folk": 0.0,
+    "punk": 0.12,
+    "metal": 0.45,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "stadium-stage-generic-name",
+     "name": "Stadium stage (generic name)",
+     "kind": "main",
+     "capacity": 46000
+    },
+    {
+     "id": "second-main-stage-generic-name",
+     "name": "Second main stage (generic name)",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "fourth-stage-generic-name",
+     "name": "Fourth stage (generic name)",
+     "kind": "tent",
+     "capacity": 5000
+    },
+    {
+     "id": "fifth-stage-generic-name",
+     "name": "Fifth stage (generic name)",
+     "kind": "discovery",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "tool",
+    "my chemical romance",
+    "iron maiden",
+    "blink 182",
+    "korn",
+    "faith no more"
+   ],
+   "fitPool": [
+    "avenged sevenfold",
+    "disturbed",
+    "godsmack",
+    "five finger death punch",
+    "halestorm",
+    "ghost",
+    "mastodon",
+    "gojira",
+    "bad omens",
+    "sleep token",
+    "spiritbox",
+    "deftones",
+    "rise against"
+   ],
+   "years": [
+    [
+     2019,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "louder-than-life",
+   "name": "Louder Than Life",
+   "country": "US",
+   "region": "Kentucky (South)",
+   "place": "Louisville",
+   "lat": 38.1972,
+   "lon": -85.7426,
+   "months": [
+    9
+   ],
+   "days": 4,
+   "dailyAttendance": 45000,
+   "identity": "Four days of rock and metal at Louisville's fairgrounds, with bourbon and barbecue as the side show. Arena headliners every night and a deep heavy undercard.",
+   "vibes": [
+    "heavy",
+    "party",
+    "singalong",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.02,
+    "rock": 0.3,
+    "indie": 0.02,
+    "folk": 0.0,
+    "punk": 0.12,
+    "metal": 0.52,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage-a-generic-name",
+     "name": "Main stage A (generic name)",
+     "kind": "main",
+     "capacity": 45000
+    },
+    {
+     "id": "main-stage-b-generic-name",
+     "name": "Main stage B (generic name)",
+     "kind": "main",
+     "capacity": 35000
+    },
+    {
+     "id": "loudmouth-stage",
+     "name": "Loudmouth Stage",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "fourth-stage-generic-name",
+     "name": "Fourth stage (generic name)",
+     "kind": "tent",
+     "capacity": 5000
+    },
+    {
+     "id": "fifth-stage-generic-name",
+     "name": "Fifth stage (generic name)",
+     "kind": "discovery",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "metallica",
+    "korn",
+    "nine inch nails",
+    "red hot chili peppers",
+    "slipknot",
+    "kiss",
+    "mötley crüe",
+    "slayer",
+    "avenged sevenfold",
+    "deftones",
+    "bring me the horizon",
+    "iron maiden",
+    "my chemical romance",
+    "tool"
+   ],
+   "fitPool": [
+    "pantera",
+    "lamb of god",
+    "gojira",
+    "mastodon",
+    "ghost",
+    "halestorm",
+    "knocked loose",
+    "spiritbox",
+    "black label society",
+    "clutch",
+    "sevendust",
+    "trivium"
+   ],
+   "years": [
+    [
+     2014,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "aftershock",
+   "name": "Aftershock Festival",
+   "country": "US",
+   "region": "California (Northern)",
+   "place": "Sacramento",
+   "lat": 38.6027,
+   "lon": -121.5065,
+   "months": [
+    10
+   ],
+   "days": 4,
+   "dailyAttendance": 40000,
+   "identity": "The West Coast's big rock and metal weekend, in a riverside park in Sacramento. A wide heavy bill with nu-metal, punk and the odd hip-hop crossover act.",
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "singalong",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.03,
+    "rock": 0.3,
+    "indie": 0.04,
+    "folk": 0.0,
+    "punk": 0.15,
+    "metal": 0.45,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "main-stage-a-generic-name",
+     "name": "Main stage A (generic name)",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "main-stage-b-generic-name",
+     "name": "Main stage B (generic name)",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "shockwave-stage",
+     "name": "Shockwave Stage",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "dwpresents-stage",
+     "name": "DWPresents Stage",
+     "kind": "discovery",
+     "capacity": 3000
+    },
+    {
+     "id": "fifth-stage-generic-name",
+     "name": "Fifth stage (generic name)",
+     "kind": "tent",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [
+    "metallica",
+    "halestorm",
+    "my chemical romance",
+    "the offspring",
+    "sublime",
+    "pierce the veil",
+    "a day to remember",
+    "babymetal",
+    "tool",
+    "queens of the stone age"
+   ],
+   "fitPool": [
+    "deftones",
+    "korn",
+    "system of a down",
+    "avenged sevenfold",
+    "rise against",
+    "bad religion",
+    "ghost",
+    "gojira",
+    "mastodon",
+    "spiritbox",
+    "turnstile",
+    "primus"
+   ],
+   "years": [
+    [
+     2012,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sick-new-world",
+   "name": "Sick New World",
+   "country": "US",
+   "region": "Nevada (Southwest)",
+   "place": "Las Vegas",
+   "lat": 36.1395,
+   "lon": -115.164,
+   "months": [
+    4
+   ],
+   "days": 1,
+   "dailyAttendance": 40000,
+   "identity": "A one-day nu-metal and alt-metal blowout in Las Vegas, built around the bands that ruled late-90s rock radio and the heavy acts they inspired.",
+   "vibes": [
+    "heavy",
+    "heritage",
+    "singalong",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.03,
+    "rock": 0.25,
+    "indie": 0.05,
+    "folk": 0.0,
+    "punk": 0.1,
+    "metal": 0.55,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "second-main-stage-generic-name",
+     "name": "Second main stage (generic name)",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 3000
+    }
+   ],
+   "headlinerPool": [
+    "system of a down",
+    "korn",
+    "deftones",
+    "evanescence",
+    "slayer",
+    "bring me the horizon"
+   ],
+   "fitPool": [
+    "sevendust",
+    "papa roach",
+    "spiritbox",
+    "turnstile",
+    "knocked loose",
+    "gojira",
+    "clutch",
+    "lamb of god",
+    "linkin park"
+   ],
+   "years": [
+    [
+     2023,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "psycho-las-vegas",
+   "name": "Psycho Las Vegas",
+   "country": "US",
+   "region": "Nevada (Southwest)",
+   "place": "Las Vegas",
+   "lat": 36.0915,
+   "lon": -115.1739,
+   "months": [
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 8000,
+   "identity": "A doom, stoner, psych and cult-metal weekend inside Las Vegas casino resorts, with sets by the pool and in the small hours. Booked by fans for fans, it pulled reunions and deep underground names.",
+   "vibes": [
+    "heavy",
+    "connoisseur",
+    "late_night",
+    "theatrical"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.25,
+    "indie": 0.08,
+    "folk": 0.02,
+    "punk": 0.1,
+    "metal": 0.45,
+    "prog": 0.1
+   },
+   "stages": [
+    {
+     "id": "the-joint-hard-rock-hotel-2016-2018",
+     "name": "The Joint (Hard Rock Hotel, 2016-2018)",
+     "kind": "main",
+     "capacity": 4000
+    },
+    {
+     "id": "house-of-blues-las-vegas-2019-2021",
+     "name": "House of Blues Las Vegas (2019-2021)",
+     "kind": "second",
+     "capacity": 1800
+    },
+    {
+     "id": "pool-stage-generic-name",
+     "name": "Pool stage (generic name)",
+     "kind": "specialist",
+     "capacity": 2000
+    },
+    {
+     "id": "small-room-generic-name",
+     "name": "Small room (generic name)",
+     "kind": "club",
+     "capacity": 400
+    }
+   ],
+   "headlinerPool": [
+    "alice cooper",
+    "electric wizard",
+    "opeth",
+    "danzig",
+    "emperor"
+   ],
+   "fitPool": [
+    "sleep",
+    "earthless",
+    "graveyard",
+    "boris",
+    "elder",
+    "all them witches",
+    "chelsea wolfe",
+    "clutch",
+    "kadavar"
+   ],
+   "years": [
+    [
+     2016,
+     2019
+    ],
+    [
+     2021,
+     2022
+    ]
+   ]
+  },
+  {
+   "id": "maryland-deathfest",
+   "name": "Maryland Deathfest",
+   "country": "US",
+   "region": "Maryland (Mid-Atlantic)",
+   "place": "Baltimore",
+   "lat": 39.2904,
+   "lon": -76.6122,
+   "months": [
+    5
+   ],
+   "days": 4,
+   "dailyAttendance": 5000,
+   "identity": "America's flagship extreme metal festival: death, black, grind and doom bands from around the world across a cluster of Baltimore venues. The crowd travels from everywhere and knows every split 7-inch.",
+   "vibes": [
+    "heavy",
+    "connoisseur",
+    "rowdy"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.0,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.15,
+    "metal": 0.8,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "baltimore-soundstage",
+     "name": "Baltimore Soundstage",
+     "kind": "main",
+     "capacity": 1000
+    },
+    {
+     "id": "nevermore-hall",
+     "name": "Nevermore Hall",
+     "kind": "second",
+     "capacity": 1500
+    },
+    {
+     "id": "angel-s-rock-bar",
+     "name": "Angel's Rock Bar",
+     "kind": "club",
+     "capacity": 300
+    },
+    {
+     "id": "market-place-outdoor-stage-unconfirmed-name",
+     "name": "Market Place outdoor stage (unconfirmed name)",
+     "kind": "main",
+     "capacity": 4000
+    }
+   ],
+   "headlinerPool": [
+    "kreator",
+    "pig destroyer",
+    "witchcraft"
+   ],
+   "fitPool": [
+    "napalm death",
+    "carcass",
+    "cannibal corpse",
+    "obituary",
+    "converge",
+    "agalloch",
+    "electric wizard",
+    "mayhem"
+   ],
+   "years": [
+    [
+     2003,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "furnace-fest",
+   "name": "Furnace Fest",
+   "country": "US",
+   "region": "Alabama (South)",
+   "place": "Birmingham",
+   "lat": 33.5207,
+   "lon": -86.7917,
+   "months": [
+    9,
+    10
+   ],
+   "days": 2,
+   "dailyAttendance": 15000,
+   "identity": "A metalcore, hardcore and emo reunion festival among the rusted towers of an old Birmingham ironworks. Bands play their classic records for a crowd that grew up on them.",
+   "vibes": [
+    "heavy",
+    "heritage",
+    "rowdy",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.12,
+    "indie": 0.05,
+    "folk": 0.0,
+    "punk": 0.45,
+    "metal": 0.36,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 15000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 6000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "discovery",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "jimmy eat world",
+    "dropkick murphys",
+    "knocked loose",
+    "bring me the horizon",
+    "a day to remember",
+    "hatebreed"
+   ],
+   "fitPool": [
+    "thrice",
+    "thursday",
+    "converge",
+    "taking back sunday"
+   ],
+   "years": [
+    [
+     2000,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "the-fest",
+   "name": "The Fest",
+   "country": "US",
+   "region": "Florida (South)",
+   "place": "Gainesville",
+   "lat": 29.6516,
+   "lon": -82.3248,
+   "months": [
+    10
+   ],
+   "days": 3,
+   "dailyAttendance": 5000,
+   "identity": "A punk weekend that takes over a college town's bars and plazas, with 300 bands, many playing twice. More reunion party than industry event; bands come as fans too.",
+   "vibes": [
+    "rowdy",
+    "party",
+    "singalong",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.1,
+    "indie": 0.12,
+    "folk": 0.05,
+    "punk": 0.65,
+    "metal": 0.06,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "bo-diddley-plaza",
+     "name": "Bo Diddley Plaza",
+     "kind": "main",
+     "capacity": 3000
+    },
+    {
+     "id": "high-dive",
+     "name": "High Dive",
+     "kind": "club",
+     "capacity": 500
+    },
+    {
+     "id": "heartwood-soundstage",
+     "name": "Heartwood Soundstage",
+     "kind": "club",
+     "capacity": 1000
+    },
+    {
+     "id": "the-wooly",
+     "name": "The Wooly",
+     "kind": "club",
+     "capacity": 400
+    }
+   ],
+   "headlinerPool": [
+    "the bouncing souls",
+    "pup",
+    "lagwagon"
+   ],
+   "fitPool": [
+    "laura stevenson",
+    "jeff rosenstock"
+   ],
+   "years": [
+    [
+     2002,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "punk-rock-bowling",
+   "name": "Punk Rock Bowling and Music Festival",
+   "country": "US",
+   "region": "Nevada (Southwest)",
+   "place": "Las Vegas",
+   "lat": 36.1695,
+   "lon": -115.1405,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 12000,
+   "identity": "A Memorial Day punk reunion in downtown Las Vegas, with a bowling tournament, an outdoor stage and club shows on Fremont Street. Old-school punk lifers and their kids.",
+   "vibes": [
+    "rowdy",
+    "heritage",
+    "party",
+    "swagger"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.12,
+    "indie": 0.03,
+    "folk": 0.02,
+    "punk": 0.75,
+    "metal": 0.06,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "downtown-las-vegas-events-center",
+     "name": "Downtown Las Vegas Events Center",
+     "kind": "main",
+     "capacity": 12000
+    },
+    {
+     "id": "club-shows-various-fremont-street-bars",
+     "name": "Club shows (various Fremont Street bars)",
+     "kind": "club",
+     "capacity": 400
+    }
+   ],
+   "headlinerPool": [
+    "descendents",
+    "social distortion",
+    "rancid",
+    "bad religion",
+    "x",
+    "dropkick murphys"
+   ],
+   "fitPool": [
+    "the damned",
+    "buzzcocks",
+    "cock sparrer",
+    "the interrupters",
+    "pennywise",
+    "nofx"
+   ],
+   "years": [
+    [
+     1999,
+     2025
+    ]
+   ]
+  },
+  {
+   "id": "when-we-were-young",
+   "name": "When We Were Young",
+   "country": "US",
+   "region": "Nevada (Southwest)",
+   "place": "Las Vegas",
+   "lat": 36.1395,
+   "lon": -115.164,
+   "months": [
+    10
+   ],
+   "days": 1,
+   "dailyAttendance": 50000,
+   "identity": "An emo and pop-punk nostalgia festival that sold out on its first poster, with My Chemical Romance and Paramore leading a generation's mixtape. Eyeliner, black hoodies and full-album sets.",
+   "vibes": [
+    "heritage",
+    "singalong",
+    "rowdy",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.15,
+    "rock": 0.15,
+    "indie": 0.05,
+    "folk": 0.0,
+    "punk": 0.55,
+    "metal": 0.08,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 50000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "main",
+     "capacity": 35000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "second",
+     "capacity": 12000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 3000
+    }
+   ],
+   "headlinerPool": [
+    "my chemical romance",
+    "paramore",
+    "avril lavigne",
+    "green day",
+    "blink 182"
+   ],
+   "fitPool": [
+    "fall out boy",
+    "taking back sunday",
+    "jimmy eat world",
+    "thursday",
+    "brand new",
+    "pierce the veil",
+    "bright eyes",
+    "sum 41"
+   ],
+   "years": [
+    [
+     2022,
+     2025
+    ]
+   ]
+  },
+  {
+   "id": "cruel-world",
+   "name": "Cruel World Festival",
+   "country": "US",
+   "region": "California (Southern)",
+   "place": "Pasadena",
+   "lat": 34.1613,
+   "lon": -118.1676,
+   "months": [
+    5
+   ],
+   "days": 1,
+   "dailyAttendance": 35000,
+   "identity": "A one-day festival for goth, post-punk, new wave and synth-pop, run by Coachella's promoter in the Rose Bowl's shadow. Black clothes, reunions of 80s cult bands and younger darkwave acts.",
+   "vibes": [
+    "heritage",
+    "late_night",
+    "connoisseur",
+    "theatrical"
+   ],
+   "sceneMix": {
+    "pop": 0.25,
+    "rock": 0.15,
+    "indie": 0.3,
+    "folk": 0.0,
+    "punk": 0.25,
+    "metal": 0.03,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 35000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 12000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "tent",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [
+    "bauhaus",
+    "devo",
+    "iggy pop",
+    "billy idol",
+    "duran duran",
+    "nick cave the bad seeds",
+    "new order"
+   ],
+   "fitPool": [
+    "the cure",
+    "echo the bunnymen",
+    "interpol",
+    "chelsea wolfe",
+    "tears for fears"
+   ],
+   "years": [
+    [
+     2022,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "warped-tour",
+   "name": "Vans Warped Tour",
+   "country": "US",
+   "region": "National tour",
+   "place": "Touring (revived: Washington DC, Long Beach, Orlando)",
+   "lat": 33.762,
+   "lon": -118.191,
+   "months": [
+    6,
+    7,
+    11
+   ],
+   "days": 2,
+   "dailyAttendance": 40000,
+   "identity": "The summer punk tour that played parking lots across America for 25 years, where every band got a 30-minute slot and the running order changed daily. Now back as a few big two-day city events.",
+   "vibes": [
+    "rowdy",
+    "singalong",
+    "buzz",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.08,
+    "rock": 0.1,
+    "indie": 0.04,
+    "folk": 0.0,
+    "punk": 0.63,
+    "metal": 0.13,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stages-paired-sponsor-names-changed-yearly",
+     "name": "Main stages (paired, sponsor names changed yearly)",
+     "kind": "main",
+     "capacity": 20000
+    },
+    {
+     "id": "side-stages-generic-name",
+     "name": "Side stages (generic name)",
+     "kind": "second",
+     "capacity": 5000
+    },
+    {
+     "id": "kevin-says-stage",
+     "name": "Kevin Says Stage",
+     "kind": "specialist",
+     "capacity": 1500
+    },
+    {
+     "id": "ernie-ball-stage",
+     "name": "Ernie Ball Stage",
+     "kind": "discovery",
+     "capacity": 500
+    },
+    {
+     "id": "acoustic-basement",
+     "name": "Acoustic Basement",
+     "kind": "club",
+     "capacity": 200
+    }
+   ],
+   "headlinerPool": [
+    "sublime",
+    "nofx",
+    "bad religion",
+    "pennywise",
+    "blink 182",
+    "eminem",
+    "the offspring",
+    "rancid",
+    "my chemical romance",
+    "fall out boy",
+    "paramore",
+    "a day to remember",
+    "jimmy eat world",
+    "papa roach"
+   ],
+   "fitPool": [
+    "reel big fish",
+    "taking back sunday",
+    "thrice",
+    "pierce the veil"
+   ],
+   "years": [
+    [
+     1995,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ozzfest",
+   "name": "Ozzfest",
+   "country": "US",
+   "region": "National tour",
+   "place": "Touring (last US editions: San Bernardino and Inglewood, California)",
+   "lat": 34.2253,
+   "lon": -117.4,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "days": 1,
+   "dailyAttendance": 20000,
+   "identity": "Ozzy and Sharon Osbourne's summer metal tour, with a main stage of legends in the amphitheater and a second stage in the parking lot for hungry young bands. Many careers started on that second stage.",
+   "vibes": [
+    "heavy",
+    "rowdy",
+    "heritage",
+    "theatrical"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.2,
+    "indie": 0.0,
+    "folk": 0.0,
+    "punk": 0.05,
+    "metal": 0.73,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 20000
+    },
+    {
+     "id": "second-stage",
+     "name": "Second Stage",
+     "kind": "second",
+     "capacity": 5000
+    }
+   ],
+   "headlinerPool": [
+    "ozzy osbourne",
+    "black sabbath",
+    "pantera",
+    "tool",
+    "system of a down",
+    "slipknot",
+    "judas priest",
+    "slayer",
+    "metallica",
+    "mötley crüe"
+   ],
+   "fitPool": [
+    "lamb of god",
+    "disturbed",
+    "godsmack",
+    "mastodon",
+    "hatebreed",
+    "killswitch engage",
+    "sevendust",
+    "lacuna coil",
+    "black label society",
+    "megadeth"
+   ],
+   "years": [
+    [
+     1996,
+     2010
+    ],
+    [
+     2016,
+     2018
+    ]
+   ]
+  },
+  {
+   "id": "pitchfork-chicago",
+   "name": "Pitchfork Music Festival (Chicago)",
+   "country": "US",
+   "region": "Illinois (Midwest)",
+   "place": "Chicago",
+   "lat": 41.8846,
+   "lon": -87.6669,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 18000,
+   "identity": "The indie critics' festival in Union Park: three stages, cheap tickets and a bill that read like the site's year-end list. Famous for classic-album sets and for catching bands just before they broke.",
+   "vibes": [
+    "connoisseur",
+    "buzz",
+    "experimental",
+    "heritage"
+   ],
+   "sceneMix": {
+    "pop": 0.12,
+    "rock": 0.1,
+    "indie": 0.55,
+    "folk": 0.06,
+    "punk": 0.1,
+    "metal": 0.02,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "green-stage",
+     "name": "Green Stage",
+     "kind": "main",
+     "capacity": 18000
+    },
+    {
+     "id": "red-stage",
+     "name": "Red Stage",
+     "kind": "second",
+     "capacity": 12000
+    },
+    {
+     "id": "blue-stage",
+     "name": "Blue Stage",
+     "kind": "discovery",
+     "capacity": 3000
+    }
+   ],
+   "headlinerPool": [
+    "sonic youth",
+    "public enemy",
+    "built to spill",
+    "the flaming lips",
+    "pavement",
+    "lcd soundsystem",
+    "modest mouse",
+    "animal collective",
+    "fleet foxes",
+    "feist",
+    "vampire weekend",
+    "björk",
+    "belle and sebastian",
+    "neutral milk hotel",
+    "beck",
+    "wilco",
+    "sleater kinney",
+    "tame impala",
+    "robyn",
+    "haim",
+    "phoebe bridgers",
+    "st vincent",
+    "the national",
+    "mitski",
+    "bon iver",
+    "big thief",
+    "alanis morissette",
+    "black pumas"
+   ],
+   "fitPool": [
+    "alvvays",
+    "wednesday",
+    "mj lenderman",
+    "snail mail",
+    "car seat headrest",
+    "parquet courts",
+    "waxahatchee",
+    "dinosaur jr",
+    "slowdive",
+    "black midi",
+    "geese",
+    "japanese breakfast"
+   ],
+   "years": [
+    [
+     2006,
+     2019
+    ],
+    [
+     2021,
+     2024
+    ]
+   ]
+  },
+  {
+   "id": "newport-folk",
+   "name": "Newport Folk Festival",
+   "country": "US",
+   "region": "Rhode Island (New England)",
+   "place": "Newport",
+   "lat": 41.4777,
+   "lon": -71.34,
+   "months": [
+    7
+   ],
+   "days": 3,
+   "dailyAttendance": 10000,
+   "identity": "The festival where Dylan went electric in 1965, now a weekend at an old harbour fort that sells out before the lineup is announced. Surprise guests and collaborations are part of the culture.",
+   "vibes": [
+    "roots",
+    "connoisseur",
+    "heritage",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.05,
+    "rock": 0.15,
+    "indie": 0.25,
+    "folk": 0.5,
+    "punk": 0.03,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "fort-stage",
+     "name": "Fort Stage",
+     "kind": "main",
+     "capacity": 10000
+    },
+    {
+     "id": "quad-stage",
+     "name": "Quad Stage",
+     "kind": "second",
+     "capacity": 3000
+    },
+    {
+     "id": "harbor-stage",
+     "name": "Harbor Stage",
+     "kind": "tent",
+     "capacity": 1500
+    },
+    {
+     "id": "museum-stage",
+     "name": "Museum Stage",
+     "kind": "club",
+     "capacity": 250
+    }
+   ],
+   "headlinerPool": [
+    "joan baez",
+    "bob dylan",
+    "johnny cash",
+    "joni mitchell",
+    "roger waters",
+    "my morning jacket",
+    "brandi carlile",
+    "wilco",
+    "fleet foxes",
+    "jason isbell and the 400 unit",
+    "the avett brothers"
+   ],
+   "fitPool": [
+    "phoebe bridgers",
+    "big thief",
+    "waxahatchee",
+    "hiss golden messenger",
+    "courtney barnett",
+    "margo price",
+    "tyler childers",
+    "father john misty",
+    "watchhouse",
+    "bon iver",
+    "billy strings"
+   ],
+   "years": [
+    [
+     1959,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "newport-jazz",
+   "name": "Newport Jazz Festival",
+   "country": "US",
+   "region": "Rhode Island (New England)",
+   "place": "Newport",
+   "lat": 41.4777,
+   "lon": -71.34,
+   "months": [
+    7,
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 10000,
+   "identity": "The festival that invented the American outdoor jazz weekend, where Ellington's 1956 set and Miles Davis's 1955 comeback became legend. Today it mixes jazz greats with soul, funk and young players by the harbour.",
+   "vibes": [
+    "connoisseur",
+    "heritage",
+    "experimental",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.1,
+    "rock": 0.05,
+    "indie": 0.05,
+    "folk": 0.05,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.75
+   },
+   "stages": [
+    {
+     "id": "fort-stage",
+     "name": "Fort Stage",
+     "kind": "main",
+     "capacity": 10000
+    },
+    {
+     "id": "quad-stage",
+     "name": "Quad Stage",
+     "kind": "second",
+     "capacity": 3000
+    },
+    {
+     "id": "harbor-stage",
+     "name": "Harbor Stage",
+     "kind": "tent",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "miles davis",
+    "nina simone",
+    "muddy waters",
+    "herbie hancock",
+    "kamasi washington"
+   ],
+   "fitPool": [
+    "snarky puppy",
+    "robert glasper",
+    "makaya mccraven"
+   ],
+   "years": [
+    [
+     1954,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sxsw",
+   "name": "SXSW Music Festival",
+   "country": "US",
+   "region": "Texas (South)",
+   "place": "Austin",
+   "lat": 30.2672,
+   "lon": -97.7431,
+   "months": [
+    3
+   ],
+   "days": 6,
+   "dailyAttendance": 30000,
+   "identity": "The industry showcase where thousands of bands play short sets in every bar, church and backyard in downtown Austin, hoping the right person is watching. Official showcases by night, free day parties by day.",
+   "vibes": [
+    "buzz",
+    "connoisseur",
+    "party",
+    "late_night"
+   ],
+   "sceneMix": {
+    "pop": 0.2,
+    "rock": 0.18,
+    "indie": 0.3,
+    "folk": 0.1,
+    "punk": 0.12,
+    "metal": 0.05,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "stubb-s",
+     "name": "Stubb's",
+     "kind": "main",
+     "capacity": 2200
+    },
+    {
+     "id": "mohawk",
+     "name": "Mohawk",
+     "kind": "club",
+     "capacity": 900
+    },
+    {
+     "id": "cheer-up-charlies",
+     "name": "Cheer Up Charlies",
+     "kind": "club",
+     "capacity": 500
+    },
+    {
+     "id": "hotel-vegas",
+     "name": "Hotel Vegas",
+     "kind": "club",
+     "capacity": 400
+    },
+    {
+     "id": "elysium",
+     "name": "Elysium",
+     "kind": "club",
+     "capacity": 400
+    },
+    {
+     "id": "day-party-backyards-various",
+     "name": "Day party backyards (various)",
+     "kind": "discovery",
+     "capacity": 200
+    }
+   ],
+   "headlinerPool": [
+    "johnny cash",
+    "amy winehouse",
+    "bruce springsteen",
+    "foo fighters",
+    "prince",
+    "metallica"
+   ],
+   "fitPool": [
+    "spoon",
+    "black pumas",
+    "wet leg",
+    "fontaines d c",
+    "idles",
+    "wednesday",
+    "geese",
+    "mannequin pussy",
+    "shame",
+    "amyl and the sniffers",
+    "japanese breakfast",
+    "khruangbin",
+    "courtney barnett"
+   ],
+   "years": [
+    [
+     1987,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "treefort",
+   "name": "Treefort Music Fest",
+   "country": "US",
+   "region": "Idaho (Mountain West)",
+   "place": "Boise",
+   "lat": 43.615,
+   "lon": -116.2023,
+   "months": [
+    3
+   ],
+   "days": 5,
+   "dailyAttendance": 12000,
+   "identity": "A five-day festival of up-and-coming bands spread across downtown Boise, with a main stage in the park and every club in use. It booked 500 acts in 2026, mostly ones you haven't heard of yet.",
+   "vibes": [
+    "buzz",
+    "connoisseur",
+    "party"
+   ],
+   "sceneMix": {
+    "pop": 0.12,
+    "rock": 0.15,
+    "indie": 0.4,
+    "folk": 0.12,
+    "punk": 0.12,
+    "metal": 0.05,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "treefort-main-stage-julia-davis-park",
+     "name": "Treefort Main Stage (Julia Davis Park)",
+     "kind": "main",
+     "capacity": 6000
+    },
+    {
+     "id": "el-korah-shrine",
+     "name": "El Korah Shrine",
+     "kind": "club",
+     "capacity": 800
+    },
+    {
+     "id": "neurolux",
+     "name": "Neurolux",
+     "kind": "club",
+     "capacity": 300
+    },
+    {
+     "id": "linen-building",
+     "name": "Linen Building",
+     "kind": "club",
+     "capacity": 400
+    },
+    {
+     "id": "freak-alley",
+     "name": "Freak Alley",
+     "kind": "discovery",
+     "capacity": 200
+    }
+   ],
+   "headlinerPool": [
+    "built to spill",
+    "leftover salmon",
+    "japanese breakfast",
+    "dinosaur jr"
+   ],
+   "fitPool": [
+    "alvvays",
+    "snail mail",
+    "wednesday",
+    "ty segall",
+    "thee oh sees",
+    "mac demarco",
+    "kurt vile"
+   ],
+   "years": [
+    [
+     2012,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hopscotch",
+   "name": "Hopscotch Music Festival",
+   "country": "US",
+   "region": "North Carolina (South)",
+   "place": "Raleigh",
+   "lat": 35.7796,
+   "lon": -78.6382,
+   "months": [
+    9
+   ],
+   "days": 3,
+   "dailyAttendance": 8000,
+   "identity": "A downtown Raleigh festival that puts indie rock, hip-hop, noise and metal in the same clubs on the same night, plus big outdoor shows on City Plaza. Smart booking, small-city ease.",
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "buzz",
+    "late_night"
+   ],
+   "sceneMix": {
+    "pop": 0.08,
+    "rock": 0.17,
+    "indie": 0.4,
+    "folk": 0.08,
+    "punk": 0.12,
+    "metal": 0.1,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "raleigh-city-plaza",
+     "name": "Raleigh City Plaza",
+     "kind": "main",
+     "capacity": 5000
+    },
+    {
+     "id": "red-hat-amphitheater",
+     "name": "Red Hat Amphitheater",
+     "kind": "main",
+     "capacity": 6000
+    },
+    {
+     "id": "lincoln-theatre",
+     "name": "Lincoln Theatre",
+     "kind": "club",
+     "capacity": 800
+    },
+    {
+     "id": "the-pour-house",
+     "name": "The Pour House",
+     "kind": "club",
+     "capacity": 400
+    },
+    {
+     "id": "kings",
+     "name": "Kings",
+     "kind": "club",
+     "capacity": 300
+    },
+    {
+     "id": "slim-s",
+     "name": "Slim's",
+     "kind": "discovery",
+     "capacity": 100
+    }
+   ],
+   "headlinerPool": [
+    "public enemy",
+    "the flaming lips",
+    "drive by truckers",
+    "built to spill"
+   ],
+   "fitPool": [
+    "angel olsen",
+    "waxahatchee",
+    "hiss golden messenger",
+    "wednesday",
+    "mj lenderman",
+    "boris",
+    "big thief"
+   ],
+   "years": [
+    [
+     2010,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pickathon",
+   "name": "Pickathon",
+   "country": "US",
+   "region": "Oregon (Pacific Northwest)",
+   "place": "Happy Valley",
+   "lat": 45.429,
+   "lon": -122.512,
+   "months": [
+    7,
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 5000,
+   "identity": "A small festival on a farm outside Portland where every artist plays twice, once in the woods and once in a barn or field. Capped crowds, reusable dishes and a reputation for finding acts before they break.",
+   "vibes": [
+    "connoisseur",
+    "buzz",
+    "roots",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.05,
+    "rock": 0.12,
+    "indie": 0.38,
+    "folk": 0.33,
+    "punk": 0.05,
+    "metal": 0.02,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "woods-stage",
+     "name": "Woods Stage",
+     "kind": "tent",
+     "capacity": 1500
+    },
+    {
+     "id": "main-field-stage-generic-name",
+     "name": "Main field stage (generic name)",
+     "kind": "main",
+     "capacity": 5000
+    },
+    {
+     "id": "galaxy-barn",
+     "name": "Galaxy Barn",
+     "kind": "club",
+     "capacity": 400
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 500
+    }
+   ],
+   "headlinerPool": [
+    "the avett brothers",
+    "beach house",
+    "tinariwen",
+    "built to spill"
+   ],
+   "fitPool": [
+    "fleet foxes",
+    "big thief",
+    "andrew bird",
+    "waxahatchee",
+    "mdou moctar",
+    "khruangbin",
+    "bonny light horseman",
+    "watchhouse",
+    "courtney barnett"
+   ],
+   "years": [
+    [
+     1999,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "desert-daze",
+   "name": "Desert Daze",
+   "country": "US",
+   "region": "California (Southern)",
+   "place": "Lake Perris",
+   "lat": 33.8577,
+   "lon": -117.1717,
+   "months": [
+    10
+   ],
+   "days": 3,
+   "dailyAttendance": 10000,
+   "identity": "A psychedelic rock festival by a lake in the Inland Empire, made for long guitar jams, light shows and sunset sets. Small, devoted and lineup-first.",
+   "vibes": [
+    "experimental",
+    "connoisseur",
+    "late_night",
+    "theatrical"
+   ],
+   "sceneMix": {
+    "pop": 0.03,
+    "rock": 0.3,
+    "indie": 0.37,
+    "folk": 0.03,
+    "punk": 0.07,
+    "metal": 0.05,
+    "prog": 0.15
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 10000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 4000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 1000
+    }
+   ],
+   "headlinerPool": [
+    "my bloody valentine",
+    "tame impala",
+    "king gizzard the lizard wizard",
+    "slowdive",
+    "the flaming lips",
+    "stereolab",
+    "devo",
+    "khruangbin",
+    "the war on drugs",
+    "beach house",
+    "iggy pop"
+   ],
+   "fitPool": [
+    "ty segall",
+    "thee oh sees",
+    "earthless",
+    "kikagaku moyo",
+    "mdou moctar"
+   ],
+   "years": [
+    [
+     2012,
+     2019
+    ],
+    [
+     2021,
+     2022
+    ]
+   ]
+  },
+  {
+   "id": "levitation",
+   "name": "Levitation",
+   "country": "US",
+   "region": "Texas (South)",
+   "place": "Austin",
+   "lat": 30.2672,
+   "lon": -97.7431,
+   "months": [
+    9
+   ],
+   "days": 4,
+   "dailyAttendance": 8000,
+   "identity": "Austin's psych festival, started by The Black Angels, now spread across Red River and East Side clubs. Fuzz, drone, krautrock and post-punk, with a soft spot for Texas weirdos.",
+   "vibes": [
+    "experimental",
+    "connoisseur",
+    "late_night"
+   ],
+   "sceneMix": {
+    "pop": 0.02,
+    "rock": 0.25,
+    "indie": 0.3,
+    "folk": 0.02,
+    "punk": 0.18,
+    "metal": 0.08,
+    "prog": 0.15
+   },
+   "stages": [
+    {
+     "id": "radio-east",
+     "name": "Radio/East",
+     "kind": "main",
+     "capacity": 3000
+    },
+    {
+     "id": "stubb-s",
+     "name": "Stubb's",
+     "kind": "second",
+     "capacity": 2200
+    },
+    {
+     "id": "mohawk",
+     "name": "Mohawk",
+     "kind": "club",
+     "capacity": 900
+    },
+    {
+     "id": "hotel-vegas",
+     "name": "Hotel Vegas",
+     "kind": "club",
+     "capacity": 400
+    },
+    {
+     "id": "elysium",
+     "name": "Elysium",
+     "kind": "club",
+     "capacity": 400
+    }
+   ],
+   "headlinerPool": [
+    "american football",
+    "sleep",
+    "angine de poitrine"
+   ],
+   "fitPool": [
+    "ty segall",
+    "kikagaku moyo",
+    "black midi",
+    "boris",
+    "earthless"
+   ],
+   "years": [
+    [
+     2008,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "big-ears",
+   "name": "Big Ears Festival",
+   "country": "US",
+   "region": "Tennessee (South)",
+   "place": "Knoxville",
+   "lat": 35.9645,
+   "lon": -83.9195,
+   "months": [
+    3,
+    4
+   ],
+   "days": 4,
+   "dailyAttendance": 10000,
+   "identity": "An adventurous festival in downtown Knoxville's theatres and churches, where avant-garde jazz, modern classical, art rock and folk share one schedule. Listeners come to hear things they have never heard.",
+   "vibes": [
+    "experimental",
+    "connoisseur",
+    "intimate",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.03,
+    "rock": 0.1,
+    "indie": 0.25,
+    "folk": 0.12,
+    "punk": 0.03,
+    "metal": 0.02,
+    "prog": 0.45
+   },
+   "stages": [
+    {
+     "id": "tennessee-theatre",
+     "name": "Tennessee Theatre",
+     "kind": "specialist",
+     "capacity": 1600
+    },
+    {
+     "id": "the-mill-mine",
+     "name": "The Mill & Mine",
+     "kind": "specialist",
+     "capacity": 1700
+    },
+    {
+     "id": "bijou-theatre",
+     "name": "Bijou Theatre",
+     "kind": "specialist",
+     "capacity": 700
+    },
+    {
+     "id": "small-venues-and-churches-various",
+     "name": "Small venues and churches (various)",
+     "kind": "club",
+     "capacity": 250
+    }
+   ],
+   "headlinerPool": [
+    "david byrne",
+    "robert plant",
+    "courtney barnett",
+    "norah jones"
+   ],
+   "fitPool": [
+    "wilco",
+    "kamasi washington",
+    "animal collective",
+    "makaya mccraven",
+    "godspeed you black emperor",
+    "mdou moctar"
+   ],
+   "years": [
+    [
+     2009,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "fyf-fest",
+   "name": "FYF Fest",
+   "country": "US",
+   "region": "California (Southern)",
+   "place": "Los Angeles",
+   "lat": 34.0141,
+   "lon": -118.2879,
+   "months": [
+    7,
+    8
+   ],
+   "days": 2,
+   "dailyAttendance": 30000,
+   "identity": "A DIY punk showcase that grew into Los Angeles's hip indie festival, run by a promoter who started it as a teenager. A city crowd with taste, and a bill that mixed punk, indie, R&B and reunions.",
+   "vibes": [
+    "buzz",
+    "connoisseur",
+    "rowdy"
+   ],
+   "sceneMix": {
+    "pop": 0.15,
+    "rock": 0.12,
+    "indie": 0.45,
+    "folk": 0.02,
+    "punk": 0.18,
+    "metal": 0.03,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 12000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "tent",
+     "capacity": 4000
+    }
+   ],
+   "headlinerPool": [
+    "phoenix",
+    "interpol",
+    "the strokes",
+    "haim",
+    "tame impala",
+    "lcd soundsystem",
+    "björk",
+    "nine inch nails",
+    "iggy pop",
+    "frank ocean"
+   ],
+   "fitPool": [
+    "ty segall",
+    "yeah yeah yeahs",
+    "beach house",
+    "mac demarco",
+    "cigarettes after sex"
+   ],
+   "years": [
+    [
+     2004,
+     2017
+    ]
+   ]
+  },
+  {
+   "id": "sasquatch",
+   "name": "Sasquatch! Music Festival",
+   "country": "US",
+   "region": "Washington (Pacific Northwest)",
+   "place": "George",
+   "lat": 47.1029,
+   "lon": -119.9963,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 25000,
+   "identity": "Memorial Day weekend at the Gorge Amphitheatre, with the Columbia River canyon behind the stage, often called the most beautiful festival setting in America. Pacific Northwest indie at its peak.",
+   "vibes": [
+    "buzz",
+    "connoisseur",
+    "party"
+   ],
+   "sceneMix": {
+    "pop": 0.18,
+    "rock": 0.2,
+    "indie": 0.42,
+    "folk": 0.1,
+    "punk": 0.04,
+    "metal": 0.02,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "sasquatch-main-stage",
+     "name": "Sasquatch! Main Stage",
+     "kind": "main",
+     "capacity": 25000
+    },
+    {
+     "id": "bigfoot-stage",
+     "name": "Bigfoot Stage",
+     "kind": "second",
+     "capacity": 8000
+    },
+    {
+     "id": "el-chupacabra",
+     "name": "El Chupacabra",
+     "kind": "tent",
+     "capacity": 3000
+    },
+    {
+     "id": "yeti-stage",
+     "name": "Yeti Stage",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "foo fighters",
+    "death cab for cutie",
+    "modest mouse",
+    "the flaming lips",
+    "wilco",
+    "jack white",
+    "bon iver",
+    "beck",
+    "sigur rós",
+    "mumford sons",
+    "the national",
+    "queens of the stone age",
+    "sleater kinney",
+    "the cure",
+    "florence and the machine",
+    "lcd soundsystem"
+   ],
+   "fitPool": [
+    "fleet foxes",
+    "band of horses",
+    "built to spill",
+    "arcade fire",
+    "vampire weekend",
+    "grizzly bear",
+    "dinosaur jr",
+    "car seat headrest",
+    "the head and the heart",
+    "father john misty"
+   ],
+   "years": [
+    [
+     2002,
+     2018
+    ]
+   ]
+  },
+  {
+   "id": "hardly-strictly-bluegrass",
+   "name": "Hardly Strictly Bluegrass",
+   "country": "US",
+   "region": "California (Bay Area)",
+   "place": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.488,
+   "months": [
+    10
+   ],
+   "days": 3,
+   "dailyAttendance": 100000,
+   "identity": "A free festival in Golden Gate Park, paid for by a banjo-playing billionaire's endowment, with bluegrass, folk, country and rock on six stages. Picnic blankets, no tickets, no sponsors' banners.",
+   "vibes": [
+    "roots",
+    "family",
+    "chilled",
+    "heritage"
+   ],
+   "sceneMix": {
+    "pop": 0.03,
+    "rock": 0.15,
+    "indie": 0.15,
+    "folk": 0.62,
+    "punk": 0.03,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "banjo-stage",
+     "name": "Banjo Stage",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "rooster-stage",
+     "name": "Rooster Stage",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "arrow-stage",
+     "name": "Arrow Stage",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "swan-stage",
+     "name": "Swan Stage",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "towers-of-gold-stage",
+     "name": "Towers of Gold Stage",
+     "kind": "tent",
+     "capacity": 6000
+    },
+    {
+     "id": "bandwagon",
+     "name": "Bandwagon",
+     "kind": "discovery",
+     "capacity": 500
+    }
+   ],
+   "headlinerPool": [
+    "emmylou harris",
+    "steve earle"
+   ],
+   "fitPool": [
+    "billy strings",
+    "old crow medicine show",
+    "punch brothers",
+    "molly tuttle",
+    "sierra ferrell"
+   ],
+   "years": [
+    [
+     2001,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "merlefest",
+   "name": "MerleFest",
+   "country": "US",
+   "region": "North Carolina (South)",
+   "place": "Wilkesboro",
+   "lat": 36.138,
+   "lon": -81.184,
+   "months": [
+    4
+   ],
+   "days": 4,
+   "dailyAttendance": 20000,
+   "identity": "A traditional-plus Americana festival in the Blue Ridge foothills, started by Doc Watson in his son's memory. Flatpicking, bluegrass, gospel and Americana on a dozen stages, plus the late-night Hillside jams.",
+   "vibes": [
+    "roots",
+    "family",
+    "heritage",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.02,
+    "rock": 0.12,
+    "indie": 0.06,
+    "folk": 0.75,
+    "punk": 0.02,
+    "metal": 0.0,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "watson-stage",
+     "name": "Watson Stage",
+     "kind": "main",
+     "capacity": 12000
+    },
+    {
+     "id": "cabin-stage",
+     "name": "Cabin Stage",
+     "kind": "second",
+     "capacity": 4000
+    },
+    {
+     "id": "hillside-stage",
+     "name": "Hillside Stage",
+     "kind": "second",
+     "capacity": 6000
+    },
+    {
+     "id": "creekside-stage",
+     "name": "Creekside Stage",
+     "kind": "tent",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "doc watson",
+    "alison krauss",
+    "the avett brothers",
+    "old crow medicine show"
+   ],
+   "fitPool": [
+    "billy strings",
+    "molly tuttle",
+    "tedeschi trucks band",
+    "watchhouse",
+    "sturgill simpson"
+   ],
+   "years": [
+    [
+     1988,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "telluride-bluegrass",
+   "name": "Telluride Bluegrass Festival",
+   "country": "US",
+   "region": "Colorado (Mountain West)",
+   "place": "Telluride",
+   "lat": 37.9351,
+   "lon": -107.8063,
+   "months": [
+    6
+   ],
+   "days": 4,
+   "dailyAttendance": 11000,
+   "identity": "Four days of bluegrass and newgrass in a box canyon in the Rockies, with a capped crowd camping by the river. The 'festivarians' line up at dawn for the tarp run.",
+   "vibes": [
+    "roots",
+    "chilled",
+    "connoisseur",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.02,
+    "rock": 0.1,
+    "indie": 0.1,
+    "folk": 0.7,
+    "punk": 0.02,
+    "metal": 0.0,
+    "prog": 0.06
+   },
+   "stages": [
+    {
+     "id": "main-stage-town-park",
+     "name": "Main Stage (Town Park)",
+     "kind": "main",
+     "capacity": 11000
+    },
+    {
+     "id": "elks-park",
+     "name": "Elks Park",
+     "kind": "specialist",
+     "capacity": 800
+    },
+    {
+     "id": "nightgrass-sheridan-opera-house-and-town-venues",
+     "name": "Nightgrass (Sheridan Opera House and town venues)",
+     "kind": "club",
+     "capacity": 250
+    }
+   ],
+   "headlinerPool": [
+    "punch brothers",
+    "leftover salmon",
+    "billy strings"
+   ],
+   "fitPool": [
+    "molly tuttle",
+    "brandi carlile",
+    "old crow medicine show",
+    "tyler childers",
+    "watchhouse"
+   ],
+   "years": [
+    [
+     1974,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "philadelphia-folk",
+   "name": "Philadelphia Folk Festival",
+   "country": "US",
+   "region": "Pennsylvania (Mid-Atlantic)",
+   "place": "Upper Salford Township (near Philadelphia)",
+   "lat": 40.28,
+   "lon": -75.43,
+   "months": [
+    8
+   ],
+   "days": 3,
+   "dailyAttendance": 8000,
+   "identity": "One of America's oldest folk festivals, on a farm outside Philadelphia, where the campground is as famous as the stage. Folk, bluegrass, jam and roots, run by a volunteer folk society.",
+   "vibes": [
+    "roots",
+    "heritage",
+    "family",
+    "intimate"
+   ],
+   "sceneMix": {
+    "pop": 0.02,
+    "rock": 0.12,
+    "indie": 0.08,
+    "folk": 0.7,
+    "punk": 0.04,
+    "metal": 0.0,
+    "prog": 0.04
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 8000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 2000
+    },
+    {
+     "id": "campground-stage-generic-name",
+     "name": "Campground stage (generic name)",
+     "kind": "discovery",
+     "capacity": 400
+    }
+   ],
+   "headlinerPool": [
+    "arlo guthrie",
+    "leftover salmon"
+   ],
+   "fitPool": [
+    "old crow medicine show",
+    "watchhouse",
+    "lake street dive"
+   ],
+   "years": [
+    [
+     1962,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "new-orleans-jazz-fest",
+   "name": "New Orleans Jazz & Heritage Festival",
+   "country": "US",
+   "region": "Louisiana (South)",
+   "place": "New Orleans",
+   "lat": 29.984,
+   "lon": -90.0812,
+   "months": [
+    4,
+    5
+   ],
+   "days": 7,
+   "dailyAttendance": 65000,
+   "identity": "Two long weekends at the city's racetrack, with jazz, blues, gospel, zydeco, brass bands and funk on a dozen stages, plus food stalls the crowd plans its day around. Rock and pop giants close the big stages.",
+   "vibes": [
+    "roots",
+    "heritage",
+    "party",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.1,
+    "rock": 0.2,
+    "indie": 0.05,
+    "folk": 0.2,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.45
+   },
+   "stages": [
+    {
+     "id": "festival-stage",
+     "name": "Festival Stage",
+     "kind": "main",
+     "capacity": 50000
+    },
+    {
+     "id": "gentilly-stage",
+     "name": "Gentilly Stage",
+     "kind": "main",
+     "capacity": 30000
+    },
+    {
+     "id": "congo-square-stage",
+     "name": "Congo Square Stage",
+     "kind": "second",
+     "capacity": 15000
+    },
+    {
+     "id": "wwoz-jazz-tent",
+     "name": "WWOZ Jazz Tent",
+     "kind": "specialist",
+     "capacity": 4000
+    },
+    {
+     "id": "blues-tent",
+     "name": "Blues Tent",
+     "kind": "specialist",
+     "capacity": 4000
+    },
+    {
+     "id": "economy-hall-tent",
+     "name": "Economy Hall Tent",
+     "kind": "specialist",
+     "capacity": 2000
+    },
+    {
+     "id": "gospel-tent",
+     "name": "Gospel Tent",
+     "kind": "specialist",
+     "capacity": 2000
+    },
+    {
+     "id": "fais-do-do-stage",
+     "name": "Fais Do-Do Stage",
+     "kind": "tent",
+     "capacity": 3000
+    }
+   ],
+   "headlinerPool": [
+    "bruce springsteen",
+    "the rolling stones",
+    "herbie hancock",
+    "dave matthews band"
+   ],
+   "fitPool": [
+    "tedeschi trucks band",
+    "gary clark jr",
+    "lake street dive"
+   ],
+   "years": [
+    [
+     1970,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "monterey-jazz",
+   "name": "Monterey Jazz Festival",
+   "country": "US",
+   "region": "California (Central Coast)",
+   "place": "Monterey",
+   "lat": 36.5926,
+   "lon": -121.862,
+   "months": [
+    9
+   ],
+   "days": 3,
+   "dailyAttendance": 15000,
+   "identity": "A jazz weekend at the oak-shaded county fairgrounds, running since 1958, with an arena for the big names and smaller rooms for the night owls. Charles Lloyd's 'Forest Flower' was recorded here in 1966.",
+   "vibes": [
+    "connoisseur",
+    "heritage",
+    "late_night",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.05,
+    "rock": 0.03,
+    "indie": 0.04,
+    "folk": 0.03,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.85
+   },
+   "stages": [
+    {
+     "id": "jimmy-lyons-stage-arena",
+     "name": "Jimmy Lyons Stage (arena)",
+     "kind": "main",
+     "capacity": 6500
+    },
+    {
+     "id": "garden-stage",
+     "name": "Garden Stage",
+     "kind": "second",
+     "capacity": 3000
+    },
+    {
+     "id": "dizzy-s-den",
+     "name": "Dizzy's Den",
+     "kind": "specialist",
+     "capacity": 800
+    },
+    {
+     "id": "night-club",
+     "name": "Night Club",
+     "kind": "club",
+     "capacity": 500
+    }
+   ],
+   "headlinerPool": [
+    "herbie hancock",
+    "kamasi washington"
+   ],
+   "fitPool": [
+    "snarky puppy",
+    "robert glasper",
+    "makaya mccraven"
+   ],
+   "years": [
+    [
+     1958,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "nearfest",
+   "name": "NEARfest (North East Art Rock Festival)",
+   "country": "US",
+   "region": "Pennsylvania (Mid-Atlantic)",
+   "place": "Bethlehem",
+   "lat": 40.6068,
+   "lon": -75.379,
+   "months": [
+    6
+   ],
+   "days": 2,
+   "dailyAttendance": 1000,
+   "identity": "A seated prog-rock weekend in a university concert hall, run by fans, where European cult bands made rare American appearances. Every edition sold out but one.",
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "heritage",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.08,
+    "indie": 0.02,
+    "folk": 0.0,
+    "punk": 0.0,
+    "metal": 0.05,
+    "prog": 0.85
+   },
+   "stages": [
+    {
+     "id": "baker-hall-zoellner-arts-center",
+     "name": "Baker Hall, Zoellner Arts Center",
+     "kind": "specialist",
+     "capacity": 1002
+    },
+    {
+     "id": "pre-show-night-generic-name",
+     "name": "Pre-show night (generic name)",
+     "kind": "club",
+     "capacity": 500
+    }
+   ],
+   "headlinerPool": [
+    "spock s beard",
+    "iq",
+    "transatlantic",
+    "porcupine tree",
+    "steve hackett",
+    "caravan",
+    "magma",
+    "camel",
+    "the flower kings",
+    "le orme",
+    "riverside",
+    "hawkwind",
+    "van der graaf generator",
+    "gong",
+    "renaissance"
+   ],
+   "fitPool": [
+    "big big train",
+    "haken",
+    "steven wilson",
+    "gentle giant",
+    "gazpacho",
+    "marillion",
+    "moon safari",
+    "kansas",
+    "dream theater",
+    "king crimson",
+    "the tangent"
+   ],
+   "years": [
+    [
+     1999,
+     2010
+    ],
+    [
+     2012,
+     2012
+    ]
+   ]
+  },
+  {
+   "id": "rosfest",
+   "name": "RoSfest (Rites of Spring Festival)",
+   "country": "US",
+   "region": "Pennsylvania (Mid-Atlantic)",
+   "place": "Gettysburg",
+   "lat": 39.8309,
+   "lon": -77.2311,
+   "months": [
+    5
+   ],
+   "days": 3,
+   "dailyAttendance": 800,
+   "identity": "A small prog festival in a restored theatre in Gettysburg, where symphonic and progressive metal bands from Europe and the Americas play long sets to a loyal crowd. After-hours sets at the hotel.",
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "heritage",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.06,
+    "indie": 0.02,
+    "folk": 0.0,
+    "punk": 0.0,
+    "metal": 0.1,
+    "prog": 0.82
+   },
+   "stages": [
+    {
+     "id": "majestic-theater",
+     "name": "Majestic Theater",
+     "kind": "specialist",
+     "capacity": 815
+    },
+    {
+     "id": "hotel-after-hours-room-generic-name",
+     "name": "Hotel after-hours room (generic name)",
+     "kind": "club",
+     "capacity": 150
+    }
+   ],
+   "headlinerPool": [
+    "caravan",
+    "haken",
+    "moon safari"
+   ],
+   "fitPool": [
+    "big big train",
+    "spock s beard",
+    "iq",
+    "pendragon",
+    "the flower kings",
+    "transatlantic",
+    "kansas",
+    "riverside",
+    "marillion"
+   ],
+   "years": [
+    [
+     2004,
+     2019
+    ]
+   ]
+  },
+  {
+   "id": "progday",
+   "name": "ProgDay",
+   "country": "US",
+   "region": "North Carolina (South)",
+   "place": "Chapel Hill",
+   "lat": 35.913,
+   "lon": -79.1,
+   "months": [
+    8,
+    9
+   ],
+   "days": 2,
+   "dailyAttendance": 400,
+   "identity": "An outdoor prog festival in a field on a North Carolina farm, running since 1995. Lawn chairs, one stage, long instrumental sets and bands flown in from Spain, Mexico or Sweden.",
+   "vibes": [
+    "connoisseur",
+    "experimental",
+    "intimate",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.0,
+    "rock": 0.05,
+    "indie": 0.03,
+    "folk": 0.02,
+    "punk": 0.0,
+    "metal": 0.05,
+    "prog": 0.85
+   },
+   "stages": [
+    {
+     "id": "storybook-farm-stage",
+     "name": "Storybook Farm stage",
+     "kind": "specialist",
+     "capacity": 500
+    }
+   ],
+   "headlinerPool": [],
+   "fitPool": [
+    "moon safari",
+    "bent knee",
+    "ozric tentacles"
+   ],
+   "years": [
+    [
+     1995,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lilith-fair",
+   "name": "Lilith Fair",
+   "country": "US",
+   "region": "National tour",
+   "place": "Touring (first date: The Gorge, George, Washington)",
+   "lat": 47.1029,
+   "lon": -119.9963,
+   "months": [
+    7,
+    8
+   ],
+   "days": 1,
+   "dailyAttendance": 15000,
+   "identity": "Sarah McLachlan's summer tour of women songwriters and bands, which proved promoters wrong about who could sell tickets. Three stages a day, with a village stage for local talent at every stop.",
+   "vibes": [
+    "roots",
+    "mainstream",
+    "intimate",
+    "cathartic"
+   ],
+   "sceneMix": {
+    "pop": 0.4,
+    "rock": 0.15,
+    "indie": 0.1,
+    "folk": 0.3,
+    "punk": 0.03,
+    "metal": 0.0,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main Stage",
+     "kind": "main",
+     "capacity": 15000
+    },
+    {
+     "id": "second-stage",
+     "name": "Second Stage",
+     "kind": "second",
+     "capacity": 3000
+    },
+    {
+     "id": "village-stage",
+     "name": "Village Stage",
+     "kind": "discovery",
+     "capacity": 500
+    }
+   ],
+   "headlinerPool": [
+    "fiona apple",
+    "heart",
+    "brandi carlile"
+   ],
+   "fitPool": [
+    "alanis morissette",
+    "phoebe bridgers",
+    "feist"
+   ],
+   "years": [
+    [
+     1997,
+     1999
+    ],
+    [
+     2010,
+     2010
+    ]
+   ]
+  },
+  {
+   "id": "woodstock-1969",
+   "name": "Woodstock Music & Art Fair",
+   "country": "US",
+   "region": "New York (Catskills)",
+   "place": "Bethel",
+   "lat": 41.7015,
+   "lon": -74.88,
+   "months": [
+    8
+   ],
+   "days": 4,
+   "dailyAttendance": 400000,
+   "identity": "Three days of peace and music that became four, on a dairy farm in the Catskills, with a crowd far bigger than anyone planned for. Rain, mud, Hendrix at dawn on Monday and a generation's founding story.",
+   "vibes": [
+    "roots",
+    "experimental",
+    "cathartic",
+    "chilled"
+   ],
+   "sceneMix": {
+    "pop": 0.05,
+    "rock": 0.5,
+    "indie": 0.0,
+    "folk": 0.3,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.15
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main stage",
+     "kind": "main",
+     "capacity": 400000
+    }
+   ],
+   "headlinerPool": [
+    "jimi hendrix",
+    "the who",
+    "santana",
+    "creedence clearwater revival",
+    "grateful dead",
+    "crosby stills nash young",
+    "the band",
+    "joan baez",
+    "arlo guthrie",
+    "mountain"
+   ],
+   "fitPool": [
+    "the doors",
+    "led zeppelin",
+    "bob dylan",
+    "joni mitchell",
+    "the byrds",
+    "the moody blues",
+    "procol harum"
+   ],
+   "years": [
+    [
+     1969,
+     1969
+    ]
+   ]
+  },
+  {
+   "id": "monterey-pop-1967",
+   "name": "Monterey International Pop Festival",
+   "country": "US",
+   "region": "California (Central Coast)",
+   "place": "Monterey",
+   "lat": 36.5926,
+   "lon": -121.862,
+   "months": [
+    6
+   ],
+   "days": 3,
+   "dailyAttendance": 30000,
+   "identity": "The first big rock festival, at the Monterey fairgrounds in the Summer of Love, where Hendrix set his guitar on fire, Janis Joplin broke through and Otis Redding won over a hippie crowd. Every act played for free.",
+   "vibes": [
+    "buzz",
+    "roots",
+    "experimental",
+    "party"
+   ],
+   "sceneMix": {
+    "pop": 0.2,
+    "rock": 0.45,
+    "indie": 0.0,
+    "folk": 0.2,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.15
+   },
+   "stages": [
+    {
+     "id": "fairgrounds-arena-stage",
+     "name": "Fairgrounds arena stage",
+     "kind": "main",
+     "capacity": 7000
+    }
+   ],
+   "headlinerPool": [
+    "jimi hendrix",
+    "the who",
+    "simon garfunkel",
+    "the byrds",
+    "buffalo springfield",
+    "grateful dead"
+   ],
+   "fitPool": [
+    "the doors",
+    "the beach boys",
+    "the zombies",
+    "cream",
+    "the kinks"
+   ],
+   "years": [
+    [
+     1967,
+     1967
+    ]
+   ]
+  },
+  {
+   "id": "us-festival",
+   "name": "US Festival",
+   "country": "US",
+   "region": "California (Southern)",
+   "place": "Devore (San Bernardino)",
+   "lat": 34.2253,
+   "lon": -117.4,
+   "months": [
+    5,
+    9
+   ],
+   "days": 3,
+   "dailyAttendance": 200000,
+   "identity": "Steve Wozniak's giant festival in a purpose-built bowl, mixing rock with new technology tents. The 1983 edition had a New Wave Day, a Heavy Metal Day and a Rock Day.",
+   "vibes": [
+    "mainstream",
+    "heavy",
+    "party",
+    "singalong"
+   ],
+   "sceneMix": {
+    "pop": 0.2,
+    "rock": 0.4,
+    "indie": 0.08,
+    "folk": 0.05,
+    "punk": 0.12,
+    "metal": 0.13,
+    "prog": 0.02
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main stage",
+     "kind": "main",
+     "capacity": 300000
+    }
+   ],
+   "headlinerPool": [
+    "the police",
+    "talking heads",
+    "ramones",
+    "gang of four",
+    "fleetwood mac",
+    "tom petty and the heartbreakers",
+    "santana",
+    "grateful dead",
+    "the cars",
+    "the clash",
+    "inxs",
+    "u2",
+    "van halen",
+    "judas priest",
+    "scorpions",
+    "mötley crüe",
+    "ozzy osbourne",
+    "david bowie",
+    "stevie nicks"
+   ],
+   "fitPool": [
+    "devo",
+    "blondie",
+    "duran duran",
+    "def leppard",
+    "iron maiden",
+    "journey",
+    "x",
+    "elvis costello",
+    "bryan adams"
+   ],
+   "years": [
+    [
+     1982,
+     1983
+    ]
+   ]
+  },
+  {
+   "id": "california-jam",
+   "name": "California Jam",
+   "country": "US",
+   "region": "California (Southern)",
+   "place": "Ontario",
+   "lat": 34.07,
+   "lon": -117.59,
+   "months": [
+    3,
+    4,
+    10
+   ],
+   "days": 1,
+   "dailyAttendance": 250000,
+   "identity": "A one-day mega-concert at a racetrack, filmed for TV, where hard rock and prog shared a stage in front of a quarter of a million people. Keith Emerson's spinning piano is part of the legend.",
+   "vibes": [
+    "heavy",
+    "theatrical",
+    "virtuoso",
+    "singalong"
+   ],
+   "sceneMix": {
+    "pop": 0.1,
+    "rock": 0.5,
+    "indie": 0.03,
+    "folk": 0.02,
+    "punk": 0.02,
+    "metal": 0.13,
+    "prog": 0.2
+   },
+   "stages": [
+    {
+     "id": "main-stage",
+     "name": "Main stage",
+     "kind": "main",
+     "capacity": 250000
+    }
+   ],
+   "headlinerPool": [
+    "deep purple",
+    "black sabbath",
+    "eagles",
+    "aerosmith",
+    "foreigner",
+    "heart",
+    "santana",
+    "foo fighters",
+    "queens of the stone age",
+    "liam gallagher"
+   ],
+   "fitPool": [
+    "yes",
+    "rush",
+    "kansas",
+    "bad company",
+    "thin lizzy",
+    "journey",
+    "cheap trick"
+   ],
+   "years": [
+    [
+     1974,
+     1974
+    ],
+    [
+     1978,
+     1978
+    ],
+    [
+     2017,
+     2018
+    ]
+   ]
+  },
+  {
+   "id": "day-on-the-green",
+   "name": "Day on the Green",
+   "country": "US",
+   "region": "California (Bay Area)",
+   "place": "Oakland",
+   "lat": 37.7516,
+   "lon": -122.2005,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "days": 1,
+   "dailyAttendance": 55000,
+   "identity": "Bill Graham's all-day stadium shows in Oakland, the Bay Area's summer rock ritual for two decades. One huge stage, five or six bands, and a crowd that came early.",
+   "vibes": [
+    "mainstream",
+    "singalong",
+    "party"
+   ],
+   "sceneMix": {
+    "pop": 0.08,
+    "rock": 0.6,
+    "indie": 0.02,
+    "folk": 0.03,
+    "punk": 0.02,
+    "metal": 0.2,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "oakland-coliseum-stage",
+     "name": "Oakland Coliseum stage",
+     "kind": "main",
+     "capacity": 55000
+    }
+   ],
+   "headlinerPool": [
+    "the who",
+    "grateful dead",
+    "led zeppelin",
+    "van halen",
+    "scorpions",
+    "metallica"
+   ],
+   "fitPool": [
+    "aerosmith",
+    "journey",
+    "santana",
+    "heart",
+    "foreigner",
+    "def leppard",
+    "ac dc"
+   ],
+   "years": [
+    [
+     1973,
+     1992
+    ]
+   ]
+  },
+  {
+   "id": "bumbershoot",
+   "name": "Bumbershoot",
+   "country": "US",
+   "region": "Washington (Pacific Northwest)",
+   "place": "Seattle",
+   "lat": 47.6215,
+   "lon": -122.351,
+   "months": [
+    9
+   ],
+   "days": 2,
+   "dailyAttendance": 25000,
+   "identity": "Seattle's long-running Labor Day arts and music festival at the foot of the Space Needle, now relaunched with cheaper tickets and an art side. A Northwest indie and punk bill with hometown heroes at the top.",
+   "vibes": [
+    "buzz",
+    "connoisseur",
+    "rowdy",
+    "family"
+   ],
+   "sceneMix": {
+    "pop": 0.15,
+    "rock": 0.15,
+    "indie": 0.4,
+    "folk": 0.1,
+    "punk": 0.15,
+    "metal": 0.02,
+    "prog": 0.03
+   },
+   "stages": [
+    {
+     "id": "main-stage-generic-name",
+     "name": "Main stage (generic name)",
+     "kind": "main",
+     "capacity": 25000
+    },
+    {
+     "id": "second-stage-generic-name",
+     "name": "Second stage (generic name)",
+     "kind": "second",
+     "capacity": 8000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 1500
+    }
+   ],
+   "headlinerPool": [
+    "death cab for cutie",
+    "turnstile",
+    "japanese breakfast"
+   ],
+   "fitPool": [
+    "modest mouse",
+    "fleet foxes",
+    "band of horses",
+    "sleater kinney",
+    "built to spill",
+    "mudhoney",
+    "car seat headrest",
+    "the head and the heart",
+    "pearl jam"
+   ],
+   "years": [
+    [
+     1971,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bourbon-and-beyond",
+   "name": "Bourbon & Beyond",
+   "country": "US",
+   "region": "Kentucky (South)",
+   "place": "Louisville",
+   "lat": 38.1972,
+   "lon": -85.7426,
+   "months": [
+    9
+   ],
+   "days": 4,
+   "dailyAttendance": 52000,
+   "identity": "Louder Than Life's mellower sibling: classic rock, Americana and big songwriters, with bourbon tastings from Kentucky distilleries. The largest festival in Kentucky history by 2024 attendance.",
+   "vibes": [
+    "heritage",
+    "roots",
+    "chilled",
+    "virtuoso"
+   ],
+   "sceneMix": {
+    "pop": 0.15,
+    "rock": 0.4,
+    "indie": 0.1,
+    "folk": 0.3,
+    "punk": 0.0,
+    "metal": 0.0,
+    "prog": 0.05
+   },
+   "stages": [
+    {
+     "id": "main-stage-a-generic-name",
+     "name": "Main stage A (generic name)",
+     "kind": "main",
+     "capacity": 50000
+    },
+    {
+     "id": "main-stage-b-generic-name",
+     "name": "Main stage B (generic name)",
+     "kind": "main",
+     "capacity": 40000
+    },
+    {
+     "id": "third-stage-generic-name",
+     "name": "Third stage (generic name)",
+     "kind": "second",
+     "capacity": 10000
+    },
+    {
+     "id": "small-stage-generic-name",
+     "name": "Small stage (generic name)",
+     "kind": "discovery",
+     "capacity": 2000
+    }
+   ],
+   "headlinerPool": [
+    "sting",
+    "beck",
+    "dave matthews band",
+    "tyler childers",
+    "the lumineers",
+    "phish",
+    "sturgill simpson",
+    "noah kahan",
+    "jack white",
+    "foo fighters",
+    "mumford sons"
+   ],
+   "fitPool": [
+    "my morning jacket",
+    "jason isbell and the 400 unit",
+    "the black crowes",
+    "tedeschi trucks band",
+    "zz top",
+    "gary clark jr",
+    "margo price",
+    "old crow medicine show",
+    "the avett brothers",
+    "billy strings"
+   ],
+   "years": [
+    [
+     2018,
      0
     ]
    ]

@@ -67,7 +67,7 @@ namespace BandCareer.Sim
     /// </summary>
     public sealed partial class Career
     {
-        public const int TourMinDates = 2, TourMaxDates = 14, TourRun = 4, TourLeadMin = 21, TourLeadMax = 120;
+        public const int TourMinDates = 2, TourMaxDates = 14, TourRun = 4, TourLeadMin = 21, TourLeadMax = 180;
 
         /// <summary>The days a tour could start on.</summary>
         public List<GameDate> TourStarts(CareerState state) =>
@@ -100,7 +100,7 @@ namespace BandCareer.Sim
                 run++;
                 bool last = i == cityIds.Count - 1;
                 int nights = (i == 0 ? 0 : stop.Date.DaysSince(prevDate)) + (last ? 1 : 0);
-                stop.Travel = World.TourLeg(prev, city, nights, last);
+                stop.Travel = World.TourLeg(prev, city, nights, last, state.Today);
                 if (city.Venues.Count > 0 && countries.Add(city.Country ?? World.City.Country ?? "GB"))
                 {
                     stop.PapersRule = World.Papers(city.Venues[0], stop.Date);

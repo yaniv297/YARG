@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "id": "minneapolis",
+  "name": "Minneapolis",
+  "country": "US",
+  "region": "US Midwest",
+  "lat": 44.9778,
+  "lon": -93.265,
+  "currency": "$",
+  "currencyCode": "USD",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). Each venue has a status: 'open', 'closed, historic' (a venue that made the city's scene, kept on purpose and bookable; 'closed' gives the year) or 'unconfirmed' (real, but current status not confirmed). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 22000,
+    "rock": 27000,
+    "pop": 32000,
+    "punk": 8500,
+    "metal": 8500,
+    "folk": 6000,
+    "prog": 2500
+  },
+  "venues": [
+    {
+      "id": "palmers-bar",
+      "name": "Palmer's Bar",
+      "area": "West Bank (Cedar-Riverside)",
+      "capacity": 80,
+      "status": "closed, historic",
+      "closed": "2025",
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "hexagon-bar",
+      "name": "Hexagon Bar",
+      "area": "Seward",
+      "capacity": 100,
+      "status": "open",
+      "scenes": {
+        "metal": 0.5,
+        "punk": 0.5
+      }
+    },
+    {
+      "id": "club-331",
+      "name": "331 Club",
+      "area": "Northeast",
+      "capacity": 100,
+      "status": "unconfirmed",
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "seventh-st-entry",
+      "name": "7th St Entry",
+      "area": "Downtown (First Avenue building)",
+      "capacity": 250,
+      "status": "open",
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.4,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "uptown-vfw",
+      "name": "Uptown VFW",
+      "area": "Lyn-Lake",
+      "capacity": 300,
+      "status": "open",
+      "scenes": {
+        "punk": 0.6,
+        "rock": 0.3,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "turf-club",
+      "name": "Turf Club",
+      "area": "Midway (St Paul)",
+      "capacity": 350,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "dakota-jazz-club",
+      "name": "Dakota",
+      "area": "Downtown (Nicollet Mall)",
+      "capacity": 350,
+      "status": "open",
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "triple-rock",
+      "name": "Triple Rock Social Club",
+      "area": "West Bank (Cedar-Riverside)",
+      "capacity": 400,
+      "status": "closed, historic",
+      "closed": "2017",
+      "scenes": {
+        "punk": 0.9,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "cedar-cultural-center",
+      "name": "The Cedar Cultural Center",
+      "area": "West Bank (Cedar-Riverside)",
+      "capacity": 550,
+      "status": "open",
+      "scenes": {
+        "folk": 0.7,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "fine-line",
+      "name": "Fine Line",
+      "area": "North Loop",
+      "capacity": 650,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "varsity-theater",
+      "name": "Varsity Theater",
+      "area": "Dinkytown",
+      "capacity": 750,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "the-cabooze",
+      "name": "The Cabooze",
+      "area": "West Bank (Cedar Avenue)",
+      "capacity": 800,
+      "status": "unconfirmed",
+      "scenes": {
+        "rock": 0.5,
+        "metal": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "fitzgerald-theater",
+      "name": "Fitzgerald Theater",
+      "area": "Downtown St Paul",
+      "capacity": 1000,
+      "status": "open",
+      "scenes": {
+        "folk": 0.6,
+        "indie": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "first-avenue",
+      "name": "First Avenue",
+      "area": "Downtown",
+      "capacity": 1550,
+      "status": "open",
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "state-theatre-mpls",
+      "name": "State Theatre",
+      "area": "Hennepin Theatre District",
+      "capacity": 2150,
+      "status": "open",
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "orpheum-mpls",
+      "name": "Orpheum Theatre",
+      "area": "Hennepin Theatre District",
+      "capacity": 2600,
+      "status": "open",
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.4,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "palace-theatre-stpaul",
+      "name": "Palace Theatre",
+      "area": "Downtown St Paul",
+      "capacity": 2800,
+      "status": "open",
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.3
+      }
+    }
+  ]
+}

@@ -44,11 +44,63 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
-        public void EveryFestivalIsNearACityInItsOwnCountry()
+        public void EveryFestivalIsNearACityInItsOwnCountryWhenThereIsOne()
         {
             var w = LiveWorld();
-            foreach (var f in w.Festivals)
+            foreach (var f in w.Festivals.Where(f => w.AllCities.Any(c => (c.Country ?? "GB") == f.Country)))
                 Assert.That(C(w, f.CityId).Country ?? "GB", Is.EqualTo(f.Country), f.Id);
+        }
+
+        [Test]
+        public void FestivalsRunInTheYearsTheyReallyRan()
+        {
+            var w = LiveWorld();
+            var c = new Career(w);
+            var s = c.CreateBand("Test", 3, new GameDate(0), Enumerable.Empty<LibrarySong>());
+            Assert.That(w.Festivals.Count(f => f.Country != "GB" && f.Country != "IE"), Is.GreaterThan(100), "the mainland's festivals are in");
+            Assert.That(w.Festival("t-in-the-park").Runs(2016), Is.True);
+            Assert.That(w.Festival("t-in-the-park").Runs(2017), Is.False);
+            Assert.That(c.NextEdition(s, "monsters-of-rock"), Is.Null, "over before 2001");
+            Assert.That(c.NextEdition(s, "download"), Is.Null, "2003 is too far off to have heard of it in 2001");
+            Assert.That(c.CantApply(s, "monsters-of-rock"), Is.EqualTo("It isn't running any more."));
+
+            var later = s.Clone();
+            later.Today = new GameDate(400); // February 2002
+            Assert.That(c.NextEdition(later, "download")?.Year, Is.EqualTo(2003));
+
+            var gap = s.Clone();
+            gap.Today = new GameDate((int) (new System.DateTime(2012, 2, 1) - new System.DateTime(2001, 1, 1)).TotalDays);
+            Assert.That(c.NextEdition(gap, "sonisphere-uk")?.Year, Is.EqualTo(2014), "back after two years off");
+        }
+
+        [Test]
+        public void AFestivalAbroadIsPaidForToItsOwnField()
+        {
+            var w = LiveWorld();
+            var f = w.Festival("nova-rock");
+            Assert.That(f.CityId, Is.Not.Null);
+            int field = w.TravelCost(f.Stages[0].Venue);
+            Assert.That(field, Is.GreaterThan(w.TravelCost(C(w, "prague").Venues[0])), "Burgenland is further than Prague");
+            Assert.That(w.Abroad(f.Site), Is.True);
+            Assert.That(World.CountryName(f.Country), Is.EqualTo("Austria"));
+        }
+
+        [Test]
+        public void AFestivalAbroadCountsTheFansOverThereMoreThanThoseAtHome()
+        {
+            var w = LiveWorld();
+            var c = new Career(w);
+            var s = c.CreateBand("Test", 3, new GameDate(0), Enumerable.Empty<LibrarySong>());
+            foreach (var scene in w.Scenes) s.Fans[scene.Id] = new SceneFans { Casual = 300, Devoted = 40 };
+            var hellfest = w.Festival("hellfest");
+            double alone = c.FestivalReach(s, hellfest);
+
+            var europe = s.Clone();
+            europe.FansAway["paris"] = w.Scenes.ToDictionary(x => x.Id, x => 300.0);
+            var home = s.Clone();
+            home.FansAway["manchester"] = w.Scenes.ToDictionary(x => x.Id, x => 300.0);
+            Assert.That(c.FestivalReach(europe, hellfest) - alone, Is.GreaterThan(2 * (c.FestivalReach(home, hellfest) - alone)));
+            Assert.That(c.FestivalReach(home, w.Festival("download")), Is.GreaterThan(c.FestivalReach(home, hellfest)), "the same metal crowd, but at home");
         }
 
         [Test]

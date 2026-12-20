@@ -159,6 +159,7 @@ namespace BandCareer.Sim.Tests
         {
             var (w, c, s) = Band(1200);
             var f = w.Festival("2000trees");
+            s.Today = new GameDate((int) (new System.DateTime(2008, 1, 1) - new System.DateTime(2001, 1, 1)).TotalDays); // it started in 2007
             var ladder = Career.Ladder(f);
             var e = c.NextEdition(s, f.Id);
             s.FestivalHistory.Add(new FestivalAppearance { FestivalId = f.Id, Year = e.Year - 1, StageId = ladder[0].Id, Date = e.First.AddDays(-365), Reaction = 0.6 });

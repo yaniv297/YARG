@@ -48,11 +48,27 @@ namespace BandCareer.Sim
             return new FestivalEdition { Festival = f, Year = year, Days = days, First = new GameDate(today.Day + (int) (first - today.Calendar.Date).TotalDays) };
         }
 
-        /// <summary>This year's edition, or next year's once this year's is over.</summary>
+        /// <summary>How many years ahead a festival that's taking a year off is still listed.</summary>
+        public const int EditionLookAhead = 3;
+
+        /// <summary>
+        /// This year's edition, or the next one once this year's is over; null when it doesn't run again in the next few years
+        /// (2026-12-20: festivals start and stop in the years they really did).
+        /// </summary>
         public FestivalEdition NextEdition(CareerState state, string festivalId)
         {
-            var e = Edition(state, festivalId, state.Today.Calendar.Year);
-            return e.Last < state.Today ? Edition(state, festivalId, state.Today.Calendar.Year + 1) : e;
+            var f = World.Festival(festivalId) ?? throw new KeyNotFoundException("festival " + festivalId);
+            int year = state.Today.Calendar.Year;
+            for (int y = year; y <= year + EditionLookAhead; y++)
+            {
+                if (!f.Runs(y)) continue;
+                // A festival that hasn't started yet is heard of the year before its first edition, not sooner.
+                if (y > year + 1 && !Enumerable.Range(year - 30, 31).Any(f.Runs)) continue;
+                var e = Edition(state, festivalId, y);
+                if (e.Last >= state.Today) return e;
+            }
+
+            return null;
         }
 
         // ---- posters ----
@@ -91,7 +107,7 @@ namespace BandCareer.Sim
             var days = new HashSet<int>(e.Dates.Select(d => d.Day));
             foreach (var b in state.Bookings.Where(b => b.Supporting != null && b.Status != BookingStatus.Cancelled && days.Contains(b.Date.Day)))
                 busy.Add((b.Supporting, b.Date.Day));
-            foreach (var g in World.Festivals.Where(g => g.Id != e.Festival.Id && PicksFirst(g, e.Festival)))
+            foreach (var g in World.Festivals.Where(g => g.Id != e.Festival.Id && g.Runs(e.Year) && PicksFirst(g, e.Festival)))
             {
                 var ge = Edition(state, g.Id, e.Year);
                 if (!ge.Dates.Any(d => days.Contains(d.Day))) continue;
@@ -196,6 +212,7 @@ namespace BandCareer.Sim
         {
             var e = NextEdition(state, festivalId);
             if (FestivalOffer(state, festivalId) != null) return "They've asked you to play. The answer is in your inbox.";
+            if (e == null) return "It isn't running any more.";
             if (e.Festival.DailyAttendance > ApplyMaxAttendance) return "Too big to apply to. Festivals this size ask you.";
             var applied = ApplicationFor(state, festivalId, e.Year);
             if (applied != null)

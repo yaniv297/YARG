@@ -28,7 +28,8 @@ namespace BandCareer.Game.UI
             var state = CareerApp.State;
             var items = new List<ListItem>();
             string month = null;
-            foreach (var (f, e) in CareerApp.World.Festivals.Select(f => (f, e: career.NextEdition(state, f.Id))).OrderBy(x => x.e.First.Day).ThenBy(x => x.f.Name))
+            foreach (var (f, e) in CareerApp.World.Festivals.Select(f => (f, e: career.NextEdition(state, f.Id))).Where(x => x.e != null)
+                         .OrderBy(x => x.e.First.Day).ThenBy(x => x.f.Name))
             {
                 string m = e.First.Calendar.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
                 if (m != month) items.Add(ListItem.Heading(m, "You"));
@@ -36,7 +37,7 @@ namespace BandCareer.Game.UI
                 items.Add(new ListItem
                 {
                     Key = f.Id, Data = f, Title = f.Name,
-                    Sub = Dates(e) + " · " + (f.Place ?? f.Region) + " · " + CareerText.Number(f.DailyAttendance) + " a day",
+                    Sub = Dates(e) + " · " + Place(f) + " · " + CareerText.Number(f.DailyAttendance) + " a day",
                     Right = Status(f, e),
                     TitleColor = state.Bookings.Any(b => b.Festival == f.Id && b.Status == BookingStatus.Booked) ? CareerTheme.Green : (Color?) null,
                 });
@@ -46,6 +47,14 @@ namespace BandCareer.Game.UI
             _list.SelectionChanged += ShowDetail;
             _list.Confirmed += Lineup;
             ShowDetail();
+        }
+
+        /// <summary>The town it's in, and the country when it's abroad.</summary>
+        private static string Place(FestivalDef f)
+        {
+            string place = f.Place ?? f.Region;
+            var world = CareerApp.World;
+            return f.Site != null && world.Abroad(f.Site) ? place + ", " + BandCareer.Sim.World.CountryName(f.Country) : place;
         }
 
         private static string Dates(FestivalEdition e) =>
@@ -73,12 +82,12 @@ namespace BandCareer.Game.UI
             var state = CareerApp.State;
             var world = CareerApp.World;
             var e = career.NextEdition(state, f.Id);
-            var city = world.AllCities.First(c => c.Id == f.CityId);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             stack.Eyebrow(f.Region ?? "").Title(f.Name);
             if (!string.IsNullOrEmpty(f.Identity)) stack.Body(f.Identity, CareerTheme.Bright).Space(4f);
-            stack.Fact("Next", Dates(e) + ", " + e.First.Calendar.Year);
-            stack.Fact("Near", city.Name + (city == world.City ? "" : ", " + CareerText.Number((int) (world.RoadKm(city) / 10) * 10) + " km away"));
+            stack.Fact("Next", e == null ? "Not running" : Dates(e) + ", " + e.First.Calendar.Year);
+            double km = world.RoadKm(f.Site);
+            stack.Fact("Where", Place(f) + (km < 30 ? "" : ", " + CareerText.Number((int) (km / 10) * 10) + " km away"));
             stack.Fact("Size", CareerText.Number(f.DailyAttendance) + " a day, " + f.Stages.Count + (f.Stages.Count == 1 ? " stage" : " stages"));
             if (f.Vibes.Count > 0) stack.Chips(f.Vibes.Select(v => (v.Replace('_', ' '), CareerTheme.Cyan)));
 
@@ -90,7 +99,7 @@ namespace BandCareer.Game.UI
             else
             {
                 string why = career.CantApply(state, f.Id);
-                var app = career.ApplicationFor(state, f.Id, e.Year);
+                var app = e == null ? null : career.ApplicationFor(state, f.Id, e.Year);
                 if (app?.Status == ApplicationStatus.Declined && app.Reason != null) stack.Space(8f).Heading("Not this year", CareerTheme.Amber).Body(app.Reason);
                 else if (why == null) stack.Space(8f).Body("Applications are open. They answer in a fortnight.", CareerTheme.Green);
                 else stack.Space(8f).Small(why);
@@ -123,7 +132,7 @@ namespace BandCareer.Game.UI
 
         private void Lineup()
         {
-            if (Selected is FestivalDef f) Host.Go(new PosterScreen(f.Id, CareerApp.Career.NextEdition(CareerApp.State, f.Id).Year));
+            if (Selected is FestivalDef f && CareerApp.Career.NextEdition(CareerApp.State, f.Id) is FestivalEdition e) Host.Go(new PosterScreen(f.Id, e.Year));
         }
 
         private void Apply()

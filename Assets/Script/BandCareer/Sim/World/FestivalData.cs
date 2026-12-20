@@ -28,6 +28,15 @@ namespace BandCareer.Sim
         public List<string> HeadlinerPool = new List<string>();
         /// <summary>Real artists who fit it lower down (keys).</summary>
         public List<string> FitPool = new List<string>();
+        /// <summary>The years it ran, each [from, to], to 0 while it still runs. Empty: every year.</summary>
+        public List<List<int>> Years = new List<List<int>>();
+
+        /// <summary>Whether there's an edition this year.</summary>
+        public bool Runs(int year) =>
+            Years == null || Years.Count == 0 || Years.Any(r => r.Count > 0 && year >= r[0] && (r.Count < 2 || r[1] == 0 || year <= r[1]));
+
+        /// <summary>The field itself, as a place on the map: travel to a festival goes here, not to the city it's near (set by World).</summary>
+        [JsonIgnore] public CityDef Site;
 
         /// <summary>The nearest playable city (set by World): travel and the fans won go there.</summary>
         [JsonIgnore] public string CityId;

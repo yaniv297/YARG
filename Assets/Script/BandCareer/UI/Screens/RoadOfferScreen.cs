@@ -55,7 +55,8 @@ namespace BandCareer.Game.UI
                 var stage = festival.Stages.FirstOrDefault(s => s.Venue?.Id == d.VenueId);
                 stack.Fact("When", CareerApp.LongDate(d.Date));
                 stack.Fact("Stage", (stage?.Name ?? first.Name) + " (" + CareerText.Number(first.Capacity) + ")", CareerTheme.Cyan);
-                stack.Fact("Near", world.CityOf(first).Name);
+                string where = festival.Place ?? festival.Region;
+                stack.Fact("Where", festival.Site != null && world.Abroad(festival.Site) ? where + ", " + BandCareer.Sim.World.CountryName(festival.Country) : where);
                 if (d.Headline) stack.Fact("Billing", "Top of the bill", CareerTheme.Green);
                 stack.Fact("Set", (d.Headline ? BandCareer.Sim.Career.HeadlineMinutes(state) : BandCareer.Sim.Career.FestivalMinutes(stage?.Kind)) + " minutes");
                 stack.Fact("Paid", CareerApp.Money(d.Fee)).Fact("Getting there", CareerApp.Money(d.Travel)).Fact("After costs", CareerText.Profit(d.Fee - d.Travel));

@@ -61,11 +61,35 @@ namespace BandCareer.Sim
         public static List<FestivalStageDef> Ladder(FestivalDef f) =>
             f.Stages.OrderBy(s => s.Capacity).ThenByDescending(s => FestivalStageDef.Rank(s.Kind)).ThenBy(s => s.Id, StringComparer.Ordinal).ToList();
 
-        /// <summary>How many festival-goers would come to a stage for the band: its fans, weighed by how well they suit the crowd, and its gigs.</summary>
+        /// <summary>
+        /// How many festival-goers would come to a stage for the band: its fans, weighed by how well they suit the crowd, and its
+        /// gigs. Abroad, only the fans it has won over there count in full, and a share of those back home (touring abroad).
+        /// </summary>
         public double FestivalReach(CareerState s, FestivalDef f)
         {
-            double fans = AllFans(s);
+            double fans = FansFor(s, f);
             return fans * (0.5 + FitToFestival(s, f)) * 2 + 10 * Math.Min(s.Gigs.Count, 40);
+        }
+
+        /// <summary>Of the fans at home, the share a festival abroad counts.</summary>
+        public const double FestHomeFansAbroad = 0.3;
+
+        /// <summary>The band's fans as a festival sees them: all of them at home; abroad, those over there and a share of the rest.</summary>
+        private double FansFor(CareerState s, FestivalDef f)
+        {
+            var site = f.Site;
+            if (site == null || !World.Abroad(site)) return AllFans(s);
+            string land = World.LandOf(site);
+            double there = 0, home = s.Fans.Values.Sum(x => x?.Total ?? 0);
+            foreach (var kv in s.FansAway)
+            {
+                var city = World.AllCities.FirstOrDefault(c => c.Id == kv.Key);
+                double n = kv.Value?.Values.Sum() ?? 0;
+                if (city != null && World.Abroad(city) && World.LandOf(city) == land) there += n;
+                else home += n;
+            }
+
+            return there + FestHomeFansAbroad * home;
         }
 
         private static double AllFans(CareerState s) => s.Fans.Values.Sum(x => x?.Total ?? 0) + s.FansAway.Values.Sum(d => d?.Values.Sum() ?? 0);
@@ -132,6 +156,7 @@ namespace BandCareer.Sim
             foreach (var f in World.Festivals.OrderBy(x => x.Id, StringComparer.Ordinal))
             {
                 var e = NextEdition(s, f.Id);
+                if (e == null) continue;
                 int until = e.First.DaysSince(s.Today);
                 if (until < FestInviteLeadMin || until > FestInviteLeadMax) continue;
                 if (ApplicationFor(s, f.Id, e.Year) != null) continue;

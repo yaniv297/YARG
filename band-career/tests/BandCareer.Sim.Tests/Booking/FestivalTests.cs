@@ -85,7 +85,7 @@ namespace BandCareer.Sim.Tests
             for (int year = 2003; year <= 2004; year++)
             {
                 var seen = new System.Collections.Generic.Dictionary<(string, int), string>();
-                foreach (var f in w.Festivals)
+                foreach (var f in w.Festivals.Where(f => f.Runs(year)))
                     foreach (var day in c.Poster(s, f.Id, year).Days)
                         foreach (var key in day.Stages.SelectMany(st => st.Keys).Where(k => k != null).Distinct())
                         {
@@ -100,7 +100,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(shared, Is.GreaterThan(0), "acts still play more than one festival a summer, on different dates");
 
             // An act on tour with the band that night isn't on a festival bill.
-            var f2 = w.Festival("download");
+            var f2 = w.Festival("reading");
             var e = c.NextEdition(s, f2.Id);
             var top = c.Poster(s, f2.Id, e.Year).Days[0].Stages[0].Keys[0];
             s.Bookings.Add(new Booking { Id = s.TakeId(), VenueId = w.City.Venues[0].Id, Date = e.First, Status = BookingStatus.Booked, Supporting = top });
@@ -115,6 +115,7 @@ namespace BandCareer.Sim.Tests
             var (w, c, s) = Band();
             Assert.That(c.CantApply(s, "glastonbury"), Is.Not.Null, "too big to apply to");
             var f = w.Festival("2000trees");
+            s.Today = new GameDate((int) (new System.DateTime(2008, 1, 1) - new System.DateTime(2001, 1, 1)).TotalDays); // it started in 2007
             var e = c.NextEdition(s, f.Id);
             s.Today = e.First.AddDays(-100);
             Assert.That(c.CantApply(s, f.Id), Is.Null);

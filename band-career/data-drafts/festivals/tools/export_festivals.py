@@ -4,7 +4,10 @@ import json, re, sys, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
 DRAFTS = os.path.join(ROOT, 'band-career', 'data-drafts', 'festivals')
 OUT = os.path.join(ROOT, 'Assets', 'StreamingAssets', 'BandCareer', 'festivals.json')
-COUNTRIES = set(sys.argv[1:] or ['GB', 'IE'])
+# By the van (touring abroad, 2026-12-20): Britain, Ireland and mainland Europe. Iceland, Israel and America wait for flying.
+VAN = ['GB', 'IE', 'FR', 'BE', 'NL', 'LU', 'DE', 'DK', 'SE', 'NO', 'FI', 'AT', 'CH', 'ES', 'PT', 'IT', 'CZ', 'PL', 'SK', 'HU', 'SI',
+       'HR', 'RS', 'RO', 'BG', 'GR', 'TR', 'EE', 'LV', 'LT']
+COUNTRIES = set(sys.argv[1:] or VAN)
 MONTHS = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])}
 
 def slug(s):
@@ -20,6 +23,26 @@ for a in artists:
     for n in [a['name'], a['key']] + a.get('aliases', []):
         names[norm(n)] = a['key']
         if norm(n).startswith('the '): names[norm(n)[4:]] = a['key']
+
+# The years each festival ran, [from, to] with 0 for still running. Read from the draft's status; written out by hand where
+# its note is too loose to read (revivals, cancelled years, a move).
+YEARS = {
+    'isle-of-wight': [[1968, 1970], [2002, 0]],
+    'dynamo-open-air': [[1986, 2005]],
+    'doctor-music-festival': [[1996, 1998], [2000, 2000]],
+    'metaldays': [[2004, 0]],
+    'be-prog-my-friend': [[2014, 2018], [2024, 0]],
+}
+
+def years(f):
+    if f['id'] in YEARS: return YEARS[f['id']]
+    status = f['status']
+    if status.startswith('active'): return [[f['founded'], 0]]
+    out = []
+    text = re.sub(r'(\d{4})\s*-\s*(\d{4})', lambda m: out.append([int(m.group(1)), int(m.group(2))]) or ' ', status)
+    out += [[int(y), int(y)] for y in re.findall(r'\b(\d{4})\b', text)]
+    if not out: raise SystemExit('no years in the status of ' + f['id'] + ': ' + status)
+    return sorted(out)
 
 missing = set()
 def keys(pool):
@@ -43,10 +66,10 @@ for file in ['festivals-north.draft.json', 'festivals-south.draft.json', 'festiv
             stages.append({'id': sid, 'name': s['name'], 'kind': s['kind'], 'capacity': s['capacity']})
         result.append({
             'id': f['id'], 'name': f['name'], 'country': f['country'], 'region': f.get('region'), 'place': f.get('city'),
-            'lat': f['lat'], 'lon': f['lon'], 'months': [MONTHS[m] for m in f['months']], 'days': f['days'],
+            'lat': f['lat'], 'lon': f['lon'], 'months': sorted({MONTHS[m.split(' ')[0]] for m in f['months']}), 'days': f['days'],
             'dailyAttendance': f['dailyAttendance'], 'identity': f.get('identity'), 'vibes': f.get('vibes', []),
             'sceneMix': f['sceneMix'], 'stages': stages,
-            'headlinerPool': keys(f.get('headlinerPool')), 'fitPool': keys(f.get('fitPool')),
+            'headlinerPool': keys(f.get('headlinerPool')), 'fitPool': keys(f.get('fitPool')), 'years': years(f),
         })
 
 json.dump({'format': 1, 'festivals': result}, open(OUT, 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)

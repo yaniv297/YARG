@@ -664,6 +664,7 @@ namespace BandCareer.Sim
                 // The nearest city in the festival's own country: never one across the sea.
                 var home = AllCities.Where(c => f.Country == null || (c.Country ?? City.Country ?? "GB") == f.Country).ToList();
                 f.CityId = (home.Count > 0 ? home : AllCities.ToList()).OrderBy(c => RoadKm(near, c)).First().Id;
+                f.Site = new CityDef { Id = "fest-" + f.Id, Name = f.Place ?? f.Name, Lat = f.Lat, Lon = f.Lon, Country = f.Country ?? City.Country ?? "GB" };
                 foreach (var s in f.Stages)
                 {
                     s.Venue = new VenueDef
@@ -745,6 +746,26 @@ namespace BandCareer.Sim
 
         public IEnumerable<CityDef> AllCities => new[] { City }.Concat(City.Elsewhere);
 
+        /// <summary>Where a venue is on the map: a festival stage is at the festival's field, anything else in its city.</summary>
+        public CityDef Where(VenueDef v) => (v?.FestivalId != null ? Festival(v.FestivalId)?.Site : null) ?? CityOf(v);
+
+        /// <summary>A country's name in English, from its code; the code itself when it isn't one the world knows.</summary>
+        public static string CountryName(string code)
+        {
+            if (code == null) return null;
+            return Countries.TryGetValue(code, out var name) ? name : code;
+        }
+
+        private static readonly Dictionary<string, string> Countries = new Dictionary<string, string>
+        {
+            ["GB"] = "the UK", ["IE"] = "Ireland", ["FR"] = "France", ["BE"] = "Belgium", ["NL"] = "the Netherlands", ["LU"] = "Luxembourg",
+            ["DE"] = "Germany", ["DK"] = "Denmark", ["SE"] = "Sweden", ["NO"] = "Norway", ["FI"] = "Finland", ["IS"] = "Iceland",
+            ["AT"] = "Austria", ["CH"] = "Switzerland", ["ES"] = "Spain", ["PT"] = "Portugal", ["IT"] = "Italy", ["CZ"] = "the Czech Republic",
+            ["PL"] = "Poland", ["SK"] = "Slovakia", ["HU"] = "Hungary", ["SI"] = "Slovenia", ["HR"] = "Croatia", ["RS"] = "Serbia",
+            ["RO"] = "Romania", ["BG"] = "Bulgaria", ["GR"] = "Greece", ["TR"] = "Turkey", ["EE"] = "Estonia", ["LV"] = "Latvia",
+            ["LT"] = "Lithuania", ["IL"] = "Israel", ["US"] = "the United States", ["CA"] = "Canada",
+        };
+
         /// <summary>Road kilometres from home: the straight line, a quarter longer.</summary>
         public double RoadKm(CityDef c) => RoadKm(City, c);
 
@@ -767,7 +788,7 @@ namespace BandCareer.Sim
         public int TravelCost(VenueDef v)
         {
             if (!IsAway(v)) return 0;
-            var c = CityOf(v);
+            var c = Where(v);
             double km = RoadKm(c);
             int nights = km > SameDayKm ? 1 + 2 * (int) (km / DayDriveKm) : 0;
             double cost = 2 * km * PoundsPerKm + Night * nights + Crossing * Seas(City, c);

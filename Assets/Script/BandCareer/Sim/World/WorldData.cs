@@ -169,6 +169,8 @@ namespace BandCareer.Sim
 
         public string Country;
         public double Lat, Lon;
+        /// <summary>The land mass, where the country alone doesn't say (Belfast is in the UK, on the island of Ireland). See World.LandOf.</summary>
+        public string Land;
 
         /// <summary>The other cities, for a home city (set by World). A venue anywhere can be found from home.</summary>
         [Newtonsoft.Json.JsonIgnore] public List<CityDef> Elsewhere = new List<CityDef>();
@@ -659,7 +661,9 @@ namespace BandCareer.Sim
             foreach (var f in Festivals)
             {
                 var near = new CityDef { Lat = f.Lat, Lon = f.Lon };
-                f.CityId = AllCities.OrderBy(c => RoadKm(near, c)).First().Id;
+                // The nearest city in the festival's own country: never one across the sea.
+                var home = AllCities.Where(c => f.Country == null || (c.Country ?? City.Country ?? "GB") == f.Country).ToList();
+                f.CityId = (home.Count > 0 ? home : AllCities.ToList()).OrderBy(c => RoadKm(near, c)).First().Id;
                 foreach (var s in f.Stages)
                 {
                     s.Venue = new VenueDef
@@ -756,15 +760,53 @@ namespace BandCareer.Sim
             return RoadFactor * 2 * r * Math.Asin(Math.Sqrt(h));
         }
 
-        /// <summary>There and back for one gig: fuel for the van, a night away when it's far, and a crossing to another country.</summary>
+        /// <summary>
+        /// There and back for one gig: fuel for the van, a night away when it's far (more when the drive takes days), and the
+        /// ferry or the tunnel for every sea on the way.
+        /// </summary>
         public int TravelCost(VenueDef v)
         {
             if (!IsAway(v)) return 0;
             var c = CityOf(v);
             double km = RoadKm(c);
-            double cost = 2 * km * PoundsPerKm + (km > SameDayKm ? Night : 0) + (c.Country != null && c.Country != (City.Country ?? "GB") ? Crossing : 0);
+            int nights = km > SameDayKm ? 1 + 2 * (int) (km / DayDriveKm) : 0;
+            double cost = 2 * km * PoundsPerKm + Night * nights + Crossing * Seas(City, c);
             return (int) Math.Round(cost / 5) * 5;
         }
+
+        /// <summary>About as far as the van goes in a day.</summary>
+        public const double DayDriveKm = 900;
+
+        /// <summary>
+        /// Where a city is (touring abroad, step one, 2026-12-20): "britain", "ireland" (Belfast and Dublin), "europe"
+        /// (the mainland and Scandinavia), "america", "israel". A city file can say it outright with "land".
+        /// </summary>
+        public string LandOf(CityDef c)
+        {
+            c = c ?? City;
+            if (!string.IsNullOrEmpty(c.Land)) return c.Land;
+            switch (c.Country ?? City.Country ?? "GB")
+            {
+                case "GB": return "britain";
+                case "IE": return "ireland";
+                case "US":
+                case "CA": return "america";
+                case "IL": return "israel";
+                default: return "europe";
+            }
+        }
+
+        /// <summary>How many seas the van crosses between two cities: the Irish Sea, the Channel, or both.</summary>
+        public int Seas(CityDef a, CityDef b)
+        {
+            string x = LandOf(a), y = LandOf(b);
+            if (x == y) return 0;
+            if ((x == "ireland" && y == "europe") || (x == "europe" && y == "ireland")) return 2;
+            return 1;
+        }
+
+        /// <summary>Another country by the van: abroad, where fewer fans from home make the trip.</summary>
+        public bool Abroad(CityDef c) => (c?.Country ?? City.Country ?? "GB") != (City.Country ?? "GB") || LandOf(c) != LandOf(City);
 
         /// <summary>A tour drive further than this takes the next day off.</summary>
         public const double LongDriveKm = 450;
@@ -779,12 +821,11 @@ namespace BandCareer.Sim
         public int TourLeg(CityDef from, CityDef to, int nights, bool last)
         {
             from = from ?? City;
-            double cost = RoadKm(from, to) * PoundsPerKm + TourBed * Math.Max(0, nights) + (CountryOf(from) != CountryOf(to) ? Crossing : 0);
-            if (last) cost += RoadKm(to, City) * PoundsPerKm + (CountryOf(to) != CountryOf(City) ? Crossing : 0);
+            double cost = RoadKm(from, to) * PoundsPerKm + TourBed * Math.Max(0, nights) + Crossing * Seas(from, to);
+            if (last) cost += RoadKm(to, City) * PoundsPerKm + Crossing * Seas(to, City) + TourBed * 2 * (int) (RoadKm(to, City) / DayDriveKm);
             return (int) Math.Round(cost / 5) * 5;
         }
 
-        private string CountryOf(CityDef c) => c?.Country ?? City.Country ?? "GB";
         public double AcceptShare(VenueDef v) => Tuning.Tiers.AcceptShare[v.Tier - 1];
         public int SceneAudience(string sceneId) => City.SceneAudience.TryGetValue(sceneId, out var n) ? n : 0;
     }

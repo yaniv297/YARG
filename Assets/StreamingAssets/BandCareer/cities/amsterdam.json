@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "id": "amsterdam",
+  "name": "Amsterdam",
+  "country": "NL",
+  "region": "Western Europe",
+  "lat": 52.3676,
+  "lon": 4.9041,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 12000,
+    "rock": 14500,
+    "pop": 24000,
+    "punk": 3500,
+    "metal": 6000,
+    "folk": 2000,
+    "prog": 3000
+  },
+  "venues": [
+    {
+      "id": "de-nieuwe-anita",
+      "name": "De Nieuwe Anita",
+      "area": "Oud-West",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.35,
+        "punk": 0.25,
+        "rock": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "zaal-100",
+      "name": "Zaal 100",
+      "area": "De Baarsjes",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.4,
+        "folk": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "vondelbunker",
+      "name": "Vondelbunker",
+      "area": "Vondelpark",
+      "capacity": 100,
+      "scenes": {
+        "punk": 0.6,
+        "metal": 0.3,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "cinetol",
+      "name": "Cinetol",
+      "area": "Buitenveldert",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "melkweg-upstairs",
+      "name": "Melkweg Upstairs",
+      "area": "Leidseplein",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.4,
+        "metal": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "paradiso-small-hall",
+      "name": "Paradiso Small Hall",
+      "area": "Leidseplein",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "garage-noord",
+      "name": "Garage Noord",
+      "area": "Noord",
+      "capacity": 250,
+      "scenes": {
+        "punk": 0.35,
+        "indie": 0.25,
+        "rock": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "bimhuis",
+      "name": "Bimhuis",
+      "area": "IJ waterfront",
+      "capacity": 300,
+      "scenes": {
+        "prog": 0.9,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "occii",
+      "name": "OCCII",
+      "area": "Vondelpark",
+      "capacity": 300,
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "bitterzoet",
+      "name": "Bitterzoet",
+      "area": "Centrum",
+      "capacity": 350,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.4,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "tolhuistuin",
+      "name": "Tolhuistuin",
+      "area": "Noord",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "q-factory",
+      "name": "Q-Factory",
+      "area": "Oost",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "melkweg-old-hall",
+      "name": "Melkweg Old Hall",
+      "area": "Leidseplein",
+      "capacity": 700,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "metal": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "muziekgebouw",
+      "name": "Muziekgebouw aan 't IJ",
+      "area": "IJ waterfront",
+      "capacity": 735,
+      "scenes": {
+        "prog": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "marktkantine",
+      "name": "De Marktkantine",
+      "area": "West",
+      "capacity": 1000,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "paradiso",
+      "name": "Paradiso",
+      "area": "Leidseplein",
+      "capacity": 1500,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "melkweg-max",
+      "name": "Melkweg Max",
+      "area": "Leidseplein",
+      "capacity": 1500,
+      "scenes": {
+        "rock": 0.35,
+        "metal": 0.3,
+        "punk": 0.2,
+        "indie": 0.15
+      }
+    },
+    {
+      "id": "carre",
+      "name": "Royal Theatre Carré",
+      "area": "Amstel",
+      "capacity": 1750,
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "concertgebouw",
+      "name": "Concertgebouw",
+      "area": "Museumplein",
+      "capacity": 2000,
+      "scenes": {
+        "prog": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "gashouder",
+      "name": "Gashouder",
+      "area": "Westerpark",
+      "capacity": 3500,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "format": 1,
+  "id": "berlin",
+  "name": "Berlin",
+  "country": "DE",
+  "region": "Central Europe",
+  "lat": 52.52,
+  "lon": 13.405,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 25000,
+    "rock": 23000,
+    "pop": 31000,
+    "punk": 13000,
+    "metal": 11000,
+    "folk": 4000,
+    "prog": 4000
+  },
+  "venues": [
+    {
+      "id": "zimmer-16",
+      "name": "Zimmer 16",
+      "area": "Pankow",
+      "capacity": 60,
+      "scenes": {
+        "folk": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "madame-claude",
+      "name": "Madame Claude",
+      "area": "Kreuzberg",
+      "capacity": 80,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "a-trane",
+      "name": "A-Trane",
+      "area": "Charlottenburg",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "schokoladen",
+      "name": "Schokoladen",
+      "area": "Mitte",
+      "capacity": 100,
+      "scenes": {
+        "punk": 0.6,
+        "indie": 0.4
+      }
+    },
+    {
+      "id": "wild-at-heart",
+      "name": "Wild at Heart",
+      "area": "Kreuzberg",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "monarch-berlin",
+      "name": "Monarch",
+      "area": "Kreuzberg",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.6,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "privatclub",
+      "name": "Privatclub",
+      "area": "Kreuzberg",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "urban-spree",
+      "name": "Urban Spree",
+      "area": "Friedrichshain",
+      "capacity": 300,
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "kantine-am-berghain",
+      "name": "Kantine am Berghain",
+      "area": "Friedrichshain",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "quasimodo",
+      "name": "Quasimodo",
+      "area": "Charlottenburg",
+      "capacity": 350,
+      "scenes": {
+        "prog": 0.6,
+        "rock": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "cassiopeia",
+      "name": "Cassiopeia",
+      "area": "Friedrichshain",
+      "capacity": 400,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "badehaus",
+      "name": "Badehaus",
+      "area": "Friedrichshain",
+      "capacity": 400,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "bi-nuu",
+      "name": "Bi Nuu",
+      "area": "Kreuzberg",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "musik-und-frieden",
+      "name": "Musik & Frieden",
+      "area": "Kreuzberg",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.5
+      }
+    },
+    {
+      "id": "frannz-club",
+      "name": "Frannz Club",
+      "area": "Prenzlauer Berg",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "lido-berlin",
+      "name": "Lido",
+      "area": "Kreuzberg",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "heimathafen-neukoelln",
+      "name": "Heimathafen Neukölln",
+      "area": "Neukölln",
+      "capacity": 600,
+      "scenes": {
+        "folk": 0.4,
+        "prog": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "so36",
+      "name": "SO36",
+      "area": "Kreuzberg",
+      "capacity": 800,
+      "scenes": {
+        "punk": 0.6,
+        "metal": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "kesselhaus",
+      "name": "Kesselhaus",
+      "area": "Prenzlauer Berg",
+      "capacity": 800,
+      "scenes": {
+        "pop": 0.4,
+        "indie": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "columbia-theater",
+      "name": "Columbia Theater",
+      "area": "Tempelhof",
+      "capacity": 800,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "festsaal-kreuzberg",
+      "name": "Festsaal Kreuzberg",
+      "area": "Treptow",
+      "capacity": 1000,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "metropol-berlin",
+      "name": "Metropol",
+      "area": "Schöneberg",
+      "capacity": 1300,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "astra-kulturhaus",
+      "name": "Astra Kulturhaus",
+      "area": "Friedrichshain",
+      "capacity": 1500,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "huxleys",
+      "name": "Huxleys Neue Welt",
+      "area": "Neukölln",
+      "capacity": 1600,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.4,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "admiralspalast",
+      "name": "Admiralspalast",
+      "area": "Mitte",
+      "capacity": 1700,
+      "scenes": {
+        "prog": 0.4,
+        "pop": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "tempodrom",
+      "name": "Tempodrom",
+      "area": "Kreuzberg",
+      "capacity": 3500,
+      "scenes": {
+        "pop": 0.35,
+        "rock": 0.25,
+        "prog": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "columbiahalle",
+      "name": "Columbiahalle",
+      "area": "Tempelhof",
+      "capacity": 3500,
+      "scenes": {
+        "rock": 0.35,
+        "metal": 0.25,
+        "indie": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "uber-eats-music-hall",
+      "name": "Uber Eats Music Hall",
+      "area": "Friedrichshain",
+      "capacity": 4350,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    }
+  ]
+}

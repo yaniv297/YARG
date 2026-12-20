@@ -86,7 +86,7 @@ namespace BandCareer.Sim
                 {
                     double there = Career.FansIn(state, city.Id, scene.Id);
                     double travel = (fans.Devoted * TravelDevoted + fans.Established * TravelEstablished + Math.Max(0, fans.Casual - livesAway) * TravelCasual)
-                                    * scene.LiveCommitment * (a.DevFloor + (1 - a.DevFloor) * aff);
+                                    * scene.LiveCommitment * (a.DevFloor + (1 - a.DevFloor) * aff) * TravelShare(world, city);
                     double locals = there * pCas * (a.CasFloor + (1 - a.CasFloor) * aff);
                     fansTotal += travel + locals;
                     var ap = fanPart.Add(scene.Id, travel + locals, "away: " + city.Name);
@@ -290,6 +290,9 @@ namespace BandCareer.Sim
         /// the big shows (<paramref name="headline"/>, included). Halved around a release.
         /// </summary>
         /// <summary>The road: shares of home fans who travel to an away gig, the buzz that reaches another city, and the share of people there who know the records who come.</summary>
+        /// <summary>Of the fans who'd travel to an away gig, the share who go abroad: a third, fewer again a long way off.</summary>
+        public static double TravelShare(World world, CityDef city) => !world.Abroad(city) ? 1 : world.RoadKm(city) > 1200 ? 0.15 : 0.3;
+
         private const double TravelDevoted = 0.04, TravelEstablished = 0.015, TravelCasual = 0.003, AwayBuzz = 0.5, RecordsCome = 0.05;
 
         private static double GigLoad(World world, CareerState state, GameDate date, bool forecast, out bool launch, out double headline)

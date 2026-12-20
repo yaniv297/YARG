@@ -1,0 +1,265 @@
+{
+  "format": 1,
+  "id": "prague",
+  "name": "Prague",
+  "country": "CZ",
+  "region": "Central Europe",
+  "lat": 50.0755,
+  "lon": 14.4378,
+  "currency": "Kč",
+  "currencyCode": "CZK",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 8000,
+    "rock": 15500,
+    "pop": 15500,
+    "punk": 4500,
+    "metal": 7500,
+    "folk": 3000,
+    "prog": 1500
+  },
+  "venues": [
+    {
+      "id": "kastan",
+      "name": "Kaštan",
+      "area": "Břevnov",
+      "capacity": 100,
+      "scenes": {
+        "folk": 0.8,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "modra-vopice",
+      "name": "Modrá Vopice",
+      "area": "Stodůlky",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "reduta-jazz-club",
+      "name": "Reduta Jazz Club",
+      "area": "Nové Město",
+      "capacity": 150,
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "cafe-v-lese",
+      "name": "Café V lese",
+      "area": "Vršovice",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "pop": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "jazz-dock",
+      "name": "Jazz Dock",
+      "area": "Smíchov",
+      "capacity": 200,
+      "scenes": {
+        "prog": 0.8,
+        "folk": 0.1,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "malostranska-beseda",
+      "name": "Malostranská beseda",
+      "area": "Malá Strana",
+      "capacity": 250,
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.3,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "klub-007-strahov",
+      "name": "Klub 007 Strahov",
+      "area": "Strahov",
+      "capacity": 300,
+      "scenes": {
+        "punk": 0.5,
+        "metal": 0.4,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "underdogs-ballroom",
+      "name": "Underdogs' Ballroom",
+      "area": "Žižkov",
+      "capacity": 300,
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "vagon",
+      "name": "Vagon",
+      "area": "Nové Město",
+      "capacity": 300,
+      "scenes": {
+        "rock": 0.6,
+        "metal": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "cross-club",
+      "name": "Cross Club",
+      "area": "Holešovice",
+      "capacity": 300,
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "chapeau-rouge",
+      "name": "Chapeau Rouge",
+      "area": "Staré Město",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "rock-cafe-prague",
+      "name": "Rock Café",
+      "area": "Nové Město",
+      "capacity": 400,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "divadlo-archa",
+      "name": "Divadlo Archa",
+      "area": "Florenc",
+      "capacity": 500,
+      "scenes": {
+        "prog": 0.4,
+        "indie": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "palac-akropolis",
+      "name": "Palác Akropolis",
+      "area": "Žižkov",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "futurum",
+      "name": "Futurum Music Bar",
+      "area": "Smíchov",
+      "capacity": 600,
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.4,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "lucerna-music-bar",
+      "name": "Lucerna Music Bar",
+      "area": "Nové Město",
+      "capacity": 800,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "roxy-prague",
+      "name": "Roxy",
+      "area": "Staré Město",
+      "capacity": 900,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.4,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "meetfactory",
+      "name": "MeetFactory",
+      "area": "Smíchov",
+      "capacity": 1000,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "smetana-hall",
+      "name": "Smetana Hall (Municipal House)",
+      "area": "Staré Město",
+      "capacity": 1200,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "lucerna-great-hall",
+      "name": "Lucerna Great Hall",
+      "area": "Nové Město",
+      "capacity": 2000,
+      "scenes": {
+        "rock": 0.35,
+        "indie": 0.25,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "sasazu",
+      "name": "SaSaZu",
+      "area": "Holešovice",
+      "capacity": 2500,
+      "scenes": {
+        "pop": 0.5,
+        "metal": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "forum-karlin",
+      "name": "Forum Karlín",
+      "area": "Karlín",
+      "capacity": 3000,
+      "scenes": {
+        "pop": 0.35,
+        "rock": 0.25,
+        "prog": 0.2,
+        "indie": 0.2
+      }
+    }
+  ]
+}

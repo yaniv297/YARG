@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "id": "barcelona",
+  "name": "Barcelona",
+  "country": "ES",
+  "region": "Southern Europe",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 19000,
+    "rock": 20000,
+    "pop": 38000,
+    "punk": 7000,
+    "metal": 9000,
+    "folk": 3000,
+    "prog": 2500
+  },
+  "venues": [
+    {
+      "id": "heliogabal",
+      "name": "Heliogàbal",
+      "area": "Gràcia",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "harlem-jazz-club",
+      "name": "Harlem Jazz Club",
+      "area": "Gòtic",
+      "capacity": 100,
+      "scenes": {
+        "prog": 0.7,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "rocksound",
+      "name": "Rocksound",
+      "area": "Eixample",
+      "capacity": 150,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "sidecar",
+      "name": "Sidecar",
+      "area": "Plaça Reial",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "jamboree",
+      "name": "Jamboree",
+      "area": "Plaça Reial",
+      "capacity": 300,
+      "scenes": {
+        "prog": 0.7,
+        "pop": 0.3
+      }
+    },
+    {
+      "id": "sala-begood",
+      "name": "Sala BeGood",
+      "area": "Poblenou",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "sala-wolf",
+      "name": "Sala Wolf",
+      "area": "Barcelona",
+      "capacity": 300,
+      "scenes": {
+        "metal": 0.6,
+        "punk": 0.3,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "razzmatazz-3",
+      "name": "Razzmatazz 3",
+      "area": "Poblenou",
+      "capacity": 400,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.3,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "la-2-de-apolo",
+      "name": "La [2] de Apolo",
+      "area": "Poble-sec",
+      "capacity": 400,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.2,
+        "rock": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "casino-alianca-poblenou",
+      "name": "Casino L'Aliança del Poblenou",
+      "area": "Poblenou",
+      "capacity": 600,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "sala-salamandra",
+      "name": "Sala Salamandra",
+      "area": "L'Hospitalet",
+      "capacity": 800,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "luz-de-gas",
+      "name": "Luz de Gas",
+      "area": "Sant Gervasi",
+      "capacity": 800,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "razzmatazz-2",
+      "name": "Razzmatazz 2",
+      "area": "Poblenou",
+      "capacity": 900,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "sala-parallel-62",
+      "name": "Sala Paral·lel 62",
+      "area": "Poble-sec",
+      "capacity": 900,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "sala-apolo",
+      "name": "Sala Apolo",
+      "area": "Poble-sec",
+      "capacity": 1000,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.3,
+        "punk": 0.3
+      }
+    },
+    {
+      "id": "sala-bikini",
+      "name": "Sala Bikini",
+      "area": "Les Corts",
+      "capacity": 1200,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "barts",
+      "name": "BARTS",
+      "area": "Paral·lel",
+      "capacity": 1400,
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "razzmatazz-1",
+      "name": "Razzmatazz 1",
+      "area": "Poblenou",
+      "capacity": 1800,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "punk": 0.2,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "palau-de-la-musica",
+      "name": "Palau de la Música Catalana",
+      "area": "Sant Pere",
+      "capacity": 2100,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.5
+      }
+    },
+    {
+      "id": "lauditori",
+      "name": "L'Auditori",
+      "area": "Glòries",
+      "capacity": 2200,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "sant-jordi-club",
+      "name": "Sant Jordi Club",
+      "area": "Montjuïc",
+      "capacity": 4500,
+      "scenes": {
+        "rock": 0.3,
+        "metal": 0.3,
+        "pop": 0.2,
+        "indie": 0.2
+      }
+    }
+  ]
+}

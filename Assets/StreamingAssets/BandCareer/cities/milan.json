@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "id": "milan",
+  "name": "Milan",
+  "country": "IT",
+  "region": "Southern Europe",
+  "lat": 45.4642,
+  "lon": 9.19,
+  "currency": "€",
+  "currencyCode": "EUR",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 9500,
+    "rock": 16500,
+    "pop": 30000,
+    "punk": 4000,
+    "metal": 8000,
+    "folk": 2000,
+    "prog": 3500
+  },
+  "venues": [
+    {
+      "id": "nidaba-theatre",
+      "name": "Nidaba Theatre",
+      "area": "Navigli",
+      "capacity": 100,
+      "scenes": {
+        "rock": 0.3,
+        "folk": 0.3,
+        "punk": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "germi",
+      "name": "Germi",
+      "area": "Porta Romana",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.3,
+        "folk": 0.3
+      }
+    },
+    {
+      "id": "ligera",
+      "name": "Ligera",
+      "area": "Via Padova",
+      "capacity": 120,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "arci-biko",
+      "name": "Arci Biko",
+      "area": "Dergano",
+      "capacity": 200,
+      "scenes": {
+        "punk": 0.5,
+        "indie": 0.3,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "arci-bellezza",
+      "name": "Arci Bellezza",
+      "area": "Porta Romana",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "serraglio",
+      "name": "Serraglio",
+      "area": "Città Studi",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "blue-note-milano",
+      "name": "Blue Note Milano",
+      "area": "Isola",
+      "capacity": 300,
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "legend-club",
+      "name": "Legend Club",
+      "area": "Niguarda",
+      "capacity": 350,
+      "scenes": {
+        "metal": 0.6,
+        "rock": 0.3,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "bloom-mezzago",
+      "name": "Bloom",
+      "area": "Mezzago",
+      "capacity": 400,
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "slaughter-club",
+      "name": "Slaughter Club",
+      "area": "Paderno Dugnano",
+      "capacity": 500,
+      "scenes": {
+        "metal": 0.8,
+        "punk": 0.1,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "auditorium-san-fedele",
+      "name": "Auditorium San Fedele",
+      "area": "Centro",
+      "capacity": 500,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "santeria-toscana",
+      "name": "Santeria Toscana 31",
+      "area": "Porta Romana",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.4,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "magazzini-generali",
+      "name": "Magazzini Generali",
+      "area": "Ripamonti",
+      "capacity": 1000,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "teatro-dal-verme",
+      "name": "Teatro Dal Verme",
+      "area": "Cairoli",
+      "capacity": 1400,
+      "scenes": {
+        "prog": 0.5,
+        "folk": 0.3,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "circolo-magnolia",
+      "name": "Circolo Magnolia",
+      "area": "Segrate",
+      "capacity": 1500,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "teatro-lirico",
+      "name": "Teatro Lirico Giorgio Gaber",
+      "area": "Missori",
+      "capacity": 1500,
+      "scenes": {
+        "pop": 0.5,
+        "prog": 0.3,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "live-club-trezzo",
+      "name": "Live Club",
+      "area": "Trezzo sull'Adda",
+      "capacity": 2000,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.4,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "teatro-arcimboldi",
+      "name": "Teatro degli Arcimboldi",
+      "area": "Bicocca",
+      "capacity": 2400,
+      "scenes": {
+        "prog": 0.4,
+        "pop": 0.4,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "alcatraz-milano",
+      "name": "Alcatraz",
+      "area": "Maciachini",
+      "capacity": 3000,
+      "scenes": {
+        "rock": 0.35,
+        "metal": 0.25,
+        "indie": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "fabrique",
+      "name": "Fabrique",
+      "area": "Ortomercato",
+      "capacity": 3100,
+      "scenes": {
+        "pop": 0.4,
+        "indie": 0.3,
+        "rock": 0.3
+      }
+    }
+  ]
+}

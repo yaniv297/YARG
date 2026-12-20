@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "id": "stockholm",
+  "name": "Stockholm",
+  "country": "SE",
+  "region": "Nordics",
+  "lat": 59.3293,
+  "lon": 18.0686,
+  "currency": "kr",
+  "currencyCode": "SEK",
+  "note": "DRAFT, not loaded by the game. Real venues; capacities are approximate standing capacities (seated for halls and theatres). sceneAudience = the city's gig-goers per scene, a placeholder estimate (metro size x gig-going x scene strength, scaled from London). Fees, slots and lead days by tier unless a venue overrides them. All values provisional.",
+  "sceneAudience": {
+    "indie": 11500,
+    "rock": 13500,
+    "pop": 27000,
+    "punk": 4000,
+    "metal": 11000,
+    "folk": 2500,
+    "prog": 3000
+  },
+  "venues": [
+    {
+      "id": "glenn-miller-cafe",
+      "name": "Glenn Miller Café",
+      "area": "Norrmalm",
+      "capacity": 80,
+      "scenes": {
+        "prog": 0.9,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "pub-anchor",
+      "name": "Pub Anchor",
+      "area": "Norrmalm",
+      "capacity": 150,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "pet-sounds-bar",
+      "name": "Pet Sounds Bar",
+      "area": "Södermalm",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.6,
+        "pop": 0.4
+      }
+    },
+    {
+      "id": "stampen",
+      "name": "Stampen",
+      "area": "Gamla stan",
+      "capacity": 150,
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.3,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "fasching",
+      "name": "Fasching",
+      "area": "Norrmalm",
+      "capacity": 300,
+      "scenes": {
+        "prog": 0.8,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "nalen-klubb",
+      "name": "Nalen Klubb",
+      "area": "Östermalm",
+      "capacity": 300,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "kollektivet-livet",
+      "name": "Kollektivet Livet",
+      "area": "Södermalm",
+      "capacity": 400,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.2,
+        "punk": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "fryshuset-klubben",
+      "name": "Fryshuset Klubben",
+      "area": "Johanneshov",
+      "capacity": 450,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.4,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "mosebacke",
+      "name": "Mosebacke Etablissement",
+      "area": "Södermalm",
+      "capacity": 500,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.4,
+        "pop": 0.2
+      }
+    },
+    {
+      "id": "slaktkyrkan",
+      "name": "Slaktkyrkan",
+      "area": "Johanneshov",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "metal": 0.3
+      }
+    },
+    {
+      "id": "hus-7",
+      "name": "Hus 7",
+      "area": "Johanneshov",
+      "capacity": 600,
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.3,
+        "indie": 0.3
+      }
+    },
+    {
+      "id": "kagelbanan",
+      "name": "Kägelbanan",
+      "area": "Södermalm",
+      "capacity": 700,
+      "scenes": {
+        "indie": 0.5,
+        "pop": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "nalen",
+      "name": "Nalen",
+      "area": "Östermalm",
+      "capacity": 1000,
+      "scenes": {
+        "pop": 0.3,
+        "prog": 0.3,
+        "folk": 0.2,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "berns",
+      "name": "Berns",
+      "area": "Norrmalm",
+      "capacity": 1200,
+      "scenes": {
+        "pop": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "munchenbryggeriet",
+      "name": "Münchenbryggeriet",
+      "area": "Södermalm",
+      "capacity": 1500,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.4,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "cirkus",
+      "name": "Cirkus",
+      "area": "Djurgården",
+      "capacity": 1650,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "prog": 0.3
+      }
+    },
+    {
+      "id": "konserthuset",
+      "name": "Konserthuset",
+      "area": "Hötorget",
+      "capacity": 1750,
+      "scenes": {
+        "prog": 0.6,
+        "folk": 0.4
+      }
+    },
+    {
+      "id": "fryshuset-arenan",
+      "name": "Fryshuset Arenan",
+      "area": "Johanneshov",
+      "capacity": 2200,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "annexet",
+      "name": "Annexet",
+      "area": "Johanneshov",
+      "capacity": 3400,
+      "scenes": {
+        "rock": 0.35,
+        "pop": 0.25,
+        "metal": 0.2,
+        "indie": 0.2
+      }
+    }
+  ]
+}

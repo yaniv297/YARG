@@ -80,9 +80,9 @@ namespace BandCareer.Sim
                     Dates = { new RoadOfferDate { Date = date, VenueId = venue.Id } },
                 };
                 s.RoadOffers.Add(offer);
-                var m = Post(s, "road", "An invitation from " + city.Name,
-                    "A promoter in " + city.Name + " has been hearing your name. They want you to headline " + venue.Name + " on "
-                    + Long(date) + ", and they'll pay for the van. Answer by " + Long(offer.Closes) + ".");
+                var said = Said(s, offer, World.RoadLines?.Invite, "An invitation from {city}",
+                    "A promoter in {city} has been hearing your name. They want you to headline {venue}.", ("{city}", city.Name), ("{venue}", venue.Name));
+                var m = Post(s, "road", said.title, said.line + " It's on " + Long(date) + ", and they'll pay for the van. Answer by " + Long(offer.Closes) + ".");
                 m.RoadOfferId = offer.Id;
                 return;
             }
@@ -136,8 +136,11 @@ namespace BandCareer.Sim
             s.RoadOffers.Add(offer);
             int fee = offer.Dates.Sum(d => d.Fee), cost = offer.Dates.Sum(d => d.Travel);
             string cur = World.City.Currency ?? "";
-            var m = Post(s, "road", act.def.Name + " want you on tour",
-                act.def.Name + " are touring and need a band to open for them. " + Spelled(offer.Dates.Count) + " dates, from " + World.CityOf(World.City.Find(offer.Dates[0].VenueId)).Name
+            string firstCity = World.CityOf(World.City.Find(offer.Dates[0].VenueId)).Name;
+            var said = Said(s, offer, World.RoadLines?.Support, "{act} want you on tour", "{act} are touring from {city} and need a band to open for them.",
+                ("{act}", act.def.Name), ("{city}", firstCity));
+            var m = Post(s, "road", said.title,
+                said.line + " " + Spelled(offer.Dates.Count) + " dates, from " + World.CityOf(World.City.Find(offer.Dates[0].VenueId)).Name
                 + " on " + Long(first) + " to " + World.CityOf(World.City.Find(offer.Dates[offer.Dates.Count - 1].VenueId)).Name + " on " + Long(last)
                 + ". Half an hour a night in front of their crowd. They pay " + cur + fee.ToString("N0", CultureInfo.InvariantCulture) + " in all, and the van and beds come to about "
                 + cur + cost.ToString("N0", CultureInfo.InvariantCulture) + ". Answer by " + Long(offer.Closes) + ".");
@@ -246,6 +249,22 @@ namespace BandCareer.Sim
             var offer = next.RoadOffers.FirstOrDefault(o => o.Id == offerId) ?? throw new ArgumentException("no road offer " + offerId, nameof(offerId));
             if (offer.IsOpen) offer.Status = OfferStatus.Declined;
             return new Outcome<RoadAnswer>(next, new RoadAnswer());
+        }
+
+        /// <summary>A subject and an opening line for an offer, from the data when there is some. Its own stream: nothing else shifts.</summary>
+        private static (string title, string line) Said(CareerState s, RoadOffer offer, RoadOfferLines.Kind words, string title, string line,
+            params (string key, string value)[] fill)
+        {
+            var rng = Rng.For(s.Seed, "road-words", offer.Id);
+            if (words?.Titles?.Count > 0) title = words.Titles[rng.Int(0, words.Titles.Count)];
+            if (words?.Lines?.Count > 0) line = words.Lines[rng.Int(0, words.Lines.Count)];
+            foreach (var (key, value) in fill)
+            {
+                title = title.Replace(key, value);
+                line = line.Replace(key, value);
+            }
+
+            return (title, line);
         }
 
         private static string Long(GameDate d) => d.Calendar.ToString("dddd d MMMM", CultureInfo.InvariantCulture);

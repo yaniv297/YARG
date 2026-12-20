@@ -637,6 +637,8 @@ namespace BandCareer.Sim
         public CastData Cast;
         /// <summary>S4: the real artists (real_artists.json). Empty without the file: events about real artists then aren't eligible.</summary>
         public IReadOnlyList<RealArtistDef> RealArtists;
+        /// <summary>The words for road offers; null = the plain built-in lines.</summary>
+        public RoadOfferLines RoadLines;
         /// <summary>Real songs the real artists can put out (world_songs.json), less every song in the library. Empty without the file.</summary>
         public IReadOnlyList<WorldSongDef> WorldSongs = new List<WorldSongDef>();
         private readonly Dictionary<string, RealArtistDef> _artists;

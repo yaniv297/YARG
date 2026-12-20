@@ -71,6 +71,7 @@ namespace BandCareer.Game.UI
                 ReadIfThere("events.json"), ReadIfThere("cast.json"), ReadIfThere("real_artists.json"), ReadIfThere("review_quotes.json"),
                 ReadIfThere("world_songs.json"),
                 Directory.GetFiles(Path.Combine(folder, "cities"), "*.json").Where(f => Path.GetFileName(f) != "london.json").OrderBy(f => f).Select(File.ReadAllText));
+            world.RoadLines = RoadOfferLines.Parse(ReadIfThere("road_offers.json"));
             CareerRatingFixes.Load(world);
             _career = new Career(world);
             _libraryRevision = revision;

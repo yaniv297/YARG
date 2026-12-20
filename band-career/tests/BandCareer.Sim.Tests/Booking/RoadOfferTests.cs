@@ -13,8 +13,10 @@ namespace BandCareer.Sim.Tests
         {
             var dir = Path.Combine(TestContext.CurrentContext.TestDirectory, "LiveData", "cities");
             var others = Directory.GetFiles(dir, "*.json").Where(f => Path.GetFileName(f) != "london.json").Select(File.ReadAllText).ToList();
-            return WorldLoader.Load(Live("attributes.json"), Live("scenes.json"), Live("cities/london.json"), Live("tuning.json"), null,
+            var w = WorldLoader.Load(Live("attributes.json"), Live("scenes.json"), Live("cities/london.json"), Live("tuning.json"), null,
                 Enumerable.Empty<LibrarySong>(), Live("publications.json"), null, null, Live("real_artists.json"), null, null, others);
+            w.RoadLines = RoadOfferLines.Parse(Live("road_offers.json"));
+            return w;
         }
 
         /// <summary>A band a dozen gigs in, with fans at home and in Leeds, and an indie world of acts around it.</summary>
@@ -53,7 +55,9 @@ namespace BandCareer.Sim.Tests
             var offer = s.RoadOffers.First(o => o.Kind == RoadOfferKinds.Invite);
             var venue = w.City.Find(offer.Dates.Single().VenueId);
             Assert.That(w.IsAway(venue));
-            Assert.That(s.Inbox.Any(m => m.RoadOfferId == offer.Id));
+            var said = s.Inbox.Single(m => m.RoadOfferId == offer.Id);
+            Assert.That(said.Title + said.Body, Does.Not.Contain("{"), "every placeholder filled");
+            Assert.That(w.RoadLines.Invite.Lines.Any(l => said.Body.StartsWith(l.Substring(0, System.Math.Min(10, l.IndexOf('{') < 0 ? 10 : l.IndexOf('{'))))), "a line from the data");
             Assert.That(offer.Dates[0].Date.DaysSince(s.Today), Is.InRange(Career.InviteLeadMin, Career.InviteLeadMax));
 
             var o = c.AcceptRoadOffer(s, offer.Id);
@@ -71,6 +75,9 @@ namespace BandCareer.Sim.Tests
             s = Weeks(c, s, 120, x => x.RoadOffers.Any(o => o.Kind == RoadOfferKinds.Support));
             var offer = s.RoadOffers.First(o => o.Kind == RoadOfferKinds.Support);
             Assert.That(offer.Dates.Count, Is.InRange(4, 7));
+            var said = s.Inbox.Single(m => m.RoadOfferId == offer.Id);
+            Assert.That(said.Title + said.Body, Does.Not.Contain("{"));
+            Assert.That(said.Title + said.Body, Does.Contain(w.RealArtist(offer.ArtistKey).Name));
             Assert.That(w.RealArtist(offer.ArtistKey).Scene, Is.EqualTo("indie"));
             Assert.That(offer.Dates.Select(d => w.CityOf(w.City.Find(d.VenueId)).Id).Distinct().Count(), Is.EqualTo(offer.Dates.Count));
             Assert.That(offer.Dates.All(d => w.IsAway(w.City.Find(d.VenueId))));

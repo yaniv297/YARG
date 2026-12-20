@@ -56,12 +56,14 @@ namespace BandCareer.Game.UI
                 stack.Fact("When", CareerApp.LongDate(d.Date));
                 stack.Fact("Stage", (stage?.Name ?? first.Name) + " (" + CareerText.Number(first.Capacity) + ")", CareerTheme.Cyan);
                 stack.Fact("Near", world.CityOf(first).Name);
-                stack.Fact("Set", BandCareer.Sim.Career.FestivalMinutes(stage?.Kind) + " minutes");
+                if (d.Headline) stack.Fact("Billing", "Top of the bill", CareerTheme.Green);
+                stack.Fact("Set", (d.Headline ? BandCareer.Sim.Career.HeadlineMinutes(state) : BandCareer.Sim.Career.FestivalMinutes(stage?.Kind)) + " minutes");
                 stack.Fact("Paid", CareerApp.Money(d.Fee)).Fact("Getting there", CareerApp.Money(d.Travel)).Fact("After costs", CareerText.Profit(d.Fee - d.Travel));
                 var last = CareerApp.Career.LastSetAt(state, festival.Id);
                 if (last != null)
                     stack.Fact("Last time", (festival.Stage(last.StageId)?.Name ?? "") + ", " + CareerText.Crowd(last.Attendance, last.Capacity));
-                stack.Small("Festival crowds wander between stages. Most of them won't know you, and the ones who like you go home as fans.");
+                stack.Small(d.Headline ? "The whole field is there to see you."
+                    : "Festival crowds wander between stages. Most of them won't know you, and the ones who like you go home as fans.");
             }
             else if (support)
             {

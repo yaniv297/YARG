@@ -135,13 +135,13 @@ namespace BandCareer.Sim
                         if (ps.Acts[i] == null) ps.Acts[i] = n < names.Count ? names[n++] : "";
                 }
 
-            // The band, on the bottom line of its stage that day.
+            // The band, on the bottom line of its stage that day, or the top when it headlines.
             foreach (var b in state.Bookings.Where(b => b.Festival == f.Id && b.Status != BookingStatus.Cancelled))
             {
                 var day = poster.Days.FirstOrDefault(d => d.Date == b.Date);
                 var ps = day?.Stages.FirstOrDefault(s => b.VenueId == "fest-" + f.Id + "-" + s.StageId);
                 if (ps == null) continue;
-                ps.Band = ps.Acts.Count - 1;
+                ps.Band = b.Headline ? 0 : ps.Acts.Count - 1;
                 ps.Acts[ps.Band] = state.BandName;
                 ps.Keys[ps.Band] = null;
             }

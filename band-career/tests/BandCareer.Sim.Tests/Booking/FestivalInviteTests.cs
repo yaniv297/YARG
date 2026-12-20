@@ -79,6 +79,42 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void OnlyALegendaryBandWithTheSongsHeadlinesAndItsSetGrowsToAnHourAndAHalf()
+        {
+            var (w, c, s) = Band(60000);
+            var f = w.Festival("reading");
+            var main = f.Stages.Single(x => x.Kind == "main");
+            Assert.That(c.Headliner(s, f, main), Is.False, "no songs out");
+            for (int i = 0; i < 12; i++) s.Releases.Add(new Release { Id = 500 + i, Kind = ReleaseKind.Single, ASide = 900 + i });
+            Assert.That(c.Headliner(s, f, main));
+            Assert.That(Career.HeadlineMinutes(s), Is.EqualTo(60));
+            s.Releases.Add(new Release { Id = 600, Kind = ReleaseKind.Album, Tracks = Enumerable.Range(950, 12).ToList() });
+            Assert.That(Career.HeadlineMinutes(s), Is.EqualTo(90), "a big enough discography");
+            s.Releases.Add(new Release { Id = 601, Kind = ReleaseKind.Album, Tracks = Enumerable.Range(950, 30).ToList() });
+            Assert.That(Career.HeadlineMinutes(s), Is.EqualTo(90), "and never more");
+
+            var e = c.NextEdition(s, f.Id);
+            s.Today = e.First.AddDays(-100);
+            var offer = new RoadOffer
+            {
+                Id = s.TakeId(), Kind = RoadOfferKinds.Festival, FestivalId = f.Id, Offered = s.Today, Closes = s.Today.AddDays(10), Status = OfferStatus.Open,
+                Dates = { new RoadOfferDate { Date = e.First, VenueId = main.Venue.Id, Fee = Career.HeadlineFee(main), Headline = true } },
+            };
+            s.RoadOffers.Add(offer);
+            s = c.AcceptRoadOffer(s, offer.Id).State;
+            var b = s.Bookings.Single(x => x.Festival == f.Id);
+            Assert.That(b.Headline);
+            Assert.That(c.SlotMinutes(s, b), Is.EqualTo(90));
+            Assert.That(c.BillingOf(s, b), Is.EqualTo(Billing.Own));
+            var day = c.Poster(s, f.Id, e.Year).Days.First(d => d.Date == b.Date).Stages.First(st => st.StageId == main.Id);
+            Assert.That(day.Band, Is.EqualTo(0), "top of the poster");
+            Assert.That(Attendance.Compute(w, s, main.Venue, b.Date, true).Attendance, Is.GreaterThan(main.Capacity / 2));
+
+            var (_, c2, small) = Band(1200);
+            Assert.That(c2.Headliner(small, f, main), Is.False, "a band with a few fans never tops the bill");
+        }
+
+        [Test]
         public void AGoodSetEarnsTheNextStageUpAndABadOneNoCallBack()
         {
             var (w, c, s) = Band(1200);

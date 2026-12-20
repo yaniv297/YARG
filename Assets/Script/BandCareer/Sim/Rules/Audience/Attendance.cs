@@ -224,7 +224,9 @@ namespace BandCareer.Sim
             var festival = venue.FestivalId == null ? null : world.Festival(venue.FestivalId);
             if (festival != null)
             {
-                double people = venue.Capacity * Career.SlotFill(venue.StageKind);
+                // Top of the main stage's bill: the field is full for the headliner.
+                bool top = state.Bookings.Any(b => b.Status != BookingStatus.Cancelled && b.VenueId == venue.Id && b.Date == date && b.Headline);
+                double people = venue.Capacity * (top ? Career.HeadlineFill : Career.SlotFill(venue.StageKind));
                 double mix = Math.Max(1e-9, festival.SceneMix.Values.Sum());
                 bd.Add("festival-goers", people, festival.Name);
                 foreach (var kv in festival.SceneMix.Where(kv => world.Scenes.Any(x => x.Id == kv.Key)).OrderBy(kv => kv.Key, StringComparer.Ordinal))

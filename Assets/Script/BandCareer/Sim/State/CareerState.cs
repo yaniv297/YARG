@@ -324,11 +324,13 @@ namespace BandCareer.Sim
         public string Supporting;
         /// <summary>The festival this is a set at (its id; the venue is the stage). Null on any other gig.</summary>
         public string Festival;
+        /// <summary>A festival set at the top of the main stage's bill: a legendary band's headline set.</summary>
+        public bool Headline;
 
         internal Booking Copy() => new Booking
         {
             Id = Id, VenueId = VenueId, Date = Date, BookedOn = BookedOn, Status = Status, Special = Special?.Copy(), Turnout = Turnout, Deal = Deal?.Copy(), PromoSpend = PromoSpend,
-            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor, TourId = TourId, Supporting = Supporting, Festival = Festival,
+            SetMinutes = SetMinutes, Guest = Guest, With = With, ReleaseShowFor = ReleaseShowFor, TourId = TourId, Supporting = Supporting, Festival = Festival, Headline = Headline,
         };
     }
 
@@ -536,6 +538,8 @@ namespace BandCareer.Sim
         public int Travel;
         /// <summary>What the band is paid for the night (support), else 0.</summary>
         public int Fee;
+        /// <summary>A festival's main stage, top of the bill.</summary>
+        public bool Headline;
 
         internal RoadOfferDate Copy() => (RoadOfferDate) MemberwiseClone();
     }

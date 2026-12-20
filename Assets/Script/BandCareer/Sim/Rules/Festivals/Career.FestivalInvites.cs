@@ -18,6 +18,45 @@ namespace BandCareer.Sim
         /// <summary>A set at least this good earns the next stage up; below <see cref="FestAskBackMin"/> they don't ask back.</summary>
         public const double FestMoveUp = 0.45, FestAskBackMin = 0.25;
 
+        /// <summary>
+        /// Headlining (Yaniv, 2026-12-20: "the headliner set could be even an hour and a half at most, but this is like a
+        /// legendary band, and when you have a big enough discography"): only a band that could fill the main stage on its own,
+        /// with <see cref="HeadlineMinSongs"/> songs out, tops a festival's bill. Its set grows with what it has released.
+        /// </summary>
+        public const int HeadlineMinSongs = 12;
+        public const double HeadlineFill = 0.85;
+
+        /// <summary>How many songs the band has put out: singles' sides and the tracks of its EPs and albums, each once.</summary>
+        public static int DiscographySongs(CareerState s)
+        {
+            var ids = new HashSet<int>();
+            foreach (var r in s.Releases)
+            {
+                if (r.Kind == ReleaseKind.Single)
+                {
+                    ids.Add(r.ASide);
+                    if (r.BSide.HasValue) ids.Add(r.BSide.Value);
+                }
+                else foreach (int t in r.Tracks) ids.Add(t);
+            }
+
+            return ids.Count;
+        }
+
+        /// <summary>A headline set: an hour, an hour and a quarter with a couple of albums out, an hour and a half at most.</summary>
+        public static int HeadlineMinutes(CareerState s)
+        {
+            int songs = DiscographySongs(s);
+            return songs >= 24 ? 90 : songs >= 18 ? 75 : 60;
+        }
+
+        /// <summary>Whether a festival would put the band at the top of its main stage's bill.</summary>
+        public bool Headliner(CareerState s, FestivalDef f, FestivalStageDef stage) =>
+            stage?.Kind == "main" && DiscographySongs(s) >= HeadlineMinSongs && FestivalReach(s, f) >= stage.Capacity;
+
+        /// <summary>What a festival pays its headliner: a share of the field, in round hundreds.</summary>
+        public static int HeadlineFee(FestivalStageDef stage) => Math.Max(FestivalFee("main") * 2, (int) Math.Round(stage.Capacity * 0.5 / 500) * 500);
+
         /// <summary>A festival's stages from the smallest to the biggest: the ladder a band climbs.</summary>
         public static List<FestivalStageDef> Ladder(FestivalDef f) =>
             f.Stages.OrderBy(s => s.Capacity).ThenByDescending(s => FestivalStageDef.Rank(s.Kind)).ThenBy(s => s.Id, StringComparer.Ordinal).ToList();
@@ -125,11 +164,12 @@ namespace BandCareer.Sim
 
             var date = pick.Free[rng.Int(0, pick.Free.Count)];
             var venue = pick.Stage.Venue;
+            bool headline = Headliner(s, pick.Festival, pick.Stage);
             var offer = new RoadOffer
             {
                 Id = s.TakeId(), Kind = RoadOfferKinds.Festival, FestivalId = pick.Festival.Id, Offered = s.Today, Closes = s.Today.AddDays(FestInviteAnswerDays),
                 Status = OfferStatus.Open,
-                Dates = { new RoadOfferDate { Date = date, VenueId = venue.Id, Fee = FestivalFee(pick.Stage.Kind), Travel = World.TravelCost(venue) } },
+                Dates = { new RoadOfferDate { Date = date, VenueId = venue.Id, Fee = headline ? HeadlineFee(pick.Stage) : FestivalFee(pick.Stage.Kind), Travel = World.TravelCost(venue), Headline = headline } },
             };
             s.RoadOffers.Add(offer);
 
@@ -145,17 +185,19 @@ namespace BandCareer.Sim
             string cur = World.City.Currency ?? "";
             var d0 = offer.Dates[0];
             var m = Post(s, "festival", said.title,
-                said.line + (higher ? " This year it's a bigger stage." : "") + " The " + pick.Stage.Name + " on " + Long(date) + ", " + SetWords(FestivalMinutes(pick.Stage.Kind)) + ", "
+                said.line + (headline ? " They want you at the top of the bill." : higher ? " This year it's a bigger stage." : "") + " The " + pick.Stage.Name + " on " + Long(date) + ", "
+                + SetWords(headline ? HeadlineMinutes(s) : FestivalMinutes(pick.Stage.Kind)) + ", "
                 + cur + d0.Fee.ToString("N0", CultureInfo.InvariantCulture) + " for the set. Getting there is on you. Answer by " + Long(offer.Closes) + ".");
             m.RoadOfferId = offer.Id;
         }
 
-        private static string SetWords(int m) => m == 60 ? "an hour" : m == 30 ? "half an hour" : m == 45 ? "three quarters of an hour" : m == 40 ? "forty minutes" : m + " minutes";
+        private static string SetWords(int m) => m == 60 ? "an hour" : m == 30 ? "half an hour" : m == 45 ? "three quarters of an hour" : m == 40 ? "forty minutes" : m == 75 ? "an hour and a quarter" : m == 90 ? "an hour and a half" : m + " minutes";
 
         /// <summary>A yes to a festival's invitation: the set is booked, and kept as an application that came the other way.</summary>
         private void AcceptFestivalOffer(CareerState next, RoadOffer offer, Booking b)
         {
             b.Festival = offer.FestivalId;
+            b.Headline = offer.Dates[0].Headline;
             next.FestivalApplications.Add(new FestivalApplication
             {
                 Id = next.TakeId(), FestivalId = offer.FestivalId, Year = b.Date.Calendar.Year, AppliedOn = next.Today, AnswerOn = next.Today,

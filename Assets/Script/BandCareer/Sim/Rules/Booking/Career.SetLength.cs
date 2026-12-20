@@ -24,7 +24,7 @@ namespace BandCareer.Sim
         {
             if (booking.Special != null && booking.Special.SetMinutes > 0) return booking.Special.SetMinutes;
             if (booking.Supporting != null) return SupportTourMinutes; // the road: opening for a bigger act
-            if (booking.Festival != null) return FestivalMinutes(World.City.Find(booking.VenueId)?.StageKind);
+            if (booking.Festival != null) return booking.Headline ? HeadlineMinutes(state) : FestivalMinutes(World.City.Find(booking.VenueId)?.StageKind);
             var venue = booking.VenueId != null ? World.City.Venue(booking.VenueId) : World.City.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
             if (venue == null) return 0;
             // A release show is the band's own night, and longer than usual.
@@ -66,7 +66,7 @@ namespace BandCareer.Sim
         }
 
         public Billing BillingOf(CareerState state, Booking booking) =>
-            booking.Supporting != null || booking.Festival != null ? Billing.Support : booking.Special != null || booking.ReleaseShowFor.HasValue ? Billing.Own : BillingFor(Before(state, booking.Date, booking.Id));
+            booking.Headline ? Billing.Own : booking.Supporting != null || booking.Festival != null ? Billing.Support : booking.Special != null || booking.ReleaseShowFor.HasValue ? Billing.Own : BillingFor(Before(state, booking.Date, booking.Id));
 
         /// <summary>The bill a booking made now for this date would be on.</summary>
         public Billing BillingOf(CareerState state, GameDate date) => BillingFor(Before(state, date, null));

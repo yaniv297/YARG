@@ -89,6 +89,7 @@ namespace BandCareer.Sim
 
                     foreach (var m in AlbumNews.For(World, next, week))
                         Post(next, m.Kind, m.Title, m.Body, recordingId: m.RecordingId, releaseId: m.ReleaseId);
+                    MusicWorldWeek(next);
                     VideoWeek(next);
                     RecordNews(next);
                     ChartWeek(next);

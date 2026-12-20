@@ -60,6 +60,7 @@ namespace BandCareer.Sim
         public List<Promotion> Promotions = new List<Promotion>();
         /// <summary>The band's music videos, one to a song at most. A video stays for good.</summary>
         public List<MusicVideo> Videos = new List<MusicVideo>();
+        public MusicWorldState MusicWorld = new MusicWorldState();
         public List<Airplay> Airplay = new List<Airplay>();
         /// <summary>EP and album projects, in progress or done (S3).</summary>
         public List<AlbumProject> Projects = new List<AlbumProject>();

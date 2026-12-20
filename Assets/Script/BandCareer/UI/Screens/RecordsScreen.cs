@@ -12,7 +12,7 @@ namespace BandCareer.Game.UI
     /// <summary>The band's records: what's being made, what's still to come, and everything that's out.</summary>
     public sealed class RecordsScreen : CareerScreen
     {
-        private const string RecordKey = "record", StartKey = "start", ErasKey = "eras", ShelfKey = "shelf", SpotifyKey = "spotify", VideosKey = "videos", ChartKey = "chart", ArrangeKey = "arrange";
+        private const string RecordKey = "record", StartKey = "start", ErasKey = "eras", ShelfKey = "shelf", SpotifyKey = "spotify", VideosKey = "videos", ChartKey = "chart", WorldKey = "world", ArrangeKey = "arrange";
         private const int SmallChartWeeks = 12;
 
         private static readonly Arrangement<Release> _arrangement = new Arrangement<Release>(Orders, Filters);
@@ -51,6 +51,7 @@ namespace BandCareer.Game.UI
             if (shelf > 0) items.Add(new ListItem { Key = ShelfKey, Title = "Everything that's out, cover by cover", Right = CareerApp.Count(shelf, "record") });
             if (shelf > 0) items.Add(new ListItem { Key = SpotifyKey, Title = "The band on Spotify" });
             items.Add(new ListItem { Key = ChartKey, Title = "Local chart" });
+            items.Add(new ListItem { Key = WorldKey, Title = "National chart and music news" });
             if (state.Videos.Count > 0) items.Add(new ListItem { Key = VideosKey, Title = "Music videos", Right = CareerApp.Count(state.Videos.Count, "video") });
 
             var projects = state.Projects.Where(CareerAlbums.InTheWorks).OrderByDescending(p => p.StartedOn).ThenByDescending(p => p.Id).ToList();
@@ -155,7 +156,7 @@ namespace BandCareer.Game.UI
             if (Selected == null)
             {
                 string key = _list?.Selected?.Key;
-                yield return new CareerButton(MenuAction.Green, Project != null ? "OpenProject" : Album != null ? "AlbumPage" : key == StartKey ? "StartRecord" : key == ErasKey ? "Open" : key == ShelfKey ? "Discography" : key == SpotifyKey ? "SpotifyPage" : key == VideosKey || key == ChartKey ? "Open" : key == ArrangeKey ? "SortOrFilter" : "RecordSingle", Open);
+                yield return new CareerButton(MenuAction.Green, Project != null ? "OpenProject" : Album != null ? "AlbumPage" : key == StartKey ? "StartRecord" : key == ErasKey ? "Open" : key == ShelfKey ? "Discography" : key == SpotifyKey ? "SpotifyPage" : key == VideosKey || key == ChartKey || key == WorldKey ? "Open" : key == ArrangeKey ? "SortOrFilter" : "RecordSingle", Open);
                 if (key != RecordKey) yield return new CareerButton(MenuAction.Yellow, "RecordSingle", Record);
                 if (Album != null) yield return new CareerButton(MenuAction.Blue, "Promote", () => Host.Go(PromoteScreen.ForRecord(Album.Id)));
                 yield break;
@@ -181,6 +182,7 @@ namespace BandCareer.Game.UI
             else if (_list.Selected?.Key == SpotifyKey) Host.Go(new SpotifyScreen());
             else if (_list.Selected?.Key == VideosKey) Host.Go(new VideosScreen());
             else if (_list.Selected?.Key == ChartKey) Host.Go(new ChartScreen());
+            else if (_list.Selected?.Key == WorldKey) Host.Go(new MusicWorldScreen());
             else if (_list.Selected?.Key == ArrangeKey)
             {
                 _selected = ArrangeKey;
@@ -286,7 +288,7 @@ namespace BandCareer.Game.UI
                 else if (Album != null) ShowAlbum(stack, Album);
                 else if (_selected == StartKey) ShowStart(stack);
                 else if (_selected == ErasKey) ShowEras(stack);
-                else if (_selected == ShelfKey || _selected == SpotifyKey || _selected == VideosKey || _selected == ChartKey || _selected == ArrangeKey) ShowShelf(stack);
+                else if (_selected == ShelfKey || _selected == SpotifyKey || _selected == VideosKey || _selected == ChartKey || _selected == WorldKey || _selected == ArrangeKey) ShowShelf(stack);
                 else ShowRecord(stack);
                 return;
             }

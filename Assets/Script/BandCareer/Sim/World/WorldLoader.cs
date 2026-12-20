@@ -56,9 +56,29 @@ namespace BandCareer.Sim
         /// The world from its files' texts. The S4 files are optional: without events.json or cast.json there are no events or
         /// cast roles, and without real_artists.json (not written until the ratings are in) no event can name a real artist.
         /// </summary>
+        private sealed class WorldSongsFile
+        {
+            public List<WorldSongRow> songs = new List<WorldSongRow>();
+        }
+
+        private sealed class WorldSongRow
+        {
+            public string a, n, t;
+            public int? y;
+        }
+
+        /// <summary>Checked against the library as it is now, so no artist ever puts out a song the band could take up.</summary>
+        private static List<WorldSongDef> WorldSongs(string json, World world)
+        {
+            var library = new HashSet<string>(world.Songs.Library.Select(s => s.ArtistTitleKey));
+            return JsonConvert.DeserializeObject<WorldSongsFile>(json).songs
+                .Where(r => world.RealArtist(r.a) != null && !library.Contains(SongKey.From(null, null, r.n, r.t)))
+                .Select(r => new WorldSongDef { ArtistKey = r.a, Title = r.t, Year = r.y }).ToList();
+        }
+
         public static World Load(string attributesJson, string scenesJson, string cityJson, string tuningJson,
             string songAttributesJson, IEnumerable<LibrarySong> library, string publicationsJson = null, string eventsJson = null,
-            string castJson = null, string realArtistsJson = null, string quotesJson = null)
+            string castJson = null, string realArtistsJson = null, string quotesJson = null, string worldSongsJson = null)
         {
             var attributes = Attributes(attributesJson);
             var rated = string.IsNullOrEmpty(songAttributesJson) ? new List<RatedSong>() : RatedSongs(songAttributesJson);
@@ -69,6 +89,7 @@ namespace BandCareer.Sim
             var events = EventsLoader.Events(eventsJson, EventsLoader.ScopeFor(scenes, attributes, tuning, cast));
             var world = new World(attributes, scenes, City(cityJson), tuning, catalog, Publications(publicationsJson), events, cast,
                 EventsLoader.RealArtists(realArtistsJson));
+            if (!string.IsNullOrEmpty(worldSongsJson)) world.WorldSongs = WorldSongs(worldSongsJson, world);
             if (!string.IsNullOrEmpty(quotesJson)) world.Quotes = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, List<string>>>>(quotesJson);
             return world;
         }

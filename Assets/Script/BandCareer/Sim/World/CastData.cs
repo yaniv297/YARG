@@ -144,6 +144,13 @@ namespace BandCareer.Sim
         public bool Takes(string role) => role == null || Events.Count == 0 || Events.Contains(role);
     }
 
+    /// <summary>A real song a real artist can put out in a save.</summary>
+    public sealed class WorldSongDef
+    {
+        public string ArtistKey, Title;
+        public int? Year;
+    }
+
     /// <summary>The years the artist was really active. All-time fantasy doesn't read it; later world options will.</summary>
     public sealed class RealArtistEra
     {

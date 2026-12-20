@@ -59,12 +59,17 @@ namespace BandCareer.Game.UI
                 stack.Fact("Where", festival.Site != null && world.Abroad(festival.Site) ? where + ", " + BandCareer.Sim.World.CountryName(festival.Country) : where);
                 if (d.Headline) stack.Fact("Billing", "Top of the bill", CareerTheme.Green);
                 stack.Fact("Set", (d.Headline ? BandCareer.Sim.Career.HeadlineMinutes(state) : BandCareer.Sim.Career.FestivalMinutes(stage?.Kind)) + " minutes");
-                stack.Fact("Paid", CareerApp.Money(d.Fee)).Fact("Getting there", CareerApp.Money(d.Travel)).Fact("After costs", CareerText.Profit(d.Fee - d.Travel));
+                var papers = world.Papers(first, d.Date);
+                stack.Fact("Paid", CareerApp.MoneyThere(d.Fee, festival.Country, d.Date))
+                    .Fact("Getting there", CareerApp.Money(d.Travel) + (BandCareer.Sim.World.PapersCost(papers) > 0 ? ", papers included" : ""))
+                    .Fact("After costs", CareerText.Profit(d.Fee - d.Travel));
+                if (papers != null) stack.Fact("Papers", CareerApp.Papers(papers));
                 var last = CareerApp.Career.LastSetAt(state, festival.Id);
                 if (last != null)
                     stack.Fact("Last time", (festival.Stage(last.StageId)?.Name ?? "") + ", " + CareerText.Crowd(last.Attendance, last.Capacity));
                 stack.Small(d.Headline ? "The whole field is there to see you."
                     : "Festival crowds wander between stages. Most of them won't know you, and the ones who like you go home as fans.");
+                if (papers?.Note != null) stack.Small(papers.Note);
             }
             else if (support)
             {

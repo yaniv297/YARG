@@ -746,6 +746,30 @@ namespace BandCareer.Sim
 
         public IEnumerable<CityDef> AllCities => new[] { City }.Concat(City.Elsewhere);
 
+        /// <summary>Touring abroad, step two: the borders and the money (borders.json). Null in worlds without it: no papers anywhere.</summary>
+        public BordersData Borders;
+
+        /// <summary>What papers cost when the fee is a permit nobody could put a figure on (a few pre-EU countries).</summary>
+        public const int UnknownPermitCost = 150;
+
+        /// <summary>The paperwork for playing a venue on a date: null at home, or where there's nothing to do.</summary>
+        public BorderRule Papers(VenueDef v, GameDate date)
+        {
+            var c = Where(v);
+            if (Borders == null || c == null || !Abroad(c)) return null;
+            var rule = Borders.Rule(c.Country, date.Calendar);
+            return rule != null && rule.Anything ? rule : null;
+        }
+
+        /// <summary>What a rule's papers cost the band, in pounds.</summary>
+        public static int PapersCost(BorderRule rule) => rule == null ? 0 : rule.PermitCost ?? (rule.WorkPermit ? UnknownPermitCost : 0);
+
+        /// <summary>The papers for a venue on a date, in pounds.</summary>
+        public int PapersCost(VenueDef v, GameDate date) => PapersCost(Papers(v, date));
+
+        /// <summary>The country a venue is in (its code).</summary>
+        public string CountryOf(VenueDef v) => Where(v)?.Country ?? City.Country ?? "GB";
+
         /// <summary>Where a venue is on the map: a festival stage is at the festival's field, anything else in its city.</summary>
         public CityDef Where(VenueDef v) => (v?.FestivalId != null ? Festival(v.FestivalId)?.Site : null) ?? CityOf(v);
 

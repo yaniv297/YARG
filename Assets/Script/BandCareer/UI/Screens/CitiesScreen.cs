@@ -48,6 +48,18 @@ namespace BandCareer.Game.UI
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             stack.Title(c.Name);
             stack.Fact("By road", Km(c)).Fact("Venues", CareerText.Number(c.Venues.Count));
+            var world = CareerApp.World;
+            var today = CareerApp.State.Today;
+            if (world.Abroad(c))
+            {
+                stack.Fact("Country", BandCareer.Sim.World.CountryName(c.Country ?? "GB"));
+                var papers = c.Venues.Count == 0 ? null : world.Papers(c.Venues[0], today);
+                stack.Fact("Papers", CareerApp.Papers(papers) ?? "None needed");
+                string money = CareerApp.Exchange(c.Country, today);
+                if (money != null) stack.Fact("Their money", money);
+                if (papers?.Note != null) stack.Small(papers.Note);
+            }
+
             int most = c.SceneAudience.Values.DefaultIfEmpty(1).Max();
             stack.Space(8f).Eyebrow("Who goes to gigs here");
             foreach (var kv in c.SceneAudience.OrderByDescending(k => k.Value))

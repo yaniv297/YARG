@@ -194,7 +194,7 @@ namespace BandCareer.Sim
             {
                 Id = s.TakeId(), Kind = RoadOfferKinds.Festival, FestivalId = pick.Festival.Id, Offered = s.Today, Closes = s.Today.AddDays(FestInviteAnswerDays),
                 Status = OfferStatus.Open,
-                Dates = { new RoadOfferDate { Date = date, VenueId = venue.Id, Fee = headline ? HeadlineFee(pick.Stage) : FestivalFee(pick.Stage.Kind), Travel = World.TravelCost(venue), Headline = headline } },
+                Dates = { new RoadOfferDate { Date = date, VenueId = venue.Id, Fee = headline ? HeadlineFee(pick.Stage) : FestivalFee(pick.Stage.Kind), Travel = World.TravelCost(venue) + World.PapersCost(venue, date), Headline = headline } },
             };
             s.RoadOffers.Add(offer);
 

@@ -16,6 +16,10 @@ namespace BandCareer.Sim
         public bool DayOffBefore;
         /// <summary>This date's travel: the drive, the beds since the last date, the drive home on the last.</summary>
         public int Travel;
+        /// <summary>The papers for this country, paid at the tour's first date in it (touring abroad).</summary>
+        public int Papers;
+        /// <summary>That country's rule, at its first date; null elsewhere.</summary>
+        public BorderRule PapersRule;
         /// <summary>The venue the band would play, or null when nowhere will have it that night.</summary>
         public VenueDef Venue;
         /// <summary>That venue's answer, with the money.</summary>
@@ -34,6 +38,8 @@ namespace BandCareer.Sim
         public bool Promoter;
         public List<TourStop> Stops = new List<TourStop>();
         public int Travel;
+        /// <summary>Every country's papers on the tour.</summary>
+        public int Papers;
         public int Expected;
         public int MaxLoss;
         public int ExpectedCrowd;
@@ -77,6 +83,7 @@ namespace BandCareer.Sim
             CityDef prev = null;
             var prevDate = start;
             int run = 0;
+            var countries = new HashSet<string>();
             for (int i = 0; i < cityIds.Count; i++)
             {
                 var city = World.City.Elsewhere.FirstOrDefault(c => c.Id == cityIds[i]);
@@ -94,7 +101,16 @@ namespace BandCareer.Sim
                 bool last = i == cityIds.Count - 1;
                 int nights = (i == 0 ? 0 : stop.Date.DaysSince(prevDate)) + (last ? 1 : 0);
                 stop.Travel = World.TourLeg(prev, city, nights, last);
+                if (city.Venues.Count > 0 && countries.Add(city.Country ?? World.City.Country ?? "GB"))
+                {
+                    stop.PapersRule = World.Papers(city.Venues[0], stop.Date);
+                    stop.Papers = World.PapersCost(stop.PapersRule);
+                }
+
                 Choose(state, stop, promoter, venueAt != null && venueAt.TryGetValue(i, out var v) ? v : null);
+                int lead = stop.PapersRule?.LeadDays ?? 0;
+                if (stop.Problem == null && lead > 0 && stop.Date.DaysSince(state.Today) < lead)
+                    stop.Problem = "The papers for " + World.CountryName(city.Country) + " take " + lead + " days to come through.";
                 plan.Stops.Add(stop);
                 prev = city;
                 prevDate = stop.Date;
@@ -102,6 +118,7 @@ namespace BandCareer.Sim
 
             plan.Last = prevDate;
             plan.Travel = plan.Stops.Sum(s => s.Travel);
+            plan.Papers = plan.Stops.Sum(s => s.Papers);
             var judged = plan.Stops.Where(s => s.Answer?.Estimate != null).ToList();
             plan.Expected = judged.Sum(s => s.Answer.Estimate.Expected);
             plan.MaxLoss = judged.Sum(s => s.Answer.Estimate.MaxLoss);
@@ -112,7 +129,7 @@ namespace BandCareer.Sim
 
         private void Choose(CareerState state, TourStop stop, bool promoter, string wanted)
         {
-            var tour = new TourDate { Travel = stop.Travel };
+            var tour = new TourDate { Travel = stop.Travel + stop.Papers };
             var yes = new List<(VenueDef venue, BookingAnswer answer)>();
             bool anyFree = false;
             foreach (var venue in stop.City.Venues)
@@ -177,7 +194,7 @@ namespace BandCareer.Sim
             foreach (var stop in plan.Stops)
             {
                 bool backed = promoter && World.DealKind(stop.Venue) != DealKinds.Flat;
-                var o = RequestBooking(next, stop.Venue.Id, stop.Date, backed, null, null, new TourDate { Travel = stop.Travel });
+                var o = RequestBooking(next, stop.Venue.Id, stop.Date, backed, null, null, new TourDate { Travel = stop.Travel + stop.Papers });
                 if (!o.Value.Accepted)
                 {
                     result.Problem = stop.City.Name + " fell through, so nothing is booked.";

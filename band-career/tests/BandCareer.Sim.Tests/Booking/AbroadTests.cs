@@ -16,6 +16,7 @@ namespace BandCareer.Sim.Tests
             var w = WorldLoader.Load(Live("attributes.json"), Live("scenes.json"), Live("cities/london.json"), Live("tuning.json"), null,
                 Enumerable.Empty<LibrarySong>(), Live("publications.json"), null, null, Live("real_artists.json"), null, null, others);
             w.SetFestivals(FestivalFile.Parse(Live("festivals.json")));
+            w.Borders = BordersData.Parse(Live("borders.json"));
             return w;
         }
 
@@ -101,6 +102,62 @@ namespace BandCareer.Sim.Tests
             home.FansAway["manchester"] = w.Scenes.ToDictionary(x => x.Id, x => 300.0);
             Assert.That(c.FestivalReach(europe, hellfest) - alone, Is.GreaterThan(2 * (c.FestivalReach(home, hellfest) - alone)));
             Assert.That(c.FestivalReach(home, w.Festival("download")), Is.GreaterThan(c.FestivalReach(home, hellfest)), "the same metal crowd, but at home");
+        }
+
+        private static GameDate On(int year, int month, int day) => new GameDate((int) (new System.DateTime(year, month, day) - new System.DateTime(2001, 1, 1)).TotalDays);
+
+        [Test]
+        public void ThePapersFollowTheYears()
+        {
+            var w = LiveWorld();
+            var paris = C(w, "paris").Venues[0];
+            var prague = C(w, "prague").Venues[0];
+            Assert.That(w.Papers(C(w, "manchester").Venues[0], On(2022, 6, 1)), Is.Null, "none at home");
+            Assert.That(w.Papers(paris, On(2010, 6, 1)), Is.Null, "nothing to do in the EU before Brexit");
+            Assert.That(w.Papers(prague, On(2002, 6, 1)), Is.Null, "the Czech Republic let short artistic visits in");
+            var vienna = w.Borders.Rule("AT", new System.DateTime(2022, 6, 1));
+            Assert.That(vienna.WorkPermit && vienna.LeadDays > 0 && World.PapersCost(vienna) > 0, "Austria after Brexit");
+            var hungary = w.Borders.Rule("HU", new System.DateTime(2002, 6, 1));
+            Assert.That(World.PapersCost(hungary), Is.EqualTo(World.UnknownPermitCost), "a permit with no known fee");
+
+            Assert.That(w.Borders.Currency("FR", new System.DateTime(2001, 6, 1)).Code, Is.EqualTo("FRF"));
+            Assert.That(w.Borders.Currency("FR", new System.DateTime(2002, 6, 1)).Code, Is.EqualTo("EUR"));
+            Assert.That(w.Borders.Rate("FR", 2002), Is.InRange(1.4, 1.8));
+            Assert.That(w.Borders.Rate("FR", 2029), Is.EqualTo(w.Borders.Rate("FR", 2025)), "the last rate carries on");
+        }
+
+        [Test]
+        public void AFestivalAbroadAfterBrexitCarriesItsPapers()
+        {
+            var w = LiveWorld();
+            var f = w.Festivals.First(x => x.Country == "AT");
+            var stage = f.Stages[0].Venue;
+            var day = On(2022, 6, 18);
+            Assert.That(w.PapersCost(stage, day), Is.GreaterThan(0));
+            Assert.That(w.PapersCost(stage, On(2015, 6, 18)), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void SpainsPapersHoldUpATourBookedTooSoonIn2021()
+        {
+            var w = LiveWorld();
+            var c = new Career(w);
+            var s = c.CreateBand("Test", 3, On(2021, 3, 1), Enumerable.Empty<LibrarySong>());
+            foreach (var scene in w.Scenes) s.Fans[scene.Id] = new SceneFans { Casual = 300, Devoted = 40 };
+            string[] route = { "barcelona", "madrid" };
+            foreach (var id in route) s.FansAway[id] = w.Scenes.ToDictionary(x => x.Id, x => 300.0);
+            s.Funds = 20000;
+            var soon = c.PlanTour(s, s.Today.AddDays(Career.TourLeadMin + 1), route, false);
+            Assert.That(soon.Stops[0].Problem, Does.StartWith("The papers for Spain take"));
+            Assert.That(soon.Stops[0].Papers, Is.GreaterThan(0));
+            Assert.That(soon.Stops[1].Papers, Is.EqualTo(0), "paid once a country");
+            var later = c.PlanTour(s, s.Today.AddDays(60), route, false);
+            Assert.That(later.Stops[0].Problem, Is.Null.Or.Not.StartWith("The papers"));
+            Assert.That(later.Papers, Is.EqualTo(soon.Stops[0].Papers));
+
+            var dates = c.BookingDates(s, C(w, "madrid").Venues[0].Id);
+            int lead = w.Borders.Rule("ES", s.Today.Calendar).LeadDays;
+            Assert.That(dates.All(d => d.DaysSince(s.Today) >= lead), "a single date abroad waits for the papers too");
         }
 
         [Test]

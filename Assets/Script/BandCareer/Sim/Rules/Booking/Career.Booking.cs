@@ -49,8 +49,10 @@ namespace BandCareer.Sim
             var venue = Venue(venueId);
             double busy = Tuning.Tiers.BusyNightChance[venue.Tier - 1];
             var result = new List<GameDate>();
-            int from = state.Today.Day + World.LeadDaysMin(venue);
-            int to = state.Today.Day + World.LeadDaysMax(venue);
+            // Abroad, the papers have to come through first: the window starts once they could, and keeps its length.
+            int papers = World.Papers(venue, state.Today)?.LeadDays ?? 0;
+            int from = state.Today.Day + Math.Max(World.LeadDaysMin(venue), papers);
+            int to = state.Today.Day + World.LeadDaysMax(venue) + papers;
             for (int day = from; day <= to; day++)
                 if (DateFree(state, venueId, busy, day)) result.Add(new GameDate(day));
 
@@ -173,9 +175,9 @@ namespace BandCareer.Sim
                 double penalty = (wary ? Tuning.Resolution.BadGigAcceptPenalty : 0) + repPenalty;
                 var forecast = Attendance.Compute(World, state, venue, date, true);
                 answer.Forecast = forecast;
-                answer.Estimate = Deals.Estimate(World, next, OnTheRoad(promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), venue, tour), forecast);
+                answer.Estimate = Deals.Estimate(World, next, OnTheRoad(promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), venue, tour, date), forecast);
                 // T143: the promoter-backed figures beside the band's own, so a refusal for money shows the way it can still happen.
-                if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, OnTheRoad(Deals.Promoted(World, next, venue), venue, tour), forecast);
+                if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, OnTheRoad(Deals.Promoted(World, next, venue), venue, tour, date), forecast);
                 double baseNeed = share * venue.Capacity;
                 double need = (share + penalty) * venue.Capacity;
                 answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);
@@ -199,10 +201,15 @@ namespace BandCareer.Sim
             return answer;
         }
 
-        /// <summary>A tour date's deal carries that date's own travel in place of a there-and-back trip.</summary>
-        private VenueDeal OnTheRoad(VenueDeal deal, VenueDef venue, TourDate tour)
+        /// <summary>
+        /// A tour date's deal carries that date's own travel in place of a there-and-back trip (and the tour's papers, worked out
+        /// country by country); a single date abroad carries its papers.
+        /// </summary>
+        private VenueDeal OnTheRoad(VenueDeal deal, VenueDef venue, TourDate tour, GameDate date)
         {
-            if (tour != null && deal != null) deal.Costs += tour.Travel - World.TravelCost(venue);
+            if (deal == null) return null;
+            if (tour != null) deal.Costs += tour.Travel - World.TravelCost(venue);
+            else deal.Costs += World.PapersCost(venue, date);
             return deal;
         }
 

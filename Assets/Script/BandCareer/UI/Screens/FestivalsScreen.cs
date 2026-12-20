@@ -88,6 +88,8 @@ namespace BandCareer.Game.UI
             stack.Fact("Next", e == null ? "Not running" : Dates(e) + ", " + e.First.Calendar.Year);
             double km = world.RoadKm(f.Site);
             stack.Fact("Where", Place(f) + (km < 30 ? "" : ", " + CareerText.Number((int) (km / 10) * 10) + " km away"));
+            var papers = e == null || f.Stages.Count == 0 ? null : world.Papers(f.Stages[0].Venue, e.First);
+            if (papers != null) stack.Fact("Papers", CareerApp.Papers(papers));
             stack.Fact("Size", CareerText.Number(f.DailyAttendance) + " a day, " + f.Stages.Count + (f.Stages.Count == 1 ? " stage" : " stages"));
             if (f.Vibes.Count > 0) stack.Chips(f.Vibes.Select(v => (v.Replace('_', ' '), CareerTheme.Cyan)));
 
@@ -112,6 +114,8 @@ namespace BandCareer.Game.UI
                 foreach (var h in history)
                     stack.Fact(h.Year.ToString(CultureInfo.InvariantCulture), (f.Stage(h.StageId)?.Name ?? "") + ", " + CareerText.Crowd(h.Attendance, h.Capacity));
             }
+
+            if (papers?.Note != null) stack.Space(6f).Small(papers.Note);
 
             stack.Space(8f).Eyebrow("Who goes");
             double most = f.SceneMix.Values.DefaultIfEmpty(1).Max();

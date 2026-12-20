@@ -139,7 +139,9 @@ namespace BandCareer.Sim
             var venue = Venue(venueId);
             var booked = state.Bookings.FirstOrDefault(b => b.Status == BookingStatus.Booked && b.VenueId == venueId && b.Date == date);
             var forecast = Attendance.Compute(World, state, venue, date, true);
-            var estimate = Deals.Estimate(World, state, booked?.Deal ?? Deals.For(World, state, venue), forecast);
+            var fresh = booked == null ? Deals.For(World, state, venue) : null;
+            if (fresh != null) fresh.Costs += World.PapersCost(venue, date);
+            var estimate = Deals.Estimate(World, state, booked?.Deal ?? fresh, forecast);
             if (booked != null)
             {
                 estimate.Reserved = state.Commitments.Where(c => c.BookingId == booked.Id).Sum(c => c.Amount);

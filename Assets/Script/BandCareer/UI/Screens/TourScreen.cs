@@ -191,6 +191,7 @@ namespace BandCareer.Game.UI
             stack.Title(_plan.Stops.Count + (_plan.Stops.Count == 1 ? " date" : " dates") + ", " + _plan.DaysAway + " days away");
             stack.Fact("From", CareerApp.LongDate(_plan.Start)).Fact("To", CareerApp.LongDate(_plan.Last));
             stack.Fact("Travel and beds", CareerApp.Money(_plan.Travel));
+            if (_plan.Papers > 0) stack.Fact("Papers abroad", CareerApp.Money(_plan.Papers));
             stack.Fact("If it goes as expected", CareerText.Profit(_plan.Expected));
             stack.Fact("Costs set aside", CareerApp.Money(_plan.MaxLoss), _plan.MaxLoss > _plan.Available ? CareerTheme.Amber : (Color?) null);
             stack.Fact("Money available", CareerApp.Money(_plan.Available));
@@ -205,6 +206,7 @@ namespace BandCareer.Game.UI
                 if (stop.Problem != null)
                 {
                     stack.Body(stop.Problem, CareerTheme.Amber);
+                    if (stop.PapersRule?.Note != null) stack.Small(stop.PapersRule.Note);
                     return;
                 }
 
@@ -212,7 +214,11 @@ namespace BandCareer.Game.UI
                 stack.Fact("Venue", stop.Venue.Name + (stop.Choices.Count > 1 ? " (" + (stop.Choices.Count - 1) + " more would have you)" : ""));
                 stack.Fact("The drive", CareerText.Number((int) (stop.DriveKm / 10) * 10) + " km" + (i == _plan.Stops.Count - 1 ? ", then home" : ""));
                 stack.Fact("Travel and beds", CareerApp.Money(stop.Travel));
+                if (stop.PapersRule != null) stack.Fact("Papers", CareerApp.Papers(stop.PapersRule));
+                string money = CareerApp.Exchange(stop.City.Country, stop.Date);
+                if (money != null) stack.Fact("Their money", money);
                 CareerText.Estimate(stack, stop.Answer.Estimate, stop.Venue);
+                if (stop.PapersRule?.Note != null) stack.Small(stop.PapersRule.Note);
             }
             else if (SelectedCity is CityDef c)
             {

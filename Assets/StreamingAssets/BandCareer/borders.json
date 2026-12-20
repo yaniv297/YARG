@@ -1,0 +1,2585 @@
+{
+  "van": [
+    {
+      "from": "2001-01-01",
+      "to": "2020-12-31",
+      "maxStopsPerTrip": null,
+      "note": null
+    },
+    {
+      "from": "2021-01-01",
+      "to": null,
+      "maxStopsPerTrip": null,
+      "note": "Keep the band and its own gear together in the van, as freight only touring has different limits.",
+      "unsure": "UK government guidance and parliamentary clarification in 2022 distinguish own-account splitter vans carrying musicians and equipment from haulage-only tours under the Trade and Cooperation Agreement. No freight cabotage stop cap is modelled for the stated passenger-and-own-gear van; classification and local transport rules can differ. This dataset models a few continuous club or festival dates per country with UK-based crew, ordinary accompanied instruments and no merchandise. It omits exceptional pandemic closures, CITES, tax, insurance and separate social-security certificates. Exchange-rate estimates use the Bundesbank ECB annual euro reference tables, with official fixed conversions for legacy euro currencies, and national central-bank series for Iceland and Serbia. Future rules are carried forward unless a confirmed change is available; ETIAS was not yet operational as of December 2026 and the new fee and launch date are not assumed."
+    }
+  ],
+  "countries": {
+    "IE": {
+      "name": "Ireland",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "No work papers needed, but keep a gear list for customs."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "IEP",
+          "symbol": "£",
+          "name": "Irish pound"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 1.2664,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "FR": {
+      "name": "France",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "For a short cultural tour, carry your gig contracts and gear list."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "FRF",
+          "symbol": "F",
+          "name": "French franc"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 10.55,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "BE": {
+      "name": "Belgium",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": true,
+          "permitCostGBP": 0,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "The promoter should sort permission for gigs in Flanders, as Brussels and Wallonia are easier.",
+          "unsure": "Flanders generally exempts internationally renowned artists and essential crew for short engagements, not necessarily a small band; Brussels and Wallonia have broader exemptions. The ordinary employment authorisation is generally free, but timing is an estimate."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "BEF",
+          "symbol": "fr",
+          "name": "Belgian franc"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 64.87,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "NL": {
+      "name": "Netherlands",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Short tours are fine without a work permit, but bring your contracts.",
+          "unsure": "The artist exemption is for occasional work of no more than six continuous weeks within a thirteen-week period; essential crew should travel with the artists."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "NLG",
+          "symbol": "ƒ",
+          "name": "Dutch guilder"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 3.5437,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "LU": {
+      "name": "Luxembourg",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Bring the promoter booking and gear list, with no work permit needed for a short entertainment tour.",
+          "unsure": "The exemption is for short entertainment engagements, not ordinary employment."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "LUF",
+          "symbol": "fr",
+          "name": "Luxembourg franc"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 64.87,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "DE": {
+      "name": "Germany",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Carry the gig contracts and gear list, as a short artistic tour needs no work permit.",
+          "unsure": "The German short artistic-performance exemption includes accompanying auxiliary personnel but is subject to activity and duration conditions."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "DEM",
+          "symbol": "DM",
+          "name": "Deutsche Mark"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 3.1451,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "DK": {
+      "name": "Denmark",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Get the organiser to confirm you are booked as a featured live act.",
+          "unsure": "Short artist and essential crew exemptions depend on being a significant artistic event; the usual short exemption is up to fourteen days. Ordinary bar background music may not qualify."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "DKK",
+          "symbol": "kr",
+          "name": "Danish krone"
+        }
+      ],
+      "perPound": {
+        "2001": 11.98,
+        "2002": 11.82,
+        "2003": 10.74,
+        "2004": 10.96,
+        "2005": 10.9,
+        "2006": 10.94,
+        "2007": 10.89,
+        "2008": 9.3635,
+        "2009": 8.3577,
+        "2010": 8.6815,
+        "2011": 8.5848,
+        "2012": 9.1799,
+        "2013": 8.7816,
+        "2014": 9.2478,
+        "2015": 10.28,
+        "2016": 9.0853,
+        "2017": 8.4851,
+        "2018": 8.4245,
+        "2019": 8.5058,
+        "2020": 8.3783,
+        "2021": 8.6517,
+        "2022": 8.7241,
+        "2023": 8.5663,
+        "2024": 8.8102,
+        "2025": 8.7109
+      }
+    },
+    "SE": {
+      "name": "Sweden",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Get the established organiser to send an invitation and keep the visit under a fortnight.",
+          "unsure": "The exemption is fourteen days in a twelve-month period for artists, technicians and tour staff invited by an established organiser."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "SEK",
+          "symbol": "kr",
+          "name": "Swedish krona"
+        }
+      ],
+      "perPound": {
+        "2001": 14.88,
+        "2002": 14.57,
+        "2003": 13.19,
+        "2004": 13.44,
+        "2005": 13.57,
+        "2006": 13.57,
+        "2007": 13.52,
+        "2008": 12.08,
+        "2009": 11.92,
+        "2010": 11.12,
+        "2011": 10.4,
+        "2012": 10.73,
+        "2013": 10.19,
+        "2014": 11.29,
+        "2015": 12.86,
+        "2016": 11.55,
+        "2017": 10.99,
+        "2018": 11.6,
+        "2019": 12.06,
+        "2020": 11.78,
+        "2021": 11.8,
+        "2022": 12.46,
+        "2023": 13.2,
+        "2024": 13.5,
+        "2025": 12.92
+      }
+    },
+    "NO": {
+      "name": "Norway",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "List your gear for temporary customs admission.",
+          "unsure": "Norway was outside the EU customs union even before Brexit; temporary admission without a carnet is assumed for accompanied instruments."
+        },
+        {
+          "from": "2021-01-01",
+          "to": "2022-11-30",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Tell the police about the gigs in writing and keep the visit under a fortnight.",
+          "unsure": "The general artist and necessary-support exemption was fourteen days per calendar year; submit written notice before beginning the engagement."
+        },
+        {
+          "from": "2022-12-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Send written notice to the local police before entering and carry the gig contracts.",
+          "unsure": "Norwegian immigration regulation section 1-1B took effect on 1 December 2022: up to ninety days in 180 for UK-based performers and crew, not direct Norwegian employment."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "NOK",
+          "symbol": "kr",
+          "name": "Norwegian krone"
+        }
+      ],
+      "perPound": {
+        "2001": 12.94,
+        "2002": 11.94,
+        "2003": 11.57,
+        "2004": 12.33,
+        "2005": 11.71,
+        "2006": 11.8,
+        "2007": 11.71,
+        "2008": 10.33,
+        "2009": 9.7962,
+        "2010": 9.3308,
+        "2011": 8.9798,
+        "2012": 9.2186,
+        "2013": 9.1924,
+        "2014": 10.36,
+        "2015": 12.33,
+        "2016": 11.34,
+        "2017": 10.64,
+        "2018": 10.85,
+        "2019": 11.22,
+        "2020": 12.05,
+        "2021": 11.82,
+        "2022": 11.85,
+        "2023": 13.14,
+        "2024": 13.74,
+        "2025": 13.68
+      }
+    },
+    "FI": {
+      "name": "Finland",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Get the signed gig contracts and bring them with the gear list.",
+          "unsure": "Professional artists and supporting personnel may work for up to ninety days on an invitation or contract."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "FIM",
+          "symbol": "mk",
+          "name": "Finnish markka"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 9.561,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "IS": {
+      "name": "Iceland",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Declare the gear for temporary customs admission."
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Notify the labour authorities before the gigs and keep the contracts handy.",
+          "unsure": "Short-term artistic exemption up to ninety days per calendar year, with notice in advance; instrumental performers in catering establishments can fall outside it."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "ISK",
+          "symbol": "kr",
+          "name": "Icelandic króna"
+        }
+      ],
+      "perPound": {
+        "2001": 140.4,
+        "2002": 136.8,
+        "2003": 125.1,
+        "2004": 128.1,
+        "2005": 114.0,
+        "2006": 128.4,
+        "2007": 127.8,
+        "2008": 159.0,
+        "2009": 193.4,
+        "2010": 188.4,
+        "2011": 186.5,
+        "2012": 198.6,
+        "2013": 191.7,
+        "2014": 192.6,
+        "2015": 202.1,
+        "2016": 163.8,
+        "2017": 137.45,
+        "2018": 144.35,
+        "2019": 156.49,
+        "2020": 173.59,
+        "2021": 174.71,
+        "2022": 166.9,
+        "2023": 171.46,
+        "2024": 176.4,
+        "2025": 168.9
+      },
+      "unsure": "Annual GBP/ISK figures are approximate official quotations; historical capital controls affected access to foreign currency, especially from 2008."
+    },
+    "AT": {
+      "name": "Austria",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": "2024-06-10",
+          "workPermit": true,
+          "permitCostGBP": 344,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Independent bookings may need short work visas, but the promoter can notify the authorities for qualifying one off gigs.",
+          "unsure": "Dependent artists can be exempt for one day or up to four weeks in an artistic production, with employer notification; independent/self-employed performers may require a gainful-activity Visa C. This is a conservative paid-tour assumption; visa fees and lead time are estimates."
+        },
+        {
+          "from": "2024-06-11",
+          "to": null,
+          "workPermit": true,
+          "permitCostGBP": 381,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Independent bookings may need short work visas, but the promoter can notify the authorities for qualifying one off gigs.",
+          "unsure": "Models the general Schengen visa fee change, although the exact gainful-activity tariff and service charges can differ; the promoter notification route may be free."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "ATS",
+          "symbol": "S",
+          "name": "Austrian schilling"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 22.13,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "CH": {
+      "name": "Switzerland",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2002-05-31",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to arrange the performance papers and declare the gear.",
+          "unsure": "Pre-2002 artist authorisation rules and historical fees could not be verified; conservative placeholder."
+        },
+        {
+          "from": "2002-06-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Carry your gear list and check whether the promoter needs to notify the authorities.",
+          "unsure": "EU-Swiss free movement agreement took effect in June 2002; later short service notification rules generally exempt the first eight working days per calendar year. Exact implementation dates before 2004 are uncertain."
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 8,
+          "carnet": false,
+          "note": "For longer runs, send the service notification ahead of the gigs and carry a gear list.",
+          "unsure": "UK-Swiss Services Mobility Agreement allows short services up to ninety days per year, with notification normally required if working more than eight days and typically eight days in advance. The first eight days generally need no notification; the arrangement is currently time-limited, and 2030 is an assumed continuation."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "CHF",
+          "symbol": "CHF",
+          "name": "Swiss franc"
+        }
+      ],
+      "perPound": {
+        "2001": 2.429,
+        "2002": 2.3329,
+        "2003": 2.1983,
+        "2004": 2.2748,
+        "2005": 2.2643,
+        "2006": 2.3072,
+        "2007": 2.4004,
+        "2008": 1.9935,
+        "2009": 1.6948,
+        "2010": 1.609,
+        "2011": 1.4202,
+        "2012": 1.4864,
+        "2013": 1.4496,
+        "2014": 1.5067,
+        "2015": 1.4713,
+        "2016": 1.3304,
+        "2017": 1.2681,
+        "2018": 1.3055,
+        "2019": 1.2673,
+        "2020": 1.2032,
+        "2021": 1.2577,
+        "2022": 1.1782,
+        "2023": 1.1173,
+        "2024": 1.1252,
+        "2025": 1.0936
+      }
+    },
+    "ES": {
+      "name": "Spain",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": "2021-11-13",
+          "workPermit": true,
+          "permitCostGBP": 344,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Apply for short performance visas for everyone before setting off.",
+          "unsure": "Before November 2021, performers needed the relevant work-authorisation-exempt visa route; the five-person fee and processing time are rough proxies, not verified Spanish consular tariffs."
+        },
+        {
+          "from": "2021-11-14",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 41,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "No short tour work visa now, but get the foreigner identity numbers and bring your contracts and insurance.",
+          "unsure": "Order PCM/1238/2021 exempted qualifying artists and accompanying technical staff for short stays; five NIE applications at ISM’s indicative £8.15 tariff. The exact historical pound cost fluctuates."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "ESP",
+          "symbol": "₧",
+          "name": "Spanish peseta"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 267.56,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "PT": {
+      "name": "Portugal",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": "2024-06-10",
+          "workPermit": true,
+          "permitCostGBP": 344,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter about short performance visas before you travel.",
+          "unsure": "Early post-Brexit industry guidance treated paid engagements as needing a visa; evidence is inconsistent for UK-paid visiting acts. Five-person visa fee and lead time are estimated."
+        },
+        {
+          "from": "2024-06-11",
+          "to": "2025-03-30",
+          "workPermit": true,
+          "permitCostGBP": 381,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter about short performance visas before you travel.",
+          "unsure": "General Schengen visa fee proxy; the exact Portuguese paid-performance category and exemption for visiting UK service providers were not consistently described."
+        },
+        {
+          "from": "2025-03-31",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Carry the contracts and check the promoter is not employing you directly.",
+          "unsure": "By March 2025 industry guidance stated a visa is not required unless directly employed and paid in Portugal; the exact date that interpretation first applied is unverified, so this is a guidance milestone rather than a proven legal change."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "PTE",
+          "symbol": "$",
+          "name": "Portuguese escudo"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 322.39,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "IT": {
+      "name": "Italy",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Report your arrival within three working days and keep the gig contracts handy.",
+          "unsure": "The Italian embassy and ISM described visa-free paid visits of fewer than ninety days under reciprocity in 2021; a declaration of presence is required. Italian guidance also mentions a residence-permit obligation for paid work, so the precise procedure and fee for a short tour should be confirmed with the promoter."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "ITL",
+          "symbol": "₤",
+          "name": "Italian lira"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 3113.63,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "CZ": {
+      "name": "Czechia",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2004-04-30",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Keep the dates short and declare the gear at customs.",
+          "unsure": "Czech Employment Act 1/1991 section 2d, as amended by Act 167/1999, exempted artists and short commercial service providers for seven consecutive or thirty annual days; confirm crew classification."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Keep the gigs to a week at a time and bring the contracts.",
+          "unsure": "Short work exemption usually covers artistic activity up to seven consecutive or thirty total days in a calendar year; crew coverage should be confirmed."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "CZK",
+          "symbol": "Kč",
+          "name": "Czech koruna"
+        }
+      ],
+      "perPound": {
+        "2001": 54.78,
+        "2002": 48.99,
+        "2003": 46.02,
+        "2004": 46.99,
+        "2005": 43.55,
+        "2006": 41.57,
+        "2007": 40.57,
+        "2008": 31.33,
+        "2009": 29.67,
+        "2010": 29.47,
+        "2011": 28.33,
+        "2012": 31.01,
+        "2013": 30.59,
+        "2014": 34.16,
+        "2015": 37.58,
+        "2016": 32.99,
+        "2017": 30.03,
+        "2018": 28.99,
+        "2019": 29.24,
+        "2020": 29.73,
+        "2021": 29.83,
+        "2022": 28.81,
+        "2023": 27.6,
+        "2024": 29.67,
+        "2025": 28.81
+      }
+    },
+    "PL": {
+      "name": "Poland",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to arrange the performance papers and declare your gear.",
+          "unsure": "A 1996 artistic employment regulation applied, but the exact short-tour fees and crew exemption could not be confirmed."
+        },
+        {
+          "from": "2002-01-01",
+          "to": "2004-04-30",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Keep the tour under a month and declare the gear at customs.",
+          "unsure": "The 2001 regulation effective in 2002 exempted artistic work for up to thirty days annually; the essential crew position is uncertain."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Bring your booking contracts and keep the performances within the short artist exemption.",
+          "unsure": "Artist exemption is thirty days per calendar year; check that the crew member qualifies separately."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "PLN",
+          "symbol": "zł",
+          "name": "Polish złoty"
+        }
+      ],
+      "perPound": {
+        "2001": 5.9049,
+        "2002": 6.1342,
+        "2003": 6.3579,
+        "2004": 6.6702,
+        "2005": 5.8833,
+        "2006": 5.7147,
+        "2007": 5.529,
+        "2008": 4.4106,
+        "2009": 4.8573,
+        "2010": 4.6567,
+        "2011": 4.7479,
+        "2012": 5.1608,
+        "2013": 4.9425,
+        "2014": 5.1907,
+        "2015": 5.7645,
+        "2016": 5.3244,
+        "2017": 4.8559,
+        "2018": 4.8168,
+        "2019": 4.896,
+        "2020": 4.9938,
+        "2021": 5.3108,
+        "2022": 5.4952,
+        "2023": 5.222,
+        "2024": 5.0859,
+        "2025": 4.9484
+      }
+    },
+    "SK": {
+      "name": "Slovakia",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2004-04-30",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Have the promoter notify the authorities and make sure your stay is reported.",
+          "unsure": "Short artist exemption up to thirty days annually; employer reporting and registration of stay within three days may apply, often handled by accommodation."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2008-12-31",
+          "code": "SKK",
+          "symbol": "Sk",
+          "name": "Slovak koruna"
+        },
+        {
+          "from": "2009-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 69.63,
+        "2002": 67.89,
+        "2003": 59.96,
+        "2004": 58.97,
+        "2005": 56.45,
+        "2006": 54.62,
+        "2007": 49.35,
+        "2008": 39.26,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "HU": {
+      "name": "Hungary",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2004-04-30",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Keep the paid gigs within ten working days and have the promoter confirm the crew is covered.",
+          "unsure": "Short artist exemption is commonly described as ten working days per calendar year; essential crew and notification should be confirmed."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "HUF",
+          "symbol": "Ft",
+          "name": "Hungarian forint"
+        }
+      ],
+      "perPound": {
+        "2001": 412.61,
+        "2002": 386.37,
+        "2003": 366.51,
+        "2004": 370.82,
+        "2005": 362.75,
+        "2006": 387.63,
+        "2007": 367.29,
+        "2008": 315.86,
+        "2009": 314.65,
+        "2010": 321.13,
+        "2011": 321.9,
+        "2012": 356.72,
+        "2013": 349.56,
+        "2014": 382.96,
+        "2015": 427.09,
+        "2016": 380.05,
+        "2017": 352.69,
+        "2018": 360.45,
+        "2019": 370.6,
+        "2020": 394.8,
+        "2021": 417.08,
+        "2022": 458.85,
+        "2023": 439.01,
+        "2024": 466.92,
+        "2025": 464.26
+      }
+    },
+    "SI": {
+      "name": "Slovenia",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2004-04-30",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Bring the cultural booking contracts and declare your gear for temporary admission.",
+          "unsure": "Slovenian Employment and Work of Foreigners Act, Official Gazette 66/2000, Article 3(2)(13), explicitly exempted visiting musical artists and accompanying technical staff; customs requirements separate."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Carry your booking contracts and gear list for the short tour.",
+          "unsure": "Short cultural and creative work exemption includes relevant technical staff; verify promoter registration if providing services."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2006-12-31",
+          "code": "SIT",
+          "symbol": "SIT",
+          "name": "Slovenian tolar"
+        },
+        {
+          "from": "2007-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 350.52,
+        "2002": 359.36,
+        "2003": 337.94,
+        "2004": 352.29,
+        "2005": 350.35,
+        "2006": 351.45,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "HR": {
+      "name": "Croatia",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2008-12-31",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2009-01-01",
+          "to": "2013-06-30",
+          "workPermit": false,
+          "permitCostGBP": null,
+          "leadDays": 7,
+          "carnet": false,
+          "note": "Ask the promoter to arrange the short work registration certificate and declare your gear.",
+          "unsure": "Work registration for artists and technical staff is documented in Croatian legislation by 2009; exact commencement date and historical fees are unverified. The date is a provisional year-level marker."
+        },
+        {
+          "from": "2013-07-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": "2025-03-14",
+          "workPermit": false,
+          "permitCostGBP": 60,
+          "leadDays": 7,
+          "carnet": false,
+          "note": "Get the promoter to arrange short work registration certificates for everyone.",
+          "unsure": "A work registration certificate rather than a regular work permit applied to short performers and technical staff; the HRK 105 per-person fee reported in 2022 is used as a proxy, and lead time is estimated."
+        },
+        {
+          "from": "2025-03-15",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Bring the booking contracts, as the short artist registration certificate is no longer needed.",
+          "unsure": "Croatian Act NN 40/2025 was published on 7 March and took effect eight days later; Article 23 exempts qualifying OECD artists and technical crew."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2022-12-31",
+          "code": "HRK",
+          "symbol": "kn",
+          "name": "Croatian kuna"
+        },
+        {
+          "from": "2023-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 12.03,
+        "2002": 11.79,
+        "2003": 10.94,
+        "2004": 11.05,
+        "2005": 10.82,
+        "2006": 10.74,
+        "2007": 10.72,
+        "2008": 9.0721,
+        "2009": 8.2385,
+        "2010": 8.497,
+        "2011": 8.5715,
+        "2012": 9.2761,
+        "2013": 8.9238,
+        "2014": 9.4706,
+        "2015": 10.49,
+        "2016": 9.1928,
+        "2017": 8.5137,
+        "2018": 8.3849,
+        "2019": 8.451,
+        "2020": 8.473,
+        "2021": 8.758,
+        "2022": 8.8359,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "RS": {
+      "name": "Serbia",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2014-12-03",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check the paid performance papers and declare your gear.",
+          "unsure": "Pre-2014 short artistic work rules, fees, and timing could not be established; conservative placeholder. The state and currency codes changed without a redenomination."
+        },
+        {
+          "from": "2014-12-04",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Bring the organiser contracts and declare your gear for temporary admission.",
+          "unsure": "Employment of Foreigners Act Article 3 provides an exemption for qualifying artistic events and essential staff; approved organiser and duration conditions apply. Earlier exemption history and exact first effective date are uncertain; check whether temporary admission without a carnet is available at the intended crossing."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2003-02-03",
+          "code": "YUM",
+          "symbol": "дин.",
+          "name": "Yugoslav dinar"
+        },
+        {
+          "from": "2003-02-04",
+          "to": "2006-10-24",
+          "code": "CSD",
+          "symbol": "дин.",
+          "name": "Serbian dinar"
+        },
+        {
+          "from": "2006-10-25",
+          "to": null,
+          "code": "RSD",
+          "symbol": "дин.",
+          "name": "Serbian dinar"
+        }
+      ],
+      "perPound": {
+        "2001": 98.0,
+        "2002": 96.48,
+        "2003": 94.05,
+        "2004": 107.07,
+        "2005": 121.33,
+        "2006": 123.33,
+        "2007": 116.84,
+        "2008": 102.25,
+        "2009": 105.5,
+        "2010": 120.28,
+        "2011": 117.49,
+        "2012": 139.62,
+        "2013": 133.18,
+        "2014": 145.64,
+        "2015": 166.42,
+        "2016": 150.43,
+        "2017": 138.38,
+        "2018": 133.64,
+        "2019": 134.34,
+        "2020": 132.12,
+        "2021": 136.82,
+        "2022": 137.72,
+        "2023": 134.85,
+        "2024": 138.31,
+        "2025": 136.75
+      },
+      "unsure": "The 2001 dinar annual average is an approximate GBP cross-rate; later years use National Bank of Serbia annual averages. ISO currency code changes did not alter the unit."
+    },
+    "RO": {
+      "name": "Romania",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2006-12-31",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2007-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Carry the cultural event booking and gear list, with no short artist work visa needed.",
+          "unsure": "A cultural/artist short-stay route does not generally require work authorisation for these engagements; local promoter and crew conditions should be checked."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2005-06-30",
+          "code": "ROL",
+          "symbol": "lei",
+          "name": "Romanian leu (old)"
+        },
+        {
+          "from": "2005-07-01",
+          "to": null,
+          "code": "RON",
+          "symbol": "lei",
+          "name": "Romanian leu"
+        }
+      ],
+      "perPound": {
+        "2001": 41815.81,
+        "2002": 49727.27,
+        "2003": 54265.24,
+        "2004": 59691.16,
+        "2005": 5.2953,
+        "2006": 5.1718,
+        "2007": 4.8737,
+        "2008": 4.6248,
+        "2009": 4.7589,
+        "2010": 4.9102,
+        "2011": 4.8844,
+        "2012": 5.4994,
+        "2013": 5.2034,
+        "2014": 5.5125,
+        "2015": 6.1245,
+        "2016": 5.4796,
+        "2017": 5.2115,
+        "2018": 5.2605,
+        "2019": 5.4061,
+        "2020": 5.4381,
+        "2021": 5.7253,
+        "2022": 5.7828,
+        "2023": 5.6872,
+        "2024": 5.8758,
+        "2025": 5.8852
+      }
+    },
+    "BG": {
+      "name": "Bulgaria",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2006-12-31",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2007-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Have the promoter check whether the short cultural engagement needs registering.",
+          "unsure": "Qualifying artists are exempt for short engagements, but registration with the employment agency may be required; crew and filing timing depend on the arrangement."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2025-12-31",
+          "code": "BGN",
+          "symbol": "лв",
+          "name": "Bulgarian lev"
+        },
+        {
+          "from": "2026-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 3.1451,
+        "2002": 3.1103,
+        "2003": 2.8264,
+        "2004": 2.8819,
+        "2005": 2.8602,
+        "2006": 2.8689,
+        "2007": 2.858,
+        "2008": 2.4562,
+        "2009": 2.1952,
+        "2010": 2.2799,
+        "2011": 2.2536,
+        "2012": 2.412,
+        "2013": 2.303,
+        "2014": 2.4262,
+        "2015": 2.6946,
+        "2016": 2.3867,
+        "2017": 2.231,
+        "2018": 2.2107,
+        "2019": 2.2282,
+        "2020": 2.1983,
+        "2021": 2.2753,
+        "2022": 2.2935,
+        "2023": 2.2486,
+        "2024": 2.3102,
+        "2025": 2.2827
+      },
+      "unsure": "Bulgaria adopted the euro on 1 January 2026. The frozen 2025 BGN rate must be divided by 1.95583 when used after that date, or use the shared 2025 EUR rate; do not reuse the lev number as euros."
+    },
+    "GR": {
+      "name": "Greece",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": "2022-06-12",
+          "workPermit": true,
+          "permitCostGBP": 344,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Get the promoter to arrange the short performance visas before the tour.",
+          "unsure": "Paid Greek engagements generally need the relevant visa; EUR 80 per person is a short-stay fee proxy, and work-entry categories and processing times vary."
+        },
+        {
+          "from": "2022-06-13",
+          "to": "2024-06-10",
+          "workPermit": true,
+          "permitCostGBP": 344,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Apply for performance visas for paid local gigs, even though some single shows are exempt.",
+          "unsure": "The exemption for a single event is conditional on no Greek-source remuneration or dependent employment and insurance. Annual renewals are not material to this paid local multi-gig model; fee and lead time are estimates."
+        },
+        {
+          "from": "2024-06-11",
+          "to": null,
+          "workPermit": true,
+          "permitCostGBP": 381,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Apply for performance visas for paid local gigs, even though some single shows are exempt.",
+          "unsure": "General Schengen fee proxy, not a verified Greek artist-specific tariff. The one-show waiver has been renewed periodically and may lapse; it does not cover this assumed paid local tour."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2001-12-31",
+          "code": "GRD",
+          "symbol": "₯",
+          "name": "Greek drachma"
+        },
+        {
+          "from": "2002-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 547.94,
+        "2002": 1.5903,
+        "2003": 1.4451,
+        "2004": 1.4735,
+        "2005": 1.4624,
+        "2006": 1.4669,
+        "2007": 1.4613,
+        "2008": 1.2558,
+        "2009": 1.1224,
+        "2010": 1.1657,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "TR": {
+      "name": "Turkey",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2003-09-05",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check performance permission and declare the gear.",
+          "unsure": "The pre-2003 paid artistic work authorisation and fee could not be established; conservative placeholder."
+        },
+        {
+          "from": "2003-09-06",
+          "to": "2022-02-01",
+          "workPermit": false,
+          "permitCostGBP": null,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Ask the promoter to confirm the short artist exemption and arrange any entry papers.",
+          "unsure": "The 2003 employment regulation exempted artistic activity of under a month, with notice requirements; paid-performance entry visa requirements and historical fees, especially for crew, are not fully verified; temporary admission without an ATA carnet is assumed but should be checked locally."
+        },
+        {
+          "from": "2022-02-02",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Apply for the short work exemption certificates and declare the gear at customs.",
+          "unsure": "International Labour Force Regulation provides a work-permit exemption for short cultural and artistic activity; digital certificates may be free for short stays, printed documents and a separate entry visa may carry charges. Timing estimated. Confirm the crew and customs procedure."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2004-12-31",
+          "code": "TRL",
+          "symbol": "₤",
+          "name": "Turkish lira (old)"
+        },
+        {
+          "from": "2005-01-01",
+          "to": "2008-12-31",
+          "code": "TRY",
+          "symbol": "YTL",
+          "name": "New Turkish lira"
+        },
+        {
+          "from": "2009-01-01",
+          "to": null,
+          "code": "TRY",
+          "symbol": "₺",
+          "name": "Turkish lira"
+        }
+      ],
+      "perPound": {
+        "2001": 1772757.97,
+        "2002": 2289458.2,
+        "2003": 2449242.04,
+        "2004": 2618471.69,
+        "2005": 2.4526,
+        "2006": 2.6535,
+        "2007": 2.6105,
+        "2008": 2.3941,
+        "2009": 2.4279,
+        "2010": 2.3274,
+        "2011": 2.6937,
+        "2012": 2.8531,
+        "2013": 2.9832,
+        "2014": 3.6055,
+        "2015": 4.1683,
+        "2016": 4.0798,
+        "2017": 4.7003,
+        "2018": 6.4515,
+        "2019": 7.2431,
+        "2020": 9.0533,
+        "2021": 12.23,
+        "2022": 20.41,
+        "2023": 29.62,
+        "2024": 42.02,
+        "2025": 52.31
+      }
+    },
+    "EE": {
+      "name": "Estonia",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2004-04-30",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Keep the gigs within five days or have the promoter check short work registration.",
+          "unsure": "The general short work exemption was five days within thirty days in ISM’s March 2022 guide; longer visits needed registration, then EUR 48 online or EUR 55 in person per worker. Special performing arts institutions may qualify for broader exemptions; later fees and changes are not fully established."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2010-12-31",
+          "code": "EEK",
+          "symbol": "kr",
+          "name": "Estonian kroon"
+        },
+        {
+          "from": "2011-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 25.16,
+        "2002": 24.88,
+        "2003": 22.61,
+        "2004": 23.06,
+        "2005": 22.88,
+        "2006": 22.95,
+        "2007": 22.86,
+        "2008": 19.65,
+        "2009": 17.56,
+        "2010": 18.24,
+        "2011": 1.1522,
+        "2012": 1.2332,
+        "2013": 1.1775,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "LV": {
+      "name": "Latvia",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2003-08-05",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2003-08-06",
+          "to": "2004-04-30",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Keep the visit under a fortnight and declare your gear at customs.",
+          "unsure": "Latvian amendment to the Immigration Law of 8 July 2003 explicitly exempted touring musicians and administrative or technical staff up to fourteen days. Whether the same exemption existed under the previous law is unclear."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Keep the gigs within a fortnight and carry the booking contracts.",
+          "unsure": "The exemption covers short visiting artistic engagements and support crew up to fourteen days."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2013-12-31",
+          "code": "LVL",
+          "symbol": "Ls",
+          "name": "Latvian lats"
+        },
+        {
+          "from": "2014-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 0.9007,
+        "2002": 0.9239,
+        "2003": 0.9259,
+        "2004": 0.9802,
+        "2005": 1.0181,
+        "2006": 1.0212,
+        "2007": 1.023,
+        "2008": 0.8825,
+        "2009": 0.7921,
+        "2010": 0.8261,
+        "2011": 0.8138,
+        "2012": 0.8599,
+        "2013": 0.826,
+        "2014": 1.2405,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "LT": {
+      "name": "Lithuania",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2004-04-30",
+          "workPermit": true,
+          "permitCostGBP": null,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Ask the promoter to check paid performance permits and declare the gear at customs.",
+          "unsure": "The short paid-performance and crew exemptions in force before EU accession could not be established reliably; the requirement is a conservative placeholder, with an unknown fee and a thirty-day planning estimate."
+        },
+        {
+          "from": "2004-05-01",
+          "to": "2020-12-31",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": null
+        },
+        {
+          "from": "2021-01-01",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "Carry the booking contracts and gear list for your short visit.",
+          "unsure": "British nationals have been described in touring guidance as eligible for short lawful activities without a work permit; confirm application of later immigration reforms to paid touring and essential crew."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": "2014-12-31",
+          "code": "LTL",
+          "symbol": "Lt",
+          "name": "Lithuanian litas"
+        },
+        {
+          "from": "2015-01-01",
+          "to": null,
+          "code": "EUR",
+          "symbol": "€",
+          "name": "euro"
+        }
+      ],
+      "perPound": {
+        "2001": 5.7605,
+        "2002": 5.5013,
+        "2003": 4.9895,
+        "2004": 5.0878,
+        "2005": 5.0494,
+        "2006": 5.0648,
+        "2007": 5.0454,
+        "2008": 4.3362,
+        "2009": 3.8755,
+        "2010": 4.025,
+        "2011": 3.9784,
+        "2012": 4.2581,
+        "2013": 4.0657,
+        "2014": 4.2832,
+        "2015": 1.3777,
+        "2016": 1.2203,
+        "2017": 1.1407,
+        "2018": 1.1303,
+        "2019": 1.1393,
+        "2020": 1.124,
+        "2021": 1.1633,
+        "2022": 1.1727,
+        "2023": 1.1497,
+        "2024": 1.1812,
+        "2025": 1.1671
+      }
+    },
+    "IL": {
+      "name": "Israel",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2024-12-31",
+          "workPermit": true,
+          "permitCostGBP": 165,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Have the local organiser arrange visiting artist visas for the whole group.",
+          "unsure": "Historical tariff not verified. The amount uses the documented recent B/1 artist visa tariff of about ILS 200 per person converted at the 2001 average as a rough proxy, not an observed historical fee; lead time estimated."
+        },
+        {
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "workPermit": true,
+          "permitCostGBP": 220,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Have the local organiser arrange visiting artist visas for the whole group.",
+          "unsure": "The short artist visa route involves the local organiser and cultural approval; five times approximately ILS 200. Consular charges may differ, and the processing time is estimated."
+        },
+        {
+          "from": "2026-01-01",
+          "to": null,
+          "workPermit": true,
+          "permitCostGBP": 226,
+          "leadDays": 30,
+          "carnet": false,
+          "note": "Have the local organiser arrange visiting artist visas for the whole group.",
+          "unsure": "Estimated using the ILS 205 tariff and frozen 2025 exchange rate; the visa category, local agency charges and timing should be checked."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "ILS",
+          "symbol": "₪",
+          "name": "Israeli new shekel"
+        }
+      ],
+      "perPound": {
+        "2001": 6.0579,
+        "2002": 7.1243,
+        "2003": 7.4192,
+        "2004": 8.2082,
+        "2005": 8.1613,
+        "2006": 8.2027,
+        "2007": 8.2237,
+        "2008": 6.6008,
+        "2009": 6.136,
+        "2010": 5.7653,
+        "2011": 5.7352,
+        "2012": 6.109,
+        "2013": 5.6459,
+        "2014": 5.8861,
+        "2015": 5.941,
+        "2016": 5.1849,
+        "2017": 4.6337,
+        "2018": 4.7951,
+        "2019": 4.5457,
+        "2020": 4.4125,
+        "2021": 4.4449,
+        "2022": 4.1448,
+        "2023": 4.585,
+        "2024": 4.7326,
+        "2025": 4.5434
+      }
+    },
+    "US": {
+      "name": "United States",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2002-02-18",
+          "workPermit": true,
+          "permitCostGBP": 656,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. Early union fees and exact historical consular tariff are approximate."
+        },
+        {
+          "from": "2002-02-19",
+          "to": "2002-05-31",
+          "workPermit": true,
+          "permitCostGBP": 655,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. Petition-fee effective date and early union fees are approximate."
+        },
+        {
+          "from": "2002-06-01",
+          "to": "2002-10-31",
+          "workPermit": true,
+          "permitCostGBP": 722,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2002-11-01",
+          "to": "2004-04-29",
+          "workPermit": true,
+          "permitCostGBP": 838,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2004-04-30",
+          "to": "2005-10-25",
+          "workPermit": true,
+          "permitCostGBP": 747,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2005-10-26",
+          "to": "2007-07-29",
+          "workPermit": true,
+          "permitCostGBP": 758,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2007-07-30",
+          "to": "2007-12-31",
+          "workPermit": true,
+          "permitCostGBP": 819,
+          "leadDays": 75,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2008-01-01",
+          "to": "2010-06-03",
+          "workPermit": true,
+          "permitCostGBP": 972,
+          "leadDays": 75,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2010-06-04",
+          "to": "2010-11-22",
+          "workPermit": true,
+          "permitCostGBP": 1223,
+          "leadDays": 75,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2010-11-23",
+          "to": "2012-04-12",
+          "workPermit": true,
+          "permitCostGBP": 1229,
+          "leadDays": 75,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2012-04-13",
+          "to": "2016-12-22",
+          "workPermit": true,
+          "permitCostGBP": 1325,
+          "leadDays": 90,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2016-12-23",
+          "to": "2023-06-16",
+          "workPermit": true,
+          "permitCostGBP": 1755,
+          "leadDays": 90,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2023-06-17",
+          "to": "2024-03-31",
+          "workPermit": true,
+          "permitCostGBP": 1967,
+          "leadDays": 120,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. "
+        },
+        {
+          "from": "2024-04-01",
+          "to": null,
+          "workPermit": true,
+          "permitCostGBP": 2538,
+          "leadDays": 150,
+          "carnet": false,
+          "note": "Get a US petitioner to arrange artist and crew visas, and book the consular appointments.",
+          "unsure": "P-1B group eligibility and a separate P-1S support petition are assumed; a small unknown band may not qualify and could need another category or cancellation. Cost includes two petitions, five consular application fees and estimated mandatory union consultation fees; excludes optional premium processing and legal assistance. Lead time is a planning estimate. Assumes a small US petitioner with at most 25 full-time-equivalent employees: USD 510 plus USD 300 asylum programme fee per petition; a larger petitioner pays USD 1,615 per petition. Visa integrity fee implementation is not assumed without a confirmed collection date."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "USD",
+          "symbol": "$",
+          "name": "US dollar"
+        }
+      ],
+      "perPound": {
+        "2001": 1.4402,
+        "2002": 1.5037,
+        "2003": 1.6347,
+        "2004": 1.8329,
+        "2005": 1.8194,
+        "2006": 1.8418,
+        "2007": 2.0027,
+        "2008": 1.8471,
+        "2009": 1.5655,
+        "2010": 1.5454,
+        "2011": 1.6039,
+        "2012": 1.5845,
+        "2013": 1.5638,
+        "2014": 1.648,
+        "2015": 1.5286,
+        "2016": 1.3507,
+        "2017": 1.2886,
+        "2018": 1.3349,
+        "2019": 1.2754,
+        "2020": 1.2838,
+        "2021": 1.3759,
+        "2022": 1.2348,
+        "2023": 1.2432,
+        "2024": 1.2785,
+        "2025": 1.3189
+      }
+    },
+    "CA": {
+      "name": "Canada",
+      "rules": [
+        {
+          "from": "2001-01-01",
+          "to": "2002-06-27",
+          "workPermit": true,
+          "permitCostGBP": 202,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Get the promoter to arrange the club work permits for the group.",
+          "unsure": "The older immigration law and group fee are approximated from subsequent regulations; the exact 2001 bar and crew rules and fee are unverified."
+        },
+        {
+          "from": "2002-06-28",
+          "to": "2013-07-30",
+          "workPermit": true,
+          "permitCostGBP": 191,
+          "leadDays": 60,
+          "carnet": false,
+          "note": "Arrange group work permits before playing the paid club dates.",
+          "unsure": "IRPA performer exemption excluded artists and accompanying staff in bars, restaurants and similar establishments; the three-or-more group fee and time are estimates for this mixed club and festival tour."
+        },
+        {
+          "from": "2013-07-31",
+          "to": "2014-02-05",
+          "workPermit": true,
+          "permitCostGBP": 279,
+          "leadDays": 75,
+          "carnet": false,
+          "note": "The promoter needs labour approval before you apply for the club work permits.",
+          "unsure": "Group work permit cap CAD 450; an additional CAD 275 labour-market opinion fee per position (CAD 1,375 total) was payable by a qualifying employer, not recoverable from the band. Timing estimated."
+        },
+        {
+          "from": "2014-02-06",
+          "to": "2014-06-19",
+          "workPermit": true,
+          "permitCostGBP": 256,
+          "leadDays": 75,
+          "carnet": false,
+          "note": "The promoter needs labour approval before you apply for the club work permits.",
+          "unsure": "Group work permit cap rose to CAD 465; employer-only labour-market fees are not charged to the band."
+        },
+        {
+          "from": "2014-06-20",
+          "to": "2016-11-09",
+          "workPermit": false,
+          "permitCostGBP": 0,
+          "leadDays": 0,
+          "carnet": false,
+          "note": "No work permit needed for short visiting gigs now, but keep the contracts handy.",
+          "unsure": "IRPR section 186(g) amendment removed the bar/restaurant exclusion; artists and integral staff must not enter ongoing Canadian employment."
+        },
+        {
+          "from": "2016-11-10",
+          "to": null,
+          "workPermit": false,
+          "permitCostGBP": 20,
+          "leadDays": 3,
+          "carnet": false,
+          "note": "Get an electronic travel authorisation for everyone before your flight and bring the contracts.",
+          "unsure": "Five CAD 7 eTAs; generally approved quickly, but allow several days if extra documents are requested."
+        }
+      ],
+      "money": [
+        {
+          "from": "2001-01-01",
+          "to": null,
+          "code": "CAD",
+          "symbol": "$",
+          "name": "Canadian dollar"
+        }
+      ],
+      "perPound": {
+        "2001": 2.2294,
+        "2002": 2.3596,
+        "2003": 2.2857,
+        "2004": 2.3822,
+        "2005": 2.2063,
+        "2006": 2.0884,
+        "2007": 2.1448,
+        "2008": 1.9584,
+        "2009": 1.779,
+        "2010": 1.5913,
+        "2011": 1.5856,
+        "2012": 1.5837,
+        "2013": 1.6113,
+        "2014": 1.8187,
+        "2015": 1.9544,
+        "2016": 1.7888,
+        "2017": 1.6708,
+        "2018": 1.7287,
+        "2019": 1.6924,
+        "2020": 1.7197,
+        "2021": 1.7248,
+        "2022": 1.606,
+        "2023": 1.678,
+        "2024": 1.7506,
+        "2025": 1.8426
+      }
+    }
+  }
+}

@@ -330,8 +330,13 @@ namespace BandCareer.Game.UI
                 .Fact("The bill", CareerText.Bill(billing) ?? "Your own show").Fact("Also on", others.Count == 0 ? null : CareerText.List(others))
                 .Fact("Set length", CareerApp.Career.SlotMinutes(CareerApp.State, venue, outlook.FirstDate ?? CareerApp.State.Today) + " minutes");
             if (CareerApp.World.IsAway(venue)) stack.Fact("Getting there", CareerApp.Money(CareerApp.World.TravelCost(venue)) + " there and back, in the costs");
+            var papers = CareerApp.World.Papers(venue, night);
+            if (papers != null) stack.Fact("Papers", CareerApp.Papers(papers) + (BandCareer.Sim.World.PapersCost(papers) > 0 ? ", in the costs" : ""));
+            string money = CareerApp.Exchange(CareerApp.World.CountryOf(venue), night);
+            if (money != null) stack.Fact("Their money", money);
             stack.Fact("First free date", outlook.FirstDate == null ? "None the band could play" : CareerApp.LongDate(outlook.FirstDate.Value));
             if (outlook.Estimate != null) CareerText.Estimate(stack, outlook.Estimate, venue);
+            if (papers?.Note != null) stack.Small(papers.Note);
             History(stack, venue);
         }
 

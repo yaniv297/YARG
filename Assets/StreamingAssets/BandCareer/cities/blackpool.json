@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "id": "blackpool",
+  "name": "Blackpool",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.82,
+  "lon": -3.05,
+  "sceneAudience": {
+    "indie": 2400,
+    "rock": 3900,
+    "pop": 4700,
+    "punk": 1900,
+    "metal": 1450,
+    "folk": 750,
+    "prog": 300
+  },
+  "venues": [
+    {
+      "id": "tache-blackpool",
+      "name": "The Tache Rock Club",
+      "area": "Corporation Street",
+      "capacity": 80,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.3,
+        "rock": 0.3
+      }
+    },
+    {
+      "id": "rhythm-brew-blackpool",
+      "name": "Rhythm & Brew Room",
+      "area": "Church Street",
+      "capacity": 80,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "folk": 0.2,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "west-coast-rock-live",
+      "name": "West Coast Rock Café Live",
+      "area": "Abingdon Street",
+      "capacity": 150,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "waterloo-blackpool",
+      "name": "The Waterloo Music Bar",
+      "area": "Waterloo Road",
+      "capacity": 300,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "layton-institute",
+      "name": "Layton Institute",
+      "area": "Layton",
+      "capacity": 300,
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.2,
+        "pop": 0.2,
+        "indie": 0.1,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "bootleg-social",
+      "name": "Bootleg Social",
+      "area": "Topping Street",
+      "capacity": 330,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "grand-theatre-blackpool",
+      "name": "Blackpool Grand Theatre",
+      "area": "Church Street",
+      "capacity": 1053,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "tower-ballroom",
+      "name": "Blackpool Tower Ballroom",
+      "area": "Promenade",
+      "capacity": 2000,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "folk": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "empress-ballroom",
+      "name": "Empress Ballroom",
+      "area": "Winter Gardens",
+      "capacity": 3250,
+      "scenes": {
+        "punk": 0.4,
+        "rock": 0.3,
+        "pop": 0.2,
+        "indie": 0.1
+      }
+    }
+  ]
+}

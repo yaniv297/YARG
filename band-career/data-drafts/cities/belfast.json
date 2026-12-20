@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "id": "belfast",
+  "name": "Belfast",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 54.6,
+  "lon": -5.93,
+  "sceneAudience": {
+    "indie": 10500,
+    "rock": 12000,
+    "pop": 13500,
+    "punk": 3500,
+    "metal": 3800,
+    "folk": 5400,
+    "prog": 1200
+  },
+  "venues": [
+    {
+      "id": "american-bar-belfast",
+      "name": "The American Bar",
+      "area": "Sailortown",
+      "capacity": 50,
+      "scenes": {
+        "folk": 0.6,
+        "rock": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "sunflower-belfast",
+      "name": "Sunflower Public House",
+      "area": "Union Street",
+      "capacity": 60,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "belfast-barge",
+      "name": "Belfast Barge",
+      "area": "Lanyon Place",
+      "capacity": 110,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "pavilion-bar-belfast",
+      "name": "The Pavilion Bar",
+      "area": "Ormeau Road",
+      "capacity": 160,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "voodoo-belfast",
+      "name": "Voodoo",
+      "area": "Fountain Street",
+      "capacity": 200,
+      "scenes": {
+        "punk": 0.3,
+        "metal": 0.3,
+        "rock": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "deers-head",
+      "name": "The Deer's Head Music Hall",
+      "area": "North Street",
+      "capacity": 200,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "folk": 0.2,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "black-box-belfast",
+      "name": "The Black Box",
+      "area": "Cathedral Quarter",
+      "capacity": 240,
+      "scenes": {
+        "indie": 0.3,
+        "folk": 0.4,
+        "rock": 0.1,
+        "pop": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "oh-yeah",
+      "name": "Oh Yeah Music Centre",
+      "area": "Cathedral Quarter",
+      "capacity": 290,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.2,
+        "pop": 0.2,
+        "punk": 0.1,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "mac-belfast",
+      "name": "The MAC",
+      "area": "Cathedral Quarter",
+      "capacity": 343,
+      "scenes": {
+        "folk": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "rock": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "empire-belfast",
+      "name": "Belfast Empire Music Hall",
+      "area": "Botanic Avenue",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.4,
+        "folk": 0.2,
+        "indie": 0.2,
+        "pop": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "limelight-belfast",
+      "name": "Limelight",
+      "area": "Ormeau Avenue",
+      "capacity": 750,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "metal": 0.2,
+        "punk": 0.1,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "mandela-hall",
+      "name": "Mandela Hall",
+      "area": "University Quarter",
+      "capacity": 950,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "ulster-hall",
+      "name": "Ulster Hall",
+      "area": "Bedford Street",
+      "capacity": 1000,
+      "scenes": {
+        "rock": 0.3,
+        "pop": 0.3,
+        "folk": 0.2,
+        "prog": 0.1,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "waterfront-hall",
+      "name": "Waterfront Hall",
+      "area": "Lanyon Place",
+      "capacity": 2235,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "id": "exeter",
+  "name": "Exeter",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 50.72,
+  "lon": -3.53,
+  "sceneAudience": {
+    "indie": 4200,
+    "rock": 4000,
+    "pop": 4500,
+    "punk": 1100,
+    "metal": 1100,
+    "folk": 2600,
+    "prog": 550
+  },
+  "venues": [
+    {
+      "id": "old-firehouse-exeter",
+      "name": "The Old Firehouse",
+      "area": "New North Road",
+      "capacity": 100,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.3,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "hall-exeter",
+      "name": "The Hall",
+      "area": "Stepcote Hill",
+      "capacity": 120,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "rock": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "cavern-exeter",
+      "name": "Exeter Cavern",
+      "area": "Queen Street",
+      "capacity": 220,
+      "scenes": {
+        "punk": 0.3,
+        "indie": 0.3,
+        "rock": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "barnfield-theatre",
+      "name": "Barnfield Theatre",
+      "area": "Barnfield Road",
+      "capacity": 282,
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.3,
+        "pop": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "phoenix-exeter",
+      "name": "Exeter Phoenix",
+      "area": "Gandy Street",
+      "capacity": 450,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "northcott-theatre",
+      "name": "Exeter Northcott Theatre",
+      "area": "Streatham Campus",
+      "capacity": 460,
+      "scenes": {
+        "pop": 0.3,
+        "folk": 0.3,
+        "rock": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "corn-exchange-exeter",
+      "name": "Exeter Corn Exchange",
+      "area": "Market Street",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.3,
+        "pop": 0.3,
+        "folk": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "lemon-grove",
+      "name": "The Lemon Grove",
+      "area": "Streatham Campus",
+      "capacity": 800,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "great-hall-exeter",
+      "name": "The Great Hall",
+      "area": "Streatham Campus",
+      "capacity": 1433,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    }
+  ]
+}

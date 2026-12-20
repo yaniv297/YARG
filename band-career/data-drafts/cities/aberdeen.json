@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "id": "aberdeen",
+  "name": "Aberdeen",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 57.15,
+  "lon": -2.1,
+  "sceneAudience": {
+    "indie": 4800,
+    "rock": 6800,
+    "pop": 7800,
+    "punk": 1500,
+    "metal": 2500,
+    "folk": 2500,
+    "prog": 800
+  },
+  "venues": [
+    {
+      "id": "cellar-aberdeen",
+      "name": "The Cellar",
+      "area": "Rosemount Viaduct",
+      "capacity": 80,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "blue-lamp-aberdeen",
+      "name": "The Blue Lamp",
+      "area": "Gallowgate",
+      "capacity": 100,
+      "scenes": {
+        "folk": 0.6,
+        "prog": 0.2,
+        "indie": 0.1,
+        "rock": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "krakatoa",
+      "name": "Krakatoa",
+      "area": "Trinity Quay",
+      "capacity": 150,
+      "scenes": {
+        "rock": 0.3,
+        "metal": 0.3,
+        "punk": 0.3,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "downstairs-malt-mill",
+      "name": "Downstairs at the Malt Mill",
+      "area": "Holburn Street",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.2
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "cafe-drummond",
+      "name": "Cafe Drummond",
+      "area": "Belmont Street",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "tunnels-aberdeen",
+      "name": "The Tunnels",
+      "area": "Carnegie's Brae",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.1,
+        "metal": 0.1,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "tivoli-aberdeen",
+      "name": "The Tivoli Theatre",
+      "area": "Guild Street",
+      "capacity": 528,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "lemon-tree-aberdeen",
+      "name": "The Lemon Tree",
+      "area": "West North Street",
+      "capacity": 550,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.2,
+        "folk": 0.2,
+        "pop": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "music-hall-aberdeen",
+      "name": "Aberdeen Music Hall",
+      "area": "Union Street",
+      "capacity": 1281,
+      "scenes": {
+        "pop": 0.3,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.2
+      }
+    }
+  ]
+}

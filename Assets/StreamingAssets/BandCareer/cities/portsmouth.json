@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "id": "portsmouth",
+  "name": "Portsmouth",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 50.8,
+  "lon": -1.09,
+  "sceneAudience": {
+    "indie": 5200,
+    "rock": 6800,
+    "pop": 6600,
+    "punk": 2000,
+    "metal": 2200,
+    "folk": 1600,
+    "prog": 650
+  },
+  "venues": [
+    {
+      "id": "deco-portsmouth",
+      "name": "The Deco",
+      "area": "Southsea",
+      "capacity": 60,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "loft-portsmouth",
+      "name": "The Loft",
+      "area": "Albert Road",
+      "capacity": 120,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "cellars-eastney",
+      "name": "The Cellars at Eastney",
+      "area": "Eastney",
+      "capacity": 140,
+      "scenes": {
+        "rock": 0.3,
+        "folk": 0.3,
+        "indie": 0.3,
+        "prog": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "rifle-club-portsmouth",
+      "name": "The Rifle Club",
+      "area": "Goldsmith Avenue",
+      "capacity": 250,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "punk": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "one-eyed-dog",
+      "name": "The One Eyed Dog",
+      "area": "Elm Grove",
+      "capacity": 290,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "wedgewood-rooms",
+      "name": "The Wedgewood Rooms",
+      "area": "Albert Road",
+      "capacity": 400,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "gaiety-southsea",
+      "name": "The Gaiety Bar",
+      "area": "South Parade Pier",
+      "capacity": 600,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "new-theatre-royal-portsmouth",
+      "name": "New Theatre Royal",
+      "area": "Guildhall Walk",
+      "capacity": 648,
+      "scenes": {
+        "pop": 0.3,
+        "rock": 0.3,
+        "folk": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "pyramids-portsmouth",
+      "name": "Pyramids Centre",
+      "area": "Clarence Esplanade",
+      "capacity": 1200,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "pop": 0.2,
+        "metal": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "guildhall-portsmouth",
+      "name": "Portsmouth Guildhall",
+      "area": "Guildhall Square",
+      "capacity": 2000,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.2,
+        "prog": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "hull",
+  "name": "Hull",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.74,
+  "lon": -0.34,
+  "sceneAudience": {
+    "indie": 4800,
+    "rock": 6200,
+    "pop": 6100,
+    "punk": 2000,
+    "metal": 2400,
+    "folk": 1300,
+    "prog": 550
+  },
+  "venues": [
+    {
+      "id": "dive-bar-hull",
+      "name": "Dive Bar",
+      "area": "Princes Avenue",
+      "capacity": 70,
+      "scenes": {
+        "punk": 0.4,
+        "indie": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "service-station-hull",
+      "name": "The Service Station",
+      "area": "George Street",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "new-adelphi",
+      "name": "The New Adelphi Club",
+      "area": "De Grey Street",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "polar-bear-hull",
+      "name": "Polar Bear Music Club",
+      "area": "Spring Bank",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.2,
+        "punk": 0.2,
+        "folk": 0.1,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "lamp-hull",
+      "name": "The Lamp",
+      "area": "Norfolk Street",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "social-hull",
+      "name": "Social",
+      "area": "Humber Street",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.2,
+        "folk": 0.2,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "orileys-hull",
+      "name": "O'Rileys",
+      "area": "Beverley Road",
+      "capacity": 300,
+      "scenes": {
+        "metal": 0.3,
+        "rock": 0.3,
+        "punk": 0.3,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "welly-hull",
+      "name": "The Welly",
+      "area": "Beverley Road",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "asylum-hull",
+      "name": "Asylum",
+      "area": "University of Hull",
+      "capacity": 1000,
+      "scenes": {
+        "pop": 0.3,
+        "indie": 0.3,
+        "rock": 0.2,
+        "metal": 0.1,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "city-hall-hull",
+      "name": "Hull City Hall",
+      "area": "Queen Victoria Square",
+      "capacity": 1200,
+      "scenes": {
+        "rock": 0.3,
+        "pop": 0.3,
+        "folk": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "connexin-live",
+      "name": "Connexin Live",
+      "area": "Myton Street",
+      "capacity": 4000,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.1,
+        "metal": 0.1
+      }
+    }
+  ]
+}

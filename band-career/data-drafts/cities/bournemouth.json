@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "id": "bournemouth",
+  "name": "Bournemouth",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 50.72,
+  "lon": -1.88,
+  "sceneAudience": {
+    "indie": 4400,
+    "rock": 5600,
+    "pop": 6300,
+    "punk": 1600,
+    "metal": 2200,
+    "folk": 1500,
+    "prog": 600
+  },
+  "venues": [
+    {
+      "id": "four-horsemen-bournemouth",
+      "name": "The Four Horsemen",
+      "area": "Commercial Road",
+      "capacity": 60,
+      "scenes": {
+        "punk": 0.3,
+        "indie": 0.3,
+        "rock": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "chaplins-cellar-bar",
+      "name": "Chaplin's Cellar Bar",
+      "area": "Boscombe",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "anvil-bournemouth",
+      "name": "The Anvil",
+      "area": "Holdenhurst Road",
+      "capacity": 120,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "bear-cave",
+      "name": "Bear Cave",
+      "area": "Lansdowne",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.3,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "canvas-bournemouth",
+      "name": "Canvas",
+      "area": "Poole Hill",
+      "capacity": 250,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "indie": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "old-fire-station-bournemouth",
+      "name": "The Old Fire Station",
+      "area": "Holdenhurst Road",
+      "capacity": 550,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "pavilion-bournemouth",
+      "name": "Bournemouth Pavilion Theatre",
+      "area": "Westover Road",
+      "capacity": 1448,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.2,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "academy-bournemouth",
+      "name": "O2 Academy Bournemouth",
+      "area": "Boscombe",
+      "capacity": 1800,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "metal": 0.1,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "bic-bournemouth",
+      "name": "Bournemouth International Centre",
+      "area": "West Cliff",
+      "capacity": 4000,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.1,
+        "prog": 0.1
+      }
+    }
+  ]
+}

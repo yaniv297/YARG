@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "id": "dundee",
+  "name": "Dundee",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 56.46,
+  "lon": -2.97,
+  "sceneAudience": {
+    "indie": 4100,
+    "rock": 4400,
+    "pop": 5200,
+    "punk": 1400,
+    "metal": 1500,
+    "folk": 1400,
+    "prog": 450
+  },
+  "venues": [
+    {
+      "id": "dukes-corner",
+      "name": "Duke's Corner",
+      "area": "Brown Street",
+      "capacity": 90,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "roots-dundee",
+      "name": "Roots Music Venue",
+      "area": "Westport",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "beat-generator",
+      "name": "Beat Generator Live",
+      "area": "North Lindsay Street",
+      "capacity": 180,
+      "scenes": {
+        "punk": 0.3,
+        "rock": 0.3,
+        "indie": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "music-hall-dundee",
+      "name": "Music Hall Dundee",
+      "area": "Ward Road",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "clarks-dundee",
+      "name": "Clark's on Lindsay Street",
+      "area": "Lindsay Street",
+      "capacity": 250,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "folk": 0.2,
+        "pop": 0.2
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "reading-rooms-dundee",
+      "name": "The Reading Rooms",
+      "area": "Blackscroft",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.2,
+        "rock": 0.2,
+        "punk": 0.2
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "gardyne-theatre",
+      "name": "Gardyne Theatre",
+      "area": "Gardyne Road",
+      "capacity": 369,
+      "scenes": {
+        "folk": 0.3,
+        "pop": 0.3,
+        "rock": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "mono-dundee",
+      "name": "Mono",
+      "area": "University of Dundee",
+      "capacity": 900,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "caird-hall",
+      "name": "Caird Hall",
+      "area": "City Square",
+      "capacity": 1850,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "livehouse-dundee",
+      "name": "LIVEHOUSE",
+      "area": "Nethergate",
+      "capacity": 2150,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "indie": 0.2,
+        "metal": 0.1
+      }
+    }
+  ]
+}

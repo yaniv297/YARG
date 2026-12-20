@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "id": "stoke-on-trent",
+  "name": "Stoke-on-Trent",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.02,
+  "lon": -2.18,
+  "sceneAudience": {
+    "indie": 3400,
+    "rock": 6200,
+    "pop": 4900,
+    "punk": 1500,
+    "metal": 3100,
+    "folk": 1100,
+    "prog": 700
+  },
+  "venues": [
+    {
+      "id": "riff-factory",
+      "name": "The Riff Factory",
+      "area": "Fenton",
+      "capacity": 70,
+      "scenes": {
+        "metal": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "artisan-tap",
+      "name": "The Artisan Tap",
+      "area": "Hartshill",
+      "capacity": 100,
+      "scenes": {
+        "rock": 0.3,
+        "folk": 0.3,
+        "indie": 0.2,
+        "prog": 0.2
+      }
+    },
+    {
+      "id": "underground-stoke",
+      "name": "The Underground",
+      "area": "Hanley",
+      "capacity": 250,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "mitchell-arts-centre",
+      "name": "Mitchell Arts Centre",
+      "area": "Hanley",
+      "capacity": 316,
+      "scenes": {
+        "folk": 0.3,
+        "pop": 0.3,
+        "rock": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "eleven-stoke",
+      "name": "Eleven",
+      "area": "Sandyford",
+      "capacity": 350,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.4,
+        "punk": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "sugarmill",
+      "name": "The Sugarmill",
+      "area": "Hanley",
+      "capacity": 400,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "lrv-stoke",
+      "name": "LRV",
+      "area": "Leek Road Campus",
+      "capacity": 1300,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "indie": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "kings-hall-stoke",
+      "name": "King's Hall",
+      "area": "Stoke town centre",
+      "capacity": 1300,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "victoria-hall-stoke",
+      "name": "Victoria Hall",
+      "area": "Hanley",
+      "capacity": 1467,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    }
+  ]
+}

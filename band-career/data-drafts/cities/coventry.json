@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "id": "coventry",
+  "name": "Coventry",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 52.41,
+  "lon": -1.51,
+  "sceneAudience": {
+    "indie": 5400,
+    "rock": 6300,
+    "pop": 6800,
+    "punk": 2100,
+    "metal": 2200,
+    "folk": 1300,
+    "prog": 550
+  },
+  "venues": [
+    {
+      "id": "arches-coventry",
+      "name": "The Arches Venue",
+      "area": "Spon End",
+      "capacity": 150,
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "tin-coventry",
+      "name": "The Tin Music and Arts",
+      "area": "Canal Basin",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "punk": 0.2,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "box-fargo",
+      "name": "The Box at FarGo Village",
+      "area": "Far Gosford Street",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "albany-theatre",
+      "name": "The Albany Theatre",
+      "area": "Butts Road",
+      "capacity": 640,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "belgrade-theatre",
+      "name": "Belgrade Theatre",
+      "area": "Belgrade Square",
+      "capacity": 850,
+      "scenes": {
+        "pop": 0.4,
+        "folk": 0.3,
+        "rock": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "copper-rooms",
+      "name": "The Copper Rooms",
+      "area": "University of Warwick",
+      "capacity": 900,
+      "scenes": {
+        "indie": 0.4,
+        "pop": 0.3,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "rialto-plaza",
+      "name": "Rialto Plaza",
+      "area": "Coundon",
+      "capacity": 1000,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "empire-coventry",
+      "name": "hmv Empire",
+      "area": "Hertford Street",
+      "capacity": 1200,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "kasbah-coventry",
+      "name": "Kasbah",
+      "area": "Primrose Hill Street",
+      "capacity": 1300,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.3,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "warwick-arts-centre",
+      "name": "Warwick Arts Centre",
+      "area": "University of Warwick",
+      "capacity": 1340,
+      "scenes": {
+        "folk": 0.3,
+        "pop": 0.3,
+        "rock": 0.2,
+        "indie": 0.1,
+        "prog": 0.1
+      }
+    }
+  ]
+}

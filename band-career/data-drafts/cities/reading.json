@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "id": "reading",
+  "name": "Reading",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 51.45,
+  "lon": -0.97,
+  "sceneAudience": {
+    "indie": 4900,
+    "rock": 5000,
+    "pop": 6500,
+    "punk": 1400,
+    "metal": 1500,
+    "folk": 1700,
+    "prog": 650
+  },
+  "venues": [
+    {
+      "id": "rising-sun-reading",
+      "name": "Rising Sun Arts Centre",
+      "area": "Silver Street",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "punk": 0.2,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "oakford-social",
+      "name": "Oakford Social Club",
+      "area": "Station Road",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.3,
+        "folk": 0.1,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "south-street-arts",
+      "name": "South Street Arts Centre",
+      "area": "South Street",
+      "capacity": 140,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "rock": 0.1,
+        "punk": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "reading-biscuit-factory",
+      "name": "Reading Biscuit Factory",
+      "area": "Queens Walk",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "pop": 0.2,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "face-bar-reading",
+      "name": "The Face Bar",
+      "area": "Ambrose Place",
+      "capacity": 300,
+      "scenes": {
+        "metal": 0.3,
+        "punk": 0.3,
+        "rock": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "sub89-reading",
+      "name": "Sub89",
+      "area": "Friar Street",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "metal": 0.1,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "concert-hall-reading",
+      "name": "Reading Concert Hall",
+      "area": "Blagrave Street",
+      "capacity": 700,
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.3,
+        "pop": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "hexagon-reading",
+      "name": "The Hexagon",
+      "area": "Queens Walk",
+      "capacity": 1200,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "3sixty-reading",
+      "name": "3sixty",
+      "area": "Whiteknights Campus",
+      "capacity": 2000,
+      "scenes": {
+        "pop": 0.4,
+        "indie": 0.3,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    }
+  ]
+}

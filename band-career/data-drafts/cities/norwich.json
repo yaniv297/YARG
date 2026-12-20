@@ -1,0 +1,172 @@
+{
+  "format": 1,
+  "id": "norwich",
+  "name": "Norwich",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 52.63,
+  "lon": 1.3,
+  "sceneAudience": {
+    "indie": 6000,
+    "rock": 5600,
+    "pop": 6000,
+    "punk": 2000,
+    "metal": 1900,
+    "folk": 2800,
+    "prog": 750
+  },
+  "venues": [
+    {
+      "id": "holloway-norwich",
+      "name": "The Holloway",
+      "area": "St Benedicts Street",
+      "capacity": 60,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "folk": 0.2,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "norwich-puppet-theatre",
+      "name": "Norwich Puppet Theatre",
+      "area": "Whitefriars",
+      "capacity": 150,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "pop": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "voodoo-daddys",
+      "name": "Voodoo Daddy's Showroom",
+      "area": "London Street",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "owl-sanctuary",
+      "name": "The Owl Sanctuary",
+      "area": "Timber Hill",
+      "capacity": 150,
+      "scenes": {
+        "punk": 0.4,
+        "metal": 0.2,
+        "indie": 0.3,
+        "rock": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "reindeer-norwich",
+      "name": "The Reindeer",
+      "area": "Dereham Road",
+      "capacity": 200,
+      "scenes": {
+        "rock": 0.3,
+        "metal": 0.3,
+        "punk": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "brickmakers",
+      "name": "The Brickmakers",
+      "area": "Sprowston Road",
+      "capacity": 250,
+      "scenes": {
+        "rock": 0.5,
+        "metal": 0.2,
+        "punk": 0.1,
+        "indie": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "arts-centre-norwich",
+      "name": "Norwich Arts Centre",
+      "area": "St Benedicts Street",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "rock": 0.1,
+        "pop": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "waterfront-norwich",
+      "name": "The Waterfront",
+      "area": "King Street",
+      "capacity": 700,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "metal": 0.2,
+        "punk": 0.1,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "epic-studios",
+      "name": "Epic Studios",
+      "area": "Magdalen Street",
+      "capacity": 850,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "theatre-royal-norwich",
+      "name": "Norwich Theatre Royal",
+      "area": "Theatre Street",
+      "capacity": 1300,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.2,
+        "folk": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "open-norwich",
+      "name": "OPEN",
+      "area": "Bank Plain",
+      "capacity": 1450,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.3,
+        "punk": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "lcr-norwich",
+      "name": "The LCR",
+      "area": "University of East Anglia",
+      "capacity": 1550,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.2,
+        "pop": 0.2,
+        "metal": 0.1,
+        "punk": 0.1
+      }
+    }
+  ]
+}

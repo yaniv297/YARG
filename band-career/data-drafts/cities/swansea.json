@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "id": "swansea",
+  "name": "Swansea",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 51.62,
+  "lon": -3.94,
+  "sceneAudience": {
+    "indie": 4000,
+    "rock": 5600,
+    "pop": 5400,
+    "punk": 1600,
+    "metal": 2300,
+    "folk": 1800,
+    "prog": 600
+  },
+  "venues": [
+    {
+      "id": "uplands-tavern",
+      "name": "Uplands Tavern",
+      "area": "Uplands",
+      "capacity": 80,
+      "scenes": {
+        "rock": 0.4,
+        "indie": 0.3,
+        "folk": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "garage-swansea",
+      "name": "The Garage Music Venue",
+      "area": "Uplands",
+      "capacity": 140,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "punk": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "elysium-swansea",
+      "name": "Elysium Gallery & Bar",
+      "area": "High Street",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.2,
+        "folk": 0.2,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "swigg-swansea",
+      "name": "The Swigg",
+      "area": "Maritime Quarter",
+      "capacity": 180,
+      "scenes": {
+        "rock": 0.3,
+        "folk": 0.3,
+        "pop": 0.3,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "bunkhouse-swansea",
+      "name": "The Bunkhouse",
+      "area": "The Kingsway",
+      "capacity": 235,
+      "scenes": {
+        "punk": 0.3,
+        "metal": 0.3,
+        "rock": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "hangar18-swansea",
+      "name": "Hangar 18 Music Venue",
+      "area": "Newton Street",
+      "capacity": 300,
+      "scenes": {
+        "metal": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "sin-city-swansea",
+      "name": "Sin City",
+      "area": "Dillwyn Street",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "patti-pavilion",
+      "name": "Patti Pavilion",
+      "area": "Mumbles Road",
+      "capacity": 800,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "brangwyn-hall",
+      "name": "Brangwyn Hall",
+      "area": "Guildhall",
+      "capacity": 1070,
+      "scenes": {
+        "folk": 0.4,
+        "rock": 0.3,
+        "pop": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "grand-theatre-swansea",
+      "name": "Swansea Grand Theatre",
+      "area": "Singleton Street",
+      "capacity": 1200,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "arena-swansea",
+      "name": "Swansea Arena",
+      "area": "Oystermouth Road",
+      "capacity": 3500,
+      "scenes": {
+        "pop": 0.5,
+        "rock": 0.3,
+        "indie": 0.1,
+        "metal": 0.1
+      }
+    }
+  ]
+}

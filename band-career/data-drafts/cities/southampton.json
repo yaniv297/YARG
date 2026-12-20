@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "id": "southampton",
+  "name": "Southampton",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 50.9,
+  "lon": -1.4,
+  "sceneAudience": {
+    "indie": 6200,
+    "rock": 7100,
+    "pop": 7900,
+    "punk": 2100,
+    "metal": 2800,
+    "folk": 1700,
+    "prog": 700
+  },
+  "venues": [
+    {
+      "id": "stage-door-southampton",
+      "name": "The Stage Door",
+      "area": "West Marlands Road",
+      "capacity": 110,
+      "scenes": {
+        "pop": 0.3,
+        "folk": 0.3,
+        "rock": 0.2,
+        "indie": 0.2
+      }
+    },
+    {
+      "id": "heartbreakers-southampton",
+      "name": "Heartbreakers",
+      "area": "Hanover Buildings",
+      "capacity": 140,
+      "scenes": {
+        "indie": 0.5,
+        "punk": 0.2,
+        "rock": 0.2,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "joiners",
+      "name": "The Joiners",
+      "area": "St Mary's Street",
+      "capacity": 200,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.2,
+        "rock": 0.2,
+        "metal": 0.2
+      }
+    },
+    {
+      "id": "loft-southampton",
+      "name": "The Loft",
+      "area": "Lower Banister Street",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "turner-sims",
+      "name": "Turner Sims",
+      "area": "Highfield Campus",
+      "capacity": 350,
+      "scenes": {
+        "folk": 0.5,
+        "prog": 0.3,
+        "indie": 0.1,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "brook-southampton",
+      "name": "The Brook",
+      "area": "Portswood",
+      "capacity": 550,
+      "scenes": {
+        "rock": 0.5,
+        "folk": 0.2,
+        "indie": 0.1,
+        "prog": 0.1,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "1865-southampton",
+      "name": "The 1865",
+      "area": "Brunswick Square",
+      "capacity": 750,
+      "scenes": {
+        "rock": 0.4,
+        "metal": 0.3,
+        "indie": 0.1,
+        "punk": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "engine-rooms-southampton",
+      "name": "Engine Rooms",
+      "area": "West Quay Road",
+      "capacity": 800,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "metal": 0.2,
+        "pop": 0.1,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "guildhall-southampton",
+      "name": "O2 Guildhall Southampton",
+      "area": "Civic Centre",
+      "capacity": 1290,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "indie": 0.2,
+        "metal": 0.1
+      }
+    }
+  ]
+}

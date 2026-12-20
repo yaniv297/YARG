@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "id": "bath",
+  "name": "Bath",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 51.38,
+  "lon": -2.36,
+  "sceneAudience": {
+    "indie": 3200,
+    "rock": 2900,
+    "pop": 3600,
+    "punk": 650,
+    "metal": 500,
+    "folk": 2400,
+    "prog": 500
+  },
+  "venues": [
+    {
+      "id": "st-james-wine-vaults",
+      "name": "St James Wine Vaults",
+      "area": "St James's Street",
+      "capacity": 60,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.3,
+        "rock": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "bell-inn-bath",
+      "name": "The Bell Inn",
+      "area": "Walcot Street",
+      "capacity": 100,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.3,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "rondo-theatre",
+      "name": "The Rondo Theatre",
+      "area": "Larkhall",
+      "capacity": 105,
+      "scenes": {
+        "folk": 0.5,
+        "indie": 0.2,
+        "rock": 0.2,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "mission-theatre",
+      "name": "The Mission Theatre",
+      "area": "Corn Street",
+      "capacity": 150,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.3,
+        "pop": 0.2,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "chapel-arts-bath",
+      "name": "Chapel Arts Centre",
+      "area": "Lower Borough Walls",
+      "capacity": 150,
+      "scenes": {
+        "folk": 0.5,
+        "rock": 0.2,
+        "indie": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "moles-bath",
+      "name": "Moles",
+      "area": "George Street",
+      "capacity": 220,
+      "scenes": {
+        "indie": 0.5,
+        "rock": 0.2,
+        "punk": 0.2,
+        "pop": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "komedia-bath",
+      "name": "Komedia Bath",
+      "area": "Westgate Street",
+      "capacity": 615,
+      "scenes": {
+        "indie": 0.3,
+        "pop": 0.3,
+        "rock": 0.2,
+        "folk": 0.2
+      }
+    },
+    {
+      "id": "pavilion-bath",
+      "name": "Bath Pavilion",
+      "area": "North Parade Road",
+      "capacity": 1400,
+      "scenes": {
+        "rock": 0.3,
+        "pop": 0.3,
+        "indie": 0.3,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "forum-bath",
+      "name": "The Forum",
+      "area": "St James's Parade",
+      "capacity": 1640,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    }
+  ]
+}

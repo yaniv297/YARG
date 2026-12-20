@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "id": "lincoln",
+  "name": "Lincoln",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.23,
+  "lon": -0.54,
+  "sceneAudience": {
+    "indie": 2800,
+    "rock": 3400,
+    "pop": 3700,
+    "punk": 900,
+    "metal": 1100,
+    "folk": 1300,
+    "prog": 400
+  },
+  "venues": [
+    {
+      "id": "komodo-lincoln",
+      "name": "The Komodo",
+      "area": "Lower Butchery Court",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "blue-room-lincoln",
+      "name": "The Blue Room",
+      "area": "Union Road",
+      "capacity": 140,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.3,
+        "rock": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "venue-lincoln",
+      "name": "The Venue",
+      "area": "Bishop Grosseteste University",
+      "capacity": 233,
+      "scenes": {
+        "folk": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "rock": 0.2
+      }
+    },
+    {
+      "id": "southside-lincoln",
+      "name": "Southside",
+      "area": "Colegrave Street",
+      "capacity": 350,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "rock": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "arts-centre-lincoln",
+      "name": "Lincoln Arts Centre",
+      "area": "Brayford Pool",
+      "capacity": 444,
+      "scenes": {
+        "folk": 0.4,
+        "indie": 0.3,
+        "pop": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "new-theatre-royal-lincoln",
+      "name": "New Theatre Royal",
+      "area": "Clasketgate",
+      "capacity": 475,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "drill-lincoln",
+      "name": "The Drill",
+      "area": "Free School Lane",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.3,
+        "indie": 0.3,
+        "pop": 0.2,
+        "metal": 0.1,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "engine-shed-lincoln",
+      "name": "The Engine Shed",
+      "area": "Brayford Pool",
+      "capacity": 1500,
+      "scenes": {
+        "indie": 0.3,
+        "rock": 0.3,
+        "pop": 0.2,
+        "metal": 0.1,
+        "punk": 0.1
+      }
+    }
+  ]
+}

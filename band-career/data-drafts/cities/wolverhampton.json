@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "wolverhampton",
+  "name": "Wolverhampton",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 52.59,
+  "lon": -2.13,
+  "sceneAudience": {
+    "indie": 3700,
+    "rock": 6500,
+    "pop": 5400,
+    "punk": 1600,
+    "metal": 3300,
+    "folk": 950,
+    "prog": 750
+  },
+  "venues": [
+    {
+      "id": "giffard-arms",
+      "name": "The Giffard Arms",
+      "area": "Victoria Street",
+      "capacity": 80,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "punk": 0.2
+      }
+    },
+    {
+      "id": "north-street-social",
+      "name": "North Street Social",
+      "area": "North Street",
+      "capacity": 180,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "pop": 0.2,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "newhampton-arts-centre",
+      "name": "Newhampton Arts Centre",
+      "area": "Dunkley Street",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.3,
+        "folk": 0.3,
+        "rock": 0.2,
+        "prog": 0.1,
+        "pop": 0.1
+      }
+    },
+    {
+      "id": "slade-rooms",
+      "name": "The Slade Rooms",
+      "area": "Broad Street",
+      "capacity": 500,
+      "scenes": {
+        "rock": 0.3,
+        "metal": 0.3,
+        "indie": 0.2,
+        "punk": 0.2
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "robin-bilston",
+      "name": "The Robin",
+      "area": "Bilston",
+      "capacity": 700,
+      "scenes": {
+        "rock": 0.5,
+        "metal": 0.2,
+        "prog": 0.2,
+        "folk": 0.1
+      }
+    },
+    {
+      "id": "grand-theatre-wolverhampton",
+      "name": "Wolverhampton Grand Theatre",
+      "area": "Lichfield Street",
+      "capacity": 1200,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "kk-steel-mill",
+      "name": "KK's Steel Mill",
+      "area": "Frederick Street",
+      "capacity": 2000,
+      "scenes": {
+        "metal": 0.5,
+        "rock": 0.3,
+        "prog": 0.1,
+        "punk": 0.1
+      }
+    },
+    {
+      "id": "the-halls-wolverhampton",
+      "name": "The Halls Wolverhampton (Civic Hall)",
+      "area": "North Street",
+      "capacity": 2346,
+      "scenes": {
+        "rock": 0.4,
+        "pop": 0.3,
+        "indie": 0.2,
+        "metal": 0.1
+      }
+    }
+  ]
+}

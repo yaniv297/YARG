@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "id": "york",
+  "name": "York",
+  "country": "GB",
+  "region": "UK",
+  "currency": "£",
+  "currencyCode": "GBP",
+  "lat": 53.96,
+  "lon": -1.08,
+  "sceneAudience": {
+    "indie": 4600,
+    "rock": 4500,
+    "pop": 4800,
+    "punk": 1000,
+    "metal": 1000,
+    "folk": 2700,
+    "prog": 650
+  },
+  "venues": [
+    {
+      "id": "micklegate-social",
+      "name": "Micklegate Social",
+      "area": "Micklegate",
+      "capacity": 65,
+      "scenes": {
+        "indie": 0.5,
+        "folk": 0.3,
+        "punk": 0.1,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "basement-york",
+      "name": "The Basement",
+      "area": "Coney Street",
+      "capacity": 100,
+      "scenes": {
+        "indie": 0.4,
+        "folk": 0.3,
+        "punk": 0.2,
+        "rock": 0.1
+      }
+    },
+    {
+      "id": "york-vaults",
+      "name": "The York Vaults",
+      "area": "Nunnery Lane",
+      "capacity": 140,
+      "scenes": {
+        "rock": 0.4,
+        "punk": 0.3,
+        "metal": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "fulford-arms",
+      "name": "The Fulford Arms",
+      "area": "Fulford Road",
+      "capacity": 150,
+      "scenes": {
+        "indie": 0.4,
+        "punk": 0.3,
+        "rock": 0.2,
+        "metal": 0.1
+      }
+    },
+    {
+      "id": "ncem-york",
+      "name": "National Centre for Early Music",
+      "area": "Walmgate",
+      "capacity": 180,
+      "scenes": {
+        "folk": 0.7,
+        "prog": 0.2,
+        "indie": 0.1
+      }
+    },
+    {
+      "id": "crescent-york",
+      "name": "The Crescent",
+      "area": "The Crescent",
+      "capacity": 300,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.2,
+        "folk": 0.2,
+        "punk": 0.1,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "duchess-york",
+      "name": "The Duchess",
+      "area": "Stonebow",
+      "capacity": 500,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "fibbers-york",
+      "name": "Fibbers",
+      "area": "Toft Green",
+      "capacity": 600,
+      "scenes": {
+        "indie": 0.4,
+        "rock": 0.3,
+        "punk": 0.2,
+        "metal": 0.1
+      },
+      "status": "closed, historic"
+    },
+    {
+      "id": "theatre-royal-york",
+      "name": "York Theatre Royal",
+      "area": "St Leonard's Place",
+      "capacity": 750,
+      "scenes": {
+        "folk": 0.3,
+        "pop": 0.3,
+        "rock": 0.3,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "grand-opera-house-york",
+      "name": "Grand Opera House York",
+      "area": "Cumberland Street",
+      "capacity": 1028,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    },
+    {
+      "id": "barbican-york",
+      "name": "York Barbican",
+      "area": "Paragon Street",
+      "capacity": 1500,
+      "scenes": {
+        "pop": 0.4,
+        "rock": 0.3,
+        "folk": 0.2,
+        "prog": 0.1
+      }
+    }
+  ]
+}

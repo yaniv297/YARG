@@ -14,6 +14,10 @@ namespace BandCareer.Sim
 
         public Kind Invite = new Kind();
         public Kind Support = new Kind();
+        /// <summary>A festival asks for the first time.</summary>
+        public Kind Festival = new Kind();
+        /// <summary>A festival the band played asks it back, a stage higher.</summary>
+        public Kind FestivalBack = new Kind();
 
         public static RoadOfferLines Parse(string json) =>
             string.IsNullOrEmpty(json) ? null : JsonConvert.DeserializeObject<RoadOfferLines>(json);

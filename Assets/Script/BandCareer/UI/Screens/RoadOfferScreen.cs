@@ -42,13 +42,28 @@ namespace BandCareer.Game.UI
             var world = CareerApp.World;
             var state = CareerApp.State;
             bool support = offer.Kind == RoadOfferKinds.Support;
+            var festival = offer.Kind == RoadOfferKinds.Festival ? world.Festival(offer.FestivalId) : null;
             var first = world.City.Find(offer.Dates[0].VenueId);
             stack.Eyebrow("Answer by " + CareerApp.LongDate(offer.Closes), CareerTheme.Pink)
-                .Title(support ? "On tour with " + CareerApp.Career.ActName(offer.ArtistKey) : "An invitation from " + world.CityOf(first).Name);
+                .Title(festival != null ? "Playing " + festival.Name : support ? "On tour with " + CareerApp.Career.ActName(offer.ArtistKey) : "An invitation from " + world.CityOf(first).Name);
             var message = state.Inbox.FirstOrDefault(m => m.RoadOfferId == offer.Id);
             if (message != null) stack.Body(message.Body, CareerTheme.Bright).Space(12f);
 
-            if (support)
+            if (festival != null)
+            {
+                var d = offer.Dates[0];
+                var stage = festival.Stages.FirstOrDefault(s => s.Venue?.Id == d.VenueId);
+                stack.Fact("When", CareerApp.LongDate(d.Date));
+                stack.Fact("Stage", (stage?.Name ?? first.Name) + " (" + CareerText.Number(first.Capacity) + ")", CareerTheme.Cyan);
+                stack.Fact("Near", world.CityOf(first).Name);
+                stack.Fact("Set", BandCareer.Sim.Career.FestivalMinutes(stage?.Kind) + " minutes");
+                stack.Fact("Paid", CareerApp.Money(d.Fee)).Fact("Getting there", CareerApp.Money(d.Travel)).Fact("After costs", CareerText.Profit(d.Fee - d.Travel));
+                var last = CareerApp.Career.LastSetAt(state, festival.Id);
+                if (last != null)
+                    stack.Fact("Last time", (festival.Stage(last.StageId)?.Name ?? "") + ", " + CareerText.Crowd(last.Attendance, last.Capacity));
+                stack.Small("Festival crowds wander between stages. Most of them won't know you, and the ones who like you go home as fans.");
+            }
+            else if (support)
             {
                 foreach (var d in offer.Dates)
                 {
@@ -77,8 +92,13 @@ namespace BandCareer.Game.UI
         public override IEnumerable<CareerButton> Buttons()
         {
             if (Offer == null) yield break;
-            yield return new CareerButton(MenuAction.Green, Offer.Kind == RoadOfferKinds.Support ? "SayYes" : "TakeGig", Accept);
+            yield return new CareerButton(MenuAction.Green, Offer.Kind == RoadOfferKinds.Invite ? "TakeGig" : "SayYes", Accept);
             yield return new CareerButton(MenuAction.Orange, "SayNo", Decline);
+            if (Offer.Kind == RoadOfferKinds.Festival && Offer.FestivalId != null)
+            {
+                var o = Offer;
+                yield return new CareerButton(MenuAction.Yellow, "Lineup", () => Host.Go(new PosterScreen(o.FestivalId, o.Dates[0].Date.Calendar.Year)));
+            }
         }
 
         private void Accept()

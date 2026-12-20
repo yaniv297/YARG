@@ -435,6 +435,8 @@ namespace BandCareer.Sim
         /// <summary>Why not, in words, when declined.</summary>
         public string Reason;
         public int? BookingId;
+        /// <summary>The festival asked the band (a road offer), rather than the band applying.</summary>
+        public bool Invited;
 
         internal FestivalApplication Copy() => (FestivalApplication) MemberwiseClone();
     }
@@ -499,6 +501,8 @@ namespace BandCareer.Sim
         public const string Invite = "invite";
         /// <summary>A bigger act asks the band to open on its tour.</summary>
         public const string Support = "support";
+        /// <summary>A festival asks the band to play a set.</summary>
+        public const string Festival = "festival";
     }
 
     /// <summary>An offer from the road, waiting for an answer (the road, step three).</summary>
@@ -508,6 +512,8 @@ namespace BandCareer.Sim
         public string Kind;
         /// <summary>The act whose tour it is (support), else null.</summary>
         public string ArtistKey;
+        /// <summary>The festival asking (festival), else null.</summary>
+        public string FestivalId;
         public List<RoadOfferDate> Dates = new List<RoadOfferDate>();
         public GameDate Offered;
         public GameDate Closes;
@@ -518,7 +524,7 @@ namespace BandCareer.Sim
 
         internal RoadOffer Copy() => new RoadOffer
         {
-            Id = Id, Kind = Kind, ArtistKey = ArtistKey, Dates = StateCopy.List(Dates, d => d?.Copy()), Offered = Offered, Closes = Closes, Status = Status, TourId = TourId,
+            Id = Id, Kind = Kind, ArtistKey = ArtistKey, FestivalId = FestivalId, Dates = StateCopy.List(Dates, d => d?.Copy()), Offered = Offered, Closes = Closes, Status = Status, TourId = TourId,
         };
     }
 

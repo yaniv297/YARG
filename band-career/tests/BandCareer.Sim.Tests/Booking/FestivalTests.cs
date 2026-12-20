@@ -101,7 +101,7 @@ namespace BandCareer.Sim.Tests
             Assert.That(e.Dates, Does.Contain(b.Date));
             var smallest = f.Stages.OrderByDescending(x => FestivalStageDef.Rank(x.Kind)).ThenBy(x => x.Capacity).First();
             Assert.That(b.VenueId, Is.EqualTo(smallest.Venue.Id));
-            Assert.That(c.SlotMinutes(s, b), Is.EqualTo(Career.FestivalSetMinutes));
+            Assert.That(c.SlotMinutes(s, b), Is.EqualTo(Career.FestivalMinutes(smallest.Kind)));
 
             var crowd = Attendance.Compute(w, s, smallest.Venue, b.Date, true);
             Assert.That(crowd.Attendance, Is.GreaterThanOrEqualTo((int) (smallest.Capacity * Career.SlotFill(smallest.Kind) * 0.8)));

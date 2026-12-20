@@ -24,7 +24,7 @@ namespace BandCareer.Sim
         {
             if (booking.Special != null && booking.Special.SetMinutes > 0) return booking.Special.SetMinutes;
             if (booking.Supporting != null) return SupportTourMinutes; // the road: opening for a bigger act
-            if (booking.Festival != null) return FestivalSetMinutes;
+            if (booking.Festival != null) return FestivalMinutes(World.City.Find(booking.VenueId)?.StageKind);
             var venue = booking.VenueId != null ? World.City.Venue(booking.VenueId) : World.City.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
             if (venue == null) return 0;
             // A release show is the band's own night, and longer than usual.

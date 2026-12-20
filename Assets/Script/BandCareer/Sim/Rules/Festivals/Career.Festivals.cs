@@ -158,6 +158,7 @@ namespace BandCareer.Sim
         public string CantApply(CareerState state, string festivalId)
         {
             var e = NextEdition(state, festivalId);
+            if (FestivalOffer(state, festivalId) != null) return "They've asked you to play. The answer is in your inbox.";
             if (e.Festival.DailyAttendance > ApplyMaxAttendance) return "Too big to apply to. Festivals this size ask you.";
             var applied = ApplicationFor(state, festivalId, e.Year);
             if (applied != null)
@@ -233,7 +234,8 @@ namespace BandCareer.Sim
             }
 
             // The smallest stage that takes new bands, on a seeded day the band is free.
-            var stage = f.Stages.OrderByDescending(x => FestivalStageDef.Rank(x.Kind)).ThenBy(x => x.Capacity).First();
+            // A band that went down well here before goes a stage higher (see StageFor).
+            var stage = (LastSetAt(s, f.Id) != null ? StageFor(s, f, false) : null) ?? f.Stages.OrderByDescending(x => FestivalStageDef.Rank(x.Kind)).ThenBy(x => x.Capacity).First();
             var date = free[rng.Int(0, free.Count)];
             var venue = stage.Venue;
             var deal = new VenueDeal { Kind = DealKinds.Flat, Fee = FestivalFee(stage.Kind), Costs = World.TravelCost(venue) };
@@ -245,9 +247,11 @@ namespace BandCareer.Sim
             app.BookingId = b.Id;
             string cur = World.City.Currency ?? "";
             Post(s, "festival", "You're on at " + f.Name,
-                "They want you on the " + stage.Name + " on " + Long(date) + ". Half an hour in the afternoon, " + cur + deal.Fee.ToString(CultureInfo.InvariantCulture)
+                "They want you on the " + stage.Name + " on " + Long(date) + ". " + Capital(SetWords(FestivalMinutes(stage.Kind))) + " in the afternoon, " + cur + deal.Fee.ToString(CultureInfo.InvariantCulture)
                 + " for the set, and you get yourselves there.");
         }
+
+        private static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         /// <summary>What a festival pays for a set, by stage kind.</summary>
         public static int FestivalFee(string kind)

@@ -40,6 +40,7 @@ namespace BandCareer.Sim
             FestivalWeek(next);
             TryInvite(next, ref rng);
             TrySupport(next, ref rng);
+            TryFestivalInvite(next, ref rng);
         }
 
         private double FansThere(CareerState s, CityDef c) => World.Scenes.Sum(x => FansIn(s, c.Id, x.Id));
@@ -220,7 +221,7 @@ namespace BandCareer.Sim
             {
                 var venue = Venue(d.VenueId);
                 VenueDeal deal;
-                if (offer.Kind == RoadOfferKinds.Support) deal = new VenueDeal { Kind = DealKinds.Flat, Fee = d.Fee, Costs = d.Travel };
+                if (offer.Kind == RoadOfferKinds.Support || offer.Kind == RoadOfferKinds.Festival) deal = new VenueDeal { Kind = DealKinds.Flat, Fee = d.Fee, Costs = d.Travel };
                 else
                 {
                     deal = Deals.Offered(World, next, venue);
@@ -233,6 +234,7 @@ namespace BandCareer.Sim
                     TourId = tour?.Id, Supporting = offer.Kind == RoadOfferKinds.Support ? offer.ArtistKey : null,
                 };
                 next.Bookings.Add(b);
+                if (offer.Kind == RoadOfferKinds.Festival) AcceptFestivalOffer(next, offer, b);
                 tour?.BookingIds.Add(b.Id);
                 int reserve = Math.Min(deal.Costs, Math.Max(0, Money.Available(next)));
                 if (reserve > 0) Money.Reserve(next, LedgerKinds.GigCosts, reserve, booking: b.Id);

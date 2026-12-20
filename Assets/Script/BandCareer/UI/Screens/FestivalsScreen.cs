@@ -55,6 +55,7 @@ namespace BandCareer.Game.UI
         {
             var state = CareerApp.State;
             if (state.Bookings.Any(b => b.Festival == f.Id && b.Status == BookingStatus.Booked)) return "Playing";
+            if (CareerApp.Career.FestivalOffer(state, f.Id) != null) return "Asked you";
             var app = CareerApp.Career.ApplicationFor(state, f.Id, e.Year);
             if (app?.Status == ApplicationStatus.Pending) return "Applied";
             if (app?.Status == ApplicationStatus.Declined) return "Not this year";
@@ -116,7 +117,8 @@ namespace BandCareer.Game.UI
         {
             if (!(Selected is FestivalDef f)) yield break;
             yield return new CareerButton(MenuAction.Green, "Lineup", Lineup);
-            if (CareerApp.Career.CantApply(CareerApp.State, f.Id) == null) yield return new CareerButton(MenuAction.Yellow, "ApplyFestival", Apply);
+            if (CareerApp.Career.FestivalOffer(CareerApp.State, f.Id) is RoadOffer asked) yield return new CareerButton(MenuAction.Yellow, "AnswerOffer", () => Host.Go(new RoadOfferScreen(asked.Id)));
+            else if (CareerApp.Career.CantApply(CareerApp.State, f.Id) == null) yield return new CareerButton(MenuAction.Yellow, "ApplyFestival", Apply);
         }
 
         private void Lineup()

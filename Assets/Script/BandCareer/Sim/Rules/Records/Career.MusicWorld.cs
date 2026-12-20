@@ -72,7 +72,7 @@ namespace BandCareer.Sim
                     News(w, s, WorldNewsKinds.Scandal, a.Key);
                 }
 
-                if (rng.Chance(ReleaseChance) && NextSong(s, w, a, rng) is string title)
+                if (rng.Chance(ReleaseChance) && NextSong(s.Today, w, a, rng) is string title)
                 {
                     // A song's real fame counts for nothing: how it does is the artist's heat and luck in this save.
                     double luck = Math.Exp(0.8 * (rng.NextDouble() + rng.NextDouble() + rng.NextDouble() - 1.5) * 2);
@@ -110,6 +110,19 @@ namespace BandCareer.Sim
                 };
             }
 
+            // Christmas classics: every Christmas song of an artist who's about is already out, and comes back each December.
+            foreach (var song in World.WorldSongs.Where(x => IsChristmas(x.Title) && w.Artists.TryGetValue(x.ArtistKey, out var a) && a.Active)
+                         .OrderBy(x => x.ArtistKey, StringComparer.Ordinal).ThenBy(x => x.Title, StringComparer.Ordinal))
+            {
+                var rng = Rng.For(s.Seed, "world-christmas", song.ArtistKey, song.Title);
+                double luck = Math.Exp(0.8 * (rng.NextDouble() + rng.NextDouble() + rng.NextDouble() - 1.5) * 2);
+                w.Releases.Add(new WorldRelease
+                {
+                    Id = w.NextId++, ArtistKey = song.ArtistKey, Title = song.Title, Out = s.Today.AddDays(-400),
+                    Peak = (int) Math.Round(2 * 3000 * Math.Pow(10, w.Artists[song.ArtistKey].Heat * 2.5) * luck),
+                });
+            }
+
             // A world already going: songs from the last few months, so the first chart isn't empty.
             for (int back = ChartWeeks; back >= 1; back--)
             {
@@ -117,7 +130,7 @@ namespace BandCareer.Sim
                 {
                     var me = w.Artists[a.Key];
                     var rng = Rng.For(s.Seed, "world-before", a.Key, back);
-                    if (!me.Active || !rng.Chance(ReleaseChance) || !(NextSong(s, w, a, rng) is string title)) continue;
+                    if (!me.Active || !rng.Chance(ReleaseChance) || !(NextSong(s.Today.AddDays(-7 * back), w, a, rng) is string title)) continue;
                     double luck = Math.Exp(0.8 * (rng.NextDouble() + rng.NextDouble() + rng.NextDouble() - 1.5) * 2);
                     w.Releases.Add(new WorldRelease
                     {
@@ -128,19 +141,42 @@ namespace BandCareer.Sim
             }
         }
 
-        /// <summary>One of their songs not out yet in this save and not in the library, or null.</summary>
-        private string NextSong(CareerState s, MusicWorldState w, RealArtistDef a, Rng rng)
+        /// <summary>One of their songs not out yet in this save and not in the library, or null. Christmas songs come out in November and December only.</summary>
+        private string NextSong(GameDate day, MusicWorldState w, RealArtistDef a, Rng rng)
         {
-            var theirs = World.WorldSongs.Where(x => x.ArtistKey == a.Key && !w.Releases.Any(r => r.ArtistKey == a.Key && r.Title == x.Title)).ToList();
+            bool season = day.Calendar.Month >= 11;
+            var theirs = World.WorldSongs.Where(x => x.ArtistKey == a.Key && (season || !IsChristmas(x.Title))
+                                                     && !w.Releases.Any(r => r.ArtistKey == a.Key && r.Title == x.Title)).ToList();
             return theirs.Count == 0 ? null : theirs[rng.Int(0, theirs.Count)].Title;
         }
 
         private static void News(MusicWorldState w, CareerState s, string kind, string artist, string title = null) =>
             w.News.Add(new WorldNews { Id = w.NextId++, Day = s.Today, Kind = kind, ArtistKey = artist, Title = title });
 
+        private static readonly string[] ChristmasWords = { "christmas", "xmas", "santa", "sleigh", "mistletoe", "jingle", "rudolph", "reindeer", "noel", "yule" };
+
+        public static bool IsChristmas(string title)
+        {
+            string t = (title ?? "").ToLowerInvariant();
+            return ChristmasWords.Any(t.Contains);
+        }
+
+        /// <summary>
+        /// A Christmas song is only played in December, more each week up to Christmas, and comes back every year, bigger
+        /// for having been a hit before. Nobody plays it the rest of the year.
+        /// </summary>
+        private static int ChristmasListens(WorldRelease r, GameDate weekStart)
+        {
+            var c = weekStart.Calendar;
+            if (weekStart < r.Out || c.Month != 12 || c.Day > 28) return 0;
+            int years = c.Year - r.Out.Calendar.Year;
+            return (int) Math.Round(r.Peak * (0.35 + 0.65 * c.Day / 28.0) * (years == 0 ? 1 : 0.6 + 0.1 * Math.Min(years, 6)));
+        }
+
         /// <summary>A release's listens in the week starting <paramref name="weekStart"/>: up in its first week, best in its second, then fading.</summary>
         private static int ListensIn(WorldRelease r, GameDate weekStart)
         {
+            if (IsChristmas(r.Title)) return ChristmasListens(r, weekStart);
             int age = weekStart.DaysSince(r.Out) / 7;
             if (weekStart < r.Out || age > ChartWeeks) return 0;
             double run = age == 0 ? 0.7 : Math.Pow(0.83, age - 1) + 0.01;

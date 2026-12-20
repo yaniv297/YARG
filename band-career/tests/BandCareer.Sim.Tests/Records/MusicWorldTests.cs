@@ -35,6 +35,13 @@ namespace BandCareer.Sim.Tests
             Assert.That(artists, Is.InRange(150, 300));
             Assert.That(s.MusicWorld.Releases.Select(r => r.ArtistKey + "|" + r.Title).Distinct().Count(), Is.EqualTo(s.MusicWorld.Releases.Count));
             Assert.That(chart.Select(e => e.Place), Is.EqualTo(Enumerable.Range(1, chart.Count)));
+            Assert.That(chart.Any(e => Career.IsChristmas(e.Title)), Is.False, "no Christmas songs in late February");
+
+            // On to the week before Christmas: Christmas songs are back.
+            while (!(s.Today.Calendar.Month == 12 && s.Today.Calendar.Day >= 18)) s = c.Continue(s).State;
+            var december = c.NationalChart(s);
+            TestContext.WriteLine("christmas: " + string.Join(", ", december.Take(10).Select(e => e.Place + " " + e.Title)));
+            Assert.That(december.Take(10).Count(e => Career.IsChristmas(e.Title)), Is.GreaterThanOrEqualTo(2));
         }
     }
 }

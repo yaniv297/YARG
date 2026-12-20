@@ -74,6 +74,8 @@ namespace BandCareer.Sim
     {
         public GigRecord Record;
         public Crowd Crowd;
+        /// <summary>A festival set: how many watched, song by song, and why it changed. Null for any other gig.</summary>
+        public FestivalCrowdFlow CrowdFlow;
         public List<GigSlotResult> Slots = new List<GigSlotResult>();
         public double Reaction;
         public bool CutShort;
@@ -217,6 +219,17 @@ namespace BandCareer.Sim
             if (!result.GatePassed && !cutShort && !plan.Slots.Any(sl => sl.Mode == SlotMode.Play) && outcomes.Contains(SlotOutcome.Simulated))
                 result.GatePassed = true;
             result.BadGig = reactions.Count > 0 && result.Reaction < t.Resolution.BadGig;
+
+            // ---- 2b. a festival set: people come and go song by song; what counts is who watched (FestivalCrowd.cs) ----
+            var flow = CrowdFlowFor(state, booking, crowd, heard.Count);
+            if (flow != null)
+            {
+                foreach (var h in heard) flow.Step(h.Reaction.Reaction);
+                crowd = flow.Watched(crowd);
+                result.Crowd = crowd;
+                result.CrowdFlow = flow;
+                bd.Add("festival crowd", crowd.Attendance, "came " + flow.Counts[0] + ", peak " + flow.Peak + ", end " + flow.Counts[flow.Counts.Count - 1]);
+            }
 
             // ---- 3. money ----
             var deal = booking.Deal ?? Deals.For(World, state, venue); // MONEY T128
@@ -487,6 +500,7 @@ namespace BandCareer.Sim
                 CutShort = cutShort,
                 SongKeys = result.Slots.Select(s => s.SongKey).ToList(),
                 Outcomes = outcomes,
+                CrowdFlow = flow?.Counts.ToList(),
             };
             next.Gigs.Add(record);
             result.Record = record;

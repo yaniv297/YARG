@@ -37,6 +37,10 @@ namespace BandCareer.Game.UI
         private RectTransform _progress, _vibeFill;
         private Image _vibeFillImage;
         private TextMeshProUGUI _vibeWord;
+        /// <summary>A festival set: the number watching, counting towards the real one.</summary>
+        private TextMeshProUGUI _crowdNumber;
+        private float _shownCrowd = -1f;
+        private const float CrowdWidth = 280f;
         private float _progressWidth, _vibeWidth;
 
         private static CareerGigNight Night => CareerGig.Night;
@@ -100,6 +104,8 @@ namespace BandCareer.Game.UI
                 return;
             }
 
+            if (night.Crowd != null) BuildCrowd(panel, night, width, pad);
+            if (night.Crowd != null) inner -= CrowdWidth;
             var song = night.Current;
             string eyebrow;
             switch (night.Phase)
@@ -141,6 +147,19 @@ namespace BandCareer.Game.UI
             if (line != null)
                 Ui.Text(panel, "Verdict", line, CareerTheme.Quote, night.Phase == NightPhase.Reveal && song.Tonight != null ? BandColour(song.Tonight.Band) : CareerTheme.Text,
                     TextAlignmentOptions.TopLeft, true).rectTransform.Place(pad, 250f, inner, 140f);
+        }
+
+        private void BuildCrowd(RectTransform panel, CareerGigNight night, float width, float pad)
+        {
+            float x = width - pad - CrowdWidth;
+            if (_shownCrowd < 0f) _shownCrowd = night.Crowd.Counts[0];
+            Ui.Text(panel, "Watching", "Watching", CareerTheme.EyebrowStyle, CareerTheme.Eyebrow, TextAlignmentOptions.Right).rectTransform.Place(x, 36f, CrowdWidth, 30f);
+            _crowdNumber = Ui.Text(panel, "Count", CareerText.Number(Mathf.RoundToInt(_shownCrowd)), CareerTheme.PanelTitle, CareerTheme.Title, TextAlignmentOptions.Right);
+            _crowdNumber.rectTransform.Place(x, 76f, CrowdWidth, 66f);
+            int moved = night.Phase == NightPhase.Reveal ? night.CrowdMoved : 0;
+            if (moved != 0)
+                Ui.Text(panel, "Moved", (moved > 0 ? "+" : "-") + CareerText.Number(Mathf.Abs(moved)), CareerTheme.Heading, moved > 0 ? CareerTheme.Green : CareerTheme.Amber,
+                    TextAlignmentOptions.Right).rectTransform.Place(x, 148f, CrowdWidth, 40f);
         }
 
         private void BuildGuest(RectTransform panel, GuestSet guest, float pad, float inner)
@@ -198,6 +217,7 @@ namespace BandCareer.Game.UI
             _progress = _vibeFill = null;
             _vibeFillImage = null;
             _vibeWord = null;
+            _crowdNumber = null;
             base.Detach();
         }
 
@@ -332,6 +352,15 @@ namespace BandCareer.Game.UI
             {
                 float t = _snippetOf == night.At ? Mathf.Clamp01((Time.unscaledTime - _snippetAt) / Snippet) : 0f;
                 _progress.sizeDelta = new Vector2(_progressWidth * t, _progress.sizeDelta.y);
+            }
+
+            if (_crowdNumber != null && night?.Crowd != null)
+            {
+                float target = night.Crowd.Watching;
+                float step = Mathf.Max(20f, Mathf.Abs(target - _shownCrowd) * 1.5f) * Time.unscaledDeltaTime;
+                _shownCrowd = Mathf.MoveTowards(_shownCrowd, target, step);
+                string shown = CareerText.Number(Mathf.RoundToInt(_shownCrowd));
+                if (_crowdNumber.text != shown) _crowdNumber.text = shown;
             }
 
             if (_vibeFill != null)

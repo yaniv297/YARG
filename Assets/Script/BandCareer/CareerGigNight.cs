@@ -53,6 +53,11 @@ namespace BandCareer.Game
         public void GuestPlayed() => Vibe = (Vibe + Guest.Reaction) / 2.0;
         public readonly List<FeedLine> Feed = new List<FeedLine>();
 
+        /// <summary>A festival set: how many are watching, song by song (null at any other gig).</summary>
+        public readonly FestivalCrowdFlow Crowd;
+        /// <summary>How many came or went after the last song.</summary>
+        public int CrowdMoved { get; private set; }
+
         /// <summary>The meter's level, nought to one: the crowd's running mood, as the gig's momentum counts it.</summary>
         public double Vibe { get; private set; } = GigVibe.Start;
 
@@ -99,6 +104,15 @@ namespace BandCareer.Game
             GuestOn = Guest?.Opens == true;
             var booking = before.Bookings.FirstOrDefault(b => b.Id == bookingId);
             _encoreDue = booking != null && global::BandCareer.Game.UI.CareerApp.Career.SlotMinutes(before, booking) >= EncoreSetMinutes;
+            if (booking?.Festival != null)
+            {
+                // The same crowd the gig will count, from the same state: the counter and the report agree.
+                var world = global::BandCareer.Game.UI.CareerApp.World;
+                var venue = world.City.Find(booking.VenueId);
+                if (venue != null)
+                    Crowd = global::BandCareer.Game.UI.CareerApp.Career.CrowdFlowFor(before, booking, Attendance.Compute(world, before, venue, booking.Date, false), songs.Count);
+            }
+
             Begin();
         }
 
@@ -126,6 +140,14 @@ namespace BandCareer.Game
             if (GigNightWords.End(Before, BookingId, song.SongKey, band, _used) is string end) Say(end);
             Vibe = GigVibe.After(global::BandCareer.Game.UI.CareerApp.World.Tuning.Reception.SetOrder, Vibe, Heard.Count(b => b != null), song.Tonight?.Reaction, song.Tonight?.FansKnow == true);
             Heard.Add(band);
+            CrowdMoved = 0;
+            if (Crowd != null && song.Tonight != null)
+                foreach (var change in Crowd.Step(song.Tonight.Reaction))
+                {
+                    CrowdMoved += change.Delta;
+                    Say(change.Why);
+                }
+
             Phase = NightPhase.Reveal;
         }
 

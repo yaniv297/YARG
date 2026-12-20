@@ -124,6 +124,14 @@ namespace BandCareer.Game.UI
                     : ("Cold", CareerTheme.Red);
                 stack.Bar("How it went", word, (float) (0.5 + _gig.Reaction / 2.0), color);
                 stack.Bar("How full", CareerText.Number(_gig.Crowd.Attendance) + " of " + CareerText.Number(_gig.Record.Capacity), _gig.Record.Capacity <= 0 ? 0f : _gig.Crowd.Attendance / (float) _gig.Record.Capacity, CareerTheme.Cyan);
+                if (_gig.CrowdFlow is FestivalCrowdFlow flow)
+                {
+                    stack.Fact("The crowd", CareerText.Number(flow.Counts[0]) + " as you came on, " + CareerText.Number(flow.Peak) + " at most, "
+                        + CareerText.Number(flow.Counts[flow.Counts.Count - 1]) + " at the end");
+                    var biggest = flow.Changes.OrderByDescending(c => System.Math.Abs(c.Delta)).FirstOrDefault();
+                    if (biggest != null) stack.Small(biggest.Why, biggest.Delta > 0 ? CareerTheme.Green : CareerTheme.Amber);
+                }
+
                 stack.Body(_text.Short, CareerTheme.Title).Space(14f);
                 stack.Eyebrow("Best song of the night", CareerTheme.Green).Title(_text.Songs[_gig.Slots.IndexOf(best)].Title);
             }

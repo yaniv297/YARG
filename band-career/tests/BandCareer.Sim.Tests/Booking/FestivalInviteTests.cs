@@ -114,6 +114,46 @@ namespace BandCareer.Sim.Tests
             Assert.That(c2.Headliner(small, f, main), Is.False, "a band with a few fans never tops the bill");
         }
 
+        private static (Booking b, Crowd crowd, FestivalCrowdFlow flow) Set(World w, Career c, CareerState s, string festival, int songs)
+        {
+            var f = w.Festival(festival);
+            var stage = Career.Ladder(f)[0];
+            var e = c.NextEdition(s, f.Id);
+            var b = new Booking { Id = s.TakeId(), VenueId = stage.Venue.Id, Date = e.First, Status = BookingStatus.Booked, Festival = f.Id, Deal = new VenueDeal { Kind = DealKinds.Flat, Fee = 100 } };
+            s.Bookings.Add(b);
+            var crowd = Attendance.Compute(w, s, stage.Venue, b.Date, false);
+            return (b, crowd, c.CrowdFlowFor(s, b, crowd, songs));
+        }
+
+        [Test]
+        public void AFestivalCrowdGrowsWhenItGoesWellAndThinsWhenItDoesNotButFansStay()
+        {
+            var (w, c, s) = Band(1200);
+            var (b, crowd, good) = Set(w, c, s, "reading", 8);
+            Assert.That(good, Is.Not.Null);
+            Assert.That(good.Watching, Is.EqualTo(crowd.Attendance));
+            for (int i = 0; i < 8; i++) good.Step(0.65);
+            Assert.That(good.Counts.Last(), Is.GreaterThan(good.Counts[0]), "word goes round");
+            Assert.That(good.Watching, Is.LessThanOrEqualTo(good.Capacity));
+
+            var bad = c.CrowdFlowFor(s, b, crowd, 8);
+            for (int i = 0; i < 8; i++) bad.Step(0.05);
+            Assert.That(bad.Counts.Last(), Is.LessThan(bad.Counts[0]));
+            Assert.That(bad.Watching, Is.GreaterThanOrEqualTo((int) bad.Fans), "the band's own fans stay");
+            Assert.That(bad.Counts.Last(), Is.GreaterThan(bad.Counts[0] / 5), "most people stay a set");
+
+            var fine = c.CrowdFlowFor(s, b, crowd, 8);
+            for (int i = 0; i < 8; i++) fine.Step(0.32);
+            Assert.That(fine.Changes.All(ch => ch.Why.Contains(" on the ")), "a middling set only moves for the other stages");
+            Assert.That(fine.Changes.Any(ch => ch.Delta < 0 && ch.Why.StartsWith("Some of them went off to catch ")), "another stage pulls some away");
+
+            var again = c.CrowdFlowFor(s, b, crowd, 8);
+            for (int i = 0; i < 8; i++) again.Step(0.65);
+            Assert.That(again.Counts, Is.EqualTo(good.Counts), "the same every time");
+            Assert.That(good.Watched(crowd).Attendance, Is.InRange(good.Counts.Min(), good.Counts.Max()));
+            Assert.That(c.CrowdFlowFor(s, new Booking { VenueId = b.VenueId, Date = b.Date }, crowd, 8), Is.Null, "only at festivals");
+        }
+
         [Test]
         public void AGoodSetEarnsTheNextStageUpAndABadOneNoCallBack()
         {

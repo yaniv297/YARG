@@ -603,12 +603,14 @@ namespace BandCareer.Sim
         public int NewFans;
         public List<string> SongKeys = new List<string>();
         public List<SlotOutcome> Outcomes = new List<SlotOutcome>();
+        /// <summary>A festival set: how many were watching as the band came on, then after each song. Null for any other gig.</summary>
+        public List<int> CrowdFlow;
 
         internal GigRecord Copy() => new GigRecord
         {
             Id = Id, BookingId = BookingId, VenueId = VenueId, Date = Date, Attendance = Attendance, Capacity = Capacity,
             SoldOut = SoldOut, Fee = Fee, Costs = Costs, Merch = Merch, Reaction = Reaction, CutShort = CutShort, NewFans = NewFans,
-            SongKeys = StateCopy.List(SongKeys, k => k), Outcomes = StateCopy.List(Outcomes, o => o),
+            SongKeys = StateCopy.List(SongKeys, k => k), Outcomes = StateCopy.List(Outcomes, o => o), CrowdFlow = CrowdFlow == null ? null : StateCopy.List(CrowdFlow, n => n),
         };
     }
 }

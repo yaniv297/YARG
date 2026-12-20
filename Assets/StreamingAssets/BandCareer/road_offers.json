@@ -80,5 +80,87 @@
       "Get the guitars in the van and call dibs on the good seat. {act} want you as tour support from {city}.",
       "You've got half an hour to make some more fans each night if you fancy opening for {act} on their tour from {city}."
     ]
+  },
+  "festival": {
+    "titles": [
+      "{festival} want you",
+      "A place on the {festival} bill",
+      "An offer from {festival}",
+      "{festival} have been listening",
+      "Fancy playing {festival}?",
+      "{festival} are after a set",
+      "Off to {festival}?",
+      "{festival} like what they've heard",
+      "{festival} have come calling",
+      "A shout from {festival}",
+      "{festival} fancy what you're doing",
+      "{festival} have space for you",
+      "Your name's come up at {festival}",
+      "A gig at {festival}?",
+      "A call from {festival}"
+    ],
+    "lines": [
+      "{festival} have heard a bit of your stuff and reckon you'd go down rather well.",
+      "Word's got round to the people at {festival}, and they'd like you on the bill.",
+      "{festival} have heard you and think you'd give the cider drinkers something to talk about.",
+      "Someone at {festival} has been giving your songs a spin and wants to hear them in person.",
+      "{festival} have a spot on the bill and reckon your name would look rather good on the poster.",
+      "The bookers at {festival} like what they've heard. Better start wondering if you own any decent wellies.",
+      "{festival} would rather have you playing than watching from the crowd.",
+      "Your name's come up at {festival}, and apparently everyone nodded in the right sort of way.",
+      "{festival} reckon a few of their punters might go home humming your tunes.",
+      "Fancy a gig with the possibility of sunburn? {festival} want to put you on.",
+      "{festival} have been tipped off about your band and thought they'd see if you were up for it.",
+      "No need to buy a ticket to {festival} just yet. They want you to play.",
+      "{festival} like the sound of your band and have a spot going.",
+      "{festival} have heard enough to take a punt on you.",
+      "The folk at {festival} reckon you'd fit in nicely, and they've made space for you.",
+      "{festival} reckon your set might be just the thing to distract people from the price of a pint.",
+      "Seems your tunes have found their way to {festival}. They'd like some more.",
+      "{festival} want to book you. The question is whether to pack sun cream or waterproofs.",
+      "Forget trying to blag your way into {festival}. They're asking you to play.",
+      "{festival} have heard good things. Best make sure the band can all agree on what counts as festival attire."
+    ]
+  },
+  "festivalBack": {
+    "titles": [
+      "{festival} want you back",
+      "Another round at {festival}?",
+      "{festival} again?",
+      "Back by request at {festival}",
+      "{festival} haven't forgotten you",
+      "A return to {festival}?",
+      "{festival} fancy seconds",
+      "{festival} have come back for more",
+      "Once more at {festival}",
+      "{festival} would have you again",
+      "A familiar name: {festival}",
+      "A second helping at {festival}",
+      "Another go at {festival}",
+      "{festival} liked you last time",
+      "More of the same at {festival}?"
+    ],
+    "lines": [
+      "{festival} liked your set enough to ask for another one this year.",
+      "You made a few friends at {festival} last time. The bookers would like you back.",
+      "{festival} reckon one helping wasn't enough.",
+      "Turns out you made quite an impression at {festival}. There's an invitation to do it all again.",
+      "{festival} remember you for all the right reasons and have come back for another set.",
+      "The folks at {festival} thought you were a good fit last time and haven't changed their minds.",
+      "{festival} have asked you back, come rain or shine.",
+      "Apparently the good people at {festival} have been missing the sound of your band.",
+      "You got a good reception at {festival} and they'd quite like a repeat performance.",
+      "{festival} are keen to put you on again. Time to check the state of those wellies.",
+      "Last time went down well enough that {festival} have put your name forward again.",
+      "{festival} want you back this year. Once is evidently not enough.",
+      "The people behind {festival} have fond memories of your set and fancy another.",
+      "You went down a treat at {festival} last time. You can probably recycle your festival outfit.",
+      "{festival} reckon their punters would be pleased to see you again.",
+      "You're becoming a familiar name at {festival}. They're inviting you back.",
+      "{festival} enjoyed your last set, and this time you might even remember which way the toilets are.",
+      "{festival} have asked you back. Go on, give the people who missed your last set another chance.",
+      "{festival} enjoyed having you last time. The weather might be a gamble, but you're apparently a safe bet.",
+      "There's unfinished business at {festival}, mostly in the sense that they enjoyed your set and want another."
+    ]
   }
 }

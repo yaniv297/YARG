@@ -410,6 +410,12 @@
       "https://en.wikipedia.org/wiki/Coachella",
       "https://www.coachella.com",
       "https://www.cbsnews.com/amp/losangeles/news/coachella-2026-lineup-sabrina-carpenter-justin-bieber-anyma-and-karol-g-headliners"
+    ],
+    "vibes": [
+      "buzz",
+      "mainstream",
+      "party",
+      "theatrical"
     ]
   },
   {
@@ -792,6 +798,11 @@
       "https://en.wikipedia.org/wiki/Lollapalooza",
       "https://www.lollapalooza.com",
       "https://www.cbsnews.com/chicago/news/lollapalooza-2026-lineup-charli-xcx-olivia-dean-lorde"
+    ],
+    "vibes": [
+      "mainstream",
+      "party",
+      "buzz"
     ]
   },
   {
@@ -1176,6 +1187,12 @@
       "https://en.wikipedia.org/wiki/Bonnaroo_Music_Festival",
       "https://www.bonnaroo.com",
       "https://news.pollstar.com/2025/12/02/back-on-the-farm-bonnaroo-topped-by-skrillex-the-strokes-rufus-du-sol-noah-kahan"
+    ],
+    "vibes": [
+      "party",
+      "late_night",
+      "roots",
+      "virtuoso"
     ]
   },
   {
@@ -1561,6 +1578,12 @@
       "https://en.wikipedia.org/wiki/Austin_City_Limits_Music_Festival",
       "https://www.aclfestival.com",
       "https://newsroom.livenation.com/news/charli-xcx-rufus-du-sol-twenty-one-pilots-lorde-skrillex-kings-of-leon-and-the-xx-to-headline-the-25th-anniversary-of-austin-city-limits-music-festival-2026/"
+    ],
+    "vibes": [
+      "mainstream",
+      "roots",
+      "chilled",
+      "singalong"
     ]
   },
   {
@@ -1835,6 +1858,11 @@
       "https://en.wikipedia.org/wiki/Governors_Ball_Music_Festival",
       "https://www.govball.com",
       "https://www.avclub.com/govball-2026-lineup-announced"
+    ],
+    "vibes": [
+      "mainstream",
+      "party",
+      "buzz"
     ]
   },
   {
@@ -2203,6 +2231,11 @@
       "https://en.wikipedia.org/wiki/Outside_Lands_Music_and_Arts_Festival",
       "https://www.sfoutsidelands.com",
       "https://abc7news.com/post/outside-lands-2026-lineup-charli-xcx-death-cab-cutie-strokes-rufus-du-sol/18671983/"
+    ],
+    "vibes": [
+      "chilled",
+      "mainstream",
+      "connoisseur"
     ]
   },
   {
@@ -2549,6 +2582,12 @@
       "https://en.wikipedia.org/wiki/Summerfest",
       "https://www.summerfest.com/stages/",
       "https://www.fox6now.com/news/from-jackson-5-to-paul-mccartney-history-of-headliners-at-summerfest-through-the-decades"
+    ],
+    "vibes": [
+      "mainstream",
+      "party",
+      "family",
+      "singalong"
     ]
   },
   {
@@ -2862,6 +2901,11 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Boston_Calling_Music_Festival",
       "https://www.bostoncalling.com"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "buzz"
     ]
   },
   {
@@ -3171,6 +3215,11 @@
     "sources": [
       "https://en.wikipedia.org/wiki/BottleRock_Napa_Valley",
       "https://www.bottlerocknapavalley.com"
+    ],
+    "vibes": [
+      "heritage",
+      "mainstream",
+      "chilled"
     ]
   },
   {
@@ -3523,6 +3572,11 @@
       "https://en.wikipedia.org/wiki/Kilby_Block_Party",
       "https://www.kilbyblockparty.com",
       "https://www.deseret.com/entertainment/2026/04/15/kilby-block-party-2026-final-schedule-lineup/"
+    ],
+    "vibes": [
+      "connoisseur",
+      "heritage",
+      "buzz"
     ]
   },
   {
@@ -3818,6 +3872,12 @@
       "https://en.wikipedia.org/wiki/Shaky_Knees_Music_Festival",
       "https://www.shakykneesfestival.com",
       "https://news.livenationentertainment.com/news/twenty-one-pilots-the-strokes-gorillaz-to-headline-shaky-knees-2026/"
+    ],
+    "vibes": [
+      "connoisseur",
+      "rowdy",
+      "buzz",
+      "swagger"
     ]
   },
   {
@@ -4078,6 +4138,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Forecastle_Festival"
+    ],
+    "vibes": [
+      "roots",
+      "chilled",
+      "connoisseur",
+      "party"
     ]
   },
   {
@@ -4367,6 +4433,11 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Firefly_Music_Festival",
       "https://www.cbsnews.com/philadelphia/news/firefly-canceled-delaware-2024-music-festival"
+    ],
+    "vibes": [
+      "party",
+      "mainstream",
+      "buzz"
     ]
   },
   {
@@ -4603,6 +4674,11 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Music_Midtown",
       "https://www.axios.com/local/atlanta/2024/05/08/atlanta-music-midtown-cancelled-2024"
+    ],
+    "vibes": [
+      "mainstream",
+      "party",
+      "singalong"
     ]
   },
   {
@@ -4865,6 +4941,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Stagecoach_Festival",
       "https://www.stagecoachfestival.com"
+    ],
+    "vibes": [
+      "roots",
+      "party",
+      "singalong",
+      "swagger"
     ]
   },
   {
@@ -5193,6 +5275,12 @@
       "https://en.wikipedia.org/wiki/Riot_Fest",
       "https://riotfest.org",
       "https://www.cbsnews.com/chicago/news/riot-fest-daily-lineups-2026/"
+    ],
+    "vibes": [
+      "rowdy",
+      "heritage",
+      "singalong",
+      "cathartic"
     ]
   },
   {
@@ -5519,6 +5607,12 @@
       "https://en.wikipedia.org/wiki/Welcome_to_Rockville",
       "https://www.welcometorockville.com",
       "https://news.pollstar.com/2025/05/23/welcome-to-rockville-sets-record-with-230k-fans-at-daytona-international-speedway/"
+    ],
+    "vibes": [
+      "heavy",
+      "singalong",
+      "rowdy",
+      "swagger"
     ]
   },
   {
@@ -5805,6 +5899,12 @@
       "https://en.wikipedia.org/wiki/Rock_on_the_Range",
       "https://abc6onyourside.com/news/local/sonic-temple-sets-2027-dates-after-drawing-184000-fans-to-historic-crew-stadium-music-concert-festival-show-performance",
       "https://www.jambase.com/article/sonic-temple-2026-lineup-tool-shinedown-my-chemical-romance"
+    ],
+    "vibes": [
+      "heavy",
+      "singalong",
+      "mainstream",
+      "theatrical"
     ]
   },
   {
@@ -6119,6 +6219,12 @@
       "https://en.wikipedia.org/wiki/Louder_Than_Life",
       "https://louderthanlifefestival.com/about/",
       "https://metalinjection.net/tour-dates/louder-than-life-2026-announces-record-breaking-lineup-with-tool-iron-maiden-limp-bizkit-more"
+    ],
+    "vibes": [
+      "heavy",
+      "party",
+      "singalong",
+      "swagger"
     ]
   },
   {
@@ -6420,6 +6526,12 @@
       "https://en.wikipedia.org/wiki/Aftershock_Festival",
       "https://www.cbsnews.com/sacramento/news/aftershock-festival-2026-sacramento-headliners",
       "https://news.pollstar.com/2026/03/04/largest-ever-aftershock-lineup-topped-by-tool-my-chemical-romance-limp-bizkit-pierce-the-veil-oct-1-4-camping-added-for-sacramento-event/"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "singalong",
+      "cathartic"
     ]
   },
   {
@@ -6668,6 +6780,12 @@
       "https://news.livenationentertainment.com/news/system-of-a-down-and-korn-mark-colossal-return-to-sick-new-world-las-vegas-2026",
       "https://lasvegasweekly.com/ae/music/2026/apr/23/sick-new-world-festival-fills-void-diverse-lineup/",
       "https://www.kerrang.com/sick-new-world-festival-2026-las-vegas-fort-worth-texas-deftones-korn-system-of-a-down-nu-metal-bring-me-the-horizon"
+    ],
+    "vibes": [
+      "heavy",
+      "heritage",
+      "singalong",
+      "cathartic"
     ]
   },
   {
@@ -6942,6 +7060,12 @@
       "https://www.cbsnews.com/sanfrancisco/news/eclectic-psycho-las-vegas-returns-to-hard-rock-hotel/",
       "https://www.brooklynvegan.com/psycho-las-vegas-not-returning-in-2023/",
       "https://lasvegasweekly.com/ae/music/2026/apr/23/sick-new-world-festival-fills-void-diverse-lineup/"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "late_night",
+      "theatrical"
     ]
   },
   {
@@ -7181,6 +7305,11 @@
       "https://en.wikipedia.org/wiki/Maryland_Deathfest",
       "https://baltimore.org/event/maryland-deathfest/",
       "https://www.metalcentre.com/2026/04/maryland-deathfest-xxi-returns-to-baltimore-for-four-days-of-extreme-metal-devastation-in-may-2026/"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "rowdy"
     ]
   },
   {
@@ -7435,6 +7564,12 @@
       "https://en.wikipedia.org/wiki/Furnace_Fest",
       "https://www.jambase.com/article/furnace-fest-2026-lineup",
       "https://bhamnow.com/2025/10/09/furnace-fest-rocked-birminghams-sloss-furnaces-once-again-festival-to-return-in-2026/"
+    ],
+    "vibes": [
+      "heavy",
+      "heritage",
+      "rowdy",
+      "cathartic"
     ]
   },
   {
@@ -7663,6 +7798,12 @@
       "https://en.wikipedia.org/wiki/The_Fest",
       "https://thefestfl.com",
       "https://lambgoat.com/news/52687/the-fest-2026-initial-lineup-announced/"
+    ],
+    "vibes": [
+      "rowdy",
+      "party",
+      "singalong",
+      "cathartic"
     ]
   },
   {
@@ -7870,6 +8011,12 @@
       "https://en.wikipedia.org/wiki/Punk_Rock_Bowling_Music_Festival",
       "https://punkrockbowling.com/festival-info/about-punk-rock-bowling/",
       "https://lasvegasweekly.com/ae/2025/oct/31/punk-rock-bowling-wont-return-to-las-vegas-in-2026/"
+    ],
+    "vibes": [
+      "rowdy",
+      "heritage",
+      "party",
+      "swagger"
     ]
   },
   {
@@ -8110,6 +8257,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/When_We_Were_Young_(festival)",
       "https://lasvegasweekly.com/ae/music/2026/apr/23/sick-new-world-festival-fills-void-diverse-lineup/"
+    ],
+    "vibes": [
+      "heritage",
+      "singalong",
+      "rowdy",
+      "cathartic"
     ]
   },
   {
@@ -8376,6 +8529,12 @@
       "https://en.wikipedia.org/wiki/Cruel_World_Festival",
       "https://www.treblezine.com/nick-cave-the-bad-seeds-new-order-to-play-cruel-world-2025/",
       "https://www.rollingstone.com/music/music-news/cruel-world-festival-2023-lineup-announcement-1234666315/"
+    ],
+    "vibes": [
+      "heritage",
+      "late_night",
+      "connoisseur",
+      "theatrical"
     ]
   },
   {
@@ -8683,6 +8842,12 @@
       "https://en.wikipedia.org/wiki/Warped_Tour",
       "https://www.rollingstone.com/music/music-news/warped-tour-dc-2026-dates-1235367493/",
       "https://news.pollstar.com/2025/11/25/warped-goes-global-adds-mexico-city-montreal-dates-for-2026/"
+    ],
+    "vibes": [
+      "rowdy",
+      "singalong",
+      "buzz",
+      "cathartic"
     ]
   },
   {
@@ -8893,6 +9058,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Ozzfest"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "heritage",
+      "theatrical"
     ]
   },
   {
@@ -9271,6 +9442,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Pitchfork_Music_Festival",
       "https://chicago.suntimes.com/music/2024/11/11/pitchfork-music-festival-wont-return-in-2025"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "experimental",
+      "heritage"
     ]
   },
   {
@@ -9562,6 +9739,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Newport_Folk_Festival",
       "https://www.newportfolk.org"
+    ],
+    "vibes": [
+      "roots",
+      "connoisseur",
+      "heritage",
+      "intimate"
     ]
   },
   {
@@ -9797,6 +9980,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Newport_Jazz_Festival",
       "https://www.newportjazz.org"
+    ],
+    "vibes": [
+      "connoisseur",
+      "heritage",
+      "experimental",
+      "virtuoso"
     ]
   },
   {
@@ -10069,6 +10258,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/South_by_Southwest",
       "https://www.sxsw.com"
+    ],
+    "vibes": [
+      "buzz",
+      "connoisseur",
+      "party",
+      "late_night"
     ]
   },
   {
@@ -10336,6 +10531,11 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Treefort_Music_Fest",
       "https://www.treefortmusicfest.com"
+    ],
+    "vibes": [
+      "buzz",
+      "connoisseur",
+      "party"
     ]
   },
   {
@@ -10611,6 +10811,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Hopscotch_Music_Festival",
       "https://www.hopscotchmusicfest.com"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "buzz",
+      "late_night"
     ]
   },
   {
@@ -10867,6 +11073,12 @@
       "https://en.wikipedia.org/wiki/Pickathon",
       "https://pickathon.com",
       "https://www.pdxmonthly.com/arts-and-culture/music/pickathon-music-festival-2026-highlights/"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "roots",
+      "intimate"
     ]
   },
   {
@@ -11145,6 +11357,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Desert_Daze",
       "https://www.rollingstone.com/music/music-news/desert-daze-2024-jack-white-cigarettes-after-sex-alex-g-1235065608/"
+    ],
+    "vibes": [
+      "experimental",
+      "connoisseur",
+      "late_night",
+      "theatrical"
     ]
   },
   {
@@ -11387,6 +11605,11 @@
     "sources": [
       "https://levitation.fm/pages/austin-psych-fest",
       "https://news.pollstar.com/2026/05/28/levitation-2026s-stacked-lineup-includes-american-football-bikini-kill-molchat-doma-and-angine-de-poitrine/"
+    ],
+    "vibes": [
+      "experimental",
+      "connoisseur",
+      "late_night"
     ]
   },
   {
@@ -11624,6 +11847,12 @@
       "https://en.wikipedia.org/wiki/Big_Ears_Festival",
       "https://bigearsfestival.org",
       "https://www.jambase.com/article/big-ears-festival-2026-lineup"
+    ],
+    "vibes": [
+      "experimental",
+      "connoisseur",
+      "intimate",
+      "virtuoso"
     ]
   },
   {
@@ -11905,6 +12134,11 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/FYF_Fest"
+    ],
+    "vibes": [
+      "buzz",
+      "connoisseur",
+      "rowdy"
     ]
   },
   {
@@ -12229,6 +12463,11 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Sasquatch!_Music_Festival"
+    ],
+    "vibes": [
+      "buzz",
+      "connoisseur",
+      "party"
     ]
   },
   {
@@ -12501,6 +12740,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Hardly_Strictly_Bluegrass",
       "https://www.hardlystrictlybluegrass.com"
+    ],
+    "vibes": [
+      "roots",
+      "family",
+      "chilled",
+      "heritage"
     ]
   },
   {
@@ -12745,6 +12990,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/MerleFest",
       "https://www.merlefest.org"
+    ],
+    "vibes": [
+      "roots",
+      "family",
+      "heritage",
+      "virtuoso"
     ]
   },
   {
@@ -12976,6 +13227,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Telluride_Bluegrass_Festival",
       "https://www.bluegrass.com/telluride"
+    ],
+    "vibes": [
+      "roots",
+      "chilled",
+      "connoisseur",
+      "virtuoso"
     ]
   },
   {
@@ -13196,6 +13453,12 @@
       "https://en.wikipedia.org/wiki/Philadelphia_Folk_Festival",
       "https://folkfest.org/about/",
       "https://www.inquirer.com/entertainment/music/philadelphia-folk-fest-2026-lineup-dates-20260408.html"
+    ],
+    "vibes": [
+      "roots",
+      "heritage",
+      "family",
+      "intimate"
     ]
   },
   {
@@ -13509,6 +13772,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/New_Orleans_Jazz_%26_Heritage_Festival",
       "https://www.nojazzfest.com"
+    ],
+    "vibes": [
+      "roots",
+      "heritage",
+      "party",
+      "virtuoso"
     ]
   },
   {
@@ -13767,6 +14036,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Monterey_Jazz_Festival",
       "https://www.montereyjazzfestival.org"
+    ],
+    "vibes": [
+      "connoisseur",
+      "heritage",
+      "late_night",
+      "virtuoso"
     ]
   },
   {
@@ -14010,6 +14285,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/NEARfest"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "heritage",
+      "virtuoso"
     ]
   },
   {
@@ -14199,6 +14480,12 @@
       "https://www.loudersound.com/news/us-festival-rosfest-becomes-casualty-of-covid",
       "https://www.loudersound.com/news/glass-hammer-going-to-rosfest",
       "https://www.broadwayworld.com/bwwmusic/article/RoSfest-2014-Lineup-Includes-Caravan-Beardfish-Collage-More-20140312"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "heritage",
+      "virtuoso"
     ]
   },
   {
@@ -14337,6 +14624,12 @@
       "https://progday.net",
       "https://www.progday.net/ProgDay-Venue.html",
       "https://indyweek.com/music/archives-music/progday-old-fest-survives-even-grows-alongside-rest/"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "intimate",
+      "virtuoso"
     ]
   },
   {
@@ -14598,6 +14891,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Lilith_Fair"
+    ],
+    "vibes": [
+      "roots",
+      "mainstream",
+      "intimate",
+      "cathartic"
     ]
   },
   {
@@ -14823,6 +15122,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Woodstock"
+    ],
+    "vibes": [
+      "roots",
+      "experimental",
+      "cathartic",
+      "chilled"
     ]
   },
   {
@@ -15014,6 +15319,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Monterey_International_Pop_Festival"
+    ],
+    "vibes": [
+      "buzz",
+      "roots",
+      "experimental",
+      "party"
     ]
   },
   {
@@ -15277,6 +15588,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/US_Festival"
+    ],
+    "vibes": [
+      "mainstream",
+      "heavy",
+      "party",
+      "singalong"
     ]
   },
   {
@@ -15478,6 +15795,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/California_Jam",
       "https://en.wikipedia.org/wiki/California_Jam_II"
+    ],
+    "vibes": [
+      "heavy",
+      "theatrical",
+      "virtuoso",
+      "singalong"
     ]
   },
   {
@@ -15660,6 +15983,11 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Day_on_the_Green"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "party"
     ]
   },
   {
@@ -15927,6 +16255,12 @@
       "https://en.wikipedia.org/wiki/Bumbershoot",
       "https://www.jambase.com/article/bumbershoot-2026-lineup",
       "https://komonews.com/seattle-refined/bumbershoot-2026-lineup-death-cab-for-cutie-turnstile-japanese-breakfast-orville-peck-de-la-soul-travis-thompson-oble-reed-seattle-center-space-needle-music-festival-pnw-summer"
+    ],
+    "vibes": [
+      "buzz",
+      "connoisseur",
+      "rowdy",
+      "family"
     ]
   },
   {
@@ -16199,6 +16533,12 @@
       "https://news.pollstar.com/2024/09/24/bourbon-beyond-proclaimed-largest-kentucky-festival-ever-with-210000-attendees/",
       "https://news.pollstar.com/2025/02/05/bourbon-beyond-topped-by-phish-noah-kahan-lumineers-jack-white-sept-11-14-in-louisville/",
       "https://www.rollingstone.com/music/music-news/bourbon-beyond-2026-foo-fighters-mumford-chris-stapleton-1235518774/"
+    ],
+    "vibes": [
+      "heritage",
+      "roots",
+      "chilled",
+      "virtuoso"
     ]
   }
 ]

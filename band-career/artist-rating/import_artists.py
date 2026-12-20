@@ -176,6 +176,13 @@ def draft_era(row, fields, where, warnings):
     return era
 
 
+# Vibe tags (2026-12-20): what an artist's shows feel like, matched against festivals' tags. From vibes.csv.
+VIBES = {}
+if (HERE / "vibes.csv").exists():
+    with (HERE / "vibes.csv").open(newline="", encoding="utf-8") as _f:
+        VIBES = {r["artist_key"]: [t.strip() for t in r["vibes"].split(";") if t.strip()] for r in csv.DictReader(_f)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--replies", type=Path, default=REPLIES)
@@ -331,6 +338,7 @@ def main():
             "credibility": {s: v[f"cred_{s}"] for s in fields.scene_ids},
             "crossScene": v["cross_scene"],
             "openness": v["openness"],
+            "vibes": VIBES.get(key, []),
             "knownIn": v["known_in"],
             "era": {
                 "activeFrom": era["active_from"],

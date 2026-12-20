@@ -332,6 +332,12 @@
     "sources": [
       "https://hellfest.fr",
       "https://en.wikipedia.org/wiki/Hellfest"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "heritage",
+      "theatrical"
     ]
   },
   {
@@ -704,6 +710,11 @@
     "sources": [
       "https://www.rockenseine.com",
       "https://en.wikipedia.org/wiki/Rock_en_Seine"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "singalong"
     ]
   },
   {
@@ -1074,6 +1085,11 @@
     "sources": [
       "https://www.eurockeennes.fr",
       "https://en.wikipedia.org/wiki/Eurock%C3%A9ennes"
+    ],
+    "vibes": [
+      "party",
+      "buzz",
+      "mainstream"
     ]
   },
   {
@@ -1387,6 +1403,11 @@
     "sources": [
       "https://www.mainsquarefestival.fr",
       "https://en.wikipedia.org/wiki/Main_Square_Festival"
+    ],
+    "vibes": [
+      "mainstream",
+      "family",
+      "singalong"
     ]
   },
   {
@@ -1763,6 +1784,12 @@
     "sources": [
       "https://www.vieillescharrues.asso.fr",
       "https://en.wikipedia.org/wiki/Vieilles_Charrues_Festival"
+    ],
+    "vibes": [
+      "family",
+      "party",
+      "mainstream",
+      "singalong"
     ]
   },
   {
@@ -2015,6 +2042,12 @@
     "sources": [
       "https://www.laroutedurock.com",
       "https://en.wikipedia.org/wiki/La_Route_du_Rock"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "experimental",
+      "intimate"
     ]
   },
   {
@@ -2323,6 +2356,11 @@
       "https://www.cabaretvert.com",
       "https://en.lebonbon.fr/reims/festivals-and-concerts/cabaret-vert-is-celebrating-its-20th-anniversary-a-phenomenal/",
       "https://www.sortiraparis.com/en/getaways-from-paris/northeast/articles/50649-cabaret-vert-2026-full-lineup-scheduled-by-day-and-stage"
+    ],
+    "vibes": [
+      "party",
+      "buzz",
+      "experimental"
     ]
   },
   {
@@ -2567,6 +2605,12 @@
       "https://www.motocultor-festival.com",
       "https://sortiraparis.com/en/what-to-see-in-paris/concerts-music-festival/articles/196400-motocultor-festival-2025-extreme-trivium-join-the-line-up",
       "https://www.banquepopulaire.fr/bpgo/votre-banque/actualites/a-carhaix-le-festival-motocultor-fait-rimer-metal-diversite-et-territoire/"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "experimental",
+      "virtuoso"
     ]
   },
   {
@@ -2792,6 +2836,11 @@
       "https://efestivals.co.uk/festivals/downloadparis/2016",
       "https://www.efestivals.co.uk/festivals/downloadparis/2017",
       "https://sortiraparis.com/en/news/in-paris/articles/180621-download-festival-paris-the-edition-2020-is-cancelled"
+    ],
+    "vibes": [
+      "heavy",
+      "singalong",
+      "heritage"
     ]
   },
   {
@@ -3021,6 +3070,11 @@
     "sources": [
       "https://www.lollaparis.com",
       "https://parisjetaime.com/eng/event/lollapalooza-paris-e141"
+    ],
+    "vibes": [
+      "mainstream",
+      "party",
+      "buzz"
     ]
   },
   {
@@ -3234,6 +3288,10 @@
     "sources": [
       "https://www.printemps-bourges.com",
       "https://en.wikipedia.org/wiki/Printemps_de_Bourges"
+    ],
+    "vibes": [
+      "buzz",
+      "connoisseur"
     ]
   },
   {
@@ -3482,6 +3540,11 @@
     "sources": [
       "https://www.lestrans.com",
       "https://en.wikipedia.org/wiki/Rencontres_Trans_Musicales"
+    ],
+    "vibes": [
+      "buzz",
+      "experimental",
+      "connoisseur"
     ]
   },
   {
@@ -3669,6 +3732,12 @@
     "sources": [
       "https://www.nuitsdefourviere.com",
       "https://en.wikipedia.org/wiki/Nuits_de_Fourvi%C3%A8re"
+    ],
+    "vibes": [
+      "heritage",
+      "connoisseur",
+      "roots",
+      "intimate"
     ]
   },
   {
@@ -3914,6 +3983,11 @@
     "sources": [
       "https://www.francofolies.fr",
       "https://en.wikipedia.org/wiki/Francofolies"
+    ],
+    "vibes": [
+      "singalong",
+      "mainstream",
+      "family"
     ]
   },
   {
@@ -4111,6 +4185,12 @@
     ],
     "sources": [
       "https://www.musilac.com"
+    ],
+    "vibes": [
+      "mainstream",
+      "family",
+      "singalong",
+      "chilled"
     ]
   },
   {
@@ -4426,6 +4506,12 @@
     "sources": [
       "https://www.dourfestival.eu",
       "https://en.wikipedia.org/wiki/Dour_Festival"
+    ],
+    "vibes": [
+      "party",
+      "rowdy",
+      "late_night",
+      "experimental"
     ]
   },
   {
@@ -4899,6 +4985,12 @@
     "sources": [
       "https://www.primaverasound.com",
       "https://en.wikipedia.org/wiki/Primavera_Sound"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "late_night",
+      "heritage"
     ]
   },
   {
@@ -5212,6 +5304,11 @@
       "https://madcoolfestival.es",
       "https://en.wikipedia.org/wiki/Mad_Cool",
       "https://www.skiddle.com/news/all/Mad-Cool-Festival-unveils-2026-lineup-ft-over-70-huge-names/60856/"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "late_night"
     ]
   },
   {
@@ -5593,6 +5690,11 @@
     "sources": [
       "https://www.bilbaobbklive.com",
       "https://en.wikipedia.org/wiki/Bilbao_BBK_Live"
+    ],
+    "vibes": [
+      "connoisseur",
+      "late_night",
+      "buzz"
     ]
   },
   {
@@ -5941,6 +6043,11 @@
     "sources": [
       "https://fiberfib.com",
       "https://en.wikipedia.org/wiki/Festival_Internacional_de_Benic%C3%A0ssim"
+    ],
+    "vibes": [
+      "party",
+      "late_night",
+      "singalong"
     ]
   },
   {
@@ -6193,6 +6300,12 @@
     "sources": [
       "https://www.sonorama-aranda.com",
       "https://es.wikipedia.org/wiki/Sonorama"
+    ],
+    "vibes": [
+      "singalong",
+      "party",
+      "buzz",
+      "intimate"
     ]
   },
   {
@@ -6510,6 +6623,12 @@
     "sources": [
       "https://www.resurrectionfest.es",
       "https://en.wikipedia.org/wiki/Resurrection_Fest"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "connoisseur",
+      "cathartic"
     ]
   },
   {
@@ -6843,6 +6962,12 @@
     "sources": [
       "https://www.azkenarockfestival.com",
       "https://en.wikipedia.org/wiki/Azkena_Rock_Festival"
+    ],
+    "vibes": [
+      "heritage",
+      "connoisseur",
+      "roots",
+      "swagger"
     ]
   },
   {
@@ -7073,6 +7198,11 @@
       "https://www.catalannews.com/culture/item/doctor-music-revival-will-bring-big-names-back-to-pyrenees",
       "https://www.3cat.cat/3catinfo/30-anys-del-doctor-music-quan-el-pallars-estava-al-circuit-dels-grans-festivals-europeus/noticia-amp/3414501/",
       "https://phish.com/tours/dates/fri-1997-07-11-doctor-music-festival/"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "party"
     ]
   },
   {
@@ -7291,6 +7421,12 @@
     ],
     "sources": [
       "https://www.vidafestival.com"
+    ],
+    "vibes": [
+      "connoisseur",
+      "roots",
+      "intimate",
+      "family"
     ]
   },
   {
@@ -7661,6 +7797,11 @@
     "sources": [
       "https://www.nosalive.com",
       "https://en.wikipedia.org/wiki/NOS_Alive"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "party"
     ]
   },
   {
@@ -7929,6 +8070,12 @@
       "https://www.primaverasound.com/porto",
       "https://www.brooklynvegan.com/primavera-sound-porto-2026-lineup-gorillaz-massive-attack-the-xx-idles-big-thief-kneecap-more/",
       "https://rr.pt/noticia/vida/2025/06/15/primavera-sound-regressa-ao-porto-entre-os-dias-11-e-13-de-junho-de-2026/429215/"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "chilled",
+      "heritage"
     ]
   },
   {
@@ -8274,6 +8421,11 @@
     "sources": [
       "https://www.paredesdecoura.com",
       "https://en.wikipedia.org/wiki/Paredes_de_Coura_Festival"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "chilled"
     ]
   },
   {
@@ -8510,6 +8662,11 @@
     "sources": [
       "https://www.superbocksuperrock.pt",
       "https://pt.wikipedia.org/wiki/Super_Bock_Super_Rock"
+    ],
+    "vibes": [
+      "mainstream",
+      "party",
+      "buzz"
     ]
   },
   {
@@ -8731,6 +8888,11 @@
     "sources": [
       "https://meosudoeste.pt",
       "https://pt.wikipedia.org/wiki/Festival_Sudoeste"
+    ],
+    "vibes": [
+      "party",
+      "mainstream",
+      "late_night"
     ]
   },
   {
@@ -9008,6 +9170,12 @@
     "sources": [
       "https://rockinriolisboa.pt",
       "https://en.wikipedia.org/wiki/Rock_in_Rio_Lisboa"
+    ],
+    "vibes": [
+      "mainstream",
+      "family",
+      "singalong",
+      "theatrical"
     ]
   },
   {
@@ -9204,6 +9372,11 @@
     ],
     "sources": [
       "https://www.vagosmetalfest.com"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "rowdy"
     ]
   },
   {
@@ -9397,6 +9570,11 @@
     ],
     "sources": [
       "https://www.swr-fest.com"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "connoisseur"
     ]
   },
   {
@@ -9675,6 +9853,11 @@
       "https://www.ypsigrock.it",
       "https://en.wikipedia.org/wiki/Ypsigrock",
       "https://www.thelineofbestfit.com/news/ypsigrock--2026-lineup-dry-cleaning-cate-le-bon-jasmine-4-t-black-country-new-road"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "intimate"
     ]
   },
   {
@@ -9881,6 +10064,10 @@
     "sources": [
       "https://www.idays.it",
       "https://it.wikipedia.org/wiki/I-Days"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong"
     ]
   },
   {
@@ -10101,6 +10288,12 @@
     "sources": [
       "https://www.firenzerocks.it",
       "https://it.wikipedia.org/wiki/Firenze_Rocks"
+    ],
+    "vibes": [
+      "heavy",
+      "heritage",
+      "singalong",
+      "theatrical"
     ]
   },
   {
@@ -10340,6 +10533,11 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Heineken_Jammin%27_Festival"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "party"
     ]
   },
   {
@@ -10509,6 +10707,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Gods_of_Metal"
+    ],
+    "vibes": [
+      "heavy",
+      "heritage",
+      "singalong",
+      "swagger"
     ]
   },
   {
@@ -10693,6 +10897,12 @@
     ],
     "sources": [
       "https://www.beachesbrew.com"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "rowdy",
+      "intimate"
     ]
   },
   {
@@ -10876,6 +11086,11 @@
     ],
     "sources": [
       "https://www.todaysfestival.com"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "intimate"
     ]
   },
   {
@@ -11027,6 +11242,12 @@
     "sources": [
       "https://www.pistoiablues.com",
       "https://it.wikipedia.org/wiki/Pistoia_Blues_Festival"
+    ],
+    "vibes": [
+      "heritage",
+      "roots",
+      "connoisseur",
+      "virtuoso"
     ]
   },
   {
@@ -11261,6 +11482,12 @@
       "https://www.rockwavefestival.gr",
       "https://en.wikipedia.org/wiki/Rockwave_Festival",
       "https://www.tovima.com/culture/30-years-of-rockwave-greeces-legendary-rock-festival-that-defied-dust-bureaucracy-and-gravity/"
+    ],
+    "vibes": [
+      "heritage",
+      "heavy",
+      "singalong",
+      "swagger"
     ]
   },
   {
@@ -11458,6 +11685,11 @@
     "sources": [
       "https://www.releaseathens.gr/en/history/",
       "https://vip-booking.com/news/ReadNews/General/9530/release-athens-marks-10th-anniversary-with-record-attendance"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "connoisseur"
     ]
   },
   {
@@ -11824,6 +12056,11 @@
     "sources": [
       "https://www.inmusicfestival.com",
       "https://en.wikipedia.org/wiki/INmusic_festival"
+    ],
+    "vibes": [
+      "connoisseur",
+      "buzz",
+      "singalong"
     ]
   },
   {
@@ -12232,6 +12469,12 @@
       "https://en.wikipedia.org/wiki/Exit_(festival)",
       "https://news.pollstar.com/2025/10/28/exit-announces-2026-global-tour-following-government-pressure-in-serbia/",
       "https://djmag.com/news/exit-coming-home-festival-announces-return-serbia-following-election-result"
+    ],
+    "vibes": [
+      "party",
+      "late_night",
+      "mainstream",
+      "buzz"
     ]
   },
   {
@@ -12497,6 +12740,11 @@
       "https://arsenalfest.rs/en",
       "https://en.wikipedia.org/wiki/Arsenal_Fest",
       "https://www.danas.rs/kultura/arsenal-fest-2026-najavio-prve-izvodjace/"
+    ],
+    "vibes": [
+      "heritage",
+      "singalong",
+      "connoisseur"
     ]
   },
   {
@@ -12908,6 +13156,12 @@
     "sources": [
       "https://szigetfestival.com",
       "https://en.wikipedia.org/wiki/Sziget_Festival"
+    ],
+    "vibes": [
+      "party",
+      "mainstream",
+      "late_night",
+      "singalong"
     ]
   },
   {
@@ -13093,6 +13347,11 @@
       "https://www.penzcentrum.hu/szorakozas/20221203/itt-a-friss-bejelentes-uj-gigafesztival-epul-a-soproni-volt-fesztival-romjain-1131603",
       "https://eduline.hu/campus-life/20230309_SopronFest",
       "https://sopronfest.hu/wp-content/uploads/2025/12/A-SopronFesten-t%C3%A9r-vissza-a-The-Prodigy.docx"
+    ],
+    "vibes": [
+      "party",
+      "mainstream",
+      "singalong"
     ]
   },
   {
@@ -13270,7 +13529,13 @@
         "label": "fits"
       }
     ],
-    "sources": []
+    "sources": [],
+    "vibes": [
+      "chilled",
+      "connoisseur",
+      "singalong",
+      "intimate"
+    ]
   },
   {
     "id": "brutal-assault",
@@ -13551,6 +13816,12 @@
     "sources": [
       "https://www.brutalassault.cz",
       "https://en.wikipedia.org/wiki/Brutal_Assault"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "rowdy",
+      "cathartic"
     ]
   },
   {
@@ -13873,6 +14144,12 @@
     "sources": [
       "https://www.colours.cz",
       "https://en.wikipedia.org/wiki/Colours_of_Ostrava"
+    ],
+    "vibes": [
+      "family",
+      "connoisseur",
+      "roots",
+      "mainstream"
     ]
   },
   {
@@ -14233,6 +14510,12 @@
     "sources": [
       "https://www.rockforpeople.cz",
       "https://en.wikipedia.org/wiki/Rock_for_People"
+    ],
+    "vibes": [
+      "rowdy",
+      "heavy",
+      "party",
+      "singalong"
     ]
   },
   {
@@ -14440,6 +14723,12 @@
       "https://www.mastersofrock.cz",
       "https://en.wikipedia.org/wiki/Masters_of_Rock_(festival)",
       "https://ct24.ceskatelevize.cz/clanek/kultura/slayer-to-zabil-vyprodal-masters-of-rock-113532"
+    ],
+    "vibes": [
+      "heavy",
+      "singalong",
+      "theatrical",
+      "virtuoso"
     ]
   },
   {
@@ -14591,6 +14880,12 @@
     ],
     "sources": [
       "https://www.obscene-extreme.cz"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "party",
+      "theatrical"
     ]
   },
   {
@@ -14775,6 +15070,12 @@
       "https://www.festivaltrutnov.cz/english",
       "https://en.wikipedia.org/wiki/Trutnov_Open_Air_Music_Festival",
       "https://ct24.ceskatelevize.cz/clanek/regiony/trutnoff-brnoon-legendarni-multizanrovy-festival-zmeni-misto-konani-i-nazev-59685"
+    ],
+    "vibes": [
+      "rowdy",
+      "heritage",
+      "roots",
+      "cathartic"
     ]
   },
   {
@@ -15167,6 +15468,12 @@
     "sources": [
       "https://www.pohodafestival.sk",
       "https://en.wikipedia.org/wiki/Pohoda_festival"
+    ],
+    "vibes": [
+      "connoisseur",
+      "family",
+      "experimental",
+      "buzz"
     ]
   },
   {
@@ -15582,6 +15889,12 @@
     "sources": [
       "https://opener.pl",
       "https://en.wikipedia.org/wiki/Open%27er_Festival"
+    ],
+    "vibes": [
+      "mainstream",
+      "buzz",
+      "party",
+      "singalong"
     ]
   },
   {
@@ -15874,6 +16187,12 @@
       "https://polandrockfestival.pl",
       "https://en.wikipedia.org/wiki/Pol%27and%27Rock_Festival",
       "https://www.ebilet.pl/now/polandrock-festival-2026-z-kolejnymi-ogloszeniami-wsrod-gwiazd-legenda/"
+    ],
+    "vibes": [
+      "rowdy",
+      "heavy",
+      "party",
+      "cathartic"
     ]
   },
   {
@@ -16164,6 +16483,12 @@
     "sources": [
       "https://off-festival.pl",
       "https://en.wikipedia.org/wiki/OFF_Festival"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "buzz",
+      "heritage"
     ]
   },
   {
@@ -16420,6 +16745,11 @@
     ],
     "sources": [
       "https://www.mysticfestival.pl"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "rowdy"
     ]
   },
   {
@@ -16615,6 +16945,12 @@
     "sources": [
       "https://jarocinfestiwal.pl",
       "https://en.wikipedia.org/wiki/Jarocin_Festival"
+    ],
+    "vibes": [
+      "heritage",
+      "rowdy",
+      "singalong",
+      "cathartic"
     ]
   },
   {
@@ -16933,6 +17269,11 @@
       "https://positivusfestival.com",
       "https://en.wikipedia.org/wiki/Positivus_Festival",
       "https://bilesuserviss.lv/eng/news/news/this-summer-positivus-festival-will-take-place-on-august-8-and-9-in-riga-lucavsala-11-02-2025"
+    ],
+    "vibes": [
+      "buzz",
+      "party",
+      "mainstream"
     ]
   },
   {
@@ -17172,6 +17513,12 @@
       "https://kilkimzaibu.com/en",
       "https://en.wikipedia.org/wiki/Kilkim_%C5%BDaibu",
       "https://metal-temple.com/?p=82455"
+    ],
+    "vibes": [
+      "heavy",
+      "roots",
+      "connoisseur",
+      "theatrical"
     ]
   },
   {
@@ -17391,6 +17738,11 @@
       "https://www.kikumu.ee",
       "https://metalshockfinland.com/2017/07/29/live-report-hard-rock-laager-2017-festival-a-hidden-treasure-in-deep-forests-of-estonia",
       "https://blabbermouth.net/news/amorphis-primordial-witchcraft-confirmed-for-estonia-s-hard-rock-laager"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "late_night"
     ]
   },
   {
@@ -17712,6 +18064,12 @@
     "sources": [
       "https://electriccastle.ro",
       "https://en.wikipedia.org/wiki/Electric_Castle"
+    ],
+    "vibes": [
+      "party",
+      "late_night",
+      "buzz",
+      "experimental"
     ]
   },
   {
@@ -17901,6 +18259,12 @@
       "https://www.artmania.ro/en",
       "https://en.wikipedia.org/wiki/Artmania_Festival",
       "https://www.romania-insider.com/news/artmania-festival-brings-tarja-turunen-and-sonata-arctica-to-sibiu-romania-this-year"
+    ],
+    "vibes": [
+      "connoisseur",
+      "heavy",
+      "theatrical",
+      "virtuoso"
     ]
   },
   {
@@ -18125,6 +18489,11 @@
       "https://rockstadtextremefest.ro/about-us/",
       "https://www.romania-insider.com/rockstadt-extreme-fest-rasnov-august-2023",
       "https://www.loudersound.com/features/rockstadt-2025-feature"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "connoisseur"
     ]
   },
   {
@@ -18421,6 +18790,11 @@
       "https://www.bta.bg/en/news/culture/716536",
       "https://festteam.bg/en/event/hills-of-rock-2025-featuring-gojira-the-smashing-pumpkins-machine-head-and-many-others-july-25-27-2025/",
       "https://www.thenote.com.au/news/bulgarias-hills-of-rock-festival-announces-marilyn-manson-godsmack-and-electric-callboy-as-2026-headliners"
+    ],
+    "vibes": [
+      "heavy",
+      "singalong",
+      "mainstream"
     ]
   },
   {
@@ -18618,6 +18992,11 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Spirit_of_Burgas",
       "https://bnr.bg/en/post/100588337/spirit-of-burgas-intense-emotion-and-superb-music-by-the-sea"
+    ],
+    "vibes": [
+      "party",
+      "mainstream",
+      "singalong"
     ]
   },
   {
@@ -18858,6 +19237,12 @@
       "https://english.sta.si/3197523/metaldays-festival-moves-to-lake-velenje",
       "https://www.ticketnews.com/2024/07/slovenias-annual-metaldays-festival-calls-it-quits-for-good",
       "https://ramzine.co.uk/featured/metaldays-final-band-announcement"
+    ],
+    "vibes": [
+      "heavy",
+      "connoisseur",
+      "party",
+      "chilled"
     ]
   },
   {
@@ -19097,6 +19482,11 @@
       "https://en.wikipedia.org/wiki/Rock%27n_Coke",
       "https://news.pollstar.com/2011/07/20/a-rock-coke-revival",
       "https://hurriyetdailynews.com/rockncoke-celebrates-its-10th-year-53264"
+    ],
+    "vibes": [
+      "mainstream",
+      "singalong",
+      "party"
     ]
   },
   {
@@ -19307,6 +19697,11 @@
       "https://dailysabah.com/expats-corner/2015/08/14/rocking-out-turkish-style-on-the-beach-zeytinli-rock-festival",
       "https://www.cumhuriyet.com.tr/turkiye/galeri-10-maddede-zeytinli-rock-festivali-1968928",
       "https://medyascope.tv/2022/08/11/zeytinli-rock-festivalini-ilim-yayma-cemiyeti-iptal-ettirdi-cahit-berkay-bu-ulkeyi-hep-genclerden-korkanlar-yonetti/"
+    ],
+    "vibes": [
+      "singalong",
+      "party",
+      "rowdy"
     ]
   },
   {
@@ -19599,6 +19994,12 @@
       "https://www.jpost.com/israel-news/indnegev-and-ushpizin-festivals-announce-lineups-597778",
       "https://timeout.com/israel/blog/a-three-day-indie-music-festival-in-the-desert-what-more-can-one-ask-for-091117",
       "https://unpacked.media/after-everything-israelis-return-to-dance-at-indnegev"
+    ],
+    "vibes": [
+      "buzz",
+      "connoisseur",
+      "experimental",
+      "intimate"
     ]
   },
   {
@@ -19804,6 +20205,12 @@
       "https://jlfestival.com/about-jl/",
       "https://www.haaretz.com/haaretz-labels/2017-03-26/ty-article-labels/jacobs-ladder-israels-friendliest-music-festival/00000180-8db6-d5fa-a9c2-cdb6d2d00000",
       "https://www.jpost.com/israel-news/culture/article-871070"
+    ],
+    "vibes": [
+      "roots",
+      "family",
+      "chilled",
+      "virtuoso"
     ]
   },
   {
@@ -20054,6 +20461,12 @@
       "https://www.timeout.com/israel/music/tamar-festival",
       "https://jpost.com/israel-news/culture/tamar-festival-2021-music-lights-the-dead-sea-desert-680203",
       "https://www.timeout.com/israel/news/tamar-festival-fantastic-090819"
+    ],
+    "vibes": [
+      "heritage",
+      "singalong",
+      "roots",
+      "late_night"
     ]
   },
   {
@@ -20279,6 +20692,12 @@
       "https://en.wikipedia.org/wiki/Red_Sea_Jazz_Festival",
       "https://eilat.city/en/info/the-red-sea-jazz-festival-and-winter-jazz-festival",
       "https://israeled.org/timeline/the-world-famous-red-sea-jazz-festivals-first-concert"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "late_night",
+      "virtuoso"
     ]
   },
   {
@@ -20485,6 +20904,11 @@
       "https://www.jpost.com/arts-and-culture/music/article-233463",
       "https://www.maariv.co.il/culture/music/Article-930202",
       "https://www.timeout.com/israel/news/desert-delights-the-36th-arad-festival-will-bring-even-more-heat-to-israel-at-the-end-of-august-080218"
+    ],
+    "vibes": [
+      "singalong",
+      "party",
+      "late_night"
     ]
   },
   {
@@ -20678,6 +21102,12 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Boombamela",
       "https://www.jta.org/2007/04/13/ny/an-unorthodox-pesach-celebration"
+    ],
+    "vibes": [
+      "chilled",
+      "family",
+      "party",
+      "roots"
     ]
   },
   {
@@ -20814,6 +21244,11 @@
     "sources": [
       "https://www.jpost.com/arts-and-culture/music/the-sounds-of-pessah",
       "https://en.wikipedia.org/wiki/Ein_Gev"
+    ],
+    "vibes": [
+      "heritage",
+      "singalong",
+      "family"
     ]
   },
   {
@@ -20950,6 +21385,11 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Hutzot_HaYotzer",
       "https://www.timesofisrael.com/jerusalems-hutzot-hayotzer-arts-fair-marks-47th-year/"
+    ],
+    "vibes": [
+      "family",
+      "mainstream",
+      "singalong"
     ]
   },
   {
@@ -21126,6 +21566,11 @@
     ],
     "sources": [
       "https://blabbermouth.net/news/testament-ex-judas-priest-scorpions-nightwish-members-perform-at-israels-titans-of-metal-despite-bds-boycott"
+    ],
+    "vibes": [
+      "heavy",
+      "heritage",
+      "singalong"
     ]
   },
   {
@@ -21261,6 +21706,11 @@
       "https://www.dropthespotlight.com/psycho-ward-fest-vol-5",
       "https://www.toxicmetalzine.com/post/psycho-ward-festival-by-vladislav-mazourenko-returns-again-on-october-19-2024",
       "https://myrockshows.com/event/660514-psycho-ward-2022/"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "connoisseur"
     ]
   },
   {
@@ -21402,6 +21852,11 @@
     "sources": [
       "https://israelhayom.com/2021/08/23/as-covid-weighs-down-heavy-metal-events-israel-bangs-out-its-own-festival",
       "https://www.israelhayom.co.il/culture/music/article/4136259"
+    ],
+    "vibes": [
+      "heavy",
+      "rowdy",
+      "connoisseur"
     ]
   },
   {
@@ -21593,6 +22048,12 @@
       "https://www.loudersound.com/reviews/be-prog-my-friend-barcelona",
       "https://www.loudersound.com/news/the-pineapple-thief-and-tesseract-to-headline-this-years-be-prog-my-friend-festival-in-barcelona",
       "https://www.loudersound.com/bands-artists/live-performances/beprog-2026"
+    ],
+    "vibes": [
+      "connoisseur",
+      "experimental",
+      "heritage",
+      "virtuoso"
     ]
   },
   {
@@ -21764,6 +22225,12 @@
     "sources": [
       "https://loudersound.com/news/pain-of-salvationozric-tentacles-and-big-big-train-to-headline-2days-prog-1-festival",
       "https://www.betreutesproggen.de/2024/06/various-artists-the-best-of-2days-prog1-veruno-1-3-sep-2023-2-dvd/"
+    ],
+    "vibes": [
+      "connoisseur",
+      "heritage",
+      "experimental",
+      "virtuoso"
     ]
   },
   {
@@ -21974,6 +22441,12 @@
       "https://www.culture.si/en/Punk_Rock_Holiday",
       "https://www.festivalhopper.de/festival/punk-rock-holiday-2014",
       "https://www.festivalhopper.de/festival/punk-rock-holiday-2016"
+    ],
+    "vibes": [
+      "rowdy",
+      "party",
+      "singalong",
+      "cathartic"
     ]
   },
   {
@@ -22210,6 +22683,12 @@
     "sources": [
       "https://www.festival-interceltique.bzh/?p=19044",
       "https://www.irishtimes.com/culture/2023/07/26/you-can-feel-the-sheer-joy-of-the-crowd-its-irelands-year-as-900000-music-fans-head-for-celtic-festival-in-brittany"
+    ],
+    "vibes": [
+      "roots",
+      "family",
+      "heritage",
+      "virtuoso"
     ]
   },
   {
@@ -22402,6 +22881,11 @@
       "https://festivaldeortigueira.com/en",
       "https://en.wikipedia.org/wiki/Ortigueira%27s_Festival_of_Celtic_World",
       "https://www.laganzua.net/noticias/30869-el-festival-de-ortigueira-de-2025-concluye-tras-juntar-a-110-000-personas-y-vender-32-000-billetes-de-bus"
+    ],
+    "vibes": [
+      "roots",
+      "party",
+      "family"
     ]
   }
 ]

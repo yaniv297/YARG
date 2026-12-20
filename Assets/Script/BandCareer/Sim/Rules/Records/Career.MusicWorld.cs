@@ -19,6 +19,7 @@ namespace BandCareer.Sim
     {
         public const int NationalChartLength = 40;
         private const int ChartWeeks = 40, NewsKept = 200;
+        private const double ActiveArtists = 240;
         private const double ReleaseChance = 1 / 18.0, BreakChance = 0.0015, ComebackChance = 0.002, SplitChance = 0.00015, ScandalChance = 0.0004;
 
         /// <summary>
@@ -99,13 +100,15 @@ namespace BandCareer.Sim
         /// <summary>The first Monday: who's about. Bigger artists are a little more likely to be, and everyone starts near their real stature.</summary>
         private void Begin(CareerState s, MusicWorldState w)
         {
+            // About this many are about at once, however long the list of artists grows.
+            double scale = Math.Min(1, ActiveArtists / World.RealArtists.Sum(a => 0.4 + 0.2 * Math.Max(1, Math.Min(5, a.Stature)) / 5.0));
             foreach (var a in World.RealArtists.OrderBy(a => a.Key, StringComparer.Ordinal))
             {
                 var rng = Rng.For(s.Seed, "world-begin", a.Key);
                 double size = Math.Max(1, Math.Min(5, a.Stature)) / 5.0;
                 w.Artists[a.Key] = new WorldArtist
                 {
-                    Active = rng.Chance(0.4 + 0.2 * size),
+                    Active = rng.Chance((0.4 + 0.2 * size) * scale),
                     Heat = Math.Max(0.02, Math.Min(1, size * 0.75 + rng.Signed(0.15))),
                 };
             }

@@ -123,6 +123,8 @@ namespace BandCareer.Sim
         public int Openness;
         /// <summary>Where they are especially well known: two-letter country codes, or "worldwide".</summary>
         public List<string> KnownIn = new List<string>();
+        /// <summary>What their shows feel like (party, heritage, heavy...), matched against festivals' tags.</summary>
+        public List<string> Vibes = new List<string>();
         /// <summary>
         /// Optional artist-specific limit on roles (recommend, headline, cite, curate, cover, support). Empty = any
         /// role: since 2026-12-16 roles aren't rated, and how likely an artist is to take each event comes from their

@@ -406,13 +406,15 @@ namespace BandCareer.Sim
         public int? EventId;
         /// <summary>The road offer it is about, if any.</summary>
         public int? RoadOfferId;
+        /// <summary>The tour it sums up, if any.</summary>
+        public int? TourId;
         public int? PersonId;
         public string VenueId;
 
         internal Message Copy() => new Message
         {
             Id = Id, Date = Date, Kind = Kind, Title = Title, Body = Body, Read = Read, GigId = GigId, RecordingId = RecordingId, ReleaseId = ReleaseId,
-            EventId = EventId, PersonId = PersonId, VenueId = VenueId, RoadOfferId = RoadOfferId,
+            EventId = EventId, PersonId = PersonId, VenueId = VenueId, RoadOfferId = RoadOfferId, TourId = TourId,
         };
     }
 
@@ -555,10 +557,18 @@ namespace BandCareer.Sim
         public List<int> BookingIds = new List<int>();
         /// <summary>The end-of-tour message has been posted.</summary>
         public bool Summed;
+        /// <summary>What the planner expected the tour to make, at booking. Null on tours booked before 2026-12-21.</summary>
+        public int? Expected;
+        /// <summary>Booking id -> the crowd the planner expected that night. Null when there was no forecast (a support tour).</summary>
+        public Dictionary<int, int> Forecast;
 
         public bool Covers(GameDate d) => d >= First && d <= Last;
 
-        internal Tour Copy() => new Tour { Id = Id, Name = Name, First = First, Last = Last, BookedOn = BookedOn, BookingIds = new List<int>(BookingIds), Summed = Summed };
+        internal Tour Copy() => new Tour
+        {
+            Id = Id, Name = Name, First = First, Last = Last, BookedOn = BookedOn, BookingIds = new List<int>(BookingIds), Summed = Summed, Expected = Expected,
+            Forecast = Forecast == null ? null : new Dictionary<int, int>(Forecast),
+        };
     }
 
     public sealed class StudioSession
@@ -605,12 +615,15 @@ namespace BandCareer.Sim
         public List<SlotOutcome> Outcomes = new List<SlotOutcome>();
         /// <summary>A festival set: how many were watching as the band came on, then after each song. Null for any other gig.</summary>
         public List<int> CrowdFlow;
+        /// <summary>How each song went down, in set order (below nought: not heard). Null on gigs before 2026-12-21.</summary>
+        public List<double> SongReactions;
 
         internal GigRecord Copy() => new GigRecord
         {
             Id = Id, BookingId = BookingId, VenueId = VenueId, Date = Date, Attendance = Attendance, Capacity = Capacity,
             SoldOut = SoldOut, Fee = Fee, Costs = Costs, Merch = Merch, Reaction = Reaction, CutShort = CutShort, NewFans = NewFans,
             SongKeys = StateCopy.List(SongKeys, k => k), Outcomes = StateCopy.List(Outcomes, o => o), CrowdFlow = CrowdFlow == null ? null : StateCopy.List(CrowdFlow, n => n),
+            SongReactions = SongReactions == null ? null : StateCopy.List(SongReactions, n => n),
         };
     }
 }

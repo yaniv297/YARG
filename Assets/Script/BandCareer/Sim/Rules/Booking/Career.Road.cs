@@ -213,7 +213,11 @@ namespace BandCareer.Sim
             Tour tour = null;
             if (offer.Kind == RoadOfferKinds.Support)
             {
-                tour = new Tour { Id = next.TakeId(), First = first, Last = last, BookedOn = next.Today, Name = "Supporting " + ActName(offer.ArtistKey) };
+                tour = new Tour
+                {
+                    Id = next.TakeId(), First = first, Last = last, BookedOn = next.Today, Name = "Supporting " + ActName(offer.ArtistKey),
+                    Expected = offer.Dates.Sum(d => d.Fee - d.Travel),
+                };
                 next.Tours.Add(tour);
                 offer.TourId = tour.Id;
             }

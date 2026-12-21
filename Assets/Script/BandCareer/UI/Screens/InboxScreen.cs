@@ -128,6 +128,9 @@ namespace BandCareer.Game.UI
         private static GigRecord Gig(Message message) =>
             message?.GigId == null ? null : CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId);
 
+        private static Tour Tour(Message message) =>
+            message?.TourId == null ? null : CareerApp.State.Tours.FirstOrDefault(t => t.Id == message.TourId);
+
         private static Recording Record(Message message) =>
             message?.RecordingId == null ? null : CareerRecords.Recording(message.RecordingId.Value);
 
@@ -140,6 +143,7 @@ namespace BandCareer.Game.UI
         {
             if (OfferScreen.About(Selected) != null || RoadOfferScreen.About(Selected) != null) yield return new CareerButton(MenuAction.Green, "AnswerOffer", Open);
             else if (Gig(Selected) != null) yield return new CareerButton(MenuAction.Green, "GigReport", Open);
+            else if (Tour(Selected) != null) yield return new CareerButton(MenuAction.Green, "TourSummary", Open);
             else if (Album(Selected) != null) yield return new CareerButton(MenuAction.Green, "AlbumPage", Open);
             else if (Record(Selected) != null) yield return new CareerButton(MenuAction.Green, "SongPage", Open);
             else if (Venue(Selected) != null) yield return new CareerButton(MenuAction.Green, "SeeVenue", Open);
@@ -191,6 +195,7 @@ namespace BandCareer.Game.UI
             if (OfferScreen.About(Selected) is Offer offer) Host.Go(new OfferScreen(offer.Id));
             else if (RoadOfferScreen.About(Selected) is RoadOffer road) Host.Go(new RoadOfferScreen(road.Id));
             else if (Gig(Selected) is GigRecord gig) LiveScreen.OpenReport(Host, gig);
+            else if (Tour(Selected) is Tour tour) Host.Go(new TourSummaryScreen(tour.Id));
             else if (Album(Selected) is Release album) Host.Go(new AlbumPageScreen(album.Id));
             else if (Record(Selected) is Recording record) Host.Go(new SongPageScreen(record.Id));
             else if (Venue(Selected) is VenueDef venue) Host.ShowVenue(venue.Id);

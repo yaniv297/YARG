@@ -501,6 +501,7 @@ namespace BandCareer.Sim
                 SongKeys = result.Slots.Select(s => s.SongKey).ToList(),
                 Outcomes = outcomes,
                 CrowdFlow = flow?.Counts.ToList(),
+                SongReactions = result.Slots.Select(s => s.Reaction?.Reaction ?? -1).ToList(),
             };
             next.Gigs.Add(record);
             result.Record = record;

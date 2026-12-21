@@ -77,6 +77,56 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void AFinishedTourSumsUpItsNightsTheSurpriseAndTheStandoutSong()
+        {
+            var (w, c, s) = Band(20000);
+            var start = s.Today.AddDays(Career.TourLeadMin + 2);
+            var o = c.BookTour(s, start, Route, false);
+            Assert.That(o.Value.Booked, o.Value.Problem);
+            s = o.State;
+            var t = s.Tours.Single();
+            Assert.That(t.Expected, Is.EqualTo(o.Value.Plan.Expected));
+            Assert.That(t.Forecast.Count, Is.EqualTo(Route.Length));
+
+            // An earlier gig in Manchester: not a first.
+            var mcr = w.AllCities.Single(x => x.Id == "manchester").Venues[0];
+            s.Gigs.Add(new GigRecord { Id = 9000, VenueId = mcr.Id, Date = s.Today, Attendance = 50, Capacity = mcr.Capacity });
+
+            var dates = s.Bookings.Where(b => b.TourId == t.Id).OrderBy(b => b.Date.Day).ToList();
+            for (int i = 0; i < dates.Count; i++)
+            {
+                var b = dates[i];
+                var v = w.City.Find(b.VenueId);
+                int forecast = t.Forecast[b.Id];
+                bool leeds = i == 1;
+                s.Gigs.Add(new GigRecord
+                {
+                    Id = 9100 + i, BookingId = b.Id, VenueId = v.Id, Date = b.Date, Capacity = v.Capacity, Fee = 300, Costs = 100, Merch = 50,
+                    Attendance = leeds ? System.Math.Max(forecast * 2, forecast + 40) : forecast, NewFans = 10,
+                    SongKeys = new List<string> { "a", "b", i % 2 == 0 ? "c" : "d" },
+                    SongReactions = new List<double> { 0.5, 0.8, i == 0 ? 0.99 : 0.3 },
+                });
+                b.Status = BookingStatus.Played;
+            }
+
+            var sum = c.TourSummary(s, t.Id);
+            Assert.That(sum.Nights.Count, Is.EqualTo(Route.Length));
+            Assert.That(sum.Money, Is.EqualTo(Route.Length * 250));
+            Assert.That(sum.Fans, Is.EqualTo(Route.Length * 10));
+            Assert.That(sum.Surprise?.City.Id, Is.EqualTo("leeds"));
+            Assert.That(sum.Standout, Is.EqualTo("b"), "c's one great night isn't a tour's worth");
+            Assert.That(sum.FirstCities.Select(x => x.Id), Does.Not.Contain("manchester").And.Contain("glasgow"));
+            Assert.That(sum.FirstCountries, Is.Empty, "all at home");
+
+            var next = s.Clone();
+            next.Today = t.Last.AddDays(1);
+            c.TourEnds(next);
+            var m = next.Inbox.Single(x => x.TourId == t.Id);
+            Assert.That(m.Body, Does.Contain("Leeds"));
+            Assert.That(c.PastTours(next).Single().Id, Is.EqualTo(t.Id));
+        }
+
+        [Test]
         public void ATourTheBandCantPayForIsNotBookedAtAll()
         {
             var (w, c, s) = Band(0);

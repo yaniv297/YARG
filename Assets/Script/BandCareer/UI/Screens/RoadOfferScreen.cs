@@ -81,8 +81,11 @@ namespace BandCareer.Game.UI
 
                 int fee = offer.Dates.Sum(d => d.Fee), travel = offer.Dates.Sum(d => d.Travel);
                 stack.Space(10f).Fact("Set", BandCareer.Sim.Career.SupportTourMinutes + " minutes a night, on first");
-                stack.Fact("Paid", CareerApp.Money(fee)).Fact("The van and beds", CareerApp.Money(travel)).Fact("After costs", CareerText.Profit(fee - travel));
-                stack.Small("Every night is full of their crowd, and most of them have never heard of you. Fans you win live where you played.");
+                bool flying = world.AirLand(world.Where(first));
+                stack.Fact("Paid", CareerApp.Money(fee)).Fact(flying ? "Flights, a van and rooms" : "The van and beds", CareerApp.Money(travel)).Fact("After costs", CareerText.Profit(fee - travel));
+                if (flying && world.Papers(first, offer.Dates[0].Date) is BorderRule visas) stack.Fact("Papers", CareerApp.Papers(visas));
+                stack.Small("Every night is full of their crowd, and most of them have never heard of you. Fans you win live where you played."
+                            + (flying ? " You play on their gear, so there's nothing to hire." : ""));
             }
             else
             {

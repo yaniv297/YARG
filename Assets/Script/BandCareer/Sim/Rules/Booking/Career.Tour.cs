@@ -209,7 +209,9 @@ namespace BandCareer.Sim
             {
                 Id = next.TakeId(), First = plan.Start, Last = plan.Last, BookedOn = next.Today,
                 Name = "The " + plan.Start.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + " tour",
+                Expected = plan.Expected, Forecast = new Dictionary<int, int>(),
             };
+            for (int i = 0; i < bookings.Count; i++) tour.Forecast[bookings[i].Id] = plan.Stops[i].Answer?.Estimate?.ExpectedAttendance ?? 0;
             foreach (var b in bookings)
             {
                 next.Bookings.First(x => x.Id == b.Id).TourId = tour.Id;
@@ -227,27 +229,27 @@ namespace BandCareer.Sim
         }
 
         /// <summary>After a tour's last date: one message on how it went. Called after each gig and each day.</summary>
-        internal void TourEnds(CareerState next)
+        public void TourEnds(CareerState next)
         {
             if (next.Tours.Count == 0) return;
             foreach (var tour in next.Tours.Where(t => !t.Summed))
             {
                 if (next.Bookings.Any(b => b.TourId == tour.Id && b.Status == BookingStatus.Booked)) continue;
                 tour.Summed = true;
-                var gigs = next.Gigs.Where(g => tour.BookingIds.Contains(g.BookingId)).ToList();
-                if (gigs.Count == 0) continue;
+                var sum = TourSummary(next, tour.Id);
+                if (sum.Nights.Count == 0) continue;
                 string cur = World.City.Currency ?? "";
-                int money = gigs.Sum(g => g.Fee + g.Merch - g.Costs);
-                int crowd = gigs.Sum(g => g.Attendance), fans = gigs.Sum(g => g.NewFans), soldOut = gigs.Count(g => g.SoldOut);
-                var best = gigs.OrderByDescending(g => g.Attendance / (double) Math.Max(1, g.Capacity)).First();
-                var bestCity = World.CityOf(Venue(best.VenueId));
-                string body = gigs.Count + " nights played to " + crowd.ToString("N0", CultureInfo.InvariantCulture) + " people in all"
-                              + (soldOut > 0 ? ", " + soldOut + " of them sold out" : "") + ". "
-                              + (fans > 0 ? fans.ToString("N0", CultureInfo.InvariantCulture) + " new fans, and they live where you played. " : "")
+                int money = sum.Money;
+                var bestCity = sum.Nights.OrderByDescending(n => n.Gig.Attendance / (double) Math.Max(1, n.Gig.Capacity)).First().City;
+                string body = sum.Nights.Count + " nights played to " + sum.Crowd.ToString("N0", CultureInfo.InvariantCulture) + " people in all"
+                              + (sum.SoldOut > 0 ? ", " + sum.SoldOut + " of them sold out" : "") + ". "
+                              + (sum.Fans > 0 ? sum.Fans.ToString("N0", CultureInfo.InvariantCulture) + " new fans, and they live where you played. " : "")
                               + "The best night was " + bestCity.Name + ". "
+                              + (sum.Surprise != null && sum.Surprise.City != bestCity ? sum.Surprise.City.Name + " turned out more than anyone expected. " : "")
+                              + (sum.Standout != null && next.Repertoire.TryGetValue(sum.Standout, out var song) ? song.Song.Title + " went down best, night after night. " : "")
                               + (money >= 0 ? "You came home " + cur + money.ToString("N0", CultureInfo.InvariantCulture) + " up after every cost."
                                   : "It cost you " + cur + (-money).ToString("N0", CultureInfo.InvariantCulture) + " after everything came in.");
-                Post(next, "tour", tour.Name + " is over", body);
+                Post(next, "tour", tour.Name + " is over", body).TourId = tour.Id;
             }
         }
     }

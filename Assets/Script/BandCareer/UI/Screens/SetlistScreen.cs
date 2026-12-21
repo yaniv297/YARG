@@ -30,9 +30,16 @@ namespace BandCareer.Game.UI
         private RectTransform _bottom;
         private CareerMedia _media;
 
-        public override string Title => CareerText.WhereName(Booking);
+        /// <summary>The tour whose main set this is, when it's the tour set being put together rather than one night's.</summary>
+        private readonly int? _tourId;
+        /// <summary>The songs in the tour set that take turns (the tour set only).</summary>
+        private readonly List<string> _turns;
+        private bool TourMode => _turns != null;
+        private Tour TheTour => CareerApp.State.Tours.FirstOrDefault(t => t.Id == _tourId);
+
+        public override string Title => TourMode ? TheTour?.Name ?? "The tour" : CareerText.WhereName(Booking);
         public override CareerMood Mood => CareerTheme.Stage;
-        public override string Eyebrow => "Setlist · " + CareerApp.LongDate(Booking.Date) + WhereAndWho();
+        public override string Eyebrow => TourMode ? "Tour set · every night starts from it" : "Setlist · " + CareerApp.LongDate(Booking.Date) + WhereAndWho();
 
         /// <summary>A reminder of the night while choosing: the kind of place, its size and who else is on.</summary>
         private string WhereAndWho()
@@ -54,15 +61,47 @@ namespace BandCareer.Game.UI
         {
             _bookingId = booking.Id;
             _set = CareerSets.For(booking);
+            // A tour night starts from the tour set.
+            if (_set.Count == 0 && TourNight(booking) is List<SlotPlan> night) _set.AddRange(night);
             _onSongs = _set.Count == 0;
             // A song saved as Play that could have been simulated was the player's choice.
             foreach (var slot in _set)
                 if (slot.Mode == SlotMode.Play && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var e) && CanSimulate(e)) _manualPlay.Add(slot.SongKey);
         }
 
+        /// <summary>The tour's main set: its dates are listed against the first one still to come.</summary>
+        public SetlistScreen(Tour tour)
+        {
+            _tourId = tour.Id;
+            var dates = TourDates(tour.Id);
+            _bookingId = (dates.FirstOrDefault(b => b.Date >= CareerApp.State.Today) ?? dates.First()).Id;
+            _set = CareerPlans.TourSet(tour.Id);
+            _turns = CareerPlans.TourTurns(tour.Id);
+            _onSongs = _set.Count == 0;
+            foreach (var slot in _set)
+                if (slot.Mode == SlotMode.Play && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var e) && CanSimulate(e)) _manualPlay.Add(slot.SongKey);
+        }
+
+        private static List<Booking> TourDates(int tourId) =>
+            CareerApp.State.Bookings.Where(b => b.TourId == tourId && b.Status == BookingStatus.Booked).OrderBy(b => b.Date.Day).ToList();
+
+        private static double Length(string key) => CareerApp.State.Repertoire.TryGetValue(key, out var e) ? e.Song.LengthSeconds : 0;
+
+        /// <summary>Tonight's set from the tour set, or null when the date isn't on a tour or the tour has no set yet.</summary>
+        private static List<SlotPlan> TourNight(Booking booking)
+        {
+            if (booking.TourId == null) return null;
+            var set = CareerPlans.TourSet(booking.TourId.Value);
+            if (set.Count == 0) return null;
+            return TourSets.Night(set, CareerPlans.TourTurns(booking.TourId.Value), TourSets.NightOf(CareerApp.State, booking), Length, CareerText.SetMinutes(booking) * 60.0);
+        }
+
         private Booking Booking => CareerApp.State.Bookings.First(b => b.Id == _bookingId);
-        private bool IsTonight => Booking.Date == CareerApp.State.Today;
-        private double SlotSeconds => CareerText.SetMinutes(Booking) * 60.0;
+        private bool IsTonight => !TourMode && Booking.Date == CareerApp.State.Today;
+        /// <summary>A night's slot; for the tour set, the longest night of the tour (shorter nights are cut to fit).</summary>
+        private double SlotSeconds => TourMode ? TourDates(_tourId.Value).Select(b => CareerText.SetMinutes(b) * 60.0).DefaultIfEmpty(CareerText.SetMinutes(Booking) * 60.0).Max() : CareerText.SetMinutes(Booking) * 60.0;
+        /// <summary>How long the set runs: for the tour set, its longest night.</summary>
+        private double SetSeconds => TourMode ? TourSets.LongestNight(_set, _turns, Length) : CareerSets.Seconds(_set);
         private int Played => _set.Count(s => s.Mode == SlotMode.Play);
 
         /// <summary>Songs the player switched to Play by hand. Every other song that may be simulated is simulated.</summary>
@@ -150,10 +189,11 @@ namespace BandCareer.Game.UI
 
         private void BuildTimes(RectTransform body)
         {
-            double seconds = CareerSets.Seconds(_set), slot = SlotSeconds;
+            double seconds = SetSeconds, slot = SlotSeconds;
             double played = CareerSets.Seconds(_set.Where(s => s.Mode == SlotMode.Play));
             float width = CareerTheme.Width - 2f * CareerTheme.Margin;
-            string text = "Set " + CareerApp.Length(seconds) + " of " + CareerApp.Length(slot) + " · you play " + CareerApp.Length(played);
+            string text = TourMode ? "A night " + CareerApp.Length(seconds) + " of up to " + CareerApp.Length(slot)
+                : "Set " + CareerApp.Length(seconds) + " of " + CareerApp.Length(slot) + " · you play " + CareerApp.Length(played);
             Ui.Text(body, "Times", text, CareerTheme.Heading, CareerTheme.Title).rectTransform.Place(24f, 0f, width * 0.5f, 42f);
             bool brief = _set.Count > 0 && CareerText.IsShort(seconds, CareerApp.Career.ExpectedMinutes(CareerApp.State, Booking) * 60.0);
             string problem = Problem() ?? (brief ? "A bit short for " + Math.Round(slot / 60.0) + " minutes: you can still play it, but they'll notice." : null);
@@ -169,19 +209,25 @@ namespace BandCareer.Game.UI
 
         private List<ListItem> SetItems()
         {
-            var items = new List<ListItem> { ListItem.Heading("The set" + (_set.Count > 0 ? " · " + _set.Count : "")) };
-            for (int i = 0; i < _set.Count; i++)
+            var items = new List<ListItem> { ListItem.Heading((TourMode ? "The tour set" : "The set") + (_set.Count > 0 ? " · " + _set.Count : "")) };
+            var places = TourMode ? TourSets.Places(_set, _turns) : _set.Select(s => new List<SlotPlan> { s }).ToList();
+            for (int p = 0; p < places.Count; p++)
+            foreach (var slot in places[p])
             {
-                var entry = Entry(_set[i].SongKey);
+                var entry = Entry(slot.SongKey);
                 string key = entry.Song.Key;
-                bool play = _set[i].Mode == SlotMode.Play;
+                bool play = slot.Mode == SlotMode.Play;
+                bool turns = places[p].Count > 1;
+                var actions = new List<(string, System.Action)> { ("Up", () => On(key, MoveUp)), ("Down", () => On(key, MoveDown)), ("Remove", () => On(key, Remove)) };
+                if (TourMode) actions.Insert(0, ("Turns", () => On(key, ToggleTurns)));
                 items.Add(new ListItem
                 {
-                    Key = entry.Song.Key, Title = i + 1 + ".  " + entry.Song.Title, Sub = entry.Song.Artist + " · " + CareerApp.Length(entry.Song.LengthSeconds),
+                    Key = entry.Song.Key, Title = p + 1 + ".  " + entry.Song.Title, Sub = entry.Song.Artist + " · " + CareerApp.Length(entry.Song.LengthSeconds),
                     Right = play ? "Play" : "Simulate", RightColor = play ? CareerTheme.Cyan : CareerTheme.Amber,
-                    Tag = entry.Debuted ? Rested(entry) : "Live debut", TagColor = entry.Debuted ? CareerTheme.Amber : CareerTheme.Pink, Data = entry,
+                    Tag = turns ? "Takes turns, one of " + places[p].Count : TourMode && _turns.Contains(key) ? "Takes turns" : entry.Debuted ? Rested(entry) : "Live debut",
+                    TagColor = turns || TourMode && _turns.Contains(key) ? CareerTheme.Cyan : entry.Debuted ? CareerTheme.Amber : CareerTheme.Pink, Data = entry,
                     RightClicked = () => On(key, ToggleMode),
-                    Actions = new List<(string, System.Action)> { ("Up", () => On(key, MoveUp)), ("Down", () => On(key, MoveDown)), ("Remove", () => On(key, Remove)) },
+                    Actions = actions,
                 });
             }
 
@@ -192,7 +238,7 @@ namespace BandCareer.Game.UI
         {
             var tuning = CareerApp.World.Tuning;
             var state = CareerApp.State;
-            double left = SlotSeconds - CareerSets.Seconds(_set);
+            double left = SlotSeconds - SetSeconds;
             var order = _arrangement.Order;
             bool plain = order.Key == RepertoireScreen.AsItIs;
             var songs = _arrangement.Apply(state.Repertoire.Values.Where(e => _set.All(s => s.SongKey != e.Song.Key)));
@@ -261,6 +307,9 @@ namespace BandCareer.Game.UI
             _songKey = _songList.Selected?.Key ?? _songKey;
             Ui.Clear(_bottom);
             var entry = Active.Selected?.Data as RepertoireEntry;
+            if (TourMode && entry == null)
+                Ui.Text(_bottom, "Tour", "Every night of the tour starts from this set, and you can still change any night. Songs next to each other that take turns share one place: each night plays the next of them. A shorter night loses songs from the end, but keeps the last.",
+                    CareerTheme.Small, CareerTheme.Text).rectTransform.Place(24f, 14f, CareerTheme.Width - 2f * CareerTheme.Margin - 48f, 70f);
             if (CareerWho.Hint(Booking) is string hint)
                 Ui.Text(_bottom, "Guest", hint, CareerTheme.Small, CareerTheme.Pink, TMPro.TextAlignmentOptions.TopRight)
                     .rectTransform.Place(CareerTheme.Width - 2f * CareerTheme.Margin - 924f, 54f, 900f, 34f);
@@ -293,13 +342,17 @@ namespace BandCareer.Game.UI
                 if (IsTonight && Problem() == null && song != null && CareerSets.Seconds(_set) + song.Song.LengthSeconds > SlotSeconds)
                     yield return new CareerButton(MenuAction.Green, "PlaySet", Play);
                 else if (Active?.Selected != null) yield return new CareerButton(MenuAction.Green, Active.Selected.Key == ArrangeKey ? "SortOrFilter" : Active.Selected.Key == LibraryKey ? "AddSong" : "AddToSet", Confirm);
-                if (CareerApp.State.Gigs.Count > 0) yield return new CareerButton(MenuAction.Yellow, "LastSet", () => Use(CareerSets.FromLastGig(SlotSeconds)));
-                if (CareerSets.Earlier().Skip(1).Any()) yield return new CareerButton(MenuAction.Blue, "EarlierSet", () => Host.Go(new EarlierSetScreen(SlotSeconds, Use)));
+                if (!TourMode && TourNight(Booking) is List<SlotPlan> night) yield return new CareerButton(MenuAction.Yellow, "UseTourSet", () => Use(night, true));
+                else if (CareerApp.State.Gigs.Count > 0) yield return new CareerButton(MenuAction.Yellow, "LastSet", () => Use(CareerSets.FromLastGig(SlotSeconds)));
+                if (!TourMode && Booking.TourId is int tourId && CareerApp.State.Tours.FirstOrDefault(t => t.Id == tourId) is Tour tour)
+                    yield return new CareerButton(MenuAction.Blue, "EditTourSet", () => Host.Go(new SetlistScreen(tour)));
+                else if (CareerSets.Earlier().Skip(1).Any()) yield return new CareerButton(MenuAction.Blue, "EarlierSet", () => Host.Go(new EarlierSetScreen(SlotSeconds, Use)));
                 if (song != null) yield return new CareerButton(MenuAction.Orange, _media?.Playing != null ? "StopPreview" : "Preview", () => _media.Toggle(CareerApp.Song(song.Song.Key)));
             }
             else
             {
                 if (IsTonight && Problem() == null) yield return new CareerButton(MenuAction.Green, "PlaySet", Play);
+                if (TourMode && _setKey != null) yield return new CareerButton(MenuAction.Green, _turns.Contains(_setKey) ? "FixedPlace" : "TakesTurns", ToggleTurns);
                 yield return new CareerButton(MenuAction.Yellow, "RemoveFromSet", Remove);
                 if (song != null && CanSimulate(song)) yield return new CareerButton(MenuAction.Blue, "PlayOrSimulate", ToggleMode);
                 if (_set.Count > 1) yield return new CareerButton(MenuAction.Orange, "MoveUp", MoveUp);
@@ -370,10 +423,10 @@ namespace BandCareer.Game.UI
         {
             var entry = Entry(key);
             if (entry == null) return false;
-            double seconds = CareerSets.Seconds(_set) + entry.Song.LengthSeconds;
+            double seconds = SetSeconds + entry.Song.LengthSeconds;
             if (seconds > SlotSeconds)
             {
-                ToastManager.ToastInformation("That would make " + CareerApp.Length(seconds) + ", and the set is " + CareerText.SetMinutes(Booking) + " minutes.");
+                ToastManager.ToastInformation("That would make " + CareerApp.Length(seconds) + ", and the set is " + Math.Round(SlotSeconds / 60.0) + " minutes.");
                 return false;
             }
 
@@ -390,13 +443,21 @@ namespace BandCareer.Game.UI
             return true;
         }
 
-        private void Use(List<SlotPlan> set)
+        private void Use(List<SlotPlan> set) => Use(set, false);
+
+        /// <summary>Puts a whole set in. keepModes: songs it plays for real stay that way (a set the player made, like the tour's).</summary>
+        private void Use(List<SlotPlan> set, bool keepModes)
         {
             if (set == null || set.Count == 0) return;
             _set.Clear();
             _set.AddRange(set);
             _setKey = _set[0].SongKey;
             _manualPlay.Clear();
+            _turns?.Clear();
+            // Songs the set plays for real that could be simulated were chosen that way.
+            if (keepModes)
+                foreach (var slot in _set)
+                    if (slot.Mode == SlotMode.Play && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var e) && CanSimulate(e)) _manualPlay.Add(slot.SongKey);
             Normalize();
             _onSongs = false;
             Redraw();
@@ -409,6 +470,7 @@ namespace BandCareer.Game.UI
             _songKey = _setKey;
             string gone = _set[at].SongKey;
             _set.RemoveAt(at);
+            _turns?.Remove(gone);
             _setKey = _set.Count == 0 ? null : _set[Mathf.Min(at, _set.Count - 1)].SongKey;
             // A song picked from the library today and taken straight back out was a change of mind: let it go again.
             if (BandCareer.Sim.Career.Untouched(CareerApp.State, gone) && CareerApp.State.Repertoire[gone].AdoptedOn == CareerApp.State.Today)
@@ -438,7 +500,14 @@ namespace BandCareer.Game.UI
             Redraw();
         }
 
-        /// <summary>One place earlier; the first song goes round to the end.</summary>
+        /// <summary>Tour set: the song takes turns with its neighbours that do, or goes back to a place of its own.</summary>
+        private void ToggleTurns()
+        {
+            if (!TourMode || _setKey == null) return;
+            if (!_turns.Remove(_setKey)) _turns.Add(_setKey);
+            Redraw();
+        }
+
         /// <summary>A mouse button on a row: act on that row's song, whichever is selected.</summary>
         private void On(string key, System.Action act)
         {

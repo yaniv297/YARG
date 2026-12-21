@@ -17,6 +17,8 @@ namespace GigSim
         sealed class Track
         {
             public int MinFunds = int.MaxValue, ToursTried, ToursBooked, Applied, Asked;
+            // When each plan is next due (RoadSim 12-21: these were exact days, which a Continue that jumps past them missed).
+            public int LastWeek = -1, NextUk = 28, NextEurope = 364 + 140, NextUs = 728 + 210, NextAsk = 28, FestYear = -1;
             public string FirstAbroadYear = "-", FirstUsYear = "-";
         }
 
@@ -119,6 +121,16 @@ namespace GigSim
                 Console.WriteLine("fans " + fansNow + ", home gigs " + home.Count + ", in the last year " + home.Count(g => g.Date.Day > p1.S.Today.Day - 365) + ", top tier " + top);
                 foreach (var g in home.Where(g => g.Date.Day > p1.S.Today.Day - 365).GroupBy(g => w1.City.Find(g.VenueId)?.Tier ?? 0).OrderBy(x => x.Key))
                     Console.WriteLine("  last year, tier " + g.Key + ": " + g.Count() + " gigs, avg crowd " + (int) g.Average(x => x.Attendance) + ", avg fee " + (int) g.Average(x => x.Fee) + ", costs " + (int) g.Average(x => x.Costs) + ", merch " + (int) g.Average(x => x.Merch));
+                // T170: every own tour, night by night: forecast against the crowd, and where the money went.
+                foreach (var tour in p1.S.Tours.Where(x => x.Summed && !x.Name.StartsWith("Supporting")))
+                {
+                    var sum = rig.Career.TourSummary(p1.S, tour.Id);
+                    Console.WriteLine("tour '" + tour.Name + "': " + sum.Nights.Count + " nights, crowd " + sum.Crowd + " of " + sum.Capacity + ", money " + sum.Money + (sum.Expected.HasValue ? ", expected " + sum.Expected : ""));
+                    foreach (var n in sum.Nights)
+                        Console.WriteLine("    " + n.Gig.Date.Calendar.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + " " + n.City?.Id + " " + n.Venue?.Id + " cap " + n.Venue?.Capacity + ": forecast " + (n.Forecast?.ToString() ?? "-") + ", crowd " + n.Gig.Attendance
+                                          + ", fee " + n.Gig.Fee + ", costs " + n.Gig.Costs + ", merch " + n.Gig.Merch + " = " + n.Money);
+                }
+
                 var venue = w1.City.Find(home.Last(g => (w1.City.Find(g.VenueId)?.Tier ?? 0) == top).VenueId);
                 var crowd = Attendance.Compute(w1, p1.S, venue, p1.S.Today.AddDays(7), true);
                 Console.WriteLine("next week at " + venue.Id + " (cap " + venue.Capacity + "):");
@@ -257,7 +269,8 @@ namespace GigSim
                 if (t.FirstUsYear == "-" && city?.Country == "US") t.FirstUsYear = (g.Date.Day / 364 + 1).ToString(CultureInfo.InvariantCulture);
             }
 
-            if (s.Today.Day % 7 != 0) return s;
+            if (s.Today.Day / 7 == t.LastWeek) return s; // once a week, whichever day the week's first step lands on
+            t.LastWeek = s.Today.Day / 7;
             bool all = policy == "all";
 
             // Offers: the home policy turns every one down; everything else says yes.
@@ -267,16 +280,28 @@ namespace GigSim
 
             int day = s.Today.Day;
             // Own tours: the UK every four months; Europe and America once a year, America only with money in the bank.
-            if ((policy == "uk" || policy == "europe" || policy == "america" || all) && day % 119 == 7 * 4 && s.Gigs.Count >= 8)
+            if ((policy == "uk" || policy == "europe" || policy == "america" || all) && day >= t.NextUk && s.Gigs.Count >= 8)
+            {
+                t.NextUk = day + 119;
                 s = Tour(rig, t, s, UkRoute(rig, s));
-            if ((policy == "europe" || all) && day % 364 == 7 * 20 && day >= 364)
+            }
+
+            if ((policy == "europe" || all) && day >= t.NextEurope)
+            {
+                t.NextEurope = day + 364;
                 s = Tour(rig, t, s, Route(rig, s, Europe, c2 => c2.Country != null && c2.Country != "GB" && c2.Country != "IE" && c2.Country != "US" && c2.Country != "IL"));
-            if ((policy == "america" || all) && day % 364 == 7 * 30 && day >= 364 * 2 && s.Funds >= 8000)
+            }
+
+            if ((policy == "america" || all) && day >= t.NextUs && s.Funds >= 8000)
+            {
+                t.NextUs = day + 364;
                 s = Tour(rig, t, s, Route(rig, s, America, c2 => c2.Country == "US"));
+            }
 
             // Festivals: three applications each January, the home country first.
-            if ((policy == "festivals" || all) && s.Today.Calendar.Month == 1 && s.Today.Calendar.Day <= 7)
+            if ((policy == "festivals" || all) && s.Today.Calendar.Month == 1 && t.FestYear != s.Today.Calendar.Year)
             {
+                t.FestYear = s.Today.Calendar.Year;
                 var home = w.City.Country ?? "GB";
                 foreach (var f in w.Festivals.OrderBy(f => f.Country == home ? 0 : 1).ThenBy(f => f.Id, StringComparer.Ordinal))
                 {
@@ -289,8 +314,9 @@ namespace GigSim
             }
 
             // Acts: one ask a month.
-            if (all && day % 28 == 0)
+            if (all && day >= t.NextAsk)
             {
+                t.NextAsk = day + 28;
                 var act = c.AskableActs(s).FirstOrDefault(x => x.Problem == null);
                 if (act != null)
                 {

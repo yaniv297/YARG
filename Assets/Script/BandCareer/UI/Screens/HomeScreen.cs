@@ -24,7 +24,7 @@ namespace BandCareer.Game.UI
             Inbox,
         }
 
-        private const float CardHeight = 216f, TileHeight = 168f, Pad = 30f, LatestWidth = 664f;
+        private const float CardHeight = 240f, TileHeight = 144f, Pad = 30f, LatestWidth = 664f;
         private const int InboxRows = 6, MoneyRows = 4;
 
         private Stop _stop = Stop.Next;
@@ -55,7 +55,7 @@ namespace BandCareer.Game.UI
 
             y += TileHeight + CareerTheme.Gap;
             float half = (width - CareerTheme.Gap) / 2f;
-            BuildMoney(Card(body, "Money", Stop.Money).Column(0f, half, y), half, _stop == Stop.Money);
+            BuildChart(Card(body, "Chart", Stop.Money).Column(0f, half, y), half, _stop == Stop.Money);
             BuildInbox(Card(body, "Inbox", Stop.Inbox).Column(half + CareerTheme.Gap, half, y), half, _stop == Stop.Inbox);
         }
 
@@ -101,25 +101,121 @@ namespace BandCareer.Game.UI
                 : Next == null && NextStep() is string step ? step
                 : _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
                 : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + _diary[1].Verb + " the same day.";
-            // The room the gig will be in, as the gig will show it.
-            float left = Pad + 6f;
+            // The room the gig will be in, across the whole card, darkened on the left where the words are.
             string room = Next?.Gig != null ? BandCareer.Game.CareerVenues.Preview(Next.Gig) : _offer != null ? BandCareer.Game.CareerVenues.Preview(_offer.Venue) : null;
-            const float pictureHeight = CardHeight - 2f * 22f;
-            if (CareerPictures.Draw(card, room, 22f, 22f, pictureHeight * 16f / 9f, pictureHeight) != null) left = 22f + pictureHeight * 16f / 9f + 30f;
-            float inner = width - left - Pad - 6f;
+            var picture = CareerPictures.Draw(card, room, 3f, 3f, width - 6f, CardHeight - 6f, 0f, CareerTheme.PanelRadius - 2f);
+            if (picture != null)
+            {
+                Shade(picture.transform.parent);
+                if (on) Ui.Outline(card, "Edge", CareerTheme.SelectedEdge, CareerTheme.PanelRadius, 3).rectTransform.Fill();
+                soft = CareerTheme.Text;
+            }
+
+            float left = Pad + 10f, inner = width - left - Pad - 10f;
             var glyph = _offer != null ? Glyph.Deal : Next?.Gig != null ? Glyph.Gig : Next != null ? Glyph.Date : (Glyph?) null;
+            // Without a picture, the kind of thing it is, big and faint on the right.
+            if (picture == null && glyph != null)
+            {
+                var faint = on ? CareerTheme.OnSelected : CareerIcons.ColorOf(glyph.Value) ?? CareerTheme.Text;
+                faint.a = 0.16f;
+                CareerIcons.Draw(card, glyph.Value, width - Pad - 190f, 25f, 190f, faint);
+                inner -= 150f;
+            }
+
+            var eyebrowColor = picture != null || !on ? CareerTheme.Eyebrow : CareerTheme.OnSelected;
             if (glyph != null)
             {
-                CareerIcons.Draw(card, glyph.Value, left, 31f, 30f, on ? CareerTheme.OnSelected : (Color?) null);
-                Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(left + 42f, 32f, inner - 42f, 30f);
+                CareerIcons.Draw(card, glyph.Value, left, 26f, 30f, picture == null && on ? CareerTheme.OnSelected : (Color?) null);
+                Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, eyebrowColor).rectTransform.Place(left + 42f, 28f, inner - 42f, 30f);
             }
-            else Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(left, 32f, inner, 30f);
-            Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(left, 60f, inner, 64f);
-            var said = Ui.Text(card, "Line", line, CareerTheme.Body, soft);
-            // Beside the picture a long line gets slightly smaller letters rather than losing its end.
-            while (Ui.WidthOf(said) > inner && said.fontSize > 22f) said.fontSize -= 1f;
-            said.rectTransform.Place(left, 128f, inner, 36f);
-            if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(left, 164f, inner, 34f);
+            else Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, eyebrowColor).rectTransform.Place(left, 28f, inner, 30f);
+
+            var big = Ui.Text(card, "Title", title, new TextStyle("Barlow-Bold", 66f), CareerTheme.Bright);
+            while (Ui.WidthOf(big) > inner && big.fontSize > 40f) big.fontSize -= 2f;
+            big.rectTransform.Place(left, 56f, inner, 90f);
+
+            var venue = Next?.Gig != null ? CareerApp.World.City.Venue(Next.Gig.VenueId) : _offer?.Venue;
+            if (venue != null)
+            {
+                // A gig: where it is, then the room, the set and the money as three facts with their icons.
+                Ui.Text(card, "Where", venue.Area, CareerTheme.Body, soft).rectTransform.Place(left, 138f, inner, 36f);
+                float x = left;
+                void Fact(Glyph g, string text)
+                {
+                    if (string.IsNullOrEmpty(text)) return;
+                    CareerIcons.Draw(card, g, x, 182f, 28f);
+                    var t = Ui.Text(card, "Fact", text, CareerTheme.Body, CareerTheme.Bright);
+                    float w = Ui.WidthOf(t) + 4f;
+                    t.rectTransform.Place(x + 38f, 180f, w, 36f);
+                    x += 38f + w + 46f;
+                }
+
+                Fact(Glyph.Fans, "holds " + CareerText.Number(venue.Capacity));
+                if (Next?.Gig != null) Fact(Glyph.Time, CareerText.SetMinutes(Next.Gig) + " min");
+                Fact(Glyph.Money, ShortDeal(Next?.Gig?.Deal));
+            }
+            else
+            {
+                var said = Ui.Text(card, "Line", line, CareerTheme.Body, soft);
+                while (Ui.WidthOf(said) > inner && said.fontSize > 22f) said.fontSize -= 1f;
+                said.rectTransform.Place(left, 140f, inner, 36f);
+                if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(left, 180f, inner, 34f);
+            }
+        }
+
+        /// <summary>"£80 + 15%": the deal in a few characters, for the row of facts.</summary>
+        private static string ShortDeal(VenueDeal deal)
+        {
+            if (deal == null) return null;
+            string share = Math.Round(deal.Share * 100).ToString(CultureInfo.InvariantCulture) + "%";
+            return deal.Kind switch
+            {
+                DealKinds.Guarantee => deal.Share > 0 ? CareerApp.Money(deal.Fee) + " + " + share : CareerApp.Money(deal.Fee),
+                DealKinds.Door => share + " of the door",
+                DealKinds.Promoter => share + " of tickets",
+                _ => CareerApp.Money(deal.Fee),
+            };
+        }
+
+        private static Texture2D _shade;
+
+        /// <summary>Dark on the left, nearly clear on the right, over a picture, so words read on it.</summary>
+        private static void Shade(Transform parent)
+        {
+            if (_shade == null)
+            {
+                _shade = new Texture2D(64, 1, TextureFormat.RGBA32, false) { name = "HomeShade", wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+                for (int i = 0; i < 64; i++)
+                    _shade.SetPixel(i, 0, new Color(0.03f, 0.08f, 0.18f, Mathf.Lerp(0.93f, 0.25f, Mathf.SmoothStep(0f, 1f, i / 63f))));
+                _shade.Apply(false, true);
+            }
+
+            var shade = Ui.Rect(parent, "Shade").gameObject.AddComponent<UnityEngine.UI.RawImage>();
+            shade.raycastTarget = false;
+            shade.texture = _shade;
+            shade.rectTransform.Fill();
+        }
+
+        /// <summary>An icon on a round patch of its own colour, as the visual system has it.</summary>
+        private static void Badge(RectTransform parent, Glyph glyph, float x, float y, float size, bool on = false)
+        {
+            var color = on ? CareerTheme.OnSelected : CareerIcons.ColorOf(glyph) ?? CareerTheme.Text;
+            var patch = color;
+            patch.a = 0.16f;
+            Ui.Box(parent, "Badge", patch, size / 2f).rectTransform.Place(x, y, size, size);
+            CareerIcons.Draw(parent, glyph, x + size * 0.2f, y + size * 0.2f, size * 0.6f, color);
+        }
+
+        /// <summary>A short word in a pill: outlined, or filled for the one that matters most.</summary>
+        private static float Chip(RectTransform parent, string text, Color color, float x, float y, bool filled = false)
+        {
+            var label = Ui.Text(parent, "Chip", text, new TextStyle("Barlow-Bold", 17f, 3f, true), filled ? CareerTheme.Background : color, TextAlignmentOptions.Center);
+            float w = Ui.WidthOf(label) + 22f;
+            if (filled) Ui.Box(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
+            else Ui.Outline(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
+            label.transform.SetAsLastSibling();
+            label.rectTransform.Place(x, y + 1f, w, 28f);
+            return w + 10f;
         }
 
         private VenueOutlook _offer;
@@ -172,7 +268,7 @@ namespace BandCareer.Game.UI
         /// <summary>"The studio's booked..." starts small in the middle of a sentence. Names keep their capitals.</summary>
         private static string Within(string text) => text.StartsWith("The studio") ? "t" + text.Substring(1) : text;
 
-        /// <summary>The last thing worth remembering, with its picture when it's about a record.</summary>
+        /// <summary>The last thing worth remembering, with its picture when it's about a record, or a big gold mark when it isn't.</summary>
         private void BuildLatest(RectTransform body, float x, float width)
         {
             bool on = _stop == Stop.Latest;
@@ -194,14 +290,20 @@ namespace BandCareer.Game.UI
 
                 left += size + 26f;
             }
+            else
+            {
+                var gold = on ? CareerTheme.OnSelected : CareerTheme.Gold;
+                CareerIcons.Draw(card, Glyph.Milestone, Pad + 10f, (CardHeight - 100f) / 2f, 100f, gold);
+                left += 120f + 30f;
+            }
 
             float inner = width - left - Pad;
-            Ui.Text(card, "Eyebrow", CareerText.DateAndYear(_latest.Date), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink).rectTransform.Place(left, 32f, inner, 30f);
-            var title = Ui.Text(card, "Title", _latest.Title, new TextStyle("Barlow-Bold", 36f), CareerTheme.Bright, TextAlignmentOptions.TopLeft, true);
-            float height = Mathf.Min(Ui.HeightOf(title, inner), 88f) + 2f;
-            title.rectTransform.Place(left, 66f, inner, height);
+            Ui.Text(card, "Eyebrow", CareerText.DateAndYear(_latest.Date), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Gold).rectTransform.Place(left, 34f, inner, 30f);
+            var title = Ui.Text(card, "Title", _latest.Title, new TextStyle("Barlow-Bold", 40f), CareerTheme.Bright, TextAlignmentOptions.TopLeft, true);
+            float height = Mathf.Min(Ui.HeightOf(title, inner), 100f) + 2f;
+            title.rectTransform.Place(left, 68f, inner, height);
             if (_latest.Line != null)
-                Ui.Text(card, "Line", _latest.Line, CareerTheme.Small, soft, TextAlignmentOptions.TopLeft, true).rectTransform.Place(left, 72f + height, inner, CardHeight - 72f - height - 12f);
+                Ui.Text(card, "Line", _latest.Line, CareerTheme.Body, soft, TextAlignmentOptions.TopLeft, true).rectTransform.Place(left, 80f + height, inner, CardHeight - 80f - height - 12f);
         }
 
         private void BuildTiles(RectTransform body, float y, float width)
@@ -209,116 +311,299 @@ namespace BandCareer.Game.UI
             var career = CareerApp.Career;
             var state = CareerApp.State;
 
+            // Repertoire: the songs, how many are mastered, and a step for each song lit when it is.
+            int songs = state.Repertoire.Count;
             int mastered = state.Repertoire.Values.Count(e => RepertoireRules.IsMastered(e, career.World.Tuning));
-            int unplayed = state.Repertoire.Values.Count(e => !e.Debuted);
-            Tile(body, 0, y, width, Stop.Repertoire, Glyph.Song, "Repertoire",
-                CareerApp.Count(state.Repertoire.Count, "song") + (mastered > 0 ? " · " + mastered + " mastered" : ""),
-                unplayed == 0 ? "All of them have been played live" : unplayed == 1 ? "1 hasn't been played live" : unplayed + " haven't been played live");
+            var tile = Tile(body, 0, y, width, Stop.Repertoire, Glyph.Song, "Repertoire", CareerApp.Count(songs, "song"), mastered > 0 ? mastered + " mastered" : null, null);
+            if (songs > 0) Steps(tile, width, songs, mastered, _stop == Stop.Repertoire);
 
-            int booked = state.Bookings.Count(b => b.Status == BookingStatus.Booked);
-            Tile(body, 1, y, width, Stop.Live, Glyph.Gig, "Live", booked == 0 ? "No gigs booked" : CareerApp.Count(booked, "gig") + " booked",
-                state.Gigs.Count == 0 ? "None played yet" : CareerText.Number(state.Gigs.Count) + " played");
+            // Live: what's booked, and when the next one is.
+            var booked = state.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= state.Today).OrderBy(b => b.Date).ToList();
+            string when = booked.Count == 0 ? null : booked[0].Date == state.Today ? "tonight" : "next " + booked[0].Date.Calendar.ToString("ddd", CultureInfo.InvariantCulture);
+            Tile(body, 1, y, width, Stop.Live, Glyph.Gig, "Live", booked.Count == 0 ? "Nothing booked" : booked.Count + " booked", null,
+                string.Join(" · ", new[] { state.Gigs.Count == 0 ? "none played yet" : CareerText.Number(state.Gigs.Count) + " played", when }.Where(t => t != null)));
 
+            // Records: the biggest song now, its week and which way it's going, and the weeks as bars.
             var biggest = state.Recordings.Where(CareerRecords.IsOut).OrderByDescending(r => r.LastListens).FirstOrDefault();
             var coming = state.Releases.Where(r => r.Date > state.Today).OrderBy(r => r.Date).FirstOrDefault();
             string records = biggest != null ? CareerRecords.Song(biggest).Title : coming != null ? coming.Title : state.Recordings.Count > 0 ? "Recorded, no date yet" : "No records yet";
-            string listens = biggest == null ? null : (biggest.WeeklyListens.Count == 0 ? "Just out" : CareerText.Number(biggest.LastListens) + " listens this week");
-            string next = coming == null ? null : (biggest == null ? "Comes out " : coming.Title + " is out ") + CareerApp.ShortDate(coming.Date);
-            var tile = Tile(body, 2, y, width, Stop.Records, Glyph.Record, "Records", records, string.Join("\n", new[] { listens, next }.Where(s => s != null)));
-            if (biggest != null && biggest.WeeklyListens.Count > 1) Spark(tile, width, biggest.WeeklyListens, _stop == Stop.Records);
-
-            var audience = career.Audience(state);
-            Tile(body, 3, y, width, Stop.Fans, Glyph.Fans, "The fans", CareerFans.Count(CareerFans.Total(state)),
-                CareerFans.Kinds(state) is var kinds && kinds.Count > 0 ? "Mostly " + kinds[0].name.ToLowerInvariant() : audience.Lines.FirstOrDefault());
-        }
-
-        /// <summary>An eyebrow with its icon in front.</summary>
-        private static void IconEyebrow(RectTransform card, Glyph glyph, string text, float x, float y, float width, bool on)
-        {
-            CareerIcons.Draw(card, glyph, x, y - 1f, 30f, on ? CareerTheme.OnSelected : (Color?) null);
-            Ui.Text(card, "Eyebrow", text, CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink).rectTransform.Place(x + 42f, y, width - 42f, 30f);
-        }
-
-        /// <summary>The last weeks of listens in the tile's top right corner, the latest in the bright colour.</summary>
-        private static void Spark(RectTransform card, float width, IReadOnlyList<int> weekly, bool on)
-        {
-            const int bars = 8;
-            const float w = 9f, gap = 4f, height = 30f;
-            int from = Math.Max(0, weekly.Count - bars);
-            float most = Math.Max(1, weekly.Skip(from).Max()), x = width - Pad - (weekly.Count - from) * (w + gap) + gap;
-            for (int i = from; i < weekly.Count; i++, x += w + gap)
+            bool spark = biggest != null && biggest.WeeklyListens.Count > 1;
+            tile = Tile(body, 2, y, width, Stop.Records, Glyph.Record, "Records", records, null,
+                biggest == null ? coming == null ? null : "Out " + CareerApp.ShortDate(coming.Date) : biggest.WeeklyListens.Count == 0 ? "Just out" : null, spark ? 120f : 0f);
+            if (biggest != null && biggest.WeeklyListens.Count > 0)
             {
-                float h = Mathf.Max(3f, height * weekly[i] / most);
-                var color = i == weekly.Count - 1 ? (on ? CareerTheme.Bright : CareerTheme.Now) : on ? CareerTheme.OnSelected : CareerTheme.Muted;
-                if (i != weekly.Count - 1) color.a = 0.55f;
-                Ui.Box(card, "Bar", color, 2f).rectTransform.Place(x, 22f + height - h, w, h);
+                var weeks = biggest.WeeklyListens;
+                int change = weeks.Count > 1 ? weeks[weeks.Count - 1] - weeks[weeks.Count - 2] : 0;
+                bool on = _stop == Stop.Records;
+                var color = on ? CareerTheme.Bright : change >= 0 ? CareerTheme.Green : CareerTheme.Red;
+                if (change != 0) CareerIcons.Draw(tile, change > 0 ? Glyph.Up : Glyph.Down, Pad - 6f, 94f, 34f, color);
+                Ui.Text(tile, "Week", CareerText.Number(biggest.LastListens) + " a week", CareerTheme.Body, color).rectTransform.Place(Pad + (change != 0 ? 26f : 0f), 96f, width - 2f * Pad - 120f, 36f);
+            }
+
+            if (spark) Spark(tile, width, biggest.WeeklyListens, _stop == Stop.Records);
+
+            // The fans: how many, what the last gig brought, and the share that's more than casual as a ring.
+            int total = (int) CareerFans.Total(state);
+            var last = state.Gigs.LastOrDefault();
+            bool recent = last != null && last.NewFans > 0 && state.Today.DaysSince(last.Date) <= 14;
+            tile = Tile(body, 3, y, width, Stop.Fans, Glyph.Fans, "The fans", CareerText.Number(total), null,
+                recent ? null : CareerFans.Kinds(state) is var kinds && kinds.Count > 0 ? "Mostly " + kinds[0].name.ToLowerInvariant() : null, 90f);
+            if (recent)
+                Ui.Text(tile, "Won", "+" + CareerText.Number(last.NewFans) + " since " + last.Date.Calendar.ToString("dddd", CultureInfo.InvariantCulture), CareerTheme.Body,
+                    _stop == Stop.Fans ? CareerTheme.Bright : CareerTheme.Green).rectTransform.Place(Pad, 96f, width - 2f * Pad - 90f, 36f);
+            var audience = career.Audience(state);
+            int keen = audience.RegularTenths + audience.DevotedTenths;
+            if (total > 0) Ring(tile, width - Pad - 76f, (TileHeight - 76f) / 2f + 6f, 76f, keen / 10f, _stop == Stop.Fans);
+        }
+
+        /// <summary>A step for each song, lit green when it's mastered: up to twenty, then each step is a share.</summary>
+        private static void Steps(RectTransform card, float width, int count, int lit, bool on)
+        {
+            int steps = Mathf.Min(count, 20);
+            float inner = width - 2f * Pad, gap = 5f, w = (inner - gap * (steps - 1)) / steps;
+            int on_ = Mathf.RoundToInt(steps * lit / (float) count);
+            for (int i = 0; i < steps; i++)
+            {
+                var color = i < on_ ? on ? CareerTheme.Bright : CareerTheme.Green : CareerTheme.PanelEdge;
+                Ui.Box(card, "Step", color, 5f).rectTransform.Place(Pad + i * (w + gap), 104f, w, 12f);
             }
         }
 
-        private RectTransform Tile(RectTransform body, int column, float y, float width, Stop? stop, Glyph glyph, string eyebrow, string title, string sub)
+        private static Sprite _ring;
+
+        /// <summary>A ring filled round to a share, the rest of it dim.</summary>
+        private static void Ring(RectTransform card, float x, float y, float size, float share, bool on)
+        {
+            if (_ring == null)
+            {
+                const int n = 128;
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "HomeRing", hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
+                for (int py = 0; py < n; py++)
+                for (int px = 0; px < n; px++)
+                {
+                    float d = Vector2.Distance(new Vector2(px + 0.5f, py + 0.5f), new Vector2(n / 2f, n / 2f));
+                    float a = Mathf.Clamp01(n / 2f - d) * Mathf.Clamp01(d - (n / 2f - 14f));
+                    tex.SetPixel(px, py, new Color(1f, 1f, 1f, a));
+                }
+
+                tex.Apply(false, true);
+                _ring = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));
+            }
+
+            UnityEngine.UI.Image Part(Color color, float fill)
+            {
+                var image = Ui.Rect(card, "Ring").gameObject.AddComponent<UnityEngine.UI.Image>();
+                image.raycastTarget = false;
+                image.sprite = _ring;
+                image.color = color;
+                image.type = UnityEngine.UI.Image.Type.Filled;
+                image.fillMethod = UnityEngine.UI.Image.FillMethod.Radial360;
+                image.fillOrigin = (int) UnityEngine.UI.Image.Origin360.Top;
+                image.fillClockwise = true;
+                image.fillAmount = fill;
+                image.rectTransform.Place(x, y, size, size);
+                return image;
+            }
+
+            Part(CareerTheme.PanelEdge, 1f);
+            Part(on ? CareerTheme.Bright : CareerTheme.FansColor, Mathf.Clamp01(share));
+        }
+
+        /// <summary>The last weeks of listens on the tile's right, pink, the latest in the bright colour.</summary>
+        private static void Spark(RectTransform card, float width, IReadOnlyList<int> weekly, bool on)
+        {
+            const int bars = 10;
+            const float w = 8f, gap = 3f, height = 70f;
+            int from = Math.Max(0, weekly.Count - bars);
+            float most = Math.Max(1, weekly.Skip(from).Max()), x = width - Pad - (weekly.Count - from) * (w + gap) + gap;
+            float bottom = TileHeight - 26f;
+            for (int i = from; i < weekly.Count; i++, x += w + gap)
+            {
+                float h = Mathf.Max(4f, height * weekly[i] / most);
+                var color = i == weekly.Count - 1 ? (on ? CareerTheme.Bright : CareerTheme.Now) : on ? CareerTheme.OnSelected : CareerTheme.RecordsColor;
+                Ui.Box(card, "Bar", color, 2f).rectTransform.Place(x, bottom - h, w, h);
+            }
+        }
+
+        /// <summary>A tile: icon and eyebrow, a big line, and room on its right for a small chart.</summary>
+        private RectTransform Tile(RectTransform body, int column, float y, float width, Stop? stop, Glyph glyph, string eyebrow, string title, string aside, string sub, float chart = 0f)
         {
             bool on = stop == _stop;
             var card = Card(body, eyebrow, stop);
             card.Place(column * (width + CareerTheme.Gap), y, width, TileHeight);
-            float inner = width - 2f * Pad;
-            IconEyebrow(card, glyph, eyebrow, Pad, 22f, inner, on);
-            var heading = Ui.Text(card, "Title", title, CareerTheme.Heading, on ? CareerTheme.Bright : CareerTheme.Title, TextAlignmentOptions.TopLeft, true);
-            bool twoLines = Ui.WidthOf(heading) > inner;
-            heading.rectTransform.Place(Pad, 52f, inner, twoLines ? 84f : 42f);
-            if (twoLines) return card;
-            if (string.IsNullOrEmpty(sub)) return card;
-            var small = Ui.Text(card, "Sub", sub, CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Text, TextAlignmentOptions.TopLeft, true);
-            // Whatever doesn't fit goes a sentence at a time.
-            const float room = 62f;
-            for (int end = sub.LastIndexOf(". ", System.StringComparison.Ordinal); end > 0 && Ui.HeightOf(small, inner) > room; end = sub.LastIndexOf(". ", end - 1, System.StringComparison.Ordinal))
-                small.text = sub.Substring(0, end + 1);
-            // One long sentence gets slightly smaller letters instead.
-            while (Ui.HeightOf(small, inner) > room && small.fontSize > 19f) small.fontSize -= 1f;
-            small.rectTransform.Place(Pad, 94f, inner, room);
+            float inner = width - 2f * Pad - chart;
+            IconEyebrow(card, glyph, eyebrow, Pad, 20f, width - 2f * Pad, on);
+            var heading = Ui.Text(card, "Title", title, new TextStyle("Barlow-Bold", 38f), on ? CareerTheme.Bright : CareerTheme.Title);
+            while (Ui.WidthOf(heading) > inner && heading.fontSize > 26f) heading.fontSize -= 1f;
+            heading.rectTransform.Place(Pad, 50f, inner, 48f);
+            if (aside != null)
+                Ui.Text(card, "Aside", aside, CareerTheme.Body, on ? CareerTheme.OnSelected : CareerTheme.Muted, TextAlignmentOptions.TopRight)
+                    .rectTransform.Place(Pad + inner - 200f, 58f, 200f, 36f);
+            if (!string.IsNullOrEmpty(sub))
+            {
+                var small = Ui.Text(card, "Sub", sub, CareerTheme.Body, on ? CareerTheme.OnSelected : CareerTheme.Text);
+                while (Ui.WidthOf(small) > inner && small.fontSize > 20f) small.fontSize -= 1f;
+                small.rectTransform.Place(Pad, 96f, inner, 36f);
+            }
+
             return card;
         }
 
-        /// <summary>This month: what came in, what went out, and how that leaves it.</summary>
+        /// <summary>An eyebrow with its icon in front, in its own colour.</summary>
+        private static void IconEyebrow(RectTransform card, Glyph glyph, string text, float x, float y, float width, bool on)
+        {
+            CareerIcons.Draw(card, glyph, x, y - 2f, 30f, on ? CareerTheme.OnSelected : (Color?) null);
+            Ui.Text(card, "Eyebrow", text, CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Eyebrow).rectTransform.Place(x + 42f, y, width - 42f, 30f);
+        }
+
+        private enum Chart
+        {
+            Money,
+            Fans,
+            Listens,
+        }
+
+        /// <summary>Which chart the panel shows; Yellow goes round them, and it stays as it was left.</summary>
+        private static Chart _chart = Chart.Money;
+
+        /// <summary>The chart panel: its three names along the top, the one showing lit, then that chart.</summary>
+        private static void BuildChart(RectTransform panel, float width, bool on)
+        {
+            float x = width - Pad;
+            foreach (var c in new[] { Chart.Listens, Chart.Fans, Chart.Money })
+            {
+                bool shown = c == _chart;
+                var label = Ui.Text(panel, "Switch", c.ToString(), CareerTheme.EyebrowStyle, shown ? on ? CareerTheme.Bright : CareerTheme.Title : on ? CareerTheme.OnSelected : CareerTheme.Muted, TextAlignmentOptions.TopRight);
+                float w = Ui.WidthOf(label) + 4f;
+                x -= w;
+                label.rectTransform.Place(x, 22f, w, 30f);
+                if (shown) Ui.Box(panel, "Under", on ? CareerTheme.Bright : CareerTheme.Now, 2f).rectTransform.Place(x, 54f, w - 12f, 3f);
+                x -= 26f;
+            }
+
+            if (_chart == Chart.Money) BuildMoney(panel, width, on);
+            else if (_chart == Chart.Fans) BuildFans(panel, width, on);
+            else BuildListens(panel, width, on);
+        }
+
+        /// <summary>The fans the band has, big, then what gigs won it month by month.</summary>
+        private static void BuildFans(RectTransform panel, float width, bool on)
+        {
+            var state = CareerApp.State;
+            float inner = width - 2f * Pad, y = 22f;
+            IconEyebrow(panel, Glyph.Fans, "Fans", Pad, y, inner, on);
+            y += 46f;
+            Big(panel, CareerText.Number((int) CareerFans.Total(state)), "fans", y, on ? CareerTheme.Bright : CareerTheme.FansColor, on);
+            var months = new List<(string label, int value)>();
+            var first = new DateTime(state.Today.Calendar.Year, state.Today.Calendar.Month, 1);
+            for (int i = 6; i >= 0; i--)
+            {
+                var m = first.AddMonths(-i);
+                months.Add((m.ToString("MMM", CultureInfo.InvariantCulture), state.Gigs.Where(g => g.Date.Calendar.Year == m.Year && g.Date.Calendar.Month == m.Month).Sum(g => g.NewFans)));
+            }
+
+            Bars(panel, Pad, y + 110f, inner, 170f, months, on ? CareerTheme.OnSelected : CareerTheme.FansColor, on);
+            Caption(panel, "won at gigs, month by month", y + 110f + 170f + 40f, inner);
+        }
+
+        /// <summary>This week's listens across every song out, big, then the last twelve weeks.</summary>
+        private static void BuildListens(RectTransform panel, float width, bool on)
+        {
+            var state = CareerApp.State;
+            float inner = width - 2f * Pad, y = 22f;
+            IconEyebrow(panel, Glyph.Record, "Listens", Pad, y, inner, on);
+            y += 46f;
+            var out_ = state.Recordings.Where(CareerRecords.IsOut).ToList();
+            const int weeks = 12;
+            var totals = new List<(string label, int value)>();
+            for (int back = weeks - 1; back >= 0; back--)
+            {
+                int sum = out_.Sum(r => r.WeeklyListens.Count > back ? r.WeeklyListens[r.WeeklyListens.Count - 1 - back] : 0);
+                totals.Add((back == 0 ? "now" : back % 4 == 0 ? back + "w" : "", sum));
+            }
+
+            int now = totals[totals.Count - 1].value, before = totals[totals.Count - 2].value;
+            float used = Big(panel, CareerText.Number(now), "a week", y, on ? CareerTheme.Bright : CareerTheme.Title, on);
+            if (now != before)
+            {
+                var color = on ? CareerTheme.Bright : now > before ? CareerTheme.Green : CareerTheme.Red;
+                CareerIcons.Draw(panel, now > before ? Glyph.Up : Glyph.Down, Pad + used, y + 22f, 40f, color);
+            }
+
+            Bars(panel, Pad, y + 110f, inner, 170f, totals, on ? CareerTheme.OnSelected : CareerTheme.RecordsColor, on);
+            Caption(panel, "every song out, week by week", y + 110f + 170f + 40f, inner);
+        }
+
+        /// <summary>A big number and its few words beside it; returns where the words end.</summary>
+        private static float Big(RectTransform panel, string number, string words, float y, Color color, bool on)
+        {
+            var big = Ui.Text(panel, "Big", number, new TextStyle("Barlow-Bold", 72f), color);
+            float w = Ui.WidthOf(big) + 4f;
+            big.rectTransform.Place(Pad, y - 10f, w, 100f);
+            var said = Ui.Text(panel, "Words", words, CareerTheme.Heading, on ? CareerTheme.OnSelected : CareerTheme.Muted);
+            float ww = Ui.WidthOf(said) + 4f;
+            said.rectTransform.Place(Pad + w + 24f, y + 22f, ww, 40f);
+            return w + 24f + ww + 12f;
+        }
+
+        private static void Caption(RectTransform panel, string text, float y, float width)
+        {
+            if (y + 34f < panel.rect.height) Ui.Text(panel, "Caption", text, CareerTheme.Small, CareerTheme.Muted).rectTransform.Place(Pad, y, width, 34f);
+        }
+
+        /// <summary>Bars over time, the latest one in the bright colour, a label under any that has one.</summary>
+        private static void Bars(RectTransform panel, float x, float y, float width, float height, List<(string label, int value)> values, Color color, bool on)
+        {
+            float most = Mathf.Max(1f, values.Max(v => v.value));
+            float slot = width / values.Count, bar = Mathf.Min(44f, slot * 0.62f);
+            for (int i = 0; i < values.Count; i++)
+            {
+                bool last = i == values.Count - 1;
+                float h = values[i].value <= 0 ? 0f : Mathf.Max(4f, height * values[i].value / most);
+                var c = last ? on ? CareerTheme.Bright : CareerTheme.Now : color;
+                if (h > 0f) Ui.Box(panel, "Bar", c, 3f).rectTransform.Place(x + i * slot + (slot - bar) / 2f, y + height - h, bar, h);
+                if (!string.IsNullOrEmpty(values[i].label))
+                    Ui.Text(panel, "Label", values[i].label, CareerTheme.Day, last ? CareerTheme.Now : CareerTheme.Muted, TextAlignmentOptions.Top).rectTransform.Place(x + i * slot - 10f, y + height + 6f, slot + 20f, 26f);
+            }
+
+            Ui.Box(panel, "Base", CareerTheme.PanelEdge).rectTransform.Place(x, y + height, width, 2f);
+        }
+
+        /// <summary>This month: what it's made, big, then the months before it as bars, in beside out.</summary>
         private static void BuildMoney(RectTransform panel, float width, bool on)
         {
             var state = CareerApp.State;
-            var soft = on ? CareerTheme.OnSelected : CareerTheme.Text;
-            var bright = on ? CareerTheme.Bright : CareerTheme.Title;
             float inner = width - 2f * Pad, y = 22f;
             var month = CareerMoney.ThisMonth();
-            IconEyebrow(panel, Glyph.Money, "Money · " + state.Today.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + " so far", Pad, y, inner, on);
-            y += 42f;
+            IconEyebrow(panel, Glyph.Money, "Money", Pad, y, inner, on);
+            y += 46f;
             if (month == null)
             {
-                Ui.Text(panel, "Empty", "Nothing in or out yet this month.", CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Muted).rectTransform.Place(Pad, y, inner, 34f);
+                Ui.Text(panel, "Empty", "Nothing in or out yet this month.", CareerTheme.Body, on ? CareerTheme.OnSelected : CareerTheme.Muted).rectTransform.Place(Pad, y, inner, 36f);
                 return;
             }
 
-            const float between = 60f;
-            float half = (inner - between) / 2f;
-            Side(panel, Pad, y, half, "In", month.In, soft, on ? CareerTheme.Bright : CareerTheme.Green, bright);
-            Side(panel, Pad + half + between, y, half, "Out", month.Out, soft, bright, bright);
-            Ui.Text(panel, "Net", CareerMoney.UpOrDown(CareerMoney.Made(month)) + " this month" + (CareerMoney.Savings(month) > 0 ? ", not counting the savings" : ""), CareerTheme.Body, bright).rectTransform.Place(Pad, y + 218f, inner, 38f);
-        }
+            int made = CareerMoney.Made(month);
+            var big = Ui.Text(panel, "Made", CareerMoney.Signed(made), new TextStyle("Barlow-Bold", 72f), on ? CareerTheme.Bright : made >= 0 ? CareerTheme.Green : CareerTheme.Red);
+            float bigWidth = Ui.WidthOf(big) + 4f;
+            big.rectTransform.Place(Pad, y - 10f, bigWidth, 100f);
+            Ui.Text(panel, "Month", "this month", CareerTheme.Heading, on ? CareerTheme.OnSelected : CareerTheme.Muted).rectTransform.Place(Pad + bigWidth + 24f, y + 22f, 260f, 40f);
 
-        private static void Side(RectTransform panel, float x, float y, float width, string title, List<KeyValuePair<string, int>> kinds, Color soft, Color total, Color bright)
-        {
-            void Line(string name, string amount, TextStyle style, Color left, Color right)
+            var months = CareerApp.Career.MoneyHistory(state).ToList();
+            var shown = months.Skip(Math.Max(0, months.Count - 7)).ToList();
+            float chartTop = y + 104f;
+            float used = CareerMoney.Months(panel, Pad, chartTop, inner, shown, shown.LastOrDefault(), 170f);
+            float legend = chartTop + used + 12f;
+            if (legend + 34f < panel.rect.height)
             {
-                Ui.Text(panel, "Name", name, style, left).rectTransform.Place(x, y, width - 120f, 40f);
-                Ui.Text(panel, "Amount", amount, style, right, TextAlignmentOptions.TopRight).rectTransform.Place(x + width - 160f, y, 160f, 40f);
+                Ui.Box(panel, "InKey", CareerTheme.Green, 3f).rectTransform.Place(Pad, legend + 9f, 16f, 16f);
+                Ui.Text(panel, "In", "In", CareerTheme.Small, CareerTheme.Muted).rectTransform.Place(Pad + 24f, legend, 60f, 34f);
+                Ui.Box(panel, "OutKey", CareerTheme.Red, 3f).rectTransform.Place(Pad + 80f, legend + 9f, 16f, 16f);
+                Ui.Text(panel, "Out", "Out", CareerTheme.Small, CareerTheme.Muted).rectTransform.Place(Pad + 104f, legend, 80f, 34f);
+                var top = month.In.Where(k => k.Key != LedgerKinds.Start).OrderByDescending(k => k.Value).Take(2).Select(k => CareerMoney.Kind(k.Key).ToLowerInvariant()).ToList();
+                if (top.Count > 0)
+                    Ui.Text(panel, "Carry", "per month · " + string.Join(" and ", top) + " carry it", CareerTheme.Small, CareerTheme.Muted).rectTransform.Place(Pad + 190f, legend, inner - 190f, 34f);
             }
-
-            Line(title, CareerApp.Money(kinds.Sum(k => k.Value)), CareerTheme.Heading, bright, total);
-            y += 46f;
-            bool all = kinds.Count <= MoneyRows;
-            foreach (var k in all ? kinds : kinds.Take(MoneyRows - 1))
-            {
-                Line(CareerMoney.Kind(k.Key), CareerApp.Money(k.Value), CareerTheme.Small, soft, soft);
-                y += 40f;
-            }
-
-            if (!all) Line("The rest", CareerApp.Money(kinds.Skip(MoneyRows - 1).Sum(k => k.Value)), CareerTheme.Small, soft, soft);
         }
 
         private static void BuildInbox(RectTransform panel, float width, bool on)
@@ -327,46 +612,58 @@ namespace BandCareer.Game.UI
             float inner = width - 2f * Pad, y = 22f;
             int unread = state.Inbox.Count(m => !m.Read);
             IconEyebrow(panel, Glyph.Message, "Inbox" + (OfferScreen.Waiting.Count + RoadOfferScreen.Waiting.Count is int w && w > 0 ? " · " + w + " to answer" : unread > 0 ? " · " + CareerText.Number(unread) + " new" : ""), Pad, y, inner, on);
-            y += 42f;
+            y += 50f;
             if (state.Inbox.Count == 0)
             {
-                Ui.Text(panel, "Empty", "Nobody's written yet.", CareerTheme.Small, CareerTheme.Muted).rectTransform.Place(Pad, y, inner, 34f);
+                Ui.Text(panel, "Empty", "Nobody's written yet.", CareerTheme.Body, CareerTheme.Muted).rectTransform.Place(Pad, y, inner, 36f);
                 return;
             }
 
-            foreach (var message in state.Inbox.OrderByDescending(m => m.Date).ThenByDescending(m => m.Id).Take(InboxRows))
+            float height = panel.rect.height > 100f ? panel.rect.height : 460f;
+            foreach (var message in state.Inbox.OrderByDescending(m => m.Date).ThenByDescending(m => m.Id))
             {
-                // Unread ones stand out in the same amber as the count on the Home tab.
-                Row(panel, y, inner, message.Date, message.Title, on ? CareerTheme.Bright : message.Read ? CareerTheme.Text : CareerTheme.Amber,
-                    message.Read ? null : "New", CareerTheme.Amber, on ? CareerTheme.OnSelected : message.Read ? CareerTheme.Muted : CareerTheme.Amber,
-                    CareerIcons.Of(message), on);
-                y += 42f;
+                var chips = Chips(message);
+                float row = chips.Count > 0 ? 80f : 56f;
+                if (y + row > height - 12f) break;
+                Badge(panel, CareerIcons.Of(message), Pad, y + (row - 52f) / 2f - 4f, 48f, on);
+                float x = Pad + 66f;
+                Ui.Text(panel, "Date", message.Date.Calendar.ToString("d MMM", CultureInfo.InvariantCulture), CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Muted, TextAlignmentOptions.TopRight)
+                    .rectTransform.Place(Pad + inner - 110f, y + 2f, 110f, 34f);
+                var title = Ui.Text(panel, "Text", message.Title, CareerTheme.Body, on ? CareerTheme.Bright : message.Read ? CareerTheme.Title : CareerTheme.Amber);
+                float room = inner - 66f - 120f;
+                while (Ui.WidthOf(title) > room && title.fontSize > 21f) title.fontSize -= 1f;
+                title.rectTransform.Place(x, y, room, 36f);
+                foreach (var (text, color, filled) in chips) x += Chip(panel, text, on ? CareerTheme.OnSelected : color, x, y + 38f, filled && !on);
+                y += row;
             }
         }
 
-        private static void Row(RectTransform panel, float y, float width, GameDate date, string text, Color color, string right, Color rightColor, Color? dateColor = null,
-            Glyph? glyph = null, bool on = false)
+        /// <summary>The few words a message earns as pills: a sell-out, the fans a gig won, being new.</summary>
+        private static List<(string, Color, bool)> Chips(Message message)
         {
-            float dateWidth = 100f, rightWidth = 150f;
-            Ui.Text(panel, "Date", date.Calendar.ToString("d MMM", CultureInfo.InvariantCulture), CareerTheme.Small, dateColor ?? CareerTheme.Muted)
-                .rectTransform.Place(Pad, y, dateWidth, 34f);
-            if (glyph != null)
+            var chips = new List<(string, Color, bool)>();
+            if (!message.Read) chips.Add(("New", CareerTheme.Amber, true));
+            var gig = message.GigId == null ? null : CareerApp.State.Gigs.FirstOrDefault(g => g.Id == message.GigId);
+            if (gig != null)
             {
-                CareerIcons.Draw(panel, glyph.Value, Pad + dateWidth, y + 1f, 30f, on ? CareerTheme.OnSelected : (Color?) null);
-                dateWidth += 42f;
+                if (gig.SoldOut) chips.Add(("Sold out", CareerTheme.Pink, true));
+                if (gig.NewFans > 0) chips.Add(("+" + CareerText.Number(gig.NewFans) + " fans", CareerTheme.FansColor, false));
             }
-
-            Ui.Text(panel, "Text", text, CareerTheme.Small, color)
-                .rectTransform.Place(Pad + dateWidth, y, width - dateWidth - (right == null ? 0f : rightWidth), 34f);
-            if (right != null)
-                Ui.Text(panel, "Right", right, CareerTheme.Small, rightColor, TextAlignmentOptions.TopRight)
-                    .rectTransform.Place(Pad + width - rightWidth, y, rightWidth, 34f);
+            else if (message.Kind == "radio") chips.Add(("On the radio", CareerTheme.RadioColor, false));
+            else if (message.Kind == "milestone") chips.Add(("Milestone", CareerTheme.Gold, false));
+            return chips;
         }
 
         public override IEnumerable<CareerButton> Buttons()
         {
             string label = _stop == Stop.Next ? Next?.ButtonLabel ?? (_offer != null ? "TakeGig" : "FindGig") : _stop == Stop.Latest ? _latest.ButtonLabel : "Open";
             yield return new CareerButton(MenuAction.Green, label, Open);
+            yield return new CareerButton(MenuAction.Yellow, "SwitchChart", () =>
+            {
+                _chart = (Chart) (((int) _chart + 1) % 3);
+                _moving = true;
+                Redraw();
+            });
         }
 
         public override void Detach()
@@ -408,7 +705,7 @@ namespace BandCareer.Game.UI
             else if (_stop == Stop.Latest && _latest != null) _latest.Open(Host);
             else if (_stop == Stop.Inbox) Host.Go(new InboxScreen());
             else if (_stop == Stop.Fans) Host.GoTab(CareerTab.Fans);
-            else if (_stop == Stop.Money) Host.GoTab(CareerTab.Management);
+            else if (_stop == Stop.Money) Host.GoTab(_chart == Chart.Fans ? CareerTab.Fans : _chart == Chart.Listens ? CareerTab.Records : CareerTab.Management);
             else Host.GoTab(_stop == Stop.Repertoire ? CareerTab.Repertoire : _stop == Stop.Records ? CareerTab.Records : CareerTab.Live);
         }
 

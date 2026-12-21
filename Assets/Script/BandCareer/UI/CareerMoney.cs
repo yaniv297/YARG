@@ -86,9 +86,9 @@ namespace BandCareer.Game.UI
         /// Up to a year of months as pairs of bars, what came in beside what went out, the month in question picked out. Returns
         /// the height used.
         /// </summary>
-        public static float Months(RectTransform parent, float x, float y, float width, IReadOnlyList<MoneyMonth> months, MoneyMonth picked)
+        public static float Months(RectTransform parent, float x, float y, float width, IReadOnlyList<MoneyMonth> months, MoneyMonth picked, float barsHeight = 120f)
         {
-            const float barsHeight = 120f, labelHeight = 26f;
+            const float labelHeight = 26f;
             int count = months.Count;
             if (count == 0) return 0f;
             float most = 1f;
@@ -101,11 +101,13 @@ namespace BandCareer.Game.UI
                 float left = x + i * slot + (slot - 2f * bar - 4f) / 2f;
                 float earned = (m.In.Sum(k => k.Value) - Savings(m)) / most, spent = m.Out.Sum(k => k.Value) / most;
                 var green = CareerTheme.Green;
-                var pale = CareerTheme.Text;
+                // Out in the colour for money spent, as the visual system has it.
+                var pale = CareerTheme.Red;
+                pale.a = 0.8f;
                 if (!on)
                 {
                     green.a = 0.5f;
-                    pale.a = 0.35f;
+                    pale.a = 0.4f;
                 }
 
                 float h = Mathf.Max(earned > 0f ? 3f : 0f, barsHeight * earned);

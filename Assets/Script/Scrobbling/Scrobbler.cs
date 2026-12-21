@@ -154,10 +154,10 @@ namespace YARG.Scrobbling
 
         private const string COPIED_FILE = "scrobbles-copied.txt";
 
-        /// <summary>Copies the plays logged since the last copy (with the header) to the clipboard, so none is pasted twice.</summary>
+        /// <summary>Copies the plays logged since the last copy to the clipboard in the scrobble importer's format, so none is pasted twice.</summary>
         public static void CopyNewToClipboard() => CopyToClipboard(onlyNew: true);
 
-        /// <summary>Copies the whole log (with the header) to the clipboard.</summary>
+        /// <summary>Copies the whole log to the clipboard in the scrobble importer's format.</summary>
         public static void CopyAllToClipboard() => CopyToClipboard(onlyNew: false);
 
         private static void CopyToClipboard(bool onlyNew)
@@ -189,7 +189,7 @@ namespace YARG.Scrobbling
                         return;
                     }
 
-                    GUIUtility.systemCopyBuffer = LOG_HEADER + "\n" + string.Join("\n", copy) + "\n";
+                    GUIUtility.systemCopyBuffer = string.Join("\n", copy.Select(ToImport).Where(l => l != null)) + "\n";
                     File.WriteAllText(copiedPath, rows.Count.ToString(CultureInfo.InvariantCulture));
                     ToastManager.ToastInformation($"Copied {copy.Count} play{(copy.Count == 1 ? "" : "s")} to the clipboard.");
                 }
@@ -200,6 +200,27 @@ namespace YARG.Scrobbling
                 ToastManager.ToastError("Couldn't copy the plays.");
             }
         }
+
+        /// <summary>
+        /// One log row in the importer's format: "artist", "track", "album", "timestamp", "album artist", "duration",
+        /// every field quoted, no header; timestamp "yyyy-MM-dd HH:mm:ss" (UTC, as logged), duration in whole seconds.
+        /// The album artist is the artist (the song files carry no separate one). Null for a row that can't be read.
+        /// </summary>
+        private static string ToImport(string row)
+        {
+            var f = ParseCsvLine(row);
+            if (f.Count < 7 || string.IsNullOrEmpty(f[1]) || string.IsNullOrEmpty(f[2]))
+            {
+                return null;
+            }
+
+            string time = DateTime.TryParse(f[0], CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var t)
+                ? t.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                : "";
+            return string.Join(", ", new[] { f[1], f[2], f[3], time, f[1], f[6] }.Select(Quoted));
+        }
+
+        private static string Quoted(string s) => "\"" + (s ?? "").Replace("\"", "\"\"") + "\"";
 
         // ---------------------------------------------------------------- files
 

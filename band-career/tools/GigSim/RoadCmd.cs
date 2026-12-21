@@ -180,6 +180,13 @@ namespace GigSim
                 var home = p1.S.Gigs.Where(g => !w1.IsAway(w1.City.Find(g.VenueId))).ToList();
                 int top = home.Max(g => w1.City.Find(g.VenueId)?.Tier ?? 0);
                 var fansNow = p1.S.Fans.Values.Sum(f => f.Total);
+                // Every release's reviews: publication, verdict (0..1) and the band a player reads (12-21 review check).
+                foreach (var rel in p1.S.Releases.OrderBy(r => r.Date.Day))
+                {
+                    var revs = p1.S.Press.SelectMany(kv => kv.Value.Reviews.Where(r => r.ReleaseId == rel.Id).Select(r => (pub: kv.Key, r))).ToList();
+                    Console.WriteLine("release " + rel.Kind + " '" + rel.Title + "' day " + rel.Date.Day + ": " + revs.Count + " reviews  "
+                        + string.Join(", ", revs.OrderByDescending(x => x.r.Verdict).Select(x => x.pub + " " + x.r.Verdict.ToString("0.00", CultureInfo.InvariantCulture) + " " + PressWeek.Band(w1.Tuning.Album.Press, x.r.Verdict))));
+                }
                 Console.WriteLine("fans " + fansNow + ", home gigs " + home.Count + ", in the last year " + home.Count(g => g.Date.Day > p1.S.Today.Day - 365) + ", top tier " + top);
                 foreach (var g in home.Where(g => g.Date.Day > p1.S.Today.Day - 365).GroupBy(g => w1.City.Find(g.VenueId)?.Tier ?? 0).OrderBy(x => x.Key))
                     Console.WriteLine("  last year, tier " + g.Key + ": " + g.Count() + " gigs, avg crowd " + (int) g.Average(x => x.Attendance) + ", avg fee " + (int) g.Average(x => x.Fee) + ", costs " + (int) g.Average(x => x.Costs) + ", merch " + (int) g.Average(x => x.Merch));

@@ -177,25 +177,25 @@ namespace BandCareer.Game.UI
             if (_booked != null) stack.Heading("Booked", CareerTheme.Green).Body(_booked).Space(12f);
             if (_problem != null) stack.Heading("Not booked", CareerTheme.Amber).Body(_problem).Space(12f);
 
+            Route(stack);
             if (_plan == null)
             {
                 stack.Title("Plan a tour");
                 stack.Fact("Starts", CareerApp.LongDate(_start));
-                stack.Body("Pick the cities in the order you want to play them. The dates run on from the start, four nights at most "
-                           + "before a day off, and a day off after a long drive. The game finds the venue in each city that will have you.");
-                stack.Small("You pay for the drive and somewhere to sleep each night, and every date's costs are set aside when you book. "
-                            + "While you're away you can't play at home or go into the studio.");
+                stack.Icon(Glyph.Route, "Pick the cities in order. The game finds a venue in each.");
+                stack.Icon(Glyph.Date, "Four nights at most, then a day off, and a day off after a long drive.");
+                stack.Icon(Glyph.Money, "Travel and beds are paid, and each date's costs set aside when you book.");
+                stack.Small("While you're away you can't play at home or go into the studio.");
                 return;
             }
 
             stack.Title(_plan.Stops.Count + (_plan.Stops.Count == 1 ? " date" : " dates") + ", " + _plan.DaysAway + " days away");
-            stack.Fact("From", CareerApp.LongDate(_plan.Start)).Fact("To", CareerApp.LongDate(_plan.Last));
-            stack.Fact("Travel and beds", CareerApp.Money(_plan.Travel));
-            if (_plan.Papers > 0) stack.Fact("Papers abroad", CareerApp.Money(_plan.Papers));
-            stack.Fact("If it goes as expected", CareerText.Profit(_plan.Expected));
-            stack.Fact("Costs set aside", CareerApp.Money(_plan.MaxLoss), _plan.MaxLoss > _plan.Available ? CareerTheme.Amber : (Color?) null);
-            stack.Fact("Money available", CareerApp.Money(_plan.Available));
-            stack.Fact("Deals", _promoter ? "With promoters where they'll back you" : "Your own money");
+            stack.Fact("Dates", CareerApp.ShortDate(_plan.Start) + " to " + CareerApp.ShortDate(_plan.Last));
+            stack.Fact("Travel and beds", CareerApp.Money(_plan.Travel + _plan.Papers));
+            stack.Fact("If it goes as expected", CareerText.Profit(_plan.Expected), _plan.Expected > 0 ? CareerTheme.Green : (Color?) null);
+            bool tight = _plan.MaxLoss > _plan.Available;
+            stack.Fact("Costs set aside", CareerApp.Money(_plan.MaxLoss) + (tight ? " of " + CareerApp.Money(_plan.Available) : ""), tight ? CareerTheme.Amber : (Color?) null);
+            if (_promoter) stack.Small("With promoters where they'll back you.");
             if (_plan.Stops.Count < BandCareer.Sim.Career.TourMinDates) stack.Body("A tour needs at least two dates.", CareerTheme.Amber);
             if (_plan.Problem != null) stack.Body(_plan.Problem, CareerTheme.Amber);
 
@@ -210,7 +210,6 @@ namespace BandCareer.Game.UI
                     return;
                 }
 
-                stack.Eyebrow(CareerText.Room(stop.Venue));
                 stack.Fact("Venue", stop.Venue.Name + (stop.Choices.Count > 1 ? " (" + (stop.Choices.Count - 1) + " more would have you)" : ""));
                 var world = CareerApp.World;
                 bool last = i == _plan.Stops.Count - 1;
@@ -219,18 +218,73 @@ namespace BandCareer.Game.UI
                 else
                     stack.Fact("The drive", CareerText.Number((int) (stop.DriveKm / 10) * 10) + " km"
                                             + (last ? world.AirLand(stop.City) ? ", then the flight home" : ", then home" : ""));
-                if (world.AirLand(stop.City)) stack.Small("Van, rooms and a hired drum kit and amps are in the travel.");
-                stack.Fact("Travel and beds", CareerApp.Money(stop.Travel));
                 if (stop.PapersRule != null) stack.Fact("Papers", CareerApp.Papers(stop.PapersRule));
-                string money = CareerApp.Exchange(stop.City.Country, stop.Date);
-                if (money != null) stack.Fact("Their money", money);
-                CareerText.Estimate(stack, stop.Answer.Estimate, stop.Venue);
+                if (CareerApp.Exchange(stop.City.Country, stop.Date) is string money) stack.Fact("Their money", money);
+                var estimate = stop.Answer.Estimate;
+                stack.Fact("Expected crowd", CareerText.CrowdOf(estimate.ExpectedAttendance, stop.Venue.Capacity));
+                stack.Fact("If it goes as expected", CareerText.Profit(estimate.Expected), estimate.Expected > 0 ? CareerTheme.Green : (Color?) null);
                 if (stop.PapersRule?.Note != null) stack.Small(stop.PapersRule.Note);
             }
             else if (SelectedCity is CityDef c)
             {
                 stack.Space(16f).Heading("Add " + c.Name);
                 stack.Small("It would be the " + Ordinal(_route.Count + 1) + " date.");
+            }
+        }
+
+        /// <summary>
+        /// The tour on its map: home, then each date in order joined by the road, numbered; the city picked in the list ringed,
+        /// and a city that could be added next shown where it is, joined faintly to the last date.
+        /// </summary>
+        private void Route(CareerStack stack)
+        {
+            var world = CareerApp.World;
+            var stops = _plan?.Stops.Select(x => x.City).ToList() ?? new List<CityDef>();
+            var candidate = SelectedCity;
+            var shown = new List<CityDef>(stops) { world.City };
+            if (candidate != null) shown.Add(candidate);
+            var area = CareerMap.For(stops.Count > 0 ? stops.Concat(candidate == null ? Enumerable.Empty<CityDef>() : new[] { candidate }) : shown);
+            const float height = 300f;
+            var box = stack.Box(height);
+            float width = CareerTheme.DetailTextWidth;
+            area = CareerMap.Around(area, shown, width, height);
+            Ui.Box(box, "Sea", new Color(0f, 0f, 0f, 0.18f), 10f).rectTransform.Fill();
+            var project = CareerMap.Draw(box, area, width, height, 26f);
+            bool On(CityDef c) => area.Has(c);
+            var home = world.City;
+            Vector2? last = On(home) ? CareerMap.At(project, home) : (Vector2?) null;
+            var road = CareerTheme.LiveColor;
+            foreach (var c in stops)
+            {
+                if (!On(c)) continue;
+                var at = CareerMap.At(project, c);
+                if (last != null) CareerMap.Line(box, last.Value, at, road, 4f);
+                last = at;
+            }
+
+            if (candidate != null && On(candidate) && last != null)
+            {
+                var faint = CareerTheme.Pink;
+                faint.a = 0.5f;
+                CareerMap.Line(box, last.Value, CareerMap.At(project, candidate), faint, 3f);
+            }
+
+            if (On(home)) CareerMap.Dot(box, CareerMap.At(project, home), 16f, CareerTheme.Cyan, 18f);
+            int picked = SelectedStop ?? -1;
+            for (int i = 0; i < stops.Count; i++)
+            {
+                if (!On(stops[i])) continue;
+                var stop = _plan.Stops[i];
+                CareerMap.Stop(box, CareerMap.At(project, stops[i]), i + 1, stop.Problem != null ? CareerTheme.Amber : road, 30f, i == picked);
+            }
+
+            if (candidate != null && On(candidate))
+            {
+                var at = CareerMap.At(project, candidate);
+                CareerMap.Dot(box, at, 16f, CareerTheme.Pink, 16f);
+                // On the side away from the route, so it doesn't sit on the numbered stops.
+                bool away = last != null && last.Value.x > at.x;
+                CareerMap.Label(box, at, 14f, candidate.Name, CareerTheme.Pink, width, away);
             }
         }
 

@@ -33,7 +33,10 @@ namespace BandCareer.Game.UI
         /// </summary>
         public static void Draw(RectTransform map, string area, float width, float height, Func<double, double, Vector2> project)
         {
-            var texture = Texture(area, width, height, project);
+            // Two corners say where the map is: the same area zoomed elsewhere is a new picture.
+            var a = project(0, 50);
+            var b = project(10, 40);
+            var texture = Texture(area, width, height, project, a.x + "," + a.y + "," + b.x + "," + b.y);
             if (texture == null) return;
             var image = Ui.Rect(map, "Land").gameObject.AddComponent<RawImage>();
             image.raycastTarget = false;
@@ -41,9 +44,9 @@ namespace BandCareer.Game.UI
             image.rectTransform.Place(0f, 0f, width, height);
         }
 
-        private static Texture2D Texture(string area, float width, float height, Func<double, double, Vector2> project)
+        private static Texture2D Texture(string area, float width, float height, Func<double, double, Vector2> project, string frame)
         {
-            string key = area + "|" + width + "x" + height;
+            string key = area + "|" + width + "x" + height + "|" + frame;
             if (key == _key && _texture != null) return _texture;
             try
             {

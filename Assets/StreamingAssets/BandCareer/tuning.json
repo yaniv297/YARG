@@ -504,10 +504,11 @@
     "surpriseWeeks": 26,
     "press": {
       "relevanceFans": 2000.0,
-      "relevanceBuzz": 1.0,
-      "relevanceSingles": 1.0,
+      "relevanceBuzz": 0.3,
+      "relevanceSingles": 0.5,
       "attentionWidth": 0.1,
       "maxChance": 0.9,
+      "heardOf": 0.4,
       "interestWeight": 1.0,
       "championAttention": 0.3,
       "memoryAttention": 0.1,

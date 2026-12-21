@@ -187,6 +187,18 @@ namespace GigSim
                     Console.WriteLine("release " + rel.Kind + " '" + rel.Title + "' day " + rel.Date.Day + ": " + revs.Count + " reviews  "
                         + string.Join(", ", revs.OrderByDescending(x => x.r.Verdict).Select(x => x.pub + " " + x.r.Verdict.ToString("0.00", CultureInfo.InvariantCulture) + " " + PressWeek.Band(w1.Tuning.Album.Press, x.r.Verdict))));
                 }
+                // Each publication's chance on the first album now, in parts (12-21 press coverage check).
+                var first = p1.S.Releases.Where(r => r.Kind == ReleaseKind.Album).OrderBy(r => r.Date.Day).FirstOrDefault();
+                if (first != null)
+                {
+                    Console.WriteLine("buzz " + p1.S.Buzz.ToString("0.00", CultureInfo.InvariantCulture) + ", fans by scene " + string.Join(", ", p1.S.Fans.Where(kv => kv.Value.Everywhere > 0).Select(kv => kv.Key + " " + kv.Value.Everywhere)));
+                    foreach (var pub in w1.Publications)
+                    {
+                        var ch = rig.Career.ReviewChance(p1.S, first.Id, pub.Id);
+                        Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "  {0,-18} chance {1:0.00} rel {2:0.00} interest {3:0.00} taste {4:0.00} threshold {5:0.00} share {6:0.00}",
+                            pub.Id, ch.Chance, ch.Relevance, ch.Interest, ch.Taste, ch.Threshold, PressWeek.SceneShare(p1.S, pub)));
+                    }
+                }
                 Console.WriteLine("fans " + fansNow + ", home gigs " + home.Count + ", in the last year " + home.Count(g => g.Date.Day > p1.S.Today.Day - 365) + ", top tier " + top);
                 foreach (var g in home.Where(g => g.Date.Day > p1.S.Today.Day - 365).GroupBy(g => w1.City.Find(g.VenueId)?.Tier ?? 0).OrderBy(x => x.Key))
                     Console.WriteLine("  last year, tier " + g.Key + ": " + g.Count() + " gigs, avg crowd " + (int) g.Average(x => x.Attendance) + ", avg fee " + (int) g.Average(x => x.Fee) + ", costs " + (int) g.Average(x => x.Costs) + ", merch " + (int) g.Average(x => x.Merch));

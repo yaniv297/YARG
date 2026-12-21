@@ -62,6 +62,9 @@ namespace BandCareer.Game.UI
             Ui.Clear(_detail);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             var artist = CareerApp.World.RealArtist(_list.Selected?.Data as string);
+            // The headline in full: the list row cuts long ones short.
+            if (_news && _list.Selected != null && !string.IsNullOrEmpty(_list.Selected.Title) && _list.Selected.Key != null)
+                stack.Body(_list.Selected.Title).Space(12f);
             if (artist == null)
             {
                 stack.Body(_news ? "What the rest of the music world is up to." : "The most played songs in the country this week.");

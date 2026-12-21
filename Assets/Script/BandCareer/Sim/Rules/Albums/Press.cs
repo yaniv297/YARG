@@ -166,6 +166,9 @@ namespace BandCareer.Sim
             c.Interest = t.InterestWeight * (c.Taste - t.VerdictMid);
             double x = (c.Relevance + c.Memory + c.Interest - c.Threshold) / Math.Max(1e-6, t.AttentionWidth);
             c.Chance = t.MaxChance / (1 + Math.Exp(-x));
+            // It can only review what has reached it: below press.heardOf (relevance and memory) the chance shrinks toward
+            // nothing, so a metal magazine with a low bar doesn't review an indie record nobody it reads has heard (12-21).
+            if (t.HeardOf > 0) c.Chance *= Math.Min(1, (c.Relevance + c.Memory) / t.HeardOf);
             return c;
         }
 
@@ -192,8 +195,25 @@ namespace BandCareer.Sim
             }
 
             double reputation = t.RelevanceReputation > 0 ? ArtisticReputationModel.Of(world, s, rel.Id).Value : 0;
-            double x = fans / Math.Max(1, t.RelevanceFans) + s.Buzz * t.RelevanceBuzz + singles * t.RelevanceSingles + reputation * t.RelevanceReputation;
+            // Buzz, singles and reputation reach a publication through its own scenes: a metal magazine hears little of an
+            // indie band's buzz. The share is how much of the band's following sits where it reads (1 with no fans yet).
+            double share = SceneShare(s, pub);
+            double x = fans / Math.Max(1, t.RelevanceFans)
+                       + share * (s.Buzz * t.RelevanceBuzz + singles * t.RelevanceSingles + reputation * t.RelevanceReputation);
             return 1 - Math.Exp(-Math.Max(0, x));
+        }
+
+        /// <summary>How much of the band's following is in the scenes a publication reaches, 0..1, weighted by its reach there.</summary>
+        internal static double SceneShare(CareerState s, PublicationDef pub)
+        {
+            double top = pub.Reach.Values.DefaultIfEmpty(0).Max();
+            double total = s.Fans.Values.Sum(f => f.Everywhere);
+            if (top <= 0) return 0;
+            if (total <= 0) return 1;
+            double inReach = 0;
+            foreach (var kv in s.Fans)
+                if (pub.Reach.TryGetValue(kv.Key, out var r) && r > 0) inReach += r / top * kv.Value.Everywhere;
+            return Math.Min(1, inReach / total);
         }
 
         /// <summary>

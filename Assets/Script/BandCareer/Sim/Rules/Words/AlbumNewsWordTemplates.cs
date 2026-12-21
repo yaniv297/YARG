@@ -221,6 +221,15 @@ namespace BandCareer.Sim
             "Reviews are in, {n} of them:",
         };
 
+        /// <summary>After the one or two quoted reviews. {n} is a number in words.</summary>
+        public static readonly string[] ReviewsMore =
+        {
+            "{n} more on the record's page.",
+            "And {n} more - they're all on the record's page.",
+            "The other {n} are on the record's page.",
+            "{n} others had their say too; see the record's page.",
+        };
+
         // ---- later reviews, bundled one message a week per record ----
         public static readonly string[] ReviewsTitleOne =
         {

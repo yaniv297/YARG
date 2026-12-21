@@ -325,11 +325,13 @@ namespace BandCareer.Sim
         // ---- Critical attention ----
         /// <summary>Band relevance to a publication = 1 - e^-(fans in its scenes / RelevanceFans + buzz x RelevanceBuzz + best advance single's popularity/100 x RelevanceSingles).</summary>
         public double RelevanceFans = 2000;
-        public double RelevanceBuzz = 1.0;
-        public double RelevanceSingles = 1.0;
+        public double RelevanceBuzz = 0.3;
+        public double RelevanceSingles = 0.5;
         /// <summary>Review chance = MaxChance / (1 + e^-((relevance + memory + interest - threshold) / AttentionWidth)).</summary>
         public double AttentionWidth = 0.1;
         public double MaxChance = 0.9;
+        /// <summary>Relevance plus memory at which a publication has fully heard of a band; below it the chance of a review shrinks in proportion.</summary>
+        public double HeardOf = 0.4;
         /// <summary>Interest: InterestWeight x (its taste score - VerdictMid). A record far from its taste is less likely to be picked up.</summary>
         public double InterestWeight = 1.0;
         /// <summary>Memory: a champion notices the next record more; having reviewed the band before helps a little.</summary>

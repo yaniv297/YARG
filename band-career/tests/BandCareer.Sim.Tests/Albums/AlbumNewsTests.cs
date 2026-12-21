@@ -99,11 +99,11 @@ namespace BandCareer.Sim.Tests
             Assert.That(report.Title + report.Body, Does.Contain("Loud One"));
             var firstWeek = c.Reviews(s, id).Reviews.Where(r => r.Date == report.Date).ToList();
             Assert.That(firstWeek, Is.Not.Empty, "a known band gets reviewed on release");
-            foreach (var r in firstWeek)
-            {
-                Assert.That(report.Body, Does.Contain(r.Name), "the report carries the week's reviews");
-                Assert.That(report.Body, Does.Contain(r.Line));
-            }
+            // The report quotes at most two of the week's reviews (the warmest, and the coolest when they differ); the rest
+            // are counted, and all are on the record's page (12-21: fifteen quotes in a row were a wall of text).
+            int quoted = firstWeek.Count(r => report.Body.Contains(r.Line));
+            Assert.That(quoted, Is.EqualTo(Math.Min(2, firstWeek.Count)), "the report quotes one or two reviews");
+            Assert.That(report.Body, Does.Contain(firstWeek.OrderByDescending(r => r.Verdict).First().Line), "the warmest is quoted");
 
             Assert.That(News(s).Count(m => m.Kind == "press" && m.Date == report.Date && m.ReleaseId == id), Is.Zero,
                 "release-week reviews are in the report, not a message of their own");

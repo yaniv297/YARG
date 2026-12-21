@@ -240,7 +240,7 @@ namespace BandCareer.Sim
                     lines.Add(reviews.Count == 1
                         ? Say(AlbumNewsWordTemplates.ReviewsIntroOne, "reviews", rel.Id, f)
                         : Say(AlbumNewsWordTemplates.ReviewsIntroMany, "reviews", rel.Id, new Fills { N = AlbumWords.Number(reviews.Count) }));
-                    lines.AddRange(reviews.Select(Quote));
+                    lines.AddRange(Quoted(rel, reviews));
                 }
 
                 lines.AddRange(PressLines(rel, events, milestone));
@@ -266,6 +266,24 @@ namespace BandCareer.Sim
                 _s.Press.SelectMany(kv => kv.Value.Reviews.Where(r => r.ReleaseId == rel.Id && r.Date == _s.Today).Select(r => (kv.Key, r)))
                     .OrderBy(x => x.Key, StringComparer.Ordinal).ToList();
 
+            /// <summary>The most a message quotes; the rest are on the record's page.</summary>
+            internal const int MostQuoted = 2;
+
+            /// <summary>The warmest review and, if it differs, the coolest; then how many more there are.</summary>
+            private IEnumerable<string> Quoted(Release rel, List<(string pub, PressReview review)> reviews)
+            {
+                if (reviews.Count <= MostQuoted) return reviews.Select(Quote).ToList();
+                var best = reviews.OrderByDescending(r => r.review.Verdict).First();
+                var worst = reviews.OrderBy(r => r.review.Verdict).First();
+                var picked = new List<(string pub, PressReview review)> { best };
+                picked.Add(worst.review.Verdict < best.review.Verdict - 0.2
+                    ? worst
+                    : reviews.Where(r => r.pub != best.pub).OrderByDescending(r => r.review.Verdict).First());
+                var lines = picked.Select(Quote).ToList();
+                lines.Add(Say(AlbumNewsWordTemplates.ReviewsMore, "reviews-more", rel.Id, new Fills { N = AlbumWords.Number(reviews.Count - picked.Count) }));
+                return lines;
+            }
+
             private string Quote((string pub, PressReview review) x) => Pub(x.pub) + ": \"" + x.review.Line + "\"";
 
             public AlbumMessage Reviews(Release rel, List<ListeningEvent> events)
@@ -275,7 +293,7 @@ namespace BandCareer.Sim
                 if (reviews.Count > 0)
                 {
                     if (reviews.Any(r => r.review.Late)) lines.Add(Say(AlbumNewsWordTemplates.ReviewsLateIntro, "late", rel.Id, new Fills()));
-                    lines.AddRange(reviews.Select(Quote));
+                    lines.AddRange(Quoted(rel, reviews));
                 }
 
                 lines.AddRange(PressLines(rel, events, null));

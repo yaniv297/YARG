@@ -570,6 +570,7 @@ namespace BandCareer.Sim.Tests
                 ["AlbumNewsWordTemplates.AdvanceHelped"] = song, ["AlbumNewsWordTemplates.FollowUp"] = new[] { "prev", "record" },
                 ["AlbumNewsWordTemplates.ReviewsNone"] = none, ["AlbumNewsWordTemplates.ReviewsIntroOne"] = none,
                 ["AlbumNewsWordTemplates.ReviewsIntroMany"] = new[] { "n" },
+                ["AlbumNewsWordTemplates.ReviewsMore"] = new[] { "n" },
                 ["AlbumNewsWordTemplates.ReviewsTitleOne"] = new[] { "pub", "record" },
                 ["AlbumNewsWordTemplates.ReviewsTitleMany"] = new[] { "n", "record" },
                 ["AlbumNewsWordTemplates.ReviewsLateIntro"] = none,

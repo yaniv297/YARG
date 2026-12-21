@@ -66,6 +66,7 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
                     case "money": return CareerCmd.Money_(rig, a);
                     case "life": return CareerCmd.Life(rig, a);
                     case "road": return RoadCmd.Run(rig, a);
+                    case "press": return PressCmd.Run(rig, a);
                     case "promo": return CareerCmd.Promo_(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }

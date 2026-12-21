@@ -334,7 +334,8 @@ namespace GigSim
         public void ContinueToGig()
         {
             if (!Pending.Any()) throw new InvalidOperationException("no booking to continue to");
-            for (int i = 0; i < 400 && C.GigToday(S) == null; i++) S = Step();
+            // Stop if the booking goes away on the way (a road offer or tour took its place): the caller books again.
+            for (int i = 0; i < 400 && C.GigToday(S) == null && Pending.Any(); i++) S = Step();
         }
 
         // ---- playing ----
@@ -402,6 +403,7 @@ namespace GigSim
 
                 if (untilDay.HasValue && next.Date.Day > untilDay.Value) break;
                 ContinueToGig();
+                if (C.GigToday(S) == null) continue; // the booking went away meanwhile (RoadSim 12-21)
                 if (lateCancel != null && lateCancel(this, R.World.City.Venue(C.GigToday(S).VenueId))) { CancelToday(); continue; }
                 PlayToday(set);
             }

@@ -181,25 +181,26 @@ namespace BandCareer.Sim
                 // T143: the promoter-backed figures beside the band's own, so a refusal for money shows the way it can still happen.
                 if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, OnTheRoad(Deals.Promoted(World, next, venue), venue, tour, date, next.Today), forecast);
                 double played = PlayedHereLately(next, venue, date);
-                double doubt = Math.Max(0, Math.Min(Tuning.PromoterConfidence.MaxNeed - share - penalty, Tuning.PromoterConfidence.Wariness[Tuning.PromoterConfidence.Band(venue.Capacity)] * played));
+                double doubt = 1 + Tuning.PromoterConfidence.Wariness[Tuning.PromoterConfidence.Band(venue.Capacity)] * played;
                 double baseNeed = share * venue.Capacity;
-                double need = (share + penalty + doubt) * venue.Capacity;
+                double need = (share + penalty) * venue.Capacity;
                 answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);
                 answer.Breakdown.Add("forecast attendance", forecast.Attendance);
                 answer.Breakdown.Add("accept share", share);
                 answer.Breakdown.Add("wary penalty", penalty - repPenalty);
                 answer.Breakdown.Add("live reputation penalty", repPenalty);
                 answer.Breakdown.Add("played here lately", played, "rooms this size or bigger in this city, recent ones most");
-                answer.Breakdown.Add("promoter doubt", doubt);
+                answer.Breakdown.Add("promoter doubt", doubt, "the whole demand is divided by this");
                 answer.Breakdown.Add("people needed", need);
                 double expected = releaseShowFor.HasValue ? forecast.Attendance * ReleaseShowTurnout : forecast.Attendance;
-                if (expected >= need)
+                bool sure = doubt <= 1 || forecast.Demand / doubt >= need;
+                if (expected >= need && sure)
                 {
                     answer.Accepted = true;
                 }
                 else
                 {
-                    if (forecast.Attendance >= (share + penalty) * venue.Capacity) answer.Reason = BookingRefusal.PlayedHereLately;
+                    if (expected >= need) answer.Reason = BookingRefusal.PlayedHereLately;
                     else if (forecast.Attendance >= baseNeed) answer.Reason = wary ? BookingRefusal.BadLastShow : BookingRefusal.BadReputation;
                     else answer.Reason = BookingRefusal.NotEnoughDraw;
                 }

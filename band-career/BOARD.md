@@ -158,6 +158,11 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | [T148](tickets/T148-setlist-variety.md) | Setlist variety for people who have already seen you | todo | Mac | T102 |
 | [T149](tickets/T149-extra-night.md) | A second night when a show sells out | todo | Mac | T144, T148 |
 | [T168](tickets/T168-co-headline-tours.md) | S5: co-headline tours, and taking a support act (T150-T167 are kept for S6) | todo | Mac | T107, T114 |
+| T169 | RoadSim: sim bands with personalities (touring obsessive, studio perfectionist, commercially ambitious, artistically adventurous, financially cautious, part-time, balanced) | todo | Windows (dotnet) | T117 |
+| T170 | Touring risk: find what makes tours safe (guarantees, forecasts, online reach abroad, support pay, merch), three kinds of tour, a forecast the player can gamble on | todo | Windows (dotnet) | T169 |
+| T171 | Records can beat the road: six career archetypes, quality and sales kept apart, slow burners and catalogue years later | todo | Windows (dotnet) | T169 |
+| T172 | Money eras: physical sales, downloads, streaming, from 2001 | todo | Windows (dotnet) | T171 |
+| T173 | Recording budgets: reasons for bigger bands to spend more in the studio, by genre and prestige | todo | Windows (dotnet) | T169 |
 
 **S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.
 **S4 random events:** spec `specs/S4-events.md` (draft 2026-12-15, questions answered 2026-12-15), tickets T54-T76. Then S5 the road (cities, tours, festivals).

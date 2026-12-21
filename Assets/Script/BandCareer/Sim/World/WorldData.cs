@@ -347,18 +347,18 @@ namespace BandCareer.Sim
     /// <summary>
     /// Promoter confidence (Yaniv, RoadSim 12-21), apart from the fans' own tiredness: a promoter knows a band can't keep filling
     /// the same big room, and wants more proof the sooner it comes back. Every gig the band played in the same city in a room at
-    /// least SimilarRoom times this one's size, within this room's rest period, counts (recent ones most, 1 down to 0); the share
-    /// of the room the promoter needs to see coming rises by Wariness x that sum, never past MaxNeed, so a band whose demand
-    /// overflows still gets the date. Soft tendencies: weekly 50-150, every few weeks 200-500, every few months 500-1,500,
-    /// a few times a year 1,500-5,000, once or twice a year above.
+    /// least SimilarRoom times this one's size, within this room's rest period, counts (recent ones most, 1 down to 0). The
+    /// promoter divides the band's whole demand (the people who'd want in, room or not) by 1 + Wariness x that sum before judging
+    /// it, so a band wanting several times the room can still come back soon, and one that only just fills it can't. Soft
+    /// tendencies: weekly 50-150, every few weeks 200-500, every few months 500-1,500, a few times a year 1,500-5,000, once or
+    /// twice a year above. (First version, the same day: a raised share capped at 95%, which any band that sold out ignored.)
     /// </summary>
     public sealed class PromoterConfidenceTuning
     {
         public int[] UpTo = { 150, 500, 1500, 5000 };
         public double[] RestDays = { 7, 28, 90, 120, 240 };
-        public double[] Wariness = { 0, 0.15, 0.25, 0.3, 0.3 };
+        public double[] Wariness = { 0, 1.0, 1.5, 2.0, 2.5 };
         public double SimilarRoom = 0.5;
-        public double MaxNeed = 0.95;
 
         public int Band(int capacity)
         {

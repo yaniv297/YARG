@@ -205,7 +205,7 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
-        public void AnAmericanActTakesTheBandOnItsTourOverThere()
+        public void NoAmericanActAsksABandNobodyThereHasHeard()
         {
             var w = LiveWorld();
             w.RoadLines = RoadOfferLines.Parse(Live("road_offers.json"));
@@ -216,7 +216,32 @@ namespace BandCareer.Sim.Tests
             for (int i = 0; i < 30; i++) s.Gigs.Add(new GigRecord { Id = 1000 + i, VenueId = pub.Id, Date = new GameDate(365 * 8 - 100 + i), Attendance = 50, Capacity = pub.Capacity });
             foreach (var a in w.RealArtists.Where(a => a.Scene == "indie"))
                 s.MusicWorld.Artists[a.Key] = new WorldArtist { Active = true, Heat = 0.5 };
+            for (int i = 0; i < 300; i++)
+            {
+                s = s.Clone();
+                s.Today = s.Today.AddDays(7);
+                c.RoadWeek(s);
+                foreach (var o in s.RoadOffers.Where(o => o.IsOpen && !c.OfferAbroad(o))) o.Status = OfferStatus.Declined;
+            }
+
+            Assert.That(s.RoadOffers.Where(o => o.Kind == RoadOfferKinds.Support && c.OfferAbroad(o)), Is.Empty, "big in London, unknown in America");
+        }
+
+        [Test]
+        public void AnAmericanActTakesTheBandOnItsTourOverThere()
+        {
+            var w = LiveWorld();
+            w.RoadLines = RoadOfferLines.Parse(Live("road_offers.json"));
+            var c = new Career(w);
+            var s = c.CreateBand("Test", 3, new GameDate(365 * 8), Enumerable.Empty<LibrarySong>());
+            // T171: its records have won it fans away from London, some of them in America.
+            foreach (var scene in w.Scenes) s.Fans[scene.Id] = new SceneFans { Casual = scene.Id == "indie" ? 2500 : 200, Devoted = 300, ElsewhereCasual = scene.Id == "indie" ? 3000 : 0 };
+            var pub = w.City.Venues.OrderBy(v => v.Capacity).First();
+            for (int i = 0; i < 30; i++) s.Gigs.Add(new GigRecord { Id = 1000 + i, VenueId = pub.Id, Date = new GameDate(365 * 8 - 100 + i), Attendance = 50, Capacity = pub.Capacity });
+            foreach (var a in w.RealArtists.Where(a => a.Scene == "indie"))
+                s.MusicWorld.Artists[a.Key] = new WorldArtist { Active = true, Heat = 0.5 };
             s.Funds = 20000;
+            Assert.That(w.City.Elsewhere.Where(x => x.Country == "US").Sum(x => c.FansKnownIn(s, x)), Is.GreaterThanOrEqualTo(Career.SupportAbroadMinThere));
 
             RoadOffer offer = null;
             for (int i = 0; i < 300 && offer == null; i++)
@@ -224,8 +249,8 @@ namespace BandCareer.Sim.Tests
                 s = s.Clone();
                 s.Today = s.Today.AddDays(7);
                 c.RoadWeek(s);
-                foreach (var o in s.RoadOffers.Where(o => o.IsOpen && !c.OfferAbroad(o))) o.Status = OfferStatus.Declined;
-                offer = s.RoadOffers.FirstOrDefault(o => o.IsOpen && c.OfferAbroad(o));
+                foreach (var o in s.RoadOffers.Where(o => o.IsOpen && (o.Kind != RoadOfferKinds.Support || !c.OfferAbroad(o)))) o.Status = OfferStatus.Declined;
+                offer = s.RoadOffers.FirstOrDefault(o => o.IsOpen && o.Kind == RoadOfferKinds.Support && c.OfferAbroad(o));
             }
 
             Assert.That(offer, Is.Not.Null, "an American act asked");

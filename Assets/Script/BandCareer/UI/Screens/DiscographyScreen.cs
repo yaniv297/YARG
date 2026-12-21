@@ -262,6 +262,20 @@ namespace BandCareer.Game.UI
                         .rectTransform.Place(RailInset + (y - first) * year, 27f, Mathf.Max(110f, year), 32f);
             }
 
+            // The career's milestones over the line, gold, and festivals in the live colour; close ones don't pile up.
+            float lastMark = -100f;
+            var marks = CareerApp.State.Achievements.Earned.Select(a => (a.Date, Glyph.Milestone))
+                .Concat(CareerApp.State.Inbox.Where(m => m.Kind == "milestone").Select(m => (m.Date, Glyph.Milestone)))
+                .Concat(CareerApp.State.FestivalHistory.Select(f => (f.Date, Glyph.Festival)))
+                .Where(m => m.Date.Year >= first && m.Date.Year <= last).OrderBy(m => m.Date.DaysSince(CareerApp.State.Today));
+            foreach (var (date, glyph) in marks)
+            {
+                float x = At(date);
+                if (x - lastMark < 18f) continue;
+                CareerIcons.Draw(_rail, glyph, x - 11f, -26f, 22f);
+                lastMark = x;
+            }
+
             for (int i = 0; i < _records.Count; i++)
                 if (i != _index) Mark(At(_records[i].Date), CareerAlbums.IsAlbum(_records[i]) ? 15f : 9f, CareerAlbums.IsAlbum(_records[i]) ? CareerTheme.Muted : CareerTheme.Line);
             Mark(At(Selected.Date), 25f, CareerTheme.SelectedEdge);

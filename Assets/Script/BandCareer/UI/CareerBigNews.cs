@@ -12,6 +12,10 @@ namespace BandCareer.Game.UI
         /// <summary>The song or the record it's about, or null.</summary>
         public string SongKey;
         public Release Album;
+        /// <summary>What it's about, as an icon over the title.</summary>
+        public Glyph Icon = Glyph.Milestone;
+        /// <summary>A record award to show when there's no cover or song: a gold disc.</summary>
+        public bool Award;
     }
 
     /// <summary>Big news as it's shown: where and when, the news itself, biggest first, and a number if there's one to it.</summary>
@@ -56,24 +60,24 @@ namespace BandCareer.Game.UI
             var state = CareerApp.State;
             var record = gig.Record;
             string venue = CareerApp.World.City.Venue(record.VenueId)?.Name ?? "";
-            void Add(WordsMessage words, string song = null) => news.Add(new BigNews { Title = words.Title, Body = words.Body, SongKey = song });
+            void Add(WordsMessage words, Glyph icon, string song = null) => news.Add(new BigNews { Title = words.Title, Body = words.Body, SongKey = song, Icon = icon });
 
-            if (gig.FirstSellOut) Add(Words.FirstSellOut(CareerApp.World, state, gig));
-            if (gig.SungBackSong != null) Add(LiveReleaseWords.SungBack(state, record.Id, gig.SungBackSong, venue), gig.SungBackSong);
-            if (gig.SingAlongStory != null) Add(LiveReleaseWords.SingAlongStory(state, record.Id, gig.SingAlongStory, venue), gig.SingAlongStory.SongKey);
+            if (gig.FirstSellOut) Add(Words.FirstSellOut(CareerApp.World, state, gig), Glyph.Ticket);
+            if (gig.SungBackSong != null) Add(LiveReleaseWords.SungBack(state, record.Id, gig.SungBackSong, venue), Glyph.Fans, gig.SungBackSong);
+            if (gig.SingAlongStory != null) Add(LiveReleaseWords.SingAlongStory(state, record.Id, gig.SingAlongStory, venue), Glyph.Fans, gig.SingAlongStory.SongKey);
             if (gig.BadGig || gig.CutShort) return news;
 
             var before = state.Gigs.TakeWhile(g => g.Id != record.Id).ToList();
             if (before.Count < EarlierGigs || record.Attendance < SmallCrowd) return news;
             int filled = before.Where(g => g.SoldOut).Select(g => g.Capacity).DefaultIfEmpty(0).Max(), most = before.Max(g => g.Attendance);
             if (record.SoldOut && filled > 0 && record.Capacity >= 2 * filled)
-                news.Add(new BigNews { Title = "The biggest sell-out yet", Body = "All " + CareerText.Number(record.Attendance) + " tickets went. The biggest place the band had filled before held " + CareerText.Number(filled) + "." });
+                news.Add(new BigNews { Title = "The biggest sell-out yet", Body = "All " + CareerText.Number(record.Attendance) + " tickets went. The biggest place the band had filled before held " + CareerText.Number(filled) + ".", Icon = Glyph.Ticket });
             else if (record.Attendance >= 2 * most)
-                news.Add(new BigNews { Title = "The biggest crowd yet", Body = "The most the band had played to before was " + CareerText.Number(most) + "." });
+                news.Add(new BigNews { Title = "The biggest crowd yet", Body = "The most the band had played to before was " + CareerText.Number(most) + ".", Icon = Glyph.Fans });
 
             var last = before.LastOrDefault(g => g.VenueId == record.VenueId);
             if (record.SoldOut && last != null && last.Attendance * 5 < last.Capacity * 2)
-                news.Add(new BigNews { Title = "Back at " + venue + ", and it's full", Body = "When the band played here on " + CareerText.DateAndYear(last.Date) + ", " + CareerApp.Count(last.Attendance, "person", "people") + " came." });
+                news.Add(new BigNews { Title = "Back at " + venue + ", and it's full", Body = "When the band played here on " + CareerText.DateAndYear(last.Date) + ", " + CareerApp.Count(last.Attendance, "person", "people") + " came.", Icon = Glyph.Gig });
             return news;
         }
 
@@ -93,7 +97,7 @@ namespace BandCareer.Game.UI
                 int liked = CareerAlbums.Liked(reviews);
                 if (reviews.Count < ManyPapers || liked * 4 < reviews.Count * 3 || reviews.Any(r => r.Date <= before.Today)) continue;
                 var best = reviews.OrderBy(r => r.Band).First();
-                news.Add(new BigNews { Title = "The papers liked " + album.Title, Body = "“" + best.Line + "” " + best.Name, Album = album });
+                news.Add(new BigNews { Title = "The papers liked " + album.Title, Body = "“" + best.Line + "” " + best.Name, Album = album, Icon = Glyph.Press });
                 story = new BigStory { Number = liked, Counted = "of the " + reviews.Count + " papers that wrote about it liked it" };
             }
 
@@ -103,13 +107,18 @@ namespace BandCareer.Game.UI
             {
                 var album = message.ReleaseId == null ? null : CareerAlbums.Release(message.ReleaseId.Value);
                 var song = message.RecordingId == null ? null : CareerRecords.Recording(message.RecordingId.Value);
-                news.Add(new BigNews { Title = message.Title, Body = message.Body, Album = album != null && CareerAlbums.IsAlbum(album) ? album : null, SongKey = song?.SongKey });
+                bool money = message.Kind == "money";
+                news.Add(new BigNews
+                {
+                    Title = message.Title, Body = message.Body, Album = album != null && CareerAlbums.IsAlbum(album) ? album : null, SongKey = song?.SongKey,
+                    Icon = money ? Glyph.Money : Glyph.Milestone, Award = !money,
+                });
             }
 
             if (!before.Recordings.Any(WasOnRadio) && state.Recordings.FirstOrDefault(WasOnRadio) is Recording first)
             {
                 var air = first.Moments.First(m => m.Kind == RecordingMomentKind.RadioAdded);
-                news.Add(new BigNews { Title = "On the radio for the first time", Body = CareerRecords.Song(first).Title + ", on the " + CareerRecords.Scene(air.SceneId) + " station.", SongKey = first.SongKey });
+                news.Add(new BigNews { Title = "On the radio for the first time", Body = CareerRecords.Song(first).Title + ", on the " + CareerRecords.Scene(air.SceneId) + " station.", SongKey = first.SongKey, Icon = Glyph.Radio });
             }
 
             if (news.Count == 0) return null;

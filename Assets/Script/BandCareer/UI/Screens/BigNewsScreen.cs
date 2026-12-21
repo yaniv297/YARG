@@ -56,17 +56,28 @@ namespace BandCareer.Game.UI
 
             Sway();
             var main = _story.News[0];
-            var title = Line(body, main.Title, new TextStyle("Barlow-Bold", 112f), CareerTheme.Pink, 40f, 140f);
+            // What it's about, over the title in its colour.
+            const float icon = 64f;
+            CareerIcons.Draw(body, main.Icon, (Width - icon) / 2f, -6f, icon);
+            var title = Line(body, main.Title, new TextStyle("Barlow-Bold", 112f), CareerTheme.Pink, 62f, 140f);
             title.enableAutoSizing = true;
             title.fontSizeMin = 60f;
-            title.fontSizeMax = 112f;
-            Line(body, main.Body, new TextStyle(CareerTheme.Quote.Font, 34f), CareerTheme.Title, 196f, 130f, 1300f);
+            title.fontSizeMax = 104f;
+            Line(body, main.Body, new TextStyle(CareerTheme.Quote.Font, 34f), CareerTheme.Title, 212f, 130f, 1300f);
 
             // The number, beside the cover or the song when it's about one. A single picture of its own stands in the middle.
             var about = _story.News.FirstOrDefault(n => n.Album != null || n.SongKey != null);
             string song = about?.SongKey;
             float shift = _story.Number != null && about != null ? 190f : 0f, x = shift > 0f ? Width / 2f - shift - ArtSize : (Width - ArtSize) / 2f;
-            if (about?.Album != null) CareerAlbums.Cover(body, x, 352f, ArtSize, about.Album);
+            if (about == null && _story.Number == null && main.Award)
+            {
+                // A milestone with nothing of its own to show gets its award: a gold disc.
+                var disc = Ui.Rect(body, "Award").gameObject.AddComponent<RawImage>();
+                disc.raycastTarget = false;
+                disc.texture = Disc();
+                disc.rectTransform.Place((Width - ArtSize - 40f) / 2f, 352f, ArtSize + 40f, ArtSize + 40f);
+            }
+            else if (about?.Album != null) CareerAlbums.Cover(body, x, 352f, ArtSize, about.Album);
             else if (song != null && CareerApp.State.Repertoire.TryGetValue(song, out var entry))
             {
                 var art = Ui.Rect(body, "Art").gameObject.AddComponent<RawImage>();
@@ -135,6 +146,46 @@ namespace BandCareer.Game.UI
             float left = 1f - Mathf.Clamp01((Time.unscaledTime - _start.Value) / CountSeconds);
             string text = CareerText.Number(Mathf.RoundToInt(_story.Number.Value * (1f - left * left * left)));
             if (_count.text != text) _count.text = text;
+        }
+
+        private static Texture2D _disc;
+
+        /// <summary>A gold record: a rim, fine grooves that catch the light, a darker label and the hole.</summary>
+        private static Texture2D Disc()
+        {
+            if (_disc != null) return _disc;
+            const int size = 512;
+            var pixels = new Color32[size * size];
+            var gold = new Color(1f, 0.82f, 0.36f);
+            var deep = new Color(0.72f, 0.5f, 0.12f);
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x + 0.5f) / size * 2f - 1f, dy = (y + 0.5f) / size * 2f - 1f, r = Mathf.Sqrt(dx * dx + dy * dy);
+                    float edge = Mathf.Clamp01((1f - r) * size / 2f);
+                    if (edge <= 0f) continue;
+                    // Light from the top left, as a band across the grooves.
+                    float angle = Mathf.Atan2(dy, dx), shine = Mathf.Pow(Mathf.Abs(Mathf.Cos(angle - 2.3f)), 6f);
+                    Color c;
+                    if (r < 0.04f) c = new Color(0.08f, 0.08f, 0.1f, 1f);
+                    else if (r < 0.3f) c = Color.Lerp(new Color(0.95f, 0.93f, 0.86f), Color.white, shine * 0.4f);
+                    else if (r < 0.32f || r > 0.96f) c = deep;
+                    else
+                    {
+                        float groove = 0.5f + 0.5f * Mathf.Sin(r * 420f);
+                        c = Color.Lerp(deep, gold, 0.45f + 0.25f * groove + 0.4f * shine);
+                    }
+
+                    c.a = edge;
+                    pixels[y * size + x] = c;
+                }
+            }
+
+            _disc = new Texture2D(size, size, TextureFormat.RGBA32, true) { name = "CareerAward", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, hideFlags = HideFlags.HideAndDontSave };
+            _disc.SetPixels32(pixels);
+            _disc.Apply(true, true);
+            return _disc;
         }
 
         /// <summary>A soft cone of light, from its lamp at the top.</summary>

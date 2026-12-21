@@ -22,8 +22,58 @@ namespace BandCareer.Game.UI
             var audience = CareerApp.Career.Audience(CareerApp.State);
             Ui.Text(body, "Fans", CareerFans.Count(CareerFans.Total(CareerApp.State)), new TextStyle("Barlow-Bold", 78f), CareerTheme.Bright).rectTransform.Place(4f, -10f, width, 100f);
             BuildBar(body, width, audience);
+            BuildHistory(body, 620f, 0f, width - 620f, 92f);
             BuildReasons(Ui.Panel(body, "Why").Column(0f, half, PanelTop), half, audience);
             BuildRecords(Ui.Panel(body, "Records").Column(half + CareerTheme.Gap, half, PanelTop), half, audience);
+        }
+
+        /// <summary>
+        /// The fans the band has won at gigs, added up gig by gig over its whole career, with its records marked along the bottom.
+        /// Only what's dated: the save has no fan count week by week, so it's the gigs' share of the story, and says so.
+        /// </summary>
+        private static void BuildHistory(RectTransform body, float x, float y, float width, float height)
+        {
+            var state = CareerApp.State;
+            var gigs = state.Gigs.Where(g => g.NewFans > 0 || g.Attendance > 0).OrderBy(g => g.Date).ToList();
+            if (gigs.Count < 2) return;
+            var first = gigs[0].Date;
+            int days = Mathf.Max(1, state.Today.DaysSince(first));
+            int total = gigs.Sum(g => g.NewFans);
+            if (total <= 0) return;
+            const float caption = 26f, marks = 24f;
+            float top = y + caption, plot = height - caption - marks;
+            Vector2 At(GameDate date, int won) => new Vector2(x + width * Mathf.Clamp01(date.DaysSince(first) / (float) days), top + plot - plot * won / (float) total);
+
+            Ui.Text(body, "Caption", "Fans won at gigs, since " + CareerText.DateAndYear(first), CareerTheme.Small, CareerTheme.Muted, TextAlignmentOptions.TopRight)
+                .rectTransform.Place(x, y - 6f, width, 30f);
+            Ui.Box(body, "Base", CareerTheme.PanelEdge).rectTransform.Place(x, top + plot, width, 2f);
+            // Records out under the line, in their colour; albums first, and none on top of another.
+            float lastMark = float.MinValue;
+            var released = state.Releases.Where(r => r.Date <= state.Today && r.Date.DaysSince(first) >= 0).OrderBy(r => r.Date).ToList();
+            // A long career has too many singles to mark: then only the albums, so the marks still mean something.
+            if (released.Count > 8) released = released.Where(CareerAlbums.IsAlbum).ToList();
+            foreach (var r in released)
+            {
+                var at = At(r.Date, 0);
+                if (at.x - lastMark < Mathf.Max(26f, width / 8f)) continue;
+                CareerIcons.Draw(body, CareerAlbums.IsAlbum(r) ? Glyph.Album : Glyph.Record, at.x - 10f, at.y + 4f, 20f);
+                lastMark = at.x;
+            }
+
+            int won = 0;
+            var last = At(first, 0);
+            foreach (var g in gigs)
+            {
+                won += g.NewFans;
+                var next = At(g.Date, won);
+                CareerMap.Line(body, last, new Vector2(next.x, last.y), CareerTheme.FansColor, 3f);
+                CareerMap.Line(body, new Vector2(next.x, last.y - 1.5f), new Vector2(next.x, next.y - 1.5f), CareerTheme.FansColor, 3f);
+                last = next;
+            }
+
+            var now = At(state.Today, won);
+            CareerMap.Line(body, last, now, CareerTheme.FansColor, 3f);
+            CareerMap.Dot(body, now, 12f, CareerTheme.Now, 10f);
         }
 
         private static void BuildBar(RectTransform body, float width, AudienceView audience)

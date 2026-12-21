@@ -164,6 +164,7 @@ Statuses: todo, doing, blocked, done. Update a ticket's status line and this tab
 | T172 | ~~Money eras~~ dropped: the world is timeless (Yaniv 12-21) | dropped | - | - |
 | T173 | Recording budgets per project: production as its own score, what a record gains from the songs and identity, expectations by identity, studio prestige (DECISIONS 12-21) | todo | Windows (dotnet) | T169 |
 | T174 | Long promotion: one campaign that runs for months (up to six) or a standing monthly budget, instead of clicking Promote again and again (Yaniv 12-21: "exhausting") | todo | Windows | T131 |
+| T175 | Achievements: badges for what the band does, every kind of career, hidden and silly ones. 150 from ChatGPT in StreamingAssets/BandCareer/achievements.json; facts read off the save (Rules/Achievements), earned Mondays and after each gig, change nothing else; RoadSim reports who earns what. Left: a screen and a pop-up; encores and fans lost after a change aren't kept yet; more very-first ones (first song learned, booking, recording) | doing | Windows | - |
 
 **S2 singles:** spec `specs/S2-singles.md` (agreed 2026-12-15), tickets T26–T36. **S3 albums:** spec `specs/S3-albums.md` (agreed 2026-12-15), tickets T38–T50. **After S3:** more cities and touring, invitations, My Band tabs.
 **S4 random events:** spec `specs/S4-events.md` (draft 2026-12-15, questions answered 2026-12-15), tickets T54-T76. Then S5 the road (cities, tours, festivals).

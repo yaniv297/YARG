@@ -97,6 +97,7 @@ namespace BandCareer.Sim
                     YearEnd(next);
                     Letters.Week(this, next);
                     if (events) EventEngine.Monday(this, next, week, bd?.Add("events", 0));
+                    Achievements.Check(this, next, true); // T175
                 }
 
                 if (events)

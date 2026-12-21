@@ -33,6 +33,8 @@ namespace GigSim
             public List<double> TourVsForecast, FirstVsForecast; // own tours (and first tours in a land): crowd / the planner's expected crowd
             public string FirstAbroadYear, FirstUsYear;
             public Dictionary<string, double> ByKind;
+            /// <summary>T175: achievement id -> the career year it was earned in.</summary>
+            public Dictionary<string, int> Earned;
         }
 
         static Result Summarize(Rig rig, string sc, string po, int sd, Player p, Track t)
@@ -75,6 +77,7 @@ namespace GigSim
                 Records = s.Ledger.Where(e => e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales || e.Kind == LedgerKinds.Recording).Sum(e => (double) e.Amount),
                 WorstTour = s.Tours.Where(x => x.Summed && !x.Name.StartsWith("Supporting")).Select(x => (double) c.TourSummary(s, x.Id).Money).DefaultIfEmpty(double.NaN).Min(),
                 ByKind = s.Ledger.GroupBy(e => e.Kind).ToDictionary(g => g.Key, g => (double) g.Sum(e => (long) e.Amount)),
+                Earned = (s.Achievements?.Earned ?? new List<EarnedAchievement>()).ToDictionary(e => e.Id, e => e.Date.DaysSince(s.StartedOn) / 365 + 1),
             };
         }
 
@@ -206,6 +209,29 @@ namespace GigSim
                 {
                     var rs = results.Where(r => r != null && r.Policy == po).ToList();
                     sb.AppendLine("| " + po + " | " + string.Join(" | ", kinds.Select(k => rs.Count == 0 ? "-" : Med(rs.Select(r => r.ByKind.TryGetValue(k, out var v) ? v : 0)))) + " |");
+                }
+
+                // T175: who earns what. Share of careers per policy, and the median career year it came in.
+                var defs = rig.World.Achievements;
+                if (defs.Count > 0)
+                {
+                    var all = results.Where(r => r != null).ToList();
+                    string Pct(IEnumerable<Result> rs, string id) { var l = rs.ToList(); return l.Count == 0 ? "-" : (100.0 * l.Count(r => r.Earned.ContainsKey(id)) / l.Count).ToString("0", CultureInfo.InvariantCulture); }
+                    sb.AppendLine();
+                    sb.AppendLine("## Achievements (% of careers that earned each, median year earned)");
+                    sb.AppendLine();
+                    var never = defs.Where(d => all.All(r => !r.Earned.ContainsKey(d.Id))).ToList();
+                    sb.AppendLine("Never earned (" + never.Count + "/" + defs.Count + "; * = needs a fact the game doesn't keep yet): "
+                                  + string.Join(", ", never.Select(d => d.Id + (d.Trigger.Facts().Any(AchievementFacts.Missing.Contains) ? "*" : ""))));
+                    sb.AppendLine();
+                    sb.AppendLine("| achievement | all | year | " + string.Join(" | ", policies) + " |");
+                    sb.AppendLine("|---|---|---|" + string.Concat(policies.Select(_ => "---|")));
+                    foreach (var d in defs.Where(d => !never.Contains(d)))
+                    {
+                        var years_ = all.Where(r => r.Earned.ContainsKey(d.Id)).Select(r => (double) r.Earned[d.Id]);
+                        sb.AppendLine("| " + d.Id + (d.Hidden ? " (h)" : "") + " | " + Pct(all, d.Id) + " | " + Med(years_) + " | "
+                                      + string.Join(" | ", policies.Select(po => Pct(all.Where(r => r.Policy == po), d.Id))) + " |");
+                    }
                 }
                 return sb.ToString();
             }

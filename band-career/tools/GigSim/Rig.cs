@@ -50,6 +50,7 @@ namespace GigSim
                 world.SetFestivals(FestivalFile.Parse(Maybe("festivals.json")));
                 world.Borders = BordersData.Parse(Maybe("borders.json"));
                 world.Flights = FlightData.Parse(Maybe("flights.json"));
+                world.Achievements = AchievementData.Parse(Maybe("achievements.json"));
             }
             var rig = new Rig { World = world, Career = new Career(world), Library = library };
             foreach (var s in library)

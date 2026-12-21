@@ -68,6 +68,7 @@ namespace BandCareer.Sim
             HeldSparks = StateCopy.List(HeldSparks, x => x?.Copy()),
             VenueClosures = StateCopy.List(VenueClosures, x => x?.Copy()),
             ClosedOutlets = StateCopy.List(ClosedOutlets, x => x?.Copy()),
+            Achievements = Achievements?.Copy(),
         };
     }
 

@@ -498,6 +498,8 @@ namespace BandCareer.Sim
                 Reaction = result.Reaction,
                 NewFans = result.Fans.Sum(f => f.NewCasual),
                 CutShort = cutShort,
+                FullCombo = !cutShort && result.Slots.Count > 0 && result.Slots.All(l => plan.Slots[l.Position - 1].Mode == SlotMode.Play
+                    && l.Performance.Outcome == SlotOutcome.Performed && l.Performance.FullCombo),
                 SongKeys = result.Slots.Select(s => s.SongKey).ToList(),
                 Outcomes = outcomes,
                 CrowdFlow = flow?.Counts.ToList(),
@@ -563,6 +565,7 @@ namespace BandCareer.Sim
             // S4: gig-driven events (with events on).
             if (Tuning.Events.Enabled) EventEngine.AfterGig(this, next, record, bd.Add("events", 0));
 
+            Achievements.Check(this, next, false); // T175
             bd.Value = result.Reaction;
             return new Outcome<GigResult>(next, result);
         }

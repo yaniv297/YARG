@@ -119,6 +119,8 @@ namespace BandCareer.Sim
         public List<VenueClosure> VenueClosures = new List<VenueClosure>();
         /// <summary>Publications, shows, stations and festivals closed in this save.</summary>
         public List<ClosedOutlet> ClosedOutlets = new List<ClosedOutlet>();
+        /// <summary>T175: achievements earned, and the facts behind them kept over time.</summary>
+        public AchievementState Achievements = new AchievementState();
 
         public int TakeId() => NextId++;
 
@@ -646,13 +648,15 @@ namespace BandCareer.Sim
         public List<int> CrowdFlow;
         /// <summary>How each song went down, in set order (below nought: not heard). Null on gigs before 2026-12-21.</summary>
         public List<double> SongReactions;
+        /// <summary>T175: every song played by a human, start to finish, without breaking the combo.</summary>
+        public bool FullCombo;
 
         internal GigRecord Copy() => new GigRecord
         {
             Id = Id, BookingId = BookingId, VenueId = VenueId, Date = Date, Attendance = Attendance, Capacity = Capacity,
             SoldOut = SoldOut, Fee = Fee, Costs = Costs, Merch = Merch, Reaction = Reaction, CutShort = CutShort, NewFans = NewFans,
             SongKeys = StateCopy.List(SongKeys, k => k), Outcomes = StateCopy.List(Outcomes, o => o), CrowdFlow = CrowdFlow == null ? null : StateCopy.List(CrowdFlow, n => n),
-            SongReactions = SongReactions == null ? null : StateCopy.List(SongReactions, n => n),
+            SongReactions = SongReactions == null ? null : StateCopy.List(SongReactions, n => n), FullCombo = FullCombo,
         };
     }
 }

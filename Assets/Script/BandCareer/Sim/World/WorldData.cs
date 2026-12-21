@@ -779,6 +779,8 @@ namespace BandCareer.Sim
 
         /// <summary>Touring abroad, step two: the borders and the money (borders.json). Null in worlds without it: no papers anywhere.</summary>
         public BordersData Borders;
+        /// <summary>T175: achievements.json. Empty = none.</summary>
+        public List<AchievementDef> Achievements = new List<AchievementDef>();
 
         /// <summary>What papers cost when the fee is a permit nobody could put a figure on (a few pre-EU countries).</summary>
         public const int UnknownPermitCost = 150;

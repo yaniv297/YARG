@@ -1,0 +1,2155 @@
+[
+  {
+    "id": "first_gig",
+    "name": "First Night",
+    "description": "Played your first gig. The songs are out in public now.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_played",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_single",
+    "name": "Here Comes Your Band",
+    "description": "Put out your first single. You can send an actual link now.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "singles_released",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_non_friend_fan",
+    "name": "Somebody to Love",
+    "description": "Picked up your first fan who didn't already know anyone in the band.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "first_non_friend_fan",
+      "op": "true"
+    },
+    "needs_new_fact": "A flag set when someone with no prior personal connection to any member first becomes a fan."
+  },
+  {
+    "id": "first_listen",
+    "name": "Transmission",
+    "description": "Someone gave your music a listen.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "total_listens",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_song_mastered",
+    "name": "Getting Better",
+    "description": "Mastered your first song. Funny how easy it sounds now.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "songs_mastered",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_ep",
+    "name": "Extended Play",
+    "description": "Released your first EP. Just enough songs to argue about the running order.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "eps_released",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_album",
+    "name": "The First Cut",
+    "description": "Released your first album. Now everyone gets to pick a different favourite.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "albums_released",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "crowd_twenty_five",
+    "name": "People Are People",
+    "description": "Played to twenty-five people or more. That's a decent turnout for most things.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_crowd",
+      "op": ">=",
+      "value": 25
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_pro_session",
+    "name": "Sound and Vision",
+    "description": "Booked in and did your first professional studio session.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "studio_pro_sessions",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_review",
+    "name": "Someone's Got an Opinion",
+    "description": "Got your first review. Go on, read it.",
+    "category": "first_steps",
+    "hidden": false,
+    "trigger": {
+      "fact": "reviews_received",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": "A running count of published reviews of the band's work, including zero-score reviews."
+  },
+  {
+    "id": "ten_gigs",
+    "name": "The Real Thing",
+    "description": "Played ten gigs. The first one feels a fair way off now.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_played",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "twenty_five_gigs",
+    "name": "Rock and Roll Music",
+    "description": "Played twenty-five gigs. You've had plenty of goes at saying good evening.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_played",
+      "op": ">=",
+      "value": 25
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "hundred_gigs",
+    "name": "Show Me the Way",
+    "description": "Played a hundred gigs. You know what to do with a stage by now.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_played",
+      "op": ">=",
+      "value": 100
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_hundred_gigs",
+    "name": "Still Alive and Well",
+    "description": "Played five hundred gigs. Somehow there was always another one.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_played",
+      "op": ">=",
+      "value": 500
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_home_gigs",
+    "name": "In My Place",
+    "description": "Played ten gigs in your home city. People have had a few chances to catch you.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_in_home_city",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifty_home_gigs",
+    "name": "This Must Be the Place",
+    "description": "Played fifty gigs in your home city. You could probably get there with your eyes shut.",
+    "category": "live",
+    "hidden": true,
+    "trigger": {
+      "fact": "gigs_in_home_city",
+      "op": ">=",
+      "value": 50
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "crowd_one_hundred",
+    "name": "Come Together",
+    "description": "Played to a crowd of at least a hundred.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_crowd",
+      "op": ">=",
+      "value": 100
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "crowd_five_hundred",
+    "name": "Five Hundred Faces",
+    "description": "Played to five hundred people or more. Try picking out your mates in that lot.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_crowd",
+      "op": ">=",
+      "value": 500
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "crowd_one_thousand",
+    "name": "All My Friends",
+    "description": "Played to a thousand people or more. From the stage it looks like plenty.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_crowd",
+      "op": ">=",
+      "value": 1000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "crowd_five_thousand",
+    "name": "Can You Hear Me",
+    "description": "Played to at least five thousand people. The back is a long way back.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_crowd",
+      "op": ">=",
+      "value": 5000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "crowd_twenty_thousand",
+    "name": "Big Time",
+    "description": "Played to twenty thousand people or more. You could get lost in your own crowd.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_crowd",
+      "op": ">=",
+      "value": 20000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "venue_two_fifty",
+    "name": "Step On",
+    "description": "Played a venue with space for at least two hundred and fifty people.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_venue_capacity",
+      "op": ">=",
+      "value": 250
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "venue_two_thousand",
+    "name": "The Big Stage",
+    "description": "Played a venue that can hold two thousand people or more.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_venue_capacity",
+      "op": ">=",
+      "value": 2000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "venue_ten_thousand",
+    "name": "Welcome to the Pleasuredome",
+    "description": "Played a venue with space for ten thousand people or more.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "biggest_venue_capacity",
+      "op": ">=",
+      "value": 10000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_sell_out",
+    "name": "Ticket to Ride",
+    "description": "Sold out a venue. Someone's cousin is still outside.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "sold_out_gigs",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_sell_outs",
+    "name": "No More Tickets",
+    "description": "Sold out five gigs. The slow texters are learning.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "sold_out_gigs",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "twenty_five_sell_outs",
+    "name": "Just Can't Get Enough",
+    "description": "Sold out twenty-five gigs. A few people must know the booking page by heart.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "sold_out_gigs",
+      "op": ">=",
+      "value": 25
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_encore",
+    "name": "One More Time",
+    "description": "Played your first encore. Turns out they meant it.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "encores",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_encores",
+    "name": "See You Again",
+    "description": "Played ten encores. You've had plenty of practice walking back on.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "encores",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "great_crowd_reaction",
+    "name": "I Wanna Be Adored",
+    "description": "Played a gig the crowd loved. You'll be talking about this one on the way home.",
+    "category": "live",
+    "hidden": false,
+    "trigger": {
+      "fact": "best_reaction_gig",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "hated_by_the_crowd",
+    "name": "I Hate Everything About You",
+    "description": "Played a gig the crowd hated. At least they made up their minds.",
+    "category": "live",
+    "hidden": true,
+    "trigger": {
+      "fact": "worst_reaction_gig",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "small_sell_out",
+    "name": "Smalltown Boy",
+    "description": "Sold out a gig before ever playing to more than seventy-five people.",
+    "category": "live",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "sold_out_gigs",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "fact": "biggest_crowd",
+          "op": "<=",
+          "value": 75
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_cities",
+    "name": "Going Mobile",
+    "description": "Played in five cities. The satnav is starting to recognise you.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "cities_played",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifteen_cities",
+    "name": "Every Town Belongs",
+    "description": "Played in fifteen cities. That's a lot of different places to say hello.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "cities_played",
+      "op": ">=",
+      "value": 15
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "thirty_five_cities",
+    "name": "Roadrunner",
+    "description": "Played in thirty-five cities. You get asked where you're from quite a lot.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "cities_played",
+      "op": ">=",
+      "value": 35
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_gig_abroad",
+    "name": "Across the Border",
+    "description": "Played your first gig abroad. It still counts if your mates came with you.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "first_gig_abroad",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_countries",
+    "name": "Foreign Affair",
+    "description": "Played in three countries. The passport's earning its keep.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "countries_played",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_countries",
+    "name": "Around the World",
+    "description": "Played in ten countries. Good thing the songs travel.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "countries_played",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_american_gig",
+    "name": "America",
+    "description": "Played your first American gig. You can stop explaining when you're going now.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_in_usa",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_american_gigs",
+    "name": "Rockin' in the USA",
+    "description": "Played ten gigs in the States. A fair bit of driving between the good bits.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "gigs_in_usa",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_tour",
+    "name": "On the Road Again",
+    "description": "Finished your first tour. Everything smells faintly of the van.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "tours_completed",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_tours",
+    "name": "Running on Empty",
+    "description": "Finished five tours. There's always something under the passenger seat.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "tours_completed",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifteen_tours",
+    "name": "Ramblin' Man",
+    "description": "Finished fifteen tours. Being home takes a bit of getting used to.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "tours_completed",
+      "op": ">=",
+      "value": 15
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "full_tour_production",
+    "name": "The Show Must Go On",
+    "description": "Took full production on tour. Packing light was nice while it lasted.",
+    "category": "road",
+    "hidden": true,
+    "trigger": {
+      "fact": "tour_production_full",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_tour_loss",
+    "name": "Going Underground",
+    "description": "Finished a tour in the red. At least you got a tour out of it.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "tour_money_worst",
+      "op": "<=",
+      "value": -0.01
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "big_tour_loss",
+    "name": "Money for Nothing",
+    "description": "Lost five grand or more on one tour. The van got a holiday, anyway.",
+    "category": "road",
+    "hidden": true,
+    "trigger": {
+      "fact": "tour_money_worst",
+      "op": "<=",
+      "value": -5000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_festival_set",
+    "name": "A Day in the Life",
+    "description": "Played your first festival set. You can put the laminate somewhere safe now.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "festival_sets",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_festival_sets",
+    "name": "Set You Free",
+    "description": "Played five festival sets. Changing over in a hurry is starting to feel normal.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "festival_sets",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "twenty_festival_sets",
+    "name": "Fields of Gold",
+    "description": "Played twenty festival sets. You could probably spot a backstage shortcut by now.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "festival_sets",
+      "op": ">=",
+      "value": 20
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "discovery_stage",
+    "name": "New Noise",
+    "description": "Played the discovery stage. You've given people something to tell their mates about.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "festival_stage_best",
+      "op": "==",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "beyond_discovery_stage",
+    "name": "Moving On Up",
+    "description": "Played above the discovery stage at a festival.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "festival_stage_best",
+      "op": ">=",
+      "value": 2
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "main_stage",
+    "name": "Here Comes the Sun",
+    "description": "Played a festival main stage. That's a fair way up the poster.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "festival_stage_best",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "festival_headliner",
+    "name": "Top of the Bill",
+    "description": "Headlined a festival. You're the big letters this time.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "festival_headline",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "proven_three_cities",
+    "name": "Home Away From Home",
+    "description": "Became a proven live act in three cities. You can make a trip of that.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "proven_live_cities",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "proven_ten_cities",
+    "name": "The Boys Are Back",
+    "description": "Became a proven live act in ten cities. People know what they're coming out for.",
+    "category": "road",
+    "hidden": false,
+    "trigger": {
+      "fact": "proven_live_cities",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_tours_few_strongholds",
+    "name": "No Particular Place to Go",
+    "description": "Finished five tours with at most one city where you're a proven live act.",
+    "category": "road",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "tours_completed",
+          "op": ">=",
+          "value": 5
+        },
+        {
+          "fact": "proven_live_cities",
+          "op": "<=",
+          "value": 1
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_singles",
+    "name": "Three Is a Magic Number",
+    "description": "Put out three singles. Enough for people to have a favourite and be wrong about it.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "singles_released",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_singles",
+    "name": "Sing It Back",
+    "description": "Released ten singles. Picking just one for the set is getting awkward.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "singles_released",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_eps",
+    "name": "Short and Sweet",
+    "description": "Released three EPs. There's an album's worth of opinions about them now.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "eps_released",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "second_album",
+    "name": "Second Helping",
+    "description": "Put out your second album. Any difficult bits can stay between you and the band.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "albums_released",
+      "op": ">=",
+      "value": 2
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_albums",
+    "name": "The Whole of the Moon",
+    "description": "Released five albums. Someone out there swears by the one in the middle.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "albums_released",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_albums",
+    "name": "A Forest",
+    "description": "Released ten albums. Sending someone a starter track suddenly feels like a big decision.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "albums_released",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "review_eight",
+    "name": "A Good Thing",
+    "description": "Got a review of eight out of ten or better.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "best_review_score",
+      "op": ">=",
+      "value": 8
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "review_ten",
+    "name": "Perfect Day",
+    "description": "Got a ten out of ten review. Read that bit again.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "best_review_score",
+      "op": "==",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_five_star_reviews",
+    "name": "Starman",
+    "description": "Picked up three five-star reviews. You might have to start believing them.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "five_star_reviews",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_five_star_reviews",
+    "name": "Stars Are Stars",
+    "description": "Picked up ten five-star reviews. The clippings are getting out of hand.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "five_star_reviews",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "review_two_or_less",
+    "name": "I Should Coco",
+    "description": "Got a review of two out of ten or worse. They could've saved themselves the trouble.",
+    "category": "records",
+    "hidden": true,
+    "trigger": {
+      "fact": "worst_review_score",
+      "op": "<=",
+      "value": 2
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "reviews_both_extremes",
+    "name": "Both Sides Now",
+    "description": "Got a ten out of ten and a two or worse. At least somebody understood you.",
+    "category": "records",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "best_review_score",
+          "op": "==",
+          "value": 10
+        },
+        {
+          "fact": "worst_review_score",
+          "op": "<=",
+          "value": 2
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "chart_top_forty",
+    "name": "Hit Parade",
+    "description": "Made the national top forty. Your band name's in the list with all the others.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "chart_best_position",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "fact": "chart_best_position",
+          "op": "<=",
+          "value": 40
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "chart_top_ten",
+    "name": "Top of the Pops",
+    "description": "Made the national top ten. People are checking whether it's the same band they saw down the pub.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "chart_best_position",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "fact": "chart_best_position",
+          "op": "<=",
+          "value": 10
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "critical_flop_rediscovered",
+    "name": "Nearly Lost You",
+    "description": "A record the critics panned came back years later to glowing reviews.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "critical_flop_rediscovered",
+      "op": "true"
+    },
+    "needs_new_fact": "A flag set when a record originally rated four out of ten or lower receives a critical reassessment of at least eight out of ten at least three in-game years later."
+  },
+  {
+    "id": "chart_number_one",
+    "name": "Number One Song",
+    "description": "Topped the national chart. Have a good look while it's up there.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "chart_best_position",
+      "op": "==",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "four_weeks_at_number_one",
+    "name": "Don't Stop Me Now",
+    "description": "Spent four weeks at number one. Even your drummer knows what week it is.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "weeks_at_number_one",
+      "op": ">=",
+      "value": 4
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_weeks_at_number_one",
+    "name": "Stay",
+    "description": "Racked up ten weeks at number one. They'll be glad when you give someone else a go.",
+    "category": "records",
+    "hidden": true,
+    "trigger": {
+      "fact": "weeks_at_number_one",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "christmas_number_one",
+    "name": "Merry Xmas Everybody",
+    "description": "Got a Christmas number one. That's you on the quiz for the rest of time.",
+    "category": "records",
+    "hidden": true,
+    "trigger": {
+      "fact": "christmas_number_one",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "one_thousand_weekly_listens",
+    "name": "Listen Like Thieves",
+    "description": "Notched up a thousand listens in a week. Someone might even have played you twice.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "best_week_listens",
+      "op": ">=",
+      "value": 1000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "hundred_thousand_weekly_listens",
+    "name": "Into the Groove",
+    "description": "Had a week with at least a hundred thousand listens. Keep that one for the scrapbook.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "best_week_listens",
+      "op": ">=",
+      "value": 100000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_thousand_total_listens",
+    "name": "Echo Beach",
+    "description": "Clocked up ten thousand listens. You could have soundtracked quite a lot of washing up.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "total_listens",
+      "op": ">=",
+      "value": 10000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "million_total_listens",
+    "name": "A Million Miles Away",
+    "description": "Reached a million listens in all.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "total_listens",
+      "op": ">=",
+      "value": 1000000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_million_total_listens",
+    "name": "Everybody Everybody",
+    "description": "Reached ten million listens. You'd be there a while playing them back to back.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "total_listens",
+      "op": ">=",
+      "value": 10000000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "record_gets_reappraised",
+    "name": "Second Time Around",
+    "description": "Years later, the critics came back to one of your records and liked it better.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "fact": "record_reassessed_up",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "only_single_number_one",
+    "name": "One Way or Another",
+    "description": "Hit number one with your only single to date. Nice way to make an entrance.",
+    "category": "records",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "singles_released",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "fact": "best_single_chart_position",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    "needs_new_fact": "The best national chart position achieved by any single released by the band."
+  },
+  {
+    "id": "twenty_five_fans",
+    "name": "We Are Family",
+    "description": "Picked up twenty-five fans. Enough to make a fair bit of noise between them.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_total",
+      "op": ">=",
+      "value": 25
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "hundred_fans",
+    "name": "Common People",
+    "description": "Picked up a hundred fans. Remembering all the names is becoming a tall order.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_total",
+      "op": ">=",
+      "value": 100
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "thousand_fans",
+    "name": "My Generation",
+    "description": "Reached a thousand fans. Some of them have probably met through you.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_total",
+      "op": ">=",
+      "value": 1000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "cult_following",
+    "name": "A Design for Life",
+    "description": "Had at least a hundred devoted fans in a following of three hundred or fewer.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "fans_devoted",
+          "op": ">=",
+          "value": 100
+        },
+        {
+          "fact": "fans_total",
+          "op": "<=",
+          "value": 300
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "hundred_thousand_fans",
+    "name": "People Have the Power",
+    "description": "Reached a hundred thousand fans. You'd be here a while thanking them all.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_total",
+      "op": ">=",
+      "value": 100000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_devoted_fan",
+    "name": "I Will Follow",
+    "description": "Got your first devoted fan. They'd probably defend the B-side.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_devoted",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "twenty_five_devoted_fans",
+    "name": "True Colours",
+    "description": "Had twenty-five devoted fans. They've all got their own answer to which song you should play.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_devoted",
+      "op": ">=",
+      "value": 25
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "two_fifty_devoted_fans",
+    "name": "I'll Stand by You",
+    "description": "Reached two hundred and fifty devoted fans. You could do a night just for them.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_devoted",
+      "op": ">=",
+      "value": 250
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_fan_abroad",
+    "name": "Wish You Were Here",
+    "description": "Picked up your first fan abroad. There's somewhere to put on the tour wishlist.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_abroad",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "foreign_fans_before_touring",
+    "name": "Only a Letter Away",
+    "description": "Picked up a hundred fans abroad before playing your first gig abroad.",
+    "category": "fans",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "fans_abroad",
+          "op": ">=",
+          "value": 100
+        },
+        {
+          "fact": "first_gig_abroad",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "thousand_fans_abroad",
+    "name": "International Bright Young Thing",
+    "description": "Reached a thousand fans abroad. Quite a few people are hoping you come out their way.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_abroad",
+      "op": ">=",
+      "value": 1000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_fans_lost_after_change",
+    "name": "You Changed",
+    "description": "Lost fans after changing your sound. Someone always misses the old band.",
+    "category": "fans",
+    "hidden": false,
+    "trigger": {
+      "fact": "fans_lost_after_change",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "hundred_fans_lost_after_change",
+    "name": "You Oughta Know",
+    "description": "Lost a hundred fans after a change of sound. They didn't fancy the new direction.",
+    "category": "fans",
+    "hidden": true,
+    "trigger": {
+      "fact": "fans_lost_after_change",
+      "op": ">=",
+      "value": 100
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_profitable_gig",
+    "name": "You Never Give Me Money",
+    "description": "Made a profit on a gig for the first time. Keep the receipt for that one.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "fact": "profitable_gigs",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": "A count of gigs whose income exceeded the costs attributed to that gig."
+  },
+  {
+    "id": "first_profitable_tour",
+    "name": "Money",
+    "description": "Finished a tour with money left over after costs. That's the right sort of surprise.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "fact": "tour_money_best",
+      "op": ">=",
+      "value": 0.01
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_grand_tour_profit",
+    "name": "Gold on the Ceiling",
+    "description": "Cleared at least five grand on one tour. Being away agreed with you.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "fact": "tour_money_best",
+      "op": ">=",
+      "value": 5000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_grand_in_the_bank",
+    "name": "Money Changes Everything",
+    "description": "Had ten grand or more in the bank. Time to argue about what to do with it.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "fact": "funds",
+      "op": ">=",
+      "value": 10000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_debt",
+    "name": "Down in a Hole",
+    "description": "Went into debt. At least the band name still looks good on a poster.",
+    "category": "money",
+    "hidden": true,
+    "trigger": {
+      "fact": "funds_lowest",
+      "op": "<=",
+      "value": -0.01
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_grand_in_debt",
+    "name": "Deep Water",
+    "description": "Went at least ten grand into debt. You might have to put the mugs up for sale.",
+    "category": "money",
+    "hidden": true,
+    "trigger": {
+      "fact": "funds_lowest",
+      "op": "<=",
+      "value": -10000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_campaign_loss",
+    "name": "Expensive Taste",
+    "description": "Spent more on a promotion campaign than its record made back. Expensive way to get heard.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "fact": "campaign_lost_money",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "big_campaign_loss",
+    "name": "The Price You Pay",
+    "description": "Lost five grand or more on one record campaign. That's an expensive way to get the word out.",
+    "category": "money",
+    "hidden": true,
+    "trigger": {
+      "fact": "worst_campaign_net",
+      "op": "<=",
+      "value": -5000
+    },
+    "needs_new_fact": "The worst closed record campaign's net result in pounds, calculated as attributed record income minus campaign spend."
+  },
+  {
+    "id": "five_grand_on_promotion",
+    "name": "Money Talks",
+    "description": "Spent five grand on promotion over the course of your career. The word's out, then.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "fact": "promotion_spent_total",
+      "op": ">=",
+      "value": 5000
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "back_from_debt",
+    "name": "Back in Black",
+    "description": "Got back to a grand in the bank after being at least a grand in debt.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "funds_lowest",
+          "op": "<=",
+          "value": -1000
+        },
+        {
+          "fact": "funds",
+          "op": ">=",
+          "value": 1000
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "tour_profit_and_loss",
+    "name": "The Winner Takes It All",
+    "description": "Made a grand on one tour and lost at least a grand on another.",
+    "category": "money",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "tour_money_best",
+          "op": ">=",
+          "value": 1000
+        },
+        {
+          "fact": "tour_money_worst",
+          "op": "<=",
+          "value": -1000
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_mastered_songs",
+    "name": "Five to One",
+    "description": "Mastered five songs. You can get through a short set on those.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "songs_mastered",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifteen_mastered_songs",
+    "name": "Roundabout",
+    "description": "Mastered fifteen songs. The tricky bit is choosing which ones to play.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "songs_mastered",
+      "op": ">=",
+      "value": 15
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifty_mastered_songs",
+    "name": "I Am the Resurrection",
+    "description": "Mastered fifty songs. Plenty of old ones you could bring back for a night.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "songs_mastered",
+      "op": ">=",
+      "value": 50
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_live_songs",
+    "name": "That's Entertainment",
+    "description": "Played ten different songs live. You're already spoilt for openers.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "songs_played_live",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "twenty_five_live_songs",
+    "name": "Another Song",
+    "description": "Played twenty-five different songs live. The old ones still come in handy.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "songs_played_live",
+      "op": ">=",
+      "value": 25
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifty_live_songs",
+    "name": "Picture Book",
+    "description": "Played fifty different songs live. Some of them must be due an airing.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "songs_played_live",
+      "op": ">=",
+      "value": 50
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_full_combo_gig",
+    "name": "Flawless",
+    "description": "Played a whole gig without breaking your combo. Enjoy the walk offstage.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "full_combo_gigs",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_full_combo_gigs",
+    "name": "Ace of Spades",
+    "description": "Pulled off five full combo gigs. The tricky songs have had their chance.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "full_combo_gigs",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "twenty_full_combo_gigs",
+    "name": "Through the Fire and Flames",
+    "description": "Pulled off twenty full combo gigs. You'd be a nightmare to follow.",
+    "category": "craft",
+    "hidden": true,
+    "trigger": {
+      "fact": "full_combo_gigs",
+      "op": ">=",
+      "value": 20
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_professional_studio_sessions",
+    "name": "Making Plans",
+    "description": "Did ten professional studio sessions. You've heard yourselves from the other side of the glass a lot.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "fact": "studio_pro_sessions",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_all_home_album",
+    "name": "Come On Up",
+    "description": "Released an album with your whole catalogue recorded at home. There's tea whenever you like.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "albums_released",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "fact": "home_recordings_only",
+          "op": "true"
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_all_home_albums",
+    "name": "Our House",
+    "description": "Got to three albums with every record made at home. You've found what works for you.",
+    "category": "craft",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "albums_released",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "fact": "home_recordings_only",
+          "op": "true"
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "studio_sessions_no_album",
+    "name": "Time Is on My Side",
+    "description": "Did three professional studio sessions without releasing an album. You can still call it early days.",
+    "category": "craft",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "studio_pro_sessions",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "fact": "albums_released",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_local_shared_bill",
+    "name": "Meet Me in the City",
+    "description": "Shared a bill with another local band. You'll be seeing each other about now.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "local_bands_shared_bills",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_local_bands",
+    "name": "Friends of Mine",
+    "description": "Shared bills with five local bands. There are worse ways to meet people.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "local_bands_shared_bills",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifteen_local_bands",
+    "name": "Teenage Kicks",
+    "description": "Shared bills with fifteen local bands. The scene starts to look a bit different from backstage.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "local_bands_shared_bills",
+      "op": ">=",
+      "value": 15
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "thirty_local_bands",
+    "name": "Rock 'n' Roll Radio",
+    "description": "Shared bills with thirty local bands. Try remembering who was on first at each one.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "local_bands_shared_bills",
+      "op": ">=",
+      "value": 30
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_real_act_support_tour",
+    "name": "With a Little Help",
+    "description": "Joined a touring act as their support for the first time. Time to meet their fans.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "support_tours_with_real_acts",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_real_act_support_tours",
+    "name": "Second Fiddle",
+    "description": "Joined three support tours. You've had plenty of goes at winning over someone else's crowd.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "support_tours_with_real_acts",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_real_act_yes",
+    "name": "Yes",
+    "description": "Got your first yes from a real act. That's one for the band chat.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "real_act_said_yes",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_real_act_no",
+    "name": "Don't Call Us",
+    "description": "Got turned down by a real act. You're still allowed to like their records.",
+    "category": "scene",
+    "hidden": false,
+    "trigger": {
+      "fact": "real_act_said_no",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_real_act_rejections",
+    "name": "No, No, No",
+    "description": "Got turned down by real acts five times. You could start a collection.",
+    "category": "scene",
+    "hidden": true,
+    "trigger": {
+      "fact": "real_act_said_no",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "yes_and_no_from_acts",
+    "name": "Hello, Goodbye",
+    "description": "Got a yes and a no from real acts. Depends who you ask, apparently.",
+    "category": "scene",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "real_act_said_yes",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "fact": "real_act_said_no",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_active_years",
+    "name": "Year of the Cat",
+    "description": "Reached three active years as a band. The first poster's starting to look quaint.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "years_active",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_active_years",
+    "name": "Still Ill",
+    "description": "Reached five active years together. Some of the early arguments sound quite funny now.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "years_active",
+      "op": ">=",
+      "value": 5
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "ten_active_years",
+    "name": "Ten Years Gone",
+    "description": "Clocked up ten active years as a band. There are probably two versions of how it started.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "years_active",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "twenty_active_years",
+    "name": "Once in a Lifetime",
+    "description": "Reached twenty active years as a band. The early stuff is old enough to find its own fans.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "years_active",
+      "op": ">=",
+      "value": 20
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "year_away",
+    "name": "Give It a Rest",
+    "description": "Took at least a year off. The songs will keep.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "longest_break_years",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_years_away",
+    "name": "Sleep the Clock Around",
+    "description": "Took at least three years off. Some of the old gig photos have started to look fashionable.",
+    "category": "career_shape",
+    "hidden": true,
+    "trigger": {
+      "fact": "longest_break_years",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_comeback",
+    "name": "Back on the Chain Gang",
+    "description": "Came back after a break. Go on, see what you still remember.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "comeback_after_break",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "first_reinvention",
+    "name": "Changes",
+    "description": "Started a new era with a different sound. That's the setlist conversation sorted, then.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "reinventions",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "three_reinventions",
+    "name": "Everything in Its Right Place",
+    "description": "Changed your sound three times. Anyone joining now has some catching up to do.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "fact": "reinventions",
+      "op": ">=",
+      "value": 3
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_years_small_following",
+    "name": "The Village Green",
+    "description": "Five active years with five hundred fans or fewer. The word's still getting around.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "years_active",
+          "op": ">=",
+          "value": 5
+        },
+        {
+          "fact": "fans_total",
+          "op": "<=",
+          "value": 500
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifty_gigs_no_album",
+    "name": "Never for Ever",
+    "description": "Played fifty gigs without releasing an album. The set is doing the talking.",
+    "category": "career_shape",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "gigs_played",
+          "op": ">=",
+          "value": 50
+        },
+        {
+          "fact": "albums_released",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "a_decade_onstage",
+    "name": "Rock and Roll Is King",
+    "description": "Reached ten active years and a hundred gigs. That's a lot of goodnights.",
+    "category": "career_shape",
+    "hidden": false,
+    "trigger": {
+      "all": [
+        {
+          "fact": "years_active",
+          "op": ">=",
+          "value": 10
+        },
+        {
+          "fact": "gigs_played",
+          "op": ">=",
+          "value": 100
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "devoted_fans_after_reinventions",
+    "name": "You Still Believe in Me",
+    "description": "Changed sound at least twice and had a hundred devoted fans.",
+    "category": "career_shape",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "reinventions",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "fact": "fans_devoted",
+          "op": ">=",
+          "value": 100
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "albums_without_a_gig",
+    "name": "In My Head",
+    "description": "Released three albums without playing a gig. The records will have to introduce you.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "albums_released",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "fact": "gigs_played",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "fifty_gigs_no_encore",
+    "name": "No One Knows",
+    "description": "Played fifty gigs without an encore. The last song really is the last song.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "gigs_played",
+          "op": ">=",
+          "value": 50
+        },
+        {
+          "fact": "encores",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "five_discovery_sets",
+    "name": "Discovering Japan",
+    "description": "Played five festival sets with discovery still the highest stage you've played.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "festival_sets",
+          "op": ">=",
+          "value": 5
+        },
+        {
+          "fact": "festival_stage_best",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "big_week_small_following",
+    "name": "Somebody's Watching Me",
+    "description": "Your best week drew at least a hundred thousand listens. You've got five hundred fans or fewer.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "best_week_listens",
+          "op": ">=",
+          "value": 100000
+        },
+        {
+          "fact": "fans_total",
+          "op": "<=",
+          "value": 500
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "big_venue_small_crowds",
+    "name": "Wide Open Space",
+    "description": "Played a venue built for a thousand without ever drawing more than seventy-five people.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "all": [
+        {
+          "fact": "biggest_venue_capacity",
+          "op": ">=",
+          "value": 1000
+        },
+        {
+          "fact": "biggest_crowd",
+          "op": "<=",
+          "value": 75
+        }
+      ]
+    },
+    "needs_new_fact": null
+  },
+  {
+    "id": "one_person_crowd",
+    "name": "Only You",
+    "description": "Played to one person. Audience participation was a fairly personal matter.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "fact": "one_person_crowd_gigs",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": "Count of completed gigs with exactly one audience member, excluding performers, staff and crew."
+  },
+  {
+    "id": "full_combo_hated_gig",
+    "name": "Peace Sells",
+    "description": "Got a full combo at a gig the crowd hated. Two very different accounts of the same night.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "fact": "full_combo_hated_gigs",
+      "op": ">=",
+      "value": 1
+    },
+    "needs_new_fact": "Count of gigs that were both full combos and marked as hated by the crowd."
+  },
+  {
+    "id": "same_set_ten_gigs",
+    "name": "Do It Again",
+    "description": "Played the same songs in the same order for ten gigs running. You know what's next.",
+    "category": "hidden",
+    "hidden": true,
+    "trigger": {
+      "fact": "repeat_setlist_streak_best",
+      "op": ">=",
+      "value": 10
+    },
+    "needs_new_fact": "Longest run of consecutive completed gigs with exactly the same performed song IDs in the same order, including any encore."
+  }
+]

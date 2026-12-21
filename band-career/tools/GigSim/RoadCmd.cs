@@ -54,6 +54,8 @@ namespace GigSim
             public Offer1 FirstAbroadOffer, FirstUsOffer;
             public Dictionary<string, int> Stages;
             public Dictionary<int, double> FanMarks;
+            /// <summary>Year 1, own gigs (not festivals): gigs, crowd in all, new fans won.</summary>
+            public double Y1Gigs, Y1Crowd, Y1New;
             public List<(double gigs, double fests, double records)> Sources;
             /// <summary>Career year of the first set, main-stage set and headline at any festival and at a major one (40,000+ a day).</summary>
             public double FestAny = double.NaN, FestMain = double.NaN, FestHead = double.NaN, MajorAny = double.NaN, MajorMain = double.NaN, MajorHead = double.NaN;
@@ -106,6 +108,11 @@ namespace GigSim
                 RecordsAfterPromo = s.Ledger.Where(e => e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales || e.Kind == LedgerKinds.Recording || e.Kind == LedgerKinds.Promotion).Sum(e => (double) e.Amount),
             };
             double Yr(GameDate d) => d.DaysSince(s.StartedOn) / 365.25;
+            var fg = new HashSet<int>(s.FestivalHistory.Select(h => h.GigId));
+            var y1 = s.Gigs.Where(g => Yr(g.Date) < 1 && !fg.Contains(g.Id)).ToList();
+            res.Y1Gigs = y1.Count;
+            res.Y1Crowd = y1.Sum(g => (double) g.Attendance);
+            res.Y1New = y1.Sum(g => (double) g.NewFans);
             foreach (var h in s.FestivalHistory.OrderBy(h => h.Date.Day))
             {
                 var f = w.Festival(h.FestivalId);
@@ -155,6 +162,7 @@ namespace GigSim
 
         public static int Run(Rig rig, Dictionary<string, string> a)
         {
+            CareerCmd.Override(rig.World, a.Get("set", "")); // a tuning run without rebuilding
             var scenes = a.Get("scenes", "indie,punk,metal").Split(',');
             var policies = a.Get("policies", "home,offers,uk,europe,america,festivals,all").Replace("people", string.Join(",", Personas.Keys)).Split(',');
             string releases = a.Get("releases", "frequent");
@@ -545,6 +553,14 @@ namespace GigSim
                 })) + " |");
             }
 
+            sb.AppendLine();
+            sb.AppendLine("Year 1 gigs (not festivals), median: gigs, average crowd, new fans a gig, share of the crowd won: "
+                          + string.Join("; ", policies.Select(po =>
+                          {
+                              var rs = all.Where(r => r.Policy == po && r.Y1Gigs > 0).ToList();
+                              return po + " " + Med(rs.Select(r => r.Y1Gigs)) + ", " + Med(rs.Select(r => r.Y1Crowd / r.Y1Gigs)) + ", " + Med(rs.Select(r => r.Y1New / r.Y1Gigs))
+                                     + ", " + (rs.Count == 0 ? "-" : (100 * MedD(rs.Select(r => r.Y1New / Math.Max(1, r.Y1Crowd)))).ToString("0", CultureInfo.InvariantCulture) + "%");
+                          })));
             sb.AppendLine();
             sb.AppendLine("## Progression: fans at the end of each year (median)");
             sb.AppendLine();

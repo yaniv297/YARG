@@ -54,6 +54,13 @@ namespace BandCareer.Sim
         public List<CrowdSegment> Segments = new List<CrowdSegment>();
         public Breakdown Breakdown;
 
+        /// <summary>
+        /// T170: on a forecast away from home, the likely range of the crowd (about one night in ten below Low, one in ten above
+        /// High): people who only know the records are the uncertain part; fans there and the city's live standing are not.
+        /// Equal to the attendance where nothing is uncertain.
+        /// </summary>
+        public int Low, High;
+
         public int Attendance => Segments.Sum(s => s.Count);
         public int TurnedAway => System.Math.Max(0, Demand - Attendance);
         public bool SoldOut => Demand > Capacity && Attendance >= Capacity;

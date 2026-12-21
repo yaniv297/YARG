@@ -43,6 +43,11 @@ namespace BandCareer.Sim
         public int Expected;
         public int MaxLoss;
         public int ExpectedCrowd;
+        /// <summary>T170: the tour's likely range, crowd and money (a tour's nights in one country tend to miss together).</summary>
+        public int CrowdLow, CrowdHigh, ExpectedLow, ExpectedHigh;
+        /// <summary>T170: the production chosen, and what it adds to the tour's costs (in Expected and MaxLoss already).</summary>
+        public TourProduction Production;
+        public int ProductionCost;
         public int Available;
         /// <summary>Why the tour as a whole can't be booked (money, a date in the way), or null.</summary>
         public string Problem;
@@ -77,7 +82,7 @@ namespace BandCareer.Sim
         /// Works out a tour. <paramref name="venueAt"/> picks a venue for a date (by its place in the tour) among those that would
         /// say yes; otherwise the one expecting the biggest crowd.
         /// </summary>
-        public TourPlan PlanTour(CareerState state, GameDate start, IList<string> cityIds, bool promoter, IDictionary<int, string> venueAt = null)
+        public TourPlan PlanTour(CareerState state, GameDate start, IList<string> cityIds, bool promoter, IDictionary<int, string> venueAt = null, TourProduction production = TourProduction.Van)
         {
             var plan = new TourPlan { Start = start, Last = start, Promoter = promoter, Available = Math.Max(0, Money.Available(state)) };
             CityDef prev = null;
@@ -107,7 +112,7 @@ namespace BandCareer.Sim
                     stop.Papers = World.PapersCost(stop.PapersRule);
                 }
 
-                Choose(state, stop, promoter, venueAt != null && venueAt.TryGetValue(i, out var v) ? v : null);
+                Choose(state, stop, promoter, venueAt != null && venueAt.TryGetValue(i, out var v) ? v : null, production);
                 int lead = stop.PapersRule?.LeadDays ?? 0;
                 if (stop.Problem == null && lead > 0 && stop.Date.DaysSince(state.Today) < lead)
                     stop.Problem = "The papers for " + World.CountryName(city.Country) + " take " + lead + " days to come through.";
@@ -122,14 +127,20 @@ namespace BandCareer.Sim
             var judged = plan.Stops.Where(s => s.Answer?.Estimate != null).ToList();
             plan.Expected = judged.Sum(s => s.Answer.Estimate.Expected);
             plan.MaxLoss = judged.Sum(s => s.Answer.Estimate.MaxLoss);
+            plan.Production = production;
+            plan.ProductionCost = judged.Sum(s => ProductionCost(production, s.Venue.Capacity));
             plan.ExpectedCrowd = judged.Sum(s => s.Answer.Estimate.ExpectedAttendance);
+            plan.CrowdLow = judged.Sum(s => s.Answer.Estimate.AttendanceLow);
+            plan.CrowdHigh = judged.Sum(s => s.Answer.Estimate.AttendanceHigh);
+            plan.ExpectedLow = judged.Sum(s => s.Answer.Estimate.ExpectedLow);
+            plan.ExpectedHigh = judged.Sum(s => s.Answer.Estimate.ExpectedHigh);
             plan.Problem = TourProblem(state, plan);
             return plan;
         }
 
-        private void Choose(CareerState state, TourStop stop, bool promoter, string wanted)
+        private void Choose(CareerState state, TourStop stop, bool promoter, string wanted, TourProduction production)
         {
-            var tour = new TourDate { Travel = stop.Travel + stop.Papers };
+            var tour = new TourDate { Travel = stop.Travel + stop.Papers, Production = production };
             var yes = new List<(VenueDef venue, BookingAnswer answer)>();
             bool anyFree = false;
             foreach (var venue in stop.City.Venues)
@@ -178,10 +189,41 @@ namespace BandCareer.Sim
             return null;
         }
 
-        /// <summary>Books every date of the tour, or none of them.</summary>
-        public Outcome<TourResult> BookTour(CareerState state, GameDate start, IList<string> cityIds, bool promoter, IDictionary<int, string> venueAt = null)
+        /// <summary>T170: a night's production cost on tour, by the room's size: nothing in the van; a crew; a full production.</summary>
+        public static int ProductionCost(TourProduction p, int capacity) =>
+            p == TourProduction.Crew ? (int) Math.Round((CrewNight + CrewPerSeat * capacity) / 5) * 5
+            : p == TourProduction.Full ? (int) Math.Round((FullNight + FullPerSeat * capacity) / 5) * 5 : 0;
+
+        public const double CrewNight = 250, CrewPerSeat = 0.25, FullNight = 800, FullPerSeat = 0.9;
+
+        /// <summary>The production of the tour this gig belongs to; null for a gig that's not on one of the band's own tours.</summary>
+        public static TourProduction? ProductionOf(CareerState s, string venueId, GameDate date)
         {
-            var plan = PlanTour(state, start, cityIds, promoter, venueAt);
+            var b = s.Bookings.FirstOrDefault(x => x.VenueId == venueId && x.Date == date && x.TourId.HasValue);
+            return b == null ? null : s.Tours.FirstOrDefault(x => x.Id == b.TourId.Value)?.Production;
+        }
+
+        /// <summary>
+        /// T170: what the production does for a song on stage, by the room's size. The van is intimate in a small room and thin in
+        /// a big one; a crew sounds better everywhere and steadies an off night; a full production lifts a big room and can
+        /// swamp a small one. Off nights: the share of a bad swing a crew or full production keeps from the crowd.
+        /// </summary>
+        public static double ProductionLift(TourProduction p, int capacity)
+        {
+            switch (p)
+            {
+                case TourProduction.Crew: return 0.02;
+                case TourProduction.Full: return capacity >= 1500 ? 0.07 : capacity >= 800 ? 0.035 : capacity <= 400 ? -0.02 : 0;
+                default: return capacity <= 400 ? 0.03 : capacity >= 1500 ? -0.04 : capacity >= 800 ? -0.015 : 0;
+            }
+        }
+
+        public static double ProductionSteadies(TourProduction p) => p == TourProduction.Van ? 0 : 0.5;
+
+        /// <summary>Books every date of the tour, or none of them.</summary>
+        public Outcome<TourResult> BookTour(CareerState state, GameDate start, IList<string> cityIds, bool promoter, IDictionary<int, string> venueAt = null, TourProduction production = TourProduction.Van)
+        {
+            var plan = PlanTour(state, start, cityIds, promoter, venueAt, production);
             var result = new TourResult { Plan = plan };
             if (!plan.Bookable)
             {
@@ -194,7 +236,7 @@ namespace BandCareer.Sim
             foreach (var stop in plan.Stops)
             {
                 bool backed = promoter && World.DealKind(stop.Venue) != DealKinds.Flat;
-                var o = RequestBooking(next, stop.Venue.Id, stop.Date, backed, null, null, new TourDate { Travel = stop.Travel + stop.Papers });
+                var o = RequestBooking(next, stop.Venue.Id, stop.Date, backed, null, null, new TourDate { Travel = stop.Travel + stop.Papers, Production = production });
                 if (!o.Value.Accepted)
                 {
                     result.Problem = stop.City.Name + " fell through, so nothing is booked.";
@@ -209,7 +251,7 @@ namespace BandCareer.Sim
             {
                 Id = next.TakeId(), First = plan.Start, Last = plan.Last, BookedOn = next.Today,
                 Name = "The " + plan.Start.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + " tour",
-                Expected = plan.Expected, Forecast = new Dictionary<int, int>(),
+                Expected = plan.Expected, Forecast = new Dictionary<int, int>(), Production = production,
             };
             for (int i = 0; i < bookings.Count; i++) tour.Forecast[bookings[i].Id] = plan.Stops[i].Answer?.Estimate?.ExpectedAttendance ?? 0;
             foreach (var b in bookings)

@@ -537,7 +537,7 @@ The scope and architecture are approved; proceed. Releases stay in S2, and **the
 - ChatGPT proposed S6 to S9 (industry, business, wider world, legacy) and the five biggest open topics. Saved in vision/roadmap-future-2026-12-15.md. **Not agreed yet;** each gets a grilling when its turn comes. Agreed: playtesting on the laptop comes before more design.
 - **The US is a full part of the world (Yaniv, 2026-12-15):** a band can start in New York, Los Angeles, Nashville or any US city with a full venue ladder. US cities are drafted the same way (14+ more, iconic closed venues allowed), with US festivals in the same data shape as Europe's.
 
-### World setting per save (Yaniv, 2026-12-15)
+### World setting per save (Yaniv, 2026-12-15) — superseded 2026-12-21: one timeless world, no starting modes (see "One timeless world" below)
 - **Three settings, chosen when a band starts:** **Today** (about 2027; only artists who really perform now, including old acts that still tour; the rest are only influences and references), **a real year** (start in London 1977, Seattle 1991, New York 2001; the artists active then, with the world moving forward roughly as history did; your band's songs from any era are its own songs in the fiction), and **all-time fantasy** (artists from every era, never all at once: a rotating roster per in-game year). Default: Today.
 - Every real artist in the list needs **active years**. Festival lineups and events only use artists active in the save's world that year.
 - Still open: how the all-time roster rotates (fixed share vs real-feeling arcs with breaks and reunions as events), and whether the year changes scene sizes (proposed: names only for now, era-shaped scenes with the wider world, S8).
@@ -1014,3 +1014,14 @@ Guiding principle, Yaniv's words: "rewarding musical intelligence, not optimizat
 - **Studios and, later, producers bring more than sound:** press interest, radio chances, industry contacts, label confidence, more ambitious options. Never guaranteed success.
 - **The goal:** a band with GBP 500k recording everything at home should have had real reasons not to, but never be forced. Putting GBP 30,000 into an ambitious second album should feel like an exciting risk, not waste. Daytrip's question is whether its debut is a scrappy, charming independent record or a fully realised statement, not which song gets the better studio.
 - **Sims:** wealthy bands get different attitudes to production; some stay fiercely DIY all career, others spend heavily on records.
+
+## One timeless world (Yaniv, 2026-12-21; replaces "World setting per save")
+- **No starting modes.** One coherent fictional music universe where artists and songs from every decade coexist. No "Today", no real start year, no all-time fantasy option.
+- **The calendar gives the player's own band a history:** anniversaries, release cycles, career eras, changing relationships. It doesn't reproduce real music history.
+- **Recording technology and music economics stay broadly the same all career** (no CDs-to-downloads-to-streaming). Internal consistency matters more than historical authenticity.
+
+## Touring risk, built (Yaniv, 2026-12-21; T170)
+- **An honest forecast with a range,** unbiased in the middle; wide where the band is unknown, narrow where it has history.
+- **Uncertainty is partly shared across a tour and partly per city:** if demand in America was overestimated, several dates underperform together; a whole tour can also surprise upwards.
+- **No ceiling on a first visit.** What decides the uncertainty is casual listeners against established local demand, not whether the band has been before. Dedicated fans, local radio success and very popular records there narrow it; a real American breakthrough can sell thousands of tickets first time.
+- **Production per tour has artistic sides, not just costs:** DIY van tour (low costs, intimacy, flexibility); professional crew (consistency, reliability, better sound); full production (atmosphere, spectacle, a stronger night for the crowd). Never merely a mandatory expense at bigger rooms.

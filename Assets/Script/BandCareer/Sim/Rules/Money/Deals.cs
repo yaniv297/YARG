@@ -19,6 +19,10 @@ namespace BandCareer.Sim
         /// <summary>False when the costs are more than the band has available.</summary>
         public bool Affordable;
         public int ExpectedAttendance;
+        /// <summary>T170: the likely range of the crowd (one night in ten below, one in ten above); the expected crowd at home.</summary>
+        public int AttendanceLow, AttendanceHigh;
+        /// <summary>T170: the night's money (as Expected) at the low and the high crowd.</summary>
+        public int ExpectedLow, ExpectedHigh;
         /// <summary>
         /// T143: the same night promoter-backed (the promoter carries the costs, the band takes a smaller share; never a
         /// loss). Null at a flat-fee pub, on a booking already made, and on the promoter estimate itself.
@@ -117,8 +121,12 @@ namespace BandCareer.Sim
             var full = new Crowd { VenueId = forecast.VenueId, Capacity = forecast.Capacity, Demand = forecast.Capacity + 1, Segments = new List<CrowdSegment>() };
             double scale = here <= 0 ? 0 : forecast.Capacity / (double) here;
             double fullMerch = !merch ? 0 : PerHeads(world.Tuning.Money, forecast) * scale * PackedLift(world, full);
+            int merchHere = merch ? Merch(world, forecast) : 0;
+            int low = forecast.Low > 0 || forecast.High > 0 ? forecast.Low : here, high = forecast.Low > 0 || forecast.High > 0 ? forecast.High : here;
+            int At(int n) => deal.Pays(n) + (here <= 0 ? 0 : (int) Math.Round(merchHere * (double) n / here, MidpointRounding.AwayFromZero)) - deal.Costs;
             return new GigEstimate
             {
+                ExpectedLow = At(low), ExpectedHigh = At(high),
                 Deal = deal,
                 MaxLoss = deal.Costs,
                 Expected = deal.Pays(here) + (merch ? Merch(world, forecast) : 0) - deal.Costs,
@@ -127,6 +135,8 @@ namespace BandCareer.Sim
                 // A pub pays on the night and takes anyone: the fee covers the costs. Everywhere else the money has to be there.
                 Affordable = deal.Kind == DealKinds.Flat || available >= deal.Costs,
                 ExpectedAttendance = here,
+                AttendanceLow = low,
+                AttendanceHigh = high,
             };
         }
     }

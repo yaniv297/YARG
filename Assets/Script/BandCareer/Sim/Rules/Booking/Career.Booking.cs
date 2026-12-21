@@ -140,6 +140,8 @@ namespace BandCareer.Sim
         private sealed class TourDate
         {
             public int Travel;
+            /// <summary>T170: the tour's production: its nightly cost goes on the night's costs.</summary>
+            public TourProduction Production;
         }
 
         /// <summary>The venue's answer to a request, without booking anything or changing <paramref name="state"/>.</summary>
@@ -238,7 +240,7 @@ namespace BandCareer.Sim
         private VenueDeal OnTheRoad(VenueDeal deal, VenueDef venue, TourDate tour, GameDate date, GameDate today)
         {
             if (deal == null) return null;
-            if (tour != null) deal.Costs += tour.Travel - World.TravelCost(venue, today);
+            if (tour != null) deal.Costs += tour.Travel - World.TravelCost(venue, today) + ProductionCost(tour.Production, venue.Capacity);
             else deal.Costs += World.PapersCost(venue, date);
             return deal;
         }

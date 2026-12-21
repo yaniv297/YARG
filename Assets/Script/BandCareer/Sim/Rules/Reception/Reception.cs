@@ -65,6 +65,15 @@ namespace BandCareer.Sim
             double hit = released == null ? 0 : Math.Max(0, Math.Min(1, (released.Popularity - 45) / 45));
             double night = Rng.For(state.Seed, "reaction", "night", perf.SongKey, state.Today.Day).Signed(t.NightSwing);
             if (night < 0) night *= 1 - hit;
+            // T170: the tour's production, on stage.
+            var production = Career.ProductionOf(state, crowd.VenueId, state.Today);
+            if (production.HasValue)
+            {
+                if (night < 0) night *= 1 - Career.ProductionSteadies(production.Value);
+                double staging = Career.ProductionLift(production.Value, crowd.Capacity);
+                if (staging != 0) bd.Add("production", staging, production.Value + " in a room of " + crowd.Capacity);
+                atmosphere += staging;
+            }
             double lean = Rng.For(state.Seed, "reaction", "venue", crowd.VenueId, perf.SongKey).Signed(t.VenueLean);
             double extra = night + lean + t.HitPull * hit;
             if (execution < 0) extra = Math.Min(0, extra); // rough playing gets no lucky night

@@ -562,9 +562,22 @@ namespace BandCareer.Sim
         internal RoadOfferDate Copy() => (RoadOfferDate) MemberwiseClone();
     }
 
+    /// <summary>
+    /// T170 (Yaniv 12-21): how a tour travels and stages its shows, chosen once per tour. Van: low costs, intimacy, flexibility.
+    /// Crew: consistency, reliability, better sound. Full: atmosphere and spectacle, a stronger night in a big room.
+    /// </summary>
+    public enum TourProduction
+    {
+        Van,
+        Crew,
+        Full,
+    }
+
     /// <summary>A run of away dates booked together. The band is away from its first date to its last, rest days included.</summary>
     public sealed class Tour
     {
+        /// <summary>T170: the tour's production (Van on tours booked before it).</summary>
+        public TourProduction Production;
         public int Id;
         public string Name;
         public GameDate First;
@@ -582,7 +595,7 @@ namespace BandCareer.Sim
 
         internal Tour Copy() => new Tour
         {
-            Id = Id, Name = Name, First = First, Last = Last, BookedOn = BookedOn, BookingIds = new List<int>(BookingIds), Summed = Summed, Expected = Expected,
+            Id = Id, Name = Name, First = First, Last = Last, BookedOn = BookedOn, BookingIds = new List<int>(BookingIds), Summed = Summed, Expected = Expected, Production = Production,
             Forecast = Forecast == null ? null : new Dictionary<int, int>(Forecast),
         };
     }

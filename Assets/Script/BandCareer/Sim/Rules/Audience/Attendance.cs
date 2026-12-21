@@ -179,7 +179,10 @@ namespace BandCareer.Sim
                 // People there who have heard the records: their share of the scene's listeners, by the city's size.
                 foreach (var scene in world.Scenes)
                 {
-                    double aware = state.Recordings.Sum(r => r.Scenes.TryGetValue(scene.Id, out var x) ? x.PublicAware + x.FansHeard : 0);
+                    // T170: one person who knows five of the band's songs is one person: the best-known recording, plus a little
+                    // for the rest (they were summed, which made a band's records fill rooms abroad far too easily).
+                    var known = state.Recordings.Select(r => r.Scenes.TryGetValue(scene.Id, out var x) ? x.PublicAware + x.FansHeard : 0).ToList();
+                    double aware = known.Count == 0 ? 0 : known.Max() + DemandUncertainty.OtherRecords * (known.Sum() - known.Max());
                     double size = Math.Max(1, Listening.WorldSize(t.Release, scene.Id));
                     double cityShare = (city.SceneAudience.TryGetValue(scene.Id, out var aud) ? aud : 0) / size;
                     double n = aware * cityShare * RecordsCome * (a.CasFloor + (1 - a.CasFloor) * venue.Affinity(scene.Id));
@@ -254,10 +257,31 @@ namespace BandCareer.Sim
                 bd.Add("event turnout", factor);
             }
 
+            // ---- T170: the uncertain part away from home ----
+            // People who only know the records may come in far greater or smaller numbers than anyone could tell: partly the
+            // same across the tour (demand in that country was misjudged), partly this city's own. Fans who live there, fans who
+            // travel and a city's live standing are steady demand.
+            double sShared = 0, sCity = 0, wide = 1;
+            if (away)
+            {
+                double settle = 1 - DemandUncertainty.StandingSettles * Career.LiveStanding(state, city?.Id);
+                sShared = (world.Abroad(city) ? DemandUncertainty.SharedAbroad : DemandUncertainty.SharedHome) * settle;
+                sCity = DemandUncertainty.City * settle;
+                if (!forecast)
+                {
+                    var mine = state.Bookings.FirstOrDefault(b => b.VenueId == venue.Id && b.Date == date);
+                    object tourKey = mine?.TourId != null ? (object) mine.TourId.Value : date.Day / 45;
+                    double zs = DemandUncertainty.Normal(Rng.For(state.Seed, "demand-shared", tourKey, world.LandOf(city))), zc = DemandUncertainty.Normal(Rng.For(state.Seed, "demand-city", venue.Id, date.Day));
+                    wide = Math.Exp(sShared * zs + sCity * zc - (sShared * sShared + sCity * sCity) / 2);
+                    bd.Add("uncertain demand", wide, "people who only know the records: shared across the tour and this city's own");
+                }
+            }
+
             // ---- whole people ----
             for (int i = 0; i < demand.Count; i++)
             {
-                demand[i].Count = (int) Math.Round(raw[i] * noise, MidpointRounding.AwayFromZero);
+                double f = demand[i].Group == CrowdGroup.Curious ? wide : 1;
+                demand[i].Count = (int) Math.Round(raw[i] * noise * f, MidpointRounding.AwayFromZero);
             }
 
             var crowd = new Crowd { VenueId = venue.Id, Capacity = venue.Capacity, Breakdown = bd };
@@ -282,6 +306,16 @@ namespace BandCareer.Sim
             }
 
             crowd.Segments = demand.Where(s => s.Count > 0).ToList();
+            crowd.Low = crowd.High = crowd.Attendance;
+            if (forecast && away)
+            {
+                double sd = Math.Sqrt(sShared * sShared + sCity * sCity), curious = demand.Where(x => x.Group == CrowdGroup.Curious).Sum(x => x.Count);
+                double steady = crowd.Demand - curious;
+                crowd.Low = (int) Math.Min(venue.Capacity, Math.Round(steady + curious * Math.Exp(-1.2816 * sd - sd * sd / 2)));
+                crowd.High = (int) Math.Min(venue.Capacity, Math.Round(steady + curious * Math.Exp(1.2816 * sd - sd * sd / 2)));
+                bd.Add("likely range", crowd.High - crowd.Low, crowd.Low + " to " + crowd.High);
+            }
+
             bd.Add("demand", crowd.Demand);
             bd.Add("capacity", crowd.Capacity);
             bd.Add("attendance", crowd.Attendance);
@@ -328,6 +362,25 @@ namespace BandCareer.Sim
             bool record = !t.BigShowsLaunchNeedsRecord || state.Releases.Any(r => r.Kind != ReleaseKind.Single && r.Date.Day <= date.Day && r.Date.Day > date.Day - t.LaunchDays);
             if (launch && record) headline *= t.LaunchLoad;
             return (launch ? load * t.LaunchLoad : load) + headline;
+        }
+
+        /// <summary>T170 tuning: how uncertain demand is away from home.</summary>
+        public static class DemandUncertainty
+        {
+            /// <summary>Spread (log scale) shared by a tour's nights in one land, abroad and in the band's own country.</summary>
+            public const double SharedAbroad = 0.45, SharedHome = 0.25;
+            /// <summary>Each city's own spread.</summary>
+            public const double City = 0.25;
+            /// <summary>A proven live act there (standing 1) has this much less of both.</summary>
+            public const double StandingSettles = 0.6;
+            /// <summary>Records other than the best known add this share of their listeners (the same people, mostly).</summary>
+            public const double OtherRecords = 0.25;
+
+            public static double Normal(Rng rng)
+            {
+                double u1 = Math.Max(1e-12, rng.NextDouble()), u2 = rng.NextDouble();
+                return Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2);
+            }
         }
 
         /// <summary>Buzz after the weekly fades between <paramref name="from"/> (exclusive) and <paramref name="to"/> (inclusive).</summary>

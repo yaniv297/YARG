@@ -20,13 +20,43 @@ namespace GigSim
             public string FirstAbroadYear = "-", FirstUsYear = "-";
         }
 
+        /// <summary>The numbers the report needs from one finished career; the career itself is let go at once (memory).</summary>
         sealed class Result
         {
             public string Scene, Policy;
             public int Seed;
-            public Player P;
-            public Track T;
-            public int Gigs;
+            public double Home, Away, Us, Funds, Low, Gigs, GigsAway, GigsAbroad, ToursBooked, ToursTried;
+            public double SupUk, SupUkYes, SupUs, SupUsYes, Invites, Fests, Asks, AsksYes, Standing;
+            public List<double> TourMoney;
+            public string FirstAbroadYear, FirstUsYear;
+        }
+
+        static Result Summarize(Rig rig, string sc, string po, int sd, Player p, Track t)
+        {
+            var w = rig.World;
+            var c = rig.Career;
+            var s = p.S;
+            bool Away(GigRecord g) => w.IsAway(w.City.Find(g.VenueId));
+            bool Abroad(GigRecord g) => w.Abroad(w.Where(w.City.Find(g.VenueId)));
+            int Offers(bool us, bool accepted) => s.RoadOffers.Count(o => o.Kind == RoadOfferKinds.Support && c.OfferAbroad(o) == us && (!accepted || o.Status == OfferStatus.Accepted));
+            return new Result
+            {
+                Scene = sc, Policy = po, Seed = sd,
+                Home = s.Fans.Values.Sum(f => f.Total),
+                Away = s.FansAway.Values.Sum(d => d.Values.Sum()),
+                Us = s.FansAway.Where(kv => w.AllCities.FirstOrDefault(x => x.Id == kv.Key)?.Country == "US").Sum(kv => kv.Value.Values.Sum()),
+                Funds = s.Funds,
+                Low = t.MinFunds == int.MaxValue ? s.Funds : t.MinFunds,
+                Gigs = s.Gigs.Count, GigsAway = s.Gigs.Count(Away), GigsAbroad = s.Gigs.Count(Abroad),
+                ToursBooked = t.ToursBooked, ToursTried = t.ToursTried,
+                TourMoney = s.Tours.Where(x => x.Summed && !x.Name.StartsWith("Supporting")).Select(x => (double) c.TourSummary(s, x.Id).Money).ToList(),
+                SupUk = Offers(false, false), SupUkYes = Offers(false, true), SupUs = Offers(true, false), SupUsYes = Offers(true, true),
+                Invites = s.RoadOffers.Count(o => o.Kind == RoadOfferKinds.Invite),
+                Fests = s.FestivalHistory.Count,
+                Asks = s.ActAsks.Count, AsksYes = s.ActAsks.Count(x => x.Yes),
+                Standing = s.LiveStanding.Count == 0 ? 0 : s.LiveStanding.Values.Max() * 100,
+                FirstAbroadYear = t.FirstAbroadYear, FirstUsYear = t.FirstUsYear,
+            };
         }
 
         static readonly string[] Europe = { "paris", "brussels", "amsterdam", "cologne", "berlin", "hamburg", "copenhagen" };
@@ -44,79 +74,85 @@ namespace GigSim
             var results = new Result[jobs.Count];
             var clock = System.Diagnostics.Stopwatch.StartNew();
             int done = 0;
-            System.Threading.Tasks.Parallel.For(0, jobs.Count, i =>
+            string Report()
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine("# RoadSim " + DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture));
+                sb.AppendLine();
+                sb.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0} years, seeds 1..{1}, releases '{2}', {3} careers in {4:0}s. Medians over seeds unless marked; money in pounds.",
+                    years, seeds, releases, results.Count(r => r != null) + "/" + results.Length, clock.Elapsed.TotalSeconds));
+                sb.AppendLine();
+                sb.AppendLine("Columns: home/away/US fans at the end; funds at the end and the lowest point; gigs (away, abroad); own tours booked/tried and the median a tour made;");
+                sb.AppendLine("support offers UK and US (accepted), promoter invites, festival sets, acts asked (yes), first year abroad and in America (median), best live standing.");
+                foreach (var sc in scenes)
+                {
+                    sb.AppendLine();
+                    sb.AppendLine("## " + sc);
+                    sb.AppendLine();
+                    sb.AppendLine("| policy | home | away | US | funds | low | gigs | away | abroad | tours | tour money | sup UK | sup US | invites | fests | asks | 1st abroad | 1st US | standing |");
+                    sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+                    foreach (var po in policies)
+                    {
+                        var rs = results.Where(r => r != null && r.Scene == sc && r.Policy == po).ToList();
+                        sb.AppendLine("| " + po + " | " + string.Join(" | ", Row(rs)) + " |");
+                    }
+                }
+                return sb.ToString();
+            }
+            void Write(string text)
+            {
+                if (outPath == null) return;
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath)) ?? ".");
+                File.WriteAllText(outPath, text);
+            }
+
+            // A few careers at a time, so the laptop stays usable; one progress line per career, with the time left.
+            int threads = a.Int("threads", 6);
+            var opts = new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, threads) };
+            System.Threading.Tasks.Parallel.For(0, jobs.Count, opts, i =>
             {
                 var (po, sc, sd) = jobs[i];
                 var t = new Track();
                 var (p, gigs) = CareerCmd.PlayWith(rig, sc, releases, sd, years, 0.93, pl => pl.AfterStep = (q, s) => Policy(rig, po, t, s));
-                results[i] = new Result { Scene = sc, Policy = po, Seed = sd, P = p, T = t, Gigs = gigs };
+                results[i] = Summarize(rig, sc, po, sd, p, t);
                 int n = System.Threading.Interlocked.Increment(ref done);
-                if (n % Math.Max(1, jobs.Count / 10) == 0) Console.Error.WriteLine("  {0}/{1} careers, {2:0}s", n, jobs.Count, clock.Elapsed.TotalSeconds);
+                double el = clock.Elapsed.TotalSeconds;
+                Console.Error.WriteLine("  {0}/{1} careers ({2} {3} seed {4}), {5:0}s, about {6:0} min left, {7:0} MB",
+                    n, jobs.Count, sc, po, sd, el, el / n * (jobs.Count - n) / 60, GC.GetTotalMemory(false) / 1048576.0);
+                // The report so far, every tenth of the run, so it can be read before the end.
+                if (n < jobs.Count && n % Math.Max(1, jobs.Count / 10) == 0) lock (results) Write(Report());
             });
 
-            var sb = new StringBuilder();
-            sb.AppendLine("# RoadSim " + DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture));
-            sb.AppendLine();
-            sb.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0} years, seeds 1..{1}, releases '{2}', {3} careers in {4:0}s. Medians over seeds unless marked; money in pounds.",
-                years, seeds, releases, results.Length, clock.Elapsed.TotalSeconds));
-            sb.AppendLine();
-            sb.AppendLine("Columns: home/away/US fans at the end; funds at the end and the lowest point; gigs (away, abroad); own tours booked/tried and the median a tour made;");
-            sb.AppendLine("support offers UK and US (accepted), promoter invites, festival sets, acts asked (yes), first year abroad and in America (median), best live standing.");
-            foreach (var sc in scenes)
-            {
-                sb.AppendLine();
-                sb.AppendLine("## " + sc);
-                sb.AppendLine();
-                sb.AppendLine("| policy | home | away | US | funds | low | gigs | away | abroad | tours | tour money | sup UK | sup US | invites | fests | asks | 1st abroad | 1st US | standing |");
-                sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
-                foreach (var po in policies)
-                {
-                    var rs = results.Where(r => r.Scene == sc && r.Policy == po).ToList();
-                    sb.AppendLine("| " + po + " | " + string.Join(" | ", Row(rig, rs)) + " |");
-                }
-            }
-
-            string text = sb.ToString();
+            string text = Report();
             Console.WriteLine(text);
-            if (outPath != null)
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath)) ?? ".");
-                File.WriteAllText(outPath, text);
-                Console.Error.WriteLine("written to " + outPath);
-            }
+            Write(text);
+            if (outPath != null) Console.Error.WriteLine("written to " + outPath);
 
             return 0;
         }
 
-        static IEnumerable<string> Row(Rig rig, List<Result> rs)
+        static IEnumerable<string> Row(List<Result> rs)
         {
-            var w = rig.World;
-            var c = rig.Career;
             string M(Func<Result, double> f) => Med(rs.Select(f));
-            bool Away(GigRecord g) => w.IsAway(w.City.Find(g.VenueId));
-            bool Abroad(GigRecord g) => w.Abroad(w.Where(w.City.Find(g.VenueId)));
-            double Us(Result r) => r.P.S.FansAway.Where(kv => w.AllCities.FirstOrDefault(x => x.Id == kv.Key)?.Country == "US").Sum(kv => kv.Value.Values.Sum());
-            int Offers(Result r, bool us, bool accepted) => r.P.S.RoadOffers.Count(o => o.Kind == RoadOfferKinds.Support && c.OfferAbroad(o) == us && (!accepted || o.Status == OfferStatus.Accepted));
-            var tourMoney = rs.SelectMany(r => r.P.S.Tours.Where(t => t.Summed && !t.Name.StartsWith("Supporting")).Select(t => (double) c.TourSummary(r.P.S, t.Id).Money)).ToList();
-
-            yield return M(r => r.P.S.Fans.Values.Sum(f => f.Total));
-            yield return M(r => r.P.S.FansAway.Values.Sum(d => d.Values.Sum()));
-            yield return M(Us);
-            yield return M(r => r.P.S.Funds);
-            yield return M(r => r.T.MinFunds == int.MaxValue ? r.P.S.Funds : r.T.MinFunds);
-            yield return M(r => r.P.S.Gigs.Count);
-            yield return M(r => r.P.S.Gigs.Count(Away));
-            yield return M(r => r.P.S.Gigs.Count(Abroad));
-            yield return M(r => r.T.ToursBooked) + "/" + M(r => r.T.ToursTried);
+            var tourMoney = rs.SelectMany(r => r.TourMoney).ToList();
+            yield return M(r => r.Home);
+            yield return M(r => r.Away);
+            yield return M(r => r.Us);
+            yield return M(r => r.Funds);
+            yield return M(r => r.Low);
+            yield return M(r => r.Gigs);
+            yield return M(r => r.GigsAway);
+            yield return M(r => r.GigsAbroad);
+            yield return M(r => r.ToursBooked) + "/" + M(r => r.ToursTried);
             yield return tourMoney.Count == 0 ? "-" : Med(tourMoney);
-            yield return M(r => Offers(r, false, false)) + " (" + M(r => Offers(r, false, true)) + ")";
-            yield return M(r => Offers(r, true, false)) + " (" + M(r => Offers(r, true, true)) + ")";
-            yield return M(r => r.P.S.RoadOffers.Count(o => o.Kind == RoadOfferKinds.Invite));
-            yield return M(r => r.P.S.FestivalHistory.Count);
-            yield return M(r => r.P.S.ActAsks.Count) + " (" + M(r => r.P.S.ActAsks.Count(x => x.Yes)) + ")";
-            yield return Med(rs.Select(r => r.T.FirstAbroadYear).Where(x => x != "-").Select(x => double.Parse(x, CultureInfo.InvariantCulture))) + " " + rs.Count(r => r.T.FirstAbroadYear != "-") + "/" + rs.Count;
-            yield return Med(rs.Select(r => r.T.FirstUsYear).Where(x => x != "-").Select(x => double.Parse(x, CultureInfo.InvariantCulture))) + " " + rs.Count(r => r.T.FirstUsYear != "-") + "/" + rs.Count;
-            yield return rs.Count == 0 ? "-" : Med(rs.Select(r => r.P.S.LiveStanding.Count == 0 ? 0 : r.P.S.LiveStanding.Values.Max() * 100)) + "%";
+            yield return M(r => r.SupUk) + " (" + M(r => r.SupUkYes) + ")";
+            yield return M(r => r.SupUs) + " (" + M(r => r.SupUsYes) + ")";
+            yield return M(r => r.Invites);
+            yield return M(r => r.Fests);
+            yield return M(r => r.Asks) + " (" + M(r => r.AsksYes) + ")";
+            yield return Med(rs.Select(r => r.FirstAbroadYear).Where(x => x != "-").Select(x => double.Parse(x, CultureInfo.InvariantCulture))) + " " + rs.Count(r => r.FirstAbroadYear != "-") + "/" + rs.Count;
+            yield return Med(rs.Select(r => r.FirstUsYear).Where(x => x != "-").Select(x => double.Parse(x, CultureInfo.InvariantCulture))) + " " + rs.Count(r => r.FirstUsYear != "-") + "/" + rs.Count;
+            yield return rs.Count == 0 ? "-" : M(r => r.Standing) + "%";
         }
 
         /// <summary>Mondays: what the band does on the road, by policy.</summary>

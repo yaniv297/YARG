@@ -1058,3 +1058,12 @@ For a good, ambitious, actively gigging band. Nothing is locked behind these; Ro
 ## Many shapes of career; breakthroughs grow out of exposure (Yaniv, 2026-12-21)
 
 Balance career progression, don't prescribe a trajectory. Possible shapes, none of them scripted: an instant breakthrough (a debut single takes off before ten gigs), a slow build (two albums and years of touring), a second-album breakthrough, a live phenomenon (word of mouth because the band is exceptional on stage), a delayed discovery (an old song finds a far bigger audience). The ingredient: exposure breeds exposure. A single that does well draws radio, press, playlists and word of mouth, which expose it to more people again, so growth can turn explosive on its own, a small chance at any point, never a random "breakthrough year" handed out. A great debut in the first six months may make a band internationally successful that year; a merely competent band doesn't get that automatically. RoadSim reports the 10th, 50th and 90th percentile of each milestone's timing, not one schedule.
+
+## Who comes to a gig, and reliable progress with unpredictable breakthroughs (Yaniv, 2026-12-21)
+
+- The suspicious number is the crowd, not the conversion: 8 fans from 40 people is fine; 600 people a week makes any conversion explosive.
+- Three kinds of attendance: own headline shows draw small crowds at first (friends, local awareness, existing fans); support slots put
+  the band in front of hundreds of strangers, a smaller share of whom become fans; festivals give big exposure, but the band competes
+  for attention. A good support slot is genuinely valuable early on.
+- T176: an ordinary decent record with some promotion still builds an audience steadily; the cascade is what turns steady growth into
+  exceptional growth, never the only way a release pays off. Reliable progress, unpredictable breakthroughs.

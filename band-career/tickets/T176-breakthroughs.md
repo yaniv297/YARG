@@ -7,6 +7,9 @@ Yaniv, 2026-12-21. See DECISIONS "Many shapes of career; breakthroughs grow out 
 
 ## The rule
 
+- Reliable progress, unpredictable breakthroughs (Yaniv 12-21): a decent record with some promotion builds an audience steadily on its
+  own; the cascade turns steady growth into exceptional growth. No release depends on a lucky pickup.
+
 - The same channel again gets less likely: the same blog covering a song a fifth time, the same playlist re-adding it.
 - Success spreads across channels and gets more likely: a good review makes other blogs find it; growing radio play draws playlists, press and festival interest; growing live popularity sends people to the records.
 - So diminishing returns stay (per outlet, per channel), and breakthroughs aren't suppressed (across channels).

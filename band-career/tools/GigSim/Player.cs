@@ -266,15 +266,28 @@ namespace GigSim
         }
 
         // ---- booking ----
+        /// <summary>
+        /// The day of the band's last committed gig at home: tours, support slots, festivals and away dates are left out
+        /// (RoadSim 12-21: counting a tour booked months ahead pushed every home gig past it, so a touring band never played home).
+        /// </summary>
         public int LastCommittedDay()
         {
             int d = S.Today.Day;
             if (S.LastGigDate.HasValue) d = Math.Max(d, S.LastGigDate.Value.Day);
-            foreach (var b in S.Bookings.Where(b => b.Status == BookingStatus.Booked)) d = Math.Max(d, b.Date.Day);
+            foreach (var b in S.Bookings.Where(b => b.Status == BookingStatus.Booked && !IsRoad(b))) d = Math.Max(d, b.Date.Day);
             return d;
         }
 
+        /// <summary>A booking on the road: on a tour, a support slot, a festival or away from home.</summary>
+        public bool IsRoad(Booking b) => b.TourId.HasValue || b.Supporting != null || b.Festival != null || R.World.IsAway(R.World.City.Find(b.VenueId));
+
+        /// <summary>The band is away (on a tour) or already playing that day.</summary>
+        public bool Busy(GameDate d) => S.Tours.Any(t => t.Covers(d)) || S.Bookings.Any(b => b.Status == BookingStatus.Booked && b.Date == d);
+
         public IEnumerable<Booking> Pending => S.Bookings.Where(b => b.Status == BookingStatus.Booked).OrderBy(b => b.Date.Day);
+
+        /// <summary>Home bookings still to play: what the band keeps Ahead of.</summary>
+        public IEnumerable<Booking> PendingHome => Pending.Where(b => !IsRoad(b));
 
         public int LastAtDay(string venueId)
         {
@@ -290,7 +303,7 @@ namespace GigSim
             var dates = C.BookingDates(S, venueId);
             if (dates.Count == 0) return null;
             // The date nearest the target, never earlier (a player keeps a steady cadence); none in the window = ask later.
-            var later = dates.Where(d => d.Day >= targetDay).ToList();
+            var later = dates.Where(d => d.Day >= targetDay && !Busy(d)).ToList();
             if (later.Count == 0) return null;
             var est = C.EstimateGig(S, venueId, later[0]);
             int available = Money.Available(S);
@@ -405,7 +418,7 @@ namespace GigSim
             while (played() < gigs && guard++ < 4000)
             {
                 int tries = 0;
-                while (Pending.Count() < Ahead && tries++ < 2)
+                while (PendingHome.Count() < Ahead && tries++ < 2)
                 {
                     bool ok = book != null ? book(this) : BookFirst(venues(this)) != null;
                     if (!ok) break;

@@ -30,7 +30,7 @@ namespace GigSim
             public double Home, Away, Us, Funds, Low, Gigs, GigsAway, GigsAbroad, ToursBooked, ToursTried;
             public double SupUk, SupUkYes, SupUs, SupUsYes, Invites, Fests, Asks, AsksYes, Standing, Proven, NetHome, NetAway, Live, Records, WorstTour;
             public List<double> TourMoney;
-            public List<double> TourVsForecast; // own tours: crowd / the planner's expected crowd
+            public List<double> TourVsForecast, FirstVsForecast; // own tours (and first tours in a land): crowd / the planner's expected crowd
             public string FirstAbroadYear, FirstUsYear;
             public Dictionary<string, double> ByKind;
         }
@@ -55,6 +55,12 @@ namespace GigSim
                 ToursBooked = t.ToursBooked, ToursTried = t.ToursTried,
                 TourMoney = s.Tours.Where(x => x.Summed && !x.Name.StartsWith("Supporting")).Select(x => (double) c.TourSummary(s, x.Id).Money).ToList(),
                 TourVsForecast = s.Tours.Where(x => x.Summed && x.Forecast != null && x.Forecast.Values.Sum() > 0).Select(x => c.TourSummary(s, x.Id).Crowd / (double) x.Forecast.Values.Sum()).ToList(),
+                FirstVsForecast = s.Tours.Where(x => x.Summed && x.Forecast != null && x.Forecast.Values.Sum() > 0).Where(x =>
+                {
+                    var b0 = s.Bookings.FirstOrDefault(b => b.Id == x.BookingIds.FirstOrDefault());
+                    var land = b0 == null ? null : w.LandOf(w.Where(w.City.Find(b0.VenueId)));
+                    return land != null && land != w.LandOf(w.City) && !s.Gigs.Any(g => g.Date < x.First && w.LandOf(w.Where(w.City.Find(g.VenueId))) == land);
+                }).Select(x => c.TourSummary(s, x.Id).Crowd / (double) x.Forecast.Values.Sum()).ToList(),
                 SupUk = Offers(false, false), SupUkYes = Offers(false, true), SupUs = Offers(true, false), SupUsYes = Offers(true, true),
                 Invites = s.RoadOffers.Count(o => o.Kind == RoadOfferKinds.Invite),
                 Fests = s.FestivalHistory.Count,
@@ -176,18 +182,19 @@ namespace GigSim
                 sb.AppendLine("Per policy over scenes and seeds: median net a night (fee + merch - costs) at home and away in the last two years; median live and record money");
                 sb.AppendLine("over the career (records = streaming + direct sales - recording); careers where records made more than the road; the worst own tour and how many lost money.");
                 sb.AppendLine();
-                sb.AppendLine("| policy | night home | night away | live | records | records > live | worst tour | tours that lost | tours 20%+ under forecast | 20%+ over |");
-                sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
+                sb.AppendLine("| policy | night home | night away | live | records | records > live | worst tour | tours that lost | tours 20%+ under forecast | 20%+ over | first tour in a land: 20%+ under | over |");
+                sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|");
                 foreach (var po in policies)
                 {
                     var rs = results.Where(r => r != null && r.Policy == po).ToList();
-                    if (rs.Count == 0) { sb.AppendLine("| " + po + " | - | - | - | - | - | - | - | - | - |"); continue; }
+                    if (rs.Count == 0) { sb.AppendLine("| " + po + " | - | - | - | - | - | - | - | - | - | - | - |"); continue; }
                     var away = rs.Where(r => !double.IsNaN(r.NetAway)).ToList();
                     var worst = rs.Where(r => !double.IsNaN(r.WorstTour)).ToList();
                     sb.AppendLine("| " + po + " | " + Med(rs.Select(r => r.NetHome)) + " | " + (away.Count == 0 ? "-" : Med(away.Select(r => r.NetAway))) + " | " + Med(rs.Select(r => r.Live)) + " | " + Med(rs.Select(r => r.Records))
                                   + " | " + rs.Count(r => r.Records > r.Live) + "/" + rs.Count + " | " + (worst.Count == 0 ? "-" : Med(new[] { worst.Min(r => r.WorstTour) })) + " | "
                                   + rs.Sum(r => r.TourMoney.Count(m => m < 0)) + "/" + rs.Sum(r => r.TourMoney.Count) + " | "
-                                  + rs.Sum(r => r.TourVsForecast.Count(v => v < 0.8)) + "/" + rs.Sum(r => r.TourVsForecast.Count) + " | " + rs.Sum(r => r.TourVsForecast.Count(v => v > 1.2)) + " |");
+                                  + rs.Sum(r => r.TourVsForecast.Count(v => v < 0.8)) + "/" + rs.Sum(r => r.TourVsForecast.Count) + " | " + rs.Sum(r => r.TourVsForecast.Count(v => v > 1.2))
+                                  + " | " + rs.Sum(r => r.FirstVsForecast.Count(v => v < 0.8)) + "/" + rs.Sum(r => r.FirstVsForecast.Count) + " | " + rs.Sum(r => r.FirstVsForecast.Count(v => v > 1.2)) + " |");
                 }
 
                 sb.AppendLine();

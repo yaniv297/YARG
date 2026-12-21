@@ -132,14 +132,19 @@ namespace BandCareer.Game.UI
             }
 
             stack.Eyebrow("Where they came from", CareerTheme.Pink).Space(4f);
-            var gigs = CareerApp.State.Gigs.Where(g => g.NewFans > 0 && g.VenueId != null).OrderByDescending(g => g.NewFans).ThenByDescending(g => g.Date).Take(4).ToList();
-            foreach (var g in gigs) stack.Fact(CareerApp.World.City.Venue(g.VenueId)?.Name + ", " + CareerApp.ShortDate(g.Date), CareerApp.Count(g.NewFans, "fan"));
+            // Only as many lines as the panel has room for: half for the best gigs, then friends, then the records.
+            const float row = 45f;
+            int room = Mathf.Max(0, Mathf.FloorToInt((panel.rect.height - Pad - stack.Y) / row));
             int friends = CareerFans.Friends(CareerApp.State);
+            if (friends > 0 && room > 0) room--;
+            var gigs = CareerApp.State.Gigs.Where(g => g.NewFans > 0 && g.VenueId != null).OrderByDescending(g => g.NewFans).ThenByDescending(g => g.Date)
+                .Take(Mathf.Min(4, Mathf.Max(1, (room + 1) / 2))).Take(room).ToList();
+            foreach (var g in gigs) stack.Fact(CareerApp.World.City.Venue(g.VenueId)?.Name + ", " + CareerApp.ShortDate(g.Date), CareerApp.Count(g.NewFans, "fan"));
             if (friends > 0) stack.Fact("Friends and family", "there from the start");
             var state = CareerApp.State;
             var won = state.Recordings.Where(CareerRecords.IsOut).Select(r => (name: CareerRecords.Song(r).Title, fans: r.FansWon))
                 .Concat(state.Releases.Where(r => CareerAlbums.IsAlbum(r) && r.Date <= state.Today).Select(r => (name: r.Title + ", the " + (r.Kind == ReleaseKind.EP ? "EP" : "album"), fans: r.Album.FansWon)))
-                .Where(x => x.fans > 0).OrderByDescending(x => x.fans).Take(MostRecords).ToList();
+                .Where(x => x.fans > 0).OrderByDescending(x => x.fans).Take(Mathf.Min(MostRecords, room - gigs.Count)).ToList();
             foreach (var (name, fans) in won) stack.Fact(name, CareerApp.Count(fans, "fan"));
             if (won.Count == 0 && gigs.Count == 0 && state.Gigs.Count > 0) stack.Body("From the gigs, mostly.");
         }

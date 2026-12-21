@@ -47,11 +47,11 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
             {
                 var a = Args.Parse(argv);
                 var rig = Rig.Load(a.Get("root", null), argv[0] == "road");
-                Player.PromoterMode = a.Get("promoter", "auto"); // T143: auto, never, always
-                Player.RecordPromo = double.Parse(a.Get("recpromo", "-1"), System.Globalization.CultureInfo.InvariantCulture); // T131
-                Player.Channel = a.Get("channel", "sensible");
-                Player.ProShare = double.Parse(a.Get("proshare", "0"), System.Globalization.CultureInfo.InvariantCulture);
-                Player.ShowPromo = double.Parse(a.Get("showpromo", "0"), System.Globalization.CultureInfo.InvariantCulture); // T145, any command that books gigs
+                Player.DefPromoterMode = a.Get("promoter", "auto"); // T143: auto, never, always
+                Player.DefRecordPromo = double.Parse(a.Get("recpromo", "-1"), System.Globalization.CultureInfo.InvariantCulture); // T131
+                Player.DefChannel = a.Get("channel", "sensible");
+                Player.DefProShare = double.Parse(a.Get("proshare", "0"), System.Globalization.CultureInfo.InvariantCulture);
+                Player.DefShowPromo = double.Parse(a.Get("showpromo", "0"), System.Globalization.CultureInfo.InvariantCulture); // T145, any command that books gigs
                 switch (argv[0])
                 {
                     case "gig": return GigCmd.Run(rig, a);
@@ -66,6 +66,7 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
                     case "money": return CareerCmd.Money_(rig, a);
                     case "life": return CareerCmd.Life(rig, a);
                     case "road": return RoadCmd.Run(rig, a);
+                    case "promo": return CareerCmd.Promo_(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

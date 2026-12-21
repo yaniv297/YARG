@@ -62,14 +62,14 @@ namespace GigSim
                 FewHands = hands == "few";
                 BookingStyle = k.Booking;
                 GigPattern = gigs;
-                Player.ShowPromo = double.Parse(promo, inv);
+                Player.DefShowPromo = double.Parse(promo, inv);
                 // 0.1 = the usual spread; 0.1:radio (local, press, national, noradio) = that channel; 0.1:smart = strategic, shows too
                 var how = rp.Split(':');
-                Player.RecordPromo = double.Parse(how[0], inv);
-                Player.Smart = how.Length > 1 && how[1] == "smart";
-                Player.Channel = how.Length > 1 && !Player.Smart ? how[1] : "sensible";
+                Player.DefRecordPromo = double.Parse(how[0], inv);
+                Player.DefSmart = how.Length > 1 && how[1] == "smart";
+                Player.DefChannel = how.Length > 1 && !Player.DefSmart ? how[1] : "sensible";
                 var at = new string[SongMarks.Length];
-                Player.ProShare = 0.25;
+                Player.DefProShare = 0.25;
                 int[] fans = new int[years + 1], all = new int[years + 1], funds = new int[years + 1];
                 int min = int.MaxValue;
                 var broke = new HashSet<int>();

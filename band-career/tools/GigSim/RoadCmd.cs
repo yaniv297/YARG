@@ -68,13 +68,39 @@ namespace GigSim
             };
         }
 
+        /// <summary>
+        /// T169 (Yaniv 12-21): sim bands with personalities, so the game is balanced across ways of being a musician, not one
+        /// optimal strategy. Each is a release pattern, a road policy and how the band spends: studio budget (ProShare: the most of
+        /// its money a professional session may take), record promotion (share of its money behind each record), show promotion,
+        /// how often it gigs at home and how it books. Use their names as --policies (or --policies people for all seven).
+        /// </summary>
+        sealed class Persona
+        {
+            public string Releases, Road;
+            public Action<Player> Setup;
+        }
+
+        static readonly Dictionary<string, Persona> Personas = new Dictionary<string, Persona>
+        {
+            ["touring"] = new Persona { Releases = "c-24m", Road = "all", Setup = p => { p.GapDays = 4; p.BookingStyle = "ambitious"; p.ProShare = 0; p.PromoPerFan = 0.3; p.RecordPromo = 0.03; p.ShowPromo = 0.05; } },
+            ["studio"] = new Persona { Releases = "every18", Road = "offers", Setup = p => { p.GapDays = 14; p.BookingStyle = "conservative"; p.ProShare = 0.8; p.PromoPerFan = 1.0; p.RecordPromo = 0.15; p.ShowPromo = 0; } },
+            ["commercial"] = new Persona { Releases = "q7-commercial", Road = "festivals", Setup = p => { p.GapDays = 7; p.BookingStyle = "ambitious"; p.ProShare = 0.5; p.PromoPerFan = 2.0; p.RecordPromo = 0.25; p.Smart = true; p.ShowPromo = 0.1; } },
+            ["adventurous"] = new Persona { Releases = "a-reinvention", Road = "europe", Setup = p => { p.GapDays = 10; p.BookingStyle = "balanced"; p.ProShare = 0.4; p.PromoPerFan = 0.7; p.RecordPromo = 0.08; p.ShowPromo = 0.02; } },
+            ["cautious"] = new Persona { Releases = "every18", Road = "offers", Setup = p => { p.GapDays = 10; p.BookingStyle = "conservative"; p.PromoterMode = "always"; p.ProShare = 0.1; p.PromoPerFan = 0.3; p.RecordPromo = 0.02; p.ShowPromo = 0; } },
+            ["parttime"] = new Persona { Releases = "a-inconsistent", Road = "home", Setup = p => { p.GigPattern = "monthly"; p.BookingStyle = "conservative"; p.ProShare = 0.1; p.PromoPerFan = 0.3; p.RecordPromo = 0.03; p.ShowPromo = 0; } },
+            ["balanced"] = new Persona { Releases = "every18", Road = "all", Setup = p => { p.GapDays = 7; p.BookingStyle = "balanced"; p.ProShare = 0.3; p.PromoPerFan = 1.0; p.RecordPromo = 0.1; p.Smart = true; p.ShowPromo = 0.05; } },
+        };
+
+        static (string releases, string road, Action<Player> setup) Who(string policy, string releases) =>
+            Personas.TryGetValue(policy, out var x) ? (x.Releases, x.Road, x.Setup) : (releases, policy, null);
+
         static readonly string[] Europe = { "paris", "brussels", "amsterdam", "cologne", "berlin", "hamburg", "copenhagen" };
         static readonly string[] America = { "new-york", "philadelphia", "washington-dc", "boston", "chicago", "detroit", "cleveland" };
 
         public static int Run(Rig rig, Dictionary<string, string> a)
         {
             var scenes = a.Get("scenes", "indie,punk,metal").Split(',');
-            var policies = a.Get("policies", "home,offers,uk,europe,america,festivals,all").Split(',');
+            var policies = a.Get("policies", "home,offers,uk,europe,america,festivals,all").Replace("people", string.Join(",", Personas.Keys)).Split(',');
             string releases = a.Get("releases", "frequent");
             int years = a.Int("years", 8), seeds = a.Int("seeds", 8);
             string outPath = a.Get("out", null);
@@ -84,7 +110,8 @@ namespace GigSim
             {
                 var t1 = new Track();
                 int sd1 = seeds;
-                var (p1, _) = CareerCmd.PlayWith(rig, scenes[0], releases, sd1, years, 0.93, pl => pl.AfterStep = (q, s) => Policy(rig, policies[0], t1, s));
+                var who1 = Who(policies[0], releases);
+                var (p1, _) = CareerCmd.PlayWith(rig, scenes[0], who1.releases, sd1, years, 0.93, pl => { who1.setup?.Invoke(pl); pl.AfterStep = (q, s) => Policy(rig, who1.road, t1, s); });
                 var w1 = rig.World;
                 var home = p1.S.Gigs.Where(g => !w1.IsAway(w1.City.Find(g.VenueId))).ToList();
                 int top = home.Max(g => w1.City.Find(g.VenueId)?.Tier ?? 0);
@@ -174,7 +201,8 @@ namespace GigSim
             {
                 var (po, sc, sd) = jobs[i];
                 var t = new Track();
-                var (p, gigs) = CareerCmd.PlayWith(rig, sc, releases, sd, years, 0.93, pl => pl.AfterStep = (q, s) => Policy(rig, po, t, s));
+                var who = Who(po, releases);
+                var (p, gigs) = CareerCmd.PlayWith(rig, sc, who.releases, sd, years, 0.93, pl => { who.setup?.Invoke(pl); pl.AfterStep = (q, s) => Policy(rig, who.road, t, s); });
                 results[i] = Summarize(rig, sc, po, sd, p, t);
                 int n = System.Threading.Interlocked.Increment(ref done);
                 double el = clock.Elapsed.TotalSeconds;

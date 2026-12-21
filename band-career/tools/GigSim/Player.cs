@@ -49,21 +49,30 @@ namespace GigSim
         public readonly ulong Seed;
         public readonly List<GigLine> Log = new List<GigLine>();
         public int GapDays = 7;
+        /// <summary>RoadSim personalities (T169): this band's booking style and gig pattern; null = the command's own.</summary>
+        public string BookingStyle, GigPattern;
         public int Ahead = 3;
         /// <summary>
         /// T143: "auto" = self-promoted unless the night could cost more than half the money available (or more than there is),
         /// then promoter-backed; "never" = the old way (a hall the band can't cover is refused); "always" = promoter-backed
         /// wherever there is one. Set for every player by --promoter.
         /// </summary>
-        public static string PromoterMode = "auto";
+        public static string DefPromoterMode = "auto";
+        public string PromoterMode = DefPromoterMode;
         /// <summary>T145: share of the money available spent on promoting each show above a pub (--showpromo 0.1).</summary>
-        public static double ShowPromo = 0;
+        public static double DefShowPromo = 0;
+        public double ShowPromo = DefShowPromo;
         /// <summary>T133: the largest share of its money a band puts into a professional session (0 = never books one).</summary>
-        public static double ProShare = 0;
+        public static double DefProShare = 0;
+        public double ProShare = DefProShare;
         /// <summary>T131: the share of its money a band puts behind each record, through the channels. Negative = the old fixed campaigns.</summary>
-        public static double RecordPromo = -1;
+        public static double DefRecordPromo = -1;
+        public double RecordPromo = DefRecordPromo;
         /// <summary>sensible = spread by budget; or everything into local, press, radio or national.</summary>
-        public static string Channel = "sensible";
+        public static string DefChannel = "sensible";
+        public string Channel = DefChannel;
+        /// <summary>T169: the most a band puts behind a single, per fan it has (album x3); 0 = no ceiling.</summary>
+        public double PromoPerFan;
         public int RecordPromoSpent;
         /// <summary>T133: songs the player has actually played: rehearsals, gig slots played for real, studio takes.</summary>
         public int SongsPlayed;
@@ -75,7 +84,8 @@ namespace GigSim
         /// is growing. Never the song's hidden appeal. Catchy songs go national, the rest to the specialist press; shows get the money
         /// when it's the biggest place yet or a record is fresh.
         /// </summary>
-        public static bool Smart;
+        public static bool DefSmart;
+        public bool Smart = DefSmart;
         readonly Dictionary<string, (double sum, int n)> _seen = new Dictionary<string, (double, int)>();
         readonly HashSet<int> _pushed = new HashSet<int>();
 
@@ -146,7 +156,16 @@ namespace GigSim
         void Spend(int id, bool album, double share, IList<string> keys)
         {
             string channel = !Smart ? Channel : keys.Average(k => C.Profile(S, k)["catchiness"]) >= 7 ? "broad" : "specialist";
-            SpendPounds(id, album, (int) (Math.Min(0.6, share) * Math.Max(0, Money.Available(S))), channel);
+            int pounds = (int) (Math.Min(0.6, share) * Math.Max(0, Money.Available(S)));
+            // T169 (Yaniv 12-21): a band budgets by the size of the opportunity, not by how much it has: at most PromoPerFan
+            // pounds per fan it has (three times that for an album). 0 = no ceiling (the old way, other commands).
+            if (PromoPerFan > 0)
+            {
+                double fans = S.Fans.Values.Sum(f => f.Total) + S.FansAway.Values.Sum(d => d.Values.Sum());
+                pounds = (int) Math.Min(pounds, PromoPerFan * (album ? 3 : 1) * Math.Max(100, fans));
+            }
+
+            SpendPounds(id, album, pounds, channel);
         }
 
         /// <summary>Puts this many pounds behind a record, spread over the channels.</summary>

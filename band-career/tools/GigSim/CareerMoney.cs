@@ -28,7 +28,7 @@ namespace GigSim
             // One career at a time: these are small and the Mac runs other things.
             for (int i = 0; i < jobs.Count; i++) results[i] = Play(rig, jobs[i].sc, jobs[i].st, jobs[i].sd, years, pct);
 
-            Console.WriteLine("Money: {0} years, gigs {1}, booking {2}, promoter {3}, seeds 1..{4}", years, GigPattern, BookingStyle, Player.PromoterMode, seeds);
+            Console.WriteLine("Money: {0} years, gigs {1}, booking {2}, promoter {3}, seeds 1..{4}", years, GigPattern, BookingStyle, Player.DefPromoterMode, seeds);
             Console.WriteLine();
             Console.WriteLine("Funds at the end of each quarter (reservations not taken off), pounds; home/basic = songs recorded at each level:");
             Console.Write("{0,-28}", "career");

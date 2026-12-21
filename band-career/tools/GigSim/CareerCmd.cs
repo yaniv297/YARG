@@ -493,7 +493,7 @@ namespace GigSim
             var run = new Run { Scene = scene, Home = scene, Strategy = strategy, Seed = seed, P = p };
             var opts = new SetOpts { Pct = pct, Sim = FewHands };
             var set = Sets.Best(opts);
-            var climb = Venues.Style(BookingStyle);
+            var climb = Venues.Style(p.BookingStyle ?? BookingStyle);
             // Underground: small rooms only (up to 400), never chasing bigger venues.
             VenueFn venues = strategy == "underground" || strategy == "a-underground"
                 ? (VenueFn) (pl => climb(pl).Where(id => rig.World.City.Venue(id).Tier <= 2).ToList())
@@ -529,7 +529,7 @@ namespace GigSim
                 }
 
                 bool onBreak = before < breakUntil;
-                Func<Player, bool> book = onBreak ? _ => false : PatternBook(venues);
+                Func<Player, bool> book = onBreak ? _ => false : PatternBook(venues, p.GigPattern ?? GigPattern);
                 p.Run(int.MaxValue, venues, set, until, book);
                 // Make sure a month passes even when no venue would have us.
                 while (p.S.Today.Day < until && !p.Pending.Any(b => b.Date.Day <= until))
@@ -661,9 +661,9 @@ namespace GigSim
         static string Promo = "";
         static readonly int[] CrowdMarks = { 50, 100, 250, 500, 1000, 5000 };
 
-        static Func<Player, bool> PatternBook(VenueFn venues)
+        static Func<Player, bool> PatternBook(VenueFn venues, string pattern = null)
         {
-            switch (GigPattern)
+            switch (pattern ?? GigPattern)
             {
                 case "monthly":
                     return pl => !pl.Pending.Any() && (pl.S.LastGigDate == null || pl.S.Today.DaysSince(pl.S.LastGigDate.Value) >= 28)
@@ -699,7 +699,7 @@ namespace GigSim
             }
 
             // 12-16 investment benchmark (--promo): the same promotion for every single, whatever the strategy.
-            if (Promo == "none" || Player.RecordPromo >= 0) { promoteSmall = false; pitch = false; big = false; video = false; }
+            if (Promo == "none" || p.RecordPromo >= 0) { promoteSmall = false; pitch = false; big = false; video = false; }
             else if (Promo == "small") { promoteSmall = true; pitch = true; big = false; video = false; }
             else if (Promo == "big") { promoteSmall = false; pitch = true; big = true; video = true; }
 
@@ -720,7 +720,7 @@ namespace GigSim
             var release = c.ScheduleSingle(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id, c.EarliestRelease(p.S, session.Value.Recordings[0].Id, session.Value.Recordings[1].Id));
             p.S = release.State;
             int id = release.Value.ASide;
-            if (Player.RecordPromo >= 0) p.PromoteRecord(id, false);
+            if (p.RecordPromo >= 0) p.PromoteRecord(id, false);
             if (promoteSmall) p.S = c.Promote(p.S, id, PromotionKind.CampaignSmall).State;
             if (big) p.S = c.Promote(p.S, id, PromotionKind.CampaignBig).State;
             if (video) p.S = c.Promote(p.S, id, PromotionKind.Video).State;

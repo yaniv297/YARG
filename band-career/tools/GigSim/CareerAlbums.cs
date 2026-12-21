@@ -385,10 +385,10 @@ namespace GigSim
                 var date = c.EarliestRelease(p.S, id);
                 if (last.HasValue) date = Later(date, last.Value.AddDays(21));
                 p.S = c.ScheduleSingle(p.S, id, null, date).State;
-                if (Player.RecordPromo >= 0) p.PromoteRecord(id, false);
+                if (p.RecordPromo >= 0) p.PromoteRecord(id, false);
                 else if (spec.Promote && Money.Available(p.S) >= t.CampaignSmallCost) p.S = c.Promote(p.S, id, PromotionKind.CampaignSmall).State;
-                if (Player.RecordPromo < 0 && spec.Pitch && Money.Available(p.S) >= t.RadioPitchCost) p.S = c.Promote(p.S, id, PromotionKind.RadioPitch).State;
-                if (Player.RecordPromo < 0 && spec.Big && !last.HasValue && Money.Available(p.S) >= t.CampaignBigCost + t.VideoCost)
+                if (p.RecordPromo < 0 && spec.Pitch && Money.Available(p.S) >= t.RadioPitchCost) p.S = c.Promote(p.S, id, PromotionKind.RadioPitch).State;
+                if (p.RecordPromo < 0 && spec.Big && !last.HasValue && Money.Available(p.S) >= t.CampaignBigCost + t.VideoCost)
                 {
                     p.S = c.Promote(p.S, id, PromotionKind.CampaignBig).State;
                     p.S = c.Promote(p.S, id, PromotionKind.Video).State;
@@ -417,7 +417,7 @@ namespace GigSim
                 var rel = c.FinalizeProject(p.S, proj.Id, albumDate);
                 p.S = rel.State;
                 var at = rig.World.Tuning.Album;
-                if (Player.RecordPromo >= 0) p.PromoteRecord(rel.Value.Id, true);
+                if (p.RecordPromo >= 0) p.PromoteRecord(rel.Value.Id, true);
                 else if (spec.Promote && Money.Available(p.S) >= at.CampaignSmallCost) p.S = c.PromoteAlbum(p.S, rel.Value.Id, spec.Big && Money.Available(p.S) >= at.CampaignBigCost ? PromotionKind.CampaignBig : PromotionKind.CampaignSmall).State;
             }
             catch (InvalidOperationException)

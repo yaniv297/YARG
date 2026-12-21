@@ -29,7 +29,7 @@ Things that must stay true:
 
 ## Where earlier rulings change (the later one wins)
 - **Where labels live.** S3 put labels in S4; S4 and S5 put them after S5. They are S6.
-- **Real names.** S4's "nothing unflattering on a real name" is overridden **for labels** in this personal game (Q8): real and made-up labels follow the same rules. Revisit only if the game is ever released publicly. The draft questions' "labels that drop bands should be made up" is retired.
+- **Real names.** Real and made-up names follow the same rules everywhere, labels included (Yaniv, 2026-12-21).
 - **Real producers and studios** (Q17): ordinary professional disagreements with real producers are fine in a save. This narrows S4's "no disputes with real people" for producers only; scandals still never happen. Musicians who produce follow the producer rule.
 - **Real media and brands** keep S4's rule (**proposal**: Q8 names labels only). An advert that divides fans uses a made-up or unnamed brand ("a car advert").
 - **Premium production.** MONEY said "premium production with producers is S6". Q5: there is no fourth level. Three studio levels stay; a producer sits beside them.

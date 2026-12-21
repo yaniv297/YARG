@@ -470,27 +470,24 @@ namespace BandCareer.Sim
         // ---- media ----
 
         /// <summary>
-        /// A TV series, film, game or radio station or show from the media list. Real names only for positive or neutral archetypes
-        /// that aren't dilemmas; negative ones and dilemmas get made-up names. Filtered by the trigger's spark size and scene where
-        /// the item lists them. real: false asks for made-up ones only; id names one item.
+        /// A TV series, film, game or radio station or show from the media list, real or made up, for any event. Filtered by the
+        /// trigger's spark size and scene where the item lists them. real: false asks for made-up ones only, real: true for real
+        /// ones; id names one item.
         /// </summary>
         private static SelectorFn MediaSel(DataArgs a, CompileScope s)
         {
             var kind = a.OneOf("kind", EventVocabulary.MediaKinds);
             var real = a.Bool("real");
             var id = a.String("id");
-            bool complication = s.Archetype != null && (s.Archetype.Tone == EventTone.Negative || s.Archetype.Dilemma);
-            if (complication && real == true) throw a.Fail("a negative archetype or a dilemma only takes made-up media (real: true)");
             if (id != null)
             {
                 var item = s.Data.Media.FirstOrDefault(m => m.Id == id) ?? throw a.Fail("unknown media '" + id + "'");
-                if (complication && item.Real) throw a.Fail("a negative archetype or a dilemma only takes made-up media, and '" + id + "' is real");
                 if (kind != null && item.Kind != kind) throw a.Fail("media '" + id + "' is " + item.Kind + ", not " + kind);
             }
 
             return (ctx, chosen) =>
             {
-                bool madeUpOnly = real == false || Complication(ctx.Archetype);
+                bool madeUpOnly = real == false;
                 return ctx.World.Events.Media.Where(m => (id == null || m.Id == id) && (kind == null || m.Kind == kind) && !(madeUpOnly && m.Real) && (real != true || m.Real))
                     .Where(m => m.Sizes.Count == 0 || ctx.Trigger?.Size == null || m.Sizes.Contains(ctx.Trigger.Size))
                     .Where(m => m.Scenes.Count == 0 || ctx.Trigger?.SceneId == null || m.Scenes.Contains(ctx.Trigger.SceneId))
@@ -498,7 +495,5 @@ namespace BandCareer.Sim
             };
         }
 
-        /// <summary>Negative archetypes and dilemmas: complications, so only made-up people and media.</summary>
-        public static bool Complication(EventArchetype a) => a != null && (a.Tone == EventTone.Negative || a.Dilemma);
     }
 }

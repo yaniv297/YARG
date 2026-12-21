@@ -159,7 +159,7 @@ CareerSim gains domestic, international cult, support-tour and festival-led care
 75. As a player, I want to see a lineup poster for each festival edition I play, with real artists I love and my band in small print, so that it feels like a real festival and a keepsake.
 76. As a player, I want each festival's lineups drawn from the artists active in my world that year, so that the posters change with the world and an emerging act on one poster can headline five years later.
 77. As a player, I want each festival to remember where my band sat on every poster, so that I can see us climb (or not) over the summers.
-78. As a player, I want real artists shown only in a good light on posters and in festival words, so that the game never puts anything unflattering on a real person.
+78. (Dropped 2026-12-21: real artists aren't protected; festival words can say anything about them.)
 
 **Events on the road**
 79. As a player, I want touring to produce its own events (an unexpected sell-out, a foreign radio champion, a festival replacement slot while I'm nearby, an emotional homecoming), so that the road tells stories.

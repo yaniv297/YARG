@@ -118,8 +118,8 @@ The first content pass is **80 archetypes** chosen from the idea library, all su
 
 **Real artists**
 52. As a player, I want real artists to appear (recommending us, headlining a show we open, citing us as an influence), so that my band lives in the music world I love.
-53. As a player, I want real artists only in positive or neutral events, so that the game never pins anything unflattering on a real person.
-54. As a player, I want scandals, disputes and setbacks to involve made-up people, so that bad news stays fiction.
+53. As a player, I want real artists and real productions in good and bad events alike, so that the world feels real (Yaniv, 2026-12-21).
+54. As a player, I want scandals, disputes and setbacks to involve real or made-up people, so that bad news is part of the same world.
 55. As a player, I want unexpected matches (a metal guitarist praising our folk record), so that real-artist events surprise me.
 55a. As a player, I want my band to live in an all-time world where artists from every era can be active at once, so that Led Zeppelin and Radiohead can both be around without the game explaining why.
 55b. As a player, I want each save to have its own roster of active artists that stays put from year to year, so that an emerging artist I met can turn up again five years later.
@@ -202,7 +202,7 @@ Starting values below are placeholders for EventSim and CareerSim to tune. Every
 - **Places** in `cities/london.json`: a new `places` list for special gigs that aren't music venues (a record shop, a gallery, a church, a museum, a radio studio, a festival field). Same fields as a venue (capacity, scenes, area), never bookable from the venue directory.
 - **Venue marks** for closures, the same ones S5's city data uses: a venue that really closed in real life has the status "closed, historic" and is open and bookable in this world (S5 Q4), and the best-known ones are also marked iconic, so they never close for good. London gains the Astoria and the Marquee as iconic venues.
 - **A media list** in the events data: TV series, films, games, radio stations and shows, each marked real or made-up, with the scenes and spark sizes it suits. Real ones are named the way people talk about them (*Black Mirror*, a FIFA soundtrack, a new Wes Anderson film, BBC Radio 6 Music); made-up ones carry the complications.
-- A data check (a test) loads every file: unknown condition, selector or consequence names fail with the archetype id; every archetype with a real-artist subject, or a real name from the media list, has `tone` positive or neutral, and dilemmas and negative archetypes only take made-up media; every follow-up names an existing archetype.
+- A data check (a test) loads every file: unknown condition, selector or consequence names fail with the archetype id; every follow-up names an existing archetype.
 
 ### State additions
 All sparse, all copied in `CareerState.Copy.cs` (the Foundation copy tests fail if a field is missed).
@@ -250,7 +250,7 @@ All sparse, all copied in `CareerState.Copy.cs` (the Foundation copy tests fail 
 
 ### Sparks get stories
 - `Listening.Spark` stays the only source of random bursts. It still decides whether a spark fires, its recording, its scene and its size, with the same seeded streams. It gains a hook: before adding the contacts, it asks the event engine (when on) for the spark's story.
-- **Spark stories** are simulation-driven archetypes with conditions on the spark itself: its **size** (`events.sparkMagnitudes` maps size quantiles to small, medium, large and huge), the recording's age, whether the scene already has fans of the band, and B-side or album track. Small sparks get small sources (a specialist show, a blog), huge ones the rare big ones (a viral clip). A TV, film, game or radio source comes from the media list: a real name when the story is positive or neutral, a made-up one when it brings a complication (the shorter edit).
+- **Spark stories** are simulation-driven archetypes with conditions on the spark itself: its **size** (`events.sparkMagnitudes` maps size quantiles to small, medium, large and huge), the recording's age, whether the scene already has fans of the band, and B-side or album track. Small sparks get small sources (a specialist show, a blog), huge ones the rare big ones (a viral clip). A TV, film, game or radio source comes from the media list, real or made up, whatever the story.
 - **Real-artist recommendations:** the artist is picked from the active roster by affinity to the recording's scene and sound, current career state matched to the spark's size, and scene credibility in the spark's scene, never the recording's original artist (see "Never the original artist"). A credible scene figure can source a small spark; a star needs a big one.
 - **Reach and trust.** An artist's stature and career state are reach: they set how big a spark the artist fits, so how many people hear. Scene credibility is trust: the people that spark reaches in that scene listen more closely (more returning listens among those who like the song), pass it on more (word of mouth) and explore the catalogue more, all through the existing S2 listening steps. Trust never changes the liking share or a reaction: the music still decides whether anyone loves a song. The spark's own contacts don't change, so the "same sparks" rule below still holds; the CareerSim balance check covers what trust adds afterwards.
 - **Deliver, hold or drop.** Most stories deliver at once, exactly as today. A decision story (the shorter edit) **holds** the contacts until the player answers: accept delivers them on the next Monday, decline or expiry drops them. If every fitting story is cooling down, the spark is delivered with the existing S2 spark words.
@@ -298,7 +298,7 @@ All sparse, all copied in `CareerState.Copy.cs` (the Foundation copy tests fail 
   - `events`: the roles they can take (recommend, headline a support slot, cite as an influence, curate, cover a song);
   - `era`: the years the artist was really active (`activeFrom`, `activeTo` or still active, plus any reunion years). All-time fantasy doesn't read it; the later contemporary and era-inspired worlds will;
   - `confidence` and `notes`.
-- **Their preferences are game fiction,** not claims about the real person, and S4 never names their songs or albums (see the musical universe below). They appear in positive and neutral events only; anything negative uses made-up people.
+- **Their preferences are game fiction,** not claims about the real person, and S4 never names their songs or albums (see the musical universe below).
 - **Rating pipeline** in `band-career/artist-rating/`, built like `band-career/rating/`: Claude drafts the list of artists (**400 to start**) across all seven scenes, Yaniv edits it; `make_batches.py` writes self-contained ChatGPT prompts of about 25 artists each with a guide and calibration artists; `import_artists.py` validates the replies (header, names, ranges, allowed roles), applies `overrides.csv` and writes `real_artists.json`. More later.
 - **Not dominated by the famous.** The 400 spread across six tiers: legendary, major international, established alternative, respected cult, specialist, and smaller independent artists. The draft list notes each artist's tier so the spread can be checked. A support offer from an obscure artist the player loves can mean more than one from a huge act they don't care about. A save's roster of 150-300 is drawn from these 400, so rosters differ between saves.
 
@@ -526,7 +526,7 @@ Chosen from the idea library, only where S1-S3 systems can carry them (no tourin
 - Tests check behaviour through the `Career` facade, as in S1-S3: commands in, state and messages out. Conditions and consequences are also tested one by one on small hand-built states, because they are the public building blocks of the JSON.
 - Prior art: `band-career/tests/BandCareer.Sim.Tests` (Records, Albums, Words, Foundation copy tests).
 - Key tests:
-  - the loader refuses unknown condition, selector and consequence names, naming the archetype; every follow-up exists; real-artist archetypes and real media names are positive or neutral; negative archetypes and dilemmas only take made-up media;
+  - the loader refuses unknown condition, selector and consequence names, naming the archetype; every follow-up exists;
   - every condition: true and false cases; AND, OR and NOT compose; boosters never make an archetype eligible;
   - every consequence: what it changes, and the guard that nothing is ever removed;
   - the engine: same save and choices give the same events; a different seed gives different ones; switching events off gives S2/S3 behaviour exactly; a dormant band gets almost nothing and a busy one more; cooldowns block the same archetype with a different subject; a one-time event never repeats; at most two offers open at once; reloading a save and replaying gives an event the same circumstances (who, where, the crowd, its luck), and only a different performance changes the result;
@@ -589,7 +589,7 @@ From DECISIONS "S4 open questions answered" and "Real songs in the music world".
 2. **Cancelling an accepted special gig:** normal cancellation rules, with consequences that grow the shorter the notice; a person remembers repeated let-downs and offers less often.
 3. **The real-artist list:** Claude drafts, Yaniv edits, as before. The answer didn't say "library only"; its spread down to smaller independent acts means artists beyond the library too. Six tiers (legendary, major international, established alternative, respected cult, specialist, smaller independent), not dominated by the famous.
 4. **How big the first list is:** 400 to start, more later; each save's roster draws 150-300 from it.
-5. **TV shows, films and games:** a mixed list of real and made-up media; real names only in positive or neutral events and never an invented real episode; made-up ones for complications and bad outcomes.
+5. **TV shows, films and games:** a mixed list of real and made-up media; either can turn up in good or bad events. Never an invented real episode.
 6. **Special gig briefs:** a brief shifts the crowd's taste for the night (moods and song-set preferences such as the new album, deep cuts or one era); it isn't an objective, and an unconventional set can still work.
 7. **Scene credibility:** reach and trust; trust makes people in that scene listen more closely, share and explore the catalogue, and never makes anyone like a song.
 8. **Residency dates:** normal rules with both sides (attachment, local reputation, a closer promoter, a place to try new songs; less surprise, few new faces, demand can fall), plus their own news.

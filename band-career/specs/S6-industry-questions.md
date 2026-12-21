@@ -111,7 +111,7 @@ Draft questions for Yaniv before S6 is designed (Claude, 2026-12-16). S6 covers 
 - **Promoter-backed gigs:** a simple version now, the full promoter system later (DECISIONS.md, "Records and money reviewed").
 - **Catalogue income is a main reward of a big discography** (DECISIONS.md, "Records and money reviewed"); the ledger links every entry to its release, so a record's lifetime finances can be shown (specs/MONEY.md, "Ledger").
 - **Syncs exist as events** (TV drama, film credits, the shorter edit) with real and made-up media; real names only in good or neutral news (specs/S4-events.md, content list M6, M7, R5; DECISIONS.md, "S4 open questions answered" Q5). Syncs are windfalls through the ledger (specs/MONEY.md).
-- **Nothing unflattering on a real name** (S4 Q5), so labels that drop bands and argue over singles should be made up.
+- (Dropped 2026-12-21: real names aren't protected anywhere.)
 - **Industry people live in the cast:** 15-25 recurring people with roles, personalities and careers; "booker" and "music supervisor" are already roles (specs/S4-events.md, "The cast", cast.json).
 - **Asking far above your level is allowed at lower odds, with a cooldown** (DECISIONS.md, "S5 open questions answered" Q7).
 - **Support tours pay little and bring exposure** (specs/S5-the-road.md, "Support tours").

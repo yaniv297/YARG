@@ -184,7 +184,7 @@ namespace BandCareer.Sim.Tests
         // ---- media ----
 
         [Test]
-        public void TheMediaSelectorNeverGivesARealNameToANegativeArchetypeOrADilemma()
+        public void TheMediaSelectorGivesRealAndMadeUpNamesToEveryKindOfEvent()
         {
             JObject Arch(string id, string tone, bool dilemma) => EventWorld.ArchetypeJson(id, a =>
             {
@@ -204,23 +204,12 @@ namespace BandCareer.Sim.Tests
             var s = EventWorld.Band(c);
             bool Real(EventCandidate x) => w.Events.MediaItem(x.Subjects["show"].Id).Real;
 
-            foreach (var arch in new[] { "bad", "dilemma" })
-            {
-                var picks = Picks(w, s, arch, 300).ToList();
-                Assert.That(picks.All(x => x != null && !Real(x)), Is.True, arch + " got a real name");
-            }
-
-            foreach (var arch in new[] { "good", "plain" })
+            foreach (var arch in new[] { "good", "plain", "bad", "dilemma" })
             {
                 var picks = Picks(w, s, arch, 300).ToList();
                 Assert.That(picks.Any(Real), Is.True, arch + " can name a real production");
                 Assert.That(picks.Any(x => !Real(x)), Is.True, arch + " can name a made-up one too");
             }
-
-            // Only real media in the list: a complication has nothing to pick, so it isn't eligible.
-            var onlyReal = new JArray(EventWorld.TestMedia().Where(m => (bool) m["real"]));
-            var c2 = EventWorld.Career(EventWorld.EventsJson(onlyReal, Arch("bad", "negative", false)));
-            Assert.That(Picks(c2.World, EventWorld.Band(c2), "bad", 50).All(x => x == null), Is.True);
         }
 
         [Test]

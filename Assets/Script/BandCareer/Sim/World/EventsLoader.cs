@@ -176,9 +176,6 @@ namespace BandCareer.Sim
             if (arch.Variants.Count == 0) throw a.Fail("needs at least one variant");
             a.Done();
 
-            // Real people and real productions only in positive and neutral events.
-            if (EventSelectors.Complication(arch) && arch.HasSubject(SubjectKind.Artist))
-                throw a.Fail("a real artist appears only in positive or neutral events, never a negative one or a dilemma");
             bool names = arch.HasSubject(SubjectKind.Song) || arch.HasSubject(SubjectKind.Recording) || arch.HasSubject(SubjectKind.Album);
             if (arch.Specificity == EventSpecificity.Specific && !names) throw a.Fail("specific, but names no song, recording or album");
             if (arch.Specificity == EventSpecificity.Broad && names) throw a.Fail("broad, but names a song, recording or album: mark it specific");

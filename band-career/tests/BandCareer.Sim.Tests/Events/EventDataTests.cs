@@ -296,59 +296,31 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
-        public void RealArtistsAndRealMediaOnlyInPositiveOrNeutralArchetypes()
+        public void RealArtistsAndRealMediaCanBeInAnyEventGoodOrBad()
         {
             JArray ArtistSubjects() => JArray.Parse("[ { \"slot\": \"artist\", \"selector\": \"artistAny\" } ]");
-
-            // A real artist: positive and neutral load; negative and dilemmas don't.
-            foreach (var tone in new[] { "positive", "neutral" })
+            JArray Media(string args) => JArray.Parse("[ { \"slot\": \"show\", \"selector\": \"media\", \"args\": " + args + " } ]");
+            foreach (var tone in new[] { "positive", "neutral", "negative" })
+            {
                 Assert.DoesNotThrow(() => Load(EventWorld.EventsJson(EventWorld.ArchetypeJson("artist-" + tone, a =>
                 {
                     a["tone"] = tone;
                     a["subjects"] = ArtistSubjects();
                 }))));
-            Assert.That(Refused(EventWorld.ArchetypeJson("artist-negative", a =>
-            {
-                a["tone"] = "negative";
-                a["subjects"] = ArtistSubjects();
-            })).Message, Does.Contain("artist-negative").And.Contain("real artist"));
-            Assert.That(Refused(EventWorld.ArchetypeJson("artist-dilemma", a =>
-            {
-                a["format"] = "decision";
-                a["dilemma"] = true;
-                a["options"] = JArray.Parse("[ { \"id\": \"a\", \"label\": \"A\" }, { \"id\": \"b\", \"label\": \"B\" } ]");
-                a["subjects"] = ArtistSubjects();
-            })).Message, Does.Contain("artist-dilemma"));
+                Assert.DoesNotThrow(() => Load(EventWorld.EventsJson(EventWorld.ArchetypeJson("real-" + tone, a =>
+                {
+                    a["tone"] = tone;
+                    a["subjects"] = Media("{ \"id\": \"real-show\" }");
+                }))));
+            }
 
-            // Real media: named by id or asked for with real: true, only outside complications.
-            JArray Media(string args) => JArray.Parse("[ { \"slot\": \"show\", \"selector\": \"media\", \"args\": " + args + " } ]");
-            Assert.DoesNotThrow(() => Load(EventWorld.EventsJson(EventWorld.ArchetypeJson("real-ok", a => a["subjects"] = Media("{ \"id\": \"real-show\" }")))));
-            Assert.That(Refused(EventWorld.ArchetypeJson("real-negative", a =>
-            {
-                a["tone"] = "negative";
-                a["subjects"] = Media("{ \"id\": \"real-show\" }");
-            })).Message, Does.Contain("real-negative").And.Contain("made-up"));
-            Assert.That(Refused(EventWorld.ArchetypeJson("real-true-negative", a =>
-            {
-                a["tone"] = "negative";
-                a["subjects"] = Media("{ \"real\": true }");
-            })).Message, Does.Contain("real-true-negative").And.Contain("made-up"));
-            Assert.That(Refused(EventWorld.ArchetypeJson("real-dilemma", a =>
+            Assert.DoesNotThrow(() => Load(EventWorld.EventsJson(EventWorld.ArchetypeJson("real-dilemma", a =>
             {
                 a["format"] = "decision";
                 a["dilemma"] = true;
                 a["options"] = JArray.Parse("[ { \"id\": \"a\", \"label\": \"A\" }, { \"id\": \"b\", \"label\": \"B\" } ]");
-                a["subjects"] = Media("{ \"id\": \"real-film\" }");
-            })).Message, Does.Contain("real-dilemma").And.Contain("made-up"));
-            Assert.DoesNotThrow(() => Load(EventWorld.EventsJson(EventWorld.ArchetypeJson("fake-negative", a =>
-            {
-                a["tone"] = "negative";
-                a["subjects"] = Media("{ \"id\": \"fake-show\" }");
+                a["subjects"] = ArtistSubjects();
             }))));
-
-            // The live data keeps the rule.
-            foreach (var a in LiveWorld(null).Events.Archetypes.Where(EventSelectors.Complication))
-                Assert.That(a.HasSubject(SubjectKind.Artist), Is.False, a.Id);
         }
 
         [Test]

@@ -100,6 +100,17 @@ namespace BandCareer.Game.UI
         public static readonly Color Amber = Hex(0xFFC02E);
         public static readonly Color Red = Hex(0xFF6B6B);
 
+        // What a thing is, the same on every screen: green is up and red down, amber wants you, cyan is where you are,
+        // gold is a milestone. The rest say which part of the career it's about, and go with its icon (CareerIcons).
+        public static readonly Color Gold = Hex(0xFFD65A);
+        public static readonly Color LiveColor = Hex(0xFF8C46);
+        public static readonly Color FansColor = Hex(0xFF96BE);
+        public static readonly Color RecordsColor = Hex(0xFFC8D7);
+        public static readonly Color RadioColor = Hex(0x5AA8FF);
+        public static readonly Color PlaylistColor = Hex(0x2EE6C8);
+        public static readonly Color PressColor = Hex(0xC8A6FF);
+        public static readonly Color MoneyColor = Hex(0x96E678);
+
         // ---- Text ----
         private const string MediumFont = "Barlow-Medium", SemiBold = "Barlow-SemiBold", Bold = "Barlow-Bold",
             Italic = "Barlow-SemiBoldItalic";

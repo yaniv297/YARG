@@ -118,6 +118,13 @@ namespace BandCareer.Game.UI
             return known == null ? this : Small(CareerWho.Kind(known), CareerTheme.Cyan);
         }
 
+        /// <summary>A picture across the stack's width (a venue's room), cut to this height. Nothing when there's no picture.</summary>
+        public CareerStack Picture(string path, float height, float after = 22f)
+        {
+            if (CareerPictures.Draw(_parent, path, _x, Y, _width, height) != null) Y += height + after;
+            return this;
+        }
+
         private CareerStack Add(string text, TextStyle style, Color color, float after)
         {
             if (string.IsNullOrEmpty(text)) return this;

@@ -63,6 +63,7 @@ namespace BandCareer.Game.UI
                 {
                     Key = "project:" + p.Id.ToString(CultureInfo.InvariantCulture), Data = p, Title = p.DisplayName(), Sub = CareerAlbums.Size(p),
                     Right = left == 0 ? null : left + " to record", Tag = CareerAlbums.Kind(p.Format), TagColor = CareerTheme.Cyan,
+                    Art = () => CareerAlbums.CoverPicture(p),
                 });
             }
 
@@ -89,7 +90,7 @@ namespace BandCareer.Game.UI
                 if (CareerAlbums.IsAlbum(release))
                 {
                     var standing = CareerAlbums.Status(release);
-                    items.Add(AlbumRow(release, order.Shows?.Invoke(release) ?? CareerRecords.Weekly(release.Album.WeeklyListens), standing?.text, standing?.color ?? CareerTheme.Muted));
+                    items.Add(AlbumRow(release, order.Shows?.Invoke(release) ?? CareerRecords.WeeklyBare(release.Album.WeeklyListens), standing?.text, standing?.color ?? CareerTheme.Muted, order.Shows == null));
                     continue;
                 }
 
@@ -97,7 +98,7 @@ namespace BandCareer.Game.UI
                 {
                     var status = CareerRecords.Status(r);
                     string shown = r.Id == release.ASide ? order.Shows?.Invoke(release) : null;
-                    return (order.Shows != null ? shown : CareerRecords.Weekly(r), status?.text, status?.color ?? CareerTheme.Muted);
+                    return (order.Shows != null ? shown : CareerRecords.WeeklyBare(r.WeeklyListens), status?.text, status?.color ?? CareerTheme.Muted);
                 });
             }
 
@@ -122,12 +123,19 @@ namespace BandCareer.Game.UI
             base.Detach();
         }
 
-        private static ListItem AlbumRow(Release r, string right, string tag, Color color) => new ListItem
+        private static ListItem AlbumRow(Release r, string right, string tag, Color color, bool weekly = false)
         {
-            Key = AlbumKey(r.Id), Data = r, Title = r.Title, Right = right, Tag = tag, TagColor = color,
-            Sub = CareerAlbums.Kind(r.Kind) + ", " + CareerText.DateAndYear(r.Date) + " · " + CareerAlbums.Size(r.Tracks.Count, CareerAlbums.Minutes(r)),
-            RightColor = r.Date <= CareerApp.State.Today ? CareerRecords.TrendColor(r.Album.WeeklyListens) : (Color?) null,
-        };
+            bool isOut = r.Date <= CareerApp.State.Today;
+            return new ListItem
+            {
+                Key = AlbumKey(r.Id), Data = r, Title = r.Title, Right = right, Tag = tag, TagColor = color,
+                Sub = CareerAlbums.Kind(r.Kind) + ", " + CareerText.DateAndYear(r.Date) + " · " + CareerAlbums.Size(r.Tracks.Count, CareerAlbums.Minutes(r)),
+                RightColor = isOut ? CareerRecords.TrendColor(r.Album.WeeklyListens) : (Color?) null,
+                Art = () => CareerAlbums.CoverPicture(r),
+                Spark = isOut ? r.Album.WeeklyListens : null,
+                Trend = isOut && weekly ? CareerRecords.Arrow(r.Album.WeeklyListens) : 0,
+            };
+        }
 
         private delegate (string right, string tag, Color color) Columns(Recording r);
 
@@ -143,11 +151,21 @@ namespace BandCareer.Game.UI
             items.Add(Row(b, "B-side of " + CareerRecords.Song(a).Title + (CareerRecords.IsOut(b) ? Known(b) : ""), right, tag, color, true));
         }
 
-        private static ListItem Row(Recording r, string sub, string right, string tag, Color color, bool inset = false) => new ListItem
+        private static ListItem Row(Recording r, string sub, string right, string tag, Color color, bool inset = false)
         {
-            Key = Key(r.Id), Data = r, Title = CareerRecords.Song(r).Title, Sub = sub, Right = right, Tag = tag, TagColor = color,
-            RightColor = CareerRecords.IsOut(r) ? CareerRecords.TrendColor(r) : (Color?) null, Indent = inset ? 34f : 0f,
-        };
+            bool isOut = CareerRecords.IsOut(r);
+            var single = CareerRecords.Single(r);
+            return new ListItem
+            {
+                Key = Key(r.Id), Data = r, Title = CareerRecords.Song(r).Title, Sub = sub, Right = right, Tag = tag, TagColor = color,
+                RightColor = isOut ? CareerRecords.TrendColor(r) : (Color?) null, Indent = inset ? 34f : 0f,
+                Art = single == null ? null : () => CareerAlbums.CoverPicture(single),
+                Icon = single == null ? Glyph.Studio : (Glyph?) null,
+                Spark = isOut ? r.WeeklyListens : null,
+                // Only when the number beside it is this week's.
+                Trend = isOut && right != null && right == CareerRecords.WeeklyBare(r.WeeklyListens) ? CareerRecords.Arrow(r.WeeklyListens) : 0,
+            };
+        }
 
         // ---- Buttons ----
 

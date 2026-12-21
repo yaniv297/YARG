@@ -128,6 +128,7 @@ namespace BandCareer.Game.UI
                 return;
             }
 
+            stack.Picture(BandCareer.Game.CareerVenues.Preview(_venue), 170f);
             stack.Eyebrow(CareerText.Room(_venue)).Title(CareerApp.LongDate(night.Date));
             if (_refusal != null && _refusalKey == _selected) stack.Heading("Not yet", CareerTheme.Amber).Quote(_refusal).Space(8f);
             else if (CareerText.Advice(night.Estimate, _venue) is string advice) stack.Body(advice, CareerTheme.Bright).Space(4f);

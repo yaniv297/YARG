@@ -101,11 +101,25 @@ namespace BandCareer.Game.UI
                 : Next == null && NextStep() is string step ? step
                 : _diary.Count < 2 ? Next?.More : _diary[1].Date != Next.Date ? "After that, " + Within(_diary[1].Short) + "."
                 : _diary[1].Date == CareerApp.State.Today ? _diary[1].Short + "." : _diary[1].Title + _diary[1].Verb + " the same day.";
-            float inner = width - 2f * (Pad + 6f);
-            Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(Pad + 6f, 32f, inner, 30f);
-            Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(Pad + 6f, 60f, inner, 64f);
-            Ui.Text(card, "Line", line, CareerTheme.Body, soft).rectTransform.Place(Pad + 6f, 128f, inner, 36f);
-            if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(Pad + 6f, 164f, inner, 34f);
+            // The room the gig will be in, as the gig will show it.
+            float left = Pad + 6f;
+            string room = Next?.Gig != null ? BandCareer.Game.CareerVenues.Preview(Next.Gig) : _offer != null ? BandCareer.Game.CareerVenues.Preview(_offer.Venue) : null;
+            const float pictureHeight = CardHeight - 2f * 22f;
+            if (CareerPictures.Draw(card, room, 22f, 22f, pictureHeight * 16f / 9f, pictureHeight) != null) left = 22f + pictureHeight * 16f / 9f + 30f;
+            float inner = width - left - Pad - 6f;
+            var glyph = _offer != null ? Glyph.Deal : Next?.Gig != null ? Glyph.Gig : Next != null ? Glyph.Date : (Glyph?) null;
+            if (glyph != null)
+            {
+                CareerIcons.Draw(card, glyph.Value, left, 31f, 30f, on ? CareerTheme.OnSelected : (Color?) null);
+                Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(left + 42f, 32f, inner - 42f, 30f);
+            }
+            else Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, soft).rectTransform.Place(left, 32f, inner, 30f);
+            Ui.Text(card, "Title", title, CareerTheme.PanelTitle, CareerTheme.Bright).rectTransform.Place(left, 60f, inner, 64f);
+            var said = Ui.Text(card, "Line", line, CareerTheme.Body, soft);
+            // Beside the picture a long line gets slightly smaller letters rather than losing its end.
+            while (Ui.WidthOf(said) > inner && said.fontSize > 22f) said.fontSize -= 1f;
+            said.rectTransform.Place(left, 128f, inner, 36f);
+            if (more != null) Ui.Text(card, "More", more, CareerTheme.Small, soft).rectTransform.Place(left, 164f, inner, 34f);
         }
 
         private VenueOutlook _offer;
@@ -197,12 +211,12 @@ namespace BandCareer.Game.UI
 
             int mastered = state.Repertoire.Values.Count(e => RepertoireRules.IsMastered(e, career.World.Tuning));
             int unplayed = state.Repertoire.Values.Count(e => !e.Debuted);
-            Tile(body, 0, y, width, Stop.Repertoire, "Repertoire",
+            Tile(body, 0, y, width, Stop.Repertoire, Glyph.Song, "Repertoire",
                 CareerApp.Count(state.Repertoire.Count, "song") + (mastered > 0 ? " · " + mastered + " mastered" : ""),
                 unplayed == 0 ? "All of them have been played live" : unplayed == 1 ? "1 hasn't been played live" : unplayed + " haven't been played live");
 
             int booked = state.Bookings.Count(b => b.Status == BookingStatus.Booked);
-            Tile(body, 1, y, width, Stop.Live, "Live", booked == 0 ? "No gigs booked" : CareerApp.Count(booked, "gig") + " booked",
+            Tile(body, 1, y, width, Stop.Live, Glyph.Gig, "Live", booked == 0 ? "No gigs booked" : CareerApp.Count(booked, "gig") + " booked",
                 state.Gigs.Count == 0 ? "None played yet" : CareerText.Number(state.Gigs.Count) + " played");
 
             var biggest = state.Recordings.Where(CareerRecords.IsOut).OrderByDescending(r => r.LastListens).FirstOrDefault();
@@ -210,25 +224,49 @@ namespace BandCareer.Game.UI
             string records = biggest != null ? CareerRecords.Song(biggest).Title : coming != null ? coming.Title : state.Recordings.Count > 0 ? "Recorded, no date yet" : "No records yet";
             string listens = biggest == null ? null : (biggest.WeeklyListens.Count == 0 ? "Just out" : CareerText.Number(biggest.LastListens) + " listens this week");
             string next = coming == null ? null : (biggest == null ? "Comes out " : coming.Title + " is out ") + CareerApp.ShortDate(coming.Date);
-            Tile(body, 2, y, width, Stop.Records, "Records", records, string.Join("\n", new[] { listens, next }.Where(s => s != null)));
+            var tile = Tile(body, 2, y, width, Stop.Records, Glyph.Record, "Records", records, string.Join("\n", new[] { listens, next }.Where(s => s != null)));
+            if (biggest != null && biggest.WeeklyListens.Count > 1) Spark(tile, width, biggest.WeeklyListens, _stop == Stop.Records);
 
             var audience = career.Audience(state);
-            Tile(body, 3, y, width, Stop.Fans, "The fans", CareerFans.Count(CareerFans.Total(state)),
+            Tile(body, 3, y, width, Stop.Fans, Glyph.Fans, "The fans", CareerFans.Count(CareerFans.Total(state)),
                 CareerFans.Kinds(state) is var kinds && kinds.Count > 0 ? "Mostly " + kinds[0].name.ToLowerInvariant() : audience.Lines.FirstOrDefault());
         }
 
-        private void Tile(RectTransform body, int column, float y, float width, Stop? stop, string eyebrow, string title, string sub)
+        /// <summary>An eyebrow with its icon in front.</summary>
+        private static void IconEyebrow(RectTransform card, Glyph glyph, string text, float x, float y, float width, bool on)
+        {
+            CareerIcons.Draw(card, glyph, x, y - 1f, 30f, on ? CareerTheme.OnSelected : (Color?) null);
+            Ui.Text(card, "Eyebrow", text, CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink).rectTransform.Place(x + 42f, y, width - 42f, 30f);
+        }
+
+        /// <summary>The last weeks of listens in the tile's top right corner, the latest in the bright colour.</summary>
+        private static void Spark(RectTransform card, float width, IReadOnlyList<int> weekly, bool on)
+        {
+            const int bars = 8;
+            const float w = 9f, gap = 4f, height = 30f;
+            int from = Math.Max(0, weekly.Count - bars);
+            float most = Math.Max(1, weekly.Skip(from).Max()), x = width - Pad - (weekly.Count - from) * (w + gap) + gap;
+            for (int i = from; i < weekly.Count; i++, x += w + gap)
+            {
+                float h = Mathf.Max(3f, height * weekly[i] / most);
+                var color = i == weekly.Count - 1 ? (on ? CareerTheme.Bright : CareerTheme.Now) : on ? CareerTheme.OnSelected : CareerTheme.Muted;
+                if (i != weekly.Count - 1) color.a = 0.55f;
+                Ui.Box(card, "Bar", color, 2f).rectTransform.Place(x, 22f + height - h, w, h);
+            }
+        }
+
+        private RectTransform Tile(RectTransform body, int column, float y, float width, Stop? stop, Glyph glyph, string eyebrow, string title, string sub)
         {
             bool on = stop == _stop;
             var card = Card(body, eyebrow, stop);
             card.Place(column * (width + CareerTheme.Gap), y, width, TileHeight);
             float inner = width - 2f * Pad;
-            Ui.Text(card, "Eyebrow", eyebrow, CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink).rectTransform.Place(Pad, 22f, inner, 30f);
+            IconEyebrow(card, glyph, eyebrow, Pad, 22f, inner, on);
             var heading = Ui.Text(card, "Title", title, CareerTheme.Heading, on ? CareerTheme.Bright : CareerTheme.Title, TextAlignmentOptions.TopLeft, true);
             bool twoLines = Ui.WidthOf(heading) > inner;
             heading.rectTransform.Place(Pad, 52f, inner, twoLines ? 84f : 42f);
-            if (twoLines) return;
-            if (string.IsNullOrEmpty(sub)) return;
+            if (twoLines) return card;
+            if (string.IsNullOrEmpty(sub)) return card;
             var small = Ui.Text(card, "Sub", sub, CareerTheme.Small, on ? CareerTheme.OnSelected : CareerTheme.Text, TextAlignmentOptions.TopLeft, true);
             // Whatever doesn't fit goes a sentence at a time.
             const float room = 62f;
@@ -237,6 +275,7 @@ namespace BandCareer.Game.UI
             // One long sentence gets slightly smaller letters instead.
             while (Ui.HeightOf(small, inner) > room && small.fontSize > 19f) small.fontSize -= 1f;
             small.rectTransform.Place(Pad, 94f, inner, room);
+            return card;
         }
 
         /// <summary>This month: what came in, what went out, and how that leaves it.</summary>
@@ -247,8 +286,7 @@ namespace BandCareer.Game.UI
             var bright = on ? CareerTheme.Bright : CareerTheme.Title;
             float inner = width - 2f * Pad, y = 22f;
             var month = CareerMoney.ThisMonth();
-            Ui.Text(panel, "Eyebrow", "Money · " + state.Today.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + " so far", CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
-                .rectTransform.Place(Pad, y, inner, 30f);
+            IconEyebrow(panel, Glyph.Money, "Money · " + state.Today.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + " so far", Pad, y, inner, on);
             y += 42f;
             if (month == null)
             {
@@ -288,8 +326,7 @@ namespace BandCareer.Game.UI
             var state = CareerApp.State;
             float inner = width - 2f * Pad, y = 22f;
             int unread = state.Inbox.Count(m => !m.Read);
-            Ui.Text(panel, "Eyebrow", "Inbox" + (OfferScreen.Waiting.Count + RoadOfferScreen.Waiting.Count is int w && w > 0 ? " · " + w + " to answer" : unread > 0 ? " · " + CareerText.Number(unread) + " new" : ""), CareerTheme.EyebrowStyle, on ? CareerTheme.OnSelected : CareerTheme.Pink)
-                .rectTransform.Place(Pad, y, inner, 30f);
+            IconEyebrow(panel, Glyph.Message, "Inbox" + (OfferScreen.Waiting.Count + RoadOfferScreen.Waiting.Count is int w && w > 0 ? " · " + w + " to answer" : unread > 0 ? " · " + CareerText.Number(unread) + " new" : ""), Pad, y, inner, on);
             y += 42f;
             if (state.Inbox.Count == 0)
             {
@@ -301,16 +338,24 @@ namespace BandCareer.Game.UI
             {
                 // Unread ones stand out in the same amber as the count on the Home tab.
                 Row(panel, y, inner, message.Date, message.Title, on ? CareerTheme.Bright : message.Read ? CareerTheme.Text : CareerTheme.Amber,
-                    message.Read ? null : "New", CareerTheme.Amber, on ? CareerTheme.OnSelected : message.Read ? CareerTheme.Muted : CareerTheme.Amber);
+                    message.Read ? null : "New", CareerTheme.Amber, on ? CareerTheme.OnSelected : message.Read ? CareerTheme.Muted : CareerTheme.Amber,
+                    CareerIcons.Of(message), on);
                 y += 42f;
             }
         }
 
-        private static void Row(RectTransform panel, float y, float width, GameDate date, string text, Color color, string right, Color rightColor, Color? dateColor = null)
+        private static void Row(RectTransform panel, float y, float width, GameDate date, string text, Color color, string right, Color rightColor, Color? dateColor = null,
+            Glyph? glyph = null, bool on = false)
         {
-            const float dateWidth = 100f, rightWidth = 150f;
+            float dateWidth = 100f, rightWidth = 150f;
             Ui.Text(panel, "Date", date.Calendar.ToString("d MMM", CultureInfo.InvariantCulture), CareerTheme.Small, dateColor ?? CareerTheme.Muted)
                 .rectTransform.Place(Pad, y, dateWidth, 34f);
+            if (glyph != null)
+            {
+                CareerIcons.Draw(panel, glyph.Value, Pad + dateWidth, y + 1f, 30f, on ? CareerTheme.OnSelected : (Color?) null);
+                dateWidth += 42f;
+            }
+
             Ui.Text(panel, "Text", text, CareerTheme.Small, color)
                 .rectTransform.Place(Pad + dateWidth, y, width - dateWidth - (right == null ? 0f : rightWidth), 34f);
             if (right != null)

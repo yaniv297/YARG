@@ -69,6 +69,13 @@ namespace BandCareer.Game.UI
             }
         }
 
+        /// <summary>"3,210 a week", for a row that shows up or down with an arrow (<see cref="Arrow"/>). Null before its first Monday.</summary>
+        public static string WeeklyBare(IReadOnlyList<int> weekly) =>
+            weekly.Count == 0 ? null : CareerText.Number(weekly[weekly.Count - 1]) + " a week";
+
+        /// <summary>1 going up, -1 going down, 0 steady or new: for <see cref="ListItem.Trend"/>.</summary>
+        public static int Arrow(IReadOnlyList<int> weekly) => TrendOf(weekly) switch { Trend.Up => 1, Trend.Down => -1, _ => 0 };
+
         public static string ThisWeek(Recording r) => ThisWeek(r.WeeklyListens);
 
         public static string ThisWeek(IReadOnlyList<int> weekly)

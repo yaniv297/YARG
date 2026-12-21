@@ -169,6 +169,15 @@ namespace BandCareer.Game.UI
             return image;
         }
 
+        /// <summary>Just a cover's picture, without the words a design carries: for a thumbnail in a list.</summary>
+        public static Texture2D Small(string artwork, int id, CareerState of)
+        {
+            artwork = Picture(artwork);
+            var texture = IsFile(artwork) || IsPhoto(artwork) ? Texture(artwork) : null;
+            if (texture != null) return texture;
+            return Texture(TryDesign(artwork, out _, out _, out _) ? artwork : Default(id, of));
+        }
+
         private static Texture2D Texture(string artwork)
         {
             if (_textures.TryGetValue(artwork, out var known) && known != null)

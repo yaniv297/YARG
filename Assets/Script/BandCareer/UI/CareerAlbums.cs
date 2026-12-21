@@ -187,6 +187,12 @@ namespace BandCareer.Game.UI
         public static RawImage Cover(RectTransform parent, float x, float y, float size, Release r, CareerState of) =>
             CareerCover.Draw(parent, x, y, size, r.Artwork, IsAlbum(r) ? r.ProjectId ?? r.Id : r.Id + 5, r.Title, of);
 
+        /// <summary>A record's cover as a picture only, for a thumbnail in a list.</summary>
+        public static Texture CoverPicture(Release r) =>
+            CareerCover.Small(r.Artwork, IsAlbum(r) ? r.ProjectId ?? r.Id : r.Id + 5, State);
+
+        public static Texture CoverPicture(AlbumProject p) => CareerCover.Small(p.Artwork, p.Id, State);
+
         /// <summary>The top of a record's detail: its cover, a line over the title, the title and a line under it.</summary>
         public static void Card(RectTransform panel, CareerStack stack, AlbumProject p, Release r, string over, string under, Color? underColor = null)
         {

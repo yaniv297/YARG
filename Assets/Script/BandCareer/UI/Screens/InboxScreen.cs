@@ -55,6 +55,7 @@ namespace BandCareer.Game.UI
                 {
                     Key = message.Id.ToString(CultureInfo.InvariantCulture), Title = message.Title, Data = message,
                     Right = message.Date.Calendar.ToString("ddd d", CultureInfo.InvariantCulture),
+                    Icon = CareerIcons.Of(message),
                 };
                 Style(item, message);
                 items.Add(item);

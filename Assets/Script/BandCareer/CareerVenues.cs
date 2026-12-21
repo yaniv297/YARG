@@ -25,6 +25,7 @@ namespace BandCareer.Game
             [JsonProperty("capacityMax")] public int CapMax;
             [JsonProperty("scenes")] public string[] Scenes = Array.Empty<string>();
             [JsonProperty("festival")] public bool Festival;
+            [JsonProperty("preview")] public string Preview;
         }
 
         private sealed class Catalogue
@@ -49,13 +50,9 @@ namespace BandCareer.Game
             try
             {
                 if (booking == null) return;
-                var city = CareerApp.World?.City;
-                if (city == null) return;
-                var def = booking.VenueId != null
-                    ? city.Find(booking.VenueId)
-                    : booking.Special?.PlaceId != null ? city.Places?.FirstOrDefault(v => v.Id == booking.Special.PlaceId) : null;
+                var def = Place(booking);
                 if (def == null) return;
-                var entry = Pick(def.Id, def.Capacity, def.Scenes, festival: def.FestivalId != null || (booking.VenueId == null && def.Capacity >= 2000));
+                var entry = Pick(def, booking.VenueId == null);
                 if (entry == null) return;
                 string path = Path.Combine(Folder, entry.FileName);
                 if (System.IO.File.Exists(path)) File = path;
@@ -65,6 +62,58 @@ namespace BandCareer.Game
             {
                 YargLogger.LogWarning($"Band Career venue choice failed: {e.Message}");
             }
+        }
+
+        /// <summary>The place a booking is at: a venue, or a special date's place.</summary>
+        private static VenueDef Place(Booking booking)
+        {
+            var city = CareerApp.World?.City;
+            if (city == null || booking == null) return null;
+            return booking.VenueId != null
+                ? city.Find(booking.VenueId)
+                : booking.Special?.PlaceId != null ? city.Places?.FirstOrDefault(v => v.Id == booking.Special.PlaceId) : null;
+        }
+
+        private static Entry Pick(VenueDef def, bool special) =>
+            Pick(def.Id, def.Capacity, def.Scenes, festival: def.FestivalId != null || (special && def.Capacity >= 2000));
+
+        /// <summary>
+        /// The picture of the room a booking will be played in: the same one the gig loads. Null when there isn't one.
+        /// For the screens; it never throws.
+        /// </summary>
+        public static string Preview(Booking booking)
+        {
+            try
+            {
+                var def = Place(booking);
+                return def == null ? null : Preview(Pick(def, booking.VenueId == null));
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogWarning($"Band Career venue picture failed: {e.Message}");
+                return null;
+            }
+        }
+
+        /// <summary>The picture of the room a venue's gigs are played in, or null.</summary>
+        public static string Preview(VenueDef def)
+        {
+            try
+            {
+                return def == null ? null : Preview(Pick(def, false));
+            }
+            catch (Exception e)
+            {
+                YargLogger.LogWarning($"Band Career venue picture failed: {e.Message}");
+                return null;
+            }
+        }
+
+        private static string Preview(Entry entry)
+        {
+            if (entry == null || string.IsNullOrEmpty(entry.Preview) || Path.GetFileName(entry.Preview) != entry.Preview) return null;
+            string path = Path.Combine(Folder, entry.Preview);
+            return System.IO.File.Exists(path) ? path : null;
         }
 
         private static Entry Pick(string id, int capacity, Dictionary<string, double> scenes, bool festival)

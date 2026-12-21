@@ -112,6 +112,8 @@ namespace BandCareer.Game.UI
         {
             float pad = CareerTheme.PanelPadding, inner = CareerTheme.DetailTextWidth;
             var stack = new CareerStack(panel, pad, 36f, inner);
+            // The room it was played in, unless a story needs the space.
+            if (_gig.CrowdFlow == null && _gig.Guest == null && !_gig.FirstSellOut) stack.Picture(BandCareer.Game.CareerVenues.Preview(Venue), 150f);
             var best = Best;
             if (_recovered) stack.Small("The game closed mid-gig, so it ended there.", CareerTheme.Amber);
             if (best != null)

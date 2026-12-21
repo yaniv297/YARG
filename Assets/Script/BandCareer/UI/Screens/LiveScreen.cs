@@ -280,6 +280,7 @@ namespace BandCareer.Game.UI
         private void ShowGig(CareerStack stack, Booking gig)
         {
             var venue = CareerText.Where(gig);
+            stack.Picture(BandCareer.Game.CareerVenues.Preview(gig), 130f, 18f);
             stack.Eyebrow(CareerApp.LongDate(gig.Date) + " · " + CareerText.DaysAway(gig.Date.DaysSince(CareerApp.State.Today)), CareerTheme.Pink);
             stack.Place(CareerText.WhereName(gig));
             if (_answer != null) stack.Quote(_answer).Space(6f);
@@ -320,6 +321,7 @@ namespace BandCareer.Game.UI
         private static void ShowVenue(CareerStack stack, VenueOutlook outlook)
         {
             var venue = outlook.Venue;
+            stack.Picture(BandCareer.Game.CareerVenues.Preview(venue), 130f, 18f);
             stack.Eyebrow(CareerText.Room(venue)).Place(venue.Name);
             if (outlook.Answer != null && !outlook.Accepts)
             {

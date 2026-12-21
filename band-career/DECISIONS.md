@@ -1067,3 +1067,9 @@ Balance career progression, don't prescribe a trajectory. Possible shapes, none 
   for attention. A good support slot is genuinely valuable early on.
 - T176: an ordinary decent record with some promotion still builds an audience steadily; the cascade is what turns steady growth into
   exceptional growth, never the only way a release pays off. Reliable progress, unpredictable breakthroughs.
+
+## Real acts' fame: real at the start, then the save's own (Yaniv, 2026-12-21)
+
+- Each real act gets a fame rating (0-100, worldwide, plus Britain and the US) from its real-world standing. It is only where the act starts in a save, and a gentle pull after: the world is an alternative one and goes its own way.
+- From then on an act's popularity moves with its own career in that save (releases, breaks, comebacks, splits). A world ranking ("number three in the world") shows the save's live order, not the real one.
+- Each new save shakes the starting fame a little, so two saves don't begin with the same top ten, but a small cult act never starts as the biggest band in the world.

@@ -16,7 +16,8 @@ namespace GigSim
         public List<LibrarySong> Library;
         readonly Dictionary<string, Dictionary<string, double>> _fit = new Dictionary<string, Dictionary<string, double>>();
 
-        public static Rig Load(string root)
+        /// <summary>full: the whole world the game loads (other cities, festivals, borders, flights, road words), for the road.</summary>
+        public static Rig Load(string root, bool full = false)
         {
             root = root ?? FindRoot();
             string data = Path.Combine(root, "Assets", "StreamingAssets", "BandCareer");
@@ -34,9 +35,22 @@ namespace GigSim
                 });
             }
 
-            var world = WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("cities", "london.json"),
-                Read("tuning.json"), Read("song_attributes.json"), library, Read("publications.json"),
-                Read("events.json"), Read("cast.json"), File.Exists(Path.Combine(data, "real_artists.json")) ? Read("real_artists.json") : null);
+            string Maybe(string f) => File.Exists(Path.Combine(data, f)) ? Read(f) : null;
+            var world = !full
+                ? WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("cities", "london.json"),
+                    Read("tuning.json"), Read("song_attributes.json"), library, Read("publications.json"),
+                    Read("events.json"), Read("cast.json"), Maybe("real_artists.json"))
+                : WorldLoader.Load(Read("attributes.json"), Read("scenes.json"), Read("cities", "london.json"),
+                    Read("tuning.json"), Read("song_attributes.json"), library, Read("publications.json"),
+                    Read("events.json"), Read("cast.json"), Maybe("real_artists.json"), Maybe("review_quotes.json"), Maybe("world_songs.json"),
+                    Directory.GetFiles(Path.Combine(data, "cities"), "*.json").Where(f => Path.GetFileName(f) != "london.json").OrderBy(f => f).Select(File.ReadAllText).ToList());
+            if (full)
+            {
+                world.RoadLines = RoadOfferLines.Parse(Maybe("road_offers.json"));
+                world.SetFestivals(FestivalFile.Parse(Maybe("festivals.json")));
+                world.Borders = BordersData.Parse(Maybe("borders.json"));
+                world.Flights = FlightData.Parse(Maybe("flights.json"));
+            }
             var rig = new Rig { World = world, Career = new Career(world), Library = library };
             foreach (var s in library)
             {

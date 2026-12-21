@@ -476,11 +476,19 @@ namespace GigSim
 
         // ---- one career ----
 
-        static Run Play(Rig rig, string scene, string strategy, int seed, int years, double pct)
+        /// <summary>A career as Play runs it, with something set on the band first (RoadCmd: what it does on the road).</summary>
+        internal static (Player p, int gigs) PlayWith(Rig rig, string scene, string strategy, int seed, int years, double pct, Action<Player> setup)
+        {
+            var r = Play(rig, scene, strategy, seed, years, pct, setup);
+            return (r.P, r.GigsPlayed);
+        }
+
+        static Run Play(Rig rig, string scene, string strategy, int seed, int years, double pct, Action<Player> setup = null)
         {
             var ranked = IsQ7(strategy) ? ApproachLibrary(rig, strategy, scene, out scene) : rig.TopFit(scene, rig.Library.Count);
             var songs = rig.Career.StartingSongs(ranked.Skip(SongSkip).ToList(), FewHands ? 12 : 40).ToList(); // T53: one song per artist
             var p = new Player(rig, (ulong) seed, songs);
+            setup?.Invoke(p);
             p.RehearseToMastery(songs.Select(x => x.Key), pct);
             var run = new Run { Scene = scene, Home = scene, Strategy = strategy, Seed = seed, P = p };
             var opts = new SetOpts { Pct = pct, Sim = FewHands };

@@ -325,8 +325,11 @@ namespace GigSim
         {
             var o = C.Continue(S);
             OnContinue?.Invoke(o.State, o.Value);
-            return o.State;
+            return AfterStep == null ? o.State : AfterStep(this, o.State);
         }
+
+        /// <summary>Called after every Continue with the new state; returns the state to go on with (the road: offers, tours). Null: nothing.</summary>
+        public Func<Player, CareerState, CareerState> AfterStep;
 
         public void ContinueToGig()
         {

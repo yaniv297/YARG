@@ -33,6 +33,10 @@ namespace GigSim
   money     [--scenes indie,punk] [--strategies frequent,debut] [--seeds 2] [--years 2] [--gigs weekly] [--promoter auto|never|always]
             MONEY: cash each quarter, income and spending by kind per year, gigs by deal (self-promoted vs promoter-backed).
 
+  road      [--scenes indie,punk,metal] [--policies home,offers,uk,europe,america,festivals,all] [--releases frequent] [--years 8] [--seeds 8]
+            [--out band-career/reports/roadsim.md]  The road (S5): careers that take road offers, tour the UK, Europe and America,
+            apply to festivals and ask acts. Fans at home and away, money, tours and what they made, offers, festival sets, firsts.
+
 All commands take --root <repo> (default: found from the binary) and are deterministic.
 Every band books halls with --promoter auto (default: promoter-backed when a night could cost more than half its money), never or always (T143).";
 
@@ -42,7 +46,7 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
             try
             {
                 var a = Args.Parse(argv);
-                var rig = Rig.Load(a.Get("root", null));
+                var rig = Rig.Load(a.Get("root", null), argv[0] == "road");
                 Player.PromoterMode = a.Get("promoter", "auto"); // T143: auto, never, always
                 Player.RecordPromo = double.Parse(a.Get("recpromo", "-1"), System.Globalization.CultureInfo.InvariantCulture); // T131
                 Player.Channel = a.Get("channel", "sensible");
@@ -61,6 +65,7 @@ Every band books halls with --promoter auto (default: promoter-backed when a nig
                     case "records": return RecordsCmd.Run(rig, a);
                     case "money": return CareerCmd.Money_(rig, a);
                     case "life": return CareerCmd.Life(rig, a);
+                    case "road": return RoadCmd.Run(rig, a);
                     default: Console.Error.WriteLine("unknown command " + argv[0]); Console.WriteLine(Usage); return 2;
                 }
             }

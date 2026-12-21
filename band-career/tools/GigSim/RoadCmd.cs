@@ -283,9 +283,12 @@ namespace GigSim
             t.LastWeek = s.Today.Day / 7;
             bool all = policy == "all";
 
-            // Offers: the home policy turns every one down; everything else says yes.
+            // Offers: the home and solo policies turn every one down; everything else says yes. solo-europe and solo-america
+            // tour as europe and america do, but go abroad on their own (T170: a first tour in a land really is a first visit).
+            bool solo = policy.StartsWith("solo-");
+            if (solo) policy = policy.Substring(5);
             foreach (var o in c.OpenRoadOffers(s).ToList())
-                s = policy == "home" ? c.DeclineRoadOffer(s, o.Id).State : c.AcceptRoadOffer(s, o.Id).State;
+                s = policy == "home" || solo ? c.DeclineRoadOffer(s, o.Id).State : c.AcceptRoadOffer(s, o.Id).State;
             if (policy == "home" || policy == "offers") return s;
 
             int day = s.Today.Day;

@@ -299,13 +299,17 @@ namespace BandCareer.Game.UI
         private static void ShowPlayed(CareerStack stack, GigRecord gig)
         {
             var venue = CareerApp.World.City.Venue(gig.VenueId);
+            bool picture = venue != null && BandCareer.Game.CareerVenues.Preview(venue) != null;
+            if (picture) stack.Picture(BandCareer.Game.CareerVenues.Preview(venue), 130f, 18f);
             stack.Eyebrow(CareerText.DateAndYear(gig.Date), CareerTheme.Pink).Place(venue?.Name ?? "A gig");
-            stack.Fact("Attendance", CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity) + (gig.SoldOut ? " · sold out" : ""));
-            stack.Fact("Money", CareerApp.Money(gig.Fee + gig.Merch - gig.Costs));
+            if (gig.SoldOut) stack.Chips(new[] { ("Sold out", CareerTheme.Pink) });
+            stack.Crowd("Crowd", CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity), gig.Capacity, gig.Attendance, 0, 0, CareerTheme.Cyan);
+            int made = gig.Fee + gig.Merch - gig.Costs;
+            stack.Fact("The night made", CareerApp.Money(made), made < 0 ? CareerTheme.Amber : CareerTheme.Green);
             if (gig.CutShort) stack.Fact("How it ended", "Cut short");
             stack.Space(10f).Heading("The set");
             // As many as the panel has room for. The report has them all.
-            int most = gig.CutShort ? 9 : 10, played = Enumerable.Range(0, gig.SongKeys.Count).Count(i => i >= gig.Outcomes.Count || gig.Outcomes[i] != SlotOutcome.NotReached);
+            int most = (gig.CutShort ? 9 : 10) - (picture ? 4 : 0), played = Enumerable.Range(0, gig.SongKeys.Count).Count(i => i >= gig.Outcomes.Count || gig.Outcomes[i] != SlotOutcome.NotReached);
             if (played > most) most--;
             for (int i = 0, shown = 0; i < gig.SongKeys.Count && shown < most; i++)
             {

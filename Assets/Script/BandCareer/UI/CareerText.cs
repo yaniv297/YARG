@@ -135,6 +135,18 @@ namespace BandCareer.Game.UI
             stack.Fact("The most it can cost", estimate.MaxLoss > 0 ? CareerApp.Money(estimate.MaxLoss) : "Nothing");
         }
 
+        /// <summary>A night's estimate as three bars: who comes, how full it should be, and where the money should land.</summary>
+        public static void EstimateBars(CareerStack stack, GigEstimate estimate, VenueDef venue)
+        {
+            var scenes = venue.Scenes.Where(x => x.Value > 0).OrderByDescending(x => x.Value).ToList();
+            if (scenes.Count > 0) stack.Parts("Who comes", WhoComes(venue), scenes.Select(x => (x.Value, CareerWho.Genre(x.Key))));
+            stack.Crowd("Expected crowd", CrowdOf(estimate.ExpectedAttendance, venue.Capacity), venue.Capacity, estimate.ExpectedAttendance,
+                estimate.AttendanceLow, estimate.AttendanceHigh, CareerTheme.Cyan);
+            stack.Money("The night's money", Profit(estimate.Expected), -estimate.MaxLoss, estimate.Expected, estimate.SoldOut,
+                "costs " + CareerApp.Money(estimate.MaxLoss) + " at most", "sold out: " + Profit(estimate.SoldOut));
+            stack.Fact("Deal", Deal(estimate.Deal));
+        }
+
         /// <summary>"98.2%"</summary>
         public static string Percent(double share) => (share * 100).ToString(share >= 0.9995 ? "0" : "0.#", CultureInfo.InvariantCulture) + "%";
 

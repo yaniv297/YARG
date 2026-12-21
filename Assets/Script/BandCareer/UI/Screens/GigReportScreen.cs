@@ -78,6 +78,8 @@ namespace BandCareer.Game.UI
                     Key = slot.SongKey, Title = slot.Position + ".  " + _text.Songs[i].Title, Sub = Performance(slot), Right = Sentence(_text.Songs[i].Words),
                     RightColor = slot.Reaction == null ? CareerTheme.Muted : CareerTheme.Text,
                     Tag = best ? "Best" : null, TagColor = CareerTheme.Green,
+                    Chips = Chips(slot),
+                    Art = () => CareerSongArt.Of(slot.SongKey),
                 });
             }
 
@@ -112,8 +114,6 @@ namespace BandCareer.Game.UI
         {
             float pad = CareerTheme.PanelPadding, inner = CareerTheme.DetailTextWidth;
             var stack = new CareerStack(panel, pad, 36f, inner);
-            // The room it was played in, unless a story needs the space.
-            if (_gig.CrowdFlow == null && _gig.Guest == null && !_gig.FirstSellOut) stack.Picture(BandCareer.Game.CareerVenues.Preview(Venue), 150f);
             var best = Best;
             if (_recovered) stack.Small("The game closed mid-gig, so it ended there.", CareerTheme.Amber);
             if (best != null)
@@ -165,13 +165,23 @@ namespace BandCareer.Game.UI
 
         private void BuildFigures(RectTransform body)
         {
+            // The room it was played in, darkened, behind the night's figures.
+            float wide = CareerTheme.Width - 2f * CareerTheme.Margin;
+            var hero = CareerPictures.Draw(body, BandCareer.Game.CareerVenues.Preview(Venue), 0f, -6f, wide, TopHeight - 12f, 0f, CareerTheme.PanelRadius);
+            if (hero != null)
+            {
+                var shade = CareerTheme.Background;
+                shade.a = 0.68f;
+                Ui.Box(hero.transform.parent, "Shade", shade).rectTransform.Fill();
+            }
+
             float x = 24f;
             void Figure(string label, string value, Color color)
             {
-                Ui.Text(body, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(x, 0f, 400f, 28f);
+                Ui.Text(body, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Eyebrow).rectTransform.Place(x, 4f, 400f, 28f);
                 var text = Ui.Text(body, "Value", value, new TextStyle("Barlow-Bold", 80f), color);
                 float width = Ui.WidthOf(text) + 8f;
-                text.rectTransform.Place(x, 24f, width, 96f);
+                text.rectTransform.Place(x, 22f, width, 96f);
                 x += Mathf.Max(width, 190f) + 60f;
             }
 
@@ -182,12 +192,14 @@ namespace BandCareer.Game.UI
 
             if (!_gig.Crowd.SoldOut) return;
             float right = CareerTheme.Width - 2f * CareerTheme.Margin;
-            var badge = Ui.Box(body, "SoldOut", CareerTheme.Pink, 8f).rectTransform;
-            badge.Place(right - 210f, 2f, 210f, 46f);
-            Ui.Text(badge, "Text", "Sold out", CareerTheme.EyebrowStyle, Color.black, TextAlignmentOptions.Center).rectTransform.Fill();
+            // A stamp, set slightly askew.
+            var badge = Ui.Outline(body, "SoldOut", CareerTheme.Pink, 8f, 3).rectTransform;
+            badge.Place(right - 250f, 8f, 230f, 54f);
+            badge.localRotation = Quaternion.Euler(0f, 0f, 6f);
+            Ui.Text(badge, "Text", "Sold out", new TextStyle("Barlow-Bold", 30f, 10f, true), CareerTheme.Pink, TextAlignmentOptions.Center).rectTransform.Fill();
             if (_gig.Crowd.TurnedAway > 0)
                 Ui.Text(body, "TurnedAway", CareerText.Number(_gig.Crowd.TurnedAway) + " turned away at the door", CareerTheme.Small, CareerTheme.Text, TextAlignmentOptions.TopRight)
-                    .rectTransform.Place(right - 500f, 54f, 500f, 34f);
+                    .rectTransform.Place(right - 520f, 74f, 500f, 34f);
         }
 
         private string Performance(GigSlotResult slot)
@@ -200,12 +212,11 @@ namespace BandCareer.Game.UI
                     break;
                 case SlotOutcome.Rough: text = "Fell apart on the way"; break;
                 case SlotOutcome.Slowed: text = "Slowed down"; break;
-                case SlotOutcome.Simulated: return "Simulated";
+                case SlotOutcome.Simulated: return CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var sim) ? sim.Song.Artist : "Simulated";
                 case SlotOutcome.Skipped: return "Skipped";
                 default: return "Not played";
             }
 
-            if (slot.Debuted) text += " · live debut";
             // A mastered song stays mastered, so more points mean nothing. Only tonight can the points before the gig be told.
             if (_justPlayed && slot.MasteryGained > 0 && CareerApp.State.Repertoire.TryGetValue(slot.SongKey, out var entry))
             {
@@ -215,6 +226,15 @@ namespace BandCareer.Game.UI
             }
 
             return text;
+        }
+
+        /// <summary>The labels beside a song: it was simulated, or played live for the first time.</summary>
+        private static List<(string, Color)> Chips(GigSlotResult slot)
+        {
+            var chips = new List<(string, Color)>();
+            if (slot.Debuted) chips.Add(("Live debut", CareerTheme.LiveColor));
+            if (slot.Performance.Outcome == SlotOutcome.Simulated) chips.Add(("Simulated", CareerTheme.Muted));
+            return chips.Count == 0 ? null : chips;
         }
 
         private static string Sentence(string words) => string.IsNullOrEmpty(words) ? "" : char.ToUpper(words[0], CultureInfo.InvariantCulture) + words.Substring(1);

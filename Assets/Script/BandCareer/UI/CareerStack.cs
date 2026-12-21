@@ -101,6 +101,104 @@ namespace BandCareer.Game.UI
             return this;
         }
 
+        /// <summary>A short line with its icon in front, for a rule or a fact told once.</summary>
+        public CareerStack Icon(Glyph glyph, string text, Color? color = null)
+        {
+            CareerIcons.Draw(_parent, glyph, _x, Y + 2f, 30f);
+            var tmp = Ui.Text(_parent, "Text", text, CareerTheme.Body, color ?? CareerTheme.Text, TextAlignmentOptions.TopLeft, true);
+            float height = Ui.HeightOf(tmp, _width - 46f) + 2f;
+            tmp.rectTransform.Place(_x + 46f, Y, _width - 46f, height);
+            Y += Mathf.Max(height, 34f) + 10f;
+            return this;
+        }
+
+        /// <summary>A box across the stack's width for something drawn into it (a map), moved past.</summary>
+        public RectTransform Box(float height, float after = 20f)
+        {
+            var box = Ui.Rect(_parent, "Box");
+            box.Place(_x, Y, _width, height);
+            Y += height + after;
+            return box;
+        }
+
+        private void Label(string label, string value, Color color)
+        {
+            Ui.Text(_parent, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(_x, Y + 6f, _width * 0.45f, 28f);
+            var text = Ui.Text(_parent, "Value", value, CareerTheme.Heading, color, TextAlignmentOptions.TopRight);
+            text.rectTransform.Place(_x + _width * 0.3f, Y, _width * 0.7f, 38f);
+            while (Ui.WidthOf(text) > _width * 0.7f && text.fontSize > 22f) text.fontSize -= 1f;
+            Y += 44f;
+        }
+
+        /// <summary>One bar split into parts, each its share of the whole in its colour (who comes to a venue, by music).</summary>
+        public CareerStack Parts(string label, string value, System.Collections.Generic.IEnumerable<(double Share, Color Color)> parts)
+        {
+            Label(label, value, CareerTheme.Text);
+            var list = new System.Collections.Generic.List<(double Share, Color Color)>(parts);
+            double all = 0;
+            foreach (var p in list) all += System.Math.Max(0, p.Share);
+            float at = _x;
+            if (all > 0)
+            {
+                foreach (var (share, color) in list)
+                {
+                    float w = (float) (_width * System.Math.Max(0, share) / all);
+                    if (w >= 3f) Ui.Box(_parent, "Part", color, 3f).rectTransform.Place(at, Y, w - 3f, 12f);
+                    at += w;
+                }
+            }
+
+            Y += 34f;
+            return this;
+        }
+
+        /// <summary>
+        /// How many it holds as a track, the likely range of a crowd shaded on it and the expected crowd filled: "about 425 of 800"
+        /// seen, not read.
+        /// </summary>
+        public CareerStack Crowd(string label, string value, int capacity, int expected, int low, int high, Color color)
+        {
+            Label(label, value, color);
+            float Of(int n) => capacity <= 0 ? 0f : Mathf.Clamp01(n / (float) capacity) * _width;
+            Ui.Box(_parent, "Holds", CareerTheme.PanelEdge, 5f).rectTransform.Place(_x, Y, _width, 12f);
+            var range = color;
+            range.a = 0.3f;
+            if (high > low) Ui.Box(_parent, "Likely", range, 5f).rectTransform.Place(_x + Of(low), Y, Mathf.Max(12f, Of(high) - Of(low)), 12f);
+            Ui.Box(_parent, "Expected", color, 5f).rectTransform.Place(_x, Y, Mathf.Max(12f, Of(expected)), 12f);
+            Y += 34f;
+            return this;
+        }
+
+        /// <summary>
+        /// A night's money as a line from the most it can cost (red end) to everything sold (green end), with a mark where it's
+        /// expected to land and nothing in between marked at zero.
+        /// </summary>
+        public CareerStack Money(string label, string value, int worst, int expected, int best, string worstText = null, string bestText = null)
+        {
+            var color = expected < 0 ? CareerTheme.Amber : CareerTheme.Green;
+            Label(label, value, color);
+            int from = System.Math.Min(worst, 0), to = System.Math.Max(best, 1);
+            float At(int n) => _x + _width * (n - from) / (float) (to - from);
+            var red = CareerTheme.Red;
+            red.a = 0.45f;
+            var green = CareerTheme.Green;
+            green.a = 0.45f;
+            float zero = At(0);
+            if (zero > _x + 1f) Ui.Box(_parent, "Loss", red, 5f).rectTransform.Place(_x, Y + 2f, zero - _x, 8f);
+            if (zero < _x + _width - 1f) Ui.Box(_parent, "Gain", green, 5f).rectTransform.Place(zero, Y + 2f, _x + _width - zero, 8f);
+            Ui.Box(_parent, "Zero", CareerTheme.Text).rectTransform.Place(zero - 1f, Y - 4f, 2f, 20f);
+            float mark = Mathf.Clamp(At(expected), _x + 9f, _x + _width - 9f);
+            var dot = Ui.Box(_parent, "Expected", color, 9f);
+            dot.rectTransform.Place(mark - 9f, Y - 3f, 18f, 18f);
+            Ui.Outline(dot.transform, "Edge", CareerTheme.Background, 9f, 3).rectTransform.Fill();
+            Y += 22f;
+            if (worst < 0) Ui.Text(_parent, "Worst", worstText ?? "-" + CareerApp.Money(-worst), CareerTheme.Small, CareerTheme.Muted).rectTransform.Place(_x, Y, _width * 0.5f, 30f);
+            Ui.Text(_parent, "Best", bestText ?? (best > 0 ? "+" : "") + CareerApp.Money(best) + " sold out", CareerTheme.Small, CareerTheme.Muted, TextAlignmentOptions.TopRight)
+                .rectTransform.Place(_x + _width * 0.4f, Y, _width * 0.6f, 30f);
+            Y += 40f;
+            return this;
+        }
+
         /// <summary>A gig in bars: how full it was, how it went down, the fans it won and what it made.</summary>
         public CareerStack Night(BandCareer.Sim.GigRecord gig)
         {

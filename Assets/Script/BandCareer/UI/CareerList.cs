@@ -21,6 +21,8 @@ namespace BandCareer.Game.UI
         public Color? TitleColor;
         public Color? RightColor;
         public Color? TagColor;
+        /// <summary>More labels left of <see cref="Tag"/>, each in its colour ("LIVE DEBUT", "SIMULATED").</summary>
+        public List<(string Text, Color Color)> Chips;
         /// <summary>A bar under <see cref="Right"/>, 0 to 1, on a tall row.</summary>
         public float? Meter;
         public Color MeterColor;
@@ -74,6 +76,7 @@ namespace BandCareer.Game.UI
             public RectTransform Spark;
             public readonly List<Image> Bars = new List<Image>();
             public readonly List<Image> Steps = new List<Image>();
+            public readonly List<(Image Box, TextMeshProUGUI Text)> Chips = new List<(Image, TextMeshProUGUI)>();
             public TextMeshProUGUI Title, Sub, Middle, Right, Tag;
             public List<TextMeshProUGUI> Acts = new List<TextMeshProUGUI>();
             public int Index;
@@ -442,6 +445,30 @@ namespace BandCareer.Game.UI
                 float w = Ui.WidthOf(row.Tag) + 24f;
                 row.TagBox.rectTransform.Place(free - w, (item.Height - 34f) / 2f, w, 34f);
                 free -= w + 20f;
+            }
+
+            int chips = item.IsHeading || item.Chips == null ? 0 : item.Chips.Count;
+            while (row.Chips.Count < chips)
+            {
+                var box = Ui.Outline(row.Root, "Chip", CareerTheme.Muted, 6f);
+                var label = Ui.Text(box.transform, "Text", "", CareerTheme.Tag, CareerTheme.Muted, TextAlignmentOptions.Center);
+                label.rectTransform.Fill();
+                row.Chips.Add((box, label));
+            }
+
+            for (int c = 0; c < row.Chips.Count; c++)
+            {
+                var (box, label) = row.Chips[c];
+                box.gameObject.SetActive(c < chips);
+                if (c >= chips) continue;
+                var (text, chipColor) = item.Chips[c];
+                label.text = text;
+                var color = bright ? CareerTheme.Bright : chipColor;
+                label.color = color;
+                box.color = color;
+                float w = Ui.WidthOf(label) + 24f;
+                box.rectTransform.Place(free - w, (item.Height - 34f) / 2f, w, 34f);
+                free -= w + 12f;
             }
 
             bool hasSub = !item.IsHeading && !string.IsNullOrEmpty(item.Sub);

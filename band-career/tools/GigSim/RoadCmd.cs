@@ -29,6 +29,7 @@ namespace GigSim
             public double SupUk, SupUkYes, SupUs, SupUsYes, Invites, Fests, Asks, AsksYes, Standing;
             public List<double> TourMoney;
             public string FirstAbroadYear, FirstUsYear;
+            public Dictionary<string, double> ByKind;
         }
 
         static Result Summarize(Rig rig, string sc, string po, int sd, Player p, Track t)
@@ -56,6 +57,7 @@ namespace GigSim
                 Asks = s.ActAsks.Count, AsksYes = s.ActAsks.Count(x => x.Yes),
                 Standing = s.LiveStanding.Count == 0 ? 0 : s.LiveStanding.Values.Max() * 100,
                 FirstAbroadYear = t.FirstAbroadYear, FirstUsYear = t.FirstUsYear,
+                ByKind = s.Ledger.GroupBy(e => e.Kind).ToDictionary(g => g.Key, g => (double) g.Sum(e => (long) e.Amount)),
             };
         }
 
@@ -96,6 +98,19 @@ namespace GigSim
                         var rs = results.Where(r => r != null && r.Scene == sc && r.Policy == po).ToList();
                         sb.AppendLine("| " + po + " | " + string.Join(" | ", Row(rs)) + " |");
                     }
+                }
+
+                // Where the money came from and went: the whole career, median per kind over scenes and seeds, by policy.
+                var kinds = results.Where(r => r != null).SelectMany(r => r.ByKind.Keys).Distinct().OrderBy(k => k, StringComparer.Ordinal).ToList();
+                sb.AppendLine();
+                sb.AppendLine("## Money by kind (whole career, median over scenes and seeds)");
+                sb.AppendLine();
+                sb.AppendLine("| policy | " + string.Join(" | ", kinds) + " |");
+                sb.AppendLine("|---|" + string.Concat(kinds.Select(_ => "---|")));
+                foreach (var po in policies)
+                {
+                    var rs = results.Where(r => r != null && r.Policy == po).ToList();
+                    sb.AppendLine("| " + po + " | " + string.Join(" | ", kinds.Select(k => rs.Count == 0 ? "-" : Med(rs.Select(r => r.ByKind.TryGetValue(k, out var v) ? v : 0)))) + " |");
                 }
                 return sb.ToString();
             }

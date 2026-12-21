@@ -20,6 +20,16 @@ namespace GigSim
             // When each plan is next due (RoadSim 12-21: these were exact days, which a Continue that jumps past them missed).
             public int LastWeek = -1, NextUk = 28, NextEurope = 364 + 140, NextUs = 728 + 210, NextAsk = 28, FestYear = -1;
             public string FirstAbroadYear = "-", FirstUsYear = "-";
+            // Progression (12-21): the band at the end of each year, and when its first offer abroad and in America came.
+            public List<(double fans, double away, double funds)> Years = new List<(double, double, double)>();
+            public Offer1 FirstAbroadOffer, FirstUsOffer;
+        }
+
+        /// <summary>The band when an offer first came: the year (fraction), what kind, its fans in all and in that place, its best record so far.</summary>
+        sealed class Offer1
+        {
+            public double Year, Fans, There, BestReview, BestPeak;
+            public string Kind;
         }
 
         /// <summary>The numbers the report needs from one finished career; the career itself is let go at once (memory).</summary>
@@ -34,7 +44,11 @@ namespace GigSim
             public string FirstAbroadYear, FirstUsYear;
             public Dictionary<string, double> ByKind;
             /// <summary>T175: achievement id -> the career year it was earned in.</summary>
-            public Dictionary<string, int> Earned;
+            public Dictionary<string, double> Earned;
+            public List<(double fans, double away, double funds)> Years;
+            public Offer1 FirstAbroadOffer, FirstUsOffer;
+            public Dictionary<string, int> Stages;
+            public double RecordsAfterPromo;
         }
 
         static Result Summarize(Rig rig, string sc, string po, int sd, Player p, Track t)
@@ -77,7 +91,10 @@ namespace GigSim
                 Records = s.Ledger.Where(e => e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales || e.Kind == LedgerKinds.Recording).Sum(e => (double) e.Amount),
                 WorstTour = s.Tours.Where(x => x.Summed && !x.Name.StartsWith("Supporting")).Select(x => (double) c.TourSummary(s, x.Id).Money).DefaultIfEmpty(double.NaN).Min(),
                 ByKind = s.Ledger.GroupBy(e => e.Kind).ToDictionary(g => g.Key, g => (double) g.Sum(e => (long) e.Amount)),
-                Earned = (s.Achievements?.Earned ?? new List<EarnedAchievement>()).ToDictionary(e => e.Id, e => e.Date.DaysSince(s.StartedOn) / 365 + 1),
+                Earned = (s.Achievements?.Earned ?? new List<EarnedAchievement>()).ToDictionary(e => e.Id, e => e.Date.DaysSince(s.StartedOn) / 365.25),
+                Years = t.Years, FirstAbroadOffer = t.FirstAbroadOffer, FirstUsOffer = t.FirstUsOffer,
+                Stages = s.FestivalHistory.GroupBy(h => w.Festival(h.FestivalId)?.Stage(h.StageId)?.Kind ?? "?").ToDictionary(g => g.Key, g => g.Count()),
+                RecordsAfterPromo = s.Ledger.Where(e => e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales || e.Kind == LedgerKinds.Recording || e.Kind == LedgerKinds.Promotion).Sum(e => (double) e.Amount),
             };
         }
 
@@ -97,7 +114,7 @@ namespace GigSim
         {
             ["touring"] = new Persona { Releases = "c-24m", Road = "all", Setup = p => { p.GapDays = 4; p.BookingStyle = "ambitious"; p.ProShare = 0; p.PromoPerFan = 0.3; p.RecordPromo = 0.03; p.ShowPromo = 0.05; } },
             ["studio"] = new Persona { Releases = "every18", Road = "offers", Setup = p => { p.GapDays = 14; p.BookingStyle = "conservative"; p.ProShare = 0.8; p.PromoPerFan = 1.0; p.RecordPromo = 0.15; p.ShowPromo = 0; } },
-            ["commercial"] = new Persona { Releases = "q7-commercial", Road = "festivals", Setup = p => { p.GapDays = 7; p.BookingStyle = "ambitious"; p.ProShare = 0.5; p.PromoPerFan = 2.0; p.RecordPromo = 0.25; p.Smart = true; p.ShowPromo = 0.1; } },
+            ["commercial"] = new Persona { Releases = "q7-catchy", Road = "festivals", Setup = p => { p.GapDays = 7; p.BookingStyle = "ambitious"; p.ProShare = 0.5; p.PromoPerFan = 2.0; p.RecordPromo = 0.25; p.Smart = true; p.ShowPromo = 0.1; } },
             ["adventurous"] = new Persona { Releases = "a-reinvention", Road = "europe", Setup = p => { p.GapDays = 10; p.BookingStyle = "balanced"; p.ProShare = 0.4; p.PromoPerFan = 0.7; p.RecordPromo = 0.08; p.ShowPromo = 0.02; } },
             ["cautious"] = new Persona { Releases = "every18", Road = "offers", Setup = p => { p.GapDays = 10; p.BookingStyle = "conservative"; p.PromoterMode = "always"; p.ProShare = 0.1; p.PromoPerFan = 0.3; p.RecordPromo = 0.02; p.ShowPromo = 0; } },
             ["parttime"] = new Persona { Releases = "a-inconsistent", Road = "home", Setup = p => { p.GigPattern = "monthly"; p.BookingStyle = "conservative"; p.ProShare = 0.1; p.PromoPerFan = 0.3; p.RecordPromo = 0.03; p.ShowPromo = 0; } },
@@ -185,16 +202,16 @@ namespace GigSim
                 sb.AppendLine("Per policy over scenes and seeds: median net a night (fee + merch - costs) at home and away in the last two years; median live and record money");
                 sb.AppendLine("over the career (records = streaming + direct sales - recording); careers where records made more than the road; the worst own tour and how many lost money.");
                 sb.AppendLine();
-                sb.AppendLine("| policy | night home | night away | live | records | records > live | worst tour | tours that lost | tours 20%+ under forecast | 20%+ over | first tour in a land: 20%+ under | over |");
-                sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|");
+                sb.AppendLine("| policy | night home | night away | live | records | records > live | records after promotion | still > live | worst tour | tours that lost | tours 20%+ under forecast | 20%+ over | first tour in a land: 20%+ under | over |");
+                sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
                 foreach (var po in policies)
                 {
                     var rs = results.Where(r => r != null && r.Policy == po).ToList();
-                    if (rs.Count == 0) { sb.AppendLine("| " + po + " | - | - | - | - | - | - | - | - | - | - | - |"); continue; }
+                    if (rs.Count == 0) { sb.AppendLine("| " + po + " | - | - | - | - | - | - | - | - | - | - | - | - | - |"); continue; }
                     var away = rs.Where(r => !double.IsNaN(r.NetAway)).ToList();
                     var worst = rs.Where(r => !double.IsNaN(r.WorstTour)).ToList();
                     sb.AppendLine("| " + po + " | " + Med(rs.Select(r => r.NetHome)) + " | " + (away.Count == 0 ? "-" : Med(away.Select(r => r.NetAway))) + " | " + Med(rs.Select(r => r.Live)) + " | " + Med(rs.Select(r => r.Records))
-                                  + " | " + rs.Count(r => r.Records > r.Live) + "/" + rs.Count + " | " + (worst.Count == 0 ? "-" : Med(new[] { worst.Min(r => r.WorstTour) })) + " | "
+                                  + " | " + rs.Count(r => r.Records > r.Live) + "/" + rs.Count + " | " + Med(rs.Select(r => r.RecordsAfterPromo)) + " | " + rs.Count(r => r.RecordsAfterPromo > r.Live) + "/" + rs.Count + " | " + (worst.Count == 0 ? "-" : Med(new[] { worst.Min(r => r.WorstTour) })) + " | "
                                   + rs.Sum(r => r.TourMoney.Count(m => m < 0)) + "/" + rs.Sum(r => r.TourMoney.Count) + " | "
                                   + rs.Sum(r => r.TourVsForecast.Count(v => v < 0.8)) + "/" + rs.Sum(r => r.TourVsForecast.Count) + " | " + rs.Sum(r => r.TourVsForecast.Count(v => v > 1.2))
                                   + " | " + rs.Sum(r => r.FirstVsForecast.Count(v => v < 0.8)) + "/" + rs.Sum(r => r.FirstVsForecast.Count) + " | " + rs.Sum(r => r.FirstVsForecast.Count(v => v > 1.2)) + " |");
@@ -210,6 +227,8 @@ namespace GigSim
                     var rs = results.Where(r => r != null && r.Policy == po).ToList();
                     sb.AppendLine("| " + po + " | " + string.Join(" | ", kinds.Select(k => rs.Count == 0 ? "-" : Med(rs.Select(r => r.ByKind.TryGetValue(k, out var v) ? v : 0)))) + " |");
                 }
+
+                Progression(sb, results.Where(r => r != null).ToList(), policies);
 
                 // T175: who earns what. Share of careers per policy, and the median career year it came in.
                 var defs = rig.World.Achievements;
@@ -307,6 +326,24 @@ namespace GigSim
 
             if (s.Today.Day / 7 == t.LastWeek) return s; // once a week, whichever day the week's first step lands on
             t.LastWeek = s.Today.Day / 7;
+            int yearsDone = s.Today.DaysSince(s.StartedOn) / 364;
+            while (t.Years.Count < yearsDone)
+                t.Years.Add((BandStatus.Fans(s), s.FansAway.Values.Sum(d => d.Values.Sum()), s.Funds));
+            foreach (var o in s.RoadOffers.Where(o => o.Dates.Count > 0))
+            {
+                var city = w.Where(w.City.Find(o.Dates[0].VenueId));
+                bool us = city?.Country == "US";
+                if (!w.Abroad(city) || (t.FirstAbroadOffer != null && (!us || t.FirstUsOffer != null))) continue;
+                var first = new Offer1
+                {
+                    Year = o.Offered.DaysSince(s.StartedOn) / 365.25, Kind = o.Kind, Fans = BandStatus.Fans(s),
+                    There = s.FansAway.Where(kv => w.AllCities.FirstOrDefault(x => x.Id == kv.Key) is CityDef cc && w.Abroad(cc) && w.LandOf(cc) == w.LandOf(city)).Sum(kv => kv.Value.Values.Sum()),
+                    BestReview = s.Press.Values.SelectMany(p => p.Reviews).Any() ? s.Press.Values.SelectMany(p => p.Reviews).Max(r => r.Verdict) : 0,
+                    BestPeak = s.Recordings.Select(r => r.PeakPopularity).DefaultIfEmpty(0).Max(),
+                };
+                if (t.FirstAbroadOffer == null) t.FirstAbroadOffer = first;
+                if (us && t.FirstUsOffer == null) t.FirstUsOffer = first;
+            }
             bool all = policy == "all";
 
             // Offers: the home and solo policies turn every one down; everything else says yes. solo-europe and solo-america
@@ -409,6 +446,98 @@ namespace GigSim
             }
 
             return s;
+        }
+
+        /// <summary>Progression (12-21): how fast a band gets where it gets, and what it looked like when the world abroad first called.</summary>
+        static void Progression(StringBuilder sb, List<Result> all, string[] policies)
+        {
+            string F(double v) => double.IsNaN(v) ? "-" : v.ToString("0.0", CultureInfo.InvariantCulture);
+            double MedD(IEnumerable<double> xs) { var l = xs.OrderBy(x => x).ToList(); return l.Count == 0 ? double.NaN : l[l.Count / 2]; }
+            int years = all.Count == 0 ? 0 : all.Max(r => r.Years.Count);
+
+            sb.AppendLine();
+            sb.AppendLine("## Progression: fans at the end of each year (median)");
+            sb.AppendLine();
+            sb.AppendLine("| policy | " + string.Join(" | ", Enumerable.Range(1, years).Select(y => "y" + y)) + " |");
+            sb.AppendLine("|---|" + string.Concat(Enumerable.Range(1, years).Select(_ => "---|")));
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                sb.AppendLine("| " + po + " | " + string.Join(" | ", Enumerable.Range(0, years).Select(y => Med(rs.Where(r => r.Years.Count > y).Select(r => r.Years[y].fans)))) + " |");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("## Progression: money at the end of each year (median)");
+            sb.AppendLine();
+            sb.AppendLine("| policy | " + string.Join(" | ", Enumerable.Range(1, years).Select(y => "y" + y)) + " |");
+            sb.AppendLine("|---|" + string.Concat(Enumerable.Range(1, years).Select(_ => "---|")));
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                sb.AppendLine("| " + po + " | " + string.Join(" | ", Enumerable.Range(0, years).Select(y => Med(rs.Where(r => r.Years.Count > y).Select(r => r.Years[y].funds)))) + " |");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("## The first offer from abroad, and from America");
+            sb.AppendLine();
+            sb.AppendLine("Median over careers that got one: the year it came, the band's fans then (in all, and in that country), its best review so far (0..1 verdict) and its biggest record's peak popularity.");
+            sb.AppendLine("Kinds: invite = a promoter's headline date, support = opening for a real act, festival = a festival slot.");
+            sb.AppendLine();
+            sb.AppendLine("| policy | abroad: got | year | kinds | fans | there | best review | peak | US: got | year | kinds | fans | there |");
+            sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                var ab = rs.Where(r => r.FirstAbroadOffer != null).Select(r => r.FirstAbroadOffer).ToList();
+                var us = rs.Where(r => r.FirstUsOffer != null).Select(r => r.FirstUsOffer).ToList();
+                string Kinds(List<Offer1> l) => string.Join(" ", l.GroupBy(x => x.Kind).OrderByDescending(g => g.Count()).Select(g => g.Key + " " + g.Count()));
+                sb.AppendLine("| " + po + " | " + ab.Count + "/" + rs.Count + " | " + F(MedD(ab.Select(x => x.Year))) + " | " + Kinds(ab) + " | " + Med(ab.Select(x => x.Fans)) + " | " + Med(ab.Select(x => x.There))
+                              + " | " + F(MedD(ab.Select(x => x.BestReview))) + " | " + Med(ab.Select(x => x.BestPeak)) + " | " + us.Count + "/" + rs.Count + " | " + F(MedD(us.Select(x => x.Year))) + " | " + Kinds(us)
+                              + " | " + Med(us.Select(x => x.Fans)) + " | " + Med(us.Select(x => x.There)) + " |");
+            }
+
+            // Does a strong record bring the world sooner? Careers split by the best review they had when the first offer abroad came.
+            var got = all.Where(r => r.FirstAbroadOffer != null).ToList();
+            if (got.Count > 0)
+            {
+                double cut = MedD(got.Select(r => r.FirstAbroadOffer.BestReview));
+                var hi = got.Where(r => r.FirstAbroadOffer.BestReview > cut).ToList();
+                var lo = got.Where(r => r.FirstAbroadOffer.BestReview <= cut).ToList();
+                sb.AppendLine();
+                sb.AppendLine("First offer abroad by best review then (above / at or below the median " + F(cut) + "): year " + F(MedD(hi.Select(r => r.FirstAbroadOffer.Year))) + " / " + F(MedD(lo.Select(r => r.FirstAbroadOffer.Year)))
+                              + ", fans " + Med(hi.Select(r => r.FirstAbroadOffer.Fans)) + " / " + Med(lo.Select(r => r.FirstAbroadOffer.Fans)) + ".");
+            }
+
+            var kinds = new[] { "main", "second", "specialist", "tent", "club", "discovery" };
+            sb.AppendLine();
+            sb.AppendLine("## Festival sets by stage (all careers of the policy together)");
+            sb.AppendLine();
+            sb.AppendLine("| policy | sets a career | " + string.Join(" | ", kinds) + " |");
+            sb.AppendLine("|---|---|" + string.Concat(kinds.Select(_ => "---|")));
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                double total = rs.Sum(r => r.Stages.Values.Sum());
+                sb.AppendLine("| " + po + " | " + Med(rs.Select(r => (double) r.Stages.Values.Sum())) + " | "
+                              + string.Join(" | ", kinds.Select(k => total == 0 ? "-" : (100 * rs.Sum(r => r.Stages.TryGetValue(k, out var n) ? n : 0) / total).ToString("0", CultureInfo.InvariantCulture) + "%")) + " |");
+            }
+
+            var marks = new[] { "first_gig_abroad", "first_american_gig", "first_festival_set", "main_stage", "festival_headliner", "first_tour", "thousand_fans",
+                "hundred_thousand_fans", "crowd_one_thousand", "crowd_five_thousand", "chart_top_forty", "chart_top_ten", "first_real_act_support_tour" };
+            sb.AppendLine();
+            sb.AppendLine("## Milestones: when (median career year, 0.0 = the first day) and how many careers got there");
+            sb.AppendLine();
+            sb.AppendLine("| policy | " + string.Join(" | ", marks) + " |");
+            sb.AppendLine("|---|" + string.Concat(marks.Select(_ => "---|")));
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                sb.AppendLine("| " + po + " | " + string.Join(" | ", marks.Select(m =>
+                {
+                    var ys = rs.Where(r => r.Earned.ContainsKey(m)).Select(r => r.Earned[m]).ToList();
+                    return ys.Count == 0 ? "-" : F(MedD(ys)) + " (" + ys.Count + "/" + rs.Count + ")";
+                })) + " |");
+            }
         }
 
         static string Med(IEnumerable<double> xs)

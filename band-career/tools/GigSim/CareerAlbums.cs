@@ -23,7 +23,7 @@ namespace GigSim
         /// <summary>The seven approaches (Q7), each built from rated library songs by attributes and length.</summary>
         public static readonly string[] Approaches =
         {
-            "q7-punk", "q7-prog", "q7-eclectic", "q7-shoegaze", "q7-commercial", "q7-intimate", "q7-reinvent",
+            "q7-punk", "q7-prog", "q7-eclectic", "q7-shoegaze", "q7-commercial", "q7-intimate", "q7-reinvent", "q7-catchy",
         };
 
         public static readonly string[] RecordShapes =
@@ -119,6 +119,7 @@ namespace GigSim
                 case "q7-shoegaze":
                     return 2 * p["atmosphere"] + p["melancholy"] + 0.5 * p["dynamics"] + 0.5 * p["intimacy"] - 0.5 * p["aggression"] - 0.5 * p["playfulness"];
                 case "q7-commercial":
+                case "q7-catchy":
                     return p["catchiness"] + p["accessibility"] + p["sing_along"] + p["danceability"] + 0.5 * p["euphoria"];
                 case "q7-intimate":
                     return 2 * p["intimacy"] + p["lyrical_depth"] + p["melancholy"] - p["energy"] - p["heaviness"] - 0.5 * p["danceability"];
@@ -157,6 +158,13 @@ namespace GigSim
         static List<LibrarySong> ApproachLibrary(Rig rig, string approach, string home0, out string home)
         {
             var rated = Rated(rig, rig.Library);
+            // q7-catchy: the commercial pick inside the band's own scene (the commercially ambitious persona), not a scene of its own.
+            if (approach == "q7-catchy")
+            {
+                home = home0;
+                return rated.OrderByDescending(s => ApproachScore(rig, approach, s.Key) + 40 * rig.Fit(s.Key, home0)).ThenBy(s => s.Key, StringComparer.Ordinal).ToList();
+            }
+
             var ranked = approach == "q7-reinvent"
                 ? rated.OrderByDescending(s => rig.Fit(s.Key, home0)).ThenBy(s => s.Key, StringComparer.Ordinal).ToList()
                 : approach == "q7-eclectic"

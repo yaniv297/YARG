@@ -68,11 +68,29 @@ namespace BandCareer.Sim
         public double FestivalReach(CareerState s, FestivalDef f)
         {
             double fans = FansFor(s, f);
-            return fans * (0.5 + FitToFestival(s, f)) * 2 + 10 * Math.Min(s.Gigs.Count, 40);
+            return fans * (0.5 + FitToFestival(s, f)) * 2 + 10 * Math.Min(GigsFor(s, f), 40);
         }
 
-        /// <summary>Of the fans at home, the share a festival abroad counts.</summary>
-        public const double FestHomeFansAbroad = 0.3;
+        /// <summary>
+        /// Of the fans at home, the share a festival abroad counts (RoadSim 12-21: 0.3 put every band with a few hundred fans
+        /// at home on an American festival in its first year, with nobody there knowing it).
+        /// </summary>
+        public const double FestHomeFansAbroad = 0.1;
+
+        /// <summary>The gigs a festival counts: all of them at home; abroad, only those played in its country (a name made there).</summary>
+        private int GigsFor(CareerState s, FestivalDef f)
+        {
+            var site = f.Site;
+            if (site == null || !World.Abroad(site)) return s.Gigs.Count;
+            string land = World.LandOf(site);
+            return s.Gigs.Count(g => LandOfVenue(g.VenueId) == land);
+        }
+
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> _venueLand = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();
+
+        /// <summary>The land a venue is in when that's abroad, else null. Kept per venue: the venue list is long.</summary>
+        private string LandOfVenue(string venueId) => venueId == null ? null : _venueLand.GetOrAdd(venueId, id =>
+            World.Where(World.City.Find(id)) is CityDef c && World.Abroad(c) ? World.LandOf(c) : null);
 
         /// <summary>The band's fans as a festival sees them: all of them at home; abroad, those over there and a share of the rest.</summary>
         private double FansFor(CareerState s, FestivalDef f)

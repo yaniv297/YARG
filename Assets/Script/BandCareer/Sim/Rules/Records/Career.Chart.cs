@@ -60,15 +60,17 @@ namespace BandCareer.Sim
             return all.OrderByDescending(e => e.Listens).ThenBy(e => e.BandKey ?? "", StringComparer.Ordinal).ThenBy(e => e.Song);
         }
 
-        /// <summary>A song of theirs peaks in its second week, fades to a trickle, and has another run a year on.</summary>
+        /// <summary>A song of theirs peaks in its second week, settles into the band's back catalogue, and has another run a year on.</summary>
         private static int RivalListens(ulong seed, CastMember band, int song, int week)
         {
             var rng = Rng.For(seed, "rival-song", band.Id, song);
             int out_ = song * (ChartCycle / RivalSongs) + rng.Int(0, ChartCycle);
             double luck = 0.4 + 2.0 * rng.NextDouble() * rng.NextDouble();
             int age = ((week - out_) % ChartCycle + ChartCycle) % ChartCycle;
-            double run = age == 0 ? 0.6 : Math.Pow(0.85, age - 1) + 0.06;
-            double size = 120 * Math.Pow(3.7, Math.Max(1, band.Size) - 1);
+            // 12-21: a working band's songs keep being played (a back catalogue, not a trickle), and a well-known local act's
+            // new song does tens of thousands a week; the band has to earn the top of the town (was 120 a size step and a 0.06 tail).
+            double run = age == 0 ? 0.6 : Math.Pow(0.88, age - 1) + 0.15;
+            double size = 300 * Math.Pow(3.7, Math.Max(1, band.Size) - 1);
             double wobble = 1 + Rng.For(seed, "rival-week", band.Id * RivalSongs + song, week).Signed(0.15);
             return (int) Math.Round(size * luck * run * wobble);
         }

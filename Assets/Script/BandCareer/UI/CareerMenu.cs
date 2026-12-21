@@ -264,6 +264,9 @@ namespace BandCareer.Game.UI
             if (_needsDraw) Draw();
             _shown?.Tick();
             UpdateScheme();
+            // Space is Continue (12-21, as in Football Manager): wherever the Continue button is offered, never while typing.
+            if (UnityEngine.InputSystem.Keyboard.current?.spaceKey.wasPressedThisFrame == true && Current != null && Current.Tab != CareerTab.None && !Typing())
+                ContinueTime();
 #if UNITY_EDITOR || YARG_DEV_BUILD
             // Dev key: draw the open screen again, for trying out layout numbers.
             if (UnityEngine.InputSystem.Keyboard.current?.f5Key.wasPressedThisFrame == true) Redraw();
@@ -279,6 +282,9 @@ namespace BandCareer.Game.UI
             else if (Current?.Numbers() is Breakdown numbers) Go(new DesignerScreen(numbers));
         }
 #endif
+
+        private static bool Typing() =>
+            UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject?.GetComponent<TMPro.TMP_InputField>() is TMPro.TMP_InputField f && f.isFocused;
 
         // ---- Buttons ----
 

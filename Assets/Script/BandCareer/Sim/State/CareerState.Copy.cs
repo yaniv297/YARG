@@ -53,6 +53,7 @@ namespace BandCareer.Sim
             StudioSessions = StateCopy.List(StudioSessions, x => x?.Copy()),
             Tours = StateCopy.List(Tours, x => x?.Copy()),
             RoadOffers = StateCopy.List(RoadOffers, x => x?.Copy()),
+            ActAsks = StateCopy.List(ActAsks, x => x?.Copy()),
             FestivalApplications = StateCopy.List(FestivalApplications, x => x?.Copy()),
             FestivalHistory = StateCopy.List(FestivalHistory, x => x?.Copy()),
             UsualTakes = StateCopy.Dict(UsualTakes, x => x?.Copy()),

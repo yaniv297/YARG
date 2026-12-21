@@ -37,7 +37,7 @@ namespace BandCareer.Game.UI
         /// <summary>Where the selected gig was played, when there's a free date there.</summary>
         private VenueOutlook Again => Played == null ? null : CareerVenues.All.FirstOrDefault(v => v.Venue.Id == Played.VenueId && v.FirstDate != null);
         private VenueOutlook Venue => _list?.Selected?.Data as VenueOutlook;
-        private const string BandsKey = "local-bands";
+        private const string BandsKey = "local-bands", ActsKey = "acts";
         private bool OnBands => _list?.Selected?.Key == BandsKey;
 
         protected override void Build(RectTransform body)
@@ -54,6 +54,8 @@ namespace BandCareer.Game.UI
 
             int known = CareerApp.Career.LocalBands(CareerApp.State).Count;
             if (known > 0) items.Add(new ListItem { Key = BandsKey, Title = "Local bands", Sub = "Ask to support, share a night or have one open", Right = CareerText.Number(known) });
+            if (CareerApp.State.Gigs.Count > 0 && CareerApp.Career.AskableActs(CareerApp.State).Count > 0)
+                items.Add(new ListItem { Key = ActsKey, Data = ActsKey, Title = "Bigger acts", Sub = "Ask a real act to take you on tour" });
 
             if (CareerApp.State.Gigs.Count > 0)
                 items.Add(new ListItem { Key = "history", Data = "history", Title = "Setlist history", Sub = "Past sets, and how often each song was played", Right = CareerApp.Count(CareerApp.State.Gigs.Count, "gig") });
@@ -208,6 +210,7 @@ namespace BandCareer.Game.UI
         private void Choose()
         {
             if (_list.Selected?.Data as string == "history") Host.Go(new SetHistoryScreen());
+            else if (_list.Selected?.Data as string == ActsKey) Host.Go(new ActsScreen());
             else if (_list.Selected?.Data as string == Cities) Host.Go(new CitiesScreen());
             else if (_list.Selected?.Data as string == Festivals) Host.Go(new FestivalsScreen());
             else if (_list.Selected?.Data is string category)
@@ -265,6 +268,7 @@ namespace BandCareer.Game.UI
             Ui.Clear(_detail);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
             if (OnBands) stack.Title("Local bands").Body("The other bands around town. Get to know them and there are nights to share.");
+            else if (_list.Selected?.Data as string == ActsKey) stack.Title("Bigger acts").Body("Real acts in your music. Ask one to take you on its next tour: the closer you are in size and sound, the better your chances.");
             else if (Gig != null) ShowGig(stack, Gig);
             else if (Played != null) ShowPlayed(stack, Played);
             else if (Venue != null) ShowVenue(stack, Venue);

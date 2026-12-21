@@ -86,6 +86,8 @@ namespace BandCareer.Sim
         public List<Tour> Tours = new List<Tour>();
         /// <summary>The road: invitations from promoters in other cities and support slots on bigger acts' tours.</summary>
         public List<RoadOffer> RoadOffers = new List<RoadOffer>();
+        /// <summary>The road: the band asking real acts for a support slot, and their answers.</summary>
+        public List<ActAsk> ActAsks = new List<ActAsk>();
         /// <summary>Festivals: the band's applications, and every appearance (kept for good, with the poster as it was).</summary>
         public List<FestivalApplication> FestivalApplications = new List<FestivalApplication>();
         public List<FestivalAppearance> FestivalHistory = new List<FestivalAppearance>();
@@ -530,6 +532,18 @@ namespace BandCareer.Sim
         {
             Id = Id, Kind = Kind, ArtistKey = ArtistKey, FestivalId = FestivalId, Dates = StateCopy.List(Dates, d => d?.Copy()), Offered = Offered, Closes = Closes, Status = Status, TourId = TourId,
         };
+    }
+
+    /// <summary>The band asked a real act for a support slot on its next tour.</summary>
+    public sealed class ActAsk
+    {
+        public string ArtistKey;
+        public GameDate Asked;
+        public GameDate AnswerBy;
+        public bool Answered;
+        public bool Yes;
+
+        internal ActAsk Copy() => (ActAsk) MemberwiseClone();
     }
 
     public sealed class RoadOfferDate

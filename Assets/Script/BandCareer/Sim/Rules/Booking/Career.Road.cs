@@ -41,6 +41,7 @@ namespace BandCareer.Sim
             TryInvite(next, ref rng);
             TrySupport(next, ref rng);
             TrySupportAbroad(next);
+            AnswerActAsks(next);
             TryFestivalInvite(next, ref rng);
         }
 
@@ -105,6 +106,16 @@ namespace BandCareer.Sim
                 .OrderBy(x => x.key, StringComparer.Ordinal).ToList();
             if (acts.Count == 0) return;
             var act = acts[rng.Int(0, acts.Count)];
+            OfferSupport(s, act.key, act.heat, act.def, ref rng, null);
+        }
+
+        /// <summary>
+        /// An act's tour with the band opening: four to seven dates in the band's own country, and the message asking. Null when
+        /// there's no tour to be had (the band is busy then). answered: the act is saying yes to the band's own ask.
+        /// </summary>
+        private RoadOffer OfferSupport(CareerState s, string key, double heat, RealArtistDef def, ref Rng rng, string answered)
+        {
+            var act = (key: key, heat: heat, def: def);
 
             // Its tour: four to seven dates in the band's own country, in rooms the act fills, the nearest city next.
             double target = Math.Min(5000, 400 + act.heat * 3000);
@@ -112,7 +123,7 @@ namespace BandCareer.Sim
             var pool = home.Elsewhere.Where(c => (c.Country ?? "GB") == (home.Country ?? "GB") && c.Venues.Any(v => v.Capacity >= target * 0.5))
                 .OrderBy(c => c.Id, StringComparer.Ordinal).ToList();
             int n = Math.Min(pool.Count, rng.Int(4, 8));
-            if (n < 2) return;
+            if (n < 2) return null;
             var route = new List<CityDef> { pool[rng.Int(0, pool.Count)] };
             while (route.Count < n)
             {
@@ -124,7 +135,7 @@ namespace BandCareer.Sim
             var dates = Schedule(start, route);
             var first = dates[0].date;
             var last = dates[dates.Count - 1].date;
-            if (!BandFree(s, first, last)) return;
+            if (!BandFree(s, first, last)) return null;
 
             var offer = new RoadOffer
             {
@@ -140,14 +151,16 @@ namespace BandCareer.Sim
             int fee = offer.Dates.Sum(d => d.Fee), cost = offer.Dates.Sum(d => d.Travel);
             string cur = World.City.Currency ?? "";
             string firstCity = World.CityOf(World.City.Find(offer.Dates[0].VenueId)).Name;
-            var said = Said(s, offer, World.RoadLines?.Support, "{act} want you on tour", "{act} are touring from {city} and need a band to open for them.",
-                ("{act}", act.def.Name), ("{city}", firstCity));
+            var said = answered != null ? (title: act.def.Name + " said yes", line: answered)
+                : Said(s, offer, World.RoadLines?.Support, "{act} want you on tour", "{act} are touring from {city} and need a band to open for them.",
+                    ("{act}", act.def.Name), ("{city}", firstCity));
             var m = Post(s, "road", said.title,
                 said.line + " " + Spelled(offer.Dates.Count) + " dates, from " + World.CityOf(World.City.Find(offer.Dates[0].VenueId)).Name
                 + " on " + Long(first) + " to " + World.CityOf(World.City.Find(offer.Dates[offer.Dates.Count - 1].VenueId)).Name + " on " + Long(last)
                 + ". Half an hour a night in front of their crowd. They pay " + cur + fee.ToString("N0", CultureInfo.InvariantCulture) + " in all, and the van and beds come to about "
                 + cur + cost.ToString("N0", CultureInfo.InvariantCulture) + ". Answer by " + Long(offer.Closes) + ".");
             m.RoadOfferId = offer.Id;
+            return offer;
         }
 
         /// <summary>What an act pays its opening band a night.</summary>

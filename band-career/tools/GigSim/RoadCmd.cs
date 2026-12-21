@@ -72,6 +72,26 @@ namespace GigSim
             int years = a.Int("years", 8), seeds = a.Int("seeds", 8);
             string outPath = a.Get("out", null);
 
+            // --why: one career only; the crowd breakdown of its last few home gigs at the biggest tier it reached (tuning).
+            if (a.Get("why", null) != null)
+            {
+                var t1 = new Track();
+                int sd1 = seeds;
+                var (p1, _) = CareerCmd.PlayWith(rig, scenes[0], releases, sd1, years, 0.93, pl => pl.AfterStep = (q, s) => Policy(rig, policies[0], t1, s));
+                var w1 = rig.World;
+                var home = p1.S.Gigs.Where(g => !w1.IsAway(w1.City.Find(g.VenueId))).ToList();
+                int top = home.Max(g => w1.City.Find(g.VenueId)?.Tier ?? 0);
+                var fansNow = p1.S.Fans.Values.Sum(f => f.Total);
+                Console.WriteLine("fans " + fansNow + ", home gigs " + home.Count + ", in the last year " + home.Count(g => g.Date.Day > p1.S.Today.Day - 365) + ", top tier " + top);
+                foreach (var g in home.Where(g => g.Date.Day > p1.S.Today.Day - 365).GroupBy(g => w1.City.Find(g.VenueId)?.Tier ?? 0).OrderBy(x => x.Key))
+                    Console.WriteLine("  last year, tier " + g.Key + ": " + g.Count() + " gigs, avg crowd " + (int) g.Average(x => x.Attendance) + ", avg fee " + (int) g.Average(x => x.Fee) + ", costs " + (int) g.Average(x => x.Costs) + ", merch " + (int) g.Average(x => x.Merch));
+                var venue = w1.City.Find(home.Last(g => (w1.City.Find(g.VenueId)?.Tier ?? 0) == top).VenueId);
+                var crowd = Attendance.Compute(w1, p1.S, venue, p1.S.Today.AddDays(7), true);
+                Console.WriteLine("next week at " + venue.Id + " (cap " + venue.Capacity + "):");
+                Console.WriteLine(crowd.Breakdown);
+                return 0;
+            }
+
             var jobs = (from po in policies from sc in scenes from sd in Enumerable.Range(1, seeds) select (po, sc, sd)).ToList();
             var results = new Result[jobs.Count];
             var clock = System.Diagnostics.Stopwatch.StartNew();

@@ -64,9 +64,10 @@ namespace BandCareer.Sim
             double load = GigLoad(world, state, date, forecast, out bool launch, out double headline); // T138: how much London has seen of them lately
             if (load > 0 && !away)
             {
-                casFatigue = 1 / (1 + a.FanFatigue.Casual * load);
-                estFatigue = 1 / (1 + a.FanFatigue.Established * load);
-                devFatigue = 1 / (1 + a.FanFatigue.Devoted * load);
+                double big = a.FanFatigue.BigShows * headline; // RoadSim 12-21: big shows tire every fan alike
+                casFatigue = 1 / (1 + a.FanFatigue.Casual * load + big);
+                estFatigue = 1 / (1 + a.FanFatigue.Established * load + big);
+                devFatigue = 1 / (1 + a.FanFatigue.Devoted * load + big);
             }
 
             var fanPart = bd.Add("Fans", 0, daysSinceGig.HasValue ? daysSinceGig.Value + " days since last gig" : "no gig yet");
@@ -323,7 +324,9 @@ namespace BandCareer.Sim
             if (forecast) headline += state.Bookings.Where(b => b.Status == BookingStatus.Booked).Sum(b => Show(b.VenueId, b.Date.Day, world.City.Find(b.VenueId)?.Capacity ?? 0));
 
             launch = state.Recordings.Any(r => r.ReleasedOn.HasValue && r.ReleasedOn.Value.Day <= date.Day && r.ReleasedOn.Value.Day > date.Day - t.LaunchDays);
-            if (launch) headline *= t.LaunchLoad;
+            // RoadSim 12-21: a single doesn't make a big show an event again; an EP or album does.
+            bool record = !t.BigShowsLaunchNeedsRecord || state.Releases.Any(r => r.Kind != ReleaseKind.Single && r.Date.Day <= date.Day && r.Date.Day > date.Day - t.LaunchDays);
+            if (launch && record) headline *= t.LaunchLoad;
             return (launch ? load * t.LaunchLoad : load) + headline;
         }
 

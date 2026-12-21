@@ -334,6 +334,13 @@ namespace BandCareer.Sim
         /// </summary>
         public double HeadlineDays = 120;
         public double[] Headline = { 0, 0, 4, 8, 8 };
+        /// <summary>
+        /// RoadSim 12-21: big shows lately tire every fan alike, devoted ones too: nobody sees the same band's theatre show
+        /// every fortnight. Each fan's wish is also divided by 1 + BigShows x the big-show part of the load (on top of the above).
+        /// </summary>
+        public double BigShows = 2.0;
+        /// <summary>RoadSim 12-21: only a new EP or album makes a big show an event again; a single halves the pub-night load only.</summary>
+        public bool BigShowsLaunchNeedsRecord = true;
     }
 
     public sealed class VenueFatigueTuning

@@ -337,7 +337,7 @@ namespace GigSim
                 var first = new Offer1
                 {
                     Year = o.Offered.DaysSince(s.StartedOn) / 365.25, Kind = o.Kind, Fans = BandStatus.Fans(s),
-                    There = s.FansAway.Where(kv => w.AllCities.FirstOrDefault(x => x.Id == kv.Key) is CityDef cc && w.Abroad(cc) && w.LandOf(cc) == w.LandOf(city)).Sum(kv => kv.Value.Values.Sum()),
+                    There = w.AllCities.Where(cc => w.Abroad(cc) && w.LandOf(cc) == w.LandOf(city)).Sum(cc => c.FansKnownIn(s, cc)),
                     BestReview = s.Press.Values.SelectMany(p => p.Reviews).Any() ? s.Press.Values.SelectMany(p => p.Reviews).Max(r => r.Verdict) : 0,
                     BestPeak = s.Recordings.Select(r => r.PeakPopularity).DefaultIfEmpty(0).Max(),
                 };

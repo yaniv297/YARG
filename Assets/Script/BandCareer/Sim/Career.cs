@@ -86,6 +86,22 @@ namespace BandCareer.Sim
         public static double FansIn(CareerState s, string cityId, string sceneId) =>
             s.FansAway != null && s.FansAway.TryGetValue(cityId, out var d) && d.TryGetValue(sceneId, out var n) ? n : 0;
 
+        /// <summary>
+        /// T171: the band's fans in a city as the world there sees them: those it won playing there, and its share of the fans
+        /// its records won away from home (never placed anywhere), by the city's share of the scene's listeners in the world.
+        /// So a record that travels opens doors abroad before the band has set foot there. Home: the fans won there.
+        /// </summary>
+        public double FansKnownIn(CareerState s, CityDef city, string sceneId)
+        {
+            double met = FansIn(s, city.Id, sceneId);
+            if (city.Id == World.City.Id || !s.Fans.TryGetValue(sceneId, out var f) || f == null) return met;
+            double share = (city.SceneAudience.TryGetValue(sceneId, out var aud) ? aud : 0) / Math.Max(1, Listening.WorldSize(Tuning.Release, sceneId));
+            return met + f.ElsewhereTotal * share;
+        }
+
+        /// <summary>T171: FansKnownIn over the scenes.</summary>
+        public double FansKnownIn(CareerState s, CityDef city) => World.Scenes.Sum(x => FansKnownIn(s, city, x.Id));
+
         internal SongProfile Profile(CareerState state, string songKey)
         {
             if (state.Repertoire.TryGetValue(songKey, out var entry)) return World.Songs.Profile(entry.Song);

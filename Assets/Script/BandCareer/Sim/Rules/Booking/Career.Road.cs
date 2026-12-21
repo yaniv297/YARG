@@ -46,7 +46,7 @@ namespace BandCareer.Sim
             TryFestivalInvite(next, ref rng);
         }
 
-        private double FansThere(CareerState s, CityDef c) => World.Scenes.Sum(x => FansIn(s, c.Id, x.Id));
+        private double FansThere(CareerState s, CityDef c) => FansKnownIn(s, c);
 
         private bool Recently(CareerState s, string kind, int days) =>
             s.RoadOffers.Any(o => o.Kind == kind && (o.IsOpen || o.Offered.Day > s.Today.Day - days));

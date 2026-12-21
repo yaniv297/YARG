@@ -77,6 +77,15 @@ namespace BandCareer.Sim
         /// </summary>
         public const double FestHomeFansAbroad = 0.1;
 
+        /// <summary>T171: fans in a festival's country before it first asks a band from abroad.</summary>
+        public const double FestAbroadMinThere = 100;
+
+        private double FansThere(CareerState s, FestivalDef f)
+        {
+            string land = World.LandOf(f.Site);
+            return World.AllCities.Where(c => World.Abroad(c) && World.LandOf(c) == land).Sum(c => FansKnownIn(s, c));
+        }
+
         /// <summary>The gigs a festival counts: all of them at home; abroad, only those played in its country (a name made there).</summary>
         private int GigsFor(CareerState s, FestivalDef f)
         {
@@ -103,10 +112,12 @@ namespace BandCareer.Sim
             {
                 var city = World.AllCities.FirstOrDefault(c => c.Id == kv.Key);
                 double n = kv.Value?.Values.Sum() ?? 0;
-                if (city != null && World.Abroad(city) && World.LandOf(city) == land) there += n;
-                else home += n;
+                if (city == null || !World.Abroad(city) || World.LandOf(city) != land) home += n;
             }
 
+            // T171: those it met there, and the fans its records won there.
+            foreach (var city in World.AllCities.Where(c => World.Abroad(c) && World.LandOf(c) == land))
+                there += FansKnownIn(s, city);
             return there + FestHomeFansAbroad * home;
         }
 
@@ -180,6 +191,8 @@ namespace BandCareer.Sim
                 if (ApplicationFor(s, f.Id, e.Year) != null) continue;
                 if (s.RoadOffers.Any(o => o.Kind == RoadOfferKinds.Festival && o.FestivalId == f.Id && o.Dates.Count > 0 && o.Dates[0].Date.Calendar.Year == e.Year)) continue;
                 if (s.Bookings.Any(b => b.Festival == f.Id && b.Status != BookingStatus.Cancelled && b.Date.Calendar.Year == e.Year)) continue;
+                // T171: a festival abroad asks a band people there know (met on the road or won by its records), not just one big at home.
+                if (LastSetAt(s, f.Id) == null && f.Site != null && World.Abroad(f.Site) && FansThere(s, f) < FestAbroadMinThere) continue;
                 var stage = StageFor(s, f, true);
                 if (stage?.Venue == null) continue;
                 var free = e.Dates.Where(d => BandFree(s, d, d)).ToList();

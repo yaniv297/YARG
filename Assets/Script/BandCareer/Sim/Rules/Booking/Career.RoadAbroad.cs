@@ -16,6 +16,8 @@ namespace BandCareer.Sim
         public const string SupportAbroadLand = "US";
         public const int SupportAbroadMinGigs = 25, SupportAbroadMinFans = 1500, SupportAbroadCooldownDays = 270;
         public const double SupportAbroadChance = 0.03;
+        /// <summary>T171: fans over there (FansKnownIn) before an act there asks the band to open for it.</summary>
+        public const double SupportAbroadMinThere = 150;
 
         /// <summary>Whether a road offer's dates are a flight away.</summary>
         public bool OfferAbroad(RoadOffer o) => o.Dates.Count > 0 && World.AirLand(World.Where(Venue(o.Dates[0].VenueId)));
@@ -26,6 +28,9 @@ namespace BandCareer.Sim
             if (s.RoadOffers.Any(o => o.Kind == RoadOfferKinds.Support && (o.IsOpen || OfferAbroad(o) && o.Offered.Day > s.Today.Day - SupportAbroadCooldownDays))) return;
             double fans = s.Fans.Values.Sum(f => f?.Total ?? 0) + s.FansAway.Values.Sum(d => d?.Values.Sum() ?? 0);
             if (fans < SupportAbroadMinFans) return;
+            // T171: an act over there takes a band people over there have heard of: met on the road or won by its records.
+            double there = World.City.Elsewhere.Where(c => c.Country == SupportAbroadLand).Sum(c => FansKnownIn(s, c));
+            if (there < SupportAbroadMinThere) return;
             var rng = Rng.For(s.Seed, "road-abroad", s.Today.Day);
             if (!rng.Chance(Math.Min(0.12, SupportAbroadChance * (1 + (fans - SupportAbroadMinFans) / 5000)))) return;
 

@@ -111,16 +111,35 @@ namespace BandCareer.Game.UI
             Ui.Box(parent, "Dot", color, size / 2f).rectTransform.Place(at.x - size / 2f, at.y - size / 2f, size, size);
         }
 
-        /// <summary>A label beside a place, kept inside the box; preferLeft puts it on the left when there's room.</summary>
-        public static void Label(RectTransform parent, Vector2 at, float offset, string text, Color color, float boxWidth, bool preferLeft = false)
+        /// <summary>
+        /// A label beside a place, kept inside the box; preferLeft puts it on the left when there's room.
+        /// With taken, it also keeps clear of the labels already there: it tries the other side, and is left off if neither is free.
+        /// </summary>
+        public static bool Label(RectTransform parent, Vector2 at, float offset, string text, Color color, float boxWidth, bool preferLeft = false, List<Rect> taken = null)
         {
             const float width = 260f;
             var label = Ui.Text(parent, "Label", text, CareerTheme.Small, color);
             float used = Mathf.Min(width, Ui.WidthOf(label) + 4f);
-            bool fitsLeft = at.x - offset - used > 8f, fitsRight = at.x + offset + used <= boxWidth - 8f;
-            bool left = preferLeft ? fitsLeft || !fitsRight : !fitsRight;
-            label.alignment = left ? TMPro.TextAlignmentOptions.TopRight : TMPro.TextAlignmentOptions.TopLeft;
-            label.rectTransform.Place(left ? at.x - offset - width : at.x + offset, at.y - 15f, width, 30f);
+            var leftRect = new Rect(at.x - offset - used, at.y - 13f, used, 26f);
+            var rightRect = new Rect(at.x + offset, at.y - 13f, used, 26f);
+            bool Free(Rect r) => r.xMin > 8f && r.xMax <= boxWidth - 8f && (taken == null || !taken.Any(t => t.Overlaps(r)));
+            bool? left = preferLeft ? Free(leftRect) ? true : Free(rightRect) ? false : (bool?) null
+                                    : Free(rightRect) ? false : Free(leftRect) ? true : (bool?) null;
+            if (left == null)
+            {
+                if (taken != null)
+                {
+                    UnityEngine.Object.Destroy(label.gameObject);
+                    return false;
+                }
+
+                left = rightRect.xMax > boxWidth - 8f;
+            }
+
+            label.alignment = left.Value ? TMPro.TextAlignmentOptions.TopRight : TMPro.TextAlignmentOptions.TopLeft;
+            label.rectTransform.Place(left.Value ? at.x - offset - width : at.x + offset, at.y - 15f, width, 30f);
+            taken?.Add(left.Value ? leftRect : rightRect);
+            return true;
         }
     }
 }

@@ -53,8 +53,10 @@ namespace BandCareer.Game.UI
                 if (named.Contains(city)) labels.Add((at, size, city, fans));
             }
 
-            foreach (var (at, size, city, fans) in labels)
-                CareerMap.Label(panel, at, size / 2f + 6f, city.Name, city == world.City ? CareerTheme.Cyan : CareerTheme.Title, mapW);
+            // Biggest first, so when two names would overlap, the smaller place gives way.
+            var taken = new List<Rect>();
+            foreach (var (at, size, city, fans) in Enumerable.Reverse(labels))
+                CareerMap.Label(panel, at, size / 2f + 6f, city.Name, city == world.City ? CareerTheme.Cyan : CareerTheme.Title, mapW, false, taken);
 
             var side = Ui.Panel(body, "List");
             float sideW = CareerTheme.Width - 2f * CareerTheme.Margin - mapW - 40f;

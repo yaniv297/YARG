@@ -1029,3 +1029,7 @@ Guiding principle, Yaniv's words: "rewarding musical intelligence, not optimizat
 ## Achievements belong to kinds of career (Yaniv, 2026-12-21)
 
 No save is meant to earn every achievement. Many belong to one way of being a band (the touring band, the home-recording band, the band that never leaves its city), and earning them all would take several very different careers. RoadSim's achievement table shows which kinds of career earn which; an achievement nobody can earn in any kind of career is a bug or a missing fact, one that only some careers earn is the design.
+
+## Fans live somewhere, and a campaign chooses where (Yaniv, 2026-12-21)
+
+The map of where your fans are shows every fan, not only those met at gigs: records and promotion win fans in places the band has never played, scattered by where the scene's listeners live. A promotion campaign is either domestic (its fans mostly at home) or multinational (dearer, its fans spread over the countries it reaches); the player chooses. Built so far: record fans placed by each city's share of the scene's listeners (T171). To build with T174: the save keeps record fans per country, and each campaign's reach decides where its fans land.

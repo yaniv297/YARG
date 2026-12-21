@@ -34,7 +34,10 @@ namespace BandCareer.Game.UI
         public override string Title => "Where your fans are";
         public override string Eyebrow => "Live · " + Areas[_area].Name;
 
-        private static double Fans(CityDef c) => CareerApp.World.Scenes.Sum(x => BandCareer.Sim.Career.FansIn(CareerApp.State, c.Id, x.Id));
+        // T171: fans met there and fans its records won there.
+        private static double Fans(CityDef c) => c.Id == CareerApp.World.City.Id
+            ? CareerApp.State.Fans.Values.Sum(f => f?.Total ?? 0)
+            : CareerApp.Career.FansKnownIn(CareerApp.State, c);
 
         protected override void Build(RectTransform body)
         {

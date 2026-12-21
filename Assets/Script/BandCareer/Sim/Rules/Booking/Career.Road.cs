@@ -37,6 +37,7 @@ namespace BandCareer.Sim
         {
             foreach (var o in next.RoadOffers.Where(o => o.IsOpen && o.Closes < next.Today)) o.Status = OfferStatus.Expired;
             var rng = Rng.For(next.Seed, "road", next.Today.Day);
+            FadeLiveStanding(next);
             FestivalWeek(next);
             TryInvite(next, ref rng);
             TrySupport(next, ref rng);
@@ -54,7 +55,7 @@ namespace BandCareer.Sim
         {
             if (s.Gigs.Count < InviteMinGigs || Recently(s, RoadOfferKinds.Invite, InviteCooldownDays)) return;
             var played = new HashSet<string>(s.Gigs.Where(g => g.VenueId != null).Select(g => World.CityOf(World.City.Find(g.VenueId))?.Id).Where(id => id != null));
-            var pulls = World.City.Elsewhere.Where(c => !World.AirLand(c)).Select(c => (city: c, pull: FansThere(s, c) + (played.Contains(c.Id) ? InviteMinFans : 0)))
+            var pulls = World.City.Elsewhere.Where(c => !World.AirLand(c)).Select(c => (city: c, pull: FansThere(s, c) + (played.Contains(c.Id) ? InviteMinFans : 0) + LiveStanding(s, c.Id) * 4 * InviteMinFans))
                 .Where(x => x.pull >= InviteMinFans).OrderBy(x => x.city.Id, StringComparer.Ordinal).ToList();
             if (pulls.Count == 0) return;
             double total = pulls.Sum(x => x.pull);

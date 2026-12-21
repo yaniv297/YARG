@@ -56,6 +56,8 @@ namespace BandCareer.Game.UI
             stack.Fact(CareerApp.World.AirLand(c) ? "Getting there" : "By road", Km(c)).Fact("Venues", CareerText.Number(c.Venues.Count));
             var world = CareerApp.World;
             var today = CareerApp.State.Today;
+            if (BandCareer.Sim.Career.LiveStandingWords(BandCareer.Sim.Career.LiveStanding(CareerApp.State, c.Id)) is string live)
+                stack.Fact("Live", live, CareerTheme.Green);
             if (world.Abroad(c))
             {
                 stack.Fact("Country", BandCareer.Sim.World.CountryName(c.Country ?? "GB"));

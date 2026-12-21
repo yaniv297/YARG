@@ -145,8 +145,12 @@ namespace BandCareer.Sim
             int regulars = (int) Math.Round(world.Regulars(venue) * Career.SharedBillCrowd(world, state, venue.Id, date));
             bool damaged = state.LiveRepDamagedUntil.HasValue && date < state.LiveRepDamagedUntil.Value;
             double repFactor = damaged ? t.Resolution.RepLocalFactor : 1;
+            // Away, a city that knows the band as a live act sends more curious locals.
+            double standing = away ? Career.LiveStanding(state, city?.Id) : 0;
+            repFactor *= 1 + Career.LiveStandingBonus * standing;
             var localPart = bd.Add("Locals", 0, regulars + " regulars");
             localPart.Add("buzz", buzz);
+            if (standing > 0) localPart.Add("live standing", 1 + Career.LiveStandingBonus * standing, "how well the city knows the band live");
             if (damaged) localPart.Add("live reputation", repFactor, "damaged until " + state.LiveRepDamagedUntil.Value);
             localPart.Add("venue fatigue", venueFatigue, daysSinceHere.HasValue ? daysSinceHere.Value + " days since last here" : "never played here");
             double localTotal = 0;

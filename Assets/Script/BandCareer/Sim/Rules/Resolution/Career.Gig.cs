@@ -505,6 +505,8 @@ namespace BandCareer.Sim
             };
             next.Gigs.Add(record);
             result.Record = record;
+            if (result.Slots.Any(s => s.Reaction != null))
+                MoveLiveStanding(next, venue, result.Reaction, crowd.Attendance / (double) Math.Max(1, venue.Capacity), crowd.SoldOut, booking.Festival != null);
             foreach (var e in next.Ledger.Where(e => e.Id >= firstEntry)) e.GigId = record.Id; // MONEY T128
             LogReleasedSongs(next, state, heard, result, record.Id);
 

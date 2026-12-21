@@ -88,6 +88,8 @@ namespace BandCareer.Sim
         public List<RoadOffer> RoadOffers = new List<RoadOffer>();
         /// <summary>The road: the band asking real acts for a support slot, and their answers.</summary>
         public List<ActAsk> ActAsks = new List<ActAsk>();
+        /// <summary>The road: city id -> how well it knows the band as a live act, 0 to 1.</summary>
+        public Dictionary<string, double> LiveStanding = new Dictionary<string, double>();
         /// <summary>Festivals: the band's applications, and every appearance (kept for good, with the poster as it was).</summary>
         public List<FestivalApplication> FestivalApplications = new List<FestivalApplication>();
         public List<FestivalAppearance> FestivalHistory = new List<FestivalAppearance>();

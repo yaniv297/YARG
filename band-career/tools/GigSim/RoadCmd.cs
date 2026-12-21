@@ -23,6 +23,11 @@ namespace GigSim
             // Progression (12-21): the band at the end of each year, and when its first offer abroad and in America came.
             public List<(double fans, double away, double funds)> Years = new List<(double, double, double)>();
             public Offer1 FirstAbroadOffer, FirstUsOffer;
+            /// <summary>Fans in all -> the career year the band first had that many (Yaniv's pace targets, 12-21).</summary>
+            public Dictionary<int, double> FanMarks = new Dictionary<int, double>();
+            public double RecordsCounted;
+            /// <summary>New fans each year by source: gigs, festival sets, records.</summary>
+            public List<(double gigs, double fests, double records)> Sources = new List<(double, double, double)>();
         }
 
         /// <summary>The band when an offer first came: the year (fraction), what kind, its fans in all and in that place, its best record so far.</summary>
@@ -48,6 +53,10 @@ namespace GigSim
             public List<(double fans, double away, double funds)> Years;
             public Offer1 FirstAbroadOffer, FirstUsOffer;
             public Dictionary<string, int> Stages;
+            public Dictionary<int, double> FanMarks;
+            public List<(double gigs, double fests, double records)> Sources;
+            /// <summary>Career year of the first set, main-stage set and headline at any festival and at a major one (40,000+ a day).</summary>
+            public double FestAny = double.NaN, FestMain = double.NaN, FestHead = double.NaN, MajorAny = double.NaN, MajorMain = double.NaN, MajorHead = double.NaN;
             public double RecordsAfterPromo;
         }
 
@@ -59,7 +68,7 @@ namespace GigSim
             bool Away(GigRecord g) => w.IsAway(w.City.Find(g.VenueId));
             bool Abroad(GigRecord g) => w.Abroad(w.Where(w.City.Find(g.VenueId)));
             int Offers(bool us, bool accepted) => s.RoadOffers.Count(o => o.Kind == RoadOfferKinds.Support && c.OfferAbroad(o) == us && (!accepted || o.Status == OfferStatus.Accepted));
-            return new Result
+            var res = new Result
             {
                 Scene = sc, Policy = po, Seed = sd,
                 Home = s.Fans.Values.Sum(f => f.Total),
@@ -92,10 +101,27 @@ namespace GigSim
                 WorstTour = s.Tours.Where(x => x.Summed && !x.Name.StartsWith("Supporting")).Select(x => (double) c.TourSummary(s, x.Id).Money).DefaultIfEmpty(double.NaN).Min(),
                 ByKind = s.Ledger.GroupBy(e => e.Kind).ToDictionary(g => g.Key, g => (double) g.Sum(e => (long) e.Amount)),
                 Earned = (s.Achievements?.Earned ?? new List<EarnedAchievement>()).ToDictionary(e => e.Id, e => e.Date.DaysSince(s.StartedOn) / 365.25),
-                Years = t.Years, FirstAbroadOffer = t.FirstAbroadOffer, FirstUsOffer = t.FirstUsOffer,
+                Years = t.Years, FirstAbroadOffer = t.FirstAbroadOffer, FirstUsOffer = t.FirstUsOffer, FanMarks = t.FanMarks, Sources = t.Sources,
                 Stages = s.FestivalHistory.GroupBy(h => w.Festival(h.FestivalId)?.Stage(h.StageId)?.Kind ?? "?").ToDictionary(g => g.Key, g => g.Count()),
                 RecordsAfterPromo = s.Ledger.Where(e => e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales || e.Kind == LedgerKinds.Recording || e.Kind == LedgerKinds.Promotion).Sum(e => (double) e.Amount),
             };
+            double Yr(GameDate d) => d.DaysSince(s.StartedOn) / 365.25;
+            foreach (var h in s.FestivalHistory.OrderBy(h => h.Date.Day))
+            {
+                var f = w.Festival(h.FestivalId);
+                bool major = f != null && f.DailyAttendance >= MajorFestival;
+                bool main = f?.Stage(h.StageId)?.Kind == "main";
+                bool head = s.Gigs.FirstOrDefault(g => g.Id == h.GigId) is GigRecord gr && s.Bookings.FirstOrDefault(b => b.Id == gr.BookingId)?.Headline == true;
+                double y = Yr(h.Date);
+                if (double.IsNaN(res.FestAny)) res.FestAny = y;
+                if (main && double.IsNaN(res.FestMain)) res.FestMain = y;
+                if (head && double.IsNaN(res.FestHead)) res.FestHead = y;
+                if (major && double.IsNaN(res.MajorAny)) res.MajorAny = y;
+                if (major && main && double.IsNaN(res.MajorMain)) res.MajorMain = y;
+                if (major && head && double.IsNaN(res.MajorHead)) res.MajorHead = y;
+            }
+
+            return res;
         }
 
         /// <summary>
@@ -312,6 +338,9 @@ namespace GigSim
         }
 
         /// <summary>Mondays: what the band does on the road, by policy.</summary>
+        /// <summary>A major festival: this many a day or more.</summary>
+        const int MajorFestival = 40000;
+
         static CareerState Policy(Rig rig, string policy, Track t, CareerState s)
         {
             var c = rig.Career;
@@ -327,8 +356,22 @@ namespace GigSim
             if (s.Today.Day / 7 == t.LastWeek) return s; // once a week, whichever day the week's first step lands on
             t.LastWeek = s.Today.Day / 7;
             int yearsDone = s.Today.DaysSince(s.StartedOn) / 364;
+            int fansNow = BandStatus.Fans(s);
+            foreach (var mark in new[] { 100, 1000, 10000, 100000 })
+                if (fansNow >= mark && !t.FanMarks.ContainsKey(mark)) t.FanMarks[mark] = s.Today.DaysSince(s.StartedOn) / 365.25;
             while (t.Years.Count < yearsDone)
-                t.Years.Add((BandStatus.Fans(s), s.FansAway.Values.Sum(d => d.Values.Sum()), s.Funds));
+            {
+                t.Years.Add((fansNow, s.FansAway.Values.Sum(d => d.Values.Sum()), s.Funds));
+                // New fans that year by source (gig fans: NewFans on non-festival gigs; festival: NewFans of its sets; records: FansWon so far less last year's).
+                int y0 = s.StartedOn.Day + 364 * (t.Years.Count - 1), y1 = y0 + 364;
+                var festGigs = new HashSet<int>(s.FestivalHistory.Select(h => h.GigId));
+                double gigs = s.Gigs.Where(g => g.Date.Day >= y0 && g.Date.Day < y1 && !festGigs.Contains(g.Id)).Sum(g => (double) g.NewFans);
+                double fests = s.FestivalHistory.Where(h => h.Date.Day >= y0 && h.Date.Day < y1).Sum(h => (double) h.NewFans);
+                double recsSoFar = s.Recordings.Sum(r => (double) r.FansWon);
+                double recs = recsSoFar - t.RecordsCounted;
+                t.RecordsCounted = recsSoFar;
+                t.Sources.Add((gigs, fests, recs));
+            }
             foreach (var o in s.RoadOffers.Where(o => o.Dates.Count > 0))
             {
                 var city = w.Where(w.City.Find(o.Dates[0].VenueId));
@@ -454,6 +497,53 @@ namespace GigSim
             string F(double v) => double.IsNaN(v) ? "-" : v.ToString("0.0", CultureInfo.InvariantCulture);
             double MedD(IEnumerable<double> xs) { var l = xs.OrderBy(x => x).ToList(); return l.Count == 0 ? double.NaN : l[l.Count / 2]; }
             int years = all.Count == 0 ? 0 : all.Max(r => r.Years.Count);
+
+            // Yaniv's pace targets (DECISIONS 12-21): median career year each was reached, and how many careers did.
+            // Percentiles over all the careers of the policy; one that never got there counts as never (so p90 can be "never").
+            string When(IEnumerable<double> ys, int n)
+            {
+                var l = ys.Where(y => !double.IsNaN(y)).OrderBy(y => y).ToList();
+                if (l.Count == 0) return "never";
+                string P(double q) { int i = (int) Math.Floor(q * (n - 1)); return i < l.Count ? F(l[i]) : "never"; }
+                return P(0.1) + " / " + P(0.5) + " / " + P(0.9);
+            }
+            var cols = new (string name, string target, Func<Result, double> get)[]
+            {
+                ("100 fans", "0.25-0.5", r => r.FanMarks.TryGetValue(100, out var v) ? v : double.NaN),
+                ("1,000 fans", "1", r => r.FanMarks.TryGetValue(1000, out var v) ? v : double.NaN),
+                ("gig abroad", "1-2", r => r.Earned.TryGetValue("first_gig_abroad", out var v) ? v : double.NaN),
+                ("US gig", "2-4", r => r.Earned.TryGetValue("first_american_gig", out var v) ? v : double.NaN),
+                ("10,000 fans", "2-3", r => r.FanMarks.TryGetValue(10000, out var v) ? v : double.NaN),
+                ("100,000 fans", "-", r => r.FanMarks.TryGetValue(100000, out var v) ? v : double.NaN),
+                ("any festival", "-", r => r.FestAny), ("any main stage", "-", r => r.FestMain), ("any headline", "-", r => r.FestHead),
+                ("major festival", "2-4", r => r.MajorAny), ("major main stage", "3-5", r => r.MajorMain), ("major headline", "5-8+", r => r.MajorHead),
+            };
+            sb.AppendLine();
+            sb.AppendLine("## Pace against the targets (career year it came: 10th / 50th / 90th percentile of careers; major festival = " + MajorFestival + "+ a day)");
+            sb.AppendLine();
+            sb.AppendLine("| policy | " + string.Join(" | ", cols.Select(x => x.name)) + " |");
+            sb.AppendLine("|---|" + string.Concat(cols.Select(_ => "---|")));
+            sb.AppendLine("| target | " + string.Join(" | ", cols.Select(x => x.target)) + " |");
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                sb.AppendLine("| " + po + " | " + string.Join(" | ", cols.Select(x => When(rs.Select(x.get), rs.Count))) + " |");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("## Where new fans came from (median per year: gigs / festival sets / records)");
+            sb.AppendLine();
+            sb.AppendLine("| policy | " + string.Join(" | ", Enumerable.Range(1, years).Select(y => "y" + y)) + " |");
+            sb.AppendLine("|---|" + string.Concat(Enumerable.Range(1, years).Select(_ => "---|")));
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                sb.AppendLine("| " + po + " | " + string.Join(" | ", Enumerable.Range(0, years).Select(y =>
+                {
+                    var l = rs.Where(r => r.Sources.Count > y).Select(r => r.Sources[y]).ToList();
+                    return Med(l.Select(x => x.gigs)) + " / " + Med(l.Select(x => x.fests)) + " / " + Med(l.Select(x => x.records));
+                })) + " |");
+            }
 
             sb.AppendLine();
             sb.AppendLine("## Progression: fans at the end of each year (median)");

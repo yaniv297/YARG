@@ -1033,3 +1033,28 @@ No save is meant to earn every achievement. Many belong to one way of being a ba
 ## Fans live somewhere, and a campaign chooses where (Yaniv, 2026-12-21)
 
 The map of where your fans are shows every fan, not only those met at gigs: records and promotion win fans in places the band has never played, scattered by where the scene's listeners live. A promotion campaign is either domestic (its fans mostly at home) or multinational (dearer, its fans spread over the countries it reaches); the player chooses. Built so far: record fans placed by each city's share of the scene's listeners (T171). To build with T174: the save keeps record fans per country, and each campaign's reach decides where its fans land.
+
+## Pace of a career: calibration targets, not unlock conditions (Yaniv, 2026-12-21)
+
+For a good, ambitious, actively gigging band. Nothing is locked behind these; RoadSim is tuned towards them.
+
+| Milestone | Typical timing |
+|---|---|
+| 100 fans | first 3-6 months |
+| 1,000 fans | end of year 1 |
+| first gig abroad | years 1-2 |
+| first American gig | years 2-4 |
+| 10,000 fans | years 2-3 |
+| major festival appearance | years 2-4 |
+| major festival main stage | years 3-5 |
+| major festival headliner | years 5-8+ |
+
+- Festival prestige matters: headlining a small regional festival in year two is fine; headlining a major one that early needs an extraordinary breakthrough.
+- International opportunities differ: a support slot in Amsterdam is a far smaller step than an American tour.
+- Progression is nonlinear: eighteen months to the first 1,000 fans, then 10,000 more after a breakthrough album, is a good career.
+- Don't slow fan conversion across the board (records already win few fans for their listens): find which source makes early growth too fast (gigs, festivals, releases, word of mouth) and fix that.
+- The early game has plenty of progress; the distance from promising local band to internationally established act must feel substantial.
+
+## Many shapes of career; breakthroughs grow out of exposure (Yaniv, 2026-12-21)
+
+Balance career progression, don't prescribe a trajectory. Possible shapes, none of them scripted: an instant breakthrough (a debut single takes off before ten gigs), a slow build (two albums and years of touring), a second-album breakthrough, a live phenomenon (word of mouth because the band is exceptional on stage), a delayed discovery (an old song finds a far bigger audience). The ingredient: exposure breeds exposure. A single that does well draws radio, press, playlists and word of mouth, which expose it to more people again, so growth can turn explosive on its own, a small chance at any point, never a random "breakthrough year" handed out. A great debut in the first six months may make a band internationally successful that year; a merely competent band doesn't get that automatically. RoadSim reports the 10th, 50th and 90th percentile of each milestone's timing, not one schedule.

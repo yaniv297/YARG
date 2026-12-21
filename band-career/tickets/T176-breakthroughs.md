@@ -34,3 +34,12 @@ something is happening.
 
 RoadSim pace table (10th/50th/90th percentile of each milestone) and fan sources by year: most careers grow steadily, a few
 break early (a debut single before ten gigs), some late (an old song rediscovered). No scripted breakthrough year.
+
+## Shown, not told (Yaniv 12-21: "as much of this to the user, in graphic ways, not just text")
+
+- The song's own page: its weekly listens as a curve, with a marker on the week of each pickup (the blog, the radio add, the
+  playlist, the festival set where it went off), so the bend in the curve is visibly caused by something.
+- Which channels it is moving in now: a small row per channel (radio, playlists, press, word of mouth, live) lit by its heat.
+- Where it is spreading: the fan map (MapScreen) for this song, cities lighting up week by week, abroad included.
+- The inbox tells each step as it happens, and an offer that came because of the song says so and links to it.
+- The career's own story: a timeline of the band's breakthroughs and milestones (achievements included) to look back on.

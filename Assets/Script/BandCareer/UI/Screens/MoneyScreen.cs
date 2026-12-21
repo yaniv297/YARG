@@ -28,6 +28,7 @@ namespace BandCareer.Game.UI
             _list = new CareerList(Ui.Rect(body, "List").Column(0f, CareerTheme.ListWidth));
             _detail = Ui.DetailPanel(body);
             var months = CareerApp.Career.MoneyHistory(CareerApp.State);
+            _months = months.ToList();
             months.Reverse();
             var items = new List<ListItem>();
             var aside = CareerApp.State.Commitments.Where(c => c.Amount > 0).ToList();
@@ -82,30 +83,58 @@ namespace BandCareer.Game.UI
             _selected = _list.Selected?.Key;
             Ui.Clear(_detail);
             var stack = new CareerStack(_detail, CareerTheme.PanelPadding, 36f, CareerTheme.DetailTextWidth);
-            if (Month is MoneyMonth m) ShowMonth(stack, m);
+            if (Month is MoneyMonth m) ShowMonth(stack, m, _months);
             else if (Aside is Commitment c) ShowAside(stack, c);
             else stack.Title("No money yet");
         }
 
-        private static void ShowMonth(CareerStack stack, MoneyMonth m)
+        private List<MoneyMonth> _months = new List<MoneyMonth>();
+
+        private void ShowMonth(CareerStack stack, MoneyMonth m, List<MoneyMonth> months)
         {
             bool now = CareerMoney.IsNow(m);
             stack.Eyebrow(CareerMoney.Name(m) + ", Year " + CareerMoney.Year(m) + (now ? ", so far" : ""), CareerTheme.Muted).Title(CareerMoney.UpOrDown(CareerMoney.Made(m)));
             int savings = CareerMoney.Savings(m);
             stack.Small(savings > 0 ? "The band started with " + CareerApp.Money(savings) + (now ? " and has " : " and had ") + CareerApp.Money(m.Closing) + (now ? " now." : " at the end of the month.")
-                : "From " + CareerApp.Money(m.Opening) + " to " + CareerApp.Money(m.Closing) + ".").Space(6f);
-            Side(stack, "Came in", m.In, CareerTheme.Green);
-            Side(stack, "Went out", m.Out, CareerTheme.Bright);
+                : "From " + CareerApp.Money(m.Opening) + " to " + CareerApp.Money(m.Closing) + ".").Space(14f);
+            // The year up to this month: green what came in, pale what went out.
+            int at = months.IndexOf(m);
+            if (at >= 0)
+            {
+                int from = Mathf.Max(0, at - 11);
+                float used = CareerMoney.Months(_detail, CareerTheme.PanelPadding, stack.Y, CareerTheme.DetailTextWidth, months.GetRange(from, at - from + 1), m);
+                stack.Space(used + 18f);
+            }
+
+            // What came in beside what went out.
+            const float between = 48f;
+            float half = (CareerTheme.DetailTextWidth - between) / 2f, right = CareerTheme.PanelPadding + half + between;
+            var came = new CareerStack(_detail, CareerTheme.PanelPadding, stack.Y, half);
+            var went = new CareerStack(_detail, right, stack.Y, half);
+            Side(came, CareerTheme.PanelPadding, half, "Came in", m.In, CareerTheme.Green);
+            Side(went, right, half, "Went out", m.Out, CareerTheme.Bright);
+            stack.Space(Mathf.Max(came.Y, went.Y) - stack.Y);
             if (!now) return;
             int records = BandCareer.Sim.Money.CatalogueIncome(CareerApp.State);
             if (records > 0) stack.Space(4f).Fact("Records, last 12 months", CareerApp.Money(records));
         }
 
-        private static void Side(CareerStack stack, string title, List<KeyValuePair<string, int>> kinds, Color color)
+        private void Side(CareerStack stack, float x, float width, string title, List<KeyValuePair<string, int>> kinds, Color color)
         {
             stack.Eyebrow(title, CareerTheme.Pink);
             if (kinds.Count == 0) stack.Body("Nothing");
-            foreach (var k in kinds) stack.Fact(CareerMoney.Kind(k.Key), CareerApp.Money(k.Value));
+            if (kinds.Count > 1)
+            {
+                CareerMoney.Split(_detail, x, stack.Y, width, kinds);
+                stack.Space(24f);
+            }
+
+            foreach (var k in kinds)
+            {
+                // Each kind's colour in the margin, as in the bar over them.
+                if (kinds.Count > 1) Ui.Box(_detail, "Key", CareerMoney.ColorOf(k.Key), 3f).rectTransform.Place(x - 20f, stack.Y + 9f, 7f, 22f);
+                stack.Fact(CareerMoney.Kind(k.Key), CareerApp.Money(k.Value));
+            }
             if (kinds.Count > 1) stack.Fact("Altogether", CareerApp.Money(kinds.Sum(k => k.Value)), color);
             stack.Space(8f);
         }

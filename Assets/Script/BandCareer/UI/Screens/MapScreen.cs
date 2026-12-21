@@ -54,6 +54,7 @@ namespace BandCareer.Game.UI
             double w = (area.East - area.West) * squeeze, h = area.North - area.South;
             float scale = (float) Math.Min((mapW - 2 * pad) / w, (mapH - 2 * pad) / h);
             float offX = (float) (mapW - w * scale) / 2f, offY = (float) (mapH - h * scale) / 2f;
+            CareerLand.Draw(panel, area.Name, mapW, mapH, (lon, lat) => new Vector2(offX + (float) ((lon - area.West) * squeeze * scale), offY + (float) ((area.North - lat) * scale)));
 
             // Small dots first, so the big ones sit on top.
             foreach (var (city, fans) in cities.OrderBy(x => x.fans))

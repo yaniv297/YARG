@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using BandCareer.Sim;
+using UnityEngine;
 
 namespace BandCareer.Game.UI
 {
@@ -57,6 +59,78 @@ namespace BandCareer.Game.UI
                 case LedgerKinds.DirectSales: return "Record sales";
                 case LedgerKinds.Event: return "One-offs";
                 default: return char.ToUpperInvariant(kind[0]) + kind.Substring(1);
+            }
+        }
+
+        /// <summary>The colour of a kind of money, from the part of the career it's about.</summary>
+        public static Color ColorOf(string kind)
+        {
+            switch (kind)
+            {
+                case LedgerKinds.GigFee:
+                case LedgerKinds.GigCosts:
+                case LedgerKinds.Cancellation: return CareerTheme.LiveColor;
+                case LedgerKinds.Merch:
+                case LedgerKinds.Shirts: return CareerTheme.FansColor;
+                case LedgerKinds.Recording:
+                case LedgerKinds.DirectSales: return CareerTheme.RecordsColor;
+                case LedgerKinds.Streaming: return CareerTheme.PlaylistColor;
+                case LedgerKinds.Promotion: return CareerTheme.PressColor;
+                case LedgerKinds.DayJobs:
+                case LedgerKinds.Start: return CareerTheme.MoneyColor;
+                default: return CareerTheme.Muted;
+            }
+        }
+
+        /// <summary>
+        /// Up to a year of months as pairs of bars, what came in beside what went out, the month in question picked out. Returns
+        /// the height used.
+        /// </summary>
+        public static float Months(RectTransform parent, float x, float y, float width, IReadOnlyList<MoneyMonth> months, MoneyMonth picked)
+        {
+            const float barsHeight = 120f, labelHeight = 26f;
+            int count = months.Count;
+            if (count == 0) return 0f;
+            float most = 1f;
+            foreach (var m in months) most = Mathf.Max(most, m.In.Sum(k => k.Value) - Savings(m), m.Out.Sum(k => k.Value));
+            float slot = width / Mathf.Max(count, 6), bar = Mathf.Min(18f, (slot - 14f) / 2f);
+            for (int i = 0; i < count; i++)
+            {
+                var m = months[i];
+                bool on = m == picked;
+                float left = x + i * slot + (slot - 2f * bar - 4f) / 2f;
+                float earned = (m.In.Sum(k => k.Value) - Savings(m)) / most, spent = m.Out.Sum(k => k.Value) / most;
+                var green = CareerTheme.Green;
+                var pale = CareerTheme.Text;
+                if (!on)
+                {
+                    green.a = 0.5f;
+                    pale.a = 0.35f;
+                }
+
+                float h = Mathf.Max(earned > 0f ? 3f : 0f, barsHeight * earned);
+                if (h > 0f) Ui.Box(parent, "In", green, 3f).rectTransform.Place(left, y + barsHeight - h, bar, h);
+                h = Mathf.Max(spent > 0f ? 3f : 0f, barsHeight * spent);
+                if (h > 0f) Ui.Box(parent, "Out", pale, 3f).rectTransform.Place(left + bar + 4f, y + barsHeight - h, bar, h);
+                Ui.Text(parent, "Month", First(m).ToString("MMM", CultureInfo.InvariantCulture), CareerTheme.Day, on ? CareerTheme.Now : CareerTheme.Muted, TMPro.TextAlignmentOptions.Top)
+                    .rectTransform.Place(x + i * slot, y + barsHeight + 6f, slot, labelHeight);
+            }
+
+            Ui.Box(parent, "Base", CareerTheme.PanelEdge).rectTransform.Place(x, y + barsHeight, width, 2f);
+            return barsHeight + 6f + labelHeight;
+        }
+
+        /// <summary>One bar split by kind of money, each in its colour, so the biggest part shows at a glance.</summary>
+        public static void Split(RectTransform parent, float x, float y, float width, List<KeyValuePair<string, int>> kinds)
+        {
+            int total = kinds.Sum(k => Math.Max(0, k.Value));
+            if (total <= 0) return;
+            float at = x;
+            foreach (var k in kinds.Where(k => k.Value > 0))
+            {
+                float w = width * k.Value / total;
+                if (w >= 2f) Ui.Box(parent, "Part", ColorOf(k.Key)).rectTransform.Place(at, y, Mathf.Max(0f, w - 2f), 12f);
+                at += w;
             }
         }
 

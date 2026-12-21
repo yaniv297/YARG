@@ -1,5 +1,8 @@
 # T176 Breakthroughs: exposure breeds exposure
 
+> "Let the songs have a life of their own." (Yaniv, 2026-12-21) Each song has its own story: where it caught on, who found it,
+> what it led to, years later too. The band makes it; after that it goes where people take it.
+
 Yaniv, 2026-12-21. See DECISIONS "Many shapes of career; breakthroughs grow out of exposure" and "Pace of a career".
 
 ## The rule

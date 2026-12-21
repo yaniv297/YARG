@@ -212,6 +212,7 @@ namespace BandCareer.Sim
         public UniverseTuning Universe = new UniverseTuning();
         public FansTuning Fans = new FansTuning();
         public AtmosphereTuning Atmosphere = new AtmosphereTuning();
+        public PromoterConfidenceTuning PromoterConfidence = new PromoterConfidenceTuning();
         public TalkTuning Talk = new TalkTuning();
         public MoneyTuning Money = new MoneyTuning();
     }
@@ -341,6 +342,29 @@ namespace BandCareer.Sim
         public double BigShows = 2.0;
         /// <summary>RoadSim 12-21: only a new EP or album makes a big show an event again; a single halves the pub-night load only.</summary>
         public bool BigShowsLaunchNeedsRecord = true;
+    }
+
+    /// <summary>
+    /// Promoter confidence (Yaniv, RoadSim 12-21), apart from the fans' own tiredness: a promoter knows a band can't keep filling
+    /// the same big room, and wants more proof the sooner it comes back. Every gig the band played in the same city in a room at
+    /// least SimilarRoom times this one's size, within this room's rest period, counts (recent ones most, 1 down to 0); the share
+    /// of the room the promoter needs to see coming rises by Wariness x that sum, never past MaxNeed, so a band whose demand
+    /// overflows still gets the date. Soft tendencies: weekly 50-150, every few weeks 200-500, every few months 500-1,500,
+    /// a few times a year 1,500-5,000, once or twice a year above.
+    /// </summary>
+    public sealed class PromoterConfidenceTuning
+    {
+        public int[] UpTo = { 150, 500, 1500, 5000 };
+        public double[] RestDays = { 7, 28, 90, 120, 240 };
+        public double[] Wariness = { 0, 0.15, 0.25, 0.3, 0.3 };
+        public double SimilarRoom = 0.5;
+        public double MaxNeed = 0.95;
+
+        public int Band(int capacity)
+        {
+            for (int i = 0; i < UpTo.Length; i++) if (capacity <= UpTo[i]) return i;
+            return UpTo.Length;
+        }
     }
 
     public sealed class VenueFatigueTuning

@@ -546,6 +546,7 @@ namespace BandCareer.Sim.Tests
                 ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
                 ["WordTemplates.RefusedInTheStudio"] = venueDate,
                 ["WordTemplates.RefusedCantCoverCosts"] = venueDate,
+                ["WordTemplates.RefusedPlayedHereLately"] = venueDate,
                 ["LiveReleaseWordTemplates.SungBackLateTitle"] = none, ["LiveReleaseWordTemplates.SungBackLateBody"] = new[] { "song", "venue" },
                 ["LiveReleaseWordTemplates.SungBackOverlookedTitle"] = none, ["LiveReleaseWordTemplates.SungBackOverlookedBody"] = new[] { "song", "venue" },
                 ["RecordWordTemplates.Popularity"] = none, ["RecordWordTemplates.Standing"] = none,

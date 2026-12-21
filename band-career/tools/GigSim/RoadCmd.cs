@@ -26,7 +26,7 @@ namespace GigSim
             public string Scene, Policy;
             public int Seed;
             public double Home, Away, Us, Funds, Low, Gigs, GigsAway, GigsAbroad, ToursBooked, ToursTried;
-            public double SupUk, SupUkYes, SupUs, SupUsYes, Invites, Fests, Asks, AsksYes, Standing;
+            public double SupUk, SupUkYes, SupUs, SupUsYes, Invites, Fests, Asks, AsksYes, Standing, Proven, NetHome, NetAway, Live, Records, WorstTour;
             public List<double> TourMoney;
             public string FirstAbroadYear, FirstUsYear;
             public Dictionary<string, double> ByKind;
@@ -55,8 +55,15 @@ namespace GigSim
                 Invites = s.RoadOffers.Count(o => o.Kind == RoadOfferKinds.Invite),
                 Fests = s.FestivalHistory.Count,
                 Asks = s.ActAsks.Count, AsksYes = s.ActAsks.Count(x => x.Yes),
-                Standing = s.LiveStanding.Count == 0 ? 0 : s.LiveStanding.Values.Max() * 100,
+                Standing = s.LiveStanding.Where(kv => kv.Key != w.City.Id).Select(kv => kv.Value * 100).DefaultIfEmpty(0).Max(),
+                Proven = s.LiveStanding.Count(kv => kv.Key != w.City.Id && kv.Value >= 0.6),
                 FirstAbroadYear = t.FirstAbroadYear, FirstUsYear = t.FirstUsYear,
+                // Yaniv's questions (12-21): is home or away the better night late on, records against the road, the worst tour.
+                NetHome = s.Gigs.Where(g => g.Date.Day > s.Today.Day - 728 && !Away(g)).Select(g => (double) (g.Fee + g.Merch - g.Costs)).DefaultIfEmpty(0).Average(),
+                NetAway = s.Gigs.Where(g => g.Date.Day > s.Today.Day - 728 && Away(g)).Select(g => (double) (g.Fee + g.Merch - g.Costs)).DefaultIfEmpty(double.NaN).Average(),
+                Live = s.Ledger.Where(e => e.Kind == LedgerKinds.GigFee || e.Kind == LedgerKinds.Merch || e.Kind == LedgerKinds.GigCosts).Sum(e => (double) e.Amount),
+                Records = s.Ledger.Where(e => e.Kind == LedgerKinds.Streaming || e.Kind == LedgerKinds.DirectSales || e.Kind == LedgerKinds.Recording).Sum(e => (double) e.Amount),
+                WorstTour = s.Tours.Where(x => x.Summed && !x.Name.StartsWith("Supporting")).Select(x => (double) c.TourSummary(s, x.Id).Money).DefaultIfEmpty(double.NaN).Min(),
                 ByKind = s.Ledger.GroupBy(e => e.Kind).ToDictionary(g => g.Key, g => (double) g.Sum(e => (long) e.Amount)),
             };
         }
@@ -105,13 +112,13 @@ namespace GigSim
                     years, seeds, releases, results.Count(r => r != null) + "/" + results.Length, clock.Elapsed.TotalSeconds));
                 sb.AppendLine();
                 sb.AppendLine("Columns: home/away/US fans at the end; funds at the end and the lowest point; gigs (away, abroad); own tours booked/tried and the median a tour made;");
-                sb.AppendLine("support offers UK and US (accepted), promoter invites, festival sets, acts asked (yes), first year abroad and in America (median), best live standing.");
+                sb.AppendLine("support offers UK and US (accepted), promoter invites, festival sets, acts asked (yes), first year abroad and in America (median), best live standing away from home (cities at 60%+, \"a proven live act\").");
                 foreach (var sc in scenes)
                 {
                     sb.AppendLine();
                     sb.AppendLine("## " + sc);
                     sb.AppendLine();
-                    sb.AppendLine("| policy | home | away | US | funds | low | gigs | away | abroad | tours | tour money | sup UK | sup US | invites | fests | asks | 1st abroad | 1st US | standing |");
+                    sb.AppendLine("| policy | home | away | US | funds | low | gigs | away | abroad | tours | tour money | sup UK | sup US | invites | fests | asks | 1st abroad | 1st US | standing away (proven cities) |");
                     sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
                     foreach (var po in policies)
                     {
@@ -122,6 +129,25 @@ namespace GigSim
 
                 // Where the money came from and went: the whole career, median per kind over scenes and seeds, by policy.
                 var kinds = results.Where(r => r != null).SelectMany(r => r.ByKind.Keys).Distinct().OrderBy(k => k, StringComparer.Ordinal).ToList();
+                sb.AppendLine();
+                sb.AppendLine("## Yaniv's questions (12-21)");
+                sb.AppendLine();
+                sb.AppendLine("Per policy over scenes and seeds: median net a night (fee + merch - costs) at home and away in the last two years; median live and record money");
+                sb.AppendLine("over the career (records = streaming + direct sales - recording); careers where records made more than the road; the worst own tour and how many lost money.");
+                sb.AppendLine();
+                sb.AppendLine("| policy | night home | night away | live | records | records > live | worst tour | tours that lost |");
+                sb.AppendLine("|---|---|---|---|---|---|---|---|");
+                foreach (var po in policies)
+                {
+                    var rs = results.Where(r => r != null && r.Policy == po).ToList();
+                    if (rs.Count == 0) { sb.AppendLine("| " + po + " | - | - | - | - | - | - | - |"); continue; }
+                    var away = rs.Where(r => !double.IsNaN(r.NetAway)).ToList();
+                    var worst = rs.Where(r => !double.IsNaN(r.WorstTour)).ToList();
+                    sb.AppendLine("| " + po + " | " + Med(rs.Select(r => r.NetHome)) + " | " + (away.Count == 0 ? "-" : Med(away.Select(r => r.NetAway))) + " | " + Med(rs.Select(r => r.Live)) + " | " + Med(rs.Select(r => r.Records))
+                                  + " | " + rs.Count(r => r.Records > r.Live) + "/" + rs.Count + " | " + (worst.Count == 0 ? "-" : Med(new[] { worst.Min(r => r.WorstTour) })) + " | "
+                                  + rs.Sum(r => r.TourMoney.Count(m => m < 0)) + "/" + rs.Sum(r => r.TourMoney.Count) + " |");
+                }
+
                 sb.AppendLine();
                 sb.AppendLine("## Money by kind (whole career, median over scenes and seeds)");
                 sb.AppendLine();
@@ -187,7 +213,7 @@ namespace GigSim
             yield return M(r => r.Asks) + " (" + M(r => r.AsksYes) + ")";
             yield return Med(rs.Select(r => r.FirstAbroadYear).Where(x => x != "-").Select(x => double.Parse(x, CultureInfo.InvariantCulture))) + " " + rs.Count(r => r.FirstAbroadYear != "-") + "/" + rs.Count;
             yield return Med(rs.Select(r => r.FirstUsYear).Where(x => x != "-").Select(x => double.Parse(x, CultureInfo.InvariantCulture))) + " " + rs.Count(r => r.FirstUsYear != "-") + "/" + rs.Count;
-            yield return rs.Count == 0 ? "-" : M(r => r.Standing) + "%";
+            yield return rs.Count == 0 ? "-" : M(r => r.Standing) + "% (" + M(r => r.Proven) + ")";
         }
 
         /// <summary>Mondays: what the band does on the road, by policy.</summary>

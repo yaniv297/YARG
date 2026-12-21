@@ -31,7 +31,7 @@ namespace BandCareer.Sim
 
             string scene = World.Scenes.OrderByDescending(x => s.Fans.TryGetValue(x.Id, out var f) ? f?.Total ?? 0 : 0).ThenBy(x => x.Id, StringComparer.Ordinal).First().Id;
             string land = SupportAbroadLand.ToLowerInvariant();
-            var acts = s.MusicWorld.Artists.Where(kv => kv.Value.Active && !kv.Value.SplitUp && kv.Value.Heat >= 0.25 && kv.Value.Heat <= 0.9)
+            var acts = s.MusicWorld.Artists.Where(kv => kv.Value.Active && !kv.Value.SplitUp && kv.Value.Heat >= 0.25 && kv.Value.Heat <= 0.9 && ActFitsOffer(fans, kv.Value.Heat))
                 .Select(kv => (key: kv.Key, heat: kv.Value.Heat, def: World.RealArtist(kv.Key)))
                 .Where(x => x.def != null && (x.def.Scene == scene || x.def.Affinity(scene) >= 2)
                             && x.def.KnownIn.Any(k => k == land || k == "worldwide"))

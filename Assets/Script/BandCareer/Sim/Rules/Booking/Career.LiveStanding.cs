@@ -12,8 +12,16 @@ namespace BandCareer.Sim
     /// </summary>
     public sealed partial class Career
     {
-        public const double LiveStandingStep = 0.3, LiveStandingSpill = 0.3, LiveStandingSpillKm = 350, LiveStandingFadeWeek = 0.004,
+        public const double LiveStandingStep = 0.3, LiveStandingSpill = 0.3, LiveStandingSpillKm = 350, LiveStandingFadeWeek = 0.0015, // RoadSim 12-21: was 0.004 (a city visited once a year never built up)
+           
             LiveStandingBonus = 0.5, LiveStandingFestival = 1.5;
+
+        /// <summary>
+        /// RoadSim 12-21: what a city can hear of the band's nights elsewhere, at most ("a few people remember a good night").
+        /// Word of mouth alone never makes the band a proven live act somewhere it hasn't played (a home-only band was "proven"
+        /// in 34 cities after 380 home gigs).
+        /// </summary>
+        public const double LiveStandingSpillCap = 0.35, LiveStandingGoodNight = 0.5;
 
         public static double LiveStanding(CareerState s, string cityId) =>
             cityId != null && s.LiveStanding != null && s.LiveStanding.TryGetValue(cityId, out var v) ? v : 0;
@@ -34,14 +42,16 @@ namespace BandCareer.Sim
             double q = NightQuality(reaction, fill, soldOut), weight = festival ? LiveStandingFestival : 1;
             double here = LiveStanding(next, city.Id);
             next.LiveStanding[city.Id] = here + (q - here) * Math.Min(1, LiveStandingStep * weight);
-            // A good night travels: nearby cities a little, never down.
+            // A good night travels: nearby cities a little, never down. A poor one doesn't travel at all (RoadSim 12-21: with the
+            // spill cap, a poor night could otherwise lift a neighbour that had only heard a little).
+            if (q < LiveStandingGoodNight) return;
             foreach (var other in World.AllCities)
             {
                 if (other.Id == city.Id) continue;
                 double spill = LiveStandingSpill * weight * Math.Exp(-World.RoadKm(city, other) / LiveStandingSpillKm);
                 if (spill < 0.01) continue;
-                double was = LiveStanding(next, other.Id);
-                if (q > was) next.LiveStanding[other.Id] = was + (q - was) * LiveStandingStep * spill;
+                double was = LiveStanding(next, other.Id), heard = Math.Min(q, LiveStandingSpillCap);
+                if (heard > was) next.LiveStanding[other.Id] = was + (heard - was) * LiveStandingStep * spill;
             }
         }
 

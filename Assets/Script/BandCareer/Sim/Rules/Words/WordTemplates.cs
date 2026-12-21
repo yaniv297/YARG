@@ -1804,6 +1804,13 @@ namespace BandCareer.Sim
             "Another band got there first for {date}.",
             "Not {date}, sorry. Try us on another night.",
         };
+        /// <summary>Promoter confidence (RoadSim 12-21). First lines; more to come from ChatGPT.</summary>
+        public static readonly string[] RefusedPlayedHereLately =
+        {
+            "You were only just here. Give the town a chance to miss you, then ask again.",
+            "We'd love you back, just not this soon. Let people get hungry for it.",
+            "Too soon after your last one. Everyone who wanted a ticket has just had one.",
+        };
         public static readonly string[] RefusedNotEnoughDraw =
         {
             "We like your stuff, but we need to see you pull a bigger crowd first. Come back when you're bringing more people.",

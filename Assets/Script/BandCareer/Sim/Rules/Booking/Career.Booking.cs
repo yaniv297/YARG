@@ -16,6 +16,8 @@ namespace BandCareer.Sim
         InTheStudio,
         /// <summary>MONEY T128: the venue would have them, but the costs are more than the band has available (no inbox message).</summary>
         CantCoverCosts,
+        /// <summary>Promoter confidence (RoadSim 12-21): the band played a room this size here too recently to be sure of filling it again.</summary>
+        PlayedHereLately,
     }
 
     public sealed class BookingAnswer
@@ -178,13 +180,17 @@ namespace BandCareer.Sim
                 answer.Estimate = Deals.Estimate(World, next, OnTheRoad(promoterBacked ? Deals.Promoted(World, next, venue) : Deals.For(World, next, venue), venue, tour, date, next.Today), forecast);
                 // T143: the promoter-backed figures beside the band's own, so a refusal for money shows the way it can still happen.
                 if (!promoterBacked && World.DealKind(venue) != DealKinds.Flat) answer.Estimate.Promoter = Deals.Estimate(World, next, OnTheRoad(Deals.Promoted(World, next, venue), venue, tour, date, next.Today), forecast);
+                double played = PlayedHereLately(next, venue, date);
+                double doubt = Math.Max(0, Math.Min(Tuning.PromoterConfidence.MaxNeed - share - penalty, Tuning.PromoterConfidence.Wariness[Tuning.PromoterConfidence.Band(venue.Capacity)] * played));
                 double baseNeed = share * venue.Capacity;
-                double need = (share + penalty) * venue.Capacity;
+                double need = (share + penalty + doubt) * venue.Capacity;
                 answer.PeopleNeeded = (int) Math.Ceiling(need - 1e-9);
                 answer.Breakdown.Add("forecast attendance", forecast.Attendance);
                 answer.Breakdown.Add("accept share", share);
                 answer.Breakdown.Add("wary penalty", penalty - repPenalty);
                 answer.Breakdown.Add("live reputation penalty", repPenalty);
+                answer.Breakdown.Add("played here lately", played, "rooms this size or bigger in this city, recent ones most");
+                answer.Breakdown.Add("promoter doubt", doubt);
                 answer.Breakdown.Add("people needed", need);
                 double expected = releaseShowFor.HasValue ? forecast.Attendance * ReleaseShowTurnout : forecast.Attendance;
                 if (expected >= need)
@@ -193,12 +199,35 @@ namespace BandCareer.Sim
                 }
                 else
                 {
-                    if (forecast.Attendance >= baseNeed) answer.Reason = wary ? BookingRefusal.BadLastShow : BookingRefusal.BadReputation;
+                    if (forecast.Attendance >= (share + penalty) * venue.Capacity) answer.Reason = BookingRefusal.PlayedHereLately;
+                    else if (forecast.Attendance >= baseNeed) answer.Reason = wary ? BookingRefusal.BadLastShow : BookingRefusal.BadReputation;
                     else answer.Reason = BookingRefusal.NotEnoughDraw;
                 }
             }
 
             return answer;
+        }
+
+        /// <summary>
+        /// Promoter confidence: the band's gigs in this venue's city, in rooms at least SimilarRoom times its size, within its rest
+        /// period before <paramref name="date"/>, recent ones most (1 down to 0). Booked dates count too.
+        /// </summary>
+        private double PlayedHereLately(CareerState s, VenueDef venue, GameDate date)
+        {
+            var t = Tuning.PromoterConfidence;
+            double rest = t.RestDays[t.Band(venue.Capacity)];
+            var city = World.Where(venue);
+            double Weight(string venueId, GameDate d)
+            {
+                int age = date.Day - d.Day;
+                if (age <= 0 || age >= rest) return 0;
+                var v = World.City.Find(venueId);
+                if (v == null || v.Capacity < venue.Capacity * t.SimilarRoom || World.Where(v) != city) return 0;
+                return 1 - age / rest;
+            }
+
+            return s.Gigs.Sum(g => Weight(g.VenueId, g.Date))
+                   + s.Bookings.Where(b => b.Status == BookingStatus.Booked).Sum(b => Weight(b.VenueId, b.Date));
         }
 
         /// <summary>

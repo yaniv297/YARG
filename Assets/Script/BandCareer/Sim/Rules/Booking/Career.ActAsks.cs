@@ -56,13 +56,29 @@ namespace BandCareer.Sim
         }
 
         /// <summary>How likely a yes is: musical fit, and the size of the gap between the band and the act.</summary>
+        /// <summary>An act's following, from its heat (the same yardstick as the answer to an ask).</summary>
+        public static double ActFollowing(double heat) => 300 + heat * 30000;
+
+        /// <summary>
+        /// RoadSim 12-21: acts only offer the band a support tour when they are bigger than it, but not out of its league: their
+        /// following between OfferActMin and OfferActMax times the band's. A band bigger than every act gets no offers; it headlines.
+        /// Asking (ActYesChance) still reaches any act, at its own odds.
+        /// </summary>
+        public const double OfferActMin = 1.2, OfferActMax = 15;
+
+        public static bool ActFitsOffer(double bandFans, double heat)
+        {
+            double theirs = ActFollowing(heat);
+            return theirs >= bandFans * OfferActMin && theirs <= Math.Max(1, bandFans) * OfferActMax;
+        }
+
         public double ActYesChance(CareerState s, string key, double heat)
         {
             var def = World.RealArtist(key);
             if (def == null) return 0;
             double fit = def.Affinity(MainSceneOf(s)) / 3.0;
             double fans = s.Fans.Values.Sum(f => f?.Total ?? 0) + s.FansAway.Values.Sum(d => d?.Values.Sum() ?? 0);
-            double theirs = 300 + heat * 30000;
+            double theirs = ActFollowing(heat);
             double ratio = fans / (fans + theirs * 0.3);
             return Math.Min(0.85, (0.05 + 0.25 * fit) * (0.3 + 1.4 * ratio));
         }

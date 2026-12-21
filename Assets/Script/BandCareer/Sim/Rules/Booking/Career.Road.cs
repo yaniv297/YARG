@@ -101,7 +101,7 @@ namespace BandCareer.Sim
             if (!rng.Chance(Math.Min(0.2, SupportChance * (1 + fans / 2000)))) return;
 
             string scene = World.Scenes.OrderByDescending(x => s.Fans.TryGetValue(x.Id, out var f) ? f?.Total ?? 0 : 0).ThenBy(x => x.Id, StringComparer.Ordinal).First().Id;
-            var acts = s.MusicWorld.Artists.Where(kv => kv.Value.Active && !kv.Value.SplitUp && kv.Value.Heat >= 0.15 && kv.Value.Heat <= 0.8)
+            var acts = s.MusicWorld.Artists.Where(kv => kv.Value.Active && !kv.Value.SplitUp && kv.Value.Heat >= 0.15 && kv.Value.Heat <= 0.8 && ActFitsOffer(fans, kv.Value.Heat))
                 .Select(kv => (key: kv.Key, heat: kv.Value.Heat, def: World.RealArtist(kv.Key)))
                 .Where(x => x.def != null && (x.def.Scene == scene || x.def.Affinity(scene) >= 2))
                 .OrderBy(x => x.key, StringComparer.Ordinal).ToList();

@@ -985,3 +985,11 @@ Guiding principle, Yaniv's words: "rewarding musical intelligence, not optimizat
 - **Encores:** yes, and special: only at fitting venues and own shows, only when the crowd is enthusiastic, never guaranteed; the player chooses whether to go back on and which song, not one already played that night.
 - **Big rock endings:** a small lift. **Star power:** no part in the career.
 - **A song's fame in real life counts for nothing** (Yaniv, 19 Dec): the game is an alternate reality where different songs become hits. A song's standing comes from its own qualities and what happens to it in the save, never from how well known it really is.
+
+## Overplaying a city, after the 8-year road simulations (Yaniv, 2026-12-21)
+- **Two different brakes:** audience fatigue (people want to see the same band less often) and promoter confidence (a promoter knows a band can't keep filling the same big room, and is reluctant to book it again soon). Both soft tendencies, never hard limits.
+- **Sustainable frequency in one city, by room size:** 50-150 weekly or fortnightly; 200-500 every few weeks; 500-1,500 every few months; 1,500-5,000 a few times a year; 5,000+ once or twice a year.
+- **Big shows tire every fan, devoted ones too;** only a new EP or album (not a single) makes a big show an event again.
+- **No artificial expenses** to drain the band's money (repeats "this is not the Sims").
+- **The goal:** not just less money, but economically sensible decisions that resemble what real musicians do. Exhausting London should push a band to other cities; an album should be a reason to come back.
+- **Watch in the simulations:** records against touring income (recording spend looked low, about GBP 10k in eight years); career diversity (some bands rich from records rather than the road); failure (a badly planned European tour can hurt); geography (does an exhausted home city send the band elsewhere); release cycles (does an album reopen exhausted markets).

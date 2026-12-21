@@ -228,6 +228,7 @@ namespace BandCareer.Game.UI
                     TagColor = turns || TourMode && _turns.Contains(key) ? CareerTheme.Cyan : entry.Debuted ? CareerTheme.Amber : CareerTheme.Pink, Data = entry,
                     RightClicked = () => On(key, ToggleMode),
                     Actions = actions,
+                    Art = () => CareerSongArt.Of(key),
                 });
             }
 
@@ -257,7 +258,9 @@ namespace BandCareer.Game.UI
                     Key = e.Song.Key, Title = e.Song.Title, Sub = e.Song.Artist + " · " + CareerApp.Length(e.Song.LengthSeconds), Data = e,
                     Right = !plain ? order.Shows(e) : RepertoireRules.IsMastered(e, tuning) ? "Mastered" : e.MasteryPoints + " / " + tuning.Mastery.MasteredAt,
                     Tag = tag, TagColor = color,
+                    RightIcon = plain && RepertoireRules.IsMastered(e, tuning) ? Glyph.Done : (Glyph?) null,
                     TitleColor = e.Song.LengthSeconds > left ? CareerTheme.Muted : (Color?) null,
+                    Art = () => CareerSongArt.Of(e.Song.Key),
                 };
             }));
             items.Add(new ListItem { Key = LibraryKey, Title = "+ A new song from your library", TitleColor = CareerTheme.Green });

@@ -24,6 +24,8 @@ namespace BandCareer.Game.UI
         /// <summary>A bar under <see cref="Right"/>, 0 to 1, on a tall row.</summary>
         public float? Meter;
         public Color MeterColor;
+        /// <summary>When more than 0, the meter is five steps with this many lit, for something said in words (how a song went down).</summary>
+        public int MeterSteps;
         public bool IsHeading;
         /// <summary>Moves the text in, for a row that belongs to the one above it.</summary>
         public float Indent;
@@ -44,6 +46,8 @@ namespace BandCareer.Game.UI
         public Color? SparkColor;
         /// <summary>An arrow before <see cref="Right"/>: up, down, or none.</summary>
         public int Trend;
+        /// <summary>Any other icon before <see cref="Right"/> (a tick for mastered), in its own colour.</summary>
+        public Glyph? RightIcon;
 
         public static ListItem Heading(string title, string right = null, string middle = null) =>
             new ListItem { Title = title, Right = right, Middle = middle, IsHeading = true };
@@ -69,6 +73,7 @@ namespace BandCareer.Game.UI
             public RawImage Art;
             public RectTransform Spark;
             public readonly List<Image> Bars = new List<Image>();
+            public readonly List<Image> Steps = new List<Image>();
             public TextMeshProUGUI Title, Sub, Middle, Right, Tag;
             public List<TextMeshProUGUI> Acts = new List<TextMeshProUGUI>();
             public int Index;
@@ -80,6 +85,7 @@ namespace BandCareer.Game.UI
         private readonly List<float> _tops = new List<float>();
         private List<ListItem> _items = new List<ListItem>();
         private float _scroll, _total, _lastHeight;
+        private int _artVersion;
 
         public int Index { get; private set; } = -1;
         public ListItem Selected => Index >= 0 && Index < _items.Count ? _items[Index] : null;
@@ -173,6 +179,13 @@ namespace BandCareer.Game.UI
         /// <summary>Called every frame: the view's height is only final once the canvas has been laid out.</summary>
         public void Tick()
         {
+            // Album art that has just arrived goes into the rows on show.
+            if (_artVersion != CareerSongArt.Version)
+            {
+                _artVersion = CareerSongArt.Version;
+                Draw();
+            }
+
             if (Mathf.Approximately(_lastHeight, _view.rect.height)) return;
             ShowSelected();
             Draw();
@@ -286,6 +299,7 @@ namespace BandCareer.Game.UI
             row.Art.raycastTarget = false;
             row.Spark = Ui.Rect(row.Root, "Spark");
             for (int i = 0; i < SparkBars; i++) row.Bars.Add(Ui.Box(row.Spark, "Bar", CareerTheme.Muted, 2f));
+            for (int i = 0; i < 5; i++) row.Steps.Add(Ui.Box(row.Root, "Step", CareerTheme.PanelEdge, 5f));
             Ui.OnClick(row.Root, () =>
             {
                 if (_items[row.Index].IsHeading) return;
@@ -360,16 +374,18 @@ namespace BandCareer.Game.UI
             }
 
             // Up or down, right before the number it's about.
-            bool arrow = !item.IsHeading && item.Trend != 0 && !string.IsNullOrEmpty(item.Right) && !item.Meter.HasValue;
+            bool arrow = !item.IsHeading && (item.Trend != 0 || item.RightIcon != null) && !string.IsNullOrEmpty(item.Right) && !item.Meter.HasValue;
             row.Arrow.gameObject.SetActive(arrow);
             if (arrow)
             {
-                var glyph = item.Trend > 0 ? Glyph.Up : Glyph.Down;
-                CareerIcons.Set(row.Arrow, glyph, bright ? CareerTheme.Bright : item.RightColor ?? CareerIcons.ColorOf(glyph));
+                var glyph = item.RightIcon ?? (item.Trend > 0 ? Glyph.Up : Glyph.Down);
+                CareerIcons.Set(row.Arrow, glyph, bright ? CareerTheme.Bright : item.RightIcon != null ? CareerIcons.ColorOf(glyph) : item.RightColor ?? CareerIcons.ColorOf(glyph));
                 float right = row.Right.rectTransform.anchoredPosition.x + row.Right.rectTransform.sizeDelta.x - Ui.WidthOf(row.Right);
-                float top = SparkUnder(item) ? 6f : (item.Height - 48f) / 2f;
-                row.Arrow.rectTransform.Place(right - 40f, top, 48f, 48f);
-                free = Mathf.Min(free, right - 40f - 20f);
+                // An arrow is drawn big, as its shape is small; another icon at the size of the words.
+                float size = item.RightIcon != null ? 30f : 48f, room = item.RightIcon != null ? 38f : 40f;
+                float top = SparkUnder(item) ? 6f + (48f - size) / 2f : (item.Height - size) / 2f;
+                row.Arrow.rectTransform.Place(right - room, top, size, size);
+                free = Mathf.Min(free, right - room - 20f);
             }
 
             bool spark = !item.IsHeading && item.Spark != null && item.Spark.Count > 1;
@@ -392,9 +408,22 @@ namespace BandCareer.Game.UI
 
             // The bar sits against the same right edge as the words over it.
             bool metered = item.Meter.HasValue && !item.IsHeading;
-            row.Track.gameObject.SetActive(metered);
-            row.Fill.gameObject.SetActive(metered);
-            if (metered)
+            bool stepped = metered && item.MeterSteps > 0;
+            row.Track.gameObject.SetActive(metered && !stepped);
+            row.Fill.gameObject.SetActive(metered && !stepped);
+            for (int i = 0; i < row.Steps.Count; i++) row.Steps[i].gameObject.SetActive(stepped);
+            if (stepped)
+            {
+                float edge = row.Right.rectTransform.anchoredPosition.x + row.Right.rectTransform.sizeDelta.x;
+                const float gap = 6f;
+                float w = (MeterWidth - 4f * gap) / 5f;
+                for (int i = 0; i < 5; i++)
+                {
+                    row.Steps[i].rectTransform.Place(edge - MeterWidth + i * (w + gap), 62f, w, 12f);
+                    row.Steps[i].color = i < item.MeterSteps ? (bright ? CareerTheme.Bright : item.MeterColor) : bright ? new Color(1f, 1f, 1f, 0.25f) : CareerTheme.PanelEdge;
+                }
+            }
+            else if (metered)
             {
                 float edge = row.Right.rectTransform.anchoredPosition.x + row.Right.rectTransform.sizeDelta.x;
                 row.Track.rectTransform.Place(edge - MeterWidth, 62f, MeterWidth, 12f);

@@ -70,11 +70,11 @@ namespace BandCareer.Game.UI
             {
                 var slot = _gig.Slots[i];
                 bool best = slot == Best;
-                float? score = slot.Reaction == null ? (float?) null : (float) slot.Reaction.Reaction;
+                var (steps, color) = slot.Reaction == null ? (0, CareerTheme.Muted) : CareerStack.Reaction(slot.Reaction.Reaction);
                 items.Add(new ListItem
                 {
-                    Meter = score.HasValue ? 0.5f + score.Value / 2f : (float?) null,
-                    MeterColor = score >= 0.3f ? CareerTheme.Green : score >= 0.1f ? CareerTheme.Cyan : CareerTheme.Amber,
+                    // In five steps, as the words say it: the number behind them stays hidden.
+                    Meter = slot.Reaction == null ? (float?) null : steps / 5f, MeterSteps = steps, MeterColor = color,
                     Key = slot.SongKey, Title = slot.Position + ".  " + _text.Songs[i].Title, Sub = Performance(slot), Right = Sentence(_text.Songs[i].Words),
                     RightColor = slot.Reaction == null ? CareerTheme.Muted : CareerTheme.Text,
                     Tag = best ? "Best" : null, TagColor = CareerTheme.Green,
@@ -124,7 +124,7 @@ namespace BandCareer.Game.UI
                     : band == ReactionBand.Fine ? ("Decent", CareerTheme.Cyan)
                     : band == ReactionBand.Flat ? ("Flat", CareerTheme.Amber)
                     : ("Cold", CareerTheme.Red);
-                stack.Bar("How it went", word, (float) (0.5 + _gig.Reaction / 2.0), color);
+                stack.Steps("How it went", word, CareerStack.Reaction(band).Steps, color);
                 stack.Bar("How full", CareerText.Number(_gig.Crowd.Attendance) + " of " + CareerText.Number(_gig.Record.Capacity), _gig.Record.Capacity <= 0 ? 0f : _gig.Crowd.Attendance / (float) _gig.Record.Capacity, CareerTheme.Cyan);
                 if (_gig.CrowdFlow is FestivalCrowdFlow flow)
                 {

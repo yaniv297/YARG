@@ -48,14 +48,14 @@ namespace BandCareer.Game.UI
 
             var mastered = all.Where(e => RepertoireRules.IsMastered(e, tuning)).Select(e => (entry: e, popularity: career.Popularity(state, e.Song.Key)))
                 .OrderByDescending(x => x.popularity).ThenBy(x => x.entry.Song.Title).ToList();
-            Section(items, "Mastered", "Popularity", mastered.Select(x => Row(x.entry, CareerRecords.Popularity(x.entry.Song.Key))));
+            Section(items, "Mastered", "Popularity", mastered.Select(x => Row(x.entry, CareerRecords.Popularity(x.entry.Song.Key))), Glyph.Done);
 
             var learning = all.Where(e => !RepertoireRules.IsMastered(e, tuning) && (e.MasteryPoints > 0 || e.Debuted))
                 .OrderByDescending(e => e.MasteryPoints).ThenBy(e => e.Song.Title);
-            Section(items, "Learning", "Mastery", learning.Select(e => Row(e, e.MasteryPoints + " / " + tuning.Mastery.MasteredAt)));
+            Section(items, "Learning", "Mastery", learning.Select(e => Learning(Row(e, e.MasteryPoints + " / " + tuning.Mastery.MasteredAt), e.MasteryPoints / (float) tuning.Mastery.MasteredAt)), Glyph.Again);
 
             var fresh = all.Where(e => e.MasteryPoints == 0 && !e.Debuted).OrderByDescending(e => e.AdoptedOn).ThenBy(e => e.Song.Title);
-            Section(items, "New", null, fresh.Select(e => Row(e, null)));
+            Section(items, "New", null, fresh.Select(e => Row(e, null)), Glyph.New);
 
             // The list opens on a song, not on the row over them.
             _list.SetItems(items, _selected ?? items.FirstOrDefault(i => i.Data != null)?.Key);
@@ -71,11 +71,20 @@ namespace BandCareer.Game.UI
             base.Detach();
         }
 
-        private static void Section(List<ListItem> items, string title, string column, IEnumerable<ListItem> rows)
+        private static ListItem Learning(ListItem row, float share)
+        {
+            row.Meter = share;
+            row.MeterColor = CareerTheme.Cyan;
+            return row;
+        }
+
+        private static void Section(List<ListItem> items, string title, string column, IEnumerable<ListItem> rows, Glyph? glyph = null)
         {
             var list = rows.ToList();
             if (list.Count == 0) return;
-            items.Add(ListItem.Heading(title + " · " + list.Count, column));
+            var heading = ListItem.Heading(title + " · " + list.Count, column);
+            heading.Icon = glyph;
+            items.Add(heading);
             items.AddRange(list);
         }
 
@@ -88,6 +97,7 @@ namespace BandCareer.Game.UI
                 // A row action, not a button: Red is Back, and a stray press must never drop a song.
                 Actions = RowActions(songKey),
                 Key = entry.Song.Key, Title = entry.Song.Title, Sub = entry.Song.Artist, Data = entry, Right = right,
+                Art = () => CareerSongArt.Of(songKey),
                 Tag = record != null ? RecordTag(record) + (BandCareer.Sim.Career.VideoOf(CareerApp.State, record.Id) != null ? " · Video" : "") : entry.Debuted ? null : "Not played live",
                 TagColor = record != null && CareerRecords.IsOut(record) ? CareerTheme.Cyan : CareerTheme.Amber,
             };

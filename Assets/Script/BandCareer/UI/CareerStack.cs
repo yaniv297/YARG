@@ -75,13 +75,39 @@ namespace BandCareer.Game.UI
             return Meter(share, color).Space(12f);
         }
 
+        /// <summary>How a crowd took something, as one to five steps and a colour. The word beside it says it; the steps only show where it sits.</summary>
+        public static (int Steps, Color Color) Reaction(BandCareer.Sim.ReactionBand band) => band switch
+        {
+            BandCareer.Sim.ReactionBand.Storm => (5, CareerTheme.Green),
+            BandCareer.Sim.ReactionBand.Warm => (4, CareerTheme.Green),
+            BandCareer.Sim.ReactionBand.Fine => (3, CareerTheme.Cyan),
+            BandCareer.Sim.ReactionBand.Flat => (2, CareerTheme.Amber),
+            _ => (1, CareerTheme.Red),
+        };
+
+        public static (int Steps, Color Color) Reaction(double reaction) => Reaction(BandCareer.Sim.Words.ReactionBandOf(CareerApp.World.Tuning.Words, reaction));
+
+        /// <summary>A label and a word over five steps, the first few lit.</summary>
+        public CareerStack Steps(string label, string value, int steps, Color color)
+        {
+            Ui.Text(_parent, "Label", label, CareerTheme.EyebrowStyle, CareerTheme.Muted).rectTransform.Place(_x, Y + 6f, _width * 0.6f, 28f);
+            Ui.Text(_parent, "Value", value, CareerTheme.Heading, color, TextAlignmentOptions.TopRight).rectTransform.Place(_x + _width * 0.4f, Y, _width * 0.6f, 38f);
+            Y += 44f;
+            const float gap = 8f;
+            float width = (_width - 4f * gap) / 5f;
+            for (int i = 0; i < 5; i++)
+                Ui.Box(_parent, "Step", i < steps ? color : CareerTheme.PanelEdge, 5f).rectTransform.Place(_x + i * (width + gap), Y, width, 12f);
+            Y += 34f;
+            return this;
+        }
+
         /// <summary>A gig in bars: how full it was, how it went down, the fans it won and what it made.</summary>
         public CareerStack Night(BandCareer.Sim.GigRecord gig)
         {
             int made = gig.Fee + gig.Merch - gig.Costs;
-            var mood = gig.Reaction >= 0.3 ? CareerTheme.Green : gig.Reaction >= 0.1 ? CareerTheme.Cyan : CareerTheme.Amber;
             Bar("Crowd", CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity), gig.Capacity <= 0 ? 0f : gig.Attendance / (float) gig.Capacity, CareerTheme.Cyan);
-            Bar("How it went", gig.Reaction >= 0.55 ? "A storm" : gig.Reaction >= 0.3 ? "Warm" : gig.Reaction >= 0.1 ? "Decent" : gig.Reaction >= -0.1 ? "Flat" : "Cold", 0.5f + (float) gig.Reaction / 2f, mood);
+            var (steps, mood) = Reaction(gig.Reaction);
+            Steps("How it went", gig.Reaction >= 0.55 ? "A storm" : gig.Reaction >= 0.3 ? "Warm" : gig.Reaction >= 0.1 ? "Decent" : gig.Reaction >= -0.1 ? "Flat" : "Cold", steps, mood);
             Bar("New fans", "+" + CareerText.Number(gig.NewFans), gig.Attendance <= 0 ? 0f : gig.NewFans / (float) gig.Attendance, CareerTheme.Pink);
             return Fact("The night made", CareerApp.Money(made), made < 0 ? CareerTheme.Amber : CareerTheme.Green);
         }

@@ -82,6 +82,7 @@ namespace BandCareer.Game.UI
         {
             if (Selected != null) yield return new CareerButton(MenuAction.Green, "Open", Open);
             yield return new CareerButton(MenuAction.Yellow, "PlanTour", () => Host.Go(new TourScreen()));
+            yield return new CareerButton(MenuAction.Blue, "FanMap", () => Host.Go(new MapScreen()));
         }
 
         private void Open()

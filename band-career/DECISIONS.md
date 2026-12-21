@@ -1025,3 +1025,7 @@ Guiding principle, Yaniv's words: "rewarding musical intelligence, not optimizat
 - **Uncertainty is partly shared across a tour and partly per city:** if demand in America was overestimated, several dates underperform together; a whole tour can also surprise upwards.
 - **No ceiling on a first visit.** What decides the uncertainty is casual listeners against established local demand, not whether the band has been before. Dedicated fans, local radio success and very popular records there narrow it; a real American breakthrough can sell thousands of tickets first time.
 - **Production per tour has artistic sides, not just costs:** DIY van tour (low costs, intimacy, flexibility); professional crew (consistency, reliability, better sound); full production (atmosphere, spectacle, a stronger night for the crowd). Never merely a mandatory expense at bigger rooms.
+
+## Achievements belong to kinds of career (Yaniv, 2026-12-21)
+
+No save is meant to earn every achievement. Many belong to one way of being a band (the touring band, the home-recording band, the band that never leaves its city), and earning them all would take several very different careers. RoadSim's achievement table shows which kinds of career earn which; an achievement nobody can earn in any kind of career is a bug or a missing fact, one that only some careers earn is the design.

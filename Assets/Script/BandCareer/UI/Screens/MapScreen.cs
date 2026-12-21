@@ -30,7 +30,7 @@ namespace BandCareer.Game.UI
 
         private static int _area;
 
-        public override CareerTab Tab => CareerTab.Live;
+        public override CareerTab Tab => CareerTab.World;
         public override string Title => "Where your fans are";
         public override string Eyebrow => "Live · " + Areas[_area].Name;
 

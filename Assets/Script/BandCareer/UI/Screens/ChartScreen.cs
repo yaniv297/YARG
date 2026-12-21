@@ -13,7 +13,8 @@ namespace BandCareer.Game.UI
         private CareerList _list;
 
         public override string Title => "Local chart";
-        public override string Eyebrow => "Records · This week";
+        public override CareerTab Tab => CareerTab.World;
+        public override string Eyebrow => "World · This week";
 
         private ChartEntry Selected => _list?.Selected?.Data as ChartEntry;
 

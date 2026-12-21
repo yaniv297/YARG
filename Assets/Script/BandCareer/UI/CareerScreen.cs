@@ -14,6 +14,8 @@ namespace BandCareer.Game.UI
         Records,
         Fans,
         Management,
+        /// <summary>The world beyond the band: charts, news, other bands, places (12-21).</summary>
+        World,
     }
 
     /// <summary>What a button does on a screen, and its label's key in the language files (Menu.BandCareer.*).</summary>

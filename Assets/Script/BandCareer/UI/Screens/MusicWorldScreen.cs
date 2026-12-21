@@ -17,7 +17,8 @@ namespace BandCareer.Game.UI
         private RectTransform _detail;
 
         public override string Title => _news ? "Music news" : "National chart";
-        public override string Eyebrow => "Records · The music world";
+        public override CareerTab Tab => CareerTab.World;
+        public override string Eyebrow => "World · The music world";
 
         protected override void Build(RectTransform body)
         {

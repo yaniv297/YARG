@@ -40,6 +40,7 @@ namespace BandCareer.Sim
             FestivalWeek(next);
             TryInvite(next, ref rng);
             TrySupport(next, ref rng);
+            TrySupportAbroad(next);
             TryFestivalInvite(next, ref rng);
         }
 

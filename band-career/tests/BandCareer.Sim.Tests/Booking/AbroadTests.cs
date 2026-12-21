@@ -205,6 +205,56 @@ namespace BandCareer.Sim.Tests
         }
 
         [Test]
+        public void AnAmericanActTakesTheBandOnItsTourOverThere()
+        {
+            var w = LiveWorld();
+            w.RoadLines = RoadOfferLines.Parse(Live("road_offers.json"));
+            var c = new Career(w);
+            var s = c.CreateBand("Test", 3, new GameDate(365 * 8), Enumerable.Empty<LibrarySong>());
+            foreach (var scene in w.Scenes) s.Fans[scene.Id] = new SceneFans { Casual = scene.Id == "indie" ? 2500 : 200, Devoted = 300 };
+            var pub = w.City.Venues.OrderBy(v => v.Capacity).First();
+            for (int i = 0; i < 30; i++) s.Gigs.Add(new GigRecord { Id = 1000 + i, VenueId = pub.Id, Date = new GameDate(365 * 8 - 100 + i), Attendance = 50, Capacity = pub.Capacity });
+            foreach (var a in w.RealArtists.Where(a => a.Scene == "indie"))
+                s.MusicWorld.Artists[a.Key] = new WorldArtist { Active = true, Heat = 0.5 };
+            s.Funds = 20000;
+
+            RoadOffer offer = null;
+            for (int i = 0; i < 300 && offer == null; i++)
+            {
+                s = s.Clone();
+                s.Today = s.Today.AddDays(7);
+                c.RoadWeek(s);
+                foreach (var o in s.RoadOffers.Where(o => o.IsOpen && !c.OfferAbroad(o))) o.Status = OfferStatus.Declined;
+                offer = s.RoadOffers.FirstOrDefault(o => o.IsOpen && c.OfferAbroad(o));
+            }
+
+            Assert.That(offer, Is.Not.Null, "an American act asked");
+            var act = w.RealArtist(offer.ArtistKey);
+            Assert.That(act.KnownIn, Has.Some.EqualTo("us").Or.Some.EqualTo("worldwide"));
+            Assert.That(offer.Dates.Count, Is.InRange(5, 8));
+            Assert.That(offer.Dates.All(d => w.CountryOf(w.City.Find(d.VenueId)) == "US"));
+            var rule = w.Papers(w.City.Find(offer.Dates[0].VenueId), offer.Dates[0].Date);
+            Assert.That(rule?.WorkPermit, Is.True, "visas");
+            Assert.That(offer.Dates[0].Date.DaysSince(offer.Closes), Is.GreaterThanOrEqualTo(rule.LeadDays), "time for the visas after saying yes");
+            var said = s.Inbox.Single(m => m.RoadOfferId == offer.Id);
+            Assert.That(said.Title + said.Body, Does.Not.Contain("{"));
+            Assert.That(said.Body, Does.Contain(act.Name).And.Contain("visas"));
+
+            // Cheaper than going alone: no hired gear, and the act pays something.
+            int travel = offer.Dates.Sum(d => d.Travel), fee = offer.Dates.Sum(d => d.Fee);
+            Assert.That(fee, Is.GreaterThan(0));
+            Assert.That(travel - fee, Is.LessThan(12000));
+
+            var accepted = c.AcceptRoadOffer(s, offer.Id);
+            Assert.That(accepted.Value.Accepted, accepted.Value.Problem);
+            var dates = accepted.State.Bookings.Where(b => b.TourId == accepted.Value.Tour.Id).ToList();
+            Assert.That(dates.All(b => b.Supporting == offer.ArtistKey));
+            var venue = w.City.Find(dates[0].VenueId);
+            var full = Attendance.Compute(w, accepted.State, venue, dates[0].Date, true);
+            Assert.That(full.Attendance, Is.GreaterThanOrEqualTo((int) (venue.Capacity * 0.85)), "their crowd over there");
+        }
+
+        [Test]
         public void ATourCanCrossTheChannel()
         {
             var w = LiveWorld();

@@ -162,5 +162,41 @@
       "{festival} enjoyed having you last time. The weather might be a gamble, but you're apparently a safe bet.",
       "There's unfinished business at {festival}, mostly in the sense that they enjoyed your set and want another."
     ]
+  },
+  "supportAbroad": {
+    "titles": [
+      "An American tour with {act}",
+      "Support offer from {act}",
+      "First stop, {city}",
+      "{act} want you on tour",
+      "Fancy opening for {act}?",
+      "On the bill with {act}",
+      "Support in {country}",
+      "{act} have a slot for you",
+      "Across the Atlantic with {act}",
+      "Your set before {act}",
+      "A support slot starting in {city}",
+      "{act} have asked for your band",
+      "An invitation to tour {country}",
+      "New crowds with {act}",
+      "{act} on the road from {city}"
+    ],
+    "lines": [
+      "{act} are touring {country} and want you to open for them. If you've never played over there, that's a decent introduction.",
+      "The tour starts in {city}. {act} are heading across America from there and have asked you to play the opening set.",
+      "{act} want you as support on their US tour. You'll be playing to people who came for them, which is half the appeal.",
+      "You'll be a fair way from home by the time you plug in. {act} are touring {country} and have asked your band to open for them.",
+      "There's an opening slot on the {act} tour across America, and they want you in it.",
+      "{act} are taking their show on tour across America and would like you on first. You'd get to try your set on people who might never have heard it.",
+      "{act} have asked you to open on their American tour. It starts in {city}, so there's your excuse to go.",
+      "If you fancy taking your set a bit further afield, {act} want you to open for them on tour in America.",
+      "{act} are touring {country} and would like your band as support. Some of their fans might look you up afterwards.",
+      "How does {city} sound? That's where {act} start their US tour, and they've asked you along as the opening band.",
+      "{act} have invited you to open for them on tour in America. You'd get to make your first impression from the stage.",
+      "{act} are going on tour in America and they've offered you the opening slot. A good excuse to bring out the song you wish more people knew.",
+      "Wondering how your set would go down across the Atlantic? {act} want you to open for them on their US tour.",
+      "{act} are touring America and want your band on before them. For once, your mates back home get to ask how it went.",
+      "{act} would like your band to open for them on a tour through {country}. The songs you've been playing at home could do with an outing."
+    ]
   }
 }

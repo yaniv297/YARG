@@ -51,6 +51,8 @@ namespace BandCareer.Game.UI
         public virtual CareerMood Mood => CareerTheme.Everyday;
         /// <summary>True shows the band's header (name, date, money, week).</summary>
         public virtual bool ShowsBand => Tab != CareerTab.None;
+        /// <summary>True when the screen draws its own title, from the very top: no header above it.</summary>
+        public virtual bool OwnsTop => false;
 
         public void Attach(CareerMenu host, RectTransform body)
         {

@@ -13,7 +13,7 @@ namespace BandCareer.Game.UI
         private const float DayWidth = 99f, DayStep = 105f, DayHeight = 66f;
 
         public static float HeightFor(CareerScreen screen) =>
-            screen.ShowsBand ? CareerTheme.BandHeaderHeight : CareerTheme.TitleHeaderHeight;
+            screen.OwnsTop ? 0f : screen.ShowsBand ? CareerTheme.BandHeaderHeight : CareerTheme.TitleHeaderHeight;
 
         public static void Build(RectTransform root, CareerScreen screen, CareerMenu host)
         {

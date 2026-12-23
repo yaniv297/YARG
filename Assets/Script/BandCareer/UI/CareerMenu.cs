@@ -244,9 +244,9 @@ namespace BandCareer.Game.UI
                 float header = CareerHeader.HeightFor(screen);
                 var top = Ui.Rect(_root, "Header");
                 top.Across(0f, 0f, 0f, header);
-                CareerHeader.Build(top, screen, this);
+                if (!screen.OwnsTop) CareerHeader.Build(top, screen, this);
                 var body = Ui.Rect(_root, "Body");
-                body.Fill(CareerTheme.Margin, header + CareerTheme.BodyTop, CareerTheme.Margin, CareerTheme.HelpBarHeight);
+                body.Fill(CareerTheme.Margin, screen.OwnsTop ? 0f : header + CareerTheme.BodyTop, CareerTheme.Margin, CareerTheme.HelpBarHeight);
                 _shown = screen;
                 screen.Attach(this, body);
             }

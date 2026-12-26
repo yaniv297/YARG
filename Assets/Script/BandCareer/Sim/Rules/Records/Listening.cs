@@ -513,7 +513,8 @@ namespace BandCareer.Sim
                     double appeal = Appeal(world, s, rec, sc);
                     double momentum = 1 + Math.Min(2, listensHere / 2000.0);
                     double p = t.RadioAddPitched * (pitched ? plugging : t.RadioUnpitchedFactor) * Math.Exp((appeal - t.LikeMid) / t.RadioAppealScale) * momentum * known
-                               * (1 + t.HeatCross * Heat.Others(rec, Heat.Radio)); // T176: playlists, press and live draw radio
+                               * (1 + t.HeatCross * Heat.Others(rec, Heat.Radio)) // T176: playlists, press and live draw radio
+                               * Heat.Affinity(world, s, rec, Heat.Radio); // T176: catchy, accessible songs suit radio
                     if (rng.Chance(Math.Min(0.9, p)))
                     {
                         s.Airplay.Add(new Airplay { SceneId = sc, RecordingId = rec.Id, AddedOn = s.Today, Weeks = 1, Pitched = pitched });
@@ -543,7 +544,8 @@ namespace BandCareer.Sim
             double momentum = 1 + Math.Min(2, rec.LastListens / 5000.0);
             double share = Math.Min(1, t.SparkCatalogue / Math.Max(1.0, recordingsOut));
             double p = t.SparkBase * Math.Exp((best - t.LikeMid) / t.SparkAppealScale) * momentum * share * Math.Pow(t.SparkRepeatFactor, rec.Sparks)
-                       * (1 + t.HeatCross * Heat.Others(rec, Heat.Playlists)); // T176: radio, press and live make a pickup likelier
+                       * (1 + t.HeatCross * Heat.Others(rec, Heat.Playlists)) // T176: radio, press and live make a pickup likelier
+                       * Heat.Affinity(world, s, rec, Heat.Playlists); // T176: danceable, atmospheric songs suit playlists
             if (!rng.Chance(Math.Min(0.2, p))) return;
 
             // Which scene: usually one the band is known in, sometimes one it isn't (a crossover can start here).
@@ -747,6 +749,40 @@ namespace BandCareer.Sim
         /// <summary>Heat in every channel but the given one.</summary>
         public static double Others(Recording rec, string channel) =>
             rec?.Heat == null ? 0 : rec.Heat.Where(kv => kv.Key != channel).Sum(kv => kv.Value);
+
+        /// <summary>Song attributes (0..10) that suit each channel.</summary>
+        private static readonly Dictionary<string, string[]> ChannelAttributes = new Dictionary<string, string[]>
+        {
+            [Radio] = new[] { "catchiness", "accessibility", "sing_along", "melodicism" },
+            [Playlists] = new[] { "catchiness", "danceability", "groove", "atmosphere", "euphoria" },
+            [Press] = new[] { "complexity", "experimentalism", "lyrical_depth", "lyrical_emphasis" },
+            [Live] = new[] { "energy", "sing_along", "euphoria", "groove", "dynamics" },
+        };
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<World, System.Collections.Concurrent.ConcurrentDictionary<(string, string), double>> _affinity =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<World, System.Collections.Concurrent.ConcurrentDictionary<(string, string), double>>();
+
+        /// <summary>
+        /// T176 "songs catch on for different reasons": how well a recording's song suits a channel, 1 for an average song,
+        /// x(1 + release.channelLean x (the channel attributes' average - 5) / 5). Kept per song and channel.
+        /// </summary>
+        public static double Affinity(World world, CareerState s, Recording rec, string channel)
+        {
+            double lean = world.Tuning.Release.ChannelLean;
+            if (rec == null || lean == 0 || !ChannelAttributes.TryGetValue(channel, out var attrs)) return 1;
+            var cache = _affinity.GetOrCreateValue(world);
+            return cache.GetOrAdd((rec.SongKey, channel), _ =>
+            {
+                SongProfile profile;
+                try { profile = s.Repertoire.TryGetValue(rec.SongKey, out var e) ? world.Songs.Profile(e.Song) : world.Songs.Profile(rec.SongKey); }
+                catch (KeyNotFoundException) { return 1.0; }
+                double sum = 0;
+                int n = 0;
+                foreach (var a in attrs)
+                    if (profile.Values.TryGetValue(a, out var v)) { sum += v; n++; }
+                return n == 0 ? 1.0 : Math.Max(0.1, 1 + lean * (sum / n - 5) / 5);
+            });
+        }
 
         internal static void Fade(Recording rec, double decay)
         {

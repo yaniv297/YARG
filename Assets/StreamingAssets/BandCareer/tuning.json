@@ -409,6 +409,7 @@
     "heatReview": 0.25,
     "heatLive": 0.5,
     "heatCatchingOn": 1.0,
+    "channelLean": 0.6,
     "popularityPerDecade": 20.0,
     "newPeakMargin": 1.25,
     "newPeakGapWeeks": 4,

@@ -196,6 +196,12 @@ namespace BandCareer.Sim
         public double HeatSpark = 1.0, HeatRadio = 1.0, HeatReview = 0.25, HeatLive = 0.5;
         /// <summary>A channel this hot counts toward "catching on" (two channels at once).</summary>
         public double HeatCatchingOn = 1.0;
+        /// <summary>
+        /// T176: how strongly a song's character steers which channel picks it up: x(1 + ChannelLean x (its channel attributes'
+        /// average - 5) / 5), so 0.4..1.6 at 0.6. Catchy songs go to radio and playlists, complex and lyrical ones to the press,
+        /// energetic sing-alongs to the live crowd.
+        /// </summary>
+        public double ChannelLean = 0.6;
 
         // ---- Popularity ----
         /// <summary>Popularity = PopularityPerDecade × log10(1 + people who care), capped at 100.</summary>

@@ -15,6 +15,8 @@ namespace BandCareer.Sim
     {
         public const int FestInviteMinGigs = 8, FestInviteCooldownDays = 28, FestInviteLeadMin = 50, FestInviteLeadMax = 160, FestInviteAnswerDays = 10;
         public const double FestInviteChance = 0.06, FestAskBackChance = 0.5, FestBigMinFans = 1000;
+        /// <summary>Before its first festival set, a band's weekly invitation chance reaches FestInviteChance at this many fans.</summary>
+        public const double FestFirstFans = 3000;
         /// <summary>A set at least this good earns the next stage up; below <see cref="FestAskBackMin"/> they don't ask back.</summary>
         public const double FestMoveUp = 0.45, FestAskBackMin = 0.25;
 
@@ -203,7 +205,11 @@ namespace BandCareer.Sim
 
             if (picks.Count == 0) return;
             if (picks.Any(p => p.Back)) picks = picks.Where(p => p.Back).ToList();
-            double chance = picks[0].Back ? FestAskBackChance : Math.Min(0.2, FestInviteChance * (1 + AllFans(s) / 1000));
+            // Yaniv 12-27: early on a festival is a break, later it's standard. Before the band's first festival set the chance
+            // grows with its fans up to FestFirstFans and no further; after, it rises with fans as before.
+            double chance = picks[0].Back ? FestAskBackChance
+                : s.FestivalHistory.Count == 0 ? FestInviteChance * Math.Min(1, AllFans(s) / FestFirstFans)
+                : Math.Min(0.2, FestInviteChance * (1 + AllFans(s) / 1000));
             if (!rng.Chance(chance)) return;
 
             double roll = rng.NextDouble() * picks.Sum(p => p.Weight);

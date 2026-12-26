@@ -213,6 +213,16 @@ namespace GigSim
                             pub.Id, ch.Chance, ch.Relevance, ch.Interest, ch.Taste, ch.Threshold, PressWeek.SceneShare(p1.S, pub)));
                     }
                 }
+                // T176: each released song's pull per channel and where it was first picked up.
+                foreach (var r in p1.S.Recordings.Where(r => r.ReleasedOn.HasValue && r.Moments.Count > 0))
+                {
+                    var firstPick = r.Moments.FirstOrDefault(m => m.Kind == RecordingMomentKind.Spark || m.Kind == RecordingMomentKind.RadioAdded || m.Kind == RecordingMomentKind.SungBack);
+                    Console.WriteLine("  song " + r.SongKey + ": radio " + Heat.Affinity(w1, p1.S, r, Heat.Radio).ToString("0.00", CultureInfo.InvariantCulture)
+                                      + " playlists " + Heat.Affinity(w1, p1.S, r, Heat.Playlists).ToString("0.00", CultureInfo.InvariantCulture)
+                                      + " press " + Heat.Affinity(w1, p1.S, r, Heat.Press).ToString("0.00", CultureInfo.InvariantCulture)
+                                      + " live " + Heat.Affinity(w1, p1.S, r, Heat.Live).ToString("0.00", CultureInfo.InvariantCulture)
+                                      + "; first pickup " + (firstPick?.Kind.ToString() ?? "-") + (r.Moments.Any(m => m.Kind == RecordingMomentKind.CatchingOn) ? ", caught on" : ""));
+                }
                 foreach (var g in p1.S.Gigs.Take(16))
                 {
                     var v = w1.City.Find(g.VenueId);

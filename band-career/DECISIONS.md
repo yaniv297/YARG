@@ -1084,3 +1084,8 @@ Balance career progression, don't prescribe a trajectory. Possible shapes, none 
 - **New fans versus deeper fans.** Someone who found the band through a record and then comes to a gig deepens their attachment; they are not counted as a new fan again. A great gig can do both (checked 12-26: gigs already count new fans only from people who weren't fans, and promote casual fans to established).
 - **Festivals are exceptional opportunities, not routine growth.** Ten thousand people in a field didn't come to see the band; how many become fans depends on musical fit, the performance, the stage, competing acts and familiarity.
 - **Reviews:** nearly universal raves worry Yaniv more than mixed commercial fortunes. A verdict should weigh song quality, album cohesion and sequencing, recording and production, fit with the critic's taste, and originality and ambition. Five stars should feel special without being artificially rare for a truly outstanding album.
+
+## Festivals: a break early on, standard later (Yaniv, 2026-12-27)
+
+- Early in a career a festival invitation should feel like an advantage and a break, not something every band gets on schedule.
+- From a certain level, most tours and summers are full of festivals: that's standard and fine (RoadSim 12-26: about eight sets a year once established).

@@ -268,6 +268,19 @@ namespace BandCareer.Sim
         public static string Channel(string channel) =>
             channel == Heat.Radio ? "the radio" : channel == Heat.Press ? "the press" : channel == Heat.Live ? "the crowds at your gigs" : "the playlists";
 
+        /// <summary>T176: an offer that came because of a hot song. {song}.</summary>
+        public static readonly string[] BecauseOf =
+        {
+            "It's {song} that did it.",
+            "They found you through {song}.",
+            "Somebody there has had {song} on repeat.",
+            "Blame {song}.",
+            "{song} got there before you did.",
+            "They heard {song} and went looking for the band.",
+            "Word is {song} started all this.",
+            "It all comes back to {song}.",
+        };
+
         /// <summary>T176: hot in two channels at once. {song}.</summary>
         public static readonly string[] CatchingOnTitle =
         {

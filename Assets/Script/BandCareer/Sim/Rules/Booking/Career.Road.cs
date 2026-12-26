@@ -48,6 +48,22 @@ namespace BandCareer.Sim
 
         private double FansThere(CareerState s, CityDef c) => FansKnownIn(s, c);
 
+        /// <summary>
+        /// T176 "offers say they came because of it": the band's hottest released song when it is clearly hot (heat at least
+        /// release.heatCatchingOn) is marked on the offer, and a line naming it is returned (empty otherwise).
+        /// </summary>
+        private string BecauseOfSong(CareerState s, RoadOffer offer)
+        {
+            var hot = s.Recordings.Where(r => r.IsOut(s.Today)).Select(r => (r, h: Heat.Total(r)))
+                .Where(x => x.h >= Tuning.Release.HeatCatchingOn).OrderByDescending(x => x.h).ThenBy(x => x.r.Id).FirstOrDefault();
+            if (hot.r == null) return "";
+            offer.BecauseOf = hot.r.Id;
+            string song = s.Repertoire.TryGetValue(hot.r.SongKey, out var e) ? e.Song.Title : hot.r.SongKey;
+            var rng = Rng.For(s.Seed, "because-of", offer.Id);
+            var pool = ReleaseWordTemplates.BecauseOf;
+            return " " + pool[rng.Int(0, pool.Length)].Replace("{song}", song);
+        }
+
         private bool Recently(CareerState s, string kind, int days) =>
             s.RoadOffers.Any(o => o.Kind == kind && (o.IsOpen || o.Offered.Day > s.Today.Day - days));
 
@@ -87,7 +103,7 @@ namespace BandCareer.Sim
                 s.RoadOffers.Add(offer);
                 var said = Said(s, offer, World.RoadLines?.Invite, "An invitation from {city}",
                     "A promoter in {city} has been hearing your name. They want you to headline {venue}.", ("{city}", city.Name), ("{venue}", venue.Name));
-                var m = Post(s, "road", said.title, said.line + " It's on " + Long(date) + ", and they'll pay for the van. Answer by " + Long(offer.Closes) + ".");
+                var m = Post(s, "road", said.title, said.line + BecauseOfSong(s, offer) + " It's on " + Long(date) + ", and they'll pay for the van. Answer by " + Long(offer.Closes) + ".");
                 m.RoadOfferId = offer.Id;
                 return;
             }
@@ -156,7 +172,7 @@ namespace BandCareer.Sim
                 : Said(s, offer, World.RoadLines?.Support, "{act} want you on tour", "{act} are touring from {city} and need a band to open for them.",
                     ("{act}", act.def.Name), ("{city}", firstCity));
             var m = Post(s, "road", said.title,
-                said.line + " " + Spelled(offer.Dates.Count) + " dates, from " + World.CityOf(World.City.Find(offer.Dates[0].VenueId)).Name
+                said.line + (answered != null ? "" : BecauseOfSong(s, offer)) + " " + Spelled(offer.Dates.Count) + " dates, from " + World.CityOf(World.City.Find(offer.Dates[0].VenueId)).Name
                 + " on " + Long(first) + " to " + World.CityOf(World.City.Find(offer.Dates[offer.Dates.Count - 1].VenueId)).Name + " on " + Long(last)
                 + ". Half an hour a night in front of their crowd. They pay " + cur + fee.ToString("N0", CultureInfo.InvariantCulture) + " in all, and the van and beds come to about "
                 + cur + cost.ToString("N0", CultureInfo.InvariantCulture) + ". Answer by " + Long(offer.Closes) + ".");

@@ -49,3 +49,22 @@ break early (a debut single before ten gigs), some late (an old song rediscovere
 - Where it is spreading: the fan map (MapScreen) for this song, cities lighting up week by week, abroad included.
 - The inbox tells each step as it happens, and an offer that came because of the song says so and links to it.
 - The career's own story: a timeline of the band's breakthroughs and milestones (achievements included) to look back on.
+
+## Built (Windows, 2026-12-26/27): the sim side
+
+- `Recording.Heat`: channel -> heat ("playlists", "radio", "press", "live"), fading x0.8 a week (`release.heatDecay`). Added by a spark
+  (playlists, 1.0), a radio add (1.0), a warm or better review of its record (press, 0.25), a crowd singing it back (live, 0.5).
+- Heat in the other channels makes a spark or a radio add likelier (`heatCross`) and lifts word of mouth back toward full (`heatLift`).
+- Word of mouth slows among strangers again (`womBeyond` 0.4, was 1.0): without it every liked song was a chain reaction.
+- Songs catch on for different reasons: `Heat.Affinity(world, state, rec, channel)`, 0.4..1.6 from the song's attributes
+  (`channelLean` 0.6), scales radio adds, sparks, review heat and live heat.
+- Catching on: two channels at `heatCatchingOn` (1.0) or more at once, at most once a year per song: `ListeningEventKind.CatchingOn`
+  (inbox message naming the channels) and `RecordingMomentKind.CatchingOn` (chart marker; the song page shows it).
+- Offers that came because of a hot song say so, and `RoadOffer.BecauseOf` holds its recording id (festival, promoter invite, support).
+- Measured: reports/roadsim-2026-12-26-2259.md and for-yaniv "sim report (27 Dec)".
+
+## Left for the screens (UI session)
+
+- Song page: the listens curve with the pickup markers (moments exist: Spark, RadioAdded, RadioDropped, SungBack, CatchingOn, NewPeak).
+- A row per channel lit by `Recording.Heat` (radio, playlists, press, live).
+- The song's own fan map, an offer linking to `RoadOffer.BecauseOf`, a career timeline of breakthroughs and achievements.

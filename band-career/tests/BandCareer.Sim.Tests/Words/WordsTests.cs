@@ -512,7 +512,7 @@ namespace BandCareer.Sim.Tests
 
                 ["ReleaseWordTemplates.ReleasedTitle"] = rel, ["ReleaseWordTemplates.ReleasedBody"] = rel,
                 ["ReleaseWordTemplates.SparkSource"] = none, ["ReleaseWordTemplates.SparkTitle"] = rel,
-                ["ReleaseWordTemplates.CatchingOnTitle"] = rel, ["ReleaseWordTemplates.CatchingOnBody"] = new[] { "song", "scene", "n", "source" },
+                ["ReleaseWordTemplates.BecauseOf"] = rel, ["ReleaseWordTemplates.CatchingOnTitle"] = rel, ["ReleaseWordTemplates.CatchingOnBody"] = new[] { "song", "scene", "n", "source" },
                 ["ReleaseWordTemplates.SparkBody"] = new[] { "song", "scene", "n", "source" },
                 ["ReleaseWordTemplates.RadioAddedTitle"] = rel, ["ReleaseWordTemplates.RadioAddedBody"] = rel,
                 ["ReleaseWordTemplates.RadioAddedUnpitchedBody"] = rel,

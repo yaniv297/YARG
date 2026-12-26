@@ -524,6 +524,8 @@ namespace BandCareer.Sim
         public string ArtistKey;
         /// <summary>The festival asking (festival), else null.</summary>
         public string FestivalId;
+        /// <summary>T176: the recording that brought the offer (hot when it came), else null. The offer says so; the UI can link it.</summary>
+        public int? BecauseOf;
         public List<RoadOfferDate> Dates = new List<RoadOfferDate>();
         public GameDate Offered;
         public GameDate Closes;
@@ -534,7 +536,7 @@ namespace BandCareer.Sim
 
         internal RoadOffer Copy() => new RoadOffer
         {
-            Id = Id, Kind = Kind, ArtistKey = ArtistKey, FestivalId = FestivalId, Dates = StateCopy.List(Dates, d => d?.Copy()), Offered = Offered, Closes = Closes, Status = Status, TourId = TourId,
+            Id = Id, Kind = Kind, ArtistKey = ArtistKey, FestivalId = FestivalId, BecauseOf = BecauseOf, Dates = StateCopy.List(Dates, d => d?.Copy()), Offered = Offered, Closes = Closes, Status = Status, TourId = TourId,
         };
     }
 

@@ -93,7 +93,7 @@ namespace BandCareer.Sim
             var said = Said(s, offer, World.RoadLines?.SupportAbroad, "{act} want you in {country}",
                 "{act} are touring {country} and want a band from over here to open for them.", ("{act}", act.def.Name), ("{country}", country), ("{city}", firstCity));
             var m = Post(s, "road", said.title,
-                said.line + " " + Spelled(offer.Dates.Count) + " dates, from " + firstCity + " on " + Long(first) + " to " + lastCity + " on " + Long(last)
+                said.line + BecauseOfSong(s, offer) + " " + Spelled(offer.Dates.Count) + " dates, from " + firstCity + " on " + Long(first) + " to " + lastCity + " on " + Long(last)
                 + ". Half an hour a night in front of their crowd, on their gear. They pay " + cur + fee.ToString("N0", CultureInfo.InvariantCulture)
                 + " in all, and the flights, a van and rooms come to about " + cur + total.ToString("N0", CultureInfo.InvariantCulture)
                 + (papers != null && papers.WorkPermit ? ", visas included. The visas take " + papers.LeadDays.ToString(CultureInfo.InvariantCulture) + " days to come through" : "")

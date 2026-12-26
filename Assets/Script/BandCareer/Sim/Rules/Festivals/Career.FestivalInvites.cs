@@ -247,7 +247,7 @@ namespace BandCareer.Sim
             string cur = World.City.Currency ?? "";
             var d0 = offer.Dates[0];
             var m = Post(s, "festival", said.title,
-                said.line + (headline ? " They want you at the top of the bill." : higher ? " This year it's a bigger stage." : "") + " The " + pick.Stage.Name + " on " + Long(date) + ", "
+                said.line + (pick.Back ? "" : BecauseOfSong(s, offer)) + (headline ? " They want you at the top of the bill." : higher ? " This year it's a bigger stage." : "") + " The " + pick.Stage.Name + " on " + Long(date) + ", "
                 + SetWords(headline ? HeadlineMinutes(s) : FestivalMinutes(pick.Stage.Kind)) + ", "
                 + cur + d0.Fee.ToString("N0", CultureInfo.InvariantCulture) + " for the set. Getting there is on you. Answer by " + Long(offer.Closes) + ".");
             m.RoadOfferId = offer.Id;

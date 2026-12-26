@@ -14,7 +14,7 @@ namespace BandCareerVenues
     /// </summary>
     public static class BCC_Club
     {
-        public enum Walls { BrickBlack, BlackPosters, WoodPanel, RedPlaster }
+        public enum Walls { BrickBlack, BlackPosters, WoodPanel, RedPlaster, BlackBox, Theatre }
         public enum Backdrop { Velvet, Tinsel, Brick }
         public enum Rig { Trusses, PipeBars }
 
@@ -33,6 +33,12 @@ namespace BandCareerVenues
                 Back = new Color(0.35f, 0.3f, 1f), Center = new Color(1f, 0.72f, 0.42f), Crowd = new Color(1f, 0.55f, 0.25f);
             public Color House = new Color(1f, 0.66f, 0.36f);
             public int Seed = 11;
+            // bigger rooms
+            public float RigHeight = 5.05f;          // trusses' height (under the ceiling)
+            public float BalconyY = 0f, BalconyDepth = 5f, BalconySide = 0f;   // rear balcony floor height (0 = none); side galleries' depth (0 = none)
+            public int BalconyTiers = 1;             // stacked balconies, 3.4 m apart
+            public bool Proscenium = false, Barrier = false, FlownPA = false;
+            public int MaxPeople = 1200;             // crowd markers at most (runtime cost); spacing opens up to fit
         }
 
         public static readonly ClubStyle[] Styles =
@@ -76,6 +82,49 @@ namespace BandCareerVenues
                 Pillars = new[] { new Vector2(-3.2f, -0.6f), new Vector2(3.2f, -0.6f), new Vector2(-3.2f, -5.2f), new Vector2(3.2f, -5.2f) }, Seed = 51,
                 Left = new Color(1f, 0.15f, 0.15f), Right = new Color(1f, 0.15f, 0.15f), Front = new Color(1f, 0.8f, 0.6f), Back = new Color(1f, 0.3f, 0.1f),
                 Center = new Color(1f, 0.75f, 0.45f), Crowd = new Color(1f, 0.35f, 0.25f), House = new Color(1f, 0.45f, 0.35f),
+            },
+            new ClubStyle
+            {
+                Id = "bc2_rock_hall", Name = "Rock Hall", Description = "A black-box rock venue: big trusses, a crowd barrier and a small balcony at the back.",
+                CapMin = 500, CapMax = 900, Tiers = new[] { 3 }, Scenes = new[] { "rock", "metal", "punk", "indie", "alt" },
+                Places = new[] { "the-garage", "the-229", "the-marquee", "o2-academy-islington", "scala" },
+                W = 17f, H = 8f, ZRear = -15f, ZBack = 12f, ZStage = 6f, StageH = 1.2f, StageHalfW = 6.5f, RigHeight = 6.6f,
+                Walls = Walls.BlackBox, Backdrop = Backdrop.Velvet, Rig = Rig.Trusses, BarSide = -1, Beams = true, Barrier = true,
+                BalconyY = 3.8f, BalconyDepth = 4.5f, Pillars = new Vector2[0], Seed = 61, Spacing = 0.6f,
+                Left = new Color(0.3f, 0.5f, 1f), Right = new Color(1f, 0.25f, 0.25f), Back = new Color(1f, 0.6f, 0.15f), Crowd = new Color(1f, 0.5f, 0.2f),
+            },
+            new ClubStyle
+            {
+                Id = "bc2_ballroom", Name = "Ballroom", Description = "A Victorian ballroom: red and gold, a proscenium arch, horseshoe balconies.",
+                CapMin = 900, CapMax = 1800, Tiers = new[] { 3, 4 }, Scenes = new[] { "indie", "pop", "rock", "folk", "prog" },
+                Places = new[] { "koko", "electric-ballroom", "heaven", "islington-assembly", "union-chapel", "cadogan-hall" },
+                W = 21f, H = 11.5f, ZRear = -17f, ZBack = 13f, ZStage = 6.5f, StageH = 1.3f, StageHalfW = 7.5f, RigHeight = 8f,
+                Walls = Walls.Theatre, Backdrop = Backdrop.Velvet, Rig = Rig.Trusses, BarSide = 1, Beams = false, Proscenium = true, Barrier = true, MirrorBall = true,
+                BalconyY = 4.2f, BalconyDepth = 6f, BalconySide = 2.4f, BalconyTiers = 2, Pillars = new Vector2[0], Seed = 73, Spacing = 0.6f,
+                Left = new Color(1f, 0.3f, 0.6f), Right = new Color(0.35f, 0.5f, 1f), Back = new Color(1f, 0.7f, 0.3f), Center = new Color(1f, 0.82f, 0.55f),
+                Crowd = new Color(1f, 0.5f, 0.35f), House = new Color(1f, 0.7f, 0.45f),
+            },
+            new ClubStyle
+            {
+                Id = "bc2_theatre", Name = "Theatre", Description = "An old variety theatre turned rock venue: a high proscenium, two balconies, flown PA.",
+                CapMin = 1800, CapMax = 3000, Tiers = new[] { 4 }, Scenes = new[] { "indie", "rock", "prog", "metal", "folk" },
+                Places = new[] { "shepherds-bush", "forum", "london-astoria", "barbican-hall", "royal-festival-hall" },
+                W = 25f, H = 14f, ZRear = -22f, ZBack = 15f, ZStage = 7.5f, StageH = 1.4f, StageHalfW = 8.5f, RigHeight = 9.5f,
+                Walls = Walls.Theatre, Backdrop = Backdrop.Velvet, Rig = Rig.Trusses, BarSide = -1, Beams = false, Proscenium = true, Barrier = true, FlownPA = true, FloorPA = false,
+                BalconyY = 4.6f, BalconyDepth = 7.5f, BalconySide = 2.6f, BalconyTiers = 2, Pillars = new Vector2[0], Seed = 89, Spacing = 0.62f,
+                Left = new Color(0.9f, 0.3f, 1f), Right = new Color(0.3f, 0.7f, 1f), Back = new Color(1f, 0.55f, 0.2f), Center = new Color(1f, 0.85f, 0.6f),
+                Crowd = new Color(1f, 0.6f, 0.35f), House = new Color(1f, 0.72f, 0.48f),
+            },
+            new ClubStyle
+            {
+                Id = "bc2_academy", Name = "Academy", Description = "A huge art-deco hall: a wide proscenium, a deep floor, one big balcony and flown PA.",
+                CapMin = 3000, CapMax = 6000, Tiers = new[] { 5 }, Scenes = new[] { "rock", "indie", "pop", "punk", "metal", "prog" },
+                Places = new[] { "brixton-academy", "eventim-apollo", "roundhouse" },
+                W = 32f, H = 16f, ZRear = -30f, ZBack = 17f, ZStage = 8.5f, StageH = 1.6f, StageHalfW = 10.5f, RigHeight = 11f,
+                Walls = Walls.Theatre, Backdrop = Backdrop.Velvet, Rig = Rig.Trusses, BarSide = 1, Beams = false, Proscenium = true, Barrier = true, FlownPA = true, FloorPA = false,
+                BalconyY = 5.2f, BalconyDepth = 10f, BalconySide = 0f, BalconyTiers = 1, Pillars = new Vector2[0], Seed = 97, Spacing = 0.62f, MaxPeople = 1500,
+                Left = new Color(1f, 0.25f, 0.4f), Right = new Color(0.25f, 0.55f, 1f), Back = new Color(1f, 0.65f, 0.2f), Center = new Color(1f, 0.85f, 0.6f),
+                Crowd = new Color(1f, 0.55f, 0.3f), House = new Color(1f, 0.7f, 0.45f),
             },
         };
 
@@ -126,6 +175,12 @@ namespace BandCareerVenues
                 case Walls.WoodPanel:
                     lower = woodPanel; upper = BCC.Tex("plastered_wall_02", new Color(0.62f, 0.55f, 0.45f), 0.1f);
                     rearWall = upper; ceiling = BCC.Tex("concrete_wall_008", new Color(0.35f, 0.32f, 0.28f), 0.05f); dado = 1.4f; break;
+                case Walls.BlackBox: lower = blackWall; upper = blackWall; rearWall = blackWall; dado = 3f; break;
+                case Walls.Theatre:
+                    // red damask below a gilt rail, cream plaster above, a warm painted ceiling
+                    lower = BCC.Tex("patterned_plaster_wall", new Color(0.45f, 0.08f, 0.09f), 0.15f);
+                    upper = BCC.Tex("plastered_wall_02", new Color(0.7f, 0.6f, 0.48f), 0.12f);
+                    rearWall = lower; ceiling = BCC.Tex("concrete_wall_008", new Color(0.4f, 0.3f, 0.22f), 0.08f); dado = 3.2f; break;
                 case Walls.RedPlaster:
                     lower = BCC.Tex("plastered_wall_02", new Color(0.42f, 0.06f, 0.05f), 0.15f); upper = lower; rearWall = lower; break;
             }
@@ -140,7 +195,7 @@ namespace BandCareerVenues
                 c.BoxMM(upper, 2f, new Vector3(x0, dado, zr), new Vector3(x1, H, zb));
                 float xi = s < 0 ? -hw : hw - 0.03f;
                 c.BoxMM(wood, 1f, new Vector3(xi, 0, zr), new Vector3(xi + 0.03f, 0.14f, zs));
-                c.BoxMM(st.Walls == Walls.WoodPanel ? wood : steel, 1f, new Vector3(s < 0 ? -hw : hw - 0.04f, dado - 0.02f, zr), new Vector3(s < 0 ? -hw + 0.04f : hw, dado + 0.04f, zb));
+                c.BoxMM(st.Walls == Walls.WoodPanel ? wood : st.Walls == Walls.Theatre ? BCC.Solid(new Color(0.72f, 0.55f, 0.26f), 0.55f, 0.85f) : steel, 1f, new Vector3(s < 0 ? -hw : hw - 0.04f, dado - 0.02f, zr), new Vector3(s < 0 ? -hw + 0.04f : hw, dado + 0.04f, zb));
             }
             c.BoxMM(rearWall, 2f, new Vector3(-hw, 0, zr - 0.3f), new Vector3(hw, H, zr));
             c.BoxMM(st.Backdrop == Backdrop.Brick ? brick : blackWall, 2f, new Vector3(-hw, 0, zb), new Vector3(hw, H, zb + 0.3f));
@@ -226,17 +281,19 @@ namespace BandCareerVenues
                 }
 
             // the sign behind the drummer
-            float signY = Mathf.Min(4.25f, H - 0.75f), signW = Mathf.Min(5.8f, sx * 1.3f);
-            c.BoxMM(velvet, 1f, new Vector3(-signW * 0.5f, signY - 0.6f, zb - 0.32f), new Vector3(signW * 0.5f, signY + 0.6f, zb - 0.26f));
-            c.Text(c.Room, "CareerSign", "LIVE MUSIC", new Vector3(0, signY, zb - 0.335f), Quaternion.identity, Mathf.Min(0.75f, (H - sh) * 0.2f), signW - 0.8f,
+            float big = Mathf.Max(1f, sx / 5.2f);           // big stages: a bigger banner, higher up
+            float signY = Mathf.Min(4.25f * big, H - 0.75f * big), signW = Mathf.Min(5.8f * big, sx * 1.3f);
+            c.BoxMM(velvet, 1f, new Vector3(-signW * 0.5f, signY - 0.6f * big, zb - 0.32f), new Vector3(signW * 0.5f, signY + 0.6f * big, zb - 0.26f));
+            c.Text(c.Room, "CareerSign", "LIVE MUSIC", new Vector3(0, signY, zb - 0.335f), Quaternion.identity, Mathf.Min(0.75f * big, (H - sh) * 0.2f), signW - 0.8f * big,
                 new Color(0.62f, 0.6f, 0.56f));
 
             // ---------- band ----------
             float front = zs + 1.1f;
             c.SingPos = c.Slot("singpos", CT.Vocals, new Vector3(0, sh, front), Vector3.zero);
-            c.GuitarPos = c.Slot("guitarpos", CT.Guitar, new Vector3(sx * 0.52f, sh, front + 0.5f), Vector3.zero);
-            c.BassPos = c.Slot("basspos", CT.Bass, new Vector3(-sx * 0.52f, sh, front + 0.5f), Vector3.zero);
-            c.KeysPos = c.Slot("keyspos", CT.Keys, new Vector3(-sx * 0.82f, sh, zb - 1.8f), Vector3.zero);
+            float spread = Mathf.Min(sx * 0.52f, 3.1f);     // a band stands together however wide the stage
+            c.GuitarPos = c.Slot("guitarpos", CT.Guitar, new Vector3(spread, sh, front + 0.5f), Vector3.zero);
+            c.BassPos = c.Slot("basspos", CT.Bass, new Vector3(-spread, sh, front + 0.5f), Vector3.zero);
+            c.KeysPos = c.Slot("keyspos", CT.Keys, new Vector3(-Mathf.Min(sx * 0.82f, 4.4f), sh, zb - 1.8f), Vector3.zero);
             c.DrumPos = c.Slot("drumpos", CT.Drums, new Vector3(0, sh + 0.4f, zb - 1.25f), new Vector3(-0.07f, 0, -0.09f));
             var kit = BCC.Child(c.DrumPos, "CareerDrumKit");
             kit.localPosition = new Vector3(-0.05f, 0, -0.17f);
@@ -304,7 +361,7 @@ namespace BandCareerVenues
 
             // ---------- lighting rig ----------
             float tf = zs + 0.3f, tb = zb - 0.65f;
-            float ty = st.Rig == Rig.Trusses ? Mathf.Min(5.05f, H - 0.95f) : H - 0.3f;
+            float ty = st.Rig == Rig.Trusses ? Mathf.Min(st.RigHeight, H - 0.95f) : H - 0.3f;
             c.RigY = ty - (st.Rig == Rig.Trusses ? 0.15f : 0.4f);
             if (st.Rig == Rig.Trusses)
             {
@@ -475,18 +532,125 @@ namespace BandCareerVenues
                 foreach (var s in new[] { -1f, 1f })   // a band backdrop wall gets stickered too, outside the stage
                     if (hw - sx > 0.8f) Posters(new Vector3(s * (sx + 0.2f), 0, zb - 0.01f), Vector3.right * s, Vector3.back, hw - sx - 0.5f, 1.3f);
 
+            // ---------- big rooms: proscenium, barrier, flown PA, balconies ----------
+            var gilt = BCC.Solid(new Color(0.72f, 0.55f, 0.26f), 0.55f, 0.85f);
+            if (st.Proscenium)
+            {
+                float zp = zs + 0.6f, ax = sx + 0.3f, archH = Mathf.Min(H - 1.2f, sh + 7.5f);
+                foreach (var s in new[] { -1f, 1f })
+                {
+                    Box(upper, 2f, new Vector3(s * ax, 0, zp), new Vector3(s * hw, H, zp + 0.6f));
+                    Box(gilt, 1f, new Vector3(s * ax, 0, zp - 0.05f), new Vector3(s * (ax + 0.35f), archH, zp + 0.05f));   // pilasters
+                    Box(gilt, 1f, new Vector3(s * (ax - 0.05f), 0, zp), new Vector3(s * ax, archH, zp + 0.6f));
+                }
+                c.BoxMM(upper, 2f, new Vector3(-ax, archH, zp), new Vector3(ax, H, zp + 0.6f));
+                c.BoxMM(gilt, 1f, new Vector3(-ax - 0.35f, archH - 0.05f, zp - 0.06f), new Vector3(ax + 0.35f, archH + 0.45f, zp + 0.05f));
+                c.BoxMM(gilt, 1f, new Vector3(-ax, archH - 0.05f, zp), new Vector3(ax, archH, zp + 0.6f));
+                // a pelmet of the house curtain at the top of the opening
+                c.MB(velvet, 1.2f).Surface(Matrix4x4.TRS(new Vector3(0, archH - 0.45f, zp + 0.65f), Quaternion.identity, Vector3.one),
+                    new Vector2(ax * 2f, 0.9f), 120, 2, (x, y) => 0.05f * Mathf.Sin(x * 9f));
+            }
+            if (st.Barrier)
+            {
+                float zbar = zs - 1.3f;
+                c.BoxMM(steel, 1f, new Vector3(-sx, 1.12f, zbar - 0.04f), new Vector3(sx, 1.2f, zbar + 0.04f));
+                c.BoxMM(steel, 1f, new Vector3(-sx, 0, zbar + 0.3f), new Vector3(sx, 0.04f, zbar + 0.6f));      // the foot plate on the crowd side... and the pit side
+                for (float x = -sx; x <= sx + 0.01f; x += 1f)
+                {
+                    c.Tube(steel, new Vector3(x, 0, zbar), new Vector3(x, 1.2f, zbar), 0.03f, 6);
+                    c.Tube(steel, new Vector3(x, 1.2f, zbar), new Vector3(x, 0.02f, zbar + 0.6f), 0.025f, 6);
+                }
+                for (float y = 0.3f; y < 1.1f; y += 0.27f) c.BoxMM(steel, 1f, new Vector3(-sx, y, zbar - 0.015f), new Vector3(sx, y + 0.025f, zbar + 0.015f));
+            }
+            if (st.FlownPA)
+            {
+                float top = Mathf.Min(H - 0.8f, sh + 8.5f);
+                foreach (var s in new[] { -1f, 1f })
+                {
+                    var at = new Vector3(s * (sx + 1.0f), top, zs - 0.4f);
+                    c.Tube(c.BlackMetal, at, new Vector3(at.x, H, at.z), 0.02f, 4, false);
+                    for (int i = 0; i < 9; i++)
+                        c.Cabinet(at - Vector3.up * (0.42f * (i + 1)), new Vector3(1.1f, 0.4f, 0.62f), -s * 12f, grille, -2f - i * 1.6f);
+                }
+            }
+            // balconies: rear tiers across the room, optional side galleries; they hold crowd too
+            var balconyRows = new List<(float y, float z0, float z1, float x0, float x1)>();
+            var balconyColumns = new List<Vector2>();
+            if (st.BalconyY > 0f)
+            {
+                for (int tier = 0; tier < st.BalconyTiers; tier++)
+                {
+                    float by = st.BalconyY + tier * 3.4f, bz = zr + st.BalconyDepth - tier * 0.8f;
+                    if (by > H - 2.6f) break;
+                    c.BoxMM(ceiling, 2f, new Vector3(-hw, by - 0.35f, zr), new Vector3(hw, by, bz));                  // slab
+                    c.BoxMM(st.Walls == Walls.Theatre ? lower : blackWall, 1.5f, new Vector3(-hw, by - 0.6f, bz), new Vector3(hw, by + 1.0f, bz + 0.12f));   // front
+                    c.BoxMM(gilt, 1f, new Vector3(-hw, by + 1.0f, bz - 0.05f), new Vector3(hw, by + 1.06f, bz + 0.17f));
+                    c.BoxMM(gilt, 1f, new Vector3(-hw, by - 0.62f, bz + 0.1f), new Vector3(hw, by - 0.55f, bz + 0.15f));
+                    balconyRows.Add((by, zr + 0.6f, bz - 0.45f, -hw + 0.6f, hw - 0.6f));
+                    if (st.BalconySide > 0f && tier == 0)
+                        foreach (var s in new[] { -1f, 1f })
+                        {
+                            float g1 = zs - 1.8f;
+                            Box(ceiling, 2f, new Vector3(s * hw, by - 0.35f, bz), new Vector3(s * (hw - st.BalconySide), by, g1));
+                            Box(st.Walls == Walls.Theatre ? lower : blackWall, 1.5f, new Vector3(s * (hw - st.BalconySide), by - 0.6f, bz), new Vector3(s * (hw - st.BalconySide - 0.12f), by + 1.0f, g1));
+                            Box(gilt, 1f, new Vector3(s * (hw - st.BalconySide + 0.05f), by + 1.0f, bz), new Vector3(s * (hw - st.BalconySide - 0.17f), by + 1.06f, g1));
+                            balconyRows.Add((by, bz + 0.3f, g1 - 0.3f, s < 0 ? -hw + 0.5f : hw - st.BalconySide + 0.45f, s < 0 ? -hw + st.BalconySide - 0.45f : hw - 0.5f));
+                            for (float z = bz + 2f; z < g1; z += 4f) balconyColumns.Add(new Vector2(s * (hw - st.BalconySide + 0.2f), z));
+                        }
+                    if (tier == 0) for (float x = -hw + 3f; x < hw - 2f; x += 4.5f) balconyColumns.Add(new Vector2(x, bz - 0.2f));
+                }
+                foreach (var q in balconyColumns)
+                    c.MB(st.Walls == Walls.Theatre ? gilt : steel, 0f).Tube(new Vector3(q.x, 0, q.y), new Vector3(q.x, st.BalconyY - 0.35f, q.y), 0.14f, 0.12f, 14, false);
+            }
+
+            // theatres keep their architecture lit through a show: bulbs along the balcony fronts, uplit arch, wall sconces
+            if (st.Walls == Walls.Theatre)
+            {
+                var bulb = c.Glow("bulb", new Color(3f, 2.1f, 1.2f));
+                var warm = new Color(1f, 0.72f, 0.45f);
+                foreach (var b in balconyRows.Where(r => r.x1 - r.x0 > hw))   // the rear tiers
+                {
+                    float fz = b.z1 + 0.45f + 0.13f;
+                    for (float x = -hw + 0.8f; x < hw - 0.6f; x += 0.9f)
+                        c.BoxCentered(bulb, new Vector3(x, b.y + 0.55f, fz), new Vector3(0.07f, 0.07f, 0.04f));
+                    for (float x = -hw + 2f; x < hw - 1.5f; x += 3.5f)
+                        c.BakeLight(Zone.Base, LightType.Point, new Vector3(x, b.y + 0.5f, fz + 0.4f), Vector3.zero, 1.6f, 4.5f, colour: warm);
+                }
+                if (st.Proscenium)
+                {
+                    float zp = zs + 0.6f, ax = sx + 0.3f, archH = Mathf.Min(H - 1.2f, sh + 7.5f);
+                    foreach (var s in new[] { -1f, 1f })
+                        c.BakeLight(Zone.Base, LightType.Spot, new Vector3(s * (ax + 0.6f), 0.4f, zp - 0.7f), new Vector3(-s * 0.15f, 1f, 0.12f).normalized, 9f, archH + 3f, 38f, warm);
+                    c.BakeLight(Zone.Base, LightType.Spot, new Vector3(0, archH - 1.5f, zp - 2.5f), new Vector3(0, 0.45f, 1f).normalized, 7f, 6f, 60f, warm);
+                }
+                foreach (var s in new[] { -1f, 1f })
+                    for (float z = zr + 3f; z < zs - 2f; z += 5f)
+                    {
+                        var p = new Vector3(s * (hw - 0.12f), dado + 1.4f, z);
+                        c.BoxCentered(bulb, p, new Vector3(0.1f, 0.22f, 0.14f));
+                        c.BakeLight(Zone.Base, LightType.Point, p + Vector3.left * s * 0.4f, Vector3.zero, 2.2f, 6f, colour: warm);
+                    }
+            }
+
             // ---------- house light ----------
             for (float z = zr + 4f; z < zs; z += 5f)
-                c.BakeLight(Zone.Base, LightType.Point, new Vector3(0, H - 0.6f, z), Vector3.zero, 0.5f, 9f, colour: new Color(0.75f, 0.8f, 1f));
+            foreach (var x in c.W > 16f ? new[] { -hw * 0.5f, 0f, hw * 0.5f } : new[] { 0f })
+                c.BakeLight(Zone.Base, LightType.Point, new Vector3(x, H - 0.6f, z), Vector3.zero, 0.5f * Mathf.Max(1f, H / 6f), 9f * Mathf.Max(1f, H / 6f), colour: new Color(0.75f, 0.8f, 1f));
 
             // ---------- crowd markers, front first ----------
             var markers = new List<Vector3>();
             float xmin = st.BarSide < 0 ? -hw + 2.2f : -hw + 0.55f, xmax = st.BarSide > 0 ? hw - 2.2f : hw - 0.55f;
-            float zmin = zr + (st.Desk ? 4.1f : 1.4f);
-            for (float z = zs - 0.45f; z > zmin; z -= st.Spacing)
-            for (float x = xmin; x < xmax; x += st.Spacing)
+            float zmin = zr + (st.Desk ? 4.1f : 1.4f), zmax = zs - (st.Barrier ? 1.75f : 0.45f);
+            // balcony seats count against the cap too; the floor opens up its spacing to fit what's left
+            float balconyArea = balconyRows.Sum(b => (b.z1 - b.z0) * (b.x1 - b.x0));
+            float floorArea = (xmax - xmin) * (zmax - zmin);
+            float sp = Mathf.Max(st.Spacing, Mathf.Sqrt((floorArea + balconyArea) / (st.MaxPeople * 0.9f)));
+            for (float z = zmax; z > zmin; z -= sp)
+            for (float x = xmin; x < xmax; x += sp)
             {
                 var p = new Vector3(x + R(-0.17f, 0.17f), 0, z + R(-0.17f, 0.17f));
+                if (balconyColumns.Any(q => Mathf.Abs(p.x - q.x) < 0.5f && Mathf.Abs(p.z - q.y) < 0.5f)) continue;
+                if (st.FlownPA && Mathf.Abs(p.x) > sx + 0.2f && p.z > zs - 1.6f) continue;
                 if (st.Pillars.Any(q => Mathf.Abs(p.x - q.x) < 0.55f && Mathf.Abs(p.z - q.y) < 0.55f)) continue;
                 if (st.FloorPA && Mathf.Abs(p.x) > sx + 0.2f && p.z > zs - 1.2f) continue;
                 if (!st.FloorPA && Mathf.Abs(Mathf.Abs(p.x) - (sx - 0.35f)) < 0.55f && p.z > zs - 1.0f) continue;
@@ -494,7 +658,12 @@ namespace BandCareerVenues
                 if (st.BarSide != 0 && p.x * st.BarSide > hw - 2.2f && p.z < b1 + 0.3f) continue;
                 markers.Add(p);
             }
-            markers = markers.OrderByDescending(p => p.z).ToList();
+            foreach (var b in balconyRows)
+                for (float z = b.z1; z > b.z0; z -= sp)
+                for (float x = b.x0; x < b.x1; x += sp)
+                    markers.Add(new Vector3(x + R(-0.12f, 0.12f), b.y, z + R(-0.1f, 0.1f)));
+            // front first: the floor from the stage back, then the balconies (which fill last)
+            markers = markers.OrderBy(p => p.y > 0.5f ? 1 : 0).ThenByDescending(p => p.z).ToList();
             var groupT = new[] { "CareerCrowd_25", "CareerCrowd_50", "CareerCrowd_75", "CareerCrowd_100" }.Select(n => BCC.Child(c.Crowd, n)).ToArray();
             for (int i = 0; i < markers.Count; i++)
             {

@@ -335,7 +335,8 @@ namespace BandCareer.Sim
                     foreach (var (group, n) in new[] { (CrowdGroup.Brought, change.Brought), (CrowdGroup.Curious, change.Curious) }) // T136
                     {
                         var r = ConversionReaction(fanReaction, sceneId, group, t.Resolution.StandoutWeight);
-                        if (r.HasValue && n > 0) wantNew += n * t.Resolution.Conversion(r.Value);
+                        if (r.HasValue && n > 0)
+                            wantNew += n * t.Resolution.Conversion(r.Value) * (group == CrowdGroup.Curious && booking.Festival != null ? t.Resolution.FestivalPassersBy : 1);
                     }
 
                     if (wantNew > 0)

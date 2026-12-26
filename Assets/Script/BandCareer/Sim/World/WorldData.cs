@@ -549,6 +549,12 @@ namespace BandCareer.Sim
         };
         /// <summary>Multiplier on the curve for new faces → casual fans.</summary>
         public double ConvLocal = 1.0;
+        /// <summary>
+        /// At a festival, the passing festival-goers (the curious) become fans at this share of the gig rate: they are listening
+        /// with half an ear between other acts and didn't come for the band (Yaniv 12-26: festivals are exceptional chances, not
+        /// routine growth). Fit and the performance still decide it through the reaction.
+        /// </summary>
+        public double FestivalPassersBy = 0.4;
         /// <summary>Multiplier on the curve for casual fans who were there → established (FANS T88; was → devoted).</summary>
         public double ConvCasual = 1.0;
         /// <summary>FANS T88: multiplier on the curve for established fans who were there → devoted. Each step is harder.</summary>

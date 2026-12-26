@@ -264,6 +264,40 @@ namespace BandCareer.Sim
             "a prog show on late-night digital radio",
         };
 
+        /// <summary>T176: a channel as the inbox names it.</summary>
+        public static string Channel(string channel) =>
+            channel == Heat.Radio ? "the radio" : channel == Heat.Press ? "the press" : channel == Heat.Live ? "the crowds at your gigs" : "the playlists";
+
+        /// <summary>T176: hot in two channels at once. {song}.</summary>
+        public static readonly string[] CatchingOnTitle =
+        {
+            "Something's happening with {song}",
+            "{song} is catching on",
+            "{song} has legs",
+            "Keep an eye on {song}",
+            "{song} won't sit still",
+            "{song}: whole lotta talk going on",
+            "{song} is up and running",
+            "People can't leave {song} alone",
+            "{song} is taking on a life of its own",
+            "There's a buzz round {song}",
+        };
+
+        /// <summary>{song}; {source} names the channels it is moving in ("the radio and the playlists").</summary>
+        public static readonly string[] CatchingOnBody =
+        {
+            "{song} is turning up in {source} at once. That's how it starts.",
+            "{source} have all found {song} in the same few weeks. This could go somewhere.",
+            "First {source}, now everyone's asking about {song}. Hold on tight.",
+            "{song} is moving on its own now: {source}. Nobody planned this.",
+            "It's not just one lucky break any more. {song} is in {source}.",
+            "One thing leads to another: {source} have picked up {song}.",
+            "{song} has gone from a nice surprise to a proper buzz, through {source}.",
+            "Whatever you did with {song}, keep doing it. {source} can't get enough.",
+            "Watch this one. {song} is doing the rounds in {source}.",
+            "{song} has started rolling, and {source} are pushing it along.",
+        };
+
         public static readonly string[] SparkTitle =
         {
             "{song} got picked up",

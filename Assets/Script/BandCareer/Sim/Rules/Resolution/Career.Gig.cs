@@ -510,7 +510,7 @@ namespace BandCareer.Sim
             if (result.Slots.Any(s => s.Reaction != null))
                 MoveLiveStanding(next, venue, result.Reaction, crowd.Attendance / (double) Math.Max(1, venue.Capacity), crowd.SoldOut, booking.Festival != null);
             foreach (var e in next.Ledger.Where(e => e.Id >= firstEntry)) e.GigId = record.Id; // MONEY T128
-            LogReleasedSongs(next, state, heard, result, record.Id);
+            LogReleasedSongs(next, state, heard, result, record.Id, Tuning.Release.HeatLive);
 
             // ---- 7b. repeated bad gigs damage the live reputation (one bad gig never does) ----
             bool repNewlyDamaged = false;
@@ -703,7 +703,7 @@ namespace BandCareer.Sim
         /// After the gig: each song's sung-back history (first date and gig, how often) and the chart moments of released
         /// songs (the first live play since release, the first sing-along).
         /// </summary>
-        private static void LogReleasedSongs(CareerState next, CareerState before, List<GigSlotResult> heard, GigResult result, int gigId)
+        private static void LogReleasedSongs(CareerState next, CareerState before, List<GigSlotResult> heard, GigResult result, int gigId, double heatLive)
         {
             foreach (var key in result.SungBackSongs)
             {
@@ -725,8 +725,12 @@ namespace BandCareer.Sim
                 var rec = next.Recordings.First(r => r.Id == released.Id);
                 if (rec.Moments.All(m => m.Kind != RecordingMomentKind.FirstLivePlay))
                     Listening.AddMoment(rec, next.Today, RecordingMomentKind.FirstLivePlay, null, gigId);
-                if (result.SungBackSongs.Contains(line.SongKey) && rec.Moments.All(m => m.Kind != RecordingMomentKind.SungBack))
-                    Listening.AddMoment(rec, next.Today, RecordingMomentKind.SungBack, null, gigId);
+                if (result.SungBackSongs.Contains(line.SongKey))
+                {
+                    Heat.Add(rec, Heat.Live, heatLive); // T176: a crowd singing it back sends people to the record
+                    if (rec.Moments.All(m => m.Kind != RecordingMomentKind.SungBack))
+                        Listening.AddMoment(rec, next.Today, RecordingMomentKind.SungBack, null, gigId);
+                }
             }
         }
 

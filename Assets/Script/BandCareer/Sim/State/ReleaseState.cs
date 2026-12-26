@@ -52,6 +52,11 @@ namespace BandCareer.Sim
         public double PeakPopularity;
         /// <summary>What happened to it, for the numbered markers on its chart (sparks, radio, a new peak, gigs), oldest first.</summary>
         public List<RecordingMoment> Moments = new List<RecordingMoment>();
+        /// <summary>
+        /// T176: how hot the recording is in each channel ("playlists", "radio", "press", "live"), fading every Monday. A pickup
+        /// in one channel lifts word of mouth and the chances in the others; the same channel again is less likely. Hidden.
+        /// </summary>
+        public Dictionary<string, double> Heat = new Dictionary<string, double>();
 
         [JsonIgnore] public int LastListens => WeeklyListens.Count == 0 ? 0 : WeeklyListens[WeeklyListens.Count - 1];
 
@@ -76,6 +81,7 @@ namespace BandCareer.Sim
             PaidBy = PaidBy, Producer = Producer, Shortcoming = Shortcoming, Scenes = StateCopy.Dict(Scenes, a => a?.Copy()), WeeklyListens = StateCopy.List(WeeklyListens, x => x),
             TotalListens = TotalListens, FansWon = FansWon, Sparks = Sparks, PeakListens = PeakListens, PeakWeek = PeakWeek,
             Popularity = Popularity, PeakPopularity = PeakPopularity, Moments = StateCopy.List(Moments, m => m?.Copy()),
+            Heat = StateCopy.Dict(Heat, x => x),
         };
     }
 
@@ -97,6 +103,8 @@ namespace BandCareer.Sim
         FirstLivePlay,
         /// <summary>The first gig where a crowd sang it back.</summary>
         SungBack,
+        /// <summary>T176: hot in two or more channels at once.</summary>
+        CatchingOn,
     }
 
     /// <summary>One marker on a recording's chart (specs/S2-records-screens.md section 7 item 2).</summary>

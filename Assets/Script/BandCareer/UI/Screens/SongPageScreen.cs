@@ -202,6 +202,9 @@ namespace BandCareer.Game.UI
                     case RecordingMomentKind.SungBack:
                         Add(m.Week, true, "The first crowd to sing it back" + at, gig);
                         break;
+                    case RecordingMomentKind.CatchingOn: // T176
+                        Add(m.Week, true, "Catching on in more than one place at once");
+                        break;
                     case RecordingMomentKind.NewPeak when m.Week != r.PeakWeek:
                         Add(m.Week, false, "Its best week up to then");
                         break;

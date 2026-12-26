@@ -178,8 +178,13 @@ namespace GigSim
                 var t1 = new Track();
                 int sd1 = seeds;
                 var who1 = Who(policies[0], releases);
+                var sources = new Dictionary<string, double>();
+                Listening.FanSources = (k, v) => sources[k] = (sources.TryGetValue(k, out var x) ? x : 0) + v;
                 var (p1, _) = CareerCmd.PlayWith(rig, scenes[0], who1.releases, sd1, years, 0.93, pl => { who1.setup?.Invoke(pl); pl.AfterStep = (q, s) => Policy(rig, who1.road, t1, s); });
+                Listening.FanSources = null;
                 var w1 = rig.World;
+                Console.WriteLine("record fans by source: " + string.Join(", ", sources.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + " " + (int) kv.Value))
+                                  + "; gigs " + p1.S.Gigs.Sum(g => g.NewFans));
                 var home = p1.S.Gigs.Where(g => !w1.IsAway(w1.City.Find(g.VenueId))).ToList();
                 int top = home.Max(g => w1.City.Find(g.VenueId)?.Tier ?? 0);
                 var fansNow = p1.S.Fans.Values.Sum(f => f.Total);
@@ -201,6 +206,11 @@ namespace GigSim
                         Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "  {0,-18} chance {1:0.00} rel {2:0.00} interest {3:0.00} taste {4:0.00} threshold {5:0.00} share {6:0.00}",
                             pub.Id, ch.Chance, ch.Relevance, ch.Interest, ch.Taste, ch.Threshold, PressWeek.SceneShare(p1.S, pub)));
                     }
+                }
+                foreach (var g in p1.S.Gigs.Take(16))
+                {
+                    var v = w1.City.Find(g.VenueId);
+                    Console.WriteLine("  gig day " + g.Date.Day + " " + g.VenueId + " tier " + (v?.Tier ?? 0) + " cap " + g.Capacity + ": crowd " + g.Attendance + ", new fans " + g.NewFans + ", reaction " + g.Reaction.ToString("0.00", CultureInfo.InvariantCulture));
                 }
                 Console.WriteLine("fans " + fansNow + ", home gigs " + home.Count + ", in the last year " + home.Count(g => g.Date.Day > p1.S.Today.Day - 365) + ", top tier " + top);
                 foreach (var g in home.Where(g => g.Date.Day > p1.S.Today.Day - 365).GroupBy(g => w1.City.Find(g.VenueId)?.Tier ?? 0).OrderBy(x => x.Key))

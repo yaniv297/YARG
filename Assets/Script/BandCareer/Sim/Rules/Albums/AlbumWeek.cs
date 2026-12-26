@@ -197,6 +197,7 @@ namespace BandCareer.Sim
                     }
 
                     al.FansWon += newFans;
+                    if (newFans > 0) Listening.FanSources?.Invoke("album", newFans); // tools only
 
                     // Lapses over a change of sound, and lapsed fans coming back with a fresh record (not as new fans).
                     if (felt > 0 && fanNew > 0)

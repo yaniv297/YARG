@@ -98,7 +98,7 @@ namespace BandCareer.Sim
         /// break out; a bigger band's circle is bigger. 1 = no slowing, the ruling since T142 fixed
         /// the double counting it was covering for (was 0.6; reports/hits-2026-12-16.md).
         /// </summary>
-        public double WomBeyond = 1.0;
+        public double WomBeyond = 0.4;
         public double WomCircleBase = 1000;
         public double WomCirclePerFan = 3;
 
@@ -184,6 +184,18 @@ namespace BandCareer.Sim
         public double SparkSizeSpread = 0.8;
         /// <summary>Chance the spark happens in a scene the band isn't known in.</summary>
         public double SparkElsewhere = 0.3;
+
+        // ---- T176 heat: exposure breeds exposure ----
+        /// <summary>Each Monday a recording's heat in every channel is multiplied by this.</summary>
+        public double HeatDecay = 0.8;
+        /// <summary>Word of mouth beyond the band's circle is lifted back toward full by min(1, HeatLift x the recording's total heat).</summary>
+        public double HeatLift = 0.5;
+        /// <summary>A spark or radio add is x(1 + HeatCross x heat in the other channels) likelier.</summary>
+        public double HeatCross = 1.0;
+        /// <summary>Heat a pickup adds to its channel: a spark (playlists), a radio add, a warm or better review (press), a crowd singing it back (live).</summary>
+        public double HeatSpark = 1.0, HeatRadio = 1.0, HeatReview = 0.25, HeatLive = 0.5;
+        /// <summary>A channel this hot counts toward "catching on" (two channels at once).</summary>
+        public double HeatCatchingOn = 0.5;
 
         // ---- Popularity ----
         /// <summary>Popularity = PopularityPerDecade × log10(1 + people who care), capped at 100.</summary>

@@ -310,6 +310,9 @@ namespace BandCareer.Sim
             };
             mem.Reviews.Add(review);
             mem.LastImpression = verdict;
+            // T176: a warm or better review warms the record's tracks in the press channel.
+            if (verdict >= t.Bands[1])
+                foreach (int id in rel.Tracks) Heat.Add(s.Recordings.FirstOrDefault(r => r.Id == id), Heat.Press, world.Tuning.Release.HeatReview);
             events.Add(new ListeningEvent { Kind = ListeningEventKind.Reviewed, ReleaseId = rel.Id, PublicationId = pub.Id });
 
             // Each review is exposure in its scenes, more for a warm one. Liking still depends on the record.

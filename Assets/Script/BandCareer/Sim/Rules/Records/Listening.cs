@@ -38,6 +38,11 @@ namespace BandCareer.Sim
         AlbumListenersRose,
         /// <summary>An EP or album settled below the highest set point it reached (T47): ReleaseId, Listens = the set point.</summary>
         AlbumListenersFell,
+        /// <summary>
+        /// T176: a recording is hot in two or more channels at once (playlists, radio, press, live): something is happening.
+        /// Once a year at most per recording.
+        /// </summary>
+        CatchingOn,
     }
 
     /// <summary>Something that happened to a recording this week (words and inbox read these).</summary>
@@ -69,6 +74,14 @@ namespace BandCareer.Sim
     /// </summary>
     public static class Listening
     {
+        /// <summary>
+        /// Tools only (GigSim, one career at a time): when set, each recording-scene-week's new fans are reported split by
+        /// where their contacts came from ("promotion", "radio", "spark", "word of mouth"). Null in the game.
+        /// </summary>
+        public static Action<string, double> FanSources;
+        [ThreadStatic] private static Dictionary<(int, string), double> _sparkPending;
+        [ThreadStatic] private static (double promo, double radio, double spark, double wom) _diag;
+
         /// <param name="sparks">S4: the spark story hook (null with events off: every spark is delivered, as in S2).</param>
         public static List<ListeningEvent> Week(World world, CareerState s, SparkTeller sparks = null)
         {
@@ -84,6 +97,8 @@ namespace BandCareer.Sim
                 // An EP or album's first week is the album model's event (AlbumWeek).
                 if (rel.Kind == ReleaseKind.Single) events.Add(new ListeningEvent { Kind = ListeningEventKind.Released, RecordingId = rel.ASide });
             }
+
+            foreach (var r in outNow) Heat.Fade(r, t.HeatDecay); // T176
 
             var scenes = world.Scenes.Select(x => x.Id).ToList();
             var fans = scenes.ToDictionary(x => x, x => s.Fans.TryGetValue(x, out var f) ? (double) f.Everywhere : 0);
@@ -153,6 +168,13 @@ namespace BandCareer.Sim
                     double contacts = aud.Pending
                                       + (promo.TryGetValue(("public", sc), out var pc) ? pc : 0)
                                       + (radio.TryGetValue((rec.Id, sc), out var rc) ? rc : 0);
+                    if (FanSources != null)
+                    {
+                        _sparkPending ??= new Dictionary<(int, string), double>();
+                        double sp = _sparkPending.TryGetValue((rec.Id, sc), out var spv) ? Math.Min(spv, aud.Pending) : 0;
+                        _sparkPending.Remove((rec.Id, sc));
+                        _diag = (pc, rc, sp, aud.Pending - sp);
+                    }
                     double albumContacts = Math.Min(aud.PendingFromAlbum, contacts);
                     aud.Pending = 0;
                     aud.PendingFromAlbum = 0;
@@ -189,6 +211,17 @@ namespace BandCareer.Sim
                         fans[sc] += newFans; // later recordings this week see them as fans, not as people to convert
                     }
                     rec.FansWon += newFans;
+                    if (FanSources != null && newFans > 0)
+                    {
+                        double all = _diag.promo + _diag.radio + _diag.spark + _diag.wom;
+                        if (all > 0)
+                        {
+                            FanSources("promotion", newFans * _diag.promo / all);
+                            FanSources("radio", newFans * _diag.radio / all);
+                            FanSources("spark", newFans * _diag.spark / all);
+                            FanSources("word of mouth", newFans * _diag.wom / all);
+                        }
+                    }
 
                     // Low-tolerance fans who didn't take to a change can lapse; lapsed fans can come back with a fresh
                     // release (as returning fans, never as new ones).
@@ -230,7 +263,7 @@ namespace BandCareer.Sim
                     double ownPublic = Math.Max(0, publicNew - publicFromAlbum) * likePublic;
                     double ownFans = fanNew > 0 ? Math.Max(0, Math.Min(1, (fanNew - fansFromAlbum) / fanNew)) : 0;
                     double w = (ownPublic + engagedFans * ownFans * FanTiers.Talk(world.Tuning, s, sc)) * t.Wom * att + liveNew * ownFans * likeFans * t.Wom * t.LiveFamiliarWom;
-                    w *= Carry(t, F, aud.PublicAware); // 12-16: slower once it is out among strangers
+                    w *= Heat.Lifted(t, rec, Carry(t, F, aud.PublicAware)); // 12-16: slower once it is out among strangers; T176: unless it is hot elsewhere
                     if (w > 0) wom[sc] = w;
                     newEngagedAll += newEngaged;
 
@@ -242,6 +275,7 @@ namespace BandCareer.Sim
 
                 SpreadWordOfMouth(world, s, rec, wom, scenes);
                 Clean(rec);
+                CatchingOn(t, s, rec, events);
 
                 rec.WeeklyListens.Add(listens);
                 rec.TotalListens += listens;
@@ -478,11 +512,13 @@ namespace BandCareer.Sim
                     if (!pitched && listensHere < t.RadioUnpitchedMinListens) continue;
                     double appeal = Appeal(world, s, rec, sc);
                     double momentum = 1 + Math.Min(2, listensHere / 2000.0);
-                    double p = t.RadioAddPitched * (pitched ? plugging : t.RadioUnpitchedFactor) * Math.Exp((appeal - t.LikeMid) / t.RadioAppealScale) * momentum * known;
+                    double p = t.RadioAddPitched * (pitched ? plugging : t.RadioUnpitchedFactor) * Math.Exp((appeal - t.LikeMid) / t.RadioAppealScale) * momentum * known
+                               * (1 + t.HeatCross * Heat.Others(rec, Heat.Radio)); // T176: playlists, press and live draw radio
                     if (rng.Chance(Math.Min(0.9, p)))
                     {
                         s.Airplay.Add(new Airplay { SceneId = sc, RecordingId = rec.Id, AddedOn = s.Today, Weeks = 1, Pitched = pitched });
                         contacts[(rec.Id, sc)] = W * t.RadioReach;
+                        Heat.Add(rec, Heat.Radio, t.HeatRadio);
                         events.Add(new ListeningEvent { Kind = ListeningEventKind.RadioAdded, RecordingId = rec.Id, SceneId = sc });
                         AddMoment(rec, s.Today, RecordingMomentKind.RadioAdded, sc);
                     }
@@ -506,7 +542,8 @@ namespace BandCareer.Sim
             double best = world.Scenes.Max(x => Appeal(world, s, rec, x.Id));
             double momentum = 1 + Math.Min(2, rec.LastListens / 5000.0);
             double share = Math.Min(1, t.SparkCatalogue / Math.Max(1.0, recordingsOut));
-            double p = t.SparkBase * Math.Exp((best - t.LikeMid) / t.SparkAppealScale) * momentum * share * Math.Pow(t.SparkRepeatFactor, rec.Sparks);
+            double p = t.SparkBase * Math.Exp((best - t.LikeMid) / t.SparkAppealScale) * momentum * share * Math.Pow(t.SparkRepeatFactor, rec.Sparks)
+                       * (1 + t.HeatCross * Heat.Others(rec, Heat.Playlists)); // T176: radio, press and live make a pickup likelier
             if (!rng.Chance(Math.Min(0.2, p))) return;
 
             // Which scene: usually one the band is known in, sometimes one it isn't (a crossover can start here).
@@ -530,8 +567,17 @@ namespace BandCareer.Sim
             double size = WorldSize(t, sc) * t.SparkSize * Math.Exp(t.SparkSizeSpread * z - t.SparkSizeSpread * t.SparkSizeSpread / 2);
             var ev = new ListeningEvent { Kind = ListeningEventKind.Spark, RecordingId = rec.Id, SceneId = sc };
             bool held = sparks != null && sparks(rec, sc, size, NormalCdf(z), ev);
-            if (!held) rec.In(sc).Pending += size;
+            if (!held)
+            {
+                rec.In(sc).Pending += size;
+                if (FanSources != null)
+                {
+                    _sparkPending ??= new Dictionary<(int, string), double>();
+                    _sparkPending[(rec.Id, sc)] = (_sparkPending.TryGetValue((rec.Id, sc), out var v) ? v : 0) + size;
+                }
+            }
             rec.Sparks++;
+            Heat.Add(rec, Heat.Playlists, t.HeatSpark);
             events.Add(ev);
             AddMoment(rec, s.Today, RecordingMomentKind.Spark, sc);
         }
@@ -557,6 +603,15 @@ namespace BandCareer.Sim
         /// </summary>
         internal static void AddMoment(Recording rec, GameDate date, RecordingMomentKind kind, string sceneId = null, int? gigId = null) =>
             rec.Moments.Add(new RecordingMoment { Week = rec.WeeklyListens.Count + 1, Date = date, Kind = kind, SceneId = sceneId, GigId = gigId });
+
+        /// <summary>T176: two or more channels hot at once, at most once a year per recording: a message and a chart marker.</summary>
+        private static void CatchingOn(ReleaseTuning t, CareerState s, Recording rec, List<ListeningEvent> events)
+        {
+            if (Heat.HotChannels(rec, t.HeatCatchingOn).Count < 2) return;
+            if (rec.Moments.Any(m => m.Kind == RecordingMomentKind.CatchingOn && s.Today.Day - m.Date.Day < 364)) return;
+            AddMoment(rec, s.Today, RecordingMomentKind.CatchingOn);
+            events.Add(new ListeningEvent { Kind = ListeningEventKind.CatchingOn, RecordingId = rec.Id });
+        }
 
         // ---- word of mouth ----
 
@@ -665,5 +720,47 @@ namespace BandCareer.Sim
             if (!s.Reputation.TryGetValue(songKey, out var rep)) return 0;
             return rep.Scenes.Values.Sum(m => m.Known * Math.Max(0, m.Attachment));
         }
+    }
+
+    /// <summary>
+    /// T176 "exposure breeds exposure": a recording's heat per channel. Pickups add to their channel and fade weekly; heat
+    /// elsewhere makes the next pickup likelier and keeps word of mouth carrying past the band's circle. The same channel
+    /// again stays less likely (sparks keep their repeat factor; a station never re-adds a song).
+    /// </summary>
+    public static class Heat
+    {
+        public const string Playlists = "playlists", Radio = "radio", Press = "press", Live = "live";
+
+        public static void Add(Recording rec, string channel, double amount)
+        {
+            if (rec == null || amount <= 0) return;
+            rec.Heat ??= new Dictionary<string, double>();
+            rec.Heat[channel] = (rec.Heat.TryGetValue(channel, out var h) ? h : 0) + amount;
+        }
+
+        public static double Total(Recording rec) => rec?.Heat == null ? 0 : rec.Heat.Values.Sum();
+
+        /// <summary>The channels at or above a heat, hottest first.</summary>
+        public static List<string> HotChannels(Recording rec, double atLeast) =>
+            rec?.Heat == null ? new List<string>() : rec.Heat.Where(kv => kv.Value >= atLeast).OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => kv.Key).ToList();
+
+        /// <summary>Heat in every channel but the given one.</summary>
+        public static double Others(Recording rec, string channel) =>
+            rec?.Heat == null ? 0 : rec.Heat.Where(kv => kv.Key != channel).Sum(kv => kv.Value);
+
+        internal static void Fade(Recording rec, double decay)
+        {
+            if (rec?.Heat == null || rec.Heat.Count == 0) return;
+            foreach (var k in rec.Heat.Keys.ToList())
+            {
+                double v = rec.Heat[k] * decay;
+                if (v < 0.01) rec.Heat.Remove(k);
+                else rec.Heat[k] = v;
+            }
+        }
+
+        /// <summary>Word of mouth's carry, lifted back toward full by the recording's heat.</summary>
+        internal static double Lifted(ReleaseTuning t, Recording rec, double carry) =>
+            carry + (1 - carry) * Math.Min(1, t.HeatLift * Total(rec));
     }
 }

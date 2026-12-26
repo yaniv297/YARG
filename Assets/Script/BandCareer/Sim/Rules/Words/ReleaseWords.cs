@@ -29,6 +29,13 @@ namespace BandCareer.Sim
                     string title = Say(ReleaseWordTemplates.ReleasedTitle, n);
                     return (title, Say(ReleaseWordTemplates.ReleasedBody[band], n));
                 }
+                case ListeningEventKind.CatchingOn:
+                {
+                    // T176: name the channels it is moving in, hottest first.
+                    var names = Heat.HotChannels(rec, world.Tuning.Release.HeatCatchingOn).Select(c => ReleaseWordTemplates.Channel(c)).ToList();
+                    string where = names.Count <= 1 ? string.Join("", names) : string.Join(", ", names.Take(names.Count - 1)) + " and " + names.Last();
+                    return (Say(ReleaseWordTemplates.CatchingOnTitle), Say(ReleaseWordTemplates.CatchingOnBody, source: where));
+                }
                 case ListeningEventKind.Spark:
                 {
                     string source = WordVariety.Pick(ReleaseWordTemplates.SparkSource, ref rng, recent);

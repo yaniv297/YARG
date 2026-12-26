@@ -195,7 +195,7 @@ namespace BandCareer.Sim
         /// <summary>Heat a pickup adds to its channel: a spark (playlists), a radio add, a warm or better review (press), a crowd singing it back (live).</summary>
         public double HeatSpark = 1.0, HeatRadio = 1.0, HeatReview = 0.25, HeatLive = 0.5;
         /// <summary>A channel this hot counts toward "catching on" (two channels at once).</summary>
-        public double HeatCatchingOn = 0.5;
+        public double HeatCatchingOn = 1.0;
 
         // ---- Popularity ----
         /// <summary>Popularity = PopularityPerDecade × log10(1 + people who care), capped at 100.</summary>

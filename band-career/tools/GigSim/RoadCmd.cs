@@ -60,6 +60,9 @@ namespace GigSim
             /// <summary>Career year of the first set, main-stage set and headline at any festival and at a major one (40,000+ a day).</summary>
             public double FestAny = double.NaN, FestMain = double.NaN, FestHead = double.NaN, MajorAny = double.NaN, MajorMain = double.NaN, MajorHead = double.NaN;
             public double RecordsAfterPromo;
+            /// <summary>T176: songs that caught on (hot in two channels at once), and the career year of the first.</summary>
+            public int CaughtOn;
+            public double FirstCatch = double.NaN;
         }
 
         static Result Summarize(Rig rig, string sc, string po, int sd, Player p, Track t)
@@ -113,6 +116,9 @@ namespace GigSim
             res.Y1Gigs = y1.Count;
             res.Y1Crowd = y1.Sum(g => (double) g.Attendance);
             res.Y1New = y1.Sum(g => (double) g.NewFans);
+            var catches = s.Recordings.SelectMany(r => r.Moments.Where(m => m.Kind == RecordingMomentKind.CatchingOn)).Select(m => Yr(m.Date)).OrderBy(x => x).ToList();
+            res.CaughtOn = catches.Count;
+            if (catches.Count > 0) res.FirstCatch = catches[0];
             foreach (var h in s.FestivalHistory.OrderBy(h => h.Date.Day))
             {
                 var f = w.Festival(h.FestivalId);
@@ -658,6 +664,21 @@ namespace GigSim
                 double total = rs.Sum(r => r.Stages.Values.Sum());
                 sb.AppendLine("| " + po + " | " + Med(rs.Select(r => (double) r.Stages.Values.Sum())) + " | "
                               + string.Join(" | ", kinds.Select(k => total == 0 ? "-" : (100 * rs.Sum(r => r.Stages.TryGetValue(k, out var n) ? n : 0) / total).ToString("0", CultureInfo.InvariantCulture) + "%")) + " |");
+            }
+
+            // T176: how often songs catch on (two channels hot at once), and when the first did.
+            sb.AppendLine();
+            sb.AppendLine("## Songs catching on (T176: hot in two channels at once)");
+            sb.AppendLine();
+            sb.AppendLine("| policy | careers with one | catches a career (median, those with one) | first catch: 10th / 50th / 90th percentile year |");
+            sb.AppendLine("|---|---|---|---|");
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                var with = rs.Where(r => r.CaughtOn > 0).ToList();
+                var first = with.Select(r => r.FirstCatch).OrderBy(x => x).ToList();
+                string Pc(double q) => first.Count == 0 ? "-" : F(first[Math.Min(first.Count - 1, (int) (q * first.Count))]);
+                sb.AppendLine("| " + po + " | " + with.Count + "/" + rs.Count + " | " + Med(with.Select(r => (double) r.CaughtOn)) + " | " + Pc(0.1) + " / " + Pc(0.5) + " / " + Pc(0.9) + " |");
             }
 
             var marks = new[] { "first_gig_abroad", "first_american_gig", "first_festival_set", "main_stage", "festival_headliner", "first_tour", "thousand_fans",

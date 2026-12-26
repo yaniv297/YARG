@@ -408,7 +408,7 @@
     "heatRadio": 1.0,
     "heatReview": 0.25,
     "heatLive": 0.5,
-    "heatCatchingOn": 0.5,
+    "heatCatchingOn": 1.0,
     "popularityPerDecade": 20.0,
     "newPeakMargin": 1.25,
     "newPeakGapWeeks": 4,

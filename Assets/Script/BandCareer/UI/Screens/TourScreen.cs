@@ -249,8 +249,20 @@ namespace BandCareer.Game.UI
             float width = CareerTheme.DetailTextWidth;
             area = CareerMap.Around(area, shown, width, height);
             Ui.Box(box, "Sea", new Color(0f, 0f, 0f, 0.18f), 10f).rectTransform.Fill();
+            box.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
             var project = CareerMap.Draw(box, area, width, height, 26f);
             bool On(CityDef c) => area.Has(c);
+            // Where the fans are, faintly, so the route can go to them.
+            var fans = world.AllCities.Where(On).Select(c => (city: c, fans: MapScreen.Fans(c))).Where(x => x.fans >= 1).ToList();
+            double most = fans.Count == 0 ? 1 : fans.Max(x => x.fans);
+            foreach (var (city, n) in fans.OrderBy(x => x.fans))
+            {
+                float share = (float) Math.Sqrt(n / most);
+                var heat = CareerTheme.FansColor;
+                heat.a = 0.15f + 0.4f * share;
+                CareerMap.Heat(box, CareerMap.At(project, city), 30f + 120f * share, heat);
+            }
+
             var home = world.City;
             Vector2? last = On(home) ? CareerMap.At(project, home) : (Vector2?) null;
             var road = CareerTheme.LiveColor;

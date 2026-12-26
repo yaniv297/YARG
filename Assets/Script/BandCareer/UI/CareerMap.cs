@@ -111,6 +111,34 @@ namespace BandCareer.Game.UI
             Ui.Box(parent, "Dot", color, size / 2f).rectTransform.Place(at.x - size / 2f, at.y - size / 2f, size, size);
         }
 
+        private static Texture2D _heat;
+
+        /// <summary>A soft round glow, brightest in the middle and gone at the edge: where people are, on the fan map.</summary>
+        public static void Heat(RectTransform parent, Vector2 at, float size, Color color)
+        {
+            if (_heat == null)
+            {
+                const int n = 64;
+                _heat = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "CareerHeat", wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+                for (int i = 0; i < n; i++)
+                for (int j = 0; j < n; j++)
+                {
+                    float dx = (i + 0.5f) / n * 2f - 1f, dy = (j + 0.5f) / n * 2f - 1f;
+                    float r = Mathf.Clamp01(Mathf.Sqrt(dx * dx + dy * dy));
+                    float a = 1f - Mathf.SmoothStep(0f, 1f, r);
+                    _heat.SetPixel(i, j, new Color(1f, 1f, 1f, a * a));
+                }
+
+                _heat.Apply(false, true);
+            }
+
+            var glow = Ui.Rect(parent, "Heat").gameObject.AddComponent<UnityEngine.UI.RawImage>();
+            glow.raycastTarget = false;
+            glow.texture = _heat;
+            glow.color = color;
+            glow.rectTransform.Place(at.x - size / 2f, at.y - size / 2f, size, size);
+        }
+
         /// <summary>
         /// A label beside a place, kept inside the box; preferLeft puts it on the left when there's room.
         /// With taken, it also keeps clear of the labels already there: it tries the other side, and is left off if neither is free.

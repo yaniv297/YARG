@@ -26,6 +26,7 @@ namespace BandCareer.Game
             [JsonProperty("scenes")] public string[] Scenes = Array.Empty<string>();
             [JsonProperty("festival")] public bool Festival;
             [JsonProperty("preview")] public string Preview;
+            [JsonProperty("places")] public string[] Places = Array.Empty<string>();   // venue ids (city json) this room was made for
         }
 
         private sealed class Catalogue
@@ -120,11 +121,11 @@ namespace BandCareer.Game
         {
             var all = Load().Where(e => e.Festival == festival).ToList();
             if (all.Count == 0) return null;
-            // Best fit: capacity inside the room's range first, then the share of the venue's music it suits;
+            // A room made for this very venue wins. Otherwise best fit: capacity inside the room's range first, then the share of the venue's music it suits;
             // ties broken by a stable hash of the venue id, so one venue always looks the same.
             int seed = id.Aggregate(17, (h, ch) => unchecked(h * 31 + ch));
             return all
-                .Select((e, i) => (e, score: SizeFit(e, capacity) + 0.5 * SceneFit(e, scenes), tie: unchecked((uint) (seed * 7919 + i * 104729)) % 1000))
+                .Select((e, i) => (e, score: (e.Places != null && e.Places.Contains(id) ? 10 : 0) + SizeFit(e, capacity) + 0.5 * SceneFit(e, scenes), tie: unchecked((uint) (seed * 7919 + i * 104729)) % 1000))
                 .OrderByDescending(x => x.score).ThenBy(x => x.tie)
                 .Select(x => x.e).First();
         }

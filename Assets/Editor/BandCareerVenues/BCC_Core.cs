@@ -48,6 +48,7 @@ namespace BandCareerVenues
 
         // Room frame: floor at y = 0, stage at +Z, audience looks towards +Z.
         public float W, H, ZRear, ZBack, ZStage, StageH;
+        public float StageHalfW = 5.2f, RigY = 5.05f, CrowdCamDepth = 99f;   // CrowdCamDepth: how far into the crowd a band camera may stand (small rooms pull them forward)   // stage half width; height of the lowest lighting bar (cameras stay under it)
         public Transform SingPos, GuitarPos, BassPos, DrumPos, KeysPos;
 
         public BCC(string id)

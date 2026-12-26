@@ -47,7 +47,7 @@ namespace BandCareerVenues
                 var t0 = DateTime.Now;
                 var (c, meta) = venue switch
                 {
-                    _ => BCC_SmallClub.Build(),
+                    _ => BCC_Club.Build(BCC_Club.Find(venue)),
                 };
                 c.Flush();
                 Directory.CreateDirectory(PreviewDir);
@@ -366,17 +366,41 @@ namespace BandCareerVenues
                     float far = slots["drumpos"].position.z - p.z, near = slots["drumpos"].position.z - (sing.z + 0.6f);
                     fov = 2f * Mathf.Atan(Mathf.Tan(d.Fov * 0.5f * Mathf.Deg2Rad) * far / near) * Mathf.Rad2Deg;
                     p.z = sing.z + 0.6f;
+                    var kitPos = slots["drumpos"].position;
+                    if (kitPos.z - p.z < 1.7f)
+                    {
+                        // a shallow stage puts that spot inside the kit: stand off it, beside the singer, over their head
+                        p = new Vector3(0.85f, Mathf.Max(p.y, c.StageH + 1.75f), kitPos.z - 1.7f);
+                        fov = Mathf.Min(fov, 62f);
+                    }
+                    fov = Mathf.Min(fov, 75f);
+                }
+                bool wholeRoom = d.Name == "Stage Cam" || d.Name == "All Far" || d.Name == "All Near" || d.Name == "Crowd";
+                if (!wholeRoom && p.z < c.ZStage - c.CrowdCamDepth)
+                {
+                    // small room: a band camera out in the crowd comes forward over the front rows, widening to keep the framing
+                    Vector3 subj;
+                    if (d.Target.StartsWith("Mid "))
+                    {
+                        var parts = d.Target.Substring(4).Split(' ');
+                        subj = (slots[SlotOf(parts[0])].position + slots[SlotOf(parts[1])].position) * 0.5f + Vector3.up * 1.3f;
+                    }
+                    else subj = (slotName != null ? slots[slotName].position : sing) + Vector3.up * 1.3f;
+                    float zNew = c.ZStage - c.CrowdCamDepth, t = (subj.z - zNew) / Mathf.Max(0.01f, subj.z - p.z);
+                    var pn = subj + (p - subj) * t;
+                    fov = Mathf.Min(75f, 2f * Mathf.Atan(Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad) * (p - subj).magnitude / Mathf.Max(0.3f, (pn - subj).magnitude)) * Mathf.Rad2Deg);
+                    p = pn;
                 }
                 bool onStage = p.z > c.ZStage + 0.2f;
-                if (d.Name == "Crowd") p = new Vector3(3.2f, c.StageH + 1.9f, c.ZStage + 0.35f);
+                if (d.Name == "Crowd") p = new Vector3(c.StageHalfW * 0.6f, c.StageH + 1.9f, c.ZStage + 0.35f);
                 bool inCrowd = !onStage && p.z < c.ZStage;
                 float minY = inCrowd ? crowdCam : crowdTop;
                 Vector3 Legal(Vector3 q)
                 {
-                    if (onStage) q.x = Mathf.Clamp(q.x, -4.8f, 4.8f);
+                    if (onStage) q.x = Mathf.Clamp(q.x, -c.StageHalfW + 0.4f, c.StageHalfW - 0.4f);
                     else q.y = Mathf.Max(q.y, minY);                  // over the audience's heads
                     q.x = Mathf.Clamp(q.x, -c.W * 0.5f + 0.35f, c.W * 0.5f - 0.35f);
-                    q.y = Mathf.Clamp(q.y, 0.5f, onStage ? 4.6f : c.H - 0.35f);   // under the trusses on stage
+                    q.y = Mathf.Clamp(q.y, 0.5f, onStage ? c.RigY - 0.45f : c.H - 0.35f);   // under the trusses on stage
                     q.z = Mathf.Clamp(q.z, c.ZRear + 0.4f, c.ZBack - 0.45f);
                     return q;
                 }
@@ -401,6 +425,7 @@ namespace BandCareerVenues
                 }
                 else if (p != p0) { nudged++; Debug.Log($"[BCC] camera {d.Name} nudged {p0} -> {p}"); }
                 if (!onStage && look.z > c.ZStage) shots.Add((p, look, inCrowd));   // lanes only for shots of the stage
+                if (Environment.GetCommandLineArgs().Contains("-bccCamLog")) Debug.Log($"[BCC] cam {d.Name}: festival {d.Pos} -> {p0} -> {p}, look {look} ({d.Target}), fov {fov:0}");
 
                 if (d.Closeup)
                 {
@@ -426,14 +451,16 @@ namespace BandCareerVenues
                 // Festival's offsets are in its slots' frame (turned 180 to face the crowd)
                 if (target != null) tracked = Quaternion.Inverse(target.rotation) * trackedWorld;
                 float vf = fov, hf = 2f * Mathf.Atan(Mathf.Tan(vf * 0.5f * Mathf.Deg2Rad) * 16f / 9f) * Mathf.Rad2Deg;
-                aim.transform.rotation = Quaternion.LookRotation(look - p) * Quaternion.Euler(-(d.SY - 0.5f) * vf, (0.5f - d.SX) * hf, 0);
+                // raised well over Festival's height to clear the crowd: Festival's low framing would look over the subject - centre it
+                float sy = inCrowd && p.y - y0 > 0.3f ? Mathf.Min(d.SY, 0.5f) : d.SY;
+                aim.transform.rotation = Quaternion.LookRotation(look - p) * Quaternion.Euler(-(sy - 0.5f) * vf, (0.5f - d.SX) * hf, 0);
                 var v = aim.AddComponent<CinemachineVirtualCamera>();
                 v.LookAt = target;
                 v.m_Lens.FieldOfView = fov;
                 v.m_Lens.NearClipPlane = 0.1f;
                 v.m_StandbyUpdate = CinemachineVirtualCameraBase.StandbyUpdateMode.Always;
                 var comp = v.AddCinemachineComponent<CinemachineComposer>();
-                comp.m_ScreenX = d.SX; comp.m_ScreenY = d.SY;
+                comp.m_ScreenX = d.SX; comp.m_ScreenY = sy;
                 comp.m_TrackedObjectOffset = tracked;
                 var n = v.AddCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
                 n.m_NoiseProfile = noise; n.m_AmplitudeGain = d.Name == "Crowd" ? 0.5f : d.Amp; n.m_FrequencyGain = d.Name == "Crowd" ? 3f : d.Freq;
@@ -605,8 +632,11 @@ namespace BandCareerVenues
                     // The borrowed drummer keeps his authored pose (seated, sticks on the snare): edit-mode posing drops
                     // him off his throne. In the game his Animator and IK run normally.
                     if (vc.name == "drummer") continue;
+                    // sampling a humanoid clip moves the body to the clip's root: keep it on its mark
+                    var (pos0, rot0) = (vc.transform.localPosition, vc.transform.localRotation);
                     if (st != null) st.SampleAnimation(vc.gameObject, st.length * 0.37f);
                     else anim.Update(0.8f);
+                    vc.transform.localPosition = pos0; vc.transform.localRotation = rot0;
                     var rig = vc.GetComponent<UnityEngine.Animations.Rigging.RigBuilder>();
                     if (rig != null)
                     {
@@ -675,7 +705,24 @@ namespace BandCareerVenues
 
         // ---------- export (as BCV_Batch.Export: Windows bundle in a .yarground package) ----------
 
-        public sealed class Meta { public string Name, Description; public int CapMin, CapMax; public string[] Scenes; }
+        public sealed class Meta { public string Name, Description; public int CapMin, CapMax; public string[] Scenes; public int[] Tiers; public string[] Places; }
+
+        /// <summary>Adds or replaces this venue's entry in catalog.json (next to the venues), keeping every other entry.</summary>
+        private static void Catalog(BCC c, Meta meta)
+        {
+            string path = Path.Combine(OutFolder, "catalog.json");
+            var root = File.Exists(path) ? Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path)) : new Newtonsoft.Json.Linq.JObject { ["format"] = 1 };
+            var list = root["venues"] as Newtonsoft.Json.Linq.JArray ?? new Newtonsoft.Json.Linq.JArray();
+            root["venues"] = list;
+            foreach (var old in list.Where(v => (string) v["id"] == c.Id).ToList()) old.Remove();
+            list.Add(Newtonsoft.Json.Linq.JObject.FromObject(new
+            {
+                id = c.Id, file = c.Id + ".yarground", name = meta.Name, description = meta.Description, kind = "club",
+                capacityMin = meta.CapMin, capacityMax = meta.CapMax, tiers = meta.Tiers ?? new[] { 2 }, scenes = meta.Scenes,
+                festival = false, seated = false, preview = c.Id + ".jpg", sign = "", places = meta.Places ?? new string[0],
+            }));
+            File.WriteAllText(path, root.ToString(Formatting.Indented));
+        }
 
         private static void Export(BCC c, Meta meta, byte[] preview)
         {
@@ -724,6 +771,7 @@ namespace BandCareerVenues
             entries.Add(new KeyValuePair<string, byte[]>(ContentPackageReader.TagBundle, bundle));
             if (!ContentPackageWriter.TryWrite(outPath, entries, out var error)) throw new InvalidOperationException(error);
             if (preview != null) File.WriteAllBytes(Path.Combine(OutFolder, c.Id + ".jpg"), preview);
+            Catalog(c, meta);
             Debug.Log($"[BCC] exported {outPath} ({new FileInfo(outPath).Length / 1024} KB)");
         }
     }

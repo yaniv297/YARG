@@ -712,8 +712,8 @@ namespace BandCareerVenues
         {
             string path = Path.Combine(OutFolder, "catalog.json");
             var root = File.Exists(path) ? Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path)) : new Newtonsoft.Json.Linq.JObject { ["format"] = 1 };
-            var list = root["venues"] as Newtonsoft.Json.Linq.JArray ?? new Newtonsoft.Json.Linq.JArray();
-            root["venues"] = list;
+            // (assigning an array that already belongs to root would store a copy and drop the new entry)
+            if (!(root["venues"] is Newtonsoft.Json.Linq.JArray list)) { list = new Newtonsoft.Json.Linq.JArray(); root["venues"] = list; }
             foreach (var old in list.Where(v => (string) v["id"] == c.Id).ToList()) old.Remove();
             list.Add(Newtonsoft.Json.Linq.JObject.FromObject(new
             {

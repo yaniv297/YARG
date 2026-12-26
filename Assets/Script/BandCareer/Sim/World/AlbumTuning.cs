@@ -359,7 +359,7 @@ namespace BandCareer.Sim
         public double HistoryWeight = 0.04;
         public double Noise = 0.06;
         /// <summary>Verdict (0..1) = logistic((score - VerdictMid) / VerdictWidth).</summary>
-        public double VerdictMid = 0.22;
+        public double VerdictMid = 0.27;
         public double VerdictWidth = 0.08;
         /// <summary>Word bands for verdicts: rave, warm, mixed, cool (below the last: a pan).</summary>
         public double[] Bands = { 0.85, 0.65, 0.4, 0.2 };

@@ -532,7 +532,7 @@
       "loyaltyWeight": 0.06,
       "historyWeight": 0.04,
       "noise": 0.06,
-      "verdictMid": 0.22,
+      "verdictMid": 0.27,
       "verdictWidth": 0.08,
       "bands": [
         0.85,

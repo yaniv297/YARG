@@ -151,6 +151,9 @@ namespace GigSim
             ["adventurous"] = new Persona { Releases = "a-reinvention", Road = "europe", Setup = p => { p.GapDays = 10; p.BookingStyle = "balanced"; p.ProShare = 0.4; p.PromoPerFan = 0.7; p.RecordPromo = 0.08; p.ShowPromo = 0.02; } },
             ["cautious"] = new Persona { Releases = "every18", Road = "offers", Setup = p => { p.GapDays = 10; p.BookingStyle = "conservative"; p.PromoterMode = "always"; p.ProShare = 0.1; p.PromoPerFan = 0.3; p.RecordPromo = 0.02; p.ShowPromo = 0; } },
             ["parttime"] = new Persona { Releases = "a-inconsistent", Road = "home", Setup = p => { p.GigPattern = "monthly"; p.BookingStyle = "conservative"; p.ProShare = 0.1; p.PromoPerFan = 0.3; p.RecordPromo = 0.03; p.ShowPromo = 0; } },
+            // 12-21: paced like a person playing (Daytrip's first year: a gig every twelve days or so, mostly at home, a single a
+            // quarter, little promotion, offers taken as they come). The pace targets are tuned against this one.
+            ["player"] = new Persona { Releases = "every18", Road = "offers", Setup = p => { p.GapDays = 12; p.BookingStyle = "balanced"; p.ProShare = 0.2; p.PromoPerFan = 0.3; p.RecordPromo = 0.03; p.ShowPromo = 0; } },
             ["balanced"] = new Persona { Releases = "every18", Road = "all", Setup = p => { p.GapDays = 7; p.BookingStyle = "balanced"; p.ProShare = 0.3; p.PromoPerFan = 1.0; p.RecordPromo = 0.1; p.Smart = true; p.ShowPromo = 0.05; } },
         };
 

@@ -100,6 +100,8 @@ namespace BandCareer.Game.UI
                 Art = () => CareerSongArt.Of(songKey),
                 Tag = record != null ? RecordTag(record) + (BandCareer.Sim.Career.VideoOf(CareerApp.State, record.Id) != null ? " · Video" : "") : entry.Debuted ? null : "Not played live",
                 TagColor = record != null && CareerRecords.IsOut(record) ? CareerTheme.Cyan : CareerTheme.Amber,
+                // How far to the next level, under the popularity it's about.
+                Meter = right != null && right == CareerRecords.Popularity(songKey) ? CareerRecords.LevelShare(songKey) : null, MeterColor = CareerTheme.Cyan,
             };
         }
 
@@ -209,28 +211,30 @@ namespace BandCareer.Game.UI
             if (character != null) stack.Body(character, CareerTheme.Muted).Space(4f);
             stack.Quote(Words.SongDescription(world, state, key));
             if (!mastered) stack.Meter(entry.MasteryPoints / (float) world.Tuning.Mastery.MasteredAt, CareerTheme.Cyan, "Mastery " + entry.MasteryPoints + " of " + world.Tuning.Mastery.MasteredAt);
-            stack.Space(10f);
+            stack.Space(6f);
 
             state.Reputation.TryGetValue(key, out var reputation);
             int live = reputation == null ? 0 : reputation.TimesPlayedLive + reputation.TimesSimulated;
             var record = CareerRecords.RecordingOf(key);
             bool isOut = record != null && CareerRecords.IsOut(record);
-            if (record != null)
-                stack.Fact("Record", record.ReleasedOn == null ? "Recorded, no date yet" : (isOut ? "Out " : "Comes out ") + CareerText.DateAndYear(record.ReleasedOn.Value));
-            if (isOut) stack.Fact("This week", CareerRecords.ThisWeek(record), CareerRecords.TrendColor(record));
-            if (live > 0 || isOut)
-            {
-                CareerRecords.Level(stack, key);
-                stack.Fact("Among the fans", Words.StandingWords(career.Standing(state, key)));
-            }
+            int sungBack = reputation?.TimesSungBack ?? 0;
+            stack.Figures(
+                (Glyph.Gig, live == 0 ? "Not yet" : CareerText.Number(live), live == 0 ? "Played live" : live == 1 ? "Time live" : "Times live", CareerTheme.Bright),
+                (Glyph.WordOfMouth, sungBack > 0 ? CareerText.Number(sungBack) : null, sungBack == 1 ? "Time sung back" : "Times sung back", CareerTheme.FansColor),
+                (Glyph.Star, entry.BestPercent > 0 ? (entry.FcCount > 0 ? "Full combo" : CareerText.Percent(entry.BestPercent)) : null, "Best performance", CareerTheme.Gold));
+            if (live > 0 || isOut) CareerRecords.Level(stack, key);
 
-            stack.Fact("Played live", live == 0 ? "Not yet" : CareerText.Times(live));
-            if (entry.DebutOn != null) stack.Fact("First played", CareerText.DateAndYear(entry.DebutOn.Value));
             var last = state.Gigs.LastOrDefault(g => CareerRecords.WasPlayed(g, key));
-            if (last != null) stack.Fact("Last played", CareerText.DateAndYear(last.Date) + ", " + (world.City.Venue(last.VenueId)?.Name ?? "elsewhere"));
-            if (entry.BestPercent > 0) stack.Fact("Best performance", CareerText.Percent(entry.BestPercent) + (entry.FcCount > 0 ? " · full combo" : ""));
-            if (reputation?.TimesSungBack > 0) stack.Fact("Sung back", CareerText.Times(reputation.TimesSungBack));
+            string since = entry.DebutOn == null ? null : "Since " + CareerText.DateAndYear(entry.DebutOn.Value)
+                + (last == null ? "" : ", last at " + (world.City.Venue(last.VenueId)?.Name ?? "a gig elsewhere") + " on " + last.Date.Calendar.ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture));
+            stack.Facts(
+                (Glyph.Heart, live > 0 || isOut ? Capital(Words.StandingWords(career.Standing(state, key))) : null),
+                (Glyph.Record, record == null ? null : record.ReleasedOn == null ? "Recorded, no date yet" : (isOut ? "Out " : "Comes out ") + CareerText.DateAndYear(record.ReleasedOn.Value)
+                    + (isOut && record.WeeklyListens.Count > 0 ? " · " + CareerRecords.WeeklyBare(record.WeeklyListens) : "")),
+                (Glyph.Date, since));
         }
+
+        private static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         /// <summary>The band's songs in numbers.</summary>
         private static void ShowAll(CareerStack stack)

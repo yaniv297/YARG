@@ -125,27 +125,34 @@ namespace BandCareer.Game.UI
                 : "Worth taking on yourselves. " + breakEven;
         }
 
-        /// <summary>The figures a gig is decided on: the deal, the crowd and the money.</summary>
-        public static void Estimate(CareerStack stack, GigEstimate estimate, VenueDef venue)
+        /// <summary>
+        /// A night ahead as a card: the expected crowd, the set and the money as three figures, then who comes and where the money
+        /// lands as bars, and the deal.
+        /// </summary>
+        public static void EstimateCard(CareerStack stack, GigEstimate estimate, VenueDef venue, int minutes)
         {
-            stack.Fact("Deal", Deal(estimate.Deal));
-            stack.Fact("Expected crowd", CrowdOf(estimate.ExpectedAttendance, venue.Capacity));
-            stack.Fact("If it goes as expected", Profit(estimate.Expected));
-            stack.Fact("If it sells out", Profit(estimate.SoldOut));
-            stack.Fact("The most it can cost", estimate.MaxLoss > 0 ? CareerApp.Money(estimate.MaxLoss) : "Nothing");
-        }
-
-        /// <summary>A night's estimate as three bars: who comes, how full it should be, and where the money should land.</summary>
-        public static void EstimateBars(CareerStack stack, GigEstimate estimate, VenueDef venue)
-        {
+            string crowd = Crowd(estimate.ExpectedAttendance, venue.Capacity);
+            crowd = crowd.StartsWith("about ") ? crowd.Substring(6) : Capital(crowd);
+            stack.Figures(
+                (Glyph.Fans, crowd, "expected, of " + Number(venue.Capacity), CareerTheme.Bright),
+                (Glyph.Time, minutes + " min", "Set", CareerTheme.Bright),
+                (Glyph.Money, Signed(estimate.Expected), "As expected", estimate.Expected < 0 ? CareerTheme.Amber : CareerTheme.Green));
             var scenes = venue.Scenes.Where(x => x.Value > 0).OrderByDescending(x => x.Value).ToList();
             if (scenes.Count > 0) stack.Parts("Who comes", WhoComes(venue), scenes.Select(x => (x.Value, CareerWho.Genre(x.Key))));
-            stack.Crowd("Expected crowd", CrowdOf(estimate.ExpectedAttendance, venue.Capacity), venue.Capacity, estimate.ExpectedAttendance,
-                estimate.AttendanceLow, estimate.AttendanceHigh, CareerTheme.Cyan);
             stack.Money("The night's money", Profit(estimate.Expected), -estimate.MaxLoss, estimate.Expected, estimate.SoldOut,
-                "costs " + CareerApp.Money(estimate.MaxLoss) + " at most", "sold out: " + Profit(estimate.SoldOut));
-            stack.Fact("Deal", Deal(estimate.Deal));
+                estimate.MaxLoss > 0 ? "costs " + CareerApp.Money(estimate.MaxLoss) + " at most" : "costs nothing", "sold out: " + Profit(estimate.SoldOut));
+            stack.Space(8f);
         }
+
+        /// <summary>Money rounded as <see cref="Profit"/> does, short, with its sign: "+£20", "-£50", "Even".</summary>
+        public static string Signed(int amount)
+        {
+            int step = Math.Abs(amount) < 200 ? 5 : Math.Abs(amount) < 2000 ? 10 : 100;
+            int rounded = (int) Math.Round(amount / (double) step, MidpointRounding.AwayFromZero) * step;
+            return rounded == 0 ? "Even" : (rounded > 0 ? "+" : "-") + CareerApp.Money(Math.Abs(rounded));
+        }
+
+        private static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         /// <summary>"98.2%"</summary>
         public static string Percent(double share) => (share * 100).ToString(share >= 0.9995 ? "0" : "0.#", CultureInfo.InvariantCulture) + "%";

@@ -162,6 +162,7 @@ namespace BandCareer.Game.UI
                 Art = single == null ? null : () => CareerAlbums.CoverPicture(single),
                 Icon = single == null ? Glyph.Studio : (Glyph?) null,
                 Spark = isOut ? r.WeeklyListens : null,
+                Badges = isOut ? CareerRecords.Channels(r) : null,
                 // Only when the number beside it is this week's.
                 Trend = isOut && right != null && right == CareerRecords.WeeklyBare(r.WeeklyListens) ? CareerRecords.Arrow(r.WeeklyListens) : 0,
             };
@@ -325,11 +326,9 @@ namespace BandCareer.Game.UI
                     stack.Space(height + 10f).Small("Listens, the last " + SmallChartWeeks + " weeks").Space(6f);
                 }
 
-                stack.Fact("This week", CareerRecords.ThisWeek(r), CareerRecords.TrendColor(r));
-                stack.Fact("All told", CareerRecords.AllTold(r));
-                stack.Fact("Fans won", CareerRecords.FansWon(r));
+                Listens(stack, r.WeeklyListens, r.TotalListens, r.FansWon);
                 CareerRecords.Level(stack, r.SongKey);
-                stack.Fact("Among the fans", Words.StandingWords(CareerApp.Career.Standing(CareerApp.State, r.SongKey)));
+                stack.Facts((Glyph.Heart, Capital(Words.StandingWords(CareerApp.Career.Standing(CareerApp.State, r.SongKey)))));
             }
             else
             {
@@ -341,11 +340,23 @@ namespace BandCareer.Game.UI
                 if (single == null) stack.Fact("Could come out", CareerApp.ShortDate(CareerApp.Career.EarliestRelease(CareerApp.State, r.Id)));
             }
 
-            var now = CareerRecords.GoingOn(r).ToList();
+            var now = CareerRecords.GoingOnWithIcons(r).ToList();
             if (now.Count == 0) return;
-            stack.Space(12f).Eyebrow(isOut ? "Going on now" : "Booked for it");
-            foreach (string line in now) stack.Body(line);
+            stack.Space(8f).Eyebrow(isOut ? "Going on now" : "Booked for it");
+            foreach (var line in now) stack.Facts(line);
         }
+
+        /// <summary>A record's listens as three figures: this week with its arrow, all told, and the fans it won.</summary>
+        public static void Listens(CareerStack stack, IReadOnlyList<int> weekly, long total, int fans)
+        {
+            int arrow = CareerRecords.Arrow(weekly);
+            stack.Figures(
+                (arrow < 0 ? Glyph.Down : arrow > 0 ? Glyph.Up : Glyph.Sound, weekly.Count == 0 ? "None" : CareerText.Number(weekly[weekly.Count - 1]), "Listens this week", CareerRecords.TrendColor(weekly)),
+                (Glyph.Record, CareerRecords.AllTold(total), "All told", CareerTheme.Bright),
+                (Glyph.NewFans, fans > 0 ? "+" + CareerText.Number(fans) : "None", "Fans won", CareerTheme.FansColor));
+        }
+
+        private static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         private void ShowProject(CareerStack stack, AlbumProject p)
         {
@@ -372,9 +383,7 @@ namespace BandCareer.Game.UI
                 stack.Space(height + 10f).Small("Listens to the record, the last " + SmallChartWeeks + " weeks").Space(6f);
             }
 
-            stack.Fact("This week", CareerRecords.ThisWeek(r.Album.WeeklyListens), CareerRecords.TrendColor(r.Album.WeeklyListens));
-            stack.Fact("All told", CareerRecords.AllTold(r.Album.TotalListens));
-            stack.Fact("Fans won", CareerRecords.FansWon(r.Album.FansWon));
+            Listens(stack, r.Album.WeeklyListens, r.Album.TotalListens, r.Album.FansWon);
         }
 
         private static void ShowSongs(CareerStack stack, IReadOnlyList<int> tracks)
@@ -436,12 +445,13 @@ namespace BandCareer.Game.UI
             string problem = WhyNot();
             if (problem != null) stack.Body(problem, CareerTheme.Amber).Space(6f);
             stack.Body("One song, or two with a B-side. It takes today and tomorrow, and the single can come out from the first Friday after " + tuning.Release.MinDaysToRelease + " days.");
-            stack.Space(10f);
+            stack.Space(14f).Eyebrow("About this much a song", CareerTheme.Eyebrow).Space(4f);
             var prices = tuning.Money.StudioPricePerSong;
-            stack.Fact("At home", "about " + CareerApp.Money(prices[StudioMoney.Index(StudioLevel.Home)]) + " a song");
-            stack.Fact("Basic studio", "about " + CareerApp.Money(prices[StudioMoney.Index(StudioLevel.Basic)]) + " a song");
-            stack.Fact("Professional studio", "about " + CareerApp.Money(prices[StudioMoney.Index(StudioLevel.Professional)]) + " a song");
-            stack.Fact("Money available", CareerApp.Money(Money.Available(state)));
+            stack.Figures(
+                (Glyph.Keys, CareerApp.Money(prices[StudioMoney.Index(StudioLevel.Home)]), "At home", CareerTheme.Bright),
+                (Glyph.Studio, CareerApp.Money(prices[StudioMoney.Index(StudioLevel.Basic)]), "Basic studio", CareerTheme.Bright),
+                (Glyph.Award, CareerApp.Money(prices[StudioMoney.Index(StudioLevel.Professional)]), "Professional", CareerTheme.Bright));
+            stack.Facts((Glyph.Money, CareerApp.Money(Money.Available(state)) + " to spend"));
             stack.Small("Some songs take more work to record than others, and cost more.");
         }
     }

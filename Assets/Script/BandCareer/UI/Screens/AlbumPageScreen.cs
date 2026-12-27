@@ -61,7 +61,9 @@ namespace BandCareer.Game.UI
                 items.Add(new ListItem
                 {
                     Key = "track:" + t.RecordingId, Data = t, Title = CareerAlbums.Numbered(t.Number, t.Title), Right = IsOut ? CareerRecords.Popularity(t.SongKey) : CareerApp.Length(t.Minutes * 60),
-                    Tag = favourite ? "People's pick" : SingleTag(t), TagColor = favourite ? CareerTheme.Amber : CareerTheme.Pink,
+                    Tag = favourite ? "People's pick" : SingleTag(t), TagColor = favourite ? CareerTheme.Gold : CareerTheme.RecordsColor,
+                    // The record's shape: which songs carried it.
+                    Meter = IsOut ? CareerRecords.LevelShare(t.SongKey) ?? 0f : (float?) null, MeterColor = CareerTheme.Cyan,
                 });
             }
 
@@ -69,7 +71,7 @@ namespace BandCareer.Game.UI
             foreach (var r in _story.Reviews)
             {
                 var (text, color) = CareerAlbums.Verdict(r.Band);
-                items.Add(new ListItem { Key = ReviewKey(r.PublicationId), Data = r, Title = r.Name, Sub = r.Line, Tag = text, TagColor = color });
+                items.Add(new ListItem { Key = ReviewKey(r.PublicationId), Data = r, Title = r.Name, Sub = r.Line, Tag = text, TagColor = color, Icon = Glyph.Press });
             }
 
             _list.SetItems(items, _selected);
@@ -88,7 +90,7 @@ namespace BandCareer.Game.UI
         private void BuildCard(RectTransform body, float width)
         {
             var card = Ui.Panel(body, "Card").Place(0f, 0f, width, CardHeight);
-            const float cover = CardHeight - 40f, x = 20f + cover + 32f, factsWidth = 480f;
+            const float cover = CardHeight - 40f, x = 20f + cover + 32f, factsWidth = 660f;
             CareerBackdrop.Glow(CareerAlbums.Cover(card, 20f, 20f, cover, Release));
             float text = width - x - factsWidth - 70f;
             string when = (IsOut ? "out " : "comes out ") + CareerText.DateAndYear(Release.Date);
@@ -108,11 +110,12 @@ namespace BandCareer.Game.UI
                 return;
             }
 
-            facts.Fact("Listens", CareerRecords.Weekly(_story.WeeklyListens) ?? "counted on Monday", CareerRecords.TrendColor(_story.WeeklyListens));
-            facts.Fact("All told", CareerRecords.AllTold(_story.TotalListens));
-            facts.Fact("Fans won", CareerRecords.FansWon(_story.FansWon));
+            facts.Space(20f);
+            RecordsScreen.Listens(facts, _story.WeeklyListens, _story.TotalListens, _story.FansWon);
             facts.Small("Listens to the record itself. Its songs count their own.");
         }
+
+        private static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         private static string SingleTag(AlbumStoryTrack t)
         {
@@ -170,16 +173,20 @@ namespace BandCareer.Game.UI
             if (_story.SurpriseFavourite == t.RecordingId) stack.Quote("Nobody saw it coming, and it's the one people play most.");
             if (CareerRecords.IsOut(r))
             {
-                stack.Fact("This week", CareerRecords.ThisWeek(r), CareerRecords.TrendColor(r));
-                stack.Fact("All told", CareerRecords.AllTold(r));
-                stack.Fact("People who keep playing it", CareerText.Number(t.Listeners));
-                if (_story.SurpriseFavourite != t.RecordingId) stack.Fact("Among the fans", t.StandingWords);
+                int arrow = CareerRecords.Arrow(r.WeeklyListens);
+                stack.Figures(
+                    (arrow < 0 ? Glyph.Down : arrow > 0 ? Glyph.Up : Glyph.Sound, r.WeeklyListens.Count == 0 ? "None" : CareerText.Number(r.WeeklyListens[r.WeeklyListens.Count - 1]), "Listens this week", CareerRecords.TrendColor(r)),
+                    (Glyph.Record, CareerRecords.AllTold(r), "All told", CareerTheme.Bright),
+                    (Glyph.Heart, CareerText.Number(t.Listeners), "Keep playing it", CareerTheme.FansColor));
+                CareerRecords.Level(stack, t.SongKey);
             }
-            else stack.Fact("The take", CareerRecords.Take(r));
 
-            stack.Fact("Played live", t.TimesPlayedLive == 0 ? "Not yet" : CareerText.Times(t.TimesPlayedLive));
-            if (CareerRecords.Single(r) is Release single)
-                stack.Fact(CareerRecords.IsBSide(r) ? "B-side" : "Single", (single.Date <= CareerApp.State.Today ? "Out " : "Comes out ") + CareerText.DateAndYear(single.Date));
+            var single = CareerRecords.Single(r);
+            stack.Facts(
+                (Glyph.Heart, CareerRecords.IsOut(r) && _story.SurpriseFavourite != t.RecordingId ? Capital(t.StandingWords) : null),
+                (Glyph.Studio, CareerRecords.IsOut(r) ? null : "The take: " + CareerRecords.Take(r)),
+                (Glyph.Gig, t.TimesPlayedLive == 0 ? "Not played live yet" : "Played live " + CareerText.Times(t.TimesPlayedLive).ToLowerInvariant()),
+                (Glyph.Record, single == null ? null : (CareerRecords.IsBSide(r) ? "B-side, " : "Single, ") + (single.Date <= CareerApp.State.Today ? "out " : "comes out ") + CareerText.DateAndYear(single.Date)));
         }
 
         private void ShowReview(CareerStack stack, ReviewView r)
@@ -201,17 +208,21 @@ namespace BandCareer.Game.UI
             {
                 const float height = 96f;
                 CareerChart.Small(_detail, _story.WeeklyListens, CareerTheme.PanelPadding, stack.Y, CareerTheme.DetailTextWidth, height, SmallChartWeeks);
-                stack.Space(height + 10f).Small("Listens a week, the last " + SmallChartWeeks + " weeks").Space(2f);
-                stack.Fact("People who tried it", CareerText.Number(_story.Tried));
-                stack.Fact("Still playing it right through", CareerText.Number(_story.Committed + _story.Core));
+                stack.Space(height + 10f).Small("Listens a week, the last " + SmallChartWeeks + " weeks").Space(8f);
+                // Who tried it against who stayed: two lengths.
+                int stayed = _story.Committed + _story.Core;
+                if (_story.Tried > 0) stack.Bar("Tried it", CareerText.Number(_story.Tried), _story.Tried > 0 ? 1f : 0f, CareerTheme.Cyan);
+                if (_story.Tried > 0) stack.Bar("Still playing it right through", CareerText.Number(stayed), _story.Tried <= 0 ? 0f : stayed / (float) _story.Tried, CareerTheme.FansColor);
             }
 
+            // Spent against earned, on one scale.
             var money = CareerApp.Career.ReleaseMoney(CareerApp.State, _releaseId);
-            stack.Fact("Spent on it", CareerApp.Money(money.Cost));
-            stack.Fact("Earned so far", CareerApp.Money(money.Earned));
+            float most = Mathf.Max(1, money.Cost, money.Earned);
+            if (money.Cost > 0 || money.Earned > 0) stack.Bar("Spent on it", CareerApp.Money(money.Cost), money.Cost / most, CareerTheme.Red);
+            if (money.Cost > 0 || money.Earned > 0) stack.Bar("Earned so far", CareerApp.Money(money.Earned), money.Earned / most, money.Earned >= money.Cost ? CareerTheme.Green : CareerTheme.MoneyColor);
             var live = _story.MostPlayedLive.Select(id => _story.Tracks.First(t => t.RecordingId == id).Title).ToList();
-            if (live.Count > 0) stack.Fact("Played live most", CareerText.List(live));
-            foreach (var p in CareerAlbums.Promotions(Release).Where(CareerRecords.IsRunning)) stack.Fact(CareerRecords.Channel(p.Kind), CareerRecords.WeekOfRun(p), CareerTheme.Cyan);
+            stack.Facts(new[] { (Glyph.Gig, live.Count > 0 ? "Played live most: " + CareerText.List(live) : null) }
+                .Concat(CareerAlbums.Promotions(Release).Where(CareerRecords.IsRunning).Select(p => (CareerRecords.IconOf(p.Kind), CareerRecords.Channel(p.Kind) + ", " + CareerRecords.WeekOfRun(p)))).ToArray());
             stack.Space(4f).Quote(_story.SeenNow);
         }
 

@@ -49,7 +49,9 @@ namespace BandCareer.Game.UI
             if (nights.Count > 0) items.Add(ListItem.Heading("Free dates · " + nights.Count, "Expected crowd"));
             items.AddRange(nights.Select(n => new ListItem
             {
-                Key = n.Date.Day.ToString(), Title = CareerApp.LongDate(n.Date), Right = CareerText.Crowd(n.Estimate.ExpectedAttendance, _venue.Capacity), Data = n,
+                Key = n.Date.Day.ToString(), Title = CareerApp.LongDate(n.Date), Sub = CareerText.Profit(n.Estimate.Expected),
+                Right = CareerText.Crowd(n.Estimate.ExpectedAttendance, _venue.Capacity), Data = n,
+                Meter = _venue.Capacity <= 0 ? 0f : Mathf.Clamp01(n.Estimate.ExpectedAttendance / (float) _venue.Capacity), MeterColor = CareerTheme.Cyan,
             }));
             _list.SetItems(items, _selected);
             _list.SelectionChanged += ShowDetail;
@@ -128,21 +130,22 @@ namespace BandCareer.Game.UI
                 return;
             }
 
-            stack.Picture(BandCareer.Game.CareerVenues.Preview(_venue), 150f, 18f);
-            stack.Eyebrow(CareerText.Room(_venue)).Title(CareerApp.LongDate(night.Date));
+            stack.Hero(BandCareer.Game.CareerVenues.Preview(_venue), 250f);
+            stack.Over(CareerText.Room(_venue), CareerApp.LongDate(night.Date), CareerTheme.Pink);
             if (_refusal != null && _refusalKey == _selected) stack.Heading("Not yet", CareerTheme.Amber).Quote(_refusal).Space(8f);
             else if (CareerText.Advice(night.Estimate, _venue) is string advice) stack.Body(advice, CareerTheme.Bright).Space(4f);
-            CareerText.EstimateBars(stack, night.Estimate, _venue);
             int slot = Slot(night), chosen = Chosen(night);
-            stack.Fact("Set length", chosen < slot ? chosen + " minutes of a " + slot + "-minute slot" : slot + " minutes");
-            stack.Fact("Money available", CareerApp.Money(Math.Max(0, BandCareer.Sim.Money.Available(CareerApp.State))),
-                night.Estimate.Affordable ? (Color?) null : CareerTheme.Amber);
+            CareerText.EstimateCard(stack, night.Estimate, _venue, chosen);
+            int available = Math.Max(0, BandCareer.Sim.Money.Available(CareerApp.State));
+            stack.Facts(
+                (Glyph.Deal, CareerText.Deal(night.Estimate.Deal)),
+                (Glyph.Time, chosen < slot ? "Of a " + slot + "-minute slot" : null),
+                (Glyph.Money, night.Estimate.Affordable ? null : "Only " + CareerApp.Money(available) + " to spend"));
             if (night.Estimate.Promoter != null)
             {
                 var promoter = night.Estimate.Promoter;
-                stack.Space(10f).Heading("With a promoter");
-                stack.Small(CareerText.Deal(promoter.Deal) + ".", CareerTheme.Text);
-                stack.Fact("If it goes as expected", CareerText.Profit(promoter.Expected), promoter.Expected > 0 ? CareerTheme.Green : (Color?) null);
+                stack.Space(6f).Eyebrow("With a promoter", CareerTheme.Eyebrow);
+                stack.Facts((Glyph.Deal, CareerText.Deal(promoter.Deal)), (Glyph.Money, CareerText.Signed(promoter.Expected) + " as expected"));
             }
         }
     }

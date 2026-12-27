@@ -206,18 +206,6 @@ namespace BandCareer.Game.UI
             CareerIcons.Draw(parent, glyph, x + size * 0.2f, y + size * 0.2f, size * 0.6f, color);
         }
 
-        /// <summary>A short word in a pill: outlined, or filled for the one that matters most.</summary>
-        private static float Chip(RectTransform parent, string text, Color color, float x, float y, bool filled = false)
-        {
-            var label = Ui.Text(parent, "Chip", text, new TextStyle("Barlow-Bold", 17f, 3f, true), filled ? CareerTheme.Background : color, TextAlignmentOptions.Center);
-            float w = Ui.WidthOf(label) + 22f;
-            if (filled) Ui.Box(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
-            else Ui.Outline(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
-            label.transform.SetAsLastSibling();
-            label.rectTransform.Place(x, y + 1f, w, 28f);
-            return w + 10f;
-        }
-
         private VenueOutlook _offer;
 
         /// <summary>
@@ -633,7 +621,7 @@ namespace BandCareer.Game.UI
                 float room = inner - 66f - 120f;
                 while (Ui.WidthOf(title) > room && title.fontSize > 21f) title.fontSize -= 1f;
                 title.rectTransform.Place(x, y, room, 36f);
-                foreach (var (text, color, filled) in chips) x += Chip(panel, text, on ? CareerTheme.OnSelected : color, x, y + 38f, filled && !on);
+                foreach (var (text, color, filled) in chips) x += Ui.Chip(panel, text, on ? CareerTheme.OnSelected : color, x, y + 38f, filled && !on);
                 y += row;
             }
         }

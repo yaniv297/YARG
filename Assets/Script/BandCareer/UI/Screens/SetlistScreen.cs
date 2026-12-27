@@ -202,9 +202,19 @@ namespace BandCareer.Game.UI
             var freedom = problem == null && hint == null ? FullSimulationLine() : null;
             if (problem != null || hint != null || freedom != null)
                 Ui.Text(body, "Problem", problem ?? hint ?? freedom.Value.text, CareerTheme.Body, problem != null ? CareerTheme.Amber : hint != null ? CareerTheme.Muted : freedom.Value.color, TextAlignmentOptions.TopRight).rectTransform.Place(width * 0.5f, 4f, width * 0.5f - 24f, 38f);
-            Ui.Box(body, "Bar", CareerTheme.PanelEdge, 5f).rectTransform.Place(0f, 52f, width, 12f);
-            float fill = Mathf.Clamp01((float) (seconds / slot)) * width;
-            if (fill > 0f) Ui.Box(body, "BarFill", brief ? CareerTheme.Amber : CareerTheme.Pink, 5f).rectTransform.Place(0f, 52f, Mathf.Max(12f, fill), 12f);
+            Ui.Box(body, "Bar", CareerTheme.PanelEdge, 5f).rectTransform.Place(0f, 50f, width, 16f);
+            // A piece for each song, as long as the song, so the set's shape shows: played ones in cyan, simulated in amber.
+            float at = 0f, most = width * Mathf.Clamp01((float) (seconds / Math.Max(1.0, Math.Max(slot, seconds))));
+            var pieces = TourMode ? TourSets.Places(_set, _turns).Select(p => p[0]).ToList() : _set;
+            double total = pieces.Sum(sl => Length(sl.SongKey));
+            foreach (var slotPlan in pieces)
+            {
+                float w = total <= 0 ? 0f : (float) (Length(slotPlan.SongKey) / total) * most;
+                if (w < 2f) continue;
+                var color = slotPlan.Mode == SlotMode.Play ? CareerTheme.Cyan : CareerTheme.Amber;
+                Ui.Box(body, "Piece", color, 4f).rectTransform.Place(at, 50f, Mathf.Max(4f, w - 3f), 16f);
+                at += w;
+            }
         }
 
         private List<ListItem> SetItems()
@@ -225,7 +235,7 @@ namespace BandCareer.Game.UI
                     Key = entry.Song.Key, Title = p + 1 + ".  " + entry.Song.Title, Sub = entry.Song.Artist + " · " + CareerApp.Length(entry.Song.LengthSeconds),
                     Right = play ? "Play" : "Simulate", RightColor = play ? CareerTheme.Cyan : CareerTheme.Amber,
                     Tag = turns ? "Takes turns, one of " + places[p].Count : TourMode && _turns.Contains(key) ? "Takes turns" : entry.Debuted ? Rested(entry) : "Live debut",
-                    TagColor = turns || TourMode && _turns.Contains(key) ? CareerTheme.Cyan : entry.Debuted ? CareerTheme.Amber : CareerTheme.Pink, Data = entry,
+                    TagColor = turns || TourMode && _turns.Contains(key) ? CareerTheme.Cyan : entry.Debuted ? CareerTheme.Amber : CareerTheme.LiveColor, Data = entry,
                     RightClicked = () => On(key, ToggleMode),
                     Actions = actions,
                     Art = () => CareerSongArt.Of(key),
@@ -256,9 +266,11 @@ namespace BandCareer.Game.UI
                 return new ListItem
                 {
                     Key = e.Song.Key, Title = e.Song.Title, Sub = e.Song.Artist + " · " + CareerApp.Length(e.Song.LengthSeconds), Data = e,
-                    Right = !plain ? order.Shows(e) : RepertoireRules.IsMastered(e, tuning) ? "Mastered" : e.MasteryPoints + " / " + tuning.Mastery.MasteredAt,
+                    // Mastered is a gold star; a song still being learned shows how far it has come.
+                    Right = !plain ? order.Shows(e) : RepertoireRules.IsMastered(e, tuning) ? null : "Learning",
+                    Meter = plain && !RepertoireRules.IsMastered(e, tuning) ? Mathf.Clamp01(e.MasteryPoints / (float) tuning.Mastery.MasteredAt) : (float?) null, MeterColor = CareerTheme.Cyan,
+                    Badges = plain && RepertoireRules.IsMastered(e, tuning) ? new List<Glyph> { Glyph.Star } : null,
                     Tag = tag, TagColor = color,
-                    RightIcon = plain && RepertoireRules.IsMastered(e, tuning) ? Glyph.Done : (Glyph?) null,
                     TitleColor = e.Song.LengthSeconds > left ? CareerTheme.Muted : (Color?) null,
                     Art = () => CareerSongArt.Of(e.Song.Key),
                 };
@@ -283,11 +295,11 @@ namespace BandCareer.Game.UI
         /// <summary>The one thing worth knowing about a song when it might go in the set. Never how well it would go.</summary>
         private static (string text, Color color) Context(RepertoireEntry e, List<GigRecord> gigs)
         {
-            if (!e.Debuted) return ("Not played live", CareerTheme.Amber);
+            if (!e.Debuted) return ("Not played live", CareerTheme.LiveColor);
             if (Rested(e) is string rested) return (rested, CareerTheme.Amber);
             var standing = CareerApp.Career.Standing(CareerApp.State, e.Song.Key);
-            if (standing == SongStanding.BelovedClassic) return ("Classic", CareerTheme.Pink);
-            if (standing == SongStanding.FanFavourite || standing == SongStanding.EmergingFavourite) return ("Fan favourite", CareerTheme.Pink);
+            if (standing == SongStanding.BelovedClassic) return ("Classic", CareerTheme.Gold);
+            if (standing == SongStanding.FanFavourite || standing == SongStanding.EmergingFavourite) return ("Fan favourite", CareerTheme.FansColor);
             if (gigs.Count == Lately && gigs.All(g => CareerRecords.WasPlayed(g, e.Song.Key))) return ("Played a lot lately", CareerTheme.Muted);
             return (null, CareerTheme.Muted);
         }

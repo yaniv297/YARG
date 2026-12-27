@@ -43,6 +43,8 @@ namespace BandCareer.Game.UI
         public Color? IconColor;
         /// <summary>A square picture at the row's left (a cover). Asked for each time the row is drawn, so it can come from a cache.</summary>
         public Func<Texture> Art;
+        /// <summary>The art is a picture of a place, drawn wider than tall and cut from its middle, not a square cover.</summary>
+        public bool ArtWide;
         /// <summary>A little bar chart left of <see cref="Right"/>, oldest first: the last few weeks of something.</summary>
         public IReadOnlyList<int> Spark;
         public Color? SparkColor;
@@ -50,6 +52,8 @@ namespace BandCareer.Game.UI
         public int Trend;
         /// <summary>Any other icon before <see cref="Right"/> (a tick for mastered), in its own colour.</summary>
         public Glyph? RightIcon;
+        /// <summary>Small round icons before the tag, each in its kind's colour: what's working for a record, say.</summary>
+        public List<Glyph> Badges;
 
         public static ListItem Heading(string title, string right = null, string middle = null) =>
             new ListItem { Title = title, Right = right, Middle = middle, IsHeading = true };
@@ -63,6 +67,9 @@ namespace BandCareer.Game.UI
     /// </summary>
     public sealed class CareerList
     {
+        /// <summary>The words in a row's pills: the same as <see cref="Ui.Chip"/>.</summary>
+        private static readonly TextStyle ChipStyle = new TextStyle("Barlow-Bold", 17f, 3f, true);
+
         private const float ScrollMargin = 110f, MeterWidth = 260f, SparkWidth = 112f, SparkHeight = 34f, SparkLow = 26f;
         private const int SparkBars = 10;
         private const float Inset = 24f;
@@ -77,6 +84,7 @@ namespace BandCareer.Game.UI
             public readonly List<Image> Bars = new List<Image>();
             public readonly List<Image> Steps = new List<Image>();
             public readonly List<(Image Box, TextMeshProUGUI Text)> Chips = new List<(Image, TextMeshProUGUI)>();
+            public readonly List<(Image Back, Image Icon)> Badges = new List<(Image, Image)>();
             public TextMeshProUGUI Title, Sub, Middle, Right, Tag;
             public List<TextMeshProUGUI> Acts = new List<TextMeshProUGUI>();
             public int Index;
@@ -290,7 +298,7 @@ namespace BandCareer.Game.UI
             row.TagBox = Ui.Outline(row.Root, "TagBox", CareerTheme.Muted, 6f);
             row.Track = Ui.Box(row.Root, "Track", CareerTheme.PanelEdge, 5f);
             row.Fill = Ui.Box(row.Root, "Fill", CareerTheme.Cyan, 5f);
-            row.Tag = Ui.Text(row.TagBox.transform, "Tag", "", CareerTheme.Tag, CareerTheme.Muted, TextAlignmentOptions.Center);
+            row.Tag = Ui.Text(row.TagBox.transform, "Tag", "", ChipStyle, CareerTheme.Muted, TextAlignmentOptions.Center);
             row.Tag.rectTransform.Fill();
             row.Icon = Ui.Rect(row.Root, "Icon").gameObject.AddComponent<Image>();
             row.Icon.raycastTarget = false;
@@ -434,6 +442,33 @@ namespace BandCareer.Game.UI
                 row.Fill.color = item.MeterColor;
             }
 
+            int badges = item.IsHeading || item.Badges == null ? 0 : item.Badges.Count;
+            while (row.Badges.Count < badges)
+            {
+                var back = Ui.Box(row.Root, "Badge", Color.white, 18f);
+                var glyph = Ui.Rect(back.transform, "Icon").gameObject.AddComponent<Image>();
+                glyph.raycastTarget = false;
+                glyph.preserveAspect = true;
+                glyph.rectTransform.Fill(7f, 7f, 7f, 7f);
+                row.Badges.Add((back, glyph));
+            }
+
+            for (int b = 0; b < row.Badges.Count; b++)
+            {
+                var (back, glyph) = row.Badges[b];
+                back.gameObject.SetActive(b < badges);
+                if (b >= badges) continue;
+                var color = bright ? CareerTheme.Bright : CareerIcons.ColorOf(item.Badges[b]) ?? CareerTheme.Text;
+                var patch = color;
+                patch.a = bright ? 0.22f : 0.16f;
+                back.color = patch;
+                CareerIcons.Set(glyph, item.Badges[b], color);
+                back.rectTransform.Place(free - 36f, (item.Height - 36f) / 2f, 36f, 36f);
+                free -= 44f;
+            }
+
+            if (badges > 0) free -= 6f;
+
             bool tagged = !string.IsNullOrEmpty(item.Tag);
             row.TagBox.gameObject.SetActive(tagged);
             if (tagged)
@@ -442,8 +477,8 @@ namespace BandCareer.Game.UI
                 var color = bright ? CareerTheme.Bright : item.TagColor ?? CareerTheme.Muted;
                 row.Tag.color = color;
                 row.TagBox.color = color;
-                float w = Ui.WidthOf(row.Tag) + 24f;
-                row.TagBox.rectTransform.Place(free - w, (item.Height - 34f) / 2f, w, 34f);
+                float w = Ui.WidthOf(row.Tag) + 22f;
+                row.TagBox.rectTransform.Place(free - w, (item.Height - 28f) / 2f, w, 28f);
                 free -= w + 20f;
             }
 
@@ -451,7 +486,7 @@ namespace BandCareer.Game.UI
             while (row.Chips.Count < chips)
             {
                 var box = Ui.Outline(row.Root, "Chip", CareerTheme.Muted, 6f);
-                var label = Ui.Text(box.transform, "Text", "", CareerTheme.Tag, CareerTheme.Muted, TextAlignmentOptions.Center);
+                var label = Ui.Text(box.transform, "Text", "", ChipStyle, CareerTheme.Muted, TextAlignmentOptions.Center);
                 label.rectTransform.Fill();
                 row.Chips.Add((box, label));
             }
@@ -466,10 +501,11 @@ namespace BandCareer.Game.UI
                 var color = bright ? CareerTheme.Bright : chipColor;
                 label.color = color;
                 box.color = color;
-                float w = Ui.WidthOf(label) + 24f;
-                box.rectTransform.Place(free - w, (item.Height - 34f) / 2f, w, 34f);
+                float w = Ui.WidthOf(label) + 22f;
+                box.rectTransform.Place(free - w, (item.Height - 28f) / 2f, w, 28f);
                 free -= w + 12f;
             }
+
 
             bool hasSub = !item.IsHeading && !string.IsNullOrEmpty(item.Sub);
             SetColumn(row.Middle, item.IsHeading, item.Middle,
@@ -487,10 +523,12 @@ namespace BandCareer.Game.UI
             row.Art.gameObject.SetActive(art != null);
             if (art != null)
             {
-                float size = item.Height - 16f;
+                float size = item.Height - 16f, artWidth = item.ArtWide ? Mathf.Round(size * 1.55f) : size;
                 row.Art.texture = art;
-                row.Art.rectTransform.Place(item.Indent + 8f + (item.Indent > 0f ? 0f : 4f), 8f, size, size);
-                left = item.Indent + 12f + size + 20f;
+                float box = artWidth / size, picture = art.height > 0 ? (float) art.width / art.height : 1f;
+                row.Art.uvRect = box > picture ? new Rect(0f, (1f - picture / box) / 2f, 1f, picture / box) : new Rect((1f - box / picture) / 2f, 0f, box / picture, 1f);
+                row.Art.rectTransform.Place(item.Indent + 8f + (item.Indent > 0f ? 0f : 4f), 8f, artWidth, size);
+                left = item.Indent + 12f + artWidth + 20f;
             }
 
             bool icon = item.Icon != null && art == null;

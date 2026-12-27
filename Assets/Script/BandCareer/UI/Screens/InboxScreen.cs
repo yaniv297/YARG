@@ -28,14 +28,17 @@ namespace BandCareer.Game.UI
             }
         }
 
-        /// <summary>Unread: amber with a NEW label. Read: dimmed, no label.</summary>
+        /// <summary>Unread: bright with a NEW label. Read: dimmed, no label. A milestone is gold, an offer waiting says so.</summary>
         private static void Style(ListItem item, Message message)
         {
-            item.TitleColor = message.Read ? CareerTheme.Muted : CareerTheme.Amber;
-            item.RightColor = message.Read ? CareerTheme.Muted : CareerTheme.Amber;
+            bool milestone = CareerIcons.Of(message) == Glyph.Milestone || CareerIcons.Of(message) == Glyph.Award;
+            item.TitleColor = milestone ? CareerTheme.Gold : message.Read ? CareerTheme.Muted : CareerTheme.Bright;
+            item.RightColor = message.Read ? CareerTheme.Muted : CareerTheme.Text;
             bool waiting = OfferScreen.About(message) != null || RoadOfferScreen.About(message) != null;
-            item.Tag = waiting ? "ANSWER" : message.Read ? null : "NEW";
+            item.Tag = waiting ? "Answer" : message.Read ? null : "New";
             item.TagColor = item.Tag == null ? (Color?)null : CareerTheme.Amber;
+            var gig = Gig(message);
+            item.Chips = gig != null && gig.SoldOut && message.Kind == "gig" ? new List<(string, Color)> { ("Sold out", CareerTheme.FansColor) } : null;
         }
 
         private Message Selected => _list?.Selected?.Data as Message;
@@ -56,6 +59,7 @@ namespace BandCareer.Game.UI
                     Key = message.Id.ToString(CultureInfo.InvariantCulture), Title = message.Title, Data = message,
                     Right = message.Date.Calendar.ToString("ddd d", CultureInfo.InvariantCulture),
                     Icon = CareerIcons.Of(message),
+                    Art = Cover(message),
                 };
                 Style(item, message);
                 items.Add(item);
@@ -95,17 +99,14 @@ namespace BandCareer.Game.UI
             else if (record != null && record.WeeklyListens.Count > 1)
             {
                 int now = record.WeeklyListens[record.WeeklyListens.Count - 1], was = record.WeeklyListens[record.WeeklyListens.Count - 2];
-                float most = Mathf.Max(1, now, was);
-                stack.Space(12f).Bar("The week before", CareerText.Number(was), was / most, CareerTheme.Muted);
-                stack.Bar("This week", CareerText.Number(now), now / most, now >= was ? CareerTheme.Green : CareerTheme.Amber);
+                int stations = record.ReleasedOn == null ? 0 : CareerRecords.Airplay(record).Count(a => a.OnAir);
+                stack.Space(12f).Figures(
+                    (now >= was ? Glyph.Up : Glyph.Down, CareerText.Number(now), "Listens this week", now >= was ? CareerTheme.Green : CareerTheme.Amber),
+                    (Glyph.Date, CareerText.Number(was), "The week before", CareerTheme.Muted),
+                    (Glyph.Radio, stations > 0 ? CareerText.Number(stations) : null, stations == 1 ? "Station on it" : "Stations on it", CareerTheme.RadioColor));
             }
 
-            if (record != null && record.ReleasedOn != null)
-            {
-                CareerRecords.Level(stack, record.SongKey);
-                int stations = CareerRecords.Airplay(record).Count(a => a.OnAir);
-                if (stations > 0) stack.Bar("Stations playing it", CareerText.Number(stations), stations / (float) Mathf.Max(1, CareerApp.World.Scenes.Count), CareerTheme.Pink);
-            }
+            if (record != null && record.ReleasedOn != null) CareerRecords.Level(stack, record.SongKey);
 
             var person = message.PersonId == null ? null : state.Cast.FirstOrDefault(c => c.Id == message.PersonId.Value);
             if (person == null) return;
@@ -124,6 +125,14 @@ namespace BandCareer.Game.UI
             var row = CareerApp.Save.Gigs().LastOrDefault(g => g.GigRecordId == gig.Id);
             var best = row == null ? null : CareerApp.Save.LoadGigResult(row.Id)?.Slots.Where(s => s.Reaction != null).OrderByDescending(s => s.Reaction.Reaction).FirstOrDefault();
             return best != null && CareerApp.State.Repertoire.TryGetValue(best.SongKey, out var entry) ? entry.Song.Title : null;
+        }
+
+        /// <summary>The cover of the record a message is about, or null.</summary>
+        private static System.Func<Texture> Cover(Message message)
+        {
+            if (Album(message) is Release album) return () => CareerAlbums.CoverPicture(album);
+            var record = Record(message);
+            return record == null ? null : () => CareerSongArt.Of(record.SongKey);
         }
 
         private static GigRecord Gig(Message message) =>
@@ -215,7 +224,14 @@ namespace BandCareer.Game.UI
                 return;
             }
 
-            stack.Eyebrow(CareerApp.LongDate(message.Date) + ", Year " + message.Date.Year).Title(message.Title).Space(6f);
+            var night = message.Kind == "gig" ? Gig(message) : null;
+            if (night != null)
+            {
+                if (CareerApp.World.City.Venue(night.VenueId) is VenueDef room) stack.Hero(BandCareer.Game.CareerVenues.Preview(room), 250f);
+                if (night.SoldOut) stack.Stamp("Sold out", CareerTheme.FansColor);
+            }
+            else if (Venue(message) is VenueDef place) stack.Hero(BandCareer.Game.CareerVenues.Preview(place), 250f);
+            stack.Over(CareerApp.LongDate(message.Date) + ", Year " + message.Date.Year, message.Title, CareerTheme.Pink).Space(6f);
             // The week's digest is several items: one to a line.
             if (message.Kind == "digest")
                 foreach (var item in System.Text.RegularExpressions.Regex.Split(message.Body, "(?<=[.!?]) +(?=\\p{Lu})")) stack.Body("•  " + item, CareerTheme.Title);
@@ -225,8 +241,8 @@ namespace BandCareer.Game.UI
                 // Older messages name the best song in the sentence; it has its own heading now.
                 string body = System.Text.RegularExpressions.Regex.Replace(message.Body, @"(?<=\.) .+? (got the biggest cheer|came off best)\.", "");
                 if (body.Length <= 220) stack.Body(body, CareerTheme.Title).Space(12f);
-                stack.Night(gig);
-                if (BestSong(gig) is string song) stack.Space(10f).Eyebrow("Best song of the night", CareerTheme.Green).Title(song);
+                LiveScreen.NightCard(stack, gig);
+                if (BestSong(gig) is string song) stack.Facts((Glyph.Star, "Best song: " + song));
             }
             else stack.Body(message.Body, CareerTheme.Title);
             Figures(stack, message);

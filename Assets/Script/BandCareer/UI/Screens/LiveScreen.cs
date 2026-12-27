@@ -53,12 +53,12 @@ namespace BandCareer.Game.UI
             }
 
             int known = CareerApp.Career.LocalBands(CareerApp.State).Count;
-            if (known > 0) items.Add(new ListItem { Key = BandsKey, Title = "Local bands", Sub = "Ask to support, share a night or have one open", Right = CareerText.Number(known) });
+            if (known > 0) items.Add(new ListItem { Key = BandsKey, Icon = Glyph.Fans, Title = "Local bands", Sub = "Ask to support, share a night or have one open", Right = CareerText.Number(known) });
             if (CareerApp.State.Gigs.Count > 0 && CareerApp.Career.AskableActs(CareerApp.State).Count > 0)
-                items.Add(new ListItem { Key = ActsKey, Data = ActsKey, Title = "Bigger acts", Sub = "Ask a real act to take you on tour" });
+                items.Add(new ListItem { Key = ActsKey, Data = ActsKey, Icon = Glyph.Arena, Title = "Bigger acts", Sub = "Ask a real act to take you on tour" });
 
             if (CareerApp.State.Gigs.Count > 0)
-                items.Add(new ListItem { Key = "history", Data = "history", Title = "Setlist history", Sub = "Past sets, and how often each song was played", Right = CareerApp.Count(CareerApp.State.Gigs.Count, "gig") });
+                items.Add(new ListItem { Key = "history", Data = "history", Icon = Glyph.Again, Title = "Setlist history", Sub = "Past sets, and how often each song was played", Right = CareerApp.Count(CareerApp.State.Gigs.Count, "gig") });
 
             var upcoming = CareerApp.State.Bookings.Where(b => b.Status == BookingStatus.Booked && b.Date >= today).OrderBy(b => b.Date).ToList();
             if (upcoming.Count > 0) items.Add(ListItem.Heading("Upcoming · " + upcoming.Count));
@@ -66,6 +66,7 @@ namespace BandCareer.Game.UI
             {
                 Key = Key(b), Title = CareerText.WhereName(b), Sub = CareerApp.LongDate(b.Date), Right = CareerText.DaysAway(b.Date.DaysSince(today)),
                 TitleColor = CareerTheme.Pink, RightColor = b.Date == today ? CareerTheme.Pink : (Color?) null, Data = b,
+                Art = Picture(BandCareer.Game.CareerVenues.Preview(b)), ArtWide = true,
             }));
 
             var played = CareerApp.State.Gigs.AsEnumerable().Reverse().Select(PlayedRow).ToList();
@@ -107,9 +108,9 @@ namespace BandCareer.Game.UI
                 Category(items, Big, "Bigger venues", "Not ready for you yet, or no free date", venues.Count(v => !v.Accepts));
                 if (played.Count > 1) Category(items, Earlier, "Earlier gigs", "Every report", played.Count);
                 if (CareerApp.World.City.Elsewhere.Count > 0)
-                    items.Add(new ListItem { Key = Cities, Data = Cities, Title = "Gigs in other cities", Sub = "Get out of " + CareerApp.World.City.Name, Right = CareerText.Number(CareerApp.World.City.Elsewhere.Count) });
+                    items.Add(new ListItem { Key = Cities, Data = Cities, Icon = Glyph.Tour, Title = "Gigs in other cities", Sub = "Get out of " + CareerApp.World.City.Name, Right = CareerText.Number(CareerApp.World.City.Elsewhere.Count) });
                 if (CareerApp.World.Festivals.Count > 0)
-                    items.Add(new ListItem { Key = Festivals, Data = Festivals, Title = "Festivals", Sub = "Apply to the small ones", Right = CareerText.Number(CareerApp.World.Festivals.Count) });
+                    items.Add(new ListItem { Key = Festivals, Data = Festivals, Icon = Glyph.Festival, Title = "Festivals", Sub = "Apply to the small ones", Right = CareerText.Number(CareerApp.World.Festivals.Count) });
             }
 
             _list.SetItems(items, _selected);
@@ -151,8 +152,13 @@ namespace BandCareer.Game.UI
         private static ListItem PlayedRow(GigRecord gig) => new ListItem
         {
             Key = "played" + gig.Id, Title = CareerApp.World.City.Venue(gig.VenueId)?.Name ?? "A gig", Sub = CareerText.DateAndYear(gig.Date), Data = gig,
-            Right = CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity), Tag = gig.SoldOut ? "Sold out" : null, TagColor = CareerTheme.Pink,
+            Right = CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity), Tag = gig.SoldOut ? "Sold out" : null, TagColor = CareerTheme.FansColor,
+            Meter = gig.Capacity <= 0 ? 0f : gig.Attendance / (float) gig.Capacity, MeterColor = CareerTheme.Cyan,
+            Art = CareerApp.World.City.Venue(gig.VenueId) is VenueDef v ? Picture(BandCareer.Game.CareerVenues.Preview(v)) : null, ArtWide = true,
         };
+
+        /// <summary>A row's picture of a room, loaded when the row is drawn.</summary>
+        private static System.Func<Texture> Picture(string path) => path == null ? null : () => CareerPictures.Load(path);
 
         private static string Key(Booking booking) => "gig" + booking.Id;
 
@@ -160,7 +166,8 @@ namespace BandCareer.Game.UI
 
         private static void Category(List<ListItem> items, string key, string title, string sub, int count)
         {
-            if (count > 0) items.Add(new ListItem { Key = key, Data = key, Title = title, Sub = sub, Right = CareerText.Number(count) });
+            var icon = key == Good ? Glyph.Done : key == Small ? Glyph.Bar : key == Big ? Glyph.Arena : Glyph.Date;
+            if (count > 0) items.Add(new ListItem { Key = key, Data = key, Icon = icon, Title = title, Sub = sub, Right = CareerText.Number(count) });
         }
 
         private static void Section(List<ListItem> items, string title, IEnumerable<VenueOutlook> venues)
@@ -173,6 +180,8 @@ namespace BandCareer.Game.UI
             {
                 Key = v.Venue.Id, Title = v.Venue.Name, Sub = CareerText.MainScenes(v.Venue) + " · " + v.Venue.Area, Middle = CareerText.Number(v.Venue.Capacity),
                 Right = crowd ? CareerText.Crowd(v.Estimate.ExpectedAttendance, v.Venue.Capacity) : null, Data = v,
+                Meter = crowd && v.Venue.Capacity > 0 ? Mathf.Clamp01(v.Estimate.ExpectedAttendance / (float) v.Venue.Capacity) : (float?) null, MeterColor = CareerTheme.Cyan,
+                Art = Picture(BandCareer.Game.CareerVenues.Preview(v.Venue)), ArtWide = true,
             }));
         }
 
@@ -277,56 +286,87 @@ namespace BandCareer.Game.UI
             else stack.Title("No venues here");
         }
 
+        private const float HeroHeight = 250f;
+
         private void ShowGig(CareerStack stack, Booking gig)
         {
             var venue = CareerText.Where(gig);
-            stack.Picture(BandCareer.Game.CareerVenues.Preview(gig), 130f, 18f);
-            stack.Eyebrow(CareerApp.LongDate(gig.Date) + " · " + CareerText.DaysAway(gig.Date.DaysSince(CareerApp.State.Today)), CareerTheme.Pink);
-            stack.Place(CareerText.WhereName(gig));
+            stack.Hero(BandCareer.Game.CareerVenues.Preview(gig), HeroHeight);
+            stack.Over(CareerApp.LongDate(gig.Date) + " · " + CareerText.DaysAway(gig.Date.DaysSince(CareerApp.State.Today)), CareerText.WhereName(gig), CareerTheme.Cyan, CareerTheme.Pink);
+            if (venue != null) stack.Small(CareerWho.Kind(venue), CareerTheme.Cyan);
             if (_answer != null) stack.Quote(_answer).Space(6f);
             if (venue == null) return;
-            stack.Fact("Where", CareerText.Room(venue)).Fact("Who comes", CareerText.WhoComes(venue)).Fact("The bill", CareerText.Bill(CareerApp.Career.BillingOf(CareerApp.State, gig)))
-                .Fact("Also on", gig.VenueId == null ? null : CareerText.List(CareerApp.Career.AlsoOn(CareerApp.State, gig.VenueId, gig.Date, CareerApp.Career.BillingOf(CareerApp.State, gig))))
-                .Fact("Set length", CareerText.SetMinutes(gig) + " minutes");
-            if (gig.VenueId == null || gig.Special != null) return;
+            var billing = CareerApp.Career.BillingOf(CareerApp.State, gig);
+            var others = gig.VenueId == null ? null : CareerApp.Career.AlsoOn(CareerApp.State, gig.VenueId, gig.Date, billing);
+            var also = others == null || others.Count == 0 ? null : CareerText.List(others);
+            if (gig.VenueId == null || gig.Special != null)
+            {
+                stack.Facts((Glyph.Time, CareerText.SetMinutes(gig) + " minutes"), (Glyph.Ticket, CareerText.Bill(billing)), (Glyph.Person, also == null ? null : "With " + also));
+                return;
+            }
+
             var estimate = CareerApp.Career.EstimateGig(CareerApp.State, gig.VenueId, gig.Date);
-            CareerText.Estimate(stack, estimate, venue);
-            if (estimate.Reserved > 0) stack.Fact("Already paid for it", CareerApp.Money(estimate.Reserved));
-            if (gig.PromoSpend > 0) stack.Fact("Spent promoting it", CareerApp.Money(gig.PromoSpend));
-            History(stack, venue);
+            CareerText.EstimateCard(stack, estimate, venue, CareerText.SetMinutes(gig));
+            stack.Facts(
+                (Glyph.Deal, CareerText.Deal(estimate.Deal)),
+                (Glyph.Ticket, CareerText.Bill(billing)),
+                (Glyph.Person, also == null ? null : "With " + also),
+                (Glyph.Done, estimate.Reserved > 0 ? CareerApp.Money(estimate.Reserved) + " paid already" : null),
+                (Glyph.Promotion, gig.PromoSpend > 0 ? CareerApp.Money(gig.PromoSpend) + " on promotion" : null),
+                (Glyph.Again, History(venue)));
+        }
+
+        private static readonly string[] HowItWent = { "cold", "flat", "decent", "warm", "a storm" };
+
+        /// <summary>Where a crowd's reaction sits on <see cref="HowItWent"/>.</summary>
+        public static int HowItWentStep(double reaction) => Words.ReactionBandOf(CareerApp.World.Tuning.Words, reaction) switch
+        {
+            ReactionBand.Storm => 4,
+            ReactionBand.Warm => 3,
+            ReactionBand.Fine => 2,
+            ReactionBand.Flat => 1,
+            _ => 0,
+        };
+
+        /// <summary>A night that's been played: the crowd, the money and the new fans as figures, and how it went as a word on its scale.</summary>
+        public static void NightCard(CareerStack stack, GigRecord gig)
+        {
+            int made = gig.Fee + gig.Merch - gig.Costs;
+            stack.Figures(
+                (Glyph.Fans, CareerText.Number(gig.Attendance), "of " + CareerText.Number(gig.Capacity), CareerTheme.Bright),
+                (Glyph.Money, (made > 0 ? "+" : made < 0 ? "-" : "") + CareerApp.Money(System.Math.Abs(made)), made < 0 ? "The night lost" : "The night made", made < 0 ? CareerTheme.Amber : CareerTheme.Green),
+                (Glyph.NewFans, gig.NewFans > 0 ? "+" + CareerText.Number(gig.NewFans) : "None", "New fans", CareerTheme.FansColor));
+            int step = HowItWentStep(gig.Reaction);
+            stack.Scale(HowItWent, step, CareerStack.Reaction(gig.Reaction).Color, "How it went");
         }
 
         private static void ShowPlayed(CareerStack stack, GigRecord gig)
         {
             var venue = CareerApp.World.City.Venue(gig.VenueId);
-            bool picture = venue != null && BandCareer.Game.CareerVenues.Preview(venue) != null;
-            if (picture) stack.Picture(BandCareer.Game.CareerVenues.Preview(venue), 130f, 18f);
-            stack.Eyebrow(CareerText.DateAndYear(gig.Date), CareerTheme.Pink).Place(venue?.Name ?? "A gig");
-            if (gig.SoldOut) stack.Chips(new[] { ("Sold out", CareerTheme.Pink) });
-            stack.Crowd("Crowd", CareerText.Number(gig.Attendance) + " of " + CareerText.Number(gig.Capacity), gig.Capacity, gig.Attendance, 0, 0, CareerTheme.Cyan);
-            int made = gig.Fee + gig.Merch - gig.Costs;
-            stack.Fact("The night made", CareerApp.Money(made), made < 0 ? CareerTheme.Amber : CareerTheme.Green);
-            if (gig.CutShort) stack.Fact("How it ended", "Cut short");
-            stack.Space(10f).Heading("The set");
-            // As many as the panel has room for. The report has them all.
-            int most = (gig.CutShort ? 9 : 10) - (picture ? 4 : 0), played = Enumerable.Range(0, gig.SongKeys.Count).Count(i => i >= gig.Outcomes.Count || gig.Outcomes[i] != SlotOutcome.NotReached);
-            if (played > most) most--;
-            for (int i = 0, shown = 0; i < gig.SongKeys.Count && shown < most; i++)
+            if (venue != null) stack.Hero(BandCareer.Game.CareerVenues.Preview(venue), HeroHeight);
+            if (gig.SoldOut) stack.Stamp("Sold out", CareerTheme.FansColor);
+            stack.Over(CareerText.DateAndYear(gig.Date) + (gig.CutShort ? " · cut short" : ""), venue?.Name ?? "A gig", CareerTheme.Cyan, CareerTheme.Pink);
+            if (venue != null) stack.Small(CareerWho.Kind(venue), CareerTheme.Cyan);
+            NightCard(stack, gig);
+
+            // The set in two columns, as much as there's room for. The report has it all.
+            var titles = new List<string>();
+            for (int i = 0; i < gig.SongKeys.Count; i++)
             {
                 if (i < gig.Outcomes.Count && gig.Outcomes[i] == SlotOutcome.NotReached) continue;
-                string title = CareerApp.State.Repertoire.TryGetValue(gig.SongKeys[i], out var entry) ? entry.Song.Title : "A song";
-                stack.Small(i + 1 + ".  " + title, CareerTheme.Text);
-                shown++;
+                titles.Add(CareerApp.State.Repertoire.TryGetValue(gig.SongKeys[i], out var entry) ? entry.Song.Title : "A song");
             }
 
-            if (played > most) stack.Small("and " + (played - most) + " more");
+            if (titles.Count == 0) return;
+            stack.Eyebrow("The set · " + CareerApp.Count(titles.Count, "song"), CareerTheme.Eyebrow);
+            stack.Columns(titles.Select((t, i) => (i + 1) + ".  " + t).ToList(), 2);
         }
 
         private static void ShowVenue(CareerStack stack, VenueOutlook outlook)
         {
             var venue = outlook.Venue;
-            stack.Picture(BandCareer.Game.CareerVenues.Preview(venue), 130f, 18f);
-            stack.Eyebrow(CareerText.Room(venue)).Place(venue.Name);
+            stack.Hero(BandCareer.Game.CareerVenues.Preview(venue), HeroHeight);
+            stack.Over(CareerText.Room(venue), venue.Name, CareerTheme.Cyan).Small(CareerWho.Kind(venue), CareerTheme.Cyan);
             if (outlook.Answer != null && !outlook.Accepts)
             {
                 stack.Heading(outlook.TooExpensive ? "Costs more than the band has" : "Not yet", CareerTheme.Amber);
@@ -336,33 +376,37 @@ namespace BandCareer.Game.UI
             var night = outlook.FirstDate ?? CareerApp.State.Today;
             var billing = CareerApp.Career.BillingOf(CareerApp.State, night);
             var others = CareerApp.Career.AlsoOn(CareerApp.State, venue.Id, night, billing);
-            stack.Fact("Who comes", CareerText.WhoComes(venue))
-                .Fact("The bill", CareerText.Bill(billing) ?? "Your own show").Fact("Also on", others.Count == 0 ? null : CareerText.List(others))
-                .Fact("Set length", CareerApp.Career.SlotMinutes(CareerApp.State, venue, outlook.FirstDate ?? CareerApp.State.Today) + " minutes");
-            if (CareerApp.World.IsAway(venue)) stack.Fact("Getting there", CareerApp.Money(CareerApp.World.TravelCost(venue, CareerApp.State.Today))
-                + (CareerApp.World.AirLand(CareerApp.World.Where(venue)) ? " for flights, a van, rooms and hired gear, in the costs" : " there and back, in the costs"));
-            var papers = CareerApp.World.Papers(venue, night);
-            if (papers != null) stack.Fact("Papers", CareerApp.Papers(papers) + (BandCareer.Sim.World.PapersCost(papers) > 0 ? ", in the costs" : ""));
-            string money = CareerApp.Exchange(CareerApp.World.CountryOf(venue), night);
-            if (money != null) stack.Fact("Their money", money);
-            stack.Fact("First free date", outlook.FirstDate == null ? "None the band could play" : CareerApp.LongDate(outlook.FirstDate.Value));
-            if (outlook.Estimate != null) CareerText.Estimate(stack, outlook.Estimate, venue);
-            if (papers?.Note != null) stack.Small(papers.Note);
-            History(stack, venue);
-        }
-
-        private static void History(CareerStack stack, VenueDef venue)
-        {
-            var gigs = CareerApp.State.Gigs.Where(g => g.VenueId == venue.Id).ToList();
-            if (gigs.Count == 0)
+            int minutes = CareerApp.Career.SlotMinutes(CareerApp.State, venue, night);
+            if (outlook.Estimate != null) CareerText.EstimateCard(stack, outlook.Estimate, venue, minutes);
+            else
             {
-                stack.Fact("Played here", "Never");
-                return;
+                var scenes = venue.Scenes.Where(x => x.Value > 0).OrderByDescending(x => x.Value).ToList();
+                if (scenes.Count > 0) stack.Parts("Who comes", CareerText.WhoComes(venue), scenes.Select(x => (x.Value, CareerWho.Genre(x.Key))));
             }
 
-            int soldOut = gigs.Count(g => g.SoldOut);
-            stack.Fact("Played here", CareerText.Times(gigs.Count) + (gigs.Count == 1 ? ", on " : ", last on ") + CareerText.DateAndYear(gigs[gigs.Count - 1].Date));
-            stack.Fact("Biggest crowd", CareerText.Number(gigs.Max(g => g.Attendance)) + (soldOut > 0 ? " · sold out " + CareerText.Times(soldOut).ToLowerInvariant() : ""));
+            var papers = CareerApp.World.Papers(venue, night);
+            string money = CareerApp.Exchange(CareerApp.World.CountryOf(venue), night);
+            stack.Facts(
+                (Glyph.Date, outlook.FirstDate == null ? "No free date the band could play" : "Free " + CareerApp.LongDate(outlook.FirstDate.Value)),
+                (Glyph.Deal, CareerText.Deal(outlook.Estimate?.Deal)),
+                (Glyph.Ticket, CareerText.Bill(billing) ?? "Your own show"),
+                (Glyph.Time, outlook.Estimate == null ? minutes + " minutes" : null),
+                (Glyph.Person, others.Count == 0 ? null : "With " + CareerText.List(others)),
+                (Glyph.Tour, CareerApp.World.IsAway(venue) ? "Getting there " + CareerApp.Money(CareerApp.World.TravelCost(venue, CareerApp.State.Today)) : null),
+                (Glyph.World, papers == null ? null : CareerApp.Papers(papers)),
+                (Glyph.Money, money),
+                (Glyph.Again, History(venue)));
         }
+
+        /// <summary>"Played here twice, last 18 December · sold out once", or null if never.</summary>
+        private static string History(VenueDef venue)
+        {
+            var gigs = CareerApp.State.Gigs.Where(g => g.VenueId == venue.Id).ToList();
+            if (gigs.Count == 0) return "Never played here";
+            int soldOut = gigs.Count(g => g.SoldOut);
+            return "Played here " + CareerText.Times(gigs.Count).ToLowerInvariant() + (gigs.Count == 1 ? ", " : ", last ") + CareerText.DateAndYear(gigs[gigs.Count - 1].Date)
+                + (soldOut > 0 ? " · sold out " + CareerText.Times(soldOut).ToLowerInvariant() : "");
+        }
+
     }
 }

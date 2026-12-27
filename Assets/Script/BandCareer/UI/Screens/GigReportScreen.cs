@@ -255,28 +255,10 @@ namespace BandCareer.Game.UI
 
             foreach (var (text, color, filled) in Chips(slot))
             {
-                float w = Chip(card, text, on && !filled ? CareerTheme.OnSelected : color, rowX, rowY, filled, width - pad);
+                float w = Ui.Chip(card, text, on && !filled ? CareerTheme.OnSelected : color, rowX, rowY, filled, width - pad);
                 if (w <= 0f) break;
                 rowX += w;
             }
-        }
-
-        /// <summary>A short word in a pill: outlined, or filled for the one that matters most. Nothing, and 0, when it would run past <paramref name="limit"/>.</summary>
-        private static float Chip(RectTransform parent, string text, Color color, float x, float y, bool filled, float limit)
-        {
-            var label = Ui.Text(parent, "Chip", text, new TextStyle("Barlow-Bold", 17f, 3f, true), filled ? CareerTheme.Background : color, TextAlignmentOptions.Center);
-            float w = Ui.WidthOf(label) + 22f;
-            if (x + w > limit)
-            {
-                UnityEngine.Object.Destroy(label.gameObject);
-                return 0f;
-            }
-
-            if (filled) Ui.Box(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
-            else Ui.Outline(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
-            label.transform.SetAsLastSibling();
-            label.rectTransform.Place(x, y + 1f, w, 28f);
-            return w + 10f;
         }
 
         /// <summary>The labels on a song's card: the best of the night, a first time live, and how it was played.</summary>

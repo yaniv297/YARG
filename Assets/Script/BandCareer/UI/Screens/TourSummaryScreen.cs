@@ -43,22 +43,24 @@ namespace BandCareer.Game.UI
             var right = Ui.Panel(body, "Facts");
             right.Place(1040f, 0f, CareerTheme.Width - 2f * CareerTheme.Margin - 1040f, 760f);
             var facts = new CareerStack(right, CareerTheme.PanelPadding, 36f, CareerTheme.Width - 2f * CareerTheme.Margin - 1040f - 2f * CareerTheme.PanelPadding);
-            facts.Eyebrow("The tour", CareerTheme.Pink);
-            facts.Fact("Nights", CareerText.Number(sum.Nights.Count) + (sum.SoldOut > 0 ? ", " + CareerText.Number(sum.SoldOut) + " sold out" : ""));
-            facts.Fact("People", CareerText.Crowd(sum.Crowd, sum.Capacity));
-            facts.Fact("New fans", CareerText.Number(sum.Fans));
-            facts.Fact("Money", CareerText.Profit(sum.Money));
-            if (sum.Expected is int expected) facts.Fact("Expected", CareerText.Profit(expected));
+            facts.Eyebrow("The tour", CareerTheme.Pink).Space(6f);
+            string came = CareerText.Crowd(sum.Crowd, sum.Capacity);
+            facts.Figures(
+                (Glyph.Gig, CareerText.Number(sum.Nights.Count), sum.SoldOut > 0 ? "Nights, " + CareerText.Number(sum.SoldOut) + " sold out" : "Nights", CareerTheme.Bright),
+                (Glyph.Fans, came.StartsWith("about ") ? came.Substring(6) : CareerText.Number(sum.Crowd), "Came, of " + CareerText.Number(sum.Capacity), CareerTheme.Bright));
+            facts.Figures(
+                (Glyph.NewFans, sum.Fans > 0 ? "+" + CareerText.Number(sum.Fans) : "None", "New fans", CareerTheme.FansColor),
+                (Glyph.Money, CareerText.Signed(sum.Money), sum.Expected is int expected ? "Expected " + CareerText.Signed(expected) : "Money", sum.Money < 0 ? CareerTheme.Amber : CareerTheme.Green));
             if (sum.Surprise != null)
-                facts.Space(10f).Eyebrow("The surprise", CareerTheme.Green).Title(sum.Surprise.City.Name)
-                    .Small(CareerText.Number(sum.Surprise.Gig.Attendance) + " came, " + CareerText.Number(sum.Surprise.Forecast ?? 0) + " were expected.");
+                facts.Space(6f).Eyebrow("The surprise", CareerTheme.Gold).Facts((Glyph.Star, sum.Surprise.City.Name + ": " + CareerText.Number(sum.Surprise.Gig.Attendance) + " came, "
+                    + CareerText.Number(sum.Surprise.Forecast ?? 0) + " were expected"));
             if (sum.Standout != null && CareerApp.State.Repertoire.TryGetValue(sum.Standout, out var song))
-                facts.Space(10f).Eyebrow("Went down best", CareerTheme.Green).Title(song.Song.Title);
+                facts.Space(6f).Eyebrow("Went down best", CareerTheme.Green).Facts((Glyph.Song, song.Song.Title));
             var firsts = sum.FirstCountries.Select(c => "your first gigs in " + BandCareer.Sim.World.CountryName(c)).ToList();
             if (sum.FirstCities.Count > 0)
                 firsts.Add("first nights in " + Join(sum.FirstCities.Where(c => sum.FirstCountries.All(x => x != (c.Country ?? "GB"))).Select(c => c.Name).ToList()));
             firsts = firsts.Where(x => !x.EndsWith(" in ")).ToList();
-            if (firsts.Count > 0) facts.Space(10f).Eyebrow("Firsts", CareerTheme.Gold).Chips(firsts.Select(f => (Capital(f), CareerTheme.Gold)));
+            if (firsts.Count > 0) facts.Space(6f).Eyebrow("Firsts", CareerTheme.Gold).Pills(firsts.Select(f => (Capital(f), CareerTheme.Gold, true)));
         }
 
         /// <summary>

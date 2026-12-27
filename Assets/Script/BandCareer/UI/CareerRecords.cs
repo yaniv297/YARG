@@ -148,6 +148,18 @@ namespace BandCareer.Game.UI
             return top ? stack : stack.Small("Next: " + next.Name + ", at " + CareerText.Number(next.People) + " people who care about it.");
         }
 
+        /// <summary>How far a song is from its level to the next, 0 to 1; null for a song nobody knows.</summary>
+        public static float? LevelShare(string songKey)
+        {
+            double people = CareerApp.Career.PeopleWhoCare(State, songKey);
+            int rung = SongLevel.Rung(people);
+            if (rung < 0) return null;
+            if (rung == SongLevel.Ladder.Length - 1) return 1f;
+            var here = SongLevel.Ladder[rung];
+            var next = SongLevel.Ladder[rung + 1];
+            return Mathf.Clamp01((float) ((people - here.People) / (next.People - here.People)));
+        }
+
         /// <summary>The same where there's no column to line up with: a song nobody knows says so.</summary>
         public static string PopularityInWords(string songKey)
         {
@@ -205,10 +217,41 @@ namespace BandCareer.Game.UI
         /// <summary>One word or two on where a record stands, or null. Facts, never a verdict on the song.</summary>
         public static (string text, Color color)? Status(Recording r)
         {
-            if (Airplay(r).Any(a => a.OnAir)) return ("On the radio", CareerTheme.Green);
-            if (Promotions(r).Any(p => p.Kind != PromotionKind.Radio && p.Kind != PromotionKind.RadioPitch && IsRunning(p))) return ("Promoted", CareerTheme.Cyan);
+            // Radio and running pushes are icons (Channels), not words.
+            if (Channels(r).Count > 0) return null;
             if (State.Today.DaysSince(r.ReleasedOn.Value) < 7 * NewWeeks) return ("New", CareerTheme.Bright);
             return r.LastListens < QuietListens ? ("Quiet", CareerTheme.Muted) : ((string, Color)?) null;
+        }
+
+        /// <summary>The icon for a kind of push, by the channel it works through.</summary>
+        public static Glyph IconOf(PromotionKind kind) => kind switch
+        {
+            PromotionKind.Radio or PromotionKind.RadioPitch => Glyph.Radio,
+            PromotionKind.Press => Glyph.Press,
+            PromotionKind.Video => Glyph.Video,
+            _ => Glyph.Promotion,
+        };
+
+        /// <summary>What's working for a record that's out, as icons: radio playing it, then each kind of push running.</summary>
+        public static List<Glyph> Channels(Recording r)
+        {
+            var icons = new List<Glyph>();
+            if (r.ReleasedOn == null || !IsOut(r)) return icons;
+            if (Airplay(r).Any(a => a.OnAir)) icons.Add(Glyph.Radio);
+            foreach (var p in Promotions(r).Where(IsRunning))
+                if (!icons.Contains(IconOf(p.Kind))) icons.Add(IconOf(p.Kind));
+            return icons;
+        }
+
+        /// <summary><see cref="GoingOn"/> with each line's icon.</summary>
+        public static IEnumerable<(Glyph Glyph, string Text)> GoingOnWithIcons(Recording r)
+        {
+            foreach (var air in Airplay(r).Where(a => a.OnAir)) yield return (Glyph.Radio, "On the " + Scene(air.SceneId) + " station, week " + air.Weeks);
+            foreach (var p in Promotions(r).OrderBy(p => p.Start))
+            {
+                if (p.Start > State.Today || !IsOut(r)) yield return (IconOf(p.Kind), Channel(p.Kind) + " paid for, " + CareerApp.Money(p.Cost));
+                else if (IsRunning(p)) yield return (IconOf(p.Kind), Channel(p.Kind) + ", " + WeekOfRun(p));
+            }
         }
 
         public static string Channel(PromotionKind kind)

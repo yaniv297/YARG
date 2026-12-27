@@ -87,6 +87,39 @@ namespace BandCareer.Game.UI
             return image;
         }
 
+        /// <summary>
+        /// A short word in a pill, the same on every screen: outlined, or filled for the one that matters most. Returns the room it
+        /// took with the gap after it; 0, and nothing drawn, when it would run past <paramref name="limit"/>.
+        /// </summary>
+        public static float Chip(RectTransform parent, string text, Color color, float x, float y, bool filled = false, float limit = float.MaxValue)
+        {
+            var label = Text(parent, "Chip", text, new TextStyle("Barlow-Bold", 17f, 3f, true), filled ? CareerTheme.Background : color, TextAlignmentOptions.Center);
+            float w = WidthOf(label) + 22f;
+            if (x + w > limit)
+            {
+                UnityEngine.Object.Destroy(label.gameObject);
+                return 0f;
+            }
+
+            if (filled) Box(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
+            else Outline(parent, "ChipBox", color, 6f).rectTransform.Place(x, y, w, 28f);
+            label.transform.SetAsLastSibling();
+            label.rectTransform.Place(x, y + 1f, w, 28f);
+            return w + 10f;
+        }
+
+        /// <summary>A stamp set slightly askew ("Sold out"), its right edge at <paramref name="right"/>.</summary>
+        public static RectTransform Stamp(RectTransform parent, string text, Color color, float right, float y, float size = 50f)
+        {
+            var badge = Outline(parent, "Stamp", color, size * 0.2f, size >= 40f ? 4 : 3).rectTransform;
+            var label = Text(badge, "Text", text, new TextStyle("Barlow-Bold", size, size * 0.08f, true), color, TextAlignmentOptions.Center);
+            float w = WidthOf(label) + size * 1.1f, h = size * 1.76f;
+            badge.Place(right - w, y, w, h);
+            badge.localRotation = Quaternion.Euler(0f, 0f, 6f);
+            label.rectTransform.Fill();
+            return badge;
+        }
+
         /// <summary>A rounded dark panel with a thin edge.</summary>
         public static RectTransform Panel(Transform parent, string name)
         {

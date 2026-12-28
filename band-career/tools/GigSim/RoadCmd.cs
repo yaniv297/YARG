@@ -62,6 +62,8 @@ namespace GigSim
             public double RecordsAfterPromo;
             /// <summary>T176: songs that caught on (hot in two channels at once), and the career year of the first.</summary>
             public int CaughtOn;
+            /// <summary>T174 at the end: share of all fans in the home country (home city + placed at home), and the record fans spread abroad.</summary>
+            public double HomeShare, AbroadFans;
             public double FirstCatch = double.NaN;
         }
 
@@ -118,6 +120,9 @@ namespace GigSim
             res.Y1New = y1.Sum(g => (double) g.NewFans);
             var catches = s.Recordings.SelectMany(r => r.Moments.Where(m => m.Kind == RecordingMomentKind.CatchingOn)).Select(m => Yr(m.Date)).OrderBy(x => x).ToList();
             res.CaughtOn = catches.Count;
+            double every = s.Fans.Values.Sum(f => (double) f.Everywhere);
+            res.HomeShare = every <= 0 ? 0 : s.Fans.Values.Sum(f => f.Total + f.ElsewhereTotal * f.HomeShare) / every;
+            res.AbroadFans = s.Fans.Values.Sum(f => f.ElsewhereTotal * (1 - f.HomeShare)) + s.FansAway.Where(kv => rig.World.Abroad(rig.World.AllCities.First(c => c.Id == kv.Key))).Sum(kv => kv.Value.Values.Sum());
             if (catches.Count > 0) res.FirstCatch = catches[0];
             foreach (var h in s.FestivalHistory.OrderBy(h => h.Date.Day))
             {
@@ -163,8 +168,32 @@ namespace GigSim
             ["balanced"] = new Persona { Releases = "every18", Road = "all", Setup = p => { p.GapDays = 7; p.BookingStyle = "balanced"; p.ProShare = 0.3; p.PromoPerFan = 1.0; p.RecordPromo = 0.1; p.Smart = true; p.ShowPromo = 0.05; } },
         };
 
-        static (string releases, string road, Action<Player> setup) Who(string policy, string releases) =>
-            Personas.TryGetValue(policy, out var x) ? (x.Releases, x.Road, x.Setup) : (releases, policy, null);
+        /// <summary>A persona, or "persona*N" (T174 value tests): the same band with N times its promotion (0 = none at all).</summary>
+        static (string releases, string road, Action<Player> setup) Who(string policy, string releases)
+        {
+            // T174: "@long" buys campaigns for 13 weeks, "@abroad" sends big press and national pushes multinational.
+            int at = policy.IndexOf('@');
+            if (at > 0)
+            {
+                var flags = policy.Substring(at + 1).Split('@');
+                var inner = Who(policy.Substring(0, at), releases);
+                return (inner.releases, inner.road, p =>
+                {
+                    inner.setup?.Invoke(p);
+                    if (flags.Contains("long")) p.CampaignWeeks = 13;
+                    if (flags.Contains("abroad")) p.AbroadFrom = 3000;
+                });
+            }
+
+            int star = policy.IndexOf('*');
+            if (star > 0 && Personas.TryGetValue(policy.Substring(0, star), out var b))
+            {
+                double k = double.Parse(policy.Substring(star + 1), System.Globalization.CultureInfo.InvariantCulture);
+                return (b.Releases, b.Road, p => { b.Setup(p); p.RecordPromo *= k; p.PromoPerFan *= k; p.ShowPromo *= k; if (k == 0) p.RecordPromo = 0; });
+            }
+
+            return Personas.TryGetValue(policy, out var x) ? (x.Releases, x.Road, x.Setup) : (releases, policy, null);
+        }
 
         static readonly string[] Europe = { "paris", "brussels", "amsterdam", "cologne", "berlin", "hamburg", "copenhagen" };
         static readonly string[] America = { "new-york", "philadelphia", "washington-dc", "boston", "chicago", "detroit", "cleveland" };
@@ -689,6 +718,19 @@ namespace GigSim
                 var first = with.Select(r => r.FirstCatch).OrderBy(x => x).ToList();
                 string Pc(double q) => first.Count == 0 ? "-" : F(first[Math.Min(first.Count - 1, (int) (q * first.Count))]);
                 sb.AppendLine("| " + po + " | " + with.Count + "/" + rs.Count + " | " + Med(with.Select(r => (double) r.CaughtOn)) + " | " + Pc(0.1) + " / " + Pc(0.5) + " / " + Pc(0.9) + " |");
+            }
+
+            // T174: where the following lives.
+            sb.AppendLine();
+            sb.AppendLine("## Where the fans live at the end (T174: median share in the home country; fans abroad: records spread over the world + met on the road)");
+            sb.AppendLine();
+            sb.AppendLine("| policy | at home | fans abroad |");
+            sb.AppendLine("|---|---|---|");
+            foreach (var po in policies)
+            {
+                var rs = all.Where(r => r.Policy == po).ToList();
+                if (rs.Count == 0) continue;
+                sb.AppendLine("| " + po + " | " + (100 * rs.Select(r => r.HomeShare).OrderBy(x => x).ElementAt(rs.Count / 2)).ToString("0", CultureInfo.InvariantCulture) + "% | " + Med(rs.Select(r => r.AbroadFans)) + " |");
             }
 
             var marks = new[] { "first_gig_abroad", "first_american_gig", "first_festival_set", "main_stage", "festival_headliner", "first_tour", "thousand_fans",

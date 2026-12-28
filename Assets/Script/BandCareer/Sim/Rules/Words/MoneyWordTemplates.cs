@@ -162,5 +162,21 @@ namespace BandCareer.Sim
             "That's still {total} down on the night.", "All told, {total} down.", "{total} down, all in.", "So you went home {total} down.",
             "Call it {total} down on the night.", "The night still cost you {total}.",
         };
+
+        /// <summary>T174: a standing monthly budget the money ran out for. {title} = the record, {pounds} = a month of it.</summary>
+        public static readonly string[] BudgetStoppedTitle =
+        {
+            "The money for {title} has run out", "{title}'s budget has stopped", "No more pushing {title} for now", "The campaign for {title} ran dry",
+            "Can't pay for another month of {title}", "Skint: the {title} push stops here",
+        };
+        public static readonly string[] BudgetStoppedBody =
+        {
+            "Another month of promotion for {title} would cost {pounds} and the account doesn't have it. The campaign stops here. Start it again whenever you can.",
+            "You set aside {pounds} a month to push {title}. This month there isn't {pounds}. So it stops, and nobody's chasing you for it.",
+            "The monthly push for {title} has ended: {pounds} is more than you've got spare right now.",
+            "{title} has had its last paid month for now. The next {pounds} isn't there. What it's already won stays won.",
+            "No more money behind {title} this month. {pounds} would have kept it going; the bank says otherwise.",
+            "The campaign for {title} stopped itself rather than spend money you haven't got. It was {pounds} a month. Pick it up again later.",
+        };
     }
 }

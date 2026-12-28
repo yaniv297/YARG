@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
@@ -209,6 +210,20 @@ namespace BandCareer.Sim
         /// never added together as people.
         /// </summary>
         public Dictionary<int, int> EraAttachment = new Dictionary<int, int>();
+        /// <summary>
+        /// T174: of the fans elsewhere, the share living in the home country (outside the home city): won by domestic campaigns,
+        /// the home stations and word of mouth from fans at home. The rest are spread over the world by where the scene's
+        /// listeners live. 0 in saves from before T174 (all spread, as then).
+        /// </summary>
+        public double HomeShare;
+
+        /// <summary>T174: adds fans elsewhere, this many of them in the home country, keeping HomeShare right.</summary>
+        public void PlaceElsewhere(int added, double home)
+        {
+            if (added <= 0) return;
+            int before = Math.Max(0, ElsewhereTotal - added);
+            HomeShare = Math.Max(0, Math.Min(1, (HomeShare * before + Math.Max(0, Math.Min(added, home))) / (before + added)));
+        }
 
         /// <summary>London fans, engaged and dormant: the ones who can come to gigs.</summary>
         [JsonIgnore] public int Total => Devoted + Established + Casual + DevotedDormant + EstablishedDormant + CasualDormant;
@@ -226,7 +241,7 @@ namespace BandCareer.Sim
             DevotedDormant = DevotedDormant, EstablishedDormant = EstablishedDormant, CasualDormant = CasualDormant,
             ElsewhereDevoted = ElsewhereDevoted, ElsewhereCasual = ElsewhereCasual, ElsewhereEstablished = ElsewhereEstablished,
             ElsewhereDevotedDormant = ElsewhereDevotedDormant, ElsewhereEstablishedDormant = ElsewhereEstablishedDormant,
-            ElsewhereCasualDormant = ElsewhereCasualDormant,
+            ElsewhereCasualDormant = ElsewhereCasualDormant, HomeShare = HomeShare,
             Lapsed = Lapsed, ElsewhereLapsed = ElsewhereLapsed, Lost = Lost, ElsewhereLost = ElsewhereLost,
             EraAttachment = EraAttachment == null ? new Dictionary<int, int>() : new Dictionary<int, int>(EraAttachment),
         };

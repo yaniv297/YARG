@@ -116,6 +116,11 @@ namespace BandCareer.Sim
                     double tierRate = Math.Min(1, rate * FanTiers.Follow(world.Tuning, s, sc, deep: false) * (1 + Announcements.AlbumFollow(world, s, rel))); // T90 tiers, T92 announcement
                     double fanNew = unheardFans * (1 - (1 - tierRate) * (1 - extraFollow));
                     double contacts = aud.Pending + (promo.TryGetValue(("public", sc), out var pc) ? pc : 0) + (spill.TryGetValue(sc, out var sp) ? sp : 0);
+                    // T174: who of them lives in the home country (as for singles: a domestic push's, and word of mouth and the
+                    // singles' listeners by how much of the following is at home).
+                    double home = contacts > 0
+                        ? Math.Min(1, ((promo.TryGetValue(("home", sc), out var hc) ? hc : 0) + (aud.Pending + sp) * world.Tuning.Release.WomHome * Listening.HomeFans(s, sc)) / contacts)
+                        : 0;
                     aud.Pending = 0;
                     double unheard = Math.Max(0, Wp - aud.PublicHeard);
                     double publicNew = unheard * (1 - Math.Exp(-contacts / Wp));
@@ -192,7 +197,7 @@ namespace BandCareer.Sim
                     if (newFans > 0)
                     {
                         var depthRng = Rng.For(s.Seed, "album-fan-depth", rel.Id, sc, today.Day);
-                        AddFans(world.Tuning, s, sc, newFans, att, ref depthRng);
+                        AddFans(world.Tuning, s, sc, newFans, att, ref depthRng, home);
                         fans[sc] += newFans;
                     }
 
@@ -410,9 +415,10 @@ namespace BandCareer.Sim
             foreach (var p in s.Promotions.Where(p => p.ReleaseId == rel.Id && p.Start <= s.Today))
             {
                 int week = (s.Today.Day - p.Start.Day) / 7;
-                if (week >= rt.PromotionWeeks) continue;
+                if (Channels.Over(rt, p, week)) continue;
                 bool channel = Channels.Is(p.Kind); // T131
-                double reach = (channel ? Channels.WeekOne(world.Tuning.Money, p.Kind, Channels.Weekly(p), Channels.Recent(world.Tuning.Money, s, p))
+                bool abroad = Channels.Abroad(p); // T174
+                double reach = (channel ? Channels.WeekOne(world.Tuning.Money, p.Kind, Channels.Weekly(p), Channels.Recent(world.Tuning.Money, s, p) + Channels.Own(p, week), abroad)
                     : p.Kind == PromotionKind.CampaignBig ? t.CampaignBigReach : t.CampaignSmallReach) * Math.Pow(rt.CampaignDecay, Channels.Faded(p, week));
                 if (reach < 1) continue;
                 double follow = channel ? Channels.Split(world.Tuning.Money, p.Kind)[0] : rt.CampaignFollowing;
@@ -430,6 +436,7 @@ namespace BandCareer.Sim
                     double pub = reach * general * Listening.WorldSize(rt, sc) / worldSum;
                     if (compatible > 0) pub += reach * compatible * compatW[sc] / compatSum;
                     Add(outp, ("public", sc), pub);
+                    if (!abroad) Add(outp, ("home", sc), pub); // T174
                 }
             }
 
@@ -473,7 +480,7 @@ namespace BandCareer.Sim
         /// Album fans: London share as in S2. FANS T88: how deep they start depends on this audience's attachment to the
         /// record (instantDevoted x attachment², instantEstablished x attachment, the rest casual).
         /// </summary>
-        private static void AddFans(Tuning t, CareerState s, string sceneId, int n, double attachment, ref Rng rng)
+        private static void AddFans(Tuning t, CareerState s, string sceneId, int n, double attachment, ref Rng rng, double home = 0)
         {
             // Seeded rounding: a few new fans a week would otherwise always round their deeper share down to nobody.
             int Part(int of, double share, ref Rng r) => Math.Min(of, (int) Math.Floor(of * share + r.NextDouble()));
@@ -490,6 +497,7 @@ namespace BandCareer.Sim
             f.ElsewhereDevoted += devotedElsewhere;
             f.ElsewhereEstablished += establishedElsewhere;
             f.ElsewhereCasual += elsewhere - devotedElsewhere - establishedElsewhere;
+            f.PlaceElsewhere(elsewhere, elsewhere * home); // T174
             Eras.Discovered(s, sceneId, n); // T91
         }
 

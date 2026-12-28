@@ -91,12 +91,40 @@ namespace BandCareer.Sim
         /// its records won away from home (never placed anywhere), by the city's share of the scene's listeners in the world.
         /// So a record that travels opens doors abroad before the band has set foot there. Home: the fans won there.
         /// </summary>
+        /// <remarks>
+        /// T174: those of them living in the home country (SceneFans.HomeShare: domestic campaigns, the home stations, word of
+        /// mouth from home) are spread over the home country's other cities instead, by their share of its listeners.
+        /// </remarks>
         public double FansKnownIn(CareerState s, CityDef city, string sceneId)
         {
             double met = FansIn(s, city.Id, sceneId);
             if (city.Id == World.City.Id || !s.Fans.TryGetValue(sceneId, out var f) || f == null) return met;
-            double share = (city.SceneAudience.TryGetValue(sceneId, out var aud) ? aud : 0) / Math.Max(1, Listening.WorldSize(Tuning.Release, sceneId));
-            return met + f.ElsewhereTotal * share;
+            double aud = city.SceneAudience.TryGetValue(sceneId, out var a) ? a : 0;
+            double share = aud / Math.Max(1, Listening.WorldSize(Tuning.Release, sceneId));
+            double home = Math.Max(0, Math.Min(1, f.HomeShare));
+            double atHome = 0;
+            if (home > 0 && !World.Abroad(city))
+            {
+                double country = HomeAudience(sceneId);
+                if (country > 0) atHome = f.ElsewhereTotal * home * aud / country;
+            }
+
+            return met + f.ElsewhereTotal * (1 - home) * share + atHome;
+        }
+
+        private Dictionary<string, double> _homeAudience;
+
+        /// <summary>T174: listeners of a scene in the home country's cities other than the home city.</summary>
+        private double HomeAudience(string sceneId)
+        {
+            var d = _homeAudience ??= new Dictionary<string, double>();
+            lock (d)
+            {
+                if (d.TryGetValue(sceneId, out var n)) return n;
+                n = World.City.Elsewhere.Where(c => !World.Abroad(c)).Sum(c => c.SceneAudience.TryGetValue(sceneId, out var x) ? x : 0);
+                d[sceneId] = n;
+                return n;
+            }
         }
 
         /// <summary>T171: FansKnownIn over the scenes.</summary>

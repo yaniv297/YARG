@@ -182,12 +182,18 @@ namespace GigSim
             {
                 int pounds = (int) (budget * mix[i]);
                 if (pounds < 5) continue;
-                S = album ? C.PromoteAlbum(S, id, kinds[i], pounds).State : C.Promote(S, id, kinds[i], pounds).State;
+                // T174: big press and national pushes go multinational when the band is set to; campaigns can run for months.
+                bool abroad = AbroadFrom > 0 && budget >= AbroadFrom && (kinds[i] == PromotionKind.Press || kinds[i] == PromotionKind.National);
+                int weeks = kinds[i] == PromotionKind.Radio ? 0 : CampaignWeeks;
+                S = album ? C.PromoteAlbum(S, id, kinds[i], pounds, weeks, abroad).State : C.Promote(S, id, kinds[i], pounds, weeks, abroad).State;
                 RecordPromoSpent += pounds;
             }
         }
         public int PromoSpent;
         public int PromoterGigs, SelfGigs;
+        /// <summary>T174: the weeks a record campaign is bought for (0 = one burst that fades), and the budget from which press and national go multinational (0 = never).</summary>
+        public int CampaignWeeks;
+        public int AbroadFrom;
 
         /// <summary>
         /// T130: the best studio the band can pay for (basic, else home) with this much kept for promotion, as a level per song;

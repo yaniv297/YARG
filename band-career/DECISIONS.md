@@ -1089,3 +1089,9 @@ Balance career progression, don't prescribe a trajectory. Possible shapes, none 
 
 - Early in a career a festival invitation should feel like an advantage and a break, not something every band gets on schedule.
 - From a certain level, most tours and summers are full of festivals: that's standard and fine (RoadSim 12-26: about eight sets a year once established).
+
+## Long promotion, at home or abroad (T174, 2026-12-28)
+
+- A campaign runs up to six months or as a standing monthly budget (stops by itself when the money runs out, never debt). Long is the convenient choice, never the cheaper one: after its first month a campaign tires its own audience.
+- Every campaign is domestic or multinational. Domestic fans live at home and national publicity at home runs out of country; multinational reaches fewer people a pound with the world to reach. Word of mouth stays where the following is; playlists and videos reach anywhere.
+- Promotion value, measured: modest promotion roughly pays its way; heavy promotion buys fans at a falling rate and doesn't pay back. Kept on purpose (labels, later, are what make big campaigns affordable).

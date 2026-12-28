@@ -175,6 +175,10 @@ namespace BandCareer.Sim
                         _sparkPending.Remove((rec.Id, sc));
                         _diag = (pc, rc, sp, aud.Pending - sp);
                     }
+                    // T174: how many of these people live in the home country: a domestic push's, the home stations', and word
+                    // of mouth by how much of the band's following is at home.
+                    double homeContacts = (promo.TryGetValue(("home", sc), out var hc) ? hc : 0) + rc * t.RadioHome + aud.Pending * t.WomHome * HomeFans(s, sc);
+                    double home = contacts > 0 ? Math.Min(1, homeContacts / contacts) : 0;
                     double albumContacts = Math.Min(aud.PendingFromAlbum, contacts);
                     aud.Pending = 0;
                     aud.PendingFromAlbum = 0;
@@ -207,7 +211,7 @@ namespace BandCareer.Sim
                     newFans = Math.Max(0, Math.Min(newFans, (int) Math.Floor(W - fans[sc] - ChangeModel.LapsedIn(s, sc))));
                     if (newFans > 0)
                     {
-                        AddFans(t, s, sc, newFans);
+                        AddFans(t, s, sc, newFans, home);
                         fans[sc] += newFans; // later recordings this week see them as fans, not as people to convert
                     }
                     rec.FansWon += newFans;
@@ -435,8 +439,9 @@ namespace BandCareer.Sim
             foreach (var p in s.Promotions.Where(p => p.RecordingId == rec.Id && !p.ReleaseId.HasValue && p.Kind != PromotionKind.RadioPitch && p.Kind != PromotionKind.Radio && p.Start <= s.Today))
             {
                 int week = (s.Today.Day - p.Start.Day) / 7;
-                if (week >= t.PromotionWeeks) continue;
+                if (Channels.Over(t, p, week)) continue;
                 double reach, follow, compatible;
+                bool abroad = p.Kind == PromotionKind.Video || Channels.Abroad(p); // T174: a video is seen anywhere
                 switch (p.Kind)
                 {
                     case PromotionKind.CampaignSmall: reach = t.CampaignSmallReach * Math.Pow(t.CampaignDecay, week); follow = t.CampaignFollowing; compatible = t.CampaignCompatible; break;
@@ -444,7 +449,8 @@ namespace BandCareer.Sim
                     case PromotionKind.Local:
                     case PromotionKind.Press:
                     case PromotionKind.National: // T131
-                        reach = Channels.WeekOne(world.Tuning.Money, p.Kind, Channels.Weekly(p), Channels.Recent(world.Tuning.Money, s, p)) * Math.Pow(t.CampaignDecay, Channels.Faded(p, week));
+                        reach = Channels.WeekOne(world.Tuning.Money, p.Kind, Channels.Weekly(p), Channels.Recent(world.Tuning.Money, s, p) + Channels.Own(p, week), Channels.Abroad(p))
+                                * Math.Pow(t.CampaignDecay, Channels.Faded(p, week));
                         follow = Channels.Split(world.Tuning.Money, p.Kind)[0];
                         compatible = Channels.Split(world.Tuning.Money, p.Kind)[1];
                         break;
@@ -466,6 +472,7 @@ namespace BandCareer.Sim
                     double pub = reach * general * WorldSize(t, sc) / worldSum;
                     if (compatible > 0) pub += reach * compatible * compatW[sc] / compatSum;
                     Add(outp, ("public", sc), pub);
+                    if (!abroad) Add(outp, ("home", sc), pub); // T174: reached at home
                 }
             }
 
@@ -655,12 +662,21 @@ namespace BandCareer.Sim
 
         // ---- fans and reputation ----
 
-        private static void AddFans(ReleaseTuning t, CareerState s, string sceneId, int n)
+        /// <summary>T174: the share of the band's fans in a scene who live in the home country (the home city's and those placed at home).</summary>
+        internal static double HomeFans(CareerState s, string sceneId)
+        {
+            if (!s.Fans.TryGetValue(sceneId, out var f) || f == null || f.Everywhere <= 0) return 1;
+            return (f.Total + f.ElsewhereTotal * f.HomeShare) / f.Everywhere;
+        }
+
+        /// <param name="home">T174: the share of the new people (away from the home city) who live in the home country.</param>
+        private static void AddFans(ReleaseTuning t, CareerState s, string sceneId, int n, double home = 0)
         {
             var f = s.FansIn(sceneId);
             int london = (int) Math.Round(n * t.LondonShare);
             f.Casual += london;
             f.ElsewhereCasual += n - london;
+            f.PlaceElsewhere(n - london, (n - london) * home);
             Eras.Discovered(s, sceneId, n); // T91
         }
 

@@ -544,6 +544,7 @@ namespace BandCareer.Sim.Tests
                 ["MoneyWordTemplates.SingleTitle"] = new[] { "title" }, ["MoneyWordTemplates.SingleBody"] = new[] { "title" }, ["MoneyWordTemplates.RecordTitle"] = new[] { "title" }, ["MoneyWordTemplates.RecordBody"] = new[] { "title" },
                 ["MoneyWordTemplates.BasicTitle"] = new string[0], ["MoneyWordTemplates.BasicBody"] = new string[0], ["MoneyWordTemplates.ProTitle"] = new string[0], ["MoneyWordTemplates.ProBody"] = new string[0], ["MoneyWordTemplates.JobsTitle"] = new string[0], ["MoneyWordTemplates.JobsBody"] = new string[0],
                 ["MoneyWordTemplates.DoorProfit"] = money, ["MoneyWordTemplates.DoorLoss"] = money, ["MoneyWordTemplates.DoorEven"] = money, ["MoneyWordTemplates.PromoterPaid"] = money, ["MoneyWordTemplates.Merch"] = new[] { "merch" }, ["MoneyWordTemplates.NightUp"] = new[] { "total" }, ["MoneyWordTemplates.NightDown"] = new[] { "total" },
+                ["MoneyWordTemplates.BudgetStoppedTitle"] = new[] { "title" }, ["MoneyWordTemplates.BudgetStoppedBody"] = new[] { "title", "pounds" },
                 ["StudioWordTemplates.GigInTheWay"] = new[] { "date", "free" },
                 ["WordTemplates.RefusedInTheStudio"] = venueDate,
                 ["WordTemplates.RefusedCantCoverCosts"] = venueDate,

@@ -231,8 +231,15 @@ namespace BandCareer.Sim
         public int Cost;
         /// <summary>How long it was bought to run. 0 = from before lengths were chosen: one burst that fades.</summary>
         public int Weeks;
+        /// <summary>
+        /// T174: multinational: dearer, its contacts and the fans they win spread over the world. Otherwise domestic: the fans it
+        /// wins live in the home country. Local promotion is always domestic.
+        /// </summary>
+        public bool Abroad;
+        /// <summary>T174: a standing monthly budget: when it ends, the same push is bought again for another month, until stopped or the money runs out.</summary>
+        public bool Renews;
 
-        internal Promotion Copy() => new Promotion { Id = Id, RecordingId = RecordingId, ReleaseId = ReleaseId, Kind = Kind, Start = Start, Cost = Cost, Weeks = Weeks };
+        internal Promotion Copy() => new Promotion { Id = Id, RecordingId = RecordingId, ReleaseId = ReleaseId, Kind = Kind, Start = Start, Cost = Cost, Weeks = Weeks, Abroad = Abroad, Renews = Renews };
     }
 
     /// <summary>A recording on a scene station's playlist.</summary>

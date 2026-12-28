@@ -56,6 +56,14 @@ namespace BandCareer.Sim
         public double LocalAudience = 40000;
         public double PressAudience = 60000;
         public double ChannelDays = 182;
+        /// <summary>
+        /// T174: a domestic push runs out of country: national publicity at home never reaches more than NationalAudience new
+        /// people. A multinational push reaches MultinationalReach as many a pound, with specialist press abroad holding
+        /// MultinationalAudience times as many readers and national publicity abroad no limit.
+        /// </summary>
+        public double NationalAudience = 150000;
+        public double MultinationalReach = 0.6;
+        public double MultinationalAudience = 3;
         /// <summary>Of each channel's contacts: the band's own following, the scenes the record suits; the rest goes to everyone.</summary>
         public double[] LocalSplit = { 0.35, 0.5 };
         public double[] PressSplit = { 0.05, 0.9 };

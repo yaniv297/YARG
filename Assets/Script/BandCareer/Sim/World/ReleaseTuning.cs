@@ -148,8 +148,15 @@ namespace BandCareer.Sim
         public double CampaignFollowing = 0.2;
         public double CampaignCompatible = 0.5;
         public double VideoCompatible = 0.3;
-        /// <summary>Promotion stops after this many weeks.</summary>
+        /// <summary>Promotion stops after this many weeks (after what was paid for, T174).</summary>
         public int PromotionWeeks = 26;
+        /// <summary>
+        /// T174, where new fans away from the home city live. Of each week's new listeners: those reached by a domestic push or a
+        /// home station are in the home country (RadioHome of the station's), and word of mouth stays at home by WomHome x the
+        /// share of the band's fans who are at home. Everyone else (sparks, videos, multinational pushes) is anywhere in the world.
+        /// </summary>
+        public double RadioHome = 0.9;
+        public double WomHome = 0.7;
 
         // ---- Radio ----
         /// <summary>Weekly contacts while on a station's playlist, as a share of its scene's world size.</summary>

@@ -13,8 +13,8 @@ namespace BandCareer.Game.UI
     public sealed class DiscographyScreen : CareerScreen
     {
         private const float Width = CareerTheme.Width - 2f * CareerTheme.Margin;
-        private const float Floor = 440f, AlbumSize = 400f, SingleSize = 310f, SideScale = 0.68f, FirstStep = 392f, NextStep = 312f;
-        private const float RailY = 786f, RailInset = 30f;
+        private const float Floor = 420f, AlbumSize = 384f, SingleSize = 300f, SideScale = 0.68f, FirstStep = 376f, NextStep = 302f;
+        private const float RailY = 736f, RailInset = 30f, LineY = 54f, Patch = 32f, AroundY = 278f;
         private const int Around = 4;
 
         private sealed class Sleeve
@@ -34,6 +34,7 @@ namespace BandCareer.Game.UI
         private float _at;
         private RectTransform _shelf, _words, _rail;
         private CareerMedia _media;
+        private List<Moment> _moments = new List<Moment>();
 
         public override string Title => _albumsOnly ? "EPs and albums" : "Everything the band has put out";
         public override string Eyebrow => "Records · " + CareerApp.State.BandName;
@@ -53,7 +54,8 @@ namespace BandCareer.Game.UI
             if (_index < 0) _index = _records.Count - 1;
             _at = _index;
 
-            _rail = Ui.Rect(body, "Rail").Place(0f, RailY, Width, 60f);
+            _moments = Moments().OrderBy(m => m.Date.Day).ToList();
+            _rail = Ui.Rect(body, "Rail").Place(0f, RailY, Width, 110f);
             _words = Ui.Rect(body, "Words").Place(0f, Floor, Width, RailY - Floor);
             _shelf = Ui.Rect(body, "Shelf").Place(0f, 0f, Width, Floor);
             Arrange();
@@ -187,17 +189,17 @@ namespace BandCareer.Game.UI
             }
 
             bool album = CareerAlbums.IsAlbum(r);
-            Line(CareerAlbums.Kind(r.Kind) + " · " + CareerText.DateAndYear(r.Date), CareerTheme.EyebrowStyle, CareerTheme.Muted, 24f, 30f);
-            Line(r.Title, CareerTheme.PanelTitle, CareerTheme.Bright, 50f, 68f);
+            Line(CareerAlbums.Kind(r.Kind) + " · " + CareerText.DateAndYear(r.Date), CareerTheme.EyebrowStyle, CareerTheme.Muted, 18f, 30f);
+            Line(r.Title, CareerTheme.PanelTitle, CareerTheme.Bright, 42f, 68f);
             string under = album ? CareerAlbums.Size(r.Tracks.Count, CareerAlbums.Minutes(r))
                 : r.BSide == null ? null : "with " + CareerRecords.Song(CareerRecords.Recording(r.BSide.Value)).Title + " on the B-side";
             string era = CareerApp.State.Identity.Eras.FirstOrDefault(e => e.Releases.Contains(r.Id) || e.Departures.Contains(r.Id))?.Name;
-            Line(string.Join(" · ", new[] { under, string.IsNullOrEmpty(era) ? null : "Era: " + era }.Where(s => !string.IsNullOrEmpty(s))), CareerTheme.Body, CareerTheme.Text, 118f, 36f);
-            if (album) Line(CareerAlbums.Sound(CareerAlbums.ProjectOf(r)), CareerTheme.Quote, CareerTheme.Title, 158f, 40f);
+            Line(string.Join(" · ", new[] { under, string.IsNullOrEmpty(era) ? null : "Era: " + era }.Where(s => !string.IsNullOrEmpty(s))), CareerTheme.Body, CareerTheme.Text, 106f, 36f);
+            if (album) Line(CareerAlbums.Sound(CareerAlbums.ProjectOf(r)), CareerTheme.Quote, CareerTheme.Title, 142f, 40f);
 
             var facts = Facts(r).ToList();
             const float each = 400f;
-            float x = (Width - each * facts.Count) / 2f, y = album ? 222f : 190f;
+            float x = (Width - each * facts.Count) / 2f, y = album ? 184f : 162f;
             foreach (var (label, value) in facts)
             {
                 Ui.Text(_words, "Value", value, CareerTheme.Heading, CareerTheme.Bright, TextAlignmentOptions.Top).rectTransform.Place(x, y, each - 20f, 42f);
@@ -205,6 +207,7 @@ namespace BandCareer.Game.UI
                 x += each;
             }
 
+            ShowAround();
             DrawRail();
         }
 
@@ -242,38 +245,165 @@ namespace BandCareer.Game.UI
         private static Recording BestKnown(Release r) =>
             CareerAlbums.IsAlbum(r) ? Songs(r).OrderByDescending(x => CareerApp.Career.Popularity(CareerApp.State, x.SongKey)).FirstOrDefault() : CareerRecords.Recording(r.ASide);
 
+        // ---- What happened around it ----
+
+        /// <summary>Something the band did on a day: an achievement, a festival, the start of a tour.</summary>
+        private sealed class Moment
+        {
+            public GameDate Date;
+            public Glyph Glyph;
+            public Color Color;
+            public string Words;
+            /// <summary>Lower comes first when there's only room for a few.</summary>
+            public int Rank;
+        }
+
+        private static IEnumerable<Moment> Moments()
+        {
+            var state = CareerApp.State;
+            var world = CareerApp.World;
+            foreach (var earned in state.Achievements.Earned)
+            {
+                var def = world.Achievements.FirstOrDefault(a => a.Id == earned.Id);
+                if (def == null) continue;
+                var (glyph, rank) = Kind(def.Category);
+                yield return new Moment { Date = earned.Date, Glyph = glyph, Color = CareerIcons.ColorOf(glyph) ?? CareerTheme.Cyan, Words = FirstSentence(def.Description), Rank = rank };
+            }
+
+            foreach (var played in state.FestivalHistory)
+            {
+                string name = world.Festival(played.FestivalId)?.Name;
+                if (name != null) yield return new Moment { Date = played.Date, Glyph = Glyph.Festival, Color = CareerTheme.LiveColor, Words = "Played " + name, Rank = 2 };
+            }
+
+            foreach (var tour in state.Tours.Where(t => t.First <= state.Today))
+                yield return new Moment { Date = tour.First, Glyph = Glyph.Tour, Color = CareerTheme.LiveColor, Words = tour.Name, Rank = 4 };
+        }
+
+        /// <summary>The icon for a kind of achievement, and how much it says about a career.</summary>
+        private static (Glyph glyph, int rank) Kind(string category) => category switch
+        {
+            "first_steps" => (Glyph.Milestone, 0),
+            "career_shape" => (Glyph.Milestone, 1),
+            "hidden" => (Glyph.Star, 1),
+            "records" => (Glyph.Record, 3),
+            "live" => (Glyph.Gig, 3),
+            "road" => (Glyph.Tour, 4),
+            "fans" => (Glyph.Fans, 4),
+            "money" => (Glyph.Money, 5),
+            "scene" => (Glyph.Press, 6),
+            _ => (Glyph.Song, 6),
+        };
+
+        private static string FirstSentence(string text)
+        {
+            int end = text.IndexOf(". ", System.StringComparison.Ordinal);
+            return end < 0 ? text.TrimEnd('.') : text.Substring(0, end);
+        }
+
+        /// <summary>From this record coming out to the next one (or today).</summary>
+        private (GameDate from, GameDate to) Stretch()
+        {
+            var to = _index + 1 < _records.Count ? _records[_index + 1].Date : CareerApp.State.Today.AddDays(1);
+            return (Selected.Date, to);
+        }
+
+        private bool InStretch(GameDate date)
+        {
+            var (from, to) = Stretch();
+            return date >= from && date < to;
+        }
+
+        /// <summary>The few biggest things that happened while this was the latest record, in a line over the years.</summary>
+        private void ShowAround()
+        {
+            var picked = _moments.Where(m => InStretch(m.Date)).OrderBy(m => m.Rank).ThenBy(m => m.Date.Day).Take(3).ToList();
+            if (picked.Count == 0) return;
+            const float icon = 30f, gap = 10f, between = 44f;
+            var texts = picked.Select(m => Ui.Text(_words, "Moment", m.Words, CareerTheme.Small, CareerTheme.Text, TextAlignmentOptions.Left)).ToList();
+            var widths = texts.Select(t => Mathf.Min(Ui.WidthOf(t), 520f)).ToList();
+            // What doesn't fit across in full is left out rather than cut short.
+            while (picked.Count > 1 && widths.Sum() + picked.Count * (icon + gap) + (picked.Count - 1) * between > Width - 160f)
+            {
+                Object.Destroy(texts[texts.Count - 1].gameObject);
+                picked.RemoveAt(picked.Count - 1);
+                texts.RemoveAt(texts.Count - 1);
+                widths.RemoveAt(widths.Count - 1);
+            }
+
+            float x = (Width - (widths.Sum() + picked.Count * (icon + gap) + (picked.Count - 1) * between)) / 2f;
+            for (int i = 0; i < picked.Count; i++)
+            {
+                CareerIcons.Draw(_words, picked[i].Glyph, x, AroundY + 3f, icon, picked[i].Color);
+                x += icon + gap;
+                texts[i].rectTransform.Place(x, AroundY, widths[i] + 4f, 36f);
+                texts[i].overflowMode = TextOverflowModes.Ellipsis;
+                x += widths[i] + between;
+            }
+        }
+
         // ---- The years ----
 
         private void DrawRail()
         {
             // From the start of the year the first one came out to the end of this one.
             int first = _records[0].Date.Year, last = CareerApp.State.Today.Year;
+            float span = Width - 2f * RailInset;
             float At(GameDate date) =>
-                RailInset + (Width - 2f * RailInset) * (date.Year - first + (date.Calendar.DayOfYear - 1) / 366f) / (last - first + 1);
-            Ui.Box(_rail, "Line", CareerTheme.PanelEdge, 1.5f).rectTransform.Place(RailInset, 12f, Width - 2f * RailInset, 3f);
+                RailInset + span * Mathf.Clamp01((date.Year - first + (date.Calendar.DayOfYear - 1) / 366f) / (last - first + 1));
+            Ui.Box(_rail, "Line", CareerTheme.PanelEdge, 1.5f).rectTransform.Place(RailInset, LineY - 1.5f, span, 3f);
 
-            int every = 1 + (last - first) / 15;
-            float year = (Width - 2f * RailInset) / (last - first + 1);
-            for (int y = first; y <= last; y++)
+            // Time on the road, as stretches of the line in the live colour.
+            foreach (var tour in CareerApp.State.Tours.Where(t => t.First <= CareerApp.State.Today && t.First.Year >= first))
             {
-                Ui.Box(_rail, "Year", CareerTheme.PanelEdge).rectTransform.Place(RailInset + (y - first) * year, 4f, 3f, 19f);
-                if ((y - first) % every == 0)
-                    Ui.Text(_rail, "YearName", "Year " + y.ToString(CultureInfo.InvariantCulture), CareerTheme.Small, CareerTheme.Muted)
-                        .rectTransform.Place(RailInset + (y - first) * year, 27f, Mathf.Max(110f, year), 32f);
+                float a = At(tour.First), b = Mathf.Max(At(tour.Last), a + 6f);
+                var road = CareerTheme.LiveColor;
+                road.a = 0.85f;
+                Ui.Box(_rail, "Tour", road, 4f).rectTransform.Place(a, LineY - 4f, Mathf.Max(b - a, 8f), 8f);
             }
 
-            // The career's milestones over the line, gold, and festivals in the live colour; close ones don't pile up.
-            float lastMark = -100f;
-            var marks = CareerApp.State.Achievements.Earned.Select(a => (a.Date, Glyph.Milestone))
-                .Concat(CareerApp.State.Inbox.Where(m => m.Kind == "milestone").Select(m => (m.Date, Glyph.Milestone)))
-                .Concat(CareerApp.State.FestivalHistory.Select(f => (f.Date, Glyph.Festival)))
-                .Where(m => m.Date.Year >= first && m.Date.Year <= last).OrderBy(m => m.Date.DaysSince(CareerApp.State.Today));
-            foreach (var (date, glyph) in marks)
+            // This record's time as the latest one.
+            var (from, to) = Stretch();
+            float s0 = At(from), s1 = Mathf.Max(At(to), s0 + 4f);
+            Ui.Box(_rail, "Stretch", CareerTheme.SelectedEdge, 3f).rectTransform.Place(s0, LineY - 3f, s1 - s0, 6f);
+
+            int every = 1 + (last - first) / 15;
+            float year = span / (last - first + 1);
+            for (int y = first; y <= last; y++)
             {
-                float x = At(date);
-                if (x - lastMark < 18f) continue;
-                CareerIcons.Draw(_rail, glyph, x - 11f, -26f, 22f);
-                lastMark = x;
+                Ui.Box(_rail, "Year", CareerTheme.PanelEdge).rectTransform.Place(RailInset + (y - first) * year, LineY - 8f, 3f, 19f);
+                if ((y - first) % every == 0)
+                    Ui.Text(_rail, "YearName", "Year " + y.ToString(CultureInfo.InvariantCulture), CareerTheme.Small, CareerTheme.Muted)
+                        .rectTransform.Place(RailInset + (y - first) * year, LineY + 14f, Mathf.Max(110f, year), 32f);
+            }
+
+            // What happened, over the line in its kind's colour. Close ones share a patch, which shows the biggest of them;
+            // the ones from this record's time stand out.
+            var shown = new List<(float x, Moment best, bool lit)>();
+            foreach (var m in _moments.Where(m => m.Date.Year >= first))
+            {
+                float x = At(m.Date);
+                bool lit = InStretch(m.Date);
+                int k = shown.Count - 1;
+                if (k >= 0 && x - shown[k].x < Patch + 2f && lit == shown[k].lit)
+                {
+                    if (m.Rank < shown[k].best.Rank) shown[k] = (shown[k].x, m, lit);
+                    continue;
+                }
+
+                if (k >= 0 && x - shown[k].x < Patch + 2f) x = shown[k].x + Patch + 2f;
+                shown.Add((x, m, lit));
+            }
+
+            foreach (var (x, m, lit) in shown)
+            {
+                var back = m.Color;
+                back.a = lit ? 0.4f : 0.07f;
+                var patch = Ui.Box(_rail, "Moment", back, Patch / 2f);
+                patch.rectTransform.Place(x - Patch / 2f, 4f, Patch, Patch);
+                var color = m.Color;
+                if (!lit) color.a = 0.32f;
+                CareerIcons.Draw(patch.transform, m.Glyph, 6f, 6f, Patch - 12f, color);
             }
 
             for (int i = 0; i < _records.Count; i++)
@@ -282,6 +412,6 @@ namespace BandCareer.Game.UI
         }
 
         private void Mark(float x, float size, Color color) =>
-            Ui.Box(_rail, "Mark", color, Mathf.Floor(size / 2f)).rectTransform.Place(x - size / 2f, 13.5f - size / 2f, size, size);
+            Ui.Box(_rail, "Mark", color, Mathf.Floor(size / 2f)).rectTransform.Place(x - size / 2f, LineY - size / 2f, size, size);
     }
 }

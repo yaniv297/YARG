@@ -37,6 +37,7 @@ namespace BandCareer.Game.UI
             var tuning = career.World.Tuning;
             var state = CareerApp.State;
             var all = _arrangement.Apply(state.Repertoire.Values);
+            _top = state.Repertoire.Keys.Select(k => career.PeopleWhoCare(state, k)).DefaultIfEmpty(0).Max();
             var items = new List<ListItem>();
             if (state.Repertoire.Count > 1) items.Add(_arrangement.Row(ArrangeKey));
             if (_arrangement.Order.Key != AsItIs)
@@ -88,6 +89,9 @@ namespace BandCareer.Game.UI
             items.AddRange(list);
         }
 
+        /// <summary>People who care about the band's best loved song, for the popularity bars.</summary>
+        private double _top;
+
         private ListItem Row(RepertoireEntry entry, string right)
         {
             var record = CareerRecords.RecordingOf(entry.Song.Key);
@@ -100,8 +104,10 @@ namespace BandCareer.Game.UI
                 Art = () => CareerSongArt.Of(songKey),
                 Tag = record != null ? RecordTag(record) + (BandCareer.Sim.Career.VideoOf(CareerApp.State, record.Id) != null ? " · Video" : "") : entry.Debuted ? null : "Not played live",
                 TagColor = record != null && CareerRecords.IsOut(record) ? CareerTheme.Cyan : CareerTheme.Amber,
-                // How far to the next level, under the popularity it's about.
-                Meter = right != null && right == CareerRecords.Popularity(songKey) ? CareerRecords.LevelShare(songKey) : null, MeterColor = CareerTheme.Cyan,
+                // 12-29: the song's size against the band's biggest, under the popularity it's about (it was progress to the
+                // next level, so a song just short of "Caught on" outshone one three times its size).
+                Meter = right != null && right == CareerRecords.Popularity(songKey) && _top > 0 ? (float) (CareerApp.Career.PeopleWhoCare(CareerApp.State, songKey) / _top) : (float?) null,
+                MeterColor = CareerTheme.Cyan,
             };
         }
 

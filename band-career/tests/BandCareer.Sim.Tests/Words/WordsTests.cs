@@ -406,7 +406,8 @@ namespace BandCareer.Sim.Tests
 
             var yes = Words.BookingAnswer(World, s, venue, new GameDate(20), new BookingAnswer { Accepted = true });
             Assert.That(yes.Body, Does.Contain("mixed-club"));
-            Assert.That(WordTemplates.BookedBody.Any(b => b.Replace("{venue}", "mixed-club").Replace("{date}", new GameDate(20).Spoken(s.Today)) == yes.Body), Is.True);
+            // 12-29: then where it is.
+            Assert.That(WordTemplates.BookedBody.Any(b => yes.Body.StartsWith(b.Replace("{venue}", "mixed-club").Replace("{date}", new GameDate(20).Spoken(s.Today)))), Is.True);
         }
 
         [Test]

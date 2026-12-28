@@ -16,7 +16,7 @@ namespace BandCareer.Sim
             if (s.Today.Calendar.Year == year) return;
             var albums = s.Releases.Where(r => r.Kind != ReleaseKind.Single && r.Date.Calendar.Year == year && r.Date <= s.Today && r.Album != null).ToList();
             var songs = s.Recordings.Where(r => r.ReleasedOn.HasValue && r.ReleasedOn.Value.Calendar.Year == year && r.ReleasedOn.Value <= s.Today).ToList();
-            var places = new List<string>();
+            var places = new List<(string kind, string title, string pub, int place)>();
             int index = 0;
             foreach (var pub in World.Publications.OrderBy(p => p.Id, StringComparer.Ordinal))
             {
@@ -31,25 +31,40 @@ namespace BandCareer.Sim
                     double score = review.Verdict + rng.Signed(0.15);
                     if (score < 0.6) continue;
                     int place = Place(score, 0.6, rng);
-                    places.Add("Number " + place + " in " + pub.Name + "'s albums of the year: " + album.Title + ".");
+                    places.Add(("albums", album.Title, pub.Name, place));
                     Boost(s, pub, album.Album, null, place, ++index);
                 }
 
-                // Songs: the best loved, in the scenes that read it.
+                // Songs: the best loved, in the scenes that read it, and only from a publication that has written about the band
+                // (12-29: a band with a few thousand fans was on nearly every list).
+                if (reviews == null || reviews.Count == 0) continue;
                 var best = songs.OrderByDescending(r => r.Popularity).ThenBy(r => r.Id).FirstOrDefault();
                 if (best == null || !s.Repertoire.TryGetValue(best.SongKey, out var entry)) continue;
                 double song = best.Popularity / 100.0 + rng.Signed(0.2);
                 if (song < 0.5) continue;
                 int at = Place(song, 0.5, rng);
-                places.Add("Number " + at + " in " + pub.Name + "'s songs of the year: " + entry.Song.Title + ".");
+                places.Add(("songs", entry.Song.Title, pub.Name, at));
                 Boost(s, pub, null, best, at, ++index);
             }
 
             if (places.Count == 0 && albums.Count + songs.Count == 0) return;
             string title = places.Count == 0 ? "The end of year lists are out" : "You're in the end of year lists";
             string body = places.Count == 0 ? "Everybody has printed their best of the year. The band isn't on any of them, this time."
-                : string.Join(" ", places) + " People are going back to have a listen.";
+                : string.Join(" ", ListLines(places)) + " People are going back to have a listen.";
             Post(s, "milestone", title, body, id: -(5000000 + year));
+        }
+
+        /// <summary>12-29: one line per record, not one per list: how many lists, and the best placing.</summary>
+        private static IEnumerable<string> ListLines(List<(string kind, string title, string pub, int place)> places)
+        {
+            foreach (var g in places.GroupBy(p => (p.kind, p.title)).OrderBy(g => g.Min(p => p.place)))
+            {
+                var top = g.OrderBy(p => p.place).ThenBy(p => p.pub, StringComparer.Ordinal).First();
+                int n = g.Count();
+                yield return n == 1
+                    ? g.Key.title + " is number " + top.place + " in " + top.pub + "'s " + g.Key.kind + " of the year."
+                    : g.Key.title + " made " + n + " " + g.Key.kind + "-of-the-year lists, highest at number " + top.place + " in " + top.pub + ".";
+            }
         }
 
         /// <summary>1 to 50: the better the score over the bar, the higher up.</summary>

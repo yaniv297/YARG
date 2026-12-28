@@ -19,8 +19,13 @@ namespace BandCareer.Game.UI
             return booking.VenueId != null ? city.Venue(booking.VenueId) : city.Places.FirstOrDefault(p => p.Id == booking.Special?.PlaceId);
         }
 
-        public static string WhereName(Booking booking) => Where(booking) is VenueDef v
-            ? v.Name + (CareerApp.World.IsAway(v) ? ", " + CareerApp.World.CityOf(v).Name : "") : "A gig";
+        public static string WhereName(Booking booking) => Where(booking) is VenueDef v ? VenueName(v) : "A gig";
+
+        /// <summary>
+        /// 12-29 (Yaniv: "whenever you list a venue name, tell me which city it is in, especially once I go outside of town"):
+        /// a venue's name with its city when it's away from home ("The Stage Door, Brighton"). Use it wherever a venue is named.
+        /// </summary>
+        public static string VenueName(VenueDef v) => v == null ? "" : v.Name + (CareerApp.World.IsAway(v) ? ", " + CareerApp.World.CityOf(v).Name : "");
 
         public static int SetMinutes(Booking booking) => CareerApp.Career.SlotMinutes(CareerApp.State, booking);
 

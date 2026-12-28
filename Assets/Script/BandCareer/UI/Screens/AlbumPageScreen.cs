@@ -55,6 +55,9 @@ namespace BandCareer.Game.UI
                 new ListItem { Key = RecordKey, Title = "The record", Right = IsOut ? CareerRecords.Weekly(_story.WeeklyListens) : CareerRecords.InDays(Release.Date) },
                 ListItem.Heading("Songs · " + _story.Tracks.Count, IsOut ? "Popularity" : null),
             };
+            // 12-29: the bar is each song's size against the record's biggest, not progress to its next level (a song
+            // just short of "Caught on" showed a fuller bar than one three times its size).
+            double biggest = IsOut ? _story.Tracks.Select(t => CareerApp.Career.PeopleWhoCare(CareerApp.State, t.SongKey)).DefaultIfEmpty(0).Max() : 0;
             foreach (var t in _story.Tracks)
             {
                 bool favourite = _story.SurpriseFavourite == t.RecordingId;
@@ -63,7 +66,7 @@ namespace BandCareer.Game.UI
                     Key = "track:" + t.RecordingId, Data = t, Title = CareerAlbums.Numbered(t.Number, t.Title), Right = IsOut ? CareerRecords.Popularity(t.SongKey) : CareerApp.Length(t.Minutes * 60),
                     Tag = favourite ? "People's pick" : SingleTag(t), TagColor = favourite ? CareerTheme.Gold : CareerTheme.RecordsColor,
                     // The record's shape: which songs carried it.
-                    Meter = IsOut ? CareerRecords.LevelShare(t.SongKey) ?? 0f : (float?) null, MeterColor = CareerTheme.Cyan,
+                    Meter = IsOut ? (biggest > 0 ? (float) (CareerApp.Career.PeopleWhoCare(CareerApp.State, t.SongKey) / biggest) : 0f) : (float?) null, MeterColor = CareerTheme.Cyan,
                 });
             }
 

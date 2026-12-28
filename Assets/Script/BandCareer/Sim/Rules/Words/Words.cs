@@ -327,7 +327,7 @@ namespace BandCareer.Sim
             return new WordsMessage
             {
                 Title = Pick(WordTemplates.FirstSellOutTitle, ref rng),
-                Body = Fill(Pick(WordTemplates.FirstSellOutBody, ref rng), venue: venue.Name, n: r.Crowd.TurnedAway.ToString("N0", CultureInfo.InvariantCulture)),
+                Body = Fill(Pick(WordTemplates.FirstSellOutBody, ref rng), venue: Venue(world, venue), n: r.Crowd.TurnedAway.ToString("N0", CultureInfo.InvariantCulture)),
             };
         }
 
@@ -398,6 +398,23 @@ namespace BandCareer.Sim
         /// The promoter's reply to a booking request, written for the inbox. A yes steers away from the last few booking
         /// messages; a refusal reads the same as <see cref="RefusalReason"/>, so it is picked by the seed alone.
         /// </summary>
+        /// <summary>
+        /// 12-29 (Yaniv: "whenever you list a venue name, tell me which city it is in, especially once I go outside of town"):
+        /// a venue away from home is named with its city ("The Stage Door in Brighton").
+        /// </summary>
+        public static string Venue(World world, VenueDef venue)
+        {
+            var city = world.CityOf(venue);
+            return city == null || city.Id == world.City.Id || string.IsNullOrEmpty(city.Name) ? venue.Name : venue.Name + " in " + city.Name;
+        }
+
+        /// <summary>12-29: a booking at home says the city too (" It's in London."); one away already named it.</summary>
+        private static string Where(World world, VenueDef venue)
+        {
+            var city = world.CityOf(venue);
+            return city == null || city.Id != world.City.Id || string.IsNullOrEmpty(city.Name) ? "" : " It's in " + city.Name + ".";
+        }
+
         public static WordsMessage BookingAnswer(World world, CareerState state, VenueDef venue, GameDate date, BookingAnswer answer)
         {
             var rng = Rng.For(state.Seed, "words", "booking", venue.Id, date.Day, answer.Reason);
@@ -407,15 +424,16 @@ namespace BandCareer.Sim
                 var recent = WordVariety.Recent(state, m => m.Kind == "booking", WordVariety.OtherMemory);
                 return new WordsMessage
                 {
-                    Title = Fill(WordVariety.Pick(WordTemplates.BookedTitle, ref rng, recent), venue: venue.Name),
-                    Body = Fill(WordVariety.Pick(WordTemplates.BookedBody, ref rng, recent), venue: venue.Name, date: d),
+                    Title = Fill(WordVariety.Pick(WordTemplates.BookedTitle, ref rng, recent), venue: Venue(world, venue)),
+                    // 12-29: the body says where it is (Yaniv: "I have no idea which city that is").
+                    Body = Fill(WordVariety.Pick(WordTemplates.BookedBody, ref rng, recent), venue: Venue(world, venue), date: d) + Where(world, venue),
                 };
             }
 
             return new WordsMessage
             {
-                Title = Fill(Pick(WordTemplates.RefusedTitle, ref rng), venue: venue.Name),
-                Body = Fill(Pick(RefusalPool(answer.Reason), ref rng), venue: venue.Name, date: d),
+                Title = Fill(Pick(WordTemplates.RefusedTitle, ref rng), venue: Venue(world, venue)),
+                Body = Fill(Pick(RefusalPool(answer.Reason), ref rng), venue: Venue(world, venue), date: d),
             };
         }
 
@@ -424,7 +442,7 @@ namespace BandCareer.Sim
         {
             var rng = Rng.For(state.Seed, "words", "booking", venue.Id, date.Day, reason);
             Pick(WordTemplates.RefusedTitle, ref rng); // keep the draw order identical to BookingAnswer
-            return Fill(Pick(RefusalPool(reason), ref rng), venue: venue.Name, date: date.Spoken(state.Today));
+            return Fill(Pick(RefusalPool(reason), ref rng), venue: Venue(world, venue), date: date.Spoken(state.Today));
         }
 
         private static string[] RefusalPool(BookingRefusal reason)
@@ -449,9 +467,9 @@ namespace BandCareer.Sim
             var recent = WordVariety.Recent(state, m => m.Kind == "cancel", WordVariety.OtherMemory);
             return new WordsMessage
             {
-                Title = Fill(WordVariety.Pick(WordTemplates.CancelTitle, ref rng, recent), venue: venue.Name),
+                Title = Fill(WordVariety.Pick(WordTemplates.CancelTitle, ref rng, recent), venue: Venue(world, venue)),
                 Body = Fill(WordVariety.Pick(late ? WordTemplates.CancelLate : WordTemplates.CancelEarly, ref rng, recent),
-                    venue: venue.Name, date: until.Spoken(state.Today), cost: (world.City.Currency ?? "") + cost.ToString(CultureInfo.InvariantCulture)),
+                    venue: Venue(world, venue), date: until.Spoken(state.Today), cost: (world.City.Currency ?? "") + cost.ToString(CultureInfo.InvariantCulture)),
             };
         }
 
@@ -579,8 +597,10 @@ namespace BandCareer.Sim
         /// <summary>Puts the venue's name in. "The Windmill" loses its "The" after "the", "a", "your" or "first": "Your Windmill debut."</summary>
         private static string VenueIn(string template, string venue)
         {
-            if (venue != null && venue.StartsWith("The ", StringComparison.Ordinal))
-                template = VenueAfterArticle.Replace(template, m => m.Groups[1].Value + " " + venue.Substring(4));
+            // 12-29: "your {venue} debut" reads as a name, not a place: "Your Stage Door debut", never "Your Stage Door in Brighton debut".
+            string bare = venue != null && venue.LastIndexOf(" in ", StringComparison.Ordinal) > 0 ? venue.Substring(0, venue.LastIndexOf(" in ", StringComparison.Ordinal)) : venue;
+            if (bare != null && VenueAfterArticle.IsMatch(template))
+                template = VenueAfterArticle.Replace(template, m => m.Groups[1].Value + " " + (bare.StartsWith("The ", StringComparison.Ordinal) ? bare.Substring(4) : bare));
             return template.Replace("{venue}", venue);
         }
 

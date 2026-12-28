@@ -79,16 +79,22 @@ namespace BandCareer.Game.UI
             }
 
             var styles = new Dictionary<string, double>();
+            var carry = new Dictionary<string, int>();
+            int tagged = 0;
             foreach (var s in songs)
             {
                 if (!_tags.TryGetValue(s.Entry.Song.Artist + "|" + s.Entry.Song.Title, out var tags)) continue;
+                tagged++;
                 for (int i = 0; i < tags.Count; i++)
                     styles[tags[i]] = (styles.TryGetValue(tags[i], out var v) ? v : 0) + s.Weight / (i + 1);
+                foreach (var tag in tags.Distinct()) carry[tag] = (carry.TryGetValue(tag, out var c) ? c : 0) + 1;
             }
 
             var top = styles.Where(t => _phrases.Tags.ContainsKey(t.Key)).OrderByDescending(t => t.Value).ThenBy(t => t.Key).ToList();
             double total = top.Sum(t => t.Value);
-            reading.Styles = top.Take(4).Select(t => _phrases.Tags[t.Key].Noun + ", " + Math.Round(100 * t.Value / total) + "%").ToList();
+            // 12-29: how many of the band's songs carry each style (Yaniv: shares of every tag added up to 45%, a long tail
+            // nobody saw). These overlap, so they never add to 100, and the line says so.
+            reading.Styles = top.Take(4).Select(t => _phrases.Tags[t.Key].Noun + " · in " + Math.Round(100.0 * carry[t.Key] / Math.Max(1, tagged)) + "% of your songs").ToList();
 
             // 5 is typical of popular music as a whole, so the distance from it is what marks a band out.
             var lean = _phrases.Attributes.Keys

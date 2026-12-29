@@ -49,15 +49,20 @@ namespace BandCareer.Game.UI
             _detail = Ui.DetailPanel(body);
             var items = new List<ListItem>();
             string month = null;
-            foreach (var message in CareerApp.State.Inbox.OrderByDescending(m => m.Date).ThenByDescending(m => m.Id))
+            // 12-29 (Yaniv: "I have three that are unread. I have no idea which ones they are"): unread messages first, in their
+            // own section, wherever their date would have put them. Read here, they stay until the inbox is opened again.
+            var all = CareerApp.State.Inbox.OrderByDescending(m => m.Date).ThenByDescending(m => m.Id).ToList();
+            var unread = all.Where(m => !m.Read).ToList();
+            if (unread.Count > 0) items.Add(ListItem.Heading("Unread · " + unread.Count));
+            foreach (var message in unread.Concat(all.Where(m => m.Read)))
             {
-                string next = message.Date.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + ", Year " + message.Date.Year;
-                if (next != month) items.Add(ListItem.Heading(next));
-                month = next;
+                string next = !message.Read ? null : message.Date.Calendar.ToString("MMMM", CultureInfo.InvariantCulture) + ", Year " + message.Date.Year;
+                if (next != null && next != month) items.Add(ListItem.Heading(next));
+                if (next != null) month = next;
                 var item = new ListItem
                 {
                     Key = message.Id.ToString(CultureInfo.InvariantCulture), Title = message.Title, Data = message,
-                    Right = message.Date.Calendar.ToString("ddd d", CultureInfo.InvariantCulture),
+                    Right = message.Date.Calendar.ToString(message.Read ? "ddd d" : "d MMM", CultureInfo.InvariantCulture),
                     Icon = CareerIcons.Of(message),
                     Art = Cover(message),
                 };

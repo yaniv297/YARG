@@ -281,7 +281,7 @@
     "masteredAt": 100
   },
   "words": {
-    "reactionStorm": 0.5,
+    "reactionStorm": 0.6,
     "reactionWarm": 0.3,
     "reactionFine": 0.1,
     "reactionFlat": -0.1,

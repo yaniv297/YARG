@@ -296,13 +296,15 @@ namespace BandCareer.Sim
                 demand.Where(s => s.Group == CrowdGroup.Local || s.Group == CrowdGroup.Curious).ToList(),
             };
             var names = new[] { "friends + devoted", "casual + their friends", "locals + curious" };
+            // 12-29: when more want in than fit, tickets go by keenness, not strictly in turn: fans buy first and fastest, but
+            // the friends they bring and some locals still get in (a strict queue left a sold-out room with nobody new to win).
+            var wants = groups.Select(x => x.Sum(s => s.Count)).ToArray();
+            var admits = Admit(wants, Keenness, room);
             for (int g = 0; g < groups.Length; g++)
             {
-                int want = groups[g].Sum(s => s.Count);
-                int admit = Math.Min(want, Math.Max(0, room));
-                if (admit < want) ScaleDown(groups[g], admit);
-                room -= admit;
-                bd.Add("admitted " + names[g], admit, "of " + want + " wanting in");
+                if (admits[g] < wants[g]) ScaleDown(groups[g], admits[g]);
+                room -= admits[g];
+                bd.Add("admitted " + names[g], admits[g], "of " + wants[g] + " wanting in");
             }
 
             crowd.Segments = demand.Where(s => s.Count > 0).ToList();
@@ -416,6 +418,49 @@ namespace BandCareer.Sim
         }
 
         /// <summary>Scales the counts evenly down to exactly <paramref name="target"/> people (largest remainder).</summary>
+        /// <summary>12-29: how much faster each group gets tickets to a show that sells out (fans, then casual fans and their friends, then locals).</summary>
+        public static readonly double[] Keenness = { 10, 2, 1 };
+
+        /// <summary>
+        /// 12-29: shares out <paramref name="room"/> places between groups wanting <paramref name="want"/> each, in proportion
+        /// to want x keenness, no group getting more than it wants (what one can't use goes to the others). Everyone gets in
+        /// when they fit.
+        /// </summary>
+        public static int[] Admit(int[] want, double[] keen, int room)
+        {
+            int n = want.Length;
+            var got = new int[n];
+            if (want.Sum() <= room) { Array.Copy(want, got, n); return got; }
+            var open = Enumerable.Range(0, n).Where(i => want[i] > 0).ToList();
+            double left = Math.Max(0, room);
+            var share = new double[n];
+            while (open.Count > 0)
+            {
+                double weight = open.Sum(i => want[i] * keen[i]);
+                double k = left / weight;
+                var full = open.Where(i => k * keen[i] >= 1).ToList();
+                if (full.Count == 0)
+                {
+                    foreach (var i in open) share[i] = want[i] * keen[i] * k;
+                    break;
+                }
+
+                foreach (var i in full) { share[i] = want[i]; left -= want[i]; }
+                open.RemoveAll(full.Contains);
+            }
+
+            // Whole people: round down, then hand the places left over to the largest remainders, in group order on ties.
+            for (int i = 0; i < n; i++) got[i] = (int) Math.Floor(share[i]);
+            int spare = Math.Max(0, room) - got.Sum();
+            foreach (var i in Enumerable.Range(0, n).OrderByDescending(i => share[i] - got[i]).ThenBy(i => i))
+            {
+                if (spare <= 0) break;
+                if (got[i] < want[i]) { got[i]++; spare--; }
+            }
+
+            return got;
+        }
+
         private static void ScaleDown(List<CrowdSegment> segs, int target)
         {
             int total = segs.Sum(s => s.Count);

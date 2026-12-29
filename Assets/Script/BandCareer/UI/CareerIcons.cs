@@ -140,6 +140,7 @@ namespace BandCareer.Game.UI
                 case "road":
                 case "tour": return Glyph.Tour;
                 case "festival": return Glyph.Festival;
+                case "scene": return Glyph.Fans; // 12-29: other bands' news
                 case "digest":
                 case "spark": return Glyph.WordOfMouth;
                 case "milestone": return Glyph.Milestone;

@@ -613,7 +613,8 @@ namespace BandCareer.Sim
     public sealed class WordsTuning
     {
         // Reaction bands, from the top: at or above Storm = a storm, Warm = went well, Fine = polite, Flat = flat; below Poor = lost them.
-        public double ReactionStorm = 0.5;
+        /// <summary>12-29: 0.5 made nearly every home gig a storm once the crowd knew the songs (16 of 20); a storm is a special night.</summary>
+        public double ReactionStorm = 0.6;
         public double ReactionWarm = 0.3;
         public double ReactionFine = 0.1;
         public double ReactionFlat = -0.1;

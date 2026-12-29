@@ -88,7 +88,8 @@ namespace BandCareer.Sim
                 int step = roll < 0.012 && band.Size < BiggestRival ? 1 : roll > 0.992 && band.Size > 1 ? -1 : 0;
                 if (step == 0) continue;
                 band.Size += step;
-                Post(s, "milestone", band.Name + (step > 0 ? " are on the up" : " are having a thin time"),
+                // 12-29: news of another band, not one of the band's own milestones (the big-news screen gave it a gold disc).
+                Post(s, "scene", band.Name + (step > 0 ? " are on the up" : " are having a thin time"),
                     step > 0 ? "They're drawing bigger crowds than they used to." : "Their crowds aren't what they were.",
                     id: -(8000000 + week * 100 + band.Id % 100));
             }

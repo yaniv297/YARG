@@ -74,7 +74,7 @@ namespace BandCareer.Sim.Tests
         public void TheVenueDecidesWhichFansTurnUpCasualMostOfAll()
         {
             var s = Band();
-            Fans(s, "punk", 100, 100);
+            Fans(s, "punk", 40, 40); // small enough that neither room sells out: this is about who wants to come
             var punk = Forecast(s, "punk-pub");
             var folk = Forecast(s, "folk-room");
             double casualRatio = (double) punk.Count(CrowdGroup.Casual) / folk.Count(CrowdGroup.Casual);
@@ -115,18 +115,31 @@ namespace BandCareer.Sim.Tests
         // ---- capacity ----
 
         [Test]
-        public void DevotedAndFriendsGetInFirstThenCasualThenLocals()
+        public void ASoldOutRoomGoesMostlyToFansButNewcomersStillGetIn()
         {
+            // 12-29: tickets go by keenness, not strictly in turn (a strict queue left sold-out rooms with nobody new to win).
             var s = Band();
-            Fans(s, "punk", 100, 200); // devoted 60 + friends ~11 = ~71, casual 40+ wanting in, a 100 room
+            Fans(s, "punk", 100, 200);
             var c = Forecast(s, "punk-pub");
             Assert.That(c.Attendance, Is.EqualTo(100));
-            Assert.That(c.Count(CrowdGroup.Devoted), Is.EqualTo(60));
-            Assert.That(c.Count(CrowdGroup.Friends), Is.GreaterThanOrEqualTo(10));
-            Assert.That(c.Count(CrowdGroup.Casual), Is.GreaterThan(0));
-            Assert.That(c.Count(CrowdGroup.Local), Is.EqualTo(0));
             Assert.That(c.SoldOut, Is.True);
             Assert.That(c.TurnedAway, Is.GreaterThan(0));
+            int fans = c.Count(CrowdGroup.Devoted) + c.Count(CrowdGroup.Friends) + c.Count(CrowdGroup.Established);
+            Assert.That(fans, Is.GreaterThan(c.Count(CrowdGroup.Casual) + c.Count(CrowdGroup.Brought)));
+            Assert.That(c.Count(CrowdGroup.Casual) + c.Count(CrowdGroup.Brought), Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void TicketsAreSharedByKeennessAndNoGroupGetsMoreThanItWants()
+        {
+            Assert.That(Attendance.Admit(new[] { 50, 30, 10 }, Attendance.Keenness, 200), Is.EqualTo(new[] { 50, 30, 10 }), "everyone fits");
+            var got = Attendance.Admit(new[] { 300, 150, 55 }, Attendance.Keenness, 150);
+            Assert.That(got.Sum(), Is.EqualTo(150));
+            Assert.That(got[0], Is.GreaterThan(got[1]).And.GreaterThan(100));
+            Assert.That(got[2], Is.GreaterThan(0));
+            var small = Attendance.Admit(new[] { 10, 500, 500 }, Attendance.Keenness, 100);
+            Assert.That(small[0], Is.GreaterThanOrEqualTo(5), "a small keen group mostly gets in");
+            Assert.That(small.Sum(), Is.EqualTo(100));
         }
 
         [Test]
@@ -137,8 +150,7 @@ namespace BandCareer.Sim.Tests
             Fans(s, "pop", 500, 0);
             var c = Forecast(s, "mixed-club"); // 300 room; devoted demand far above it
             Assert.That(c.Attendance, Is.EqualTo(300));
-            Assert.That(c.Count(CrowdGroup.Casual), Is.EqualTo(0));
-            Assert.That(c.Count(CrowdGroup.Local), Is.EqualTo(0));
+            Assert.That(c.Count(CrowdGroup.Devoted) + c.Count(CrowdGroup.Friends), Is.GreaterThan(200), "fans get most of it");
             Assert.That(c.Count(CrowdGroup.Devoted, "punk"), Is.GreaterThan(c.Count(CrowdGroup.Devoted, "pop")));
             Assert.That(c.Demand, Is.GreaterThan(300));
         }

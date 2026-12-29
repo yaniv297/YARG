@@ -652,6 +652,8 @@ namespace BandCareer.Game.UI
                 _moving = true;
                 Redraw();
             });
+            // 12-29 (Yaniv): the scrobbles' copy button, here as well as in YARG's settings (File Management > Scrobbles).
+            yield return new CareerButton(MenuAction.Blue, "CopyScrobbles", YARG.Scrobbling.Scrobbler.CopyNewToClipboard);
         }
 
         public override void Detach()

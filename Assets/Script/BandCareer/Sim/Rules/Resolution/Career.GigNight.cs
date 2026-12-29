@@ -89,7 +89,7 @@ namespace BandCareer.Sim
         {
             switch (band)
             {
-                case ReactionBand.Storm: return 0.6;
+                case ReactionBand.Storm: return 0.7;
                 case ReactionBand.Warm: return 0.4;
                 case ReactionBand.Fine: return 0.2;
                 case ReactionBand.Flat: return 0;

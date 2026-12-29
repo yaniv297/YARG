@@ -123,6 +123,7 @@
     "liveFit": 0.35,
     "baseWarmth": 0.07,
     "nightSwing": 0.1,
+    "gigSwing": 0.12,
     "venueLean": 0.07,
     "hitPull": 0.18,
     "wNew": 0.15,

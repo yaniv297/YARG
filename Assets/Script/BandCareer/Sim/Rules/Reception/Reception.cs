@@ -64,6 +64,10 @@ namespace BandCareer.Sim
             // A hit lands whatever the room. Short of that, a song has good nights and off ones, and each venue has its leanings.
             double hit = released == null ? 0 : Math.Max(0, Math.Min(1, (released.Popularity - 45) / 45));
             double night = Rng.For(state.Seed, "reaction", "night", perf.SongKey, state.Today.Day).Signed(t.NightSwing);
+            // 12-29: and the whole night's, the same for every song of the gig.
+            double gigNight = Rng.For(state.Seed, "reaction", "gig", crowd.VenueId ?? "", state.Today.Day).Signed(t.GigSwing);
+            if (gigNight != 0) bd.Add("the night", gigNight, gigNight >= 0 ? "everything clicked tonight" : "one of those nights");
+            night += gigNight;
             if (night < 0) night *= 1 - hit;
             // T170: the tour's production, on stage.
             var production = Career.ProductionOf(state, crowd.VenueId, state.Today);

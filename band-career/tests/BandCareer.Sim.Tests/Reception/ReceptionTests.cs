@@ -15,6 +15,7 @@ namespace BandCareer.Sim.Tests
         public void SetUp()
         {
             _world = TestWorld.Build();
+            _world.Tuning.Reception.GigSwing = 0; // these are about the songs and the rooms, not one night's luck (its own test below)
             _state = TestWorld.Career().CreateBand("Test Band", 42, new GameDate(0), new[] { TestWorld.Loud, TestWorld.Quiet, TestWorld.Hook });
             _state.Today = new GameDate(10);
         }
@@ -55,6 +56,22 @@ namespace BandCareer.Sim.Tests
         {
             Assert.That(React(Punk(), Perf(TestWorld.Loud)), Is.GreaterThan(React(Folk(), Perf(TestWorld.Loud)) + 0.2));
             Assert.That(React(Folk(), Perf(TestWorld.Quiet)), Is.GreaterThan(React(Punk(), Perf(TestWorld.Quiet)) + 0.2));
+        }
+
+        [Test]
+        public void SomeNightsAreBetterThanOthersForTheWholeSet()
+        {
+            // 12-29: the same set in the same room swings night to night, every song together.
+            _world.Tuning.Reception.GigSwing = 0.12;
+            var crowd = Punk();
+            var nights = new List<double>();
+            for (int day = 10; day < 40; day++)
+            {
+                _state.Today = new GameDate(day);
+                nights.Add(React(crowd, Perf(TestWorld.Loud)) + React(crowd, Perf(TestWorld.Hook)));
+            }
+
+            Assert.That(nights.Max() - nights.Min(), Is.GreaterThan(0.2));
         }
 
         [Test]

@@ -382,6 +382,12 @@ namespace BandCareer.Sim
         public double BaseWarmth = 0.07;
         /// <summary>A song's good or off night, felt by the whole room: up to this much either way.</summary>
         public double NightSwing = 0.1;
+        /// <summary>
+        /// 12-29: the whole night's, shared by every song (the sound, the band's form, the room's mood), up to this much either
+        /// way. The songs' own swings cancel out over a set, so without it every gig landed in the same place ("all my shows
+        /// seem to be going amazing, regardless of anything").
+        /// </summary>
+        public double GigSwing = 0.12;
         /// <summary>How much a venue's own crowd leans for or against a song, up to this much.</summary>
         public double VenueLean = 0.07;
         /// <summary>The most a real hit adds. A song only starts to count as one past the middle of the popularity scale.</summary>
